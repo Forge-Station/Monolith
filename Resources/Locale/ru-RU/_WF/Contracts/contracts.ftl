@@ -9,6 +9,7 @@ wf-contract-thalers = {$amount} {$amount ->
         [one] талер
         [few] талера
        *[other] талеров
+        [default] талер
     }
 
 wf-contract-rank-hostile = Враждебность

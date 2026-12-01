@@ -11,7 +11,7 @@
   description: A more compact and advanced Archer, outfitted with a shield gen, 4 AK570s, 2 L85s, and 2 MARAUDERS. This ship has a military IFF designation.
   price: 101520
   category: Medium
-  group: custom
+  group: Shipyard
   access: Mercenary
   shuttlePath: /SharedMaps/_Mono/Shuttles/praetorian.yml
   guidebookPage: Null

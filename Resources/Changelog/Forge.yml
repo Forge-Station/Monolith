@@ -623,3 +623,12 @@ Entries:
   id: 54
   time: '2026-12-02T12:56:09.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/621
+- author: Fallen-Seraphim
+  changes:
+    - type: Add
+      message: >-
+        Система разных стоек для милишки. Сабли и ножны для Астра-Кардинала,
+        Старшего Офицера, Бригадного Командира.
+  id: 55
+  time: '2026-12-02T12:57:49.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/618

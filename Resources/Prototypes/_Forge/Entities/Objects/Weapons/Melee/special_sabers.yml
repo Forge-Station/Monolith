@@ -2,7 +2,7 @@
   parent: BaseItem
   id: MeleeSeniorOfficer
   name: Сабля Старшего офицера
-  description: Высокотехнологическая сабля, используемая Старшими офицерами Транс-Солнечной Федерации. Обладает встроенной функцией двойного прыжка. Одобрена и призведена в центральных мирах Транс-Солнечной Федерации, под чётким взором Зимнего Солнцестояния.
+  description: Высокотехнологическая сабля, используемая Старшими офицерами Транс-Солнечной Федерации. Обладает встроенной функцией двойного прыжка. Одобрена и произведена в центральных мирах Транс-Солнечной Федерации, под чётким взором Зимнего Солнцестояния.
   components:
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Melee/sword_tsf.rsi
@@ -28,7 +28,7 @@
     damage:
       types:
           Heat: 10
-          Slash: 50
+          Slash: 22
           Structural: 100
     soundHit:
         path: /Audio/Weapons/bladeslice.ogg
@@ -68,7 +68,7 @@
   parent: BaseItem
   id: MeleeAstraCardinal
   name: Сабля Астра-Кардинала
-  description: Высокотехнологическая сабля, используемая Астра-Карндиналом. Имеет две стойки боя - стандартную и огненную. Одобрена Инквизицией Его величества, и по слухам, одобрена членами Императорской Династии.
+  description: Высокотехнологическая сабля, используемая Астра-Кардиналом. Имеет две стойки боя — стандартную и огненную. Одобрена Инквизицией Его величества, и по слухам, одобрена членами Императорской Династии.
   components:
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Melee/sword_siv.rsi
@@ -95,7 +95,7 @@
     damage:
       types:
         Heat: 10
-        Slash: 50
+        Slash: 22
         Structural: 100
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
@@ -113,10 +113,9 @@
       path: /Audio/Weapons/ebladeon.ogg
     modes:
     - name: melee-stance-siv-fire
-      fireStacks: 1.2
       damage:
         types:
-          Heat: 50
+          Heat: 22
           Slash: 10
           Structural: 100
       attackRate: 0.8
@@ -136,16 +135,17 @@
       components:
       - type: DisarmMalus
         malus: 0.6
+      - type: IgniteOnMeleeHit
+        fireStacks: 1.2
     - name: melee-stance-base-siv
       state: icon
       layers:
         blade:
           visible: false
-      fireStacks: 0
       damage:
         types:
           Heat: 10
-          Slash: 50
+          Slash: 22
           Structural: 100
       attackRate: 1.5
       canWideSwing: true
@@ -156,7 +156,7 @@
   parent: BaseItem
   id: MeleeBrigadeCommander
   name: сабля Бригадного Командира
-  description: Высокотехнологическая сабля Бригадного Командира, используемая в боевых действиях. Имеет две стойки боя - стандартную и защитную. Одобрена Верховным Адмиралтейством Восставших Колоний Ренегатов. Олицитворяет надёжность и стойкость Восставших колоний.
+  description: Высокотехнологическая сабля Бригадного Командира, используемая в боевых действиях. Имеет две стойки боя — стандартную и защитную. Одобрена Верховным Адмиралтейством Восставших Колоний Ренегатов. Олицетворяет надёжность и стойкость Восставших колоний.
   components:
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Melee/sword_vkr.rsi
@@ -183,7 +183,7 @@
     damage:
       types:
         Heat: 10
-        Slash: 50
+        Slash: 22
         Structural: 100
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
@@ -201,11 +201,10 @@
       path: /Audio/Weapons/ebladeon.ogg
     modes:
     - name: melee-stance-vkr-defender
-      fireStacks: 1.2
       damage:
         types:
-          Heat: 5
-          Slash: 25
+          Heat: 8
+          Slash: 24
           Structural: 100
       attackRate: 0.8
       canWideSwing: true
@@ -232,11 +231,10 @@
       layers:
         blade:
           visible: false
-      fireStacks: 0
       damage:
         types:
           Heat: 10
-          Slash: 50
+          Slash: 22
           Structural: 100
       attackRate: 1.5
       canWideSwing: true
@@ -294,7 +292,7 @@
   parent: [ClothingBeltBase, ClothingSlotBase]
   id: AstraCardinalSheath
   name: ножны сабли Астра-Кардинала
-  description: Ножны для сабли Астры-Кардинала.
+  description: Ножны для сабли Астра-Кардинала.
   components:
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Melee/sheath_siv.rsi

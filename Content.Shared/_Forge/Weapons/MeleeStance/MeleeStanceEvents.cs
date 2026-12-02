@@ -1,11 +1,4 @@
-using Content.Shared.Actions;
-
 namespace Content.Shared._Forge.Weapons.MeleeStance;
-
-/// <summary>
-/// Raised by the switch action on the weapon.
-/// </summary>
-public sealed partial class MeleeStanceSwitchActionEvent : InstantActionEvent;
 
 /// <summary>
 /// Raised locally on the weapon after a stance was applied (on both client and server).

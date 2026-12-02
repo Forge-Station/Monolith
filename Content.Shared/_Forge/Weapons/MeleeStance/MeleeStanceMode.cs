@@ -35,12 +35,6 @@ public sealed partial class MeleeStanceMode
     [DataField]
     public SoundSpecifier? Sound;
 
-    /// <summary>
-    /// Icon of the switch action while this stance is active.
-    /// </summary>
-    [DataField]
-    public SpriteSpecifier? ActionIcon;
-
     #endregion
 
     #region Melee
@@ -83,9 +77,6 @@ public sealed partial class MeleeStanceMode
 
     [DataField]
     public float? HeavyPartDamageMultiplier;
-
-    [DataField]
-    public float? FireStacks;    
 
     /// <summary>
     /// Hides melee stats from examine.

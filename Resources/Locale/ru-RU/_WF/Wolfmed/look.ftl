@@ -5,7 +5,7 @@ wolfmed-look-part-other = [bold]{ CAPITALIZE($part) } ({ OBJECT($target) })[/bol
 wolfmed-look-none-self = [color=DarkGray]Вы не видите на себе повреждений.[/color]
 wolfmed-look-none-other = [color=DarkGray]Вы не видите повреждений на { OBJECT($target) }.[/color]
 wolfmed-look-covered = [color=DarkGray]Остальное скрыто под одеждой.[/color]
-wolfmed-look-hidden = [color=DarkGray]Под одеждой ничего не видно.[/color]
+wolfmed-look-hidden = [color=DarkGray]Под одеждой { THE($target) } ничего не видно.[/color]
 wolfmed-look-distant = [color=DarkGray]Слишком далеко, чтобы разглядеть подробности.[/color]
 wolfmed-look-sepsis-self = [color=crimson]Вас бросает в жар и пот.[/color]
 wolfmed-look-sepsis-other = [color=crimson]{ CAPITALIZE(SUBJECT($target)) } в жару и покрыт потницей.[/color]

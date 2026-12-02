@@ -11,7 +11,7 @@ wf-examine-card-field-company = КОМПАНИЯ
 wf-examine-card-face-hidden = лицо скрыто
 wf-examine-card-blank = нет
 
-wf-examine-card-stamp-match = ЛИЧНОСТЬ ПОДТВЕРЖДЕНА
+wf-examine-card-stamp-match = ID СОВПАДАЕТ
 wf-examine-card-stamp-mismatch = НЕСОВПАДЕНИЕ
 wf-examine-card-stamp-unverified = НЕ ПРОВЕРЕНО
 wf-examine-card-stamp-no-id = НЕТ ID

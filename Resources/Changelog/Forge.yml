@@ -582,3 +582,15 @@ Entries:
   id: 50
   time: '2026-12-02T11:52:44.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/612
+- author: TenLimo
+  changes:
+    - type: Add
+      message: >-
+        Добавили больше косметичных предметов для ТСФ(в лодаут и ТСФдроб), а так
+        же меркам в их новый особы ЭлитМат, который встречается только на
+        экспедициях (Спрайтер Егор(disc:egor073880))
+    - type: Tweak
+      message: Добавили спрайты для рас маскам серии SOM (автор hurtsay disc:hinzomnia)
+  id: 51
+  time: '2026-12-02T12:02:12.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/615

@@ -557,3 +557,40 @@ Entries:
   id: 47
   time: '2026-11-18T12:59:41.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/561
+- author: charlottenobot-art
+  changes:
+    - type: Add
+      message: >-
+        Новая система смарт-стрельбы: теперь смарт-оружие может стрелять через
+        существ в зависимости от выбранного режима стрельбы.
+  id: 48
+  time: '2026-12-02T11:51:32.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/579
+- author: tolikhorenko346-dotcom
+  changes:
+    - type: Add
+      message: увелечение лута на пои бункер империи
+    - type: Fix
+      message: исправление в виде замены не дебаг стенок на дебаг на пои бункер империи
+  id: 49
+  time: '2026-12-02T11:52:09.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/611
+- author: cotofish
+  changes:
+    - type: Tweak
+      message: 'ослабление шатлов: испепелитель, зибель, искатель, каратель.'
+  id: 50
+  time: '2026-12-02T11:52:44.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/612
+- author: TenLimo
+  changes:
+    - type: Add
+      message: >-
+        Добавили больше косметичных предметов для ТСФ(в лодаут и ТСФдроб), а так
+        же меркам в их новый особы ЭлитМат, который встречается только на
+        экспедициях (Спрайтер Егор(disc:egor073880))
+    - type: Tweak
+      message: Добавили спрайты для рас маскам серии SOM (автор hurtsay disc:hinzomnia)
+  id: 51
+  time: '2026-12-02T12:02:12.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/615

@@ -1,24 +1,24 @@
 <Document>
 
-# Autodoc
+# Автодок
 
-A one-tile surgical pod running S.A.M., the Surgical Automation Module. It does not heal anybody. It performs the same surgeries a doctor performs, with the same steps, the same tools and the same consequences, and it will keep going whether or not you gave it anaesthetic.
+Одноклеточная хирургическая капсула под управлением С.А.М. — Модуля автоматизации хирургии. Она никого не лечит терапевтически, а выполняет те же хирургические операции, что и врач, с теми же этапами, инструментами и последствиями — причём будет оперировать независимо от того, загрузили вы в неё анестезию или нет.
 
   <Box>
     <GuideEntityEmbed Entity="WFMachineAutodoc"/>
   </Box>
 
-## What it can and cannot do
+## Что он умеет и чего не умеет
 
-S.A.M. only performs surgery and pushes reagents out of its own reservoir. It never bandages a wound, never applies a topical and never heals damage that a surgery would not have healed. If a procedure would have left you open on the table, it leaves you open in the pod.
+С.А.М. проводит только хирургические операции и вводит реагенты из собственного резервуара. Он никогда не накладывает повязки, не применяет мази и не снимает урон, который не убирается операцией. Если после процедуры на операционном столе разрез остался бы открытым, он останется открытым и в капсуле.
 
-It is slower than a surgeon: a fresh pod takes about a quarter longer per step, and a fully upgraded one is slightly faster than a human. Every step carries a small chance of a slip, which opens a shallow bleeding cut on the part it is working on and nothing worse. A damaged pod slips far more often.
+Он работает медленнее хирурга: новый автодок тратит примерно на четверть больше времени на каждый этап, но полностью улучшенный работает чуть быстрее человека. На каждом этапе есть небольшой шанс промаха, который оставляет неглубокий кровоточащий порез на оперируемой части тела и ничего хуже. Повреждённый автодок ошибается гораздо чаще.
 
-## Getting in
+## Помещение пациента
 
-Climb in from the verb menu, or drag a patient onto it. A crewman who is down but conscious can still crawl in by themselves; somebody who is unconscious has to be put in. The lid locks while a procedure is running and unlocks when the queue finishes, when the procedure is aborted, or when somebody pries it open with a crowbar.
+Заберитесь внутрь через контекстное меню или перетащите пациента на капсулу. Сбитый с ног, но находящийся в сознании член экипажа способен заползти внутрь сам; человека без сознания придётся уложить. Крышка блокируется на время операции и открывается по завершении очереди, при отмене процедуры или при взломе монтировкой.
 
-## Running it
+## Управление
 
   <Box>
     <GuideEntityEmbed Entity="WFAutodocProgramDiskTransplant"/>
@@ -27,35 +27,35 @@ Climb in from the verb menu, or drag a patient onto it. A crewman who is down bu
     <GuideEntityEmbed Entity="WFAutodocProgramDiskCavity"/>
   </Box>
 
-The window shows the patient's body doll and wound findings on the left, exactly as a health analyzer would. Clicking a limb filters the procedure list on the right to that limb. Add procedures to the queue, reorder them, and press Start.
+В окне слева отображаются схема тела пациента и список обнаруженных ран — точно так же, как на анализаторе здоровья. Нажатие на часть тела отфильтрует список операций справа для этой области. Добавляйте операции в очередь, меняйте их порядок и нажимайте «Пуск».
 
-The base library covers tending, bleeding and arterial repair, internal bleeding, fractures, closing an incision, closing an evisceration, welding and rewiring a chassis and repairing its breaches and servos, and amputating a limb that is past saving. Four program disks unlock the rest: [bold]transplant[/bold] for organ removal and insertion, [bold]limb[/bold] for attaching limbs, [bold]neuro[/bold] for brain, eye and head surgery, and [bold]cavity[/bold] for cavity implants. Without the disk S.A.M. says so and refuses.
+Базовая библиотека включает обработку глубоких ран, остановку кровотечений и сшивание артерий, устранение внутренних кровотечений, сращивание переломов, закрытие разрезов и эвисцерации, сварку и замену проводки корпуса, ремонт пробоин и сервоприводов, а также ампутацию безнадёжно разрушенных конечностей. Четыре программных диска открывают остальное: [bold]трансплантация[/bold] — извлечение и имплантация органов, [bold]конечности[/bold] — пришивание конечностей, [bold]нейрохирургия[/bold] — операции на мозге, глазах и голове, [bold]полостные операции[/bold] — установка и извлечение полостных имплантов. Без нужного диска С.А.М. сообщит об этом и откажет.
 
-An occupant with nobody at the console gets a cut-down window: one procedure, an anaesthesia toggle, and no queue.
+Пациенту внутри капсулы без оператора за консолью доступно упрощённое окно: одна операция за раз, переключатель анестезии и никакой очереди.
 
-## Triage, and letting it decide
+## Сортировка и автоматический режим
 
-[bold]PLAN[/bold] fills the queue with what S.A.M. would do, in the order it would do it: a shock first if the heart has stopped and the cardiac module is fitted, then arterial and internal bleeding, then the rest of the bleeding, an open abdomen, organ repair, bones, deep wounds, shallow ones, chassis repair, and finally closing anything somebody else left open. It skips whatever needs a limb or an organ handing to it, unless the right one is already in the tray, and whatever its disks do not unlock. You still press Start. In self-service the two collapse into one [bold]FIX ME[/bold] button.
+Кнопка [bold]ПЛАН[/bold] заполняет очередь тем, что сделал бы сам С.А.М., в строгом порядке приоритета: сначала разряд дефибриллятора, если сердце остановилось и установлен кардиомодуль, затем артериальные и внутренние кровотечения, следом остальные кровотечения, вскрытая брюшная полость, ремонт органов, кости, глубокие раны, поверхностные раны, ремонт корпуса и в самом конце — закрытие разрезов, оставленных кем-то другим. Он пропускает всё, для чего требуется подать конечность или орган (если нужная деталь уже не лежит в лотке), а также операции без установленных дисков. После составления плана всё равно нужно нажать «Пуск». В режиме самообслуживания обе кнопки объединены в одну — [bold]ВЫЛЕЧИ МЕНЯ[/bold].
 
   <Box>
     <GuideEntityEmbed Entity="WFAutodocAutofixModule"/>
   </Box>
 
-The [bold]autofix module[/bold] adds an [bold]AUTO[/bold] toggle. With it on, the pod plans and starts by itself whenever somebody is lying in it, re-plans when the queue runs out in case something started bleeding on the table, and says so when there is nothing left it can do. It never queues anything you could not have queued yourself; it only saves the scheduling. An emagged pod in AUTO plans amputations.
+[bold]Модуль автолечения[/bold] добавляет переключатель [bold]АВТО[/bold]. Когда он включён, капсула сама составляет план и запускает операции, как только внутрь попадает пациент, пересоставляет план по завершении очереди на случай открывшегося кровотечения и сообщает, когда больше нечего делать. Модуль никогда не добавляет ничего лишнего — он лишь избавляет от ручного составления очереди. Взломанный емагом автодок в режиме АВТО планирует ампутации.
 
-## The alarm
+## Тревожный сигнал
 
-The pod beeps over a patient who is losing ground: every four seconds while they are unconscious or their brain is running out of oxygen, every two once the heart has stopped, with a line the first time. When the brain is gone it sounds one long flat tone and then nothing, because there is nothing left to call anybody for.
+Капсула подаёт звуковые сигналы, если состояние пациента ухудшается: каждые четыре секунды, пока он без сознания или мозгу не хватает кислорода, и каждые две секунды после остановки сердца (с передачей сообщения по радиоканалу при первом срабатывании). После смерти мозга раздаётся один долгий непрерывный гудок, после чего сигнал замолкает — звать кого-либо уже бессмысленно.
 
-## The tray and the reservoir
+## Лоток деталей и резервуар
 
-When a step needs a limb, an organ or an implant, the pod stops, opens its parts tray (the slot on its side) and asks for exactly that item. Put the wrong thing in and it hands it straight back. The queue shows every requirement and whether it is loaded.
+Когда для этапа требуется конечность, орган или имплант, капсула приостанавливает работу, открывает лоток деталей (слот сбоку) и запрашивает именно этот предмет. Если положить неподходящий предмет, он сразу вернётся обратно. В списке очереди указаны все требования и их статус загрузки.
 
-Three beaker slots feed the reservoir. S.A.M. will only draw from a short list of reagents: the Wolfmed painkillers, spaceacillin, ethanol, saline, blood and the dexalin family. Anything else in a beaker is ignored and it will tell you so. A procedure that opens the body takes 15 units of anaesthetic before the first incision and 10 units of antibiotic after it closes, unless the procedure says otherwise. With no anaesthetic loaded it operates anyway, and the patient feels all of it.
+Резервуар питается от трёх слотов для мензурок. С.А.М. использует только ограниченную группу реагентов: обезболивающие Wolfmed, спейсациллин, этанол, физраствор, кровь и препараты группы дексалина. Любые другие вещества в мензурках игнорируются, о чём капсула сообщит. Операция со вскрытием тела расходует 15 единиц анестетика перед первым разрезом и 10 единиц антибиотика после зашивания, если в процедуре не указано иное. Если анестетик не загружен, капсула всё равно проведёт операцию, но пациент почувствует всё в полной мере.
 
-## When it goes wrong
+## Аварийные ситуации
 
-Losing power mid-step stops the pod where it stands, with the patient still open; restoring power resumes from the same step. If the patient dies the pod holds and calls for an operator on the medical channel. With a defibrillator module in its slot the pod shocks an occupant whose heart has stopped, on the same rule a medic's paddles follow: before the first procedure of a queue and again once the queue is done.
+Потеря питания посреди этапа останавливает капсулу на месте с открытым разрезом; при восстановлении питания работа продолжится с того же этапа. Если пациент умирает, капсула ставит очередь на паузу и вызывает оператора по медицинскому каналу. При наличии модуля дефибриллятора капсула подаёт разряд пациенту с остановившимся сердцем по тем же правилам, что и обычный дефибриллятор: перед первой операцией в очереди и повторно после завершения всей очереди.
 
-A pod that has been emagged locks its lid and starts amputating. Cut the power or pry it open.
+Взломанная емагом капсула блокирует крышку и начинает ампутировать конечности. Обесточьте её или взломайте крышку монтировкой.
 </Document>

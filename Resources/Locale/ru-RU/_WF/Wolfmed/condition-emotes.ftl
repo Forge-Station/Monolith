@@ -1,0 +1,12 @@
+wolfmed-emote-name-choke = Поперхнуться
+wolfmed-emote-msg-choke = задыхается!
+wolfmed-emote-name-cough = Надрывный кашель
+wolfmed-emote-msg-cough = кашляет.
+wolfmed-emote-name-cough-blood = Кашель с кровью
+wolfmed-emote-msg-cough-blood = кашляет кровью!
+wolfmed-emote-name-wheeze = Хрипы
+wolfmed-emote-msg-wheeze = хрипит.
+wolfmed-emote-name-retch = Позывы к рвоте
+wolfmed-emote-msg-retch = давится рвотными позывами.
+wolfmed-emote-name-shiver = Озноб
+wolfmed-emote-msg-shiver = дрожит от холода.

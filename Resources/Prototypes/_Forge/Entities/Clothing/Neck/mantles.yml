@@ -22,6 +22,8 @@
     sprite: _Forge/Clothing/Neck/mantles/tsf_pouches.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Neck/mantles/tsf_pouches.rsi
+  - type: Item
+    size: Normal
   - type: Storage
     maxItemSize: Small
     grid:

@@ -594,3 +594,12 @@ Entries:
   id: 51
   time: '2026-12-02T12:02:12.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/615
+- author: Fallen-Seraphim
+  changes:
+    - type: Add
+      message: крафты коробок с патронами
+    - type: Tweak
+      message: теперь Онион, Хевион, Гекс едят магазины с патронами, вместо батарей
+  id: 52
+  time: '2026-12-02T12:05:08.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/617

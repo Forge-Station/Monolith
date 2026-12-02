@@ -616,3 +616,10 @@ Entries:
   id: 53
   time: '2026-12-02T12:54:23.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/619
+- author: Gordod3
+  changes:
+    - type: Tweak
+      message: Мониторинги теперь отслеживают СОС сигналы!
+  id: 54
+  time: '2026-12-02T12:56:09.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/621

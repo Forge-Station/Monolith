@@ -566,3 +566,12 @@ Entries:
   id: 48
   time: '2026-12-02T11:51:32.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/579
+- author: tolikhorenko346-dotcom
+  changes:
+    - type: Add
+      message: увелечение лута на пои бункер империи
+    - type: Fix
+      message: исправление в виде замены не дебаг стенок на дебаг на пои бункер империи
+  id: 49
+  time: '2026-12-02T11:52:09.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/611

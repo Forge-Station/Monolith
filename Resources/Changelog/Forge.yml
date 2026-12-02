@@ -575,3 +575,10 @@ Entries:
   id: 49
   time: '2026-12-02T11:52:09.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/611
+- author: cotofish
+  changes:
+    - type: Tweak
+      message: 'ослабление шатлов: испепелитель, зибель, искатель, каратель.'
+  id: 50
+  time: '2026-12-02T11:52:44.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/612

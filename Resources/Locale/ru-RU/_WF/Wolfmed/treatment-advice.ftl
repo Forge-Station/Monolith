@@ -1,0 +1,25 @@
+wolfmed-treatment-guidebook-button = Открыть справочник
+health-analyzer-wound-targeted-tag = выбрано
+health-analyzer-wound-target-part-hint = Выберите эту часть тела на схеме.
+health-analyzer-wound-banner-sepsis = Сепсис
+health-analyzer-wound-banner-septic-shock = Септический шок
+health-analyzer-wound-banner-blood-low = Мало крови
+health-analyzer-wound-banner-brain-death = Смерть мозга
+health-analyzer-wound-banner-cardiac-arrest = Остановка сердца
+health-analyzer-wound-banner-shutdown = Отключение
+health-analyzer-wound-banner-core-failure = Отказ ядра
+wolfmed-treatment-resolved = Вылечено. Вмешательство больше не требуется.
+wolfmed-treatment-avoid-heading = Нельзя
+wolfmed-treatment-step-done = готово
+wolfmed-treatment-step-surgery = На операционном столе
+wolfmed-treatment-title = {$finding} ({$part})
+
+wolfmed-treatment-short-cat-ballistic = Пули и осколки. Сначала извлеките инородные тела зажимом, затем перевяжите и зашейте.
+wolfmed-treatment-short-cat-blunt = Ушибы и тупые травмы. Синяки снимаются гематогенным пакетом; переломы, вывихи и внутренние кровотечения лечатся отдельно.
+wolfmed-treatment-short-cat-burn = Ожоги от огня, холода, тока или кислоты. Используйте мазь или регенерирующую сетку; кислоту сначала смойте.
+wolfmed-treatment-short-cat-cut = Открытые порезы. Бинт останавливает кровотечение, хирургическая нить закрывает рану.
+wolfmed-treatment-short-cat-infection = Инфицированные ткани. Обработайте антисептиком на ранней стадии; при заражении крови нужен спейсациллин.
+wolfmed-treatment-short-cat-internal = Внутренние повреждения. Повязки здесь не помогут — требуется хирургическая операция.
+wolfmed-treatment-short-cat-mechanical = Поломка корпуса. В зависимости от повреждения нужны сварочный аппарат, гаечный ключ или кабель. Медикаменты не действуют.
+wolfmed-treatment-short-cat-other = Прочие состояния. Нажмите на строку, чтобы узнать порядок действий.
+wolfmed-treatment-short-cat-puncture = Колотые раны. Кровоточат сильнее порезов. Сначала бинт, затем наложение швов.

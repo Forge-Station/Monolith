@@ -94,8 +94,10 @@ public sealed partial class RequireProjectileTargetSystem : EntitySystem
             return;
         }
 
-        // Rest of the projectile-specific logic
-        if (CompOrNull<TargetedProjectileComponent>(other)?.Target != ent)
+        // Rest of the projectile-specific logic.
+        // Aimed shots (TargetedProjectile) are allowed through; otherwise pass over
+        // Active require-target entities (crit/dead) unless shooting from a container.
+        if (!isTargetedAtThis)
         {
             // Prevents shooting out of while inside of crates
             var shooter = projectile.Shooter;

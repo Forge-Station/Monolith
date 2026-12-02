@@ -50,9 +50,11 @@ public sealed class SmartGunSystem : EntitySystem
 
     private void OnAttemptShoot(Entity<SmartGunComponent> ent, ref AttemptShootEvent args)
     {
+        // Only strip gun.Target when smart pass-through would ignore that entity.
+        // Disabled mode must keep the aim target so crit/lying hits and homing still work.
         if (!TryComp(ent.Owner, out GunComponent? gun) ||
             gun.Target is not { } target ||
-            ent.Comp.Mode != SmartGunMode.Disabled &&
+            ent.Comp.Mode == SmartGunMode.Disabled ||
             !ShouldPassThroughTarget(ent.Comp, args.User, target))
             return;
 
@@ -178,9 +180,10 @@ public sealed class SmartGunSystem : EntitySystem
             if (!TryComp(projectile, out HomingProjectileComponent? homing))
                 continue;
 
+            // Homing stays available in every mode, including Disabled.
+            // Pass-through modes simply refuse to lock onto entities they would ignore.
             homing.Target = null;
-            if (comp.Mode != SmartGunMode.Disabled &&
-                gun.Target is { } target &&
+            if (gun.Target is { } target &&
                 target != Transform(uid).ParentUid &&
                 (projectileComponent.Shooter is not { } shooter || !ShouldPassThroughTarget(comp, shooter, target)))
             {

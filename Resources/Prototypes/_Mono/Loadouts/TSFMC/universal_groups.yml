@@ -1,3 +1,4 @@
+# region Backpack
 - type: loadoutGroup
   id: TsfmcBackpack
   name: loadout-group-contractor-backpack
@@ -80,6 +81,7 @@
   fallbacks:
   - TsfmcEngiClothingModsuit
 
+# region Jumpsuit
 - type: loadoutGroup
   id: TsfmcJumpsuit
   name: loadout-group-contractor-jumpsuit
@@ -102,6 +104,7 @@
   - WFRMCLoadoutUniformDressSenior
   - WFRMCLoadoutUniformDressGeneral
   # WOLFGATE END
+  - TsfmcClothingJumpsuitElite # Forge-Change
   fallbacks:
   - TsfmcClothingJumpsuit
 
@@ -142,6 +145,7 @@
   fallbacks:
   - TsfmcEngineeringClothingJumpsuit
 
+# region Shoes
 - type: loadoutGroup
   id: TsfmcShoes
   name: loadout-group-contractor-shoes
@@ -162,6 +166,7 @@
   fallbacks:
   - TsfmcCombatBoots
 
+# region Gloves
 - type: loadoutGroup
   id: TsfmcGloves
   name: loadout-group-contractor-gloves
@@ -169,6 +174,7 @@
   minLimit: 1
   loadouts:
   - TsfmcCombatGloves
+  - TsfmcFighterGloves # Forge-Change
   # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
   - WFRMCLoadoutGlovesBlack
   - WFRMCLoadoutGlovesBrown
@@ -199,7 +205,7 @@
   # WOLFGATE END
   fallbacks:
   - TsfmcNitrileGloves
-
+# region Belt
 - type: loadoutGroup
   id: TsfmcBelt
   name: loadout-group-contractor-belt
@@ -209,6 +215,7 @@
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
   - ContractorClothingBeltSheathFilled
+  - SpecialSabreTsf
   # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
   - WFRMCLoadoutBeltMarine
   - WFRMCLoadoutBeltSparePouch
@@ -229,17 +236,6 @@
   - WFRMCLoadoutBeltTanGeneral
   - WFRMCLoadoutBeltTanMedical
   # WOLFGATE END
-  fallbacks:
-  - TsfmcCombatWebbing
-
-- type: loadoutGroup
-  id: TsfmcInfantryBelt
-  name: loadout-group-contractor-belt
-  minLimit: 1
-  maxLimit: 1
-  loadouts:
-  - TsfmcCombatWebbing
-  - TsfmcCombatWebbingLarge
   fallbacks:
   - TsfmcCombatWebbing
 
@@ -286,6 +282,7 @@
   fallbacks:
   - TsfmcCombatWebbingMedical
 
+# region Face
 - type: loadoutGroup
   id: TsfmcFace
   name: loadout-group-contractor-face
@@ -334,9 +331,11 @@
   - WFRMCLoadoutCoifTanCoif
   - WFRMCLoadoutCoifSkullCoif
   # WOLFGATE END
+  - TsfmcGasmaskFull # Forge-Change
   fallbacks:
   - TsfmcGaiter
 
+# region Balaclava
 - type: loadoutGroup
   id: TsfmcBalaclava
   name: loadout-group-contractor-balaclava
@@ -364,15 +363,7 @@
   fallbacks:
   - TsfmcHud
 
-- type: loadoutGroup
-  id: TsfmcGlassesColonel
-  name: loadout-group-contractor-glasses
-  hidden: true # No point in showing this, it gets auto-selected.
-  loadouts:
-  - TsfmcCommanderGlasses
-  fallbacks:
-  - TsfmcCommanderGlasses
-
+# region Neck
 - type: loadoutGroup
   id: TsfmcNeck
   name: loadout-group-contractor-neck
@@ -657,6 +648,7 @@
   - WFRMCLoadoutPatchPeace
   # WOLFGATE END
 
+# region Glasses
 - type: loadoutGroup
   id: TsfmcBrigmedicGlasses
   name: loadout-group-contractor-glasses
@@ -667,6 +659,7 @@
   fallbacks:
   - TsfmcMedSec
 
+# region Head
 - type: loadoutGroup
   id: TsfmcHead
   name: loadout-group-contractor-head
@@ -795,6 +788,7 @@
   - WFRMCLoadoutHatHeadbandTan
   # WOLFGATE END
 
+# region Headset
 # Grunt headsets
 - type: loadoutGroup
   id: TsfmcEars
@@ -817,7 +811,7 @@
   fallbacks:
   - TsfmcHeadsetSenior
 
-# vests
+# region Vests
 - type: loadoutGroup
   id: TsfmcOuterClothing
   name: loadout-group-contractor-outerclothing
@@ -857,31 +851,7 @@
   fallbacks:
   - TsfmcClothingOuterArmorBPVestLight
 
-- type: loadoutGroup
-  id: TsfmcOuterClothingInfantry
-  name: loadout-group-contractor-outerclothing
-  hidden: true # No point in showing this, it gets auto-selected.
-  minLimit: 1
-  loadouts:
-  - TsfmcClothingOuterArmorBPVestLight
-  fallbacks:
-  - TsfmcClothingOuterArmorBPVestLight
-
-- type: loadoutGroup
-  id: TsfmcOuterClothingColonel
-  name: loadout-group-contractor-outerclothing
-  minLimit: 1
-  loadouts:
-  - TsfmcClothingOuterHardsuitColonel
-  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
-  - WFRMCLoadoutArmorM3CO
-  - WFRMCLoadoutArmorM3Officer
-  - WFRMCLoadoutCoatDressGeneral
-  # WOLFGATE END
-  fallbacks:
-  - TsfmcClothingOuterHardsuitColonel
-
-# armor plates
+# region Armor Plates
 - type: loadoutGroup
   id: FactionArmorPlates
   name: loadout-group-contractor-armorplates

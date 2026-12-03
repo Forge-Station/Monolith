@@ -17,6 +17,8 @@ public sealed partial class ShipyardServiceGridControl : BaseShuttleControl
 {
     public static readonly Color ReinforceColor = Color.FromHex("#d4a017");
     public static readonly Color PlastitaniumColor = Color.FromHex("#7ec8e3");
+    public static readonly Color VoidPlatingColor = Color.FromHex("#9b7ec8");
+    public static readonly Color VoidEmpColor = Color.FromHex("#88a0ff");
     public static readonly Color PartsColor = Color.FromHex("#e07a3d");
     public static readonly Color RepairColor = Color.FromHex("#e05050");
 
@@ -27,6 +29,8 @@ public sealed partial class ShipyardServiceGridControl : BaseShuttleControl
 
     public bool ShowReinforce = true;
     public bool ShowPlastitanium = true;
+    public bool ShowVoidPlating = true;
+    public bool ShowVoidEmp = true;
     public bool ShowParts = true;
     public bool ShowRepair = true;
 
@@ -149,6 +153,8 @@ public sealed partial class ShipyardServiceGridControl : BaseShuttleControl
         {
             ShipyardServiceAction.Reinforce => ShowReinforce,
             ShipyardServiceAction.Plastitanium => ShowPlastitanium,
+            ShipyardServiceAction.VoidPlating => ShowVoidPlating,
+            ShipyardServiceAction.VoidEmpLattice => ShowVoidEmp,
             ShipyardServiceAction.UpgradeParts => ShowParts,
             ShipyardServiceAction.Repair => ShowRepair,
             _ => false
@@ -161,6 +167,8 @@ public sealed partial class ShipyardServiceGridControl : BaseShuttleControl
         {
             ShipyardServiceAction.Reinforce => ReinforceColor,
             ShipyardServiceAction.Plastitanium => PlastitaniumColor,
+            ShipyardServiceAction.VoidPlating => VoidPlatingColor,
+            ShipyardServiceAction.VoidEmpLattice => VoidEmpColor,
             ShipyardServiceAction.UpgradeParts => PartsColor,
             ShipyardServiceAction.Repair => RepairColor,
             _ => Color.White

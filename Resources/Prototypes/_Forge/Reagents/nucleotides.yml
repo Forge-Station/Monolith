@@ -1,0 +1,362 @@
+# One unit writes one codon. Inject a primer, then nucleotides in order.
+
+- type: reagent
+  id: GenePrimerPhysical
+  name: reagent-name-gene-primer-physical
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#e07070"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Physical
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: GenePrimerVision
+  name: reagent-name-gene-primer-vision
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#70d0e0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Vision
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: GenePrimerMetabolism
+  name: reagent-name-gene-primer-metabolism
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#70e070"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Metabolism
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: GenePrimerNeural
+  name: reagent-name-gene-primer-neural
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#7070e0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Neural
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: GenePrimerAdaptation
+  name: reagent-name-gene-primer-adaptation
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#e0e070"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Adaptation
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: GenePrimerMorphology
+  name: reagent-name-gene-primer-morphology
+  group: Medicine
+  desc: reagent-desc-gene-primer
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#e070e0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeSelectBranch
+        branch: Morphology
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.2
+
+- type: reagent
+  id: NucleotideAA
+  name: reagent-name-nucleotide-aa
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#ff5555"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: AA
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideCC
+  name: reagent-name-nucleotide-cc
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#55dd77"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: CC
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideGG
+  name: reagent-name-nucleotide-gg
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#5588ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: GG
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideTT
+  name: reagent-name-nucleotide-tt
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#ffee55"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: TT
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideFF
+  name: reagent-name-nucleotide-ff
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#ff88ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: FF
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideET
+  name: reagent-name-nucleotide-et
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#88ffee"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: ET
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideHE
+  name: reagent-name-nucleotide-he
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#ffaa66"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: HE
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideCG
+  name: reagent-name-nucleotide-cg
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#66ffaa"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: CG
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideAT
+  name: reagent-name-nucleotide-at
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#aa66ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: AT
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideTA
+  name: reagent-name-nucleotide-ta
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#66aaff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: TA
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideGA
+  name: reagent-name-nucleotide-ga
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#ff6688"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: GA
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideTC
+  name: reagent-name-nucleotide-tc
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#88ff66"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: TC
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35
+
+- type: reagent
+  id: NucleotideBD
+  name: reagent-name-nucleotide-bd
+  group: Medicine
+  desc: reagent-desc-nucleotide
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: medicine
+  color: "#c0c0c0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 1
+      effects:
+      - !type:GenomeWriteCodon
+        codon: BD
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.35

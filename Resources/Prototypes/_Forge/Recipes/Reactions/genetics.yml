@@ -1,0 +1,105 @@
+- type: reaction
+  id: GenePolymerase
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Hyronalin:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    GenePolymerase: 3
+
+- type: reaction
+  id: GeneRestrictionEnzyme
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    FluorosulfuricAcid:
+      amount: 1
+    Phosphorus:
+      amount: 1
+  products:
+    GeneRestrictionEnzyme: 3
+
+- type: reaction
+  id: GeneLigase
+  impact: Low
+  reactants:
+    GenePolymerase:
+      amount: 1
+    Silicon:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    GeneLigase: 2
+
+- type: reaction
+  id: GeneNuclease
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    GeneNuclease: 3
+
+# Sites are not in the reagent name: I AA, II CG, III TT, IV GA.
+
+- type: reaction
+  id: RestrictEnzymeI
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Silver:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    RestrictEnzymeI: 3
+
+- type: reaction
+  id: RestrictEnzymeII
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Copper:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    RestrictEnzymeII: 3
+
+- type: reaction
+  id: RestrictEnzymeIII
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Iodine:
+      amount: 1
+    Hydrogen:
+      amount: 1
+  products:
+    RestrictEnzymeIII: 3
+
+- type: reaction
+  id: RestrictEnzymeIV
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Gold:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    RestrictEnzymeIV: 3

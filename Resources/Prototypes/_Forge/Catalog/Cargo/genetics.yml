@@ -1,0 +1,9 @@
+- type: cargoProduct
+  id: CrateGeneticsKit
+  icon:
+    sprite: Objects/Specific/Chemistry/vial.rsi
+    state: vial-1
+  product: CrateGeneticsKit
+  cost: 3000
+  category: cargoproduct-category-name-medical
+  group: market

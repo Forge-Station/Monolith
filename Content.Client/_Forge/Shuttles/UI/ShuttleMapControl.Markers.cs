@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Client._Forge.PlanetExpeditions;
 using Content.Shared._Forge.Shuttles.Components;
+using Robust.Shared.Prototypes;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
 
@@ -10,6 +12,10 @@ public sealed partial class ShuttleMapControl
     /// <summary>Plots the helm's saved markers, including tracked targets and off-screen positions.</summary>
     private void DrawForgeMapMarkers(DrawingHandleScreen handle, Matrix3x2 worldToView)
     {
+        // Every world's orbit zone, the expedition's own highlighted with its site.
+        ForgePlanetZoneDrawer.Draw(handle, EntManager, IoCManager.Resolve<IPrototypeManager>(), _xformSystem, Font,
+            UIScale, worldToView, ViewingMap, new Vector2(PixelWidth, PixelHeight), _shuttleEntity, true);
+
         if (!EntManager.TryGetComponent<ShuttleNavMarkerComponent>(_shuttleEntity, out var markers))
             return;
 

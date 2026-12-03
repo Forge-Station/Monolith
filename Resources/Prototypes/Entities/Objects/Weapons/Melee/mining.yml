@@ -78,6 +78,8 @@
         Brute: 6
       types:
         Structural: 15
+  - type: LeviathanHarvester # Forge — industrial flensing of leviathan carcasses
+    speedModifier: 1.0
 
 - type: entity
   name: diamond tipped mining drill
@@ -102,6 +104,8 @@
       types:
         Structural: 35
   - type: MiningGatheringHard # Frontier
+  - type: LeviathanHarvester # Forge
+    speedModifier: 0.75
 
 
 - type: entity

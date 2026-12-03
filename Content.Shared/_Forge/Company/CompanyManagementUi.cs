@@ -63,6 +63,13 @@ public sealed class CompanyJobData
     public string RewardProto = string.Empty;
     public bool Ours;
     public bool TakenByUs;
+    /// <summary>Shown to the poster: which company took the job.</summary>
+    public string TakerName = string.Empty;
+    public bool TakenByOther;
+    /// <summary>The taker says the job is done and waits for the poster.</summary>
+    public bool Reported;
+    /// <summary>The poster confirmed the job. The taker can now claim the reward at a task board.</summary>
+    public bool Approved;
 }
 
 public static class CompanyJobReward
@@ -135,6 +142,12 @@ public enum CompanyManagementUiAction : byte
     AbandonJob,
     CancelJob,
     SetRecruitingOpen,
+    LeaveCompany,
+    DeclineAlliance,
+    DeclinePeace,
+    ReportJobDone,
+    ApproveJob,
+    RejectJob,
 }
 
 [Serializable, NetSerializable]

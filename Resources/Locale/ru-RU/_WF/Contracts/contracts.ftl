@@ -133,7 +133,7 @@ wf-contract-completed = Контракт «{$title}» выполнен. На в�
         [few] талера
        *[other] талеров
     }{$crew ->
-        .
+        [1] .
        *[other] — ваша доля от общей выплаты экипажу.
     }
 wf-contract-completed-owed = Контракт «{$title}» выполнен. Причитающиеся вам {$pay} {$pay ->

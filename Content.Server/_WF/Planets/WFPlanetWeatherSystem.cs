@@ -53,7 +53,7 @@ public sealed partial class WFPlanetWeatherSystem : EntitySystem
         var worlds = EntityQueryEnumerator<WFPlanetNetworkComponent, WFPlanetWeatherComponent>();
         while (worlds.MoveNext(out var uid, out var network, out var state))
         {
-            if (MetaData(uid).EntityPaused || !_proto.TryIndex(state.Profile, out var profile))
+            if (TerminatingOrDeleted(uid) || MetaData(uid).EntityPaused || !_proto.TryIndex(state.Profile, out var profile))
                 continue;
             if (state.AdminHeld && _timing.CurTime >= state.NextChange)
                 state.AdminHeld = false;
@@ -75,8 +75,10 @@ public sealed partial class WFPlanetWeatherSystem : EntitySystem
                 Fill(state, profile);
             }
             // Weather falls on the surface only; the air above, the orbit and the levels below stay clear.
-            if (!TerminatingOrDeleted(network.GroundMap))
-                Apply(network.GroundMap, state);
+            // Skip publish after rmmap: GroundMap / layers may already be deleted while the network entity lingers.
+            if (TerminatingOrDeleted(network.GroundMap))
+                continue;
+            Apply(network.GroundMap, state);
             PublishNetwork(network, state, profile);
         }
         // Transit maps are created on demand while a ship changes altitude.
@@ -198,7 +200,8 @@ public sealed partial class WFPlanetWeatherSystem : EntitySystem
     public bool TryGetReport(EntityUid uid, out string planet, out string time, out string weather)
     {
         planet = time = weather = string.Empty;
-        if (Transform(uid).MapUid is not { } map)
+        // Deleted/terminating maps (admin rmmap) still sit on the weather network for a tick.
+        if (!TryComp<TransformComponent>(uid, out var xform) || xform.MapUid is not { } map)
             return false;
         if (TryComp<CEZTransitMapComponent>(map, out var transit) && transit.LowerMap is { } lower)
             map = lower;

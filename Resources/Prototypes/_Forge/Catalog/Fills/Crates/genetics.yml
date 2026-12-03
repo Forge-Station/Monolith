@@ -1,0 +1,27 @@
+- type: entity
+  parent: CrateMedical
+  id: CrateGeneticsKit
+  name: ent-CrateGeneticsKit
+  description: ent-CrateGeneticsKit.desc
+  components:
+  - type: EntityStorage
+    capacity: 20
+  - type: StorageFill
+    contents:
+    # Tools. The sampler makes the blood tube itself.
+    - id: GeneSampler
+    - id: GeneSampleRack
+    - id: EmptyPlasmid
+      amount: 2
+    - id: CulturePlate
+      amount: 2
+    # The post, if the room is not already built.
+    - id: GeneticsConsoleComputerCircuitboard
+    - id: DnaModifierScannerMachineCircuitboard
+    - id: GeneticsServerMachineCircuitboard
+    - id: PcrCyclerMachineCircuitboard
+    # Bottles sorted into labeled cardboard.
+    - id: BoxGeneSeeds
+    - id: BoxGeneLinks
+    - id: BoxGeneEnzymes
+    - id: BoxGeneReagents

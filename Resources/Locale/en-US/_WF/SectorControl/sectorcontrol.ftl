@@ -23,6 +23,7 @@ wf-sector-map-legend-clearing = Clearing: no drones yet
 wf-sector-map-clearing-label = Clearing {$time}
 wf-sector-map-legend-disputed = Disputed: timers paused
 wf-sector-map-legend-retaking = Being retaken
+wf-sector-map-legend-leviathan = Leviathan habitat
 wf-sector-map-retake-label = Retaking {$time}
 
 # Sector map hover card for a blip; distance and bearing are from the player, or from the origin when they are not on the map

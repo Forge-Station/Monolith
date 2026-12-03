@@ -1,0 +1,246 @@
+- type: reaction
+  id: GenePrimerPhysical
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Iron:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    GenePrimerPhysical: 2
+
+- type: reaction
+  id: GenePrimerVision
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Mercury:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    GenePrimerVision: 2
+
+- type: reaction
+  id: GenePrimerMetabolism
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Sugar:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    GenePrimerMetabolism: 2
+
+- type: reaction
+  id: GenePrimerNeural
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Lithium:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    GenePrimerNeural: 2
+
+- type: reaction
+  id: GenePrimerAdaptation
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Lithium:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    GenePrimerAdaptation: 2
+
+- type: reaction
+  id: GenePrimerMorphology
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Sulfur:
+      amount: 1
+    Hydrogen:
+      amount: 1
+  products:
+    GenePrimerMorphology: 2
+
+- type: reaction
+  id: NucleotideAA
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Hydrogen:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    NucleotideAA: 2
+
+- type: reaction
+  id: NucleotideCC
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Carbon:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    NucleotideCC: 2
+
+- type: reaction
+  id: NucleotideGG
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Hydrogen:
+      amount: 1
+    Oxygen:
+      amount: 1
+  products:
+    NucleotideGG: 2
+
+- type: reaction
+  id: NucleotideTT
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Hydrogen:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    NucleotideTT: 2
+
+- type: reaction
+  id: NucleotideFF
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Fluorine:
+      amount: 1
+    Hydrogen:
+      amount: 1
+  products:
+    NucleotideFF: 2
+
+- type: reaction
+  id: NucleotideET
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Ethanol:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    NucleotideET: 2
+
+- type: reaction
+  id: NucleotideHE
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Hydrogen:
+      amount: 1
+    Ethanol:
+      amount: 1
+  products:
+    NucleotideHE: 2
+
+- type: reaction
+  id: NucleotideCG
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Carbon:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    NucleotideCG: 2
+
+- type: reaction
+  id: NucleotideAT
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Ammonia:
+      amount: 1
+    Hydrogen:
+      amount: 1
+  products:
+    NucleotideAT: 2
+
+- type: reaction
+  id: NucleotideTA
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Sulfur:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    NucleotideTA: 2
+
+- type: reaction
+  id: NucleotideGA
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Sodium:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    NucleotideGA: 2
+
+- type: reaction
+  id: NucleotideTC
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Phosphorus:
+      amount: 1
+    Chlorine:
+      amount: 1
+  products:
+    NucleotideTC: 2
+
+- type: reaction
+  id: NucleotideBD
+  impact: Low
+  reactants:
+    UnstableMutagen:
+      amount: 1
+    Radium:
+      amount: 1
+    Phosphorus:
+      amount: 1
+  products:
+    NucleotideBD: 2

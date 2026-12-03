@@ -117,10 +117,19 @@ public sealed class PlanetCVars
 
     /// <summary>
     /// Whether expedition consoles offer sites on the sector's worlds, flown to, in place of generated maps jumped
-    /// to. A round with no free site falls back to the maps.
+    /// to. Needs <see cref="PlanetNetworks"/>. When both are on, a round with no free site leaves the board empty
+    /// instead of falling back to FTL map missions.
     /// </summary>
     public static readonly CVarDef<bool> PlanetExpeditions =
         CVarDef.Create("wf.planet_expeditions", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Chance weight for an uncontracted expedition on a world, once that world is ready. Multiplied by the world's
+    /// tier over five, so a far world is more likely than a near one, and the first success is the only one that round.
+    /// Zero arms none.
+    /// </summary>
+    public static readonly CVarDef<float> ExpeditionWildChance =
+        CVarDef.Create("wf.planet_expedition_wild_chance", 0.35f, CVar.SERVERONLY);
 
     /// <summary>
     /// Whether planet terrain nobody is near is unloaded. Off, upstream's unloader is all there is, and it lets go of

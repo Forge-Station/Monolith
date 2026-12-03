@@ -42,6 +42,8 @@ public sealed class CompanyRelationData
     public int TheirRansomAmount;
     public bool WeOfferAlliance;
     public bool TheyOfferAlliance;
+    /// <summary>Seconds until peace talks open after a war declaration. 0 when talks are open.</summary>
+    public int PeaceLockSeconds;
 }
 
 [Serializable, NetSerializable]

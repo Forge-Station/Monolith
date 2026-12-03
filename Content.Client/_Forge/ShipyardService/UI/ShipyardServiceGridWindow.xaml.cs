@@ -38,6 +38,16 @@ public sealed partial class ShipyardServiceGridWindow : FancyWindow
             GridMap.ShowPlastitanium = PlastitaniumCheck.Pressed;
             RefreshSelection();
         };
+        VoidPlatingCheck.OnToggled += _ =>
+        {
+            GridMap.ShowVoidPlating = VoidPlatingCheck.Pressed;
+            RefreshSelection();
+        };
+        VoidEmpCheck.OnToggled += _ =>
+        {
+            GridMap.ShowVoidEmp = VoidEmpCheck.Pressed;
+            RefreshSelection();
+        };
         PartsCheck.OnToggled += _ =>
         {
             GridMap.ShowParts = PartsCheck.Pressed;

@@ -412,6 +412,10 @@ namespace Content.Server.Database
         Task<List<CompanyPeaceTermRecord>> GetCompanyPeaceTerms(CancellationToken cancel = default);
         Task UpsertCompanyPeaceTerm(string companyId, string otherId, bool freeOffer, int ransomPercent);
         Task DeleteCompanyPeaceTerms(string companyA, string companyB);
+        Task EnsureCompanyWarTable();
+        Task<List<CompanyWarStartRecord>> GetCompanyWarStarts(CancellationToken cancel = default);
+        Task UpsertCompanyWarStart(string companyA, string companyB, long startedUnix);
+        Task DeleteCompanyWarStart(string companyA, string companyB);
         Task EnsureCompanyAllianceTable();
         Task<List<CompanyAllianceOfferRecord>> GetCompanyAllianceOffers(CancellationToken cancel = default);
         Task AddCompanyAllianceOffer(string companyId, string otherId);
@@ -1450,6 +1454,30 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.DeleteCompanyPeaceTerms(companyA, companyB));
+        }
+
+        public Task EnsureCompanyWarTable()
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.EnsureCompanyWarTable());
+        }
+
+        public Task<List<CompanyWarStartRecord>> GetCompanyWarStarts(CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetCompanyWarStarts(cancel));
+        }
+
+        public Task UpsertCompanyWarStart(string companyA, string companyB, long startedUnix)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.UpsertCompanyWarStart(companyA, companyB, startedUnix));
+        }
+
+        public Task DeleteCompanyWarStart(string companyA, string companyB)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.DeleteCompanyWarStart(companyA, companyB));
         }
 
         public Task EnsureCompanyAllianceTable()

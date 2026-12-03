@@ -14,13 +14,18 @@ public sealed partial class CompanyManager
     private readonly List<CompanyJobRecord> _jobs = new();
     private readonly SemaphoreSlim _jobGate = new(1, 1);
 
+    private const int JobWorking = 0;
+    private const int JobReported = 1;
+    private const int JobApproved = 2;
+
     public IReadOnlyList<CompanyJobData> VisibleJobs(string companyId)
     {
         var list = new List<CompanyJobData>();
         foreach (var job in _jobs)
         {
             var takenByUs = job.TakerId == companyId;
-            if (job.TakerId != null && !takenByUs)
+            // The poster keeps seeing its job after someone else takes it.
+            if (job.TakerId != null && !takenByUs && job.PosterId != companyId)
                 continue;
 
             list.Add(ToData(job, companyId));
@@ -120,6 +125,7 @@ public sealed partial class CompanyManager
                 return "company-job-busy";
 
             job.TakerId = company.Id;
+            job.Status = JobWorking;
             await _db.UpsertCompanyJob(job);
             await AddLog(company, CompanyLogType.ContractPosted, $"Accepted job {job.Id} from {job.PosterId}", actor);
             return null;
@@ -140,6 +146,7 @@ public sealed partial class CompanyManager
                 return "company-job-gone";
 
             job.TakerId = null;
+            job.Status = JobWorking;
             await _db.UpsertCompanyJob(job);
             await AddLog(company, CompanyLogType.ContractPosted, $"Abandoned job {job.Id}", actor);
             return null;
@@ -184,8 +191,82 @@ public sealed partial class CompanyManager
         }
     }
 
+    /// <summary>The taker says the job is done. The poster has to confirm it.</summary>
+    public async Task<string?> TryReportJob(ProtoId<CompanyPrototype> company, NetUserId actor)
+    {
+        await _jobGate.WaitAsync();
+        try
+        {
+            var job = _jobs.FirstOrDefault(other => other.TakerId == company.Id);
+            if (job == null)
+                return "company-job-gone";
+            if (job.Status != JobWorking)
+                return "company-job-already-reported";
+
+            job.Status = JobReported;
+            await _db.UpsertCompanyJob(job);
+            await AddLog(company, CompanyLogType.ContractPosted, $"Reported job {job.Id} as done", actor);
+            return null;
+        }
+        finally
+        {
+            _jobGate.Release();
+        }
+    }
+
+    /// <summary>Returns the taker so the caller can tell it.</summary>
+    public async Task<(string? Error, string? TakerId)> TryApproveJob(ProtoId<CompanyPrototype> company, string? jobId, NetUserId actor)
+    {
+        if (string.IsNullOrWhiteSpace(jobId))
+            return ("company-job-gone", null);
+
+        await _jobGate.WaitAsync();
+        try
+        {
+            var job = FindJob(jobId);
+            if (job == null || job.PosterId != company.Id || job.TakerId == null)
+                return ("company-job-gone", null);
+            if (job.Status != JobReported)
+                return ("company-job-not-reported", null);
+
+            job.Status = JobApproved;
+            await _db.UpsertCompanyJob(job);
+            await AddLog(company, CompanyLogType.ContractPosted, $"Confirmed job {job.Id} for {job.TakerId}", actor);
+            return (null, job.TakerId);
+        }
+        finally
+        {
+            _jobGate.Release();
+        }
+    }
+
+    public async Task<(string? Error, string? TakerId)> TryRejectJob(ProtoId<CompanyPrototype> company, string? jobId, NetUserId actor)
+    {
+        if (string.IsNullOrWhiteSpace(jobId))
+            return ("company-job-gone", null);
+
+        await _jobGate.WaitAsync();
+        try
+        {
+            var job = FindJob(jobId);
+            if (job == null || job.PosterId != company.Id || job.TakerId == null)
+                return ("company-job-gone", null);
+            if (job.Status != JobReported)
+                return ("company-job-not-reported", null);
+
+            job.Status = JobWorking;
+            await _db.UpsertCompanyJob(job);
+            await AddLog(company, CompanyLogType.ContractPosted, $"Rejected the report for job {job.Id}", actor);
+            return (null, job.TakerId);
+        }
+        finally
+        {
+            _jobGate.Release();
+        }
+    }
+
     /// <summary>
-    /// Removes the job this company has taken. The caller pays the reward.
+    /// Removes the job this company has taken, if the poster confirmed it. The caller pays the reward.
     /// </summary>
     public async Task<CompanyJobRecord?> TryFinishJob(ProtoId<CompanyPrototype> company, NetUserId actor)
     {
@@ -193,7 +274,7 @@ public sealed partial class CompanyManager
         try
         {
             var job = _jobs.FirstOrDefault(other => other.TakerId == company.Id);
-            if (job == null)
+            if (job == null || job.Status != JobApproved)
                 return null;
 
             _jobs.Remove(job);
@@ -212,6 +293,20 @@ public sealed partial class CompanyManager
         await _db.EnsureCompanyJobTable();
         _jobs.Clear();
         _jobs.AddRange(await _db.GetCompanyJobs());
+    }
+
+    /// <summary>The taken job of this company, if any, and whether it is reported / confirmed.</summary>
+    public bool TryGetTakenJob(ProtoId<CompanyPrototype> company, out bool reported, out bool approved)
+    {
+        reported = false;
+        approved = false;
+        var job = _jobs.FirstOrDefault(other => other.TakerId == company.Id);
+        if (job == null)
+            return false;
+
+        reported = job.Status == JobReported;
+        approved = job.Status == JobApproved;
+        return true;
     }
 
     private CompanyJobRecord? FindJob(string jobId)
@@ -246,6 +341,10 @@ public sealed partial class CompanyManager
     private CompanyJobData ToData(CompanyJobRecord job, string companyId)
     {
         var name = _proto.TryIndex<CompanyPrototype>(job.PosterId, out var proto) ? proto.Name : job.PosterId;
+        var takerName = string.Empty;
+        if (job.TakerId != null)
+            takerName = _proto.TryIndex<CompanyPrototype>(job.TakerId, out var taker) ? taker.Name : job.TakerId;
+
         return new CompanyJobData
         {
             Id = job.Id,
@@ -257,6 +356,10 @@ public sealed partial class CompanyManager
             RewardProto = job.RewardProto,
             Ours = job.PosterId == companyId,
             TakenByUs = job.TakerId == companyId,
+            TakerName = takerName,
+            TakenByOther = job.TakerId != null && job.TakerId != companyId,
+            Reported = job.Status == JobReported,
+            Approved = job.Status == JobApproved,
         };
     }
 }

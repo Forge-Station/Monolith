@@ -44,10 +44,13 @@ public abstract partial class SharedEmpSystem : EntitySystem
     /// <param name="user">The player that caused the effect. Used for predicted audio.</param>
     public void EmpPulse(MapCoordinates mapCoordinates, float range, float energyConsumption, TimeSpan duration, EntityUid? user = null)
     {
+        /// Forge-Change-Start: EMP-absorbing walls can drain pulse energy before effects apply.
+        var energy = PrepareEmpPulseEnergy(mapCoordinates, range, energyConsumption);
         foreach (var uid in _lookup.GetEntitiesInRange(mapCoordinates, range))
         {
-            TryEmpEffects(uid, energyConsumption, duration, user);
+            TryEmpEffects(uid, energy, duration, user, mapCoordinates);
         }
+        /// Forge-Change-End
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (_net.IsServer)
         /// Forge-Change-Start
@@ -72,12 +75,16 @@ public abstract partial class SharedEmpSystem : EntitySystem
     /// <param name="user">The player that caused the effect. Used for predicted audio.</param>
     public void EmpPulse(EntityCoordinates coordinates, float range, float energyConsumption, TimeSpan duration, EntityUid? user = null)
     {
+        var mapCoordinates = _transform.ToMapCoordinates(coordinates);
+        /// Forge-Change-Start: EMP-absorbing walls can drain pulse energy before effects apply.
+        var energy = PrepareEmpPulseEnergy(mapCoordinates, range, energyConsumption);
         _entSet.Clear();
         _lookup.GetEntitiesInRange(coordinates, range, _entSet);
         foreach (var uid in _entSet)
         {
-            TryEmpEffects(uid, energyConsumption, duration, user);
+            TryEmpEffects(uid, energy, duration, user, mapCoordinates);
         }
+        /// Forge-Change-End
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (_net.IsServer)
         /// Forge-Change-Start
@@ -91,6 +98,15 @@ public abstract partial class SharedEmpSystem : EntitySystem
         _audio.PlayPredicted(EmpSound, coordinates, user);
     }
 
+    /// Forge-Change-Start
+    private float PrepareEmpPulseEnergy(MapCoordinates epicenter, float range, float energyConsumption)
+    {
+        var prepare = new BeforeEmpPulseEvent(epicenter, range, energyConsumption);
+        RaiseLocalEvent(ref prepare);
+        return Math.Max(0f, prepare.EnergyConsumption);
+    }
+    /// Forge-Change-End
+
     /// <summary>
     /// Attempts to apply the effects of an EMP pulse onto an entity by first raising an <see cref="EmpAttemptEvent"/>, followed by raising a <see cref="EmpPulseEvent"/> on it.
     /// </summary>
@@ -101,10 +117,24 @@ public abstract partial class SharedEmpSystem : EntitySystem
     /// <returns>If the entity was affected by the EMP.</returns>
     public bool TryEmpEffects(EntityUid uid, float energyConsumption, TimeSpan duration, EntityUid? user = null)
     {
+        return TryEmpEffects(uid, energyConsumption, duration, user, null);
+    }
+
+    /// Forge-Change-Start
+    public bool TryEmpEffects(EntityUid uid, float energyConsumption, TimeSpan duration, EntityUid? user, MapCoordinates? epicenter)
+    {
         // WOLFGATE(ArmorSpecialization) START: an EMP-hardened suit shields its wearer and what they carry.
         if (_wfSpecs.ShieldsFromEmp(uid))
             return false;
         // WOLFGATE END
+
+        if (epicenter != null)
+        {
+            var protect = new EmpProtectionCheckEvent(uid, epicenter, energyConsumption);
+            RaiseLocalEvent(ref protect);
+            if (protect.Cancelled)
+                return false;
+        }
 
         var attemptEv = new EmpAttemptEvent();
         RaiseLocalEvent(uid, ref attemptEv);
@@ -113,6 +143,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
 
         return DoEmpEffects(uid, energyConsumption, duration, user);
     }
+    /// Forge-Change-End
 
     /// <summary>
     /// Applies the effects of an EMP pulse onto an entity by raising a <see cref="EmpPulseEvent"/> on it.
@@ -178,6 +209,20 @@ public abstract partial class SharedEmpSystem : EntitySystem
 /// </summary>
 [ByRefEvent]
 public record struct EmpAttemptEvent(bool Cancelled);
+
+/// Forge-Change-Start: EMP lattice walls can drain pulse energy and shield entities behind them.
+/// <summary>
+/// Broadcast before EMP effects are applied. Handlers may reduce <see cref="EnergyConsumption"/>.
+/// </summary>
+[ByRefEvent]
+public record struct BeforeEmpPulseEvent(MapCoordinates Epicenter, float Range, float EnergyConsumption);
+
+/// <summary>
+/// Broadcast before <see cref="EmpAttemptEvent"/> when pulse epicenter is known. Cancel to skip EMP on the target.
+/// </summary>
+[ByRefEvent]
+public record struct EmpProtectionCheckEvent(EntityUid Target, MapCoordinates? Epicenter, float EnergyConsumption, bool Cancelled = false);
+/// Forge-Change-End
 
 /// <summary>
 /// Raised on an entity when it gets hit by an EMP Pulse.

@@ -21,25 +21,10 @@ public sealed class GeneticsConsoleBoundUserInterface : BoundUserInterface
         _window = this.CreateWindow<GeneticsConsoleWindow>();
         _window.Title = Loc.GetString("genetics-console-title");
 
-        _window.IrradiateButton.OnPressed += _ =>
-            SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Irradiate));
-        _window.ActivateButton.OnPressed += _ => SendSelected(GeneticsConsoleAction.Activate);
-        _window.DeactivateButton.OnPressed += _ => SendSelected(GeneticsConsoleAction.Deactivate);
-        _window.IsolateButton.OnPressed += _ => SendSelected(GeneticsConsoleAction.Isolate);
-        _window.CleanButton.OnPressed += _ => SendSelected(GeneticsConsoleAction.Clean);
         _window.EjectButton.OnPressed += _ =>
             SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Eject));
-        _window.OnPulseBlock += index =>
-        {
-            if (_window.SelectedGeneId is not { } geneId)
-                return;
-
-            SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.PulseBlock, geneId, index));
-        };
-        _window.OnPrintJournal += (geneId, activate) =>
-            SendMessage(new GeneticsConsoleActionMessage(
-                activate ? GeneticsConsoleAction.Isolate : GeneticsConsoleAction.Clean,
-                geneId));
+        _window.OnDeactivate += geneId =>
+            SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Deactivate, geneId));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -48,13 +33,5 @@ public sealed class GeneticsConsoleBoundUserInterface : BoundUserInterface
 
         if (state is GeneticsConsoleBoundUserInterfaceState cast)
             _window?.Populate(cast);
-    }
-
-    private void SendSelected(GeneticsConsoleAction action)
-    {
-        if (_window?.SelectedGeneId is not { } geneId)
-            return;
-
-        SendMessage(new GeneticsConsoleActionMessage(action, geneId));
     }
 }

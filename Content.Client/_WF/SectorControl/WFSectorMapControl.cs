@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Numerics;
+using Content.Client._Forge.Leviathans;
 using Content.Client._WF.Encounters;
 using Content.Shared._WF.Encounters;
 using Content.Shared._WF.SectorControl;
@@ -19,7 +20,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._WF.SectorControl;
 
-    /// <summary>The sector from above, zoomable out to 60 km either side of centre: the cell grid, territory, the grids and encounters a shuttle console's MAP tab lists as blips, and the player's own ship.</summary>
+    /// <summary>The sector from above, zoomable out past the 60 km claimable disc so deep-space leviathan habitats stay visible.</summary>
 public sealed partial class WFSectorMapControl : Control
 {
     [Dependency] private IEntityManager _entManager = default!;
@@ -30,8 +31,8 @@ public sealed partial class WFSectorMapControl : Control
     /// <summary>The narrowest half-width the view zooms in to, in metres.</summary>
     public const float MinRange = 1500f;
 
-    /// <summary>The widest half-width the view zooms out to, in metres.</summary>
-    public const float MaxRange = 60000f;
+    /// <summary>The widest half-width the view zooms out to, in metres (covers 60–120 km deep-space spawns).</summary>
+    public const float MaxRange = 120000f;
 
     /// <summary>The space left around the grids and territory when the view is fitted to them.</summary>
     public const float FitMargin = 3000f;
@@ -684,11 +685,13 @@ public sealed partial class WFSectorMapControl : Control
         _overlay.DrawRetakes(handle, system, view, worldToView, _font, UIScale, bounds);
         _overlay.DrawClearing(handle, system, view, worldToView, _font, UIScale, bounds);
         _overlay.DrawDisputes(handle, system, view, worldToView);
+        var habitats = _entManager.System<LeviathanHabitatClientSystem>();
+        _overlay.DrawLeviathanHabitats(handle, system, habitats, view.Map, worldToView, _font, UIScale, bounds);
         _overlay.DrawCallsigns(handle, view.CellLabels, view.CellSize, worldToView, _font, UIScale, scale, bounds);
         DrawBlips(handle, view, worldToView, bounds);
         DrawOwnShip(handle, view.Map, worldToView);
         // The legend goes over the grids, so a label never runs across it.
-        _overlay.DrawLegend(handle, system, _font, UIScale);
+        _overlay.DrawLegend(handle, system, _font, UIScale, habitats);
         DrawReadout(handle, bounds);
     }
 

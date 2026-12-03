@@ -25,6 +25,24 @@ public sealed partial class ShipyardServiceConsoleComponent : Component
     public int PlastitaniumCost = 20000;
 
     [DataField]
+    public int VoidPlatingCost = 35000;
+
+    /// <summary>
+    /// Sheets of void plating consumed per wall upgraded to void plating.
+    /// </summary>
+    [DataField]
+    public int VoidPlatingSheetsPerWall = 1;
+
+    [DataField]
+    public int VoidEmpLatticeCost = 45000;
+
+    /// <summary>
+    /// Ion organs consumed per wall upgraded to EMP lattice.
+    /// </summary>
+    [DataField]
+    public int VoidEmpOrgansPerWall = 1;
+
+    [DataField]
     public TimeSpan RepairCooldown = TimeSpan.FromMinutes(15);
 
     /// <summary>
@@ -69,6 +87,26 @@ public sealed partial class ShipyardServiceConsoleComponent : Component
         ["ShuttleWindowDiagonal"] = "PlastitaniumWindowDiagonal",
         ["ReinforcedWindow"] = "PlastitaniumWindow",
         ["ReinforcedWindowDiagonal"] = "PlastitaniumWindowDiagonal"
+    };
+
+    /// <summary>
+    /// Plastitanium walls upgraded to leviathan void plating (requires SheetVoidPlating on the shuttle).
+    /// </summary>
+    [DataField]
+    public Dictionary<EntProtoId, EntProtoId> VoidPlatingUpgrades = new()
+    {
+        ["WallPlastitanium"] = "WallVoidPlating",
+        ["WallPlastitaniumDiagonal"] = "WallVoidPlatingDiagonal"
+    };
+
+    /// <summary>
+    /// Void plating upgraded to EMP-absorbing lattice (requires IonOrgan on the shuttle).
+    /// </summary>
+    [DataField]
+    public Dictionary<EntProtoId, EntProtoId> VoidEmpLatticeUpgrades = new()
+    {
+        ["WallVoidPlating"] = "WallVoidEmpLattice",
+        ["WallVoidPlatingDiagonal"] = "WallVoidEmpLatticeDiagonal"
     };
 
     [ViewVariables]

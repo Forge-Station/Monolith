@@ -386,3 +386,108 @@
       Lithium: 15
       Plastitanium: 30
       Iridite: 5
+
+# --- Leviathan T5 boards (organ-gated) ---
+
+- type: entity
+  id: ForgeShipWeaponCircuitboardT5
+  parent: BaseMachineCircuitboard
+  abstract: true
+  components:
+  - type: Sprite
+    state: security
+  - type: ShipWeaponBoard
+    fabricationTime: 420
+    requiredPartRating: 4
+  - type: MachineBoard
+    flatpackable: false
+    requirements:
+      Capacitor: 8
+      Manipulator: 8
+      MatterBin: 6
+    stackRequirements:
+      Steel: 90
+      Glass: 50
+      Plasteel: 60
+      Gold: 50
+      Plasma: 40
+      Uranium: 30
+      Bluespace: 10
+      Silver: 40
+      Copper: 100
+      Lithium: 20
+      Plastitanium: 50
+      Iridite: 12
+  - type: Tag
+    tags:
+    - BlacklistMachineFrame
+
+- type: entity
+  id: WeaponTurretForgeStarfireCircuitboard
+  parent: ForgeShipWeaponCircuitboardT5
+  name: V-90 Starfire lance machine board
+  description: A T5 naval board. Requires a void-drake starfire gland to print.
+  components:
+  - type: MachineBoard
+    prototype: WeaponTurretForgeStarfirePortable
+    stackRequirements:
+      Steel: 90
+      Glass: 50
+      Plasteel: 60
+      Gold: 50
+      Plasma: 40
+      Uranium: 30
+      Bluespace: 10
+      Silver: 40
+      Copper: 100
+      Lithium: 20
+      Plastitanium: 50
+      Iridite: 12
+      StarfireGland: 1
+
+- type: entity
+  id: WeaponTurretForgeVoidMawCircuitboard
+  parent: ForgeShipWeaponCircuitboardT5
+  name: V-W Void Maw driver machine board
+  description: A T5 naval board. Requires a void-worm warp core to print.
+  components:
+  - type: MachineBoard
+    prototype: WeaponTurretForgeVoidMawPortable
+    stackRequirements:
+      Steel: 90
+      Glass: 50
+      Plasteel: 60
+      Gold: 50
+      Plasma: 40
+      Uranium: 30
+      Bluespace: 10
+      Silver: 40
+      Copper: 100
+      Lithium: 20
+      Plastitanium: 50
+      Iridite: 12
+      WarpCore: 1
+
+- type: entity
+  id: WeaponTurretForgeIonHarpoonCircuitboard
+  parent: ForgeShipWeaponCircuitboardT5
+  name: V-M Ion Harpoon battery machine board
+  description: A T5 naval board. Requires a void-medusa ion organ to print.
+  components:
+  - type: MachineBoard
+    prototype: WeaponTurretForgeIonHarpoonPortable
+    stackRequirements:
+      Steel: 90
+      Glass: 50
+      Plasteel: 60
+      Gold: 50
+      Plasma: 40
+      Uranium: 30
+      Bluespace: 10
+      Silver: 40
+      Copper: 100
+      Lithium: 20
+      Plastitanium: 50
+      Iridite: 12
+      IonOrgan: 1
+

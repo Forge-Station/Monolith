@@ -1,4 +1,6 @@
+using Content.Client._Forge.Loadouts; // Forge-Change: the Forge loadout screen replaces the Wolfgate one
 using Content.Client._WF.Loadouts;
+using Content.Shared.Roles;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -8,7 +10,7 @@ namespace Content.Client._WF.RoundSetup;
 
 public sealed partial class WFRoundSetupWindow
 {
-    private WolfgateLoadoutWindow? _jobLoadout;
+    private ForgeJobLoadoutWindow? _jobLoadout;
 
     /// <summary>Offers the normal saved job loadout even for professions hidden from legacy job preferences.</summary>
     private void BuildJobLoadout(WFRoundSetupLobby lobby, WFRoundSetupMember member)
@@ -43,35 +45,22 @@ public sealed partial class WFRoundSetupWindow
         var slot = _preferences.Preferences.SelectedCharacterIndex;
         var loadout = profile.GetLoadoutOrDefault(prototype.ID, session, profile.Species, _entities, _prototypes).Clone();
         var collection = IoCManager.Instance!;
-        var editor = new WolfgateLoadoutWindow(profile, loadout, prototype, session, collection)
+        var editor = new ForgeJobLoadoutWindow(profile, loadout, _prototypes.Index<JobPrototype>(member.Job!), session, collection)
         {
             Title = Text("job-loadout-title", ("job", JobName(member.Job))),
         };
         _jobLoadout = editor;
-        var changed = false;
-        editor.OnNameChanged += name => { loadout.EntityName = name; changed = true; };
-        editor.OnLoadoutPressed += (group, item) =>
-        {
-            changed |= loadout.AddLoadout(group, item, _prototypes);
-            editor.RefreshLoadouts(loadout, session, collection);
-        };
-        editor.OnLoadoutUnpressed += (group, item) =>
-        {
-            changed |= loadout.RemoveLoadout(group, item, _prototypes);
-            editor.RefreshLoadouts(loadout, session, collection);
-        };
         editor.OnClose += () =>
         {
             OnClose -= editor.Close;
             _jobLoadout = null;
             Visible = true;
-            if (!changed || _preferences.Preferences?.Characters.TryGetValue(slot, out var current) != true || current is not HumanoidCharacterProfile latest)
+            if (!editor.Changed || _preferences.Preferences?.Characters.TryGetValue(slot, out var current) != true || current is not HumanoidCharacterProfile latest)
                 return;
             _preferences.UpdateCharacter(latest.WithLoadout(loadout), slot);
             SetReady(lobby.Id, false);
         };
         OnClose += editor.Close;
-        editor.RefreshLoadouts(loadout, session, collection);
         Visible = false;
         editor.OpenCentered();
     }

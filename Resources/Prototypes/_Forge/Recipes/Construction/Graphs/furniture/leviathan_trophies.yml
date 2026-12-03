@@ -1,0 +1,44 @@
+- type: constructionGraph
+  id: ForgeLeviathanTrophyDrake
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: StarfireGland
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidDrake
+
+- type: constructionGraph
+  id: ForgeLeviathanTrophyWorm
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: WarpCore
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidWorm
+
+- type: constructionGraph
+  id: ForgeLeviathanTrophyMedusa
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: IonOrgan
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidMedusa

@@ -1,5 +1,8 @@
 #region OMG PLS SOMEBODY SORTING THAT SHIT
 - type: Tag
+  id: GeneSampleVial
+
+- type: Tag
   id: CartridgeVector22
 
 - type: Tag

@@ -21,7 +21,7 @@ public sealed record WFPlanetExpeditionOffer(EntityUid Ground, int SiteIndex);
 public sealed class WFPlanetExpeditionActive
 {
     public EntityUid Ground;
-    public int SiteIndex;
+    public int SiteIndex = -1;
     public SalvageMissionParams Params = default!;
     public SalvageMission Mission = default!;
 
@@ -41,4 +41,32 @@ public sealed class WFPlanetExpeditionActive
     public bool WarnedTravel;
     public bool WarnedMinutes;
     public bool WarnedSeconds;
+
+    /// <summary>Extra hostiles and structures on the outermost worlds. One everywhere else.</summary>
+    public float Scale = 1f;
+
+    /// <summary>True until the spawned world's POI network is ready and the site is armed.</summary>
+    public bool PendingArm;
+
+    /// <summary>Sector body spawned for this claim; deleted when the mission ends.</summary>
+    public EntityUid Body;
+
+    /// <summary>Planet network spawned for this claim; deleted when the mission ends.</summary>
+    public EntityUid Network;
+
+    // Forge-Change-Start
+    /// <summary>
+    /// True when <see cref="Body"/> and <see cref="Network"/> were spawned for this claim. A sector world the claim
+    /// only borrowed outlives the mission.
+    /// </summary>
+    public bool OwnsWorld;
+    // Forge-Change-End
+}
+
+/// <summary>
+/// On a faction crew's station. Its expedition console draws the far worlds; a station without this draws the near ones.
+/// </summary>
+[RegisterComponent, UnsavedComponent]
+public sealed partial class WFExpeditionFactionBoardComponent : Component
+{
 }

@@ -21,14 +21,14 @@ below are for an intact Lattice and slide inward where anchors fall.
 
 | Band | About | Drone zone | Drift | Threats | Reward |
 |---|---|---|---|---|---|
-| Unison | 0-18 km | none | fades | none | baseline |
-| Detune | 18-24 km | 1 | slow | comm static, rare whispers, phantom radar blips | more ore, more metallic rocks |
-| Dissonance | 24-31 km | 2 | moderate | false hails, ghost contacts, footsteps, glimpses, screen warping | rich ore, rare exotic matter |
-| Feedback | 31-40 km | 3 | fast | hallucinated Remade, nav drift | exotic matter deposits |
-| the Coda | 40 km+ | 4 | exponential | small animals aboard turn Remade (low chance), Monolith hulks | the best salvage, dense exotic matter |
+| Unison | 0-36 km | none | fades | none | baseline |
+| Detune | 36-48 km | 1 | slow | comm static, rare whispers, phantom radar blips | more ore, more metallic rocks |
+| Dissonance | 48-62 km | 2 | moderate | false hails, ghost contacts, footsteps, glimpses, screen warping | rich ore, rare exotic matter |
+| Feedback | 62-80 km | 3 | fast | hallucinated Remade, nav drift | exotic matter deposits |
+| the Coda | 80 km+ | 4 | exponential | small animals aboard turn Remade (low chance), Monolith hulks | the best salvage, dense exotic matter |
 
-- **Edges follow the drone rings.** The default worldgen (`MonoDefault`) is nearly empty inside 18 km apart from the
-  9 km asteroid ring, Cluster A and the Wilds, and its Very Far biomes start drones at 18, 24, 31 and 40 km with no
+- **Edges follow the drone rings.** The default worldgen (`MonoDefault`) is nearly empty inside 36 km apart from the
+  18 km asteroid ring, Cluster A and the Wilds, and its Very Far biomes start drones at 36, 48, 62 and 80 km with no
   outer edge. The bands take the map's drone ring radii as their edges, so the Coda is the existing Very Far T2 Far
   biome and needs no new worldgen. The Wilds hold drones inside Moored space; lore can make them a dead anchor's site.
 - **Garbling:** the Coda's name is never shown cleanly (`the D#e$p`, `#h$ D%%@`, then noise), and popups, radar labels,
@@ -36,7 +36,7 @@ below are for an intact Lattice and slide inward where anchors fall.
   marks, which the game fonts may not draw.
 - **Crossing a band** shows a popup and a chip: leaving anchored space, restricted unsafe space, and the yield bonus.
 - **Radar:** the drone rings are relabelled as bands, and the shuttle console shows Lattice stability.
-- **Monolith ships** (the hulk, the guarded hulk and the adrift freighter) spawn in the Coda only, 41-47 km from the
+- **Monolith ships** (the hulk, the guarded hulk and the adrift freighter) spawn in the Coda only, 82-94 km from the
   centre (`latticeBand` on the encounter), and the coordinates in the Scion hint whispers garble.
 
 ## Drift

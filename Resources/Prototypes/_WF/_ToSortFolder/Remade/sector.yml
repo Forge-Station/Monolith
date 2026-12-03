@@ -133,8 +133,8 @@
   hidden: true
   duration: 5400
   # In the Deep only, measured from the sector's centre.
-  minDistance: 41000
-  maxDistance: 47000
+  minDistance: 82000
+  maxDistance: 94000
   latticeBand: 4
   stationClearance: 3000
   ships:
@@ -162,8 +162,8 @@
   hidden: true
   duration: 5400
   # In the Deep only, measured from the sector's centre.
-  minDistance: 41000
-  maxDistance: 47000
+  minDistance: 82000
+  maxDistance: 94000
   latticeBand: 4
   stationClearance: 3000
   ships:
@@ -221,8 +221,8 @@
   cooldown: 5400
   duration: 3600
   # In the Deep only, measured from the sector's centre.
-  minDistance: 41000
-  maxDistance: 47000
+  minDistance: 82000
+  maxDistance: 94000
   latticeBand: 4
   stationClearance: 3000
   manifests: [ WFManifestGeneral, WFManifestMedical, WFManifestSalvage ]

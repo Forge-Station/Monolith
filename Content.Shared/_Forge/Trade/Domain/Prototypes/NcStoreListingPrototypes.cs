@@ -205,7 +205,8 @@ public enum NcContractOfferType : byte
     Hunt = 2,
     GhostRole = 3,
     ArtifactStudy = 4,
-    DroneHunt = 5
+    DroneHunt = 5,
+    LeviathanHunt = 6
 }
 
 /// <summary>

@@ -3308,7 +3308,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             await using var cmd = conn.CreateCommand();
             cmd.CommandText = """
-                SELECT job_id, poster_id, taker_id, description, reward_kind, reward_amount, reward_proto
+                SELECT job_id, poster_id, taker_id, description, reward_kind, reward_amount, reward_proto, status
                 FROM company_jobs
                 """;
 
@@ -3325,6 +3325,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                     RewardKind = reader.IsDBNull(4) ? 0 : Convert.ToInt32(reader.GetValue(4)),
                     RewardAmount = reader.IsDBNull(5) ? 0 : Convert.ToInt32(reader.GetValue(5)),
                     RewardProto = reader.IsDBNull(6) ? string.Empty : reader.GetString(6),
+                    Status = reader.IsDBNull(7) ? 0 : Convert.ToInt32(reader.GetValue(7)),
                 });
             }
 
@@ -3343,10 +3344,11 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             await using var cmd = conn.CreateCommand();
             cmd.CommandText = """
                 INSERT INTO company_jobs
-                    (job_id, poster_id, taker_id, description, reward_kind, reward_amount, reward_proto)
-                VALUES (@id, @poster, @taker, @description, @kind, @amount, @proto)
+                    (job_id, poster_id, taker_id, description, reward_kind, reward_amount, reward_proto, status)
+                VALUES (@id, @poster, @taker, @description, @kind, @amount, @proto, @status)
                 ON CONFLICT (job_id) DO UPDATE SET
                     taker_id = EXCLUDED.taker_id,
+                    status = EXCLUDED.status,
                     description = EXCLUDED.description,
                     reward_kind = EXCLUDED.reward_kind,
                     reward_amount = EXCLUDED.reward_amount,
@@ -3359,6 +3361,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             AddParam(cmd, "@kind", job.RewardKind);
             AddParam(cmd, "@amount", job.RewardAmount);
             AddParam(cmd, "@proto", job.RewardProto ?? string.Empty);
+            AddParam(cmd, "@status", job.Status);
             await cmd.ExecuteNonQueryAsync();
         }
 
@@ -3387,7 +3390,105 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                     description TEXT NOT NULL,
                     reward_kind INTEGER NOT NULL,
                     reward_amount INTEGER NOT NULL,
-                    reward_proto TEXT NOT NULL DEFAULT ''
+                    reward_proto TEXT NOT NULL DEFAULT '',
+                    status INTEGER NOT NULL DEFAULT 0
+                )
+                """);
+            if (_jobStatusColumnReady || await HasColumn(db, "company_jobs", "status"))
+            {
+                _jobStatusColumnReady = true;
+                return;
+            }
+
+            await db.DbContext.Database.ExecuteSqlRawAsync(
+                "ALTER TABLE company_jobs ADD COLUMN status INTEGER NOT NULL DEFAULT 0");
+            _jobStatusColumnReady = true;
+        }
+
+        private static bool _jobStatusColumnReady;
+
+        public async Task EnsureCompanyWarTable()
+        {
+            await using var db = await GetDb();
+            await EnsureWarTable(db);
+        }
+
+        public async Task<List<CompanyWarStartRecord>> GetCompanyWarStarts(CancellationToken cancel = default)
+        {
+            await using var db = await GetDb(cancel);
+            await EnsureWarTable(db);
+
+            var conn = db.DbContext.Database.GetDbConnection();
+            if (conn.State != ConnectionState.Open)
+                await conn.OpenAsync(cancel);
+
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT company_a, company_b, started_unix FROM company_war_starts";
+
+            var result = new List<CompanyWarStartRecord>();
+            await using var reader = await cmd.ExecuteReaderAsync(cancel);
+            while (await reader.ReadAsync(cancel))
+            {
+                result.Add(new CompanyWarStartRecord
+                {
+                    CompanyA = reader.GetString(0),
+                    CompanyB = reader.GetString(1),
+                    StartedUnix = Convert.ToInt64(reader.GetValue(2)),
+                });
+            }
+
+            return result;
+        }
+
+        public async Task UpsertCompanyWarStart(string companyA, string companyB, long startedUnix)
+        {
+            await using var db = await GetDb();
+            await EnsureWarTable(db);
+
+            var conn = db.DbContext.Database.GetDbConnection();
+            if (conn.State != ConnectionState.Open)
+                await conn.OpenAsync();
+
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                INSERT INTO company_war_starts (company_a, company_b, started_unix)
+                VALUES (@a, @b, @started)
+                ON CONFLICT (company_a, company_b) DO UPDATE SET started_unix = @started
+                """;
+            AddParam(cmd, "@a", companyA);
+            AddParam(cmd, "@b", companyB);
+            AddParam(cmd, "@started", startedUnix);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        public async Task DeleteCompanyWarStart(string companyA, string companyB)
+        {
+            await using var db = await GetDb();
+            await EnsureWarTable(db);
+
+            var conn = db.DbContext.Database.GetDbConnection();
+            if (conn.State != ConnectionState.Open)
+                await conn.OpenAsync();
+
+            await using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                DELETE FROM company_war_starts
+                WHERE (company_a = @a AND company_b = @b)
+                   OR (company_a = @b AND company_b = @a)
+                """;
+            AddParam(cmd, "@a", companyA);
+            AddParam(cmd, "@b", companyB);
+            await cmd.ExecuteNonQueryAsync();
+        }
+
+        private static async Task EnsureWarTable(DbGuard db)
+        {
+            await db.DbContext.Database.ExecuteSqlRawAsync("""
+                CREATE TABLE IF NOT EXISTS company_war_starts (
+                    company_a TEXT NOT NULL,
+                    company_b TEXT NOT NULL,
+                    started_unix BIGINT NOT NULL,
+                    PRIMARY KEY (company_a, company_b)
                 )
                 """);
         }

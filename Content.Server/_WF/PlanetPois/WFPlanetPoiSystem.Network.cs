@@ -155,7 +155,15 @@ public sealed partial class WFPlanetPoiSystem
                         if (listed.Below is { } belowPath)
                             shafts = await LayBelowAsync(ground, grid, network, belowPath, origin, listed.Footprint ?? footprint, turns, siteTiles, created, createdDecals);
                     }
-                    else _biome.WfPinTiles((ground, biome), siteTiles);
+                    else
+                    {
+                        // A hard expedition digs one floor into the cavern. The holes stay out of the pin so the
+                        // stairs can open them; the stairs pin the holes themselves.
+                        if (HardExpedition(entry, table))
+                            shafts = await LayExpeditionBasementAsync(ground, grid, network, entry, origin, siteTiles);
+                        var pin = shafts.Count == 0 ? siteTiles : siteTiles.Where(tile => !shafts.Contains(tile)).ToHashSet();
+                        _biome.WfPinTiles((ground, biome), pin);
+                    }
                     var site = new WFPlanetPoiSite
                     {
                         Dungeon = entry.Dungeon, MapPath = entry.MapPath, Name = entry.Name,

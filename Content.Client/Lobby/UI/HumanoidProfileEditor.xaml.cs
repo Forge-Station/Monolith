@@ -1450,6 +1450,10 @@ namespace Content.Client.Lobby.UI
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
+            // Forge-Change-Start: the tab is a single button that opens the combined profession and loadout window
+            if (ForgeBuildJobEntry())
+                return;
+            // Forge-Change-End
             var firstCategory = true;
 
             // Get all displayed departments

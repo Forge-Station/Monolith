@@ -59,3 +59,4 @@ wf-sector-faction-wfasf = Astraeus Solar Federation
 wf-sector-faction-wfunderground = Underground
 wf-sector-faction-blackhawkpmc = Blackhawk Military Contracting
 wf-sector-faction-paycheckbratva = Paycheck Bratva
+wf-sector-map-legend-leviathan = Место обитания левиафана

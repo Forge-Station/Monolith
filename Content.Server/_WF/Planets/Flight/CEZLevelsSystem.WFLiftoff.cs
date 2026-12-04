@@ -70,6 +70,9 @@ public sealed partial class CEZLevelsSystem
         if (TerminatingOrDeleted(grid) || !TryComp<MapGridComponent>(grid, out _))
             return Loc.GetString("wf-liftoff-no-hull");
 
+        if (!WfIsFlyableGrid(grid)) // Ported from https://github.com/VanguardControl/Wolfgate/pull/571
+            return Loc.GetString("wf-liftoff-refused-ground");
+
         var transitSet = CollectTransitSet(grid);
         string? eventReason = null;
 

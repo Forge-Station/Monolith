@@ -416,6 +416,9 @@ public sealed partial class CEZLevelsSystem
         if (xform.MapUid is not { } currentMap)
             return false;
 
+        if (!WfIsFlyableGrid(grid)) // WOLFGATE(Planets): planet ground is the map's own grid; moving it stops physics server-wide. Ported from https://github.com/VanguardControl/Wolfgate/pull/571
+            return false;
+
         if (HasComp<CEZTransitMapComponent>(currentMap))
             return false; // Already in transit.
 
@@ -425,6 +428,17 @@ public sealed partial class CEZLevelsSystem
         var layers = CollectConvoyLayers(grid);
         if (layers.Count == 0)
             return false;
+
+        // WOLFGATE(Planets) START: nothing in the convoy may be a map's own grid either. Ported from https://github.com/VanguardControl/Wolfgate/pull/571
+        foreach (var layer in layers)
+        {
+            foreach (var member in layer.Grids)
+            {
+                if (!WfIsFlyableGrid(member))
+                    return false;
+            }
+        }
+        // WOLFGATE END
 
         // Direction is decided for the whole convoy: descending needs a level below
         // the BOTTOM layer, climbing needs one above the TOP layer. Every interior
@@ -803,6 +817,8 @@ public sealed partial class CEZLevelsSystem
 
             plans.Add((convoyMap, destination, destZMap.Depth));
         }
+
+        if (up) WfClearOrbitArrival(plans); // WOLFGATE(Planets): a climb into orbit arrives clear of parked grids instead of exploding into them. Ported from https://github.com/VanguardControl/Wolfgate/pull/914
 
         foreach (var (convoyMap, destination, depth) in plans)
         {

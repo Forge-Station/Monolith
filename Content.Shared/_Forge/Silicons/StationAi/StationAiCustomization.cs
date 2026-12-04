@@ -21,6 +21,9 @@ public sealed partial class StationAiScreenPrototype : IPrototype
 
     [DataField(required: true)]
     public string State = string.Empty;
+
+    [DataField]
+    public bool Hidden = false;
 }
 
 /// <summary>
@@ -29,8 +32,6 @@ public sealed partial class StationAiScreenPrototype : IPrototype
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class StationAiScreenComponent : Component
 {
-    [DataField, AutoNetworkedField]
-    public ProtoId<StationAiScreenPrototype> DefaultScreen = "StationAiScreenDefault";
 
     [DataField, AutoNetworkedField]
     public ProtoId<StationAiScreenPrototype> Screen = "StationAiScreenDefault";
@@ -52,6 +53,9 @@ public sealed partial class StationAiScreenComponent : Component
 
     [DataField("force-name-prefix", readOnly: true)]
     public string ForceNamePrefix = string.Empty;
+
+    [DataField]
+    public bool AllowScreenCustomization = true;
 
     [ViewVariables]
     public string? OriginalName;
@@ -77,12 +81,14 @@ public sealed class StationAiCustomizationState(
     string forceNamePrefix,
     ProtoId<StationAiScreenPrototype> screen,
     Color color,
+    bool allowScreenCustomization,
     int cooldownSeconds) : BoundUserInterfaceState
 {
     public readonly string Name = name;
     public readonly string ForceNamePrefix = forceNamePrefix;
     public readonly ProtoId<StationAiScreenPrototype> Screen = screen;
     public readonly Color Color = color;
+    public readonly bool AllowScreenCustomization = allowScreenCustomization;
     public readonly int CooldownSeconds = cooldownSeconds;
 }
 

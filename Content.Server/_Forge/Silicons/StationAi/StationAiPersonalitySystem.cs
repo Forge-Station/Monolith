@@ -368,6 +368,7 @@ public sealed partial class StationAiPersonalitySystem : EntitySystem
         var forceNamePrefix = GetForceNamePrefix(brain);
         var fullName = personality.PersonalityName ?? Name(brain);
         var editableName = StationAiCustomizationValidator.GetEditableNamePart(fullName, forceNamePrefix);
+        var allowScreenCustomization = _stationAi.TryGetCore(brain, out var core) && TryComp(core.Owner, out StationAiScreenComponent? screen) && screen.AllowScreenCustomization;
         _ui.SetUiState(brain,
             StationAiCustomizationUiKey.Key,
             new StationAiCustomizationState(
@@ -375,6 +376,7 @@ public sealed partial class StationAiPersonalitySystem : EntitySystem
                 forceNamePrefix,
                 personality.Screen,
                 personality.Color,
+                allowScreenCustomization,
                 remaining));
     }
 

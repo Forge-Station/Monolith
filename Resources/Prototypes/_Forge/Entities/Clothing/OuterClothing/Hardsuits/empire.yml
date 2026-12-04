@@ -1,6 +1,6 @@
 # lightweight jagernaut hardsuit HV-2
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT2, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHV2
   name: HV-2 light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
@@ -105,7 +105,7 @@
 
 # RI-14 light hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT2, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI14
   name: RI-14 light hardsuit
   suffix: Empire
@@ -151,7 +151,7 @@
 
 # RI-14m light medical hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI14m
   name: RI-14m light medical hardsuit
   suffix: Empire
@@ -209,7 +209,7 @@
 
 # RI-22 battle hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT2, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRI22
   name: RI-22 battle hardsuit
   suffix: Empire
@@ -319,7 +319,7 @@
 
 # HV-7 heavy battle hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileHard]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileHard]
   id: ClothingOuterHardsuitHV7
   name: HV-7 heavy battle hardsuit
   suffix: Empire
@@ -419,7 +419,7 @@
 
 # HV MP 9 «Vigilance»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitHVReflectElite
   name: HV MP 9 «Vigilance»
   suffix: Empire
@@ -471,7 +471,7 @@
 
 # HV MP 0-4 «Militant»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, BaseFactionGearImperialT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHVMilitant
   name: HV MP 0-4 «Militant»
   suffix: Empire
@@ -542,7 +542,7 @@
 
 # HV MP-33R «Imperceptible»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHVStealth
   name: HV MP-33R «Imperceptible»
   suffix: Empire
@@ -587,7 +587,7 @@
 
 # advanced light hardsuit RI-32m
 - type: entity
-  parent: [ForgeClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI32m
   name: RI-32m advanced light hardsuit
   suffix: Empire

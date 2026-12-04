@@ -6964,6 +6964,8 @@
     severity: FactionGear2
     turnInValues:
       Doubloon: 75
+      ImperialMark: 75 # Forge-Change: faction contraband
+      RenegadeScrip: 75 # Forge-Change: faction contraband
     allowedDepartments: [ Security ]
   - type: StaticPrice
     price: 150000 #Slightly higher value value than DC turn-in

@@ -1,6 +1,6 @@
 # region Renegate
 - type: entity
-  parent: ClothingHeadHelmetMercenary
+  parent: [ClothingHeadHelmetMercenary, BaseFactionGearRenegateT2]
   id: ClothingHeadHelmetRenegate
   name: renegates combat helmet
   suffix: Ренегаты

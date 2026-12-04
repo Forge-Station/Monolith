@@ -1,6 +1,6 @@
 # region Empire
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpirePreafect
   name: lord-preafect cap
   description: A lord's luxurious cap, indicating his allegiance to aristocratic circles.
@@ -12,7 +12,7 @@
     sprite: _Forge/Clothing/Head/Hats/preafect.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpirePreafectOrange
   name: lord-preafect cap
   description: A lord's luxurious cap, signifying his allegiance to the Imperial military forces.
@@ -24,7 +24,7 @@
     sprite: _Forge/Clothing/Head/Hats/preafect_o.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpirePreafectViolet
   name: lord-preafect hat
   description: A lord's luxurious hat symbolizing his devotion to the church.
@@ -36,7 +36,7 @@
     sprite: _Forge/Clothing/Head/Hats/preafect_v.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpireTricorne
   name: tricorne hat
   description: Cool tricorne hat, worn by officers
@@ -48,7 +48,7 @@
     sprite: _Forge/Clothing/Head/Hats/tricorne_hat.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpireCap
   name: Empire cap
   description: Cool cap, worn by soldiers
@@ -60,7 +60,7 @@
     sprite: _Forge/Clothing/Head/Hats/empire_cap.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearImperialT1]
   id: ClothingHeadHatEmpireBeret
   name: Empire cap
   description: Cool beret, worn by officers
@@ -73,7 +73,7 @@
 
 # region Renegate
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearRenegateT1]
   id: ClothingHeadHatRenegateBeret
   name: renegate beret
   suffix: Ренегаты
@@ -85,7 +85,7 @@
     sprite: _Forge/Clothing/Head/Hats/renegateberet.rsi
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearRenegateT1]
   id: ClothingHeadRenegatePadHelm
   name: renegates padded helmet
   suffix: Ренегаты
@@ -99,7 +99,7 @@
     - Hair
 
 - type: entity
-  parent: ClothingHeadBase
+  parent: [ClothingHeadBase, BaseFactionGearRenegateT1]
   id: ClothingHeadHatRenegatesCatEars
   name: cat ears
   description: "NYAH!"

@@ -82,6 +82,8 @@
     severity: Class3General
     turnInValues:
       FederationMilitaryCredit: 15
+      ImperialMark: 15 # Forge-Change: faction contraband
+      RenegadeScrip: 15 # Forge-Change: faction contraband
   - type: WFCargoMass
     class: Standard
   # Shows on radar like the PDV supply crates.

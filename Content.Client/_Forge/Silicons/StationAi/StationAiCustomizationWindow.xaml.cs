@@ -91,14 +91,17 @@ public sealed partial class StationAiCustomizationWindow : FancyWindow
             HorizontalExpand = true,
             VerticalExpand = true,
         };
-        content.AddChild(preview);
-        content.AddChild(label);
-        button.AddChild(content);
 
-        button.OnPressed += _ => SelectScreen(screen.ID);
-        ScreenGrid.AddChild(button);
         if (!screen.Hidden)
-            _screens.Add(screen.ID, button);
+        {
+            content.AddChild(preview);
+            content.AddChild(label);
+            button.AddChild(content);
+
+            button.OnPressed += _ => SelectScreen(screen.ID);
+            ScreenGrid.AddChild(button);
+        }
+        _screens.Add(screen.ID, button);
     }
 
     private void SelectScreen(ProtoId<StationAiScreenPrototype> screen)

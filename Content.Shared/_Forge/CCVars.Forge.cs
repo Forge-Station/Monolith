@@ -314,5 +314,12 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> DroneInnerZoneCheckInterval =
         CVarDef.Create("forge.drone.inner_zone_check_interval", 15f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     When true, faction bases (СИВ, TSF, Renegades POIs) are placed on the centre of the sector hex they land in,
+    ///     so the hex they hold is centred on them instead of the base sitting at its edge.
+    /// </summary>
+    public static readonly CVarDef<bool> PoiSnapFactionToHex =
+        CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
     #endregion
 }

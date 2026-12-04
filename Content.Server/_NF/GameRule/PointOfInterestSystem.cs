@@ -5,6 +5,7 @@ using Content.Server._WF.SectorControl.Systems; // WOLFGATE(SectorControl): fact
 using Content.Server._WF.TradeGoods.Components; // WOLFGATE(TradeGoods)
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
+using Content.Shared._Forge.CCVars; // Forge-Change: faction bases sit on their hex centre
 using Content.Shared._NF.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Maps;
@@ -326,17 +327,47 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         if (max <= min)
             max = min + 1f;
 
+        // Forge-Change-Start: a faction base is put on the centre of the hex it lands in, so the hex it holds is centred
+        /// on it. A centre outside the prototype's distance band is rejected like any other bad roll.
+        var snap = SnapsToHex(proto);
+        if (snap)
+            numRetries = int.Max(numRetries, 50);
+
         var coords = _random.NextVector2(min, max);
         for (var i = 0; i < numRetries; i++)
         {
-            if (IsPoiPlacementValid(coords, proto))
+            var candidate = coords;
+            var inBand = true;
+            if (snap && _homes.TryGetHomeCentre(proto.PlacementTags, coords, out var centre))
+            {
+                candidate = centre;
+                var length = centre.Length();
+                inBand = length >= min && length <= max;
+            }
+
+            if (inBand && IsPoiPlacementValid(candidate, proto))
+            {
+                coords = candidate;
                 break;
+            }
 
             coords = _random.NextVector2(min, max);
         }
 
+        // Out of retries: the last roll still lands on its hex centre, as a base would anyway.
+        if (snap && _homes.TryGetHomeCentre(proto.PlacementTags, coords, out var last))
+            coords = last;
+        // Forge-Change-End
+
         return coords;
     }
+
+    // Forge-Change-Start
+    private bool SnapsToHex(PointOfInterestPrototype proto)
+    {
+        return _cfg.GetCVar(ForgeCCVars.PoiSnapFactionToHex) && _homes.IsHomePoi(proto.PlacementTags);
+    }
+    // Forge-Change-End
 
     private bool IsPoiPlacementValid(Vector2 coords, PointOfInterestPrototype proto)
     {
@@ -367,6 +398,11 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     /// <summary>The random offset plus the prototype's fixed shift, both at the sector's spread.</summary>
     private Vector2 Placed(PointOfInterestPrototype proto, Vector2 offset)
     {
+        // Forge-Change-Start: a base on its hex centre takes no fixed shift, which would push it off again
+        if (SnapsToHex(proto))
+            return offset;
+        // Forge-Change-End
+
         return new Vector2(offset.X + Scaled(proto.PositionX), offset.Y + Scaled(proto.PositionY));
     }
 }

@@ -82,6 +82,39 @@ public sealed class WFSectorCompanyHomeSystem : EntitySystem
         }
     }
 
+    // Forge-Change-Start: faction bases sit on the centre of their hex
+    /// <summary>Whether a POI's placement tags name a faction home (СИВ, TSF, Renegades).</summary>
+    public bool IsHomePoi(IReadOnlyList<string> tags)
+    {
+        foreach (var tag in tags)
+        {
+            if (CompaniesByTag.ContainsKey(tag))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// The centre of the hex a point lies in, for a faction home. False when the tags are not a faction's or the
+    /// hex is outside the sector, and the point is left as it was.
+    /// </summary>
+    public bool TryGetHomeCentre(IReadOnlyList<string> tags, Vector2 position, out Vector2 centre)
+    {
+        centre = position;
+        if (!IsHomePoi(tags))
+            return false;
+
+        var size = _territory.CellSize;
+        var cell = WFSectorHex.CellOf(position, size);
+        if (!WFSectorHex.InSector(cell, size))
+            return false;
+
+        centre = WFSectorHex.Centre(cell, size);
+        return true;
+    }
+    // Forge-Change-End
+
     /// <summary>A home source is the faction's hold. Parking a ship in the hex does not take the colour.</summary>
     private void OnRetake(ref WFSectorRetakeAttemptEvent args)
     {

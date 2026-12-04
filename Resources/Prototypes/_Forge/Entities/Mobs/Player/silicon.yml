@@ -247,6 +247,7 @@
   - type: StationAiScreen
     force-name-prefix: ADC
     defaultScreen: StationAiScreenDefaultADS
+    screen: StationAiScreenDefaultADS
   - type: ContainerComp
     proto: AiHeldForerunner
     container: station_ai_mind_slot

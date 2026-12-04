@@ -29,8 +29,8 @@ public sealed partial class StationAiScreenPrototype : IPrototype
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(raiseAfterAutoHandleState: true)]
 public sealed partial class StationAiScreenComponent : Component
 {
-    [DataField, AutoNetworkedField]
-    public ProtoId<StationAiScreenPrototype> DefaultScreen = "StationAiScreenDefault";
+    // [DataField, AutoNetworkedField]
+    // public ProtoId<StationAiScreenPrototype> DefaultScreen = "StationAiScreenDefault";
 
     [DataField, AutoNetworkedField]
     public ProtoId<StationAiScreenPrototype> Screen = "StationAiScreenDefault";

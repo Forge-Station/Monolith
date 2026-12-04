@@ -246,7 +246,7 @@
       Unsexed: UnisexSiliconSyndicate
   - type: StationAiScreen
     force-name-prefix: ADC
-    defaultScreen: StationAiScreenDefaultADS
+    #defaultScreen: StationAiScreenDefaultADS
     screen: StationAiScreenDefaultADS
   - type: ContainerComp
     proto: AiHeldForerunner

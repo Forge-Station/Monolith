@@ -41,8 +41,7 @@ public sealed class StationAiScreenSystem : EntitySystem
         var path = ent.Comp.EmptySprite;
         var state = ent.Comp.EmptyState;
         if (ent.Comp.Occupied &&
-            (_prototypes.TryIndex(ent.Comp.Screen, out var prototype) ||
-             _prototypes.TryIndex(ent.Comp.DefaultScreen, out prototype)))
+            (_prototypes.TryIndex(ent.Comp.Screen, out var prototype)))
         {
             path = prototype.Sprite;
             state = prototype.State;

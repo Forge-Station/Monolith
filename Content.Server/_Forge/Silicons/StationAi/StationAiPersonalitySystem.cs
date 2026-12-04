@@ -332,7 +332,7 @@ public sealed partial class StationAiPersonalitySystem : EntitySystem
 
         component.OriginalName ??= Name(core);
         _metadata.SetEntityName(core, component.OriginalName);
-        component.Screen = component.DefaultScreen;
+        //component.Screen = component.DefaultScreen;
         component.Color = Color.White;
         component.Occupied = false;
         Dirty(core, component);
@@ -402,8 +402,8 @@ public sealed partial class StationAiPersonalitySystem : EntitySystem
     {
         return _stationAi.TryGetCore(brain, out var core) &&
                TryComp(core.Owner, out StationAiScreenComponent? screen)
-            ? screen.DefaultScreen
-            : (ProtoId<StationAiScreenPrototype>) "StationAiScreenDefault";
+            ? screen.Screen
+            : (ProtoId<StationAiScreenPrototype>)"StationAiScreenDefault";
     }
 
     private bool TryReleaseDisconnectedAi(EntityUid brain, SsdRelease release)

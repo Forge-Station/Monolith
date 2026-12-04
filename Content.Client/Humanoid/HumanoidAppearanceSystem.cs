@@ -213,6 +213,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.Age = profile.Age;
         humanoid.Species = profile.Species;
         humanoid.SkinColor = profile.Appearance.SkinColor;
+        humanoid.CustomMarkings = new List<Content.Shared._WF.CustomMarkings.CustomMarking>(profile.CustomMarkings); // Forge-Change: the profile's custom marks never reached the body
         humanoid.EyeColor = profile.Appearance.EyeColor;
         ApplyAugmentVisuals(uid, profile, humanoid); // WOLFGATE(Augments): the doll shows the picked augments, client-side only
         humanoid.Height = profile.Appearance.Height;

@@ -54,9 +54,17 @@
       points: 1
       required: true
       defaultMarkings: [ ProtogenEars ]
-    Chest:
-      points: 0
+    # Forge-Change-Start: categories opened up for ears, tails and wings of the former subspecies' races (see markingSpeciesAccess); the rest of a subspecies belongs to its frame species.
+    HeadSide:
+      points: 1
       required: false
+    Wings:
+      points: 1
+      required: false
+    TailExtras:
+      points: 1
+      required: false
+    # Forge-Change-End
     Legs:
       points: 8 # imp 2<8
       required: false

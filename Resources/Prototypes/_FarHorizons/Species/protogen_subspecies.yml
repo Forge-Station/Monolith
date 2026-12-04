@@ -8,7 +8,7 @@
 - type: species
   id: ProtoVulp
   name: subspecies-name-protovulp
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoVulp
   sprites: MobProtoVulpSprites
@@ -172,7 +172,7 @@
 - type: species
   id: ProtoVox
   name: subspecies-name-protovox
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoVox
   sprites: MobProtoVoxSprites
@@ -256,7 +256,7 @@
 - type: species
   id: ProtoThaven
   name: subspecies-name-protothaven
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoThaven
   sprites: MobProtoThavenSprites
@@ -337,7 +337,7 @@
 - type: species
   id: ProtoSlimePerson
   name: subspecies-name-protoslimeperson
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoSlimePerson
   sprites: MobProtoSlimePersonSprites
@@ -410,7 +410,7 @@
 - type: species
   id: ProtoKin
   name: subspecies-name-protokin
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoKin
   sprites: MobProtoKinSprites
@@ -493,7 +493,7 @@
 - type: species
   id: ProtoResomi
   name: subspecies-name-protoresomi
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoResomi
   sprites: MobProtoResomiSprites
@@ -579,7 +579,7 @@
 - type: species
   id: ProtoReptile
   name: subspecies-name-protoreptile
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoReptile
   sprites: MobProtoReptileSprites
@@ -657,7 +657,7 @@
 - type: species
   id: ProtoMoth
   name: subspecies-name-protomoth
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoMoth
   sprites: MobProtoMothSprites
@@ -735,7 +735,7 @@
 - type: species
   id: ProtoHumie
   name: subspecies-name-protohumie
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoHumie
   sprites: MobProtoHumieSprites
@@ -808,7 +808,7 @@
 - type: species
   id: ProtoFeline
   name: subspecies-name-protofeline
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoFeline
   sprites: MobProtoFelineSprites
@@ -886,7 +886,7 @@
 - type: species
   id: ProtoDawi
   name: subspecies-name-protodawi
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoDawi
   sprites: MobProtoHumieSprites
@@ -935,7 +935,7 @@
 - type: species
   id: ProtoDionae
   name: subspecies-name-protodionae
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoDionae
   sprites: MobProtoDionaeSprites
@@ -1016,7 +1016,7 @@
 - type: species
   id: ProtoAvali
   name: subspecies-name-protoavali
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoAvali
   sprites: MobProtoAvaliSprites
@@ -1103,7 +1103,7 @@
 - type: species
   id: ProtoArachnid
   name: subspecies-name-protoarachnid
-  roundStart: true
+  roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
   prototype: MobProtoArachnid
   sprites: MobProtoArachnidSprites

@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared._WF.CustomMarkings;
 using Content.Shared.Humanoid;
+using Robust.Shared.Prototypes; // Forge-Change
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -17,6 +18,7 @@ public sealed partial class CustomMarkingSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IResourceCache _resCache = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; // Forge-Change
 
     /// <summary>Layer keys are numbered, so this is also the most markings one body can show.</summary>
     private const int MaxLayers = CustomMarkingRules.MaxWornCap;
@@ -276,7 +278,9 @@ public sealed partial class CustomMarkingSystem : EntitySystem
             var layer = _sprite.AddRsiLayer(sprite, CustomMarkingResources.State, shown.Rsi, depth);
             _sprite.LayerMapSet(sprite, LayerKey(i), layer);
 
+            // Forge-Change: a Protogen has no hair, so art "over the hair" is its face and always shows
             var visible = marking.Placement != CustomMarkingPlacement.Hair
+                          || Content.Shared._Forge.Protogen.ProtogenFrames.InFamily(_prototype, ent.Comp.Species)
                           || !ent.Comp.HiddenLayers.ContainsKey(HumanoidVisualLayers.Hair)
                           && !ent.Comp.PermanentlyHidden.Contains(HumanoidVisualLayers.Hair);
             _sprite.LayerSetVisible(sprite, layer, visible);

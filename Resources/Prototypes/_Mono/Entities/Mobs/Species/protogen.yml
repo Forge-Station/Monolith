@@ -4,6 +4,7 @@
   name: Urist McHardDrive
   abstract: true
   components:
+  - type: ProtogenFace # Forge: LED face mood, glow, overheat
   - type: HarpySinger # Mono
   - type: Instrument # Mono
     allowPercussion: true

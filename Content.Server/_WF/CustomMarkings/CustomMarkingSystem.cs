@@ -211,16 +211,27 @@ public sealed partial class CustomMarkingSystem : EntitySystem
         _nextSave[session] = now + SaveCooldown;
 
         CustomMarkingSaveResult result;
-        try
+        // Forge-Change-Start: retry when a synchronous database refuses overlapping requests, as SendLibrary does;
+        // one refused attempt used to surface as "could not save" with nothing to go on.
+        for (var attempt = 0; ; attempt++)
         {
-            result = await _db.SaveCustomMarkingAsync(session.UserId, msg.Id, name, (int) msg.Placement, hash, stored,
-                _cfg.GetCVar(CustomMarkingCVars.LibraryLimit), _cfg.GetCVar(CustomMarkingCVars.DailyArtLimit));
+            try
+            {
+                result = await _db.SaveCustomMarkingAsync(session.UserId, msg.Id, name, (int) msg.Placement, hash, stored,
+                    _cfg.GetCVar(CustomMarkingCVars.LibraryLimit), _cfg.GetCVar(CustomMarkingCVars.DailyArtLimit));
+                break;
+            }
+            catch (InvalidOperationException) when (attempt < 60)
+            {
+                await Task.Delay(50);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Saving a custom marking for {session.Name} threw: {e}");
+                return CustomMarkingSaveResult.Fail("wf-custom-marking-error-failed");
+            }
         }
-        catch (Exception e)
-        {
-            Log.Error($"Saving a custom marking for {session.Name} threw: {e}");
-            return CustomMarkingSaveResult.Fail("wf-custom-marking-error-failed");
-        }
+        // Forge-Change-End
 
         // Awaits resume on the game thread, so the cache is only touched there.
         if (result.Entry != null && hash != null)
@@ -239,14 +250,28 @@ public sealed partial class CustomMarkingSystem : EntitySystem
         if (!Spend(_libraryBudgetFull, session, LibraryRefill, LibraryBudget))
             return;
 
-        try
+        // Forge-Change-Start: retry like SendLibrary does; a synchronous database refuses overlapping requests, and a single
+        // failed attempt used to leave the entry in place with nothing but a log line.
+        for (var attempt = 0; ; attempt++)
         {
-            await _db.DeleteCustomMarkingAsync(session.UserId, msg.Id);
+            try
+            {
+                if (!await _db.DeleteCustomMarkingAsync(session.UserId, msg.Id))
+                    Log.Warning($"Custom marking {msg.Id} of {session.Name} was not found for deletion");
+
+                break;
+            }
+            catch (InvalidOperationException) when (attempt < 60)
+            {
+                await Task.Delay(50);
+            }
+            catch (Exception e)
+            {
+                Log.Error($"Deleting a custom marking of {session.Name} threw: {e}");
+                break;
+            }
         }
-        catch (Exception e)
-        {
-            Log.Error($"Deleting a custom marking of {session.Name} threw: {e}");
-        }
+        // Forge-Change-End
 
         await SendLibrary(session);
     }

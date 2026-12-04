@@ -144,6 +144,9 @@ public sealed partial class WolfgateMarkingPicker : BoxContainer
         _clearConfirm = BuildClearConfirm();
         _applied = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 6 };
 
+        ForgeInitFrames(); // Forge-Change: body frame card
+        AddChild(_forgeFrameCard); // Forge-Change
+
         AddChild(Card(new BoxContainer
         {
             Orientation = LayoutOrientation.Vertical,
@@ -305,6 +308,7 @@ public sealed partial class WolfgateMarkingPicker : BoxContainer
         _current.EnsureSexes(_sex, _markingManager);
         Populate(_search.Text);
         PopulateUsed();
+        ForgeRefreshFrames(); // Forge-Change
     }
 
     protected override void Resized()
@@ -575,6 +579,7 @@ public sealed partial class WolfgateMarkingPicker : BoxContainer
 
         _appliedCard.Visible = any;
         UpdatePoints();
+        ForgeRefreshFrames(); // Forge-Change: also here, the picker is filled without a species change when a profile loads
     }
 
     private Control BuildAppliedCard(Marking marking, MarkingPrototype proto, bool topmost, bool bottommost)

@@ -1,0 +1,11 @@
+forge-protogen-boop-verb = Бупнуть
+forge-protogen-boop-popup = {CAPITALIZE($user)} бупает {$target}.
+forge-protogen-overheat-start = Охлаждение не справляется. Вы перегреваетесь и замедляетесь.
+forge-protogen-overheat-end = Системы остыли.
+forge-protogen-examine-happy = Лицо {$target} светится радостным зелёным.
+forge-protogen-examine-sad = Лицо {$target} светится грустным синим.
+forge-protogen-examine-angry = Лицо {$target} светится сердитым красным.
+forge-protogen-examine-alert = Лицо {$target} тревожно мигает жёлтым.
+forge-protogen-examine-glitch = Лицо {$target} мерцает и глючит.
+forge-protogen-examine-off = Лицо {$target} тёмное.
+forge-protogen-examine-overheated = {CAPITALIZE($target)} перегрет, лицо мерцает ошибками.

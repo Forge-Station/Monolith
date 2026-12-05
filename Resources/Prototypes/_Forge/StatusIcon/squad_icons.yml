@@ -380,6 +380,128 @@
   icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/NT.rsi, state: omega }
 
 - type: securityIcon
+  id: TraumaSquadIcon
+  abstract: true
+  priority: 2
+  locationPreference: Right
+  isShaded: true
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconBeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: beta }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconGamma
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: gamma }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconDelta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: delta }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconEpsilon
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: epsilon }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconZeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: zeta }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconHeta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: heta }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconTheta
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: theta }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconIota
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: iota }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconKappa
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: kappa }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconLambda
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: lambda }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconMu
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: mu }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconNu
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: nu }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconXi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: xi }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconOmicron
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: omicron }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconPi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: pi }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconRo
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: ro }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconSigma
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: sigma }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconTau
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: tau }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconUpsilon
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: upsilon }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconFi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: fi }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconHi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: hi }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconPsi
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: psi }
+
+- type: securityIcon
+  parent: TraumaSquadIcon
+  id: TraumaSquadIconOmega
+  icon: { sprite: /Textures/_Forge/Interface/Misc/squad_icons/TTI.rsi, state: omega }
+
+- type: securityIcon
   id: EmpireSquadIcon
   abstract: true
   priority: 2

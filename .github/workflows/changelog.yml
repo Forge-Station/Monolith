@@ -1,7 +1,7 @@
 name: PR Changelogs
 concurrency: commit_action-${{ github.event.pull_request.base.ref }} # Mono
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
 
 env:

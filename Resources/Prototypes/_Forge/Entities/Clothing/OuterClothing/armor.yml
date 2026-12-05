@@ -1,6 +1,6 @@
 # region Renegate
 - type: entity
-  parent: ClothingOuterStorageFoldableBase
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearRenegateT2]
   id: ClothingOuterArmorRenegates
   name: Renegates ballistic vest
   suffix: Ренегаты

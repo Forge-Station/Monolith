@@ -1,0 +1,56 @@
+# Gear of the Empire and the Renegades: contraband to every other faction, but not to its own.
+# The currency of each faction is added to the shared tiers in _Mono/Entities/Objects/base_contraband.yml.
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT1
+  id: BaseFactionGearImperialT1
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      ImperialMark: 0 # own gear is not contraband to its own faction
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT1
+  id: BaseFactionGearRenegateT1
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      RenegadeScrip: 0 # own gear is not contraband to its own faction
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT2
+  id: BaseFactionGearImperialT2
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      ImperialMark: 0 # own gear is not contraband to its own faction
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT3
+  id: BaseFactionGearImperialT3
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      ImperialMark: 0 # own gear is not contraband to its own faction
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT2
+  id: BaseFactionGearRenegateT2
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      RenegadeScrip: 0 # own gear is not contraband to its own faction
+
+- type: entity
+  parent: BaseFactionGearOtherFactionT3
+  id: BaseFactionGearRenegateT3
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      RenegadeScrip: 0 # own gear is not contraband to its own faction

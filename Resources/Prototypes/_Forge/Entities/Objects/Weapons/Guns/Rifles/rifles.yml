@@ -624,7 +624,7 @@
 #region Renegate
 - type: entity
   name: NEK'o AR-220 (6.8x52mm caseless) # 5.56x45mm->6.8x52mm caseless
-  parent: BaseWeaponRifle
+  parent: [BaseWeaponRifle, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponRifleAR220
   description: Mass-produced battle rifle. Reliable enough and decent; an image of two stars can be seen on the grip. Firing the 5.56x45mm round. Also accepts 6.8x52mm STANAG magazines to assist with standardization.
@@ -691,7 +691,7 @@
 
 - type: entity
   name: NEK'o Gauss Rifle (5.56x45mm)
-  parent: BaseWeaponGaussRifle
+  parent: [BaseWeaponGaussRifle, BaseFactionGearRenegateT3]
   suffix: Ренегаты
   id: WeaponRifleGaussRifle
   description: A prototype rifle. It accelerates bullets, but the acceleration device could very well be broken. A rare item, but in your case, it might even be useless.
@@ -758,7 +758,7 @@
 
 - type: entity
   name: NEK'o OAR-308 (7.62x51mm)
-  parent: [BaseWeaponRifle, BaseGunWieldable]
+  parent: [BaseWeaponRifle, BaseGunWieldable, BaseFactionGearRenegateT3]
   suffix: Ренегаты
   id: WeaponRifleoar308
   description: A slightly outdated but reliable rifle. Previously used on Earth as assault rifle. Due to mass production, the ability to switch firing rates was removed from the design, but a modified variation of changing firing modes was added.
@@ -840,7 +840,7 @@
 
 #region Empire
 - type: entity
-  parent: BaseWeaponCustomCell
+  parent: [BaseWeaponCustomCell, BaseFactionGearImperialT3]
   id: WeaponEnergyRifleUnion
   name: AE E-AR 'Union'
   description: An improved energy machine gun with reinforced components for sustained fire. Uses energy cartridge magazines.
@@ -905,7 +905,7 @@
 
 - type: entity
   name:  SKR-WS MAR-24 "Seraphim" (5.56x45mm)
-  parent: BaseWeaponRifle
+  parent: [BaseWeaponRifle, BaseFactionGearImperialT2]
   id: WeaponRifleSeraphim
   description: An modern development of the imperial army. Accurate, fast and cheap automatic rifle will help crush the enemies of the empire.
   components:
@@ -974,7 +974,7 @@
 
 - type: entity
   name: SKR-WS AAR-36 "Song" (5.56x45mm)
-  parent: BaseWeaponRifle
+  parent: [BaseWeaponRifle, BaseFactionGearImperialT2]
   id: WeaponRifleSong
   description: A modification of the Seraphim automatic rifle, created for long-range combat. It has a more accurate sight and greater destructive power, at the expense of fire rate.
   components:

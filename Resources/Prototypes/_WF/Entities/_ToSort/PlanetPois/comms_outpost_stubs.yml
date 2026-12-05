@@ -1,0 +1,41 @@
+# Map entities referenced by Resources/Maps/_WF/PlanetComms/comms_outpost.yml that are not
+# yet fully ported. Spawnable stand-ins so the outpost can load; replace with full DecorImport /
+# Nuclear14 ports when those packs land.
+
+- type: entity
+  parent: Table
+  id: N14TableDeskMetalDirty
+  name: metal desk
+  description: A dirty metal desk.
+  suffix: dirty
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: N14WallmountVentOpen
+  name: vent
+  description: An open wall vent.
+  suffix: open
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/vent.rsi
+    state: vent_off
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Physics
+    canCollide: false
+
+- type: entity
+  parent: MarkerBase
+  id: WFRandomTankSpawner
+  name: random tank spawner
+  suffix: Tank
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  # Vehicles for this spawner are not ported yet; marker-only so the map loads.

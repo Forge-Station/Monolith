@@ -14,41 +14,46 @@
 
 #region PDV
 
-#- type: entity # Forge-Change-delete: BaseFactionGearPDVT0
-#  parent: BaseFactionGearT0
-#  id: BaseFactionGearPDVT0
-#  abstract: true
-  # allowedDepartments # #Forge-Change-delete
+- type: entity
+  parent: BaseFactionGearT0
+  id: BaseFactionGearPDVT0
+  abstract: true
 
-#- type: entity
-#  parent: BaseFactionGearPDVT0
-#  id: BaseFactionGearPDVT1
-#  abstract: true
-#  components:
-#  - type: Contraband
-#    severity: FactionGear1
-#    turnInValues:
-#      FederationMilitaryCredit: 5
+- type: entity
+  parent: BaseFactionGearPDVT0
+  id: BaseFactionGearPDVT1
+  abstract: true
+  components:
+  - type: Contraband
+    severity: FactionGear1
+    turnInValues:
+      FederationMilitaryCredit: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
 
-#- type: entity
-#  parent: BaseFactionGearPDVT0
-#  id: BaseFactionGearPDVT2
-#  abstract: true
-#  components:
-#  - type: Contraband
-#    severity: FactionGear2
-#    turnInValues:
-#      FederationMilitaryCredit: 15
+- type: entity
+  parent: BaseFactionGearPDVT0
+  id: BaseFactionGearPDVT2
+  abstract: true
+  components:
+  - type: Contraband
+    severity: FactionGear2
+    turnInValues:
+      FederationMilitaryCredit: 15
+      ImperialMark: 15 # Forge-Change: faction contraband
+      RenegadeScrip: 15 # Forge-Change: faction contraband
 
-#- type: entity
-#  parent: BaseFactionGearPDVT0
-#  id: BaseFactionGearPDVT3
-#  abstract: true
-#  components:
-#  - type: Contraband
-#    severity: FactionGear3
-#    turnInValues:
-#      FederationMilitaryCredit: 45
+- type: entity
+  parent: BaseFactionGearPDVT0
+  id: BaseFactionGearPDVT3
+  abstract: true
+  components:
+  - type: Contraband
+    severity: FactionGear3
+    turnInValues:
+      FederationMilitaryCredit: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
 
 #endregion
 
@@ -71,6 +76,8 @@
     severity: FactionGear1
     turnInValues:
       Doubloon: 10
+      ImperialMark: 10 # Forge-Change: faction contraband
+      RenegadeScrip: 10 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearTSFT0
@@ -81,6 +88,8 @@
     severity: FactionGear2
     turnInValues:
       Doubloon: 30
+      ImperialMark: 30 # Forge-Change: faction contraband
+      RenegadeScrip: 30 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearTSFT0
@@ -91,6 +100,8 @@
     severity: FactionGear3
     turnInValues:
       Doubloon: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
 
 #endregion
 
@@ -114,6 +125,8 @@
     turnInValues:
       FederationMilitaryCredit: 5
       Doubloon: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearOtherFactionT0
@@ -125,6 +138,8 @@
     turnInValues:
       FederationMilitaryCredit: 15
       Doubloon: 15
+      ImperialMark: 15 # Forge-Change: faction contraband
+      RenegadeScrip: 15 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearOtherFactionT0
@@ -136,6 +151,8 @@
     turnInValues:
       FederationMilitaryCredit: 45
       Doubloon: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
 
 #endregion
 
@@ -160,6 +177,8 @@
     turnInValues:
       FederationMilitaryCredit: 5
       Doubloon: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearTaxedT0
@@ -171,6 +190,8 @@
     turnInValues:
       FederationMilitaryCredit: 15
       Doubloon: 15
+      ImperialMark: 15 # Forge-Change: faction contraband
+      RenegadeScrip: 15 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearTaxedT0
@@ -182,6 +203,8 @@
     turnInValues:
       FederationMilitaryCredit: 45
       Doubloon: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
 
 #endregion
 
@@ -197,6 +220,8 @@
     turnInValues:
       FederationMilitaryCredit: 30
       Doubloon: 30
+      ImperialMark: 30 # Forge-Change: faction contraband
+      RenegadeScrip: 30 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearOtherFactionT0
@@ -208,6 +233,8 @@
     turnInValues:
       FederationMilitaryCredit: 50
       Doubloon: 50
+      ImperialMark: 50 # Forge-Change: faction contraband
+      RenegadeScrip: 50 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseFactionGearOtherFactionT0
@@ -219,5 +246,7 @@
     turnInValues:
       FederationMilitaryCredit: 100
       Doubloon: 100
+      ImperialMark: 100 # Forge-Change: faction contraband
+      RenegadeScrip: 100 # Forge-Change: faction contraband
 
 #endregion

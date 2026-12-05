@@ -1,0 +1,25 @@
+# Minimal port of ParaChairOfficeDark for PlanetComms outpost maps.
+
+- type: entity
+  parent: OfficeChairBase
+  id: ParaChairOfficeDark
+  name: office chair
+  description: A dark office chair.
+  suffix: dark
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs.rsi
+    state: officechair_dark_paradise
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0

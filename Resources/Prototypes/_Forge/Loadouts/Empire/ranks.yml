@@ -1,0 +1,177 @@
+# Forge-Empire: chat ranks picked in the loadout's chat rank tab, unlocked by playtime on the job (same idea as the PDV/TSF ladders).
+
+# Neophyte
+- type: loadout
+  id: EmpireRankNeophyteNeophyte
+  name: forge-empire-rank-name-neophyte
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-neophyte
+
+- type: loadoutEffectGroup
+  id: EmpireRankNeophyte5h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNeophyte
+      time: 18000 # 5hr
+
+- type: loadout
+  id: EmpireRankNeophyteTiro
+  name: forge-empire-rank-name-tiro
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankNeophyte5h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-tiro
+
+- type: loadoutEffectGroup
+  id: EmpireRankNeophyte12h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobNeophyte
+      time: 43200 # 12hr
+
+- type: loadout
+  id: EmpireRankNeophyteMiles
+  name: forge-empire-rank-name-miles
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankNeophyte12h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-miles
+
+- type: loadoutGroup
+  id: EmpireRanksNeophyte
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - EmpireRankNeophyteNeophyte
+  - EmpireRankNeophyteTiro
+  - EmpireRankNeophyteMiles
+  fallbacks:
+  - EmpireRankNeophyteNeophyte
+
+
+# Auxilia
+- type: loadout
+  id: EmpireRankAuxiliaMiles
+  name: forge-empire-rank-name-miles
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-miles
+
+- type: loadoutEffectGroup
+  id: EmpireRankAuxilia10h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAuxilia
+      time: 36000 # 10hr
+
+- type: loadout
+  id: EmpireRankAuxiliaVeteranus
+  name: forge-empire-rank-name-veteranus
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankAuxilia10h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-veteranus
+
+- type: loadoutEffectGroup
+  id: EmpireRankAuxilia30h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobAuxilia
+      time: 108000 # 30hr
+
+- type: loadout
+  id: EmpireRankAuxiliaDecanus
+  name: forge-empire-rank-name-decanus
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankAuxilia30h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-decanus
+
+- type: loadoutGroup
+  id: EmpireRanksAuxilia
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - EmpireRankAuxiliaMiles
+  - EmpireRankAuxiliaVeteranus
+  - EmpireRankAuxiliaDecanus
+  fallbacks:
+  - EmpireRankAuxiliaMiles
+
+
+# Praetorian
+- type: loadout
+  id: EmpireRankPraetorianDecanus
+  name: forge-empire-rank-name-decanus
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-decanus
+
+- type: loadoutEffectGroup
+  id: EmpireRankPraetorian10h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPraetorian
+      time: 36000 # 10hr
+
+- type: loadout
+  id: EmpireRankPraetorianOptio
+  name: forge-empire-rank-name-optio
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankPraetorian10h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-optio
+
+- type: loadoutEffectGroup
+  id: EmpireRankPraetorian30h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPraetorian
+      time: 108000 # 30hr
+
+- type: loadout
+  id: EmpireRankPraetorianCenturio
+  name: forge-empire-rank-name-centurio
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: EmpireRankPraetorian30h
+  components:
+  - type: ChatRank
+    rank: forge-empire-rank-centurio
+
+- type: loadoutGroup
+  id: EmpireRanksPraetorian
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - EmpireRankPraetorianDecanus
+  - EmpireRankPraetorianOptio
+  - EmpireRankPraetorianCenturio
+  fallbacks:
+  - EmpireRankPraetorianDecanus

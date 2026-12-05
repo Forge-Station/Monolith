@@ -7,6 +7,35 @@
   - TsfmcClothingBackpack
   - TsfmcClothingSatchel
   - TsfmcClothingDuffel
+  - MonoSecurityGuardBackpack
+  - MonoSecurityGuardSatchel
+  - MonoSecurityGuardDuffel
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutBackpackMarineMedic
+  - WFRMCLoadoutBackpackMarineTech
+  - WFRMCLoadoutBackpackMarineWelder
+  - WFRMCLoadoutBackpackMarineRadio
+  - WFRMCLoadoutBackpackMarineMortar
+  - WFRMCLoadoutBackpackMarineMolle
+  - WFRMCLoadoutBackpackMarinePhone
+  - WFRMCLoadoutBackpackSmockPlain
+  - WFRMCLoadoutSatchelMarineLarge
+  - WFRMCLoadoutSatchelMarineMedic
+  - WFRMCLoadoutSatchelMarineTech
+  - WFRMCLoadoutSatchelMarineIntel
+  - WFRMCLoadoutSatchelMarineMolle
+  - WFRMCLoadoutSatchelMarineGrenade
+  - WFRMCLoadoutSatchelMarineRocket
+  - WFRMCLoadoutChestRigIntel
+  - WFRMCLoadoutChestRigTechSnowUrban
+  - WFRMCLoadoutLightPackLightpack
+  - WFRMCLoadoutLightPackLightpackBlack
+  - WFRMCLoadoutLightPackLightpackMedic
+  - WFRMCLoadoutCloakM68
+  - WFRMCLoadoutBackpackMarine
+  - WFRMCLoadoutSatchelMarine
+  - WFRMCLoadoutBackpackSmock
+  # WOLFGATE END
   fallbacks:
   - TsfmcClothingBackpack
 
@@ -20,6 +49,35 @@
   - TsfmcClothingBackpack
   - TsfmcClothingSatchel
   - TsfmcClothingDuffel
+  - MonoSecurityGuardBackpack
+  - MonoSecurityGuardSatchel
+  - MonoSecurityGuardDuffel
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutBackpackMarineMedic
+  - WFRMCLoadoutBackpackMarineTech
+  - WFRMCLoadoutBackpackMarineWelder
+  - WFRMCLoadoutBackpackMarineRadio
+  - WFRMCLoadoutBackpackMarineMortar
+  - WFRMCLoadoutBackpackMarineMolle
+  - WFRMCLoadoutBackpackMarinePhone
+  - WFRMCLoadoutBackpackSmockPlain
+  - WFRMCLoadoutSatchelMarineLarge
+  - WFRMCLoadoutSatchelMarineMedic
+  - WFRMCLoadoutSatchelMarineTech
+  - WFRMCLoadoutSatchelMarineIntel
+  - WFRMCLoadoutSatchelMarineMolle
+  - WFRMCLoadoutSatchelMarineGrenade
+  - WFRMCLoadoutSatchelMarineRocket
+  - WFRMCLoadoutChestRigIntel
+  - WFRMCLoadoutChestRigTechSnowUrban
+  - WFRMCLoadoutLightPackLightpack
+  - WFRMCLoadoutLightPackLightpackBlack
+  - WFRMCLoadoutLightPackLightpackMedic
+  - WFRMCLoadoutCloakM68
+  - WFRMCLoadoutBackpackMarine
+  - WFRMCLoadoutSatchelMarine
+  - WFRMCLoadoutBackpackSmock
+  # WOLFGATE END
   fallbacks:
   - TsfmcEngiClothingModsuit
 
@@ -31,10 +89,35 @@
   loadouts:
   - TsfmcClothingJumpsuit
   - TsfmcClothingJumpsuitType47D
+  - TsfmcClothingJumpsuitType47F
   - TsfmcClothingDressUniform
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutUniformMarine
+  - WFRMCLoadoutUniformMarineMedic
+  - WFRMCLoadoutUniformMarineRTO
+  - WFRMCLoadoutUniformMarineTanker
+  - WFRMCLoadoutUniformIntel
+  - WFRMCLoadoutUniformBoiler
+  - WFRMCLoadoutUniformMP
+  - WFRMCLoadoutUniformMarsoc
+  - WFRMCLoadoutUniformDressEnlisted
+  - WFRMCLoadoutUniformDressSenior
+  - WFRMCLoadoutUniformDressGeneral
+  # WOLFGATE END
   - TsfmcClothingJumpsuitElite # Forge-Change
   fallbacks:
   - TsfmcClothingJumpsuit
+
+- type: loadoutGroup
+  id: TsfmcInfantryJumpsuit
+  name: loadout-group-contractor-jumpsuit
+  minLimit: 1
+  hidden: false
+  loadouts:
+  - TsfmcClothingJumpsuitType47FCrocus
+  - TsfmcClothingJumpsuitType47DCrocus
+  fallbacks:
+  - TsfmcClothingJumpsuitType47FCrocus
 
 - type: loadoutGroup
   id: TsfmcJumpsuitEngi
@@ -44,7 +127,21 @@
   - TsfmcEngineeringClothingJumpsuit
   - TsfmcClothingJumpsuit
   - TsfmcClothingJumpsuitType47D
+  - TsfmcClothingJumpsuitType47F
   - TsfmcClothingDressUniform
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutUniformMarine
+  - WFRMCLoadoutUniformMarineEngineer
+  - WFRMCLoadoutUniformMarineRTO
+  - WFRMCLoadoutUniformMarineTanker
+  - WFRMCLoadoutUniformIntel
+  - WFRMCLoadoutUniformBoiler
+  - WFRMCLoadoutUniformMP
+  - WFRMCLoadoutUniformMarsoc
+  - WFRMCLoadoutUniformDressEnlisted
+  - WFRMCLoadoutUniformDressSenior
+  - WFRMCLoadoutUniformDressGeneral
+  # WOLFGATE END
   fallbacks:
   - TsfmcEngineeringClothingJumpsuit
 
@@ -57,6 +154,15 @@
   loadouts:
   - TsfmcCombatBoots
   - TsfmcJackboots
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutBootsBlack
+  - WFRMCLoadoutBootsBrown
+  - WFRMCLoadoutBootsGrey
+  - WFRMCLoadoutBootsJungle
+  - WFRMCLoadoutBootsUrban
+  - WFRMCLoadoutBootsJackboots
+  - WFRMCLoadoutBootsSwat
+  # WOLFGATE END
   fallbacks:
   - TsfmcCombatBoots
 
@@ -64,10 +170,19 @@
 - type: loadoutGroup
   id: TsfmcGloves
   name: loadout-group-contractor-gloves
+  hidden: false # WOLFGATE(RMCClothing): ported RMC-14 clothing gives this slot a choice
   minLimit: 1
   loadouts:
   - TsfmcCombatGloves
   - TsfmcFighterGloves # Forge-Change
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutGlovesBlack
+  - WFRMCLoadoutGlovesBrown
+  - WFRMCLoadoutGlovesGrey
+  - WFRMCLoadoutGlovesLightBrown
+  - WFRMCLoadoutGlovesLeatherBlack
+  - WFRMCLoadoutGlovesVeteran
+  # WOLFGATE END
   fallbacks:
   - TsfmcCombatGloves
 
@@ -80,6 +195,14 @@
   - TsfmcCombatGloves
   - TsfmcNitrileGloves
   - TsfmcLatexGloves
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutGlovesBlack
+  - WFRMCLoadoutGlovesBrown
+  - WFRMCLoadoutGlovesGrey
+  - WFRMCLoadoutGlovesLightBrown
+  - WFRMCLoadoutGlovesLeatherBlack
+  - WFRMCLoadoutGlovesVeteran
+  # WOLFGATE END
   fallbacks:
   - TsfmcNitrileGloves
 # region Belt
@@ -93,6 +216,26 @@
   - TsfmcCombatWebbingLarge
   - ContractorClothingBeltSheathFilled
   - SpecialSabreTsf
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutBeltMarine
+  - WFRMCLoadoutBeltSparePouch
+  - WFRMCLoadoutBeltMedicBag
+  - WFRMCLoadoutBeltMortar
+  - WFRMCLoadoutBeltHeavyGunner
+  - WFRMCLoadoutBeltHolster
+  - WFRMCLoadoutBeltTanker
+  - WFRMCLoadoutBeltMedical
+  - WFRMCLoadoutBeltMachinegunner
+  - WFRMCLoadoutBeltUtility
+  - WFRMCLoadoutBeltCombatUtility
+  - WFRMCLoadoutBeltConstruction
+  - WFRMCLoadoutBeltSecurity
+  - WFRMCLoadoutBeltGrenade
+  - WFRMCLoadoutBeltHolsterSMG
+  - WFRMCLoadoutBeltTanAmmo
+  - WFRMCLoadoutBeltTanGeneral
+  - WFRMCLoadoutBeltTanMedical
+  # WOLFGATE END
   fallbacks:
   - TsfmcCombatWebbing
 
@@ -116,6 +259,26 @@
   - TsfmcCombatWebbingMedical
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutBeltMarine
+  - WFRMCLoadoutBeltSparePouch
+  - WFRMCLoadoutBeltMedicBag
+  - WFRMCLoadoutBeltMortar
+  - WFRMCLoadoutBeltHeavyGunner
+  - WFRMCLoadoutBeltHolster
+  - WFRMCLoadoutBeltTanker
+  - WFRMCLoadoutBeltMedical
+  - WFRMCLoadoutBeltMachinegunner
+  - WFRMCLoadoutBeltUtility
+  - WFRMCLoadoutBeltCombatUtility
+  - WFRMCLoadoutBeltConstruction
+  - WFRMCLoadoutBeltSecurity
+  - WFRMCLoadoutBeltGrenade
+  - WFRMCLoadoutBeltHolsterSMG
+  - WFRMCLoadoutBeltTanAmmo
+  - WFRMCLoadoutBeltTanGeneral
+  - WFRMCLoadoutBeltTanMedical
+  # WOLFGATE END
   fallbacks:
   - TsfmcCombatWebbingMedical
 
@@ -128,6 +291,46 @@
   loadouts:
   - TsfmcGaiter
   - TsfmcGasmask
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutKeffiyehKeffiyeh
+  - WFRMCLoadoutKeffiyehKeffiyehBlack
+  - WFRMCLoadoutKeffiyehKeffiyehBlue
+  - WFRMCLoadoutKeffiyehKeffiyehGreen
+  - WFRMCLoadoutKeffiyehKeffiyehRed
+  - WFRMCLoadoutKeffiyehKeffiyehWhite
+  - WFRMCLoadoutScarfAlpha
+  - WFRMCLoadoutScarfBlack
+  - WFRMCLoadoutScarfBravo
+  - WFRMCLoadoutScarfCharlie
+  - WFRMCLoadoutScarfDelta
+  - WFRMCLoadoutScarfEcho
+  - WFRMCLoadoutScarfGray
+  - WFRMCLoadoutScarfGreen
+  - WFRMCLoadoutScarfTan
+  - WFRMCLoadoutNeckerchiefAlpha
+  - WFRMCLoadoutNeckerchiefBlack
+  - WFRMCLoadoutNeckerchiefBravo
+  - WFRMCLoadoutNeckerchiefCharlie
+  - WFRMCLoadoutNeckerchiefDelta
+  - WFRMCLoadoutNeckerchiefEcho
+  - WFRMCLoadoutNeckerchiefGray
+  - WFRMCLoadoutNeckerchiefGreen
+  - WFRMCLoadoutNeckerchiefTan
+  - WFRMCLoadoutNeckerchiefWhite
+  - WFRMCLoadoutSmock
+  - WFRMCLoadoutTornScarfBlack
+  - WFRMCLoadoutTornScarfDesert
+  - WFRMCLoadoutTornScarfGreen
+  - WFRMCLoadoutTornScarfGrey
+  - WFRMCLoadoutTornScarfSnow
+  - WFRMCLoadoutTornScarfUrban
+  - WFRMCLoadoutCoifBalaclava
+  - WFRMCLoadoutCoifCoif
+  - WFRMCLoadoutCoifGreenCoif
+  - WFRMCLoadoutCoifGreyCoif
+  - WFRMCLoadoutCoifTanCoif
+  - WFRMCLoadoutCoifSkullCoif
+  # WOLFGATE END
   - TsfmcGasmaskFull # Forge-Change
   fallbacks:
   - TsfmcGaiter
@@ -145,9 +348,18 @@
 - type: loadoutGroup
   id: TsfmcGlasses
   name: loadout-group-contractor-glasses
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # WOLFGATE(RMCClothing): ported RMC-14 clothing gives this slot a choice
   loadouts:
   - TsfmcHud
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutGogglesBallisticGoggles
+  - WFRMCLoadoutGogglesM1A1BallisticGoggles
+  - WFRMCLoadoutGogglesM1A1BallisticGogglesBlue
+  - WFRMCLoadoutGogglesBlackBallisticGoggles
+  - WFRMCLoadoutGogglesBallisticGogglesRcm
+  - WFRMCLoadoutGogglesBallisticGogglesRcmTint
+  - WFRMCLoadoutGogglesSwatgoggles
+  # WOLFGATE END
   fallbacks:
   - TsfmcHud
 
@@ -155,10 +367,96 @@
 - type: loadoutGroup
   id: TsfmcNeck
   name: loadout-group-contractor-neck
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false
   minLimit: 1
   loadouts:
   - TsfmcClothingNeckIFFCyan
+  - TsfmcClothingNeckWearableCameraTSF
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutNeckScarfAlpha
+  - WFRMCLoadoutNeckScarfBlack
+  - WFRMCLoadoutNeckScarfBravo
+  - WFRMCLoadoutNeckScarfCharlie
+  - WFRMCLoadoutNeckScarfDelta
+  - WFRMCLoadoutNeckScarfEcho
+  - WFRMCLoadoutNeckScarfGray
+  - WFRMCLoadoutNeckScarfGreen
+  - WFRMCLoadoutNeckScarfTan
+  - WFRMCLoadoutNeckNeckerchiefAlpha
+  - WFRMCLoadoutNeckNeckerchiefBlack
+  - WFRMCLoadoutNeckNeckerchiefBravo
+  - WFRMCLoadoutNeckNeckerchiefCharlie
+  - WFRMCLoadoutNeckNeckerchiefDelta
+  - WFRMCLoadoutNeckNeckerchiefEcho
+  - WFRMCLoadoutNeckNeckerchiefGray
+  - WFRMCLoadoutNeckNeckerchiefGreen
+  - WFRMCLoadoutNeckNeckerchiefTan
+  - WFRMCLoadoutNeckNeckerchiefWhite
+  - WFRMCLoadoutNeckSmock
+  - WFRMCLoadoutNeckTornScarfBlack
+  - WFRMCLoadoutNeckTornScarfDesert
+  - WFRMCLoadoutNeckTornScarfGreen
+  - WFRMCLoadoutNeckTornScarfGrey
+  - WFRMCLoadoutNeckTornScarfSnow
+  - WFRMCLoadoutNeckTornScarfUrban
+  - WFRMCLoadoutPoncho
+  - WFRMCLoadoutNeckGuard
+  - WFRMCLoadoutTieBlack
+  - WFRMCLoadoutTieBlue
+  - WFRMCLoadoutTieGold
+  - WFRMCLoadoutTieGreen
+  - WFRMCLoadoutTieHorrible
+  - WFRMCLoadoutTiePurple
+  - WFRMCLoadoutTieRed
+  - WFRMCLoadoutArmbandRedArmband
+  - WFRMCLoadoutArmbandAlphaArmband
+  - WFRMCLoadoutArmbandBravoArmband
+  - WFRMCLoadoutArmbandCharlieArmband
+  - WFRMCLoadoutArmbandDeltaArmband
+  - WFRMCLoadoutArmbandEchoArmband
+  - WFRMCLoadoutArmbandFoxtrotArmband
+  - WFRMCLoadoutArmbandSquadArmband
+  - WFRMCLoadoutArmbandMedArmband
+  - WFRMCLoadoutArmbandMedGreenArmband
+  - WFRMCLoadoutArmbandEngiArmband
+  - WFRMCLoadoutArmbandMpArmband
+  - WFRMCLoadoutDropPouchDropPouch
+  - WFRMCLoadoutDropPouchDropPouchBlack
+  - WFRMCLoadoutDropPouchDropPouchRcm
+  - WFRMCLoadoutDropPouchGrenadePouch
+  - WFRMCLoadoutDropPouchMl66aPouch
+  - WFRMCLoadoutLegPouch
+  - WFRMCLoadoutArmorPouchesMag
+  - WFRMCLoadoutArmorPouchesDrum
+  - WFRMCLoadoutArmorPouchesNade
+  - WFRMCLoadoutArmorPouchesShell
+  - WFRMCLoadoutArmorPouchesPouch
+  - WFRMCLoadoutShoulderPads
+  - WFRMCLoadoutBracers
+  - WFRMCLoadoutThighGuards
+  - WFRMCLoadoutShinGuards
+  - WFRMCLoadoutGroinPlate
+  - WFRMCLoadoutArmorPaintSkull
+  - WFRMCLoadoutArmorPaintCross
+  - WFRMCLoadoutArmorPaintHeart
+  - WFRMCLoadoutArmorPaintMedic
+  - WFRMCLoadoutArmorPaintTarget
+  - WFRMCLoadoutArmorPaintSmiley
+  - WFRMCLoadoutArmorPaintMixtape
+  - WFRMCLoadoutArmorPaintInscription
+  - WFRMCLoadoutArmorPaintNeutral
+  - WFRMCLoadoutPatchTSFMC
+  - WFRMCLoadoutPatchTSFMCRecon
+  - WFRMCLoadoutPatchTSFFlag
+  - WFRMCLoadoutPatchTSFFlagSquare
+  - WFRMCLoadoutPatchTSFMCSenior
+  - WFRMCLoadoutPatchTSFMCDevils
+  - WFRMCLoadoutPatchTSFMCFalcons
+  - WFRMCLoadoutPatchTSFMCFalconsLarge
+  - WFRMCLoadoutPatchMedic
+  - WFRMCLoadoutPatchOlive
+  - WFRMCLoadoutPatchPeace
+  # WOLFGATE END
 
 - type: loadoutGroup
   id: TsfmcNeckEngi
@@ -168,6 +466,92 @@
   loadouts:
   - TsfmcClothingNeckIFFOrange
   - TsfmcClothingNeckIFFCyan
+  - TsfmcClothingNeckWearableCameraTSF
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutNeckScarfAlpha
+  - WFRMCLoadoutNeckScarfBlack
+  - WFRMCLoadoutNeckScarfBravo
+  - WFRMCLoadoutNeckScarfCharlie
+  - WFRMCLoadoutNeckScarfDelta
+  - WFRMCLoadoutNeckScarfEcho
+  - WFRMCLoadoutNeckScarfGray
+  - WFRMCLoadoutNeckScarfGreen
+  - WFRMCLoadoutNeckScarfTan
+  - WFRMCLoadoutNeckNeckerchiefAlpha
+  - WFRMCLoadoutNeckNeckerchiefBlack
+  - WFRMCLoadoutNeckNeckerchiefBravo
+  - WFRMCLoadoutNeckNeckerchiefCharlie
+  - WFRMCLoadoutNeckNeckerchiefDelta
+  - WFRMCLoadoutNeckNeckerchiefEcho
+  - WFRMCLoadoutNeckNeckerchiefGray
+  - WFRMCLoadoutNeckNeckerchiefGreen
+  - WFRMCLoadoutNeckNeckerchiefTan
+  - WFRMCLoadoutNeckNeckerchiefWhite
+  - WFRMCLoadoutNeckSmock
+  - WFRMCLoadoutNeckTornScarfBlack
+  - WFRMCLoadoutNeckTornScarfDesert
+  - WFRMCLoadoutNeckTornScarfGreen
+  - WFRMCLoadoutNeckTornScarfGrey
+  - WFRMCLoadoutNeckTornScarfSnow
+  - WFRMCLoadoutNeckTornScarfUrban
+  - WFRMCLoadoutPoncho
+  - WFRMCLoadoutNeckGuard
+  - WFRMCLoadoutTieBlack
+  - WFRMCLoadoutTieBlue
+  - WFRMCLoadoutTieGold
+  - WFRMCLoadoutTieGreen
+  - WFRMCLoadoutTieHorrible
+  - WFRMCLoadoutTiePurple
+  - WFRMCLoadoutTieRed
+  - WFRMCLoadoutArmbandRedArmband
+  - WFRMCLoadoutArmbandAlphaArmband
+  - WFRMCLoadoutArmbandBravoArmband
+  - WFRMCLoadoutArmbandCharlieArmband
+  - WFRMCLoadoutArmbandDeltaArmband
+  - WFRMCLoadoutArmbandEchoArmband
+  - WFRMCLoadoutArmbandFoxtrotArmband
+  - WFRMCLoadoutArmbandSquadArmband
+  - WFRMCLoadoutArmbandMedArmband
+  - WFRMCLoadoutArmbandMedGreenArmband
+  - WFRMCLoadoutArmbandEngiArmband
+  - WFRMCLoadoutArmbandMpArmband
+  - WFRMCLoadoutDropPouchDropPouch
+  - WFRMCLoadoutDropPouchDropPouchBlack
+  - WFRMCLoadoutDropPouchDropPouchRcm
+  - WFRMCLoadoutDropPouchGrenadePouch
+  - WFRMCLoadoutDropPouchMl66aPouch
+  - WFRMCLoadoutLegPouch
+  - WFRMCLoadoutArmorPouchesMag
+  - WFRMCLoadoutArmorPouchesDrum
+  - WFRMCLoadoutArmorPouchesNade
+  - WFRMCLoadoutArmorPouchesShell
+  - WFRMCLoadoutArmorPouchesPouch
+  - WFRMCLoadoutShoulderPads
+  - WFRMCLoadoutBracers
+  - WFRMCLoadoutThighGuards
+  - WFRMCLoadoutShinGuards
+  - WFRMCLoadoutGroinPlate
+  - WFRMCLoadoutArmorPaintSkull
+  - WFRMCLoadoutArmorPaintCross
+  - WFRMCLoadoutArmorPaintHeart
+  - WFRMCLoadoutArmorPaintMedic
+  - WFRMCLoadoutArmorPaintTarget
+  - WFRMCLoadoutArmorPaintSmiley
+  - WFRMCLoadoutArmorPaintMixtape
+  - WFRMCLoadoutArmorPaintInscription
+  - WFRMCLoadoutArmorPaintNeutral
+  - WFRMCLoadoutPatchTSFMC
+  - WFRMCLoadoutPatchTSFMCRecon
+  - WFRMCLoadoutPatchTSFFlag
+  - WFRMCLoadoutPatchTSFFlagSquare
+  - WFRMCLoadoutPatchTSFMCSenior
+  - WFRMCLoadoutPatchTSFMCDevils
+  - WFRMCLoadoutPatchTSFMCFalcons
+  - WFRMCLoadoutPatchTSFMCFalconsLarge
+  - WFRMCLoadoutPatchMedic
+  - WFRMCLoadoutPatchOlive
+  - WFRMCLoadoutPatchPeace
+  # WOLFGATE END
 
 - type: loadoutGroup
   id: TsfmcNeckMedic
@@ -177,6 +561,92 @@
   loadouts:
   - TsfmcClothingNeckIFFWhite
   - TsfmcClothingNeckIFFCyan
+  - TsfmcClothingNeckWearableCameraTSF
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutNeckScarfAlpha
+  - WFRMCLoadoutNeckScarfBlack
+  - WFRMCLoadoutNeckScarfBravo
+  - WFRMCLoadoutNeckScarfCharlie
+  - WFRMCLoadoutNeckScarfDelta
+  - WFRMCLoadoutNeckScarfEcho
+  - WFRMCLoadoutNeckScarfGray
+  - WFRMCLoadoutNeckScarfGreen
+  - WFRMCLoadoutNeckScarfTan
+  - WFRMCLoadoutNeckNeckerchiefAlpha
+  - WFRMCLoadoutNeckNeckerchiefBlack
+  - WFRMCLoadoutNeckNeckerchiefBravo
+  - WFRMCLoadoutNeckNeckerchiefCharlie
+  - WFRMCLoadoutNeckNeckerchiefDelta
+  - WFRMCLoadoutNeckNeckerchiefEcho
+  - WFRMCLoadoutNeckNeckerchiefGray
+  - WFRMCLoadoutNeckNeckerchiefGreen
+  - WFRMCLoadoutNeckNeckerchiefTan
+  - WFRMCLoadoutNeckNeckerchiefWhite
+  - WFRMCLoadoutNeckSmock
+  - WFRMCLoadoutNeckTornScarfBlack
+  - WFRMCLoadoutNeckTornScarfDesert
+  - WFRMCLoadoutNeckTornScarfGreen
+  - WFRMCLoadoutNeckTornScarfGrey
+  - WFRMCLoadoutNeckTornScarfSnow
+  - WFRMCLoadoutNeckTornScarfUrban
+  - WFRMCLoadoutPoncho
+  - WFRMCLoadoutNeckGuard
+  - WFRMCLoadoutTieBlack
+  - WFRMCLoadoutTieBlue
+  - WFRMCLoadoutTieGold
+  - WFRMCLoadoutTieGreen
+  - WFRMCLoadoutTieHorrible
+  - WFRMCLoadoutTiePurple
+  - WFRMCLoadoutTieRed
+  - WFRMCLoadoutArmbandRedArmband
+  - WFRMCLoadoutArmbandAlphaArmband
+  - WFRMCLoadoutArmbandBravoArmband
+  - WFRMCLoadoutArmbandCharlieArmband
+  - WFRMCLoadoutArmbandDeltaArmband
+  - WFRMCLoadoutArmbandEchoArmband
+  - WFRMCLoadoutArmbandFoxtrotArmband
+  - WFRMCLoadoutArmbandSquadArmband
+  - WFRMCLoadoutArmbandMedArmband
+  - WFRMCLoadoutArmbandMedGreenArmband
+  - WFRMCLoadoutArmbandEngiArmband
+  - WFRMCLoadoutArmbandMpArmband
+  - WFRMCLoadoutDropPouchDropPouch
+  - WFRMCLoadoutDropPouchDropPouchBlack
+  - WFRMCLoadoutDropPouchDropPouchRcm
+  - WFRMCLoadoutDropPouchGrenadePouch
+  - WFRMCLoadoutDropPouchMl66aPouch
+  - WFRMCLoadoutLegPouch
+  - WFRMCLoadoutArmorPouchesMag
+  - WFRMCLoadoutArmorPouchesDrum
+  - WFRMCLoadoutArmorPouchesNade
+  - WFRMCLoadoutArmorPouchesShell
+  - WFRMCLoadoutArmorPouchesPouch
+  - WFRMCLoadoutShoulderPads
+  - WFRMCLoadoutBracers
+  - WFRMCLoadoutThighGuards
+  - WFRMCLoadoutShinGuards
+  - WFRMCLoadoutGroinPlate
+  - WFRMCLoadoutArmorPaintSkull
+  - WFRMCLoadoutArmorPaintCross
+  - WFRMCLoadoutArmorPaintHeart
+  - WFRMCLoadoutArmorPaintMedic
+  - WFRMCLoadoutArmorPaintTarget
+  - WFRMCLoadoutArmorPaintSmiley
+  - WFRMCLoadoutArmorPaintMixtape
+  - WFRMCLoadoutArmorPaintInscription
+  - WFRMCLoadoutArmorPaintNeutral
+  - WFRMCLoadoutPatchTSFMC
+  - WFRMCLoadoutPatchTSFMCRecon
+  - WFRMCLoadoutPatchTSFFlag
+  - WFRMCLoadoutPatchTSFFlagSquare
+  - WFRMCLoadoutPatchTSFMCSenior
+  - WFRMCLoadoutPatchTSFMCDevils
+  - WFRMCLoadoutPatchTSFMCFalcons
+  - WFRMCLoadoutPatchTSFMCFalconsLarge
+  - WFRMCLoadoutPatchMedic
+  - WFRMCLoadoutPatchOlive
+  - WFRMCLoadoutPatchPeace
+  # WOLFGATE END
 
 # region Glasses
 - type: loadoutGroup
@@ -199,6 +669,45 @@
   - TsfmcBeret
   - TsfmcUtilityCap
   - TsfmcBeretCommon
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutHelmetM10
+  - WFRMCLoadoutHelmetM10Officer
+  - WFRMCLoadoutHelmetM11
+  - WFRMCLoadoutHelmetM12
+  - WFRMCLoadoutHelmetM30
+  - WFRMCLoadoutHelmetM35
+  - WFRMCLoadoutHelmetM3G4
+  - WFRMCLoadoutHelmetM3Scout
+  - WFRMCLoadoutHelmetM50
+  - WFRMCLoadoutHelmetMarsoc
+  - WFRMCLoadoutHelmetM45
+  - WFRMCLoadoutHatBeret
+  - WFRMCLoadoutHatBeretTan
+  - WFRMCLoadoutHatCap
+  - WFRMCLoadoutHatCapOfficer
+  - WFRMCLoadoutHatFlapCap
+  - WFRMCLoadoutHatDressEnlisted
+  - WFRMCLoadoutHatDressOfficer
+  - WFRMCLoadoutHatBoonie
+  - WFRMCLoadoutHatBoonieTan
+  - WFRMCLoadoutHatBeaniesBeanie
+  - WFRMCLoadoutHatBeaniesGray
+  - WFRMCLoadoutHatBeaniesGreen
+  - WFRMCLoadoutHatBeaniesTan
+  - WFRMCLoadoutHatHeadbandBrown
+  - WFRMCLoadoutHatHeadbandGray
+  - WFRMCLoadoutHatHeadbandGreen
+  - WFRMCLoadoutHatHeadbandRed
+  - WFRMCLoadoutHatHeadbandTan
+  # WOLFGATE END
+
+- type: loadoutGroup
+  id: TsfmcInfantryHead
+  name: loadout-group-contractor-head
+  minLimit: 1
+  hidden: true
+  loadouts:
+  - TsfmcHelmet
 
 - type: loadoutGroup
   id: TsfmcHeadMedic
@@ -210,6 +719,35 @@
   - TsfmcBeretMedic
   - TsfmcUtilityCap
   - TsfmcBeretCommon
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutHelmetM10
+  - WFRMCLoadoutHelmetM10Medic
+  - WFRMCLoadoutHelmetM11
+  - WFRMCLoadoutHelmetM12
+  - WFRMCLoadoutHelmetM30
+  - WFRMCLoadoutHelmetM3Scout
+  - WFRMCLoadoutHelmetM50
+  - WFRMCLoadoutHelmetMarsoc
+  - WFRMCLoadoutHelmetM45
+  - WFRMCLoadoutHatBeret
+  - WFRMCLoadoutHatBeretTan
+  - WFRMCLoadoutHatCap
+  - WFRMCLoadoutHatCapOfficer
+  - WFRMCLoadoutHatFlapCap
+  - WFRMCLoadoutHatDressEnlisted
+  - WFRMCLoadoutHatDressOfficer
+  - WFRMCLoadoutHatBoonie
+  - WFRMCLoadoutHatBoonieTan
+  - WFRMCLoadoutHatBeaniesBeanie
+  - WFRMCLoadoutHatBeaniesGray
+  - WFRMCLoadoutHatBeaniesGreen
+  - WFRMCLoadoutHatBeaniesTan
+  - WFRMCLoadoutHatHeadbandBrown
+  - WFRMCLoadoutHatHeadbandGray
+  - WFRMCLoadoutHatHeadbandGreen
+  - WFRMCLoadoutHatHeadbandRed
+  - WFRMCLoadoutHatHeadbandTan
+  # WOLFGATE END
 
 - type: loadoutGroup
   id: TsfmcHeadEngi
@@ -219,6 +757,36 @@
   - TsfmcBeretEngineer
   - TsfmcUtilityCap
   - TsfmcBeretCommon
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutHelmetM10
+  - WFRMCLoadoutHelmetM10Tech
+  - WFRMCLoadoutHelmetM11
+  - WFRMCLoadoutHelmetM12
+  - WFRMCLoadoutHelmetM30
+  - WFRMCLoadoutHelmetM3Demo
+  - WFRMCLoadoutHelmetM3Scout
+  - WFRMCLoadoutHelmetM50
+  - WFRMCLoadoutHelmetMarsoc
+  - WFRMCLoadoutHelmetM45
+  - WFRMCLoadoutHatBeret
+  - WFRMCLoadoutHatBeretTan
+  - WFRMCLoadoutHatCap
+  - WFRMCLoadoutHatCapOfficer
+  - WFRMCLoadoutHatFlapCap
+  - WFRMCLoadoutHatDressEnlisted
+  - WFRMCLoadoutHatDressOfficer
+  - WFRMCLoadoutHatBoonie
+  - WFRMCLoadoutHatBoonieTan
+  - WFRMCLoadoutHatBeaniesBeanie
+  - WFRMCLoadoutHatBeaniesGray
+  - WFRMCLoadoutHatBeaniesGreen
+  - WFRMCLoadoutHatBeaniesTan
+  - WFRMCLoadoutHatHeadbandBrown
+  - WFRMCLoadoutHatHeadbandGray
+  - WFRMCLoadoutHatHeadbandGreen
+  - WFRMCLoadoutHatHeadbandRed
+  - WFRMCLoadoutHatHeadbandTan
+  # WOLFGATE END
 
 # region Headset
 # Grunt headsets
@@ -251,6 +819,35 @@
   loadouts:
   - TsfmcClothingOuterArmorBPVestLight
   - TsfmcClothingOuterArmorBPVestMedium
+  # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
+  - WFRMCLoadoutArmorM3
+  - WFRMCLoadoutArmorM3L
+  - WFRMCLoadoutArmorM3EOD
+  - WFRMCLoadoutArmorM3T
+  - WFRMCLoadoutArmorB12
+  - WFRMCLoadoutArmorM3G4
+  - WFRMCLoadoutArmorM35
+  - WFRMCLoadoutArmorML66A
+  - WFRMCLoadoutArmorXM4
+  - WFRMCLoadoutArmorM3XL
+  - WFRMCLoadoutArmorM3Scout
+  - WFRMCLoadoutArmorM70Flak
+  - WFRMCLoadoutArmorM3Officer
+  - WFRMCLoadoutCoatService
+  - WFRMCLoadoutCoatTanker
+  - WFRMCLoadoutCoatPilot
+  - WFRMCLoadoutCoatDressEnlisted
+  - WFRMCLoadoutCoatDressSenior
+  - WFRMCLoadoutGhillie
+  - WFRMCLoadoutGhillieUDEP
+  - WFRMCLoadoutCoatSnow
+  - WFRMCLoadoutCoatSnowGreen
+  - WFRMCLoadoutCoatSnowNavy
+  - WFRMCLoadoutCoatWindbreaker
+  - WFRMCLoadoutCoatWindbreakerBrown
+  - WFRMCLoadoutCoatWindbreakerGrey
+  - WFRMCLoadoutCoatWindbreakerExpedition
+  # WOLFGATE END
   fallbacks:
   - TsfmcClothingOuterArmorBPVestLight
 

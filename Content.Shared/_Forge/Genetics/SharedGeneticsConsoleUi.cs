@@ -63,6 +63,22 @@ public sealed class GeneticsConsoleBranchEntry
     public string Title = string.Empty;
     public string Description = string.Empty;
     public List<byte> BlockHints = new();
+    public List<GeneticsConsolePhenotypeEntry> Phenotypes = new();
+}
+
+[Serializable, NetSerializable]
+public sealed class GeneticsConsolePhenotypeEntry
+{
+    public string GeneId = string.Empty;
+    public string Name = string.Empty;
+    public string Description = string.Empty;
+    public GeneQuality Quality;
+    public bool Active;
+    public bool Assembled;
+    public bool Forced;
+    public bool CanIsolate;
+    public bool CanDeactivate;
+    public bool CanClean;
 }
 
 [Serializable, NetSerializable]
@@ -74,6 +90,8 @@ public sealed class GeneticsConsoleDiscoveryEntry
     public GeneQuality Quality;
     public GeneBranch Branch;
     public string Sequence = string.Empty;
+    public bool Complex;
+    public string Parents = string.Empty;
 }
 
 [Serializable, NetSerializable]

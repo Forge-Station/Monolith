@@ -1,0 +1,311 @@
+# Leviathan organ-gated T5 shields
+
+- type: entity
+  id: ShieldGeneratorForgeDrakeMantle
+  parent: ShieldGeneratorFSG
+  name: V-D Drake Mantle Shield Generator
+  suffix: tier 5, Leviathan
+  description: >-
+    A void-drake starfire lattice that drinks incoming fire and regenerates like a living star.
+    Requires a starfire gland to fabricate.
+  components:
+  - type: ShipShieldEmitter
+    healPerSecond: 5200
+    damageExp: 0.95
+    baseDraw: 130000
+    maxDraw: 390000
+    unpoweredBonus: 6.5
+    damageLimit: 650000
+    shieldTier: 5
+    bluespaceTeleportImmune: true
+    damageOverloadTimePunishment: 140
+    shieldColor: "#C44DFF"
+    collisionResistanceMultiplier: 0.35
+    shieldProjectileAbsorptionFraction: 1
+    shieldEmpDamageMultiplier: 0.6
+    shieldExplosionDamageMultiplier: 0.6
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_leviathan_drake.rsi
+    offset: 1,-1
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#C44DFF"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25, -2.25, 2.25, 0.25"
+        density: 900
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194
+          - 0
+          - 0
+          - 6
+          temperature: 752.48
+    - trigger:
+        !type:DamageTrigger
+        damage: 1800
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 3
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 1100
+  - type: ApcPowerReceiver
+    powerLoad: 130000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#C44DFF"
+  - type: Machine
+    board: MachineShieldForgeDrakeMantleCircuitboard
+  - type: Construction
+    graph: Machine3x3FSG
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+  - type: ShipRepairable
+    repairTime: 52
+    repairCost: 560
+  - type: StaticPrice
+    price: 95000
+
+- type: entity
+  id: ShieldGeneratorForgeWormCoil
+  parent: ShieldGeneratorFSG
+  name: V-W Worm Coil Shield Generator
+  suffix: tier 5, Leviathan
+  description: >-
+    Folded void-worm spacetime in a lattice that shrugs off explosive shock. Hull tears still hurt.
+    Requires a warp core to fabricate.
+  components:
+  - type: ShipShieldEmitter
+    healPerSecond: 2800
+    damageExp: 1.0
+    baseDraw: 125000
+    maxDraw: 375000
+    unpoweredBonus: 5.0
+    damageLimit: 580000
+    shieldTier: 5
+    bluespaceTeleportImmune: true
+    damageOverloadTimePunishment: 180
+    shieldColor: "#5DFFC8"
+    collisionResistanceMultiplier: 0.25
+    shieldExplosionDamageMultiplier: 0
+    shieldEmpDamageMultiplier: 0.7
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_leviathan_worm.rsi
+    offset: 1,-1
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#5DFFC8"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25, -2.25, 2.25, 0.25"
+        density: 1100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194
+          - 0
+          - 0
+          - 6
+          temperature: 752.48
+    - trigger:
+        !type:DamageTrigger
+        damage: 1800
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 3
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 1100
+  - type: ApcPowerReceiver
+    powerLoad: 125000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#5DFFC8"
+  - type: Machine
+    board: MachineShieldForgeWormCoilCircuitboard
+  - type: Construction
+    graph: Machine3x3FSG
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+  - type: ShipRepairable
+    repairTime: 52
+    repairCost: 540
+  - type: StaticPrice
+    price: 90000
+
+- type: entity
+  id: ShieldGeneratorForgeMedusaVeil
+  parent: ShieldGeneratorFSG
+  name: V-M Medusa Veil Shield Generator
+  suffix: tier 5, Leviathan
+  description: >-
+    A living capacitor veil that nullifies EMP stress on the bubble. Electronics behind it still thank you.
+    Requires an ion organ to fabricate.
+  components:
+  - type: ShipShieldEmitter
+    healPerSecond: 3000
+    damageExp: 1.02
+    baseDraw: 120000
+    maxDraw: 360000
+    unpoweredBonus: 5.2
+    damageLimit: 560000
+    shieldTier: 5
+    bluespaceTeleportImmune: true
+    damageOverloadTimePunishment: 170
+    shieldColor: "#88a0ff"
+    collisionResistanceMultiplier: 0.35
+    shieldEmpDamageMultiplier: 0
+    shieldExplosionDamageMultiplier: 0.7
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/shield_leviathan_medusa.rsi
+    offset: 1,-1
+    snapCardinals: false
+    layers:
+    - state: base
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+    - state: light
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#88a0ff"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25, -2.25, 2.25, 0.25"
+        density: 850
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ExplodeBehavior
+      - !type:SpawnGasBehavior
+        gasMixture:
+          volume: 1000
+          moles:
+          - 194
+          - 0
+          - 0
+          - 6
+          temperature: 752.48
+    - trigger:
+        !type:DamageTrigger
+        damage: 1800
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 3
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 4000
+    intensitySlope: 4
+    totalIntensity: 1100
+  - type: ApcPowerReceiver
+    powerLoad: 120000
+  - type: PointLight
+    enabled: false
+    castShadows: true
+    radius: 2
+    energy: 1.5
+    color: "#88a0ff"
+  - type: Machine
+    board: MachineShieldForgeMedusaVeilCircuitboard
+  - type: Construction
+    graph: Machine3x3FSG
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+  - type: ShipRepairable
+    repairTime: 52
+    repairCost: 550
+  - type: StaticPrice
+    price: 92000

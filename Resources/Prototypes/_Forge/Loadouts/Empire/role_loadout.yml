@@ -26,6 +26,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksNeophyte # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Soldier
@@ -56,6 +57,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksAuxilia # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Praetorian
@@ -86,6 +88,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksPraetorian # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Cardinal

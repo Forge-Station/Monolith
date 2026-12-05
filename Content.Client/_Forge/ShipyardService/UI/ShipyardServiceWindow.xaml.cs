@@ -23,6 +23,8 @@ public sealed partial class ShipyardServiceWindow : FancyWindow
     public event Action? UpgradePartsPressed;
     public event Action? ReinforcePressed;
     public event Action? PlastitaniumPressed;
+    public event Action? VoidPlatingPressed;
+    public event Action? VoidEmpPressed;
     public event Action<NetEntity>? ShuttleSelected;
     public event Action? OpenGridPressed;
 
@@ -35,6 +37,8 @@ public sealed partial class ShipyardServiceWindow : FancyWindow
         UpgradePartsButton.OnPressed += _ => UpgradePartsPressed?.Invoke();
         ReinforceButton.OnPressed += _ => ReinforcePressed?.Invoke();
         PlastitaniumButton.OnPressed += _ => PlastitaniumPressed?.Invoke();
+        VoidPlatingButton.OnPressed += _ => VoidPlatingPressed?.Invoke();
+        VoidEmpButton.OnPressed += _ => VoidEmpPressed?.Invoke();
         GridButton.OnPressed += _ => OpenGridPressed?.Invoke();
         ShuttleOption.OnItemSelected += args =>
         {
@@ -95,10 +99,14 @@ public sealed partial class ShipyardServiceWindow : FancyWindow
             PartsInfoLabel.SetMessage(new FormattedMessage());
             ReinforceInfoLabel.SetMessage(new FormattedMessage());
             PlastitaniumInfoLabel.SetMessage(new FormattedMessage());
+            VoidPlatingInfoLabel.SetMessage(new FormattedMessage());
+            VoidEmpInfoLabel.SetMessage(new FormattedMessage());
             RepairButton.Disabled = true;
             UpgradePartsButton.Disabled = true;
             ReinforceButton.Disabled = true;
             PlastitaniumButton.Disabled = true;
+            VoidPlatingButton.Disabled = true;
+            VoidEmpButton.Disabled = true;
             GridButton.Disabled = true;
             return;
         }
@@ -119,11 +127,25 @@ public sealed partial class ShipyardServiceWindow : FancyWindow
         PlastitaniumInfoLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(Loc.GetString("shipyard-service-plastitanium-info",
             ("count", quote.PlastitaniumCount),
             ("amount", BankSystemExtensions.ToSpesoString(quote.PlastitaniumCost)))));
+        VoidPlatingInfoLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(Loc.GetString("shipyard-service-void-plating-info",
+            ("count", quote.VoidPlatingCount),
+            ("sheets", quote.VoidPlatingSheetsNeeded),
+            ("have", quote.VoidPlatingSheetsAvailable),
+            ("amount", BankSystemExtensions.ToSpesoString(quote.VoidPlatingCost)))));
+        VoidEmpInfoLabel.SetMessage(FormattedMessage.FromMarkupOrThrow(Loc.GetString("shipyard-service-void-emp-info",
+            ("count", quote.VoidEmpLatticeCount),
+            ("organs", quote.VoidEmpOrgansNeeded),
+            ("have", quote.VoidEmpOrgansAvailable),
+            ("amount", BankSystemExtensions.ToSpesoString(quote.VoidEmpLatticeCost)))));
 
         RepairButton.Disabled = quote.RepairCount <= 0 || quote.RepairOnCooldown;
         UpgradePartsButton.Disabled = quote.PartCount <= 0;
         ReinforceButton.Disabled = quote.ReinforceCount <= 0;
         PlastitaniumButton.Disabled = quote.PlastitaniumCount <= 0;
+        VoidPlatingButton.Disabled = quote.VoidPlatingCount <= 0 ||
+            quote.VoidPlatingSheetsAvailable < quote.VoidPlatingSheetsNeeded;
+        VoidEmpButton.Disabled = quote.VoidEmpLatticeCount <= 0 ||
+            quote.VoidEmpOrgansAvailable < quote.VoidEmpOrgansNeeded;
         GridButton.Disabled = false;
     }
 

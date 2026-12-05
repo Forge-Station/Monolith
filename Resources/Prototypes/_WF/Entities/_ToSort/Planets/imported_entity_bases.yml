@@ -1,0 +1,202 @@
+# Stand-ins for imported parents this build does not have. Wolfgate entities keep their own sprites and components.
+# Each one inherits a local prototype of the same kind: plants, trees, structures, items, a helmet, a vendor, a wall, weeds.
+
+# parent: BaseFlora
+- type: entity
+  parent: BaseFlora
+  id: GoonLantern
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Lighting/lamps_goonstation.rsi
+
+
+# parent: BaseGunWieldable
+- type: entity
+  parent: BaseGunWieldable
+  id: WFHackHarpoonGunRaider
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+
+# parent: BaseTree
+- type: entity
+  parent: BaseStructure
+  id: CoyoteChompBonesLbone
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: CoyoteChompBonesLribs
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: CoyoteChompBonesLribs1
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: CoyoteChompBonesLskullW
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgBoneSkullHalf
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgBoneSkullHalf2
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgStatueBoneRib
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgStatueBoneRib2
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgStatueBoneSkull
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropTyrargoVehicleHumvee
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropTyrargoVehicleHumveeDestroyed
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropTyrargoVehicleTruck
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_truck.rsi
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropTyrargoVehicleTruckAlt
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_truck.rsi
+
+- type: entity
+  parent: BaseStructure
+  id: RMCPropVehicleBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCContainerBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+
+# parent: WallSolid
+- type: entity
+  parent: WallSolid
+  id: WallConcreteIndestructible
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+
+# parent: BaseItem
+- type: entity
+  parent: BaseItem
+  id: RMCAPCHardpointBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/hardpoints/apc.rsi
+
+- type: entity
+  parent: BaseItem
+  id: VehicleAmmoBoxBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/ammo/vehicles.rsi
+
+- type: entity
+  parent: BaseItem
+  id: VehicleHumveeHardpointBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/hardpoints/humvee.rsi
+
+- type: entity
+  parent: BaseItem
+  id: VehicleSPPAPCHardpointBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  parent: BaseItem
+  id: VehicleTankHardpointBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/hardpoints/tank.rsi
+
+
+# parent: VendingMachine
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineCredit
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+
+# parent: ClothingHeadHelmetMercenary
+- type: entity
+  parent: ClothingHeadHelmetMercenary
+  id: ClothingHeadHelmetCombatPDV
+  abstract: true
+  categories: [ HideSpawnMenu ]
+
+# parent: BaseFlora
+- type: entity
+  parent: BaseStructure
+  id: WFDrydockCrane
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/Drydock/crane_machine.rsi

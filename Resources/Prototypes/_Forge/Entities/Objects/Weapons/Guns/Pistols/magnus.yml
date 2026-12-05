@@ -1,6 +1,6 @@
 - type: entity
   name: NEK'o Magnus (.357 magnum)
-  parent: BaseWeaponRevolver
+  parent: [BaseWeaponRevolver, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponRevolverMagnus
   description: A revolver. Powerful, spectacular. Like any good revolver.

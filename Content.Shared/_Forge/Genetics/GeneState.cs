@@ -25,6 +25,42 @@ public sealed partial class GeneState
     [DataField]
     public List<string> AppliedComponents = new();
 
+    /// <summary>
+    /// Keys this gene merged into a shared damage-protection buff.
+    /// </summary>
+    [DataField]
+    public List<string> ProtectionKeys = new();
+
+    /// <summary>
+    /// This gene added its own cough source on a shared cough component.
+    /// </summary>
+    [DataField]
+    public bool StackedCough;
+
+    /// <summary>
+    /// This gene added its own factor on a shared damage-coefficient component.
+    /// </summary>
+    [DataField]
+    public bool StackedDamage;
+
+    /// <summary>
+    /// Instability forced this gene on without writing its recipe. It can be stripped without reassembling.
+    /// </summary>
+    [DataField]
+    public bool Forced;
+
+    /// <summary>
+    /// The species rewrite stuck. Clones keep the lock because the genome copies this flag.
+    /// </summary>
+    [DataField]
+    public bool SpeciesLocked;
+
     [DataField]
     public int SequenceLength = 4;
+
+    /// <summary>
+    /// Extra instability from the plasmid promoter that delivered this gene.
+    /// </summary>
+    [DataField]
+    public int InstabilityBonus;
 }

@@ -1,6 +1,6 @@
 # region Empire
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireWindbreaker
   name: empire guardian windbreaker
   description: Windbreaker for empire guardians
@@ -52,7 +52,7 @@
         ents: []
 
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireInqWindbreaker
   name: empire inquisitor windbreaker
   description: Windbreaker for empire inquisitor
@@ -196,7 +196,7 @@
         ents: []
 
 - type: entity
-  parent: ClothingOuterCoatHoSTrench
+  parent: [ClothingOuterCoatHoSTrench, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireLord
   name: lord armored greatcoat
   description: lord armored greatcoat
@@ -220,7 +220,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafect
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat
@@ -244,7 +244,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafectA
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat

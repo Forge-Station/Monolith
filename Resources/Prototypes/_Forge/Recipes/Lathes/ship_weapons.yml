@@ -202,3 +202,64 @@
   parent: ForgeShipWeaponBoardRecipeT4
   id: WeaponLaserTurretApolloCircuitboard
   result: WeaponLaserTurretApolloCircuitboard
+
+# Leviathan T5 — organ-gated (hyper imprinter pack)
+
+- type: latheRecipe
+  abstract: true
+  parent: BaseBluespaceCircuitboardRecipe
+  id: ForgeShipWeaponBoardRecipeT5
+  materials:
+    Steel: 300
+    Glass: 1000
+    Gold: 400
+    Plasma: 300
+    Uranium: 250
+    Bluespace: 150
+    Plastitanium: 200
+    Iridite: 100
+
+- type: latheRecipe
+  parent: ForgeShipWeaponBoardRecipeT5
+  id: WeaponTurretForgeStarfireCircuitboard
+  result: WeaponTurretForgeStarfireCircuitboard
+  materials:
+    Steel: 300
+    Glass: 1000
+    Gold: 400
+    Plasma: 300
+    Uranium: 250
+    Bluespace: 150
+    Plastitanium: 200
+    Iridite: 100
+    StarfireGland: 100
+
+- type: latheRecipe
+  parent: ForgeShipWeaponBoardRecipeT5
+  id: WeaponTurretForgeVoidMawCircuitboard
+  result: WeaponTurretForgeVoidMawCircuitboard
+  materials:
+    Steel: 300
+    Glass: 1000
+    Gold: 400
+    Plasma: 300
+    Uranium: 250
+    Bluespace: 150
+    Plastitanium: 200
+    Iridite: 100
+    WarpCore: 100
+
+- type: latheRecipe
+  parent: ForgeShipWeaponBoardRecipeT5
+  id: WeaponTurretForgeIonHarpoonCircuitboard
+  result: WeaponTurretForgeIonHarpoonCircuitboard
+  materials:
+    Steel: 300
+    Glass: 1000
+    Gold: 400
+    Plasma: 300
+    Uranium: 250
+    Bluespace: 150
+    Plastitanium: 200
+    Iridite: 100
+    IonOrgan: 100

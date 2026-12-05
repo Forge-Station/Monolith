@@ -16,7 +16,9 @@ public enum ShipyardServiceAction : byte
     Repair,
     UpgradeParts,
     Reinforce,
-    Plastitanium
+    Plastitanium,
+    VoidPlating,
+    VoidEmpLattice
 }
 
 [Serializable, NetSerializable]
@@ -61,6 +63,16 @@ public sealed class ShipyardServiceQuote
 
     public int PlastitaniumCount;
     public int PlastitaniumCost;
+
+    public int VoidPlatingCount;
+    public int VoidPlatingCost;
+    public int VoidPlatingSheetsNeeded;
+    public int VoidPlatingSheetsAvailable;
+
+    public int VoidEmpLatticeCount;
+    public int VoidEmpLatticeCost;
+    public int VoidEmpOrgansNeeded;
+    public int VoidEmpOrgansAvailable;
 }
 
 [Serializable, NetSerializable]

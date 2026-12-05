@@ -9,6 +9,8 @@
             <CheckBox Name="RepairCheck" Text="{Loc 'shipyard-service-grid-filter-repair'}" Pressed="True" />
             <CheckBox Name="ReinforceCheck" Text="{Loc 'shipyard-service-grid-filter-reinforce'}" Pressed="True" Margin="12 0 0 0" />
             <CheckBox Name="PlastitaniumCheck" Text="{Loc 'shipyard-service-grid-filter-plastitanium'}" Pressed="True" Margin="12 0 0 0" />
+            <CheckBox Name="VoidPlatingCheck" Text="{Loc 'shipyard-service-grid-filter-void-plating'}" Pressed="True" Margin="12 0 0 0" />
+            <CheckBox Name="VoidEmpCheck" Text="{Loc 'shipyard-service-grid-filter-void-emp'}" Pressed="True" Margin="12 0 0 0" />
             <CheckBox Name="PartsCheck" Text="{Loc 'shipyard-service-grid-filter-parts'}" Pressed="True" Margin="12 0 0 0" />
         </BoxContainer>
         <RichTextLabel Name="HintLabel" Margin="0 0 0 6" />

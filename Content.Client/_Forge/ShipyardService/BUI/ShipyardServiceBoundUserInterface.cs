@@ -23,6 +23,8 @@ public sealed class ShipyardServiceBoundUserInterface : BoundUserInterface
         _window.UpgradePartsPressed += () => SendMessage(new ShipyardServicePurchaseMessage(ShipyardServiceAction.UpgradeParts));
         _window.ReinforcePressed += () => SendMessage(new ShipyardServicePurchaseMessage(ShipyardServiceAction.Reinforce));
         _window.PlastitaniumPressed += () => SendMessage(new ShipyardServicePurchaseMessage(ShipyardServiceAction.Plastitanium));
+        _window.VoidPlatingPressed += () => SendMessage(new ShipyardServicePurchaseMessage(ShipyardServiceAction.VoidPlating));
+        _window.VoidEmpPressed += () => SendMessage(new ShipyardServicePurchaseMessage(ShipyardServiceAction.VoidEmpLattice));
         _window.ShuttleSelected += shuttle => SendMessage(new ShipyardServiceSelectMessage(shuttle));
         _window.OpenGridPressed += OpenGridWindow;
     }

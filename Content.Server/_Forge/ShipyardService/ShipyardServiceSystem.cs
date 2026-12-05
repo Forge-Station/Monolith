@@ -1,5 +1,4 @@
-using Content.Shared.Shuttles.Components;
-using Content.Shared.Station.Systems;
+using System.Linq;
 using Content.Server._Mono.ShipRepair;
 using Content.Server._NF.Bank;
 using Content.Server.Cargo.Systems;
@@ -8,6 +7,7 @@ using Content.Server.Construction.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Stack;
+using Content.Shared.Shuttles.Components;
 using Content.Shared._Forge.ShipyardService;
 using Content.Shared._Forge.ShipyardService.Components;
 using Content.Shared._Mono.ShipRepair.Components;
@@ -34,29 +34,30 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using SharedStationSystem = Content.Shared.Station.Systems.StationSystem;
 
 namespace Content.Server._Forge.ShipyardService;
 
-public sealed partial class ShipyardServiceSystem : EntitySystem
+public sealed class ShipyardServiceSystem : EntitySystem
 {
-    [Dependency] private BankSystem _bank = default!;
-    [Dependency] private ConstructionSystem _construction = default!;
-    [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private ISharedAdminLogManager _adminLog = default!;
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private PricingSystem _pricing = default!;
-    [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private SharedContainerSystem _containers = default!;
-    [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private StationSystem _station = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private ShipRepairSystem _shipRepair = default!;
-    [Dependency] private StackSystem _stacks = default!;
-    [Dependency] private TagSystem _tags = default!;
-    [Dependency] private UserInterfaceSystem _ui = default!;
-    [Dependency] private ITileDefinitionManager _tiles = default!;
+    [Dependency] private readonly BankSystem _bank = default!;
+    [Dependency] private readonly ConstructionSystem _construction = default!;
+    [Dependency] private readonly DamageableSystem _damageable = default!;
+    [Dependency] private readonly IPrototypeManager _prototypes = default!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLog = default!;
+    [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly PricingSystem _pricing = default!;
+    [Dependency] private readonly SharedActionsSystem _actions = default!;
+    [Dependency] private readonly SharedContainerSystem _containers = default!;
+    [Dependency] private readonly SharedMapSystem _map = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly SharedStationSystem _station = default!;
+    [Dependency] private readonly SharedTransformSystem _transform = default!;
+    [Dependency] private readonly ShipRepairSystem _shipRepair = default!;
+    [Dependency] private readonly StackSystem _stacks = default!;
+    [Dependency] private readonly TagSystem _tags = default!;
+    [Dependency] private readonly UserInterfaceSystem _ui = default!;
+    [Dependency] private readonly ITileDefinitionManager _tiles = default!;
 
     private static readonly ProtoId<TagPrototype> WallT1Tag = "WallT1";
     private static readonly ProtoId<TagPrototype> WallT2Tag = "WallT2";
@@ -175,6 +176,10 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             ShipyardServiceAction.UpgradeParts => (quote.PartCount, quote.PartCost, quote.PartCount > 0),
             ShipyardServiceAction.Reinforce => (quote.ReinforceCount, quote.ReinforceCost, quote.ReinforceCount > 0),
             ShipyardServiceAction.Plastitanium => (quote.PlastitaniumCount, quote.PlastitaniumCost, quote.PlastitaniumCount > 0),
+            ShipyardServiceAction.VoidPlating => (quote.VoidPlatingCount, quote.VoidPlatingCost,
+                quote.VoidPlatingCount > 0 && quote.VoidPlatingSheetsAvailable >= quote.VoidPlatingSheetsNeeded),
+            ShipyardServiceAction.VoidEmpLattice => (quote.VoidEmpLatticeCount, quote.VoidEmpLatticeCost,
+                quote.VoidEmpLatticeCount > 0 && quote.VoidEmpOrgansAvailable >= quote.VoidEmpOrgansNeeded),
             _ => (0, 0, false)
         };
 
@@ -183,6 +188,24 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             if (args.Action == ShipyardServiceAction.Repair && quote.RepairOnCooldown)
             {
                 _popup.PopupEntity(Loc.GetString("shipyard-service-repair-cooldown"), ent, actor);
+                return;
+            }
+
+            if (args.Action == ShipyardServiceAction.VoidPlating && quote.VoidPlatingCount > 0 &&
+                quote.VoidPlatingSheetsAvailable < quote.VoidPlatingSheetsNeeded)
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-void-plating",
+                    ("need", quote.VoidPlatingSheetsNeeded),
+                    ("have", quote.VoidPlatingSheetsAvailable)), ent, actor);
+                return;
+            }
+
+            if (args.Action == ShipyardServiceAction.VoidEmpLattice && quote.VoidEmpLatticeCount > 0 &&
+                quote.VoidEmpOrgansAvailable < quote.VoidEmpOrgansNeeded)
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-ion-organ",
+                    ("need", quote.VoidEmpOrgansNeeded),
+                    ("have", quote.VoidEmpOrgansAvailable)), ent, actor);
                 return;
             }
 
@@ -196,12 +219,36 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             return;
         }
 
+        if (args.Action == ShipyardServiceAction.VoidPlating)
+        {
+            var sheets = count * ent.Comp.VoidPlatingSheetsPerWall;
+            if (!TryConsumeStackFromShuttle(shuttle, VoidPlatingStack, sheets))
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-void-plating",
+                    ("need", sheets), ("have", CountStackOnShuttle(shuttle, VoidPlatingStack))), ent, actor);
+                return;
+            }
+        }
+
+        if (args.Action == ShipyardServiceAction.VoidEmpLattice)
+        {
+            var organs = count * ent.Comp.VoidEmpOrgansPerWall;
+            if (!TryConsumeStackFromShuttle(shuttle, IonOrganStack, organs))
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-ion-organ",
+                    ("need", organs), ("have", CountStackOnShuttle(shuttle, IonOrganStack))), ent, actor);
+                return;
+            }
+        }
+
         var applied = args.Action switch
         {
             ShipyardServiceAction.Repair => ApplyRepair(shuttle),
             ShipyardServiceAction.UpgradeParts => ApplyPartUpgrades(ent, shuttle),
-            ShipyardServiceAction.Reinforce => ApplyStructureUpgrades(ent, shuttle, regular: true),
-            ShipyardServiceAction.Plastitanium => ApplyStructureUpgrades(ent, shuttle, regular: false),
+            ShipyardServiceAction.Reinforce => ApplyStructureUpgrades(ent, shuttle, ShipyardStructureUpgradeKind.Reinforce),
+            ShipyardServiceAction.Plastitanium => ApplyStructureUpgrades(ent, shuttle, ShipyardStructureUpgradeKind.Plastitanium),
+            ShipyardServiceAction.VoidPlating => ApplyStructureUpgrades(ent, shuttle, ShipyardStructureUpgradeKind.VoidPlating),
+            ShipyardServiceAction.VoidEmpLattice => ApplyStructureUpgrades(ent, shuttle, ShipyardStructureUpgradeKind.VoidEmpLattice),
             _ => 0
         };
 
@@ -334,11 +381,24 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             if (!TryGetEntity(job.Entity, out var target) || TerminatingOrDeleted(target.Value))
                 continue;
 
+            if (job.Action is ShipyardServiceAction.VoidPlating)
+            {
+                if (!TryConsumeStackFromShuttle(shuttle, VoidPlatingStack, ent.Comp.VoidPlatingSheetsPerWall))
+                    continue;
+            }
+            else if (job.Action is ShipyardServiceAction.VoidEmpLattice)
+            {
+                if (!TryConsumeStackFromShuttle(shuttle, IonOrganStack, ent.Comp.VoidEmpOrgansPerWall))
+                    continue;
+            }
+
             var upgraded = job.Action switch
             {
                 ShipyardServiceAction.UpgradeParts => ApplyPartUpgradesOnMachine(ent, target.Value),
-                ShipyardServiceAction.Reinforce => ApplyStructureUpgradeOnEntity(ent, target.Value, regular: true),
-                ShipyardServiceAction.Plastitanium => ApplyStructureUpgradeOnEntity(ent, target.Value, regular: false),
+                ShipyardServiceAction.Reinforce => ApplyStructureUpgradeOnEntity(ent, target.Value, ShipyardStructureUpgradeKind.Reinforce),
+                ShipyardServiceAction.Plastitanium => ApplyStructureUpgradeOnEntity(ent, target.Value, ShipyardStructureUpgradeKind.Plastitanium),
+                ShipyardServiceAction.VoidPlating => ApplyStructureUpgradeOnEntity(ent, target.Value, ShipyardStructureUpgradeKind.VoidPlating),
+                ShipyardServiceAction.VoidEmpLattice => ApplyStructureUpgradeOnEntity(ent, target.Value, ShipyardStructureUpgradeKind.VoidEmpLattice),
                 _ => 0
             };
 
@@ -560,11 +620,34 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             return;
         }
 
+        if (action is ShipyardServiceAction.VoidPlating)
+        {
+            if (!TryConsumeStackFromShuttle(shuttle, VoidPlatingStack, console.Comp.VoidPlatingSheetsPerWall))
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-void-plating",
+                    ("need", console.Comp.VoidPlatingSheetsPerWall),
+                    ("have", CountStackOnShuttle(shuttle, VoidPlatingStack))), actor, actor);
+                return;
+            }
+        }
+        else if (action is ShipyardServiceAction.VoidEmpLattice)
+        {
+            if (!TryConsumeStackFromShuttle(shuttle, IonOrganStack, console.Comp.VoidEmpOrgansPerWall))
+            {
+                _popup.PopupEntity(Loc.GetString("shipyard-service-insufficient-ion-organ",
+                    ("need", console.Comp.VoidEmpOrgansPerWall),
+                    ("have", CountStackOnShuttle(shuttle, IonOrganStack))), actor, actor);
+                return;
+            }
+        }
+
         var applied = action switch
         {
             ShipyardServiceAction.UpgradeParts => ApplyPartUpgradesOnMachine(console, target),
-            ShipyardServiceAction.Reinforce => ApplyStructureUpgradeOnEntity(console, target, regular: true),
-            ShipyardServiceAction.Plastitanium => ApplyStructureUpgradeOnEntity(console, target, regular: false),
+            ShipyardServiceAction.Reinforce => ApplyStructureUpgradeOnEntity(console, target, ShipyardStructureUpgradeKind.Reinforce),
+            ShipyardServiceAction.Plastitanium => ApplyStructureUpgradeOnEntity(console, target, ShipyardStructureUpgradeKind.Plastitanium),
+            ShipyardServiceAction.VoidPlating => ApplyStructureUpgradeOnEntity(console, target, ShipyardStructureUpgradeKind.VoidPlating),
+            ShipyardServiceAction.VoidEmpLattice => ApplyStructureUpgradeOnEntity(console, target, ShipyardStructureUpgradeKind.VoidEmpLattice),
             _ => 0
         };
 
@@ -662,7 +745,7 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
 
         GetVesselInfo(shuttle, out _, out _, out var classes, out _);
 
-        if (TryGetStructureUpgrade(console, uid, regular: true, out _))
+        if (TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.Reinforce, out _))
         {
             action = ShipyardServiceAction.Reinforce;
             count = 1;
@@ -670,11 +753,27 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             return cost > 0;
         }
 
-        if (TryGetStructureUpgrade(console, uid, regular: false, out _))
+        if (TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.Plastitanium, out _))
         {
             action = ShipyardServiceAction.Plastitanium;
             count = 1;
             cost = ShipyardServicePricing.ApplyMultiplier(console.Comp.PlastitaniumCost, ShipyardServicePricing.GetReinforceMultiplier(classes));
+            return cost > 0;
+        }
+
+        if (TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.VoidPlating, out _))
+        {
+            action = ShipyardServiceAction.VoidPlating;
+            count = 1;
+            cost = ShipyardServicePricing.ApplyMultiplier(console.Comp.VoidPlatingCost, ShipyardServicePricing.GetReinforceMultiplier(classes));
+            return cost > 0;
+        }
+
+        if (TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.VoidEmpLattice, out _))
+        {
+            action = ShipyardServiceAction.VoidEmpLattice;
+            count = 1;
+            cost = ShipyardServicePricing.ApplyMultiplier(console.Comp.VoidEmpLatticeCost, ShipyardServicePricing.GetReinforceMultiplier(classes));
             return cost > 0;
         }
 
@@ -737,8 +836,14 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
         GetVesselInfo(shuttle, out var name, out var price, out var classes, out var classLabel);
         var repairCount = CountRepairTargets(shuttle);
         var partCount = CountUpgradeableParts(console, shuttle);
-        var reinforceCount = CountStructureUpgrades(console, shuttle, regular: true);
-        var plastitaniumCount = CountStructureUpgrades(console, shuttle, regular: false);
+        var reinforceCount = CountStructureUpgrades(console, shuttle, ShipyardStructureUpgradeKind.Reinforce);
+        var plastitaniumCount = CountStructureUpgrades(console, shuttle, ShipyardStructureUpgradeKind.Plastitanium);
+        var voidPlatingCount = CountStructureUpgrades(console, shuttle, ShipyardStructureUpgradeKind.VoidPlating);
+        var voidEmpCount = CountStructureUpgrades(console, shuttle, ShipyardStructureUpgradeKind.VoidEmpLattice);
+        var voidSheetsAvailable = CountStackOnShuttle(shuttle, VoidPlatingStack);
+        var ionOrgansAvailable = CountStackOnShuttle(shuttle, IonOrganStack);
+        var voidSheetsNeeded = voidPlatingCount * console.Comp.VoidPlatingSheetsPerWall;
+        var ionOrgansNeeded = voidEmpCount * console.Comp.VoidEmpOrgansPerWall;
         var cooldownUntil = GetRepairCooldownEnd(console, shuttle);
         var onCooldown = cooldownUntil > _timing.CurTime;
         var occupancyDue = TryGetOccupancyFee(shuttle, out var occupancyFee) && occupancyFee > 0;
@@ -788,7 +893,23 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
                 ? 0
                 : ShipyardServicePricing.ApplyMultiplier(
                     console.Comp.PlastitaniumCost * plastitaniumCount,
-                    ShipyardServicePricing.GetReinforceMultiplier(classes))
+                    ShipyardServicePricing.GetReinforceMultiplier(classes)),
+            VoidPlatingCount = voidPlatingCount,
+            VoidPlatingCost = voidPlatingCount <= 0
+                ? 0
+                : ShipyardServicePricing.ApplyMultiplier(
+                    console.Comp.VoidPlatingCost * voidPlatingCount,
+                    ShipyardServicePricing.GetReinforceMultiplier(classes)),
+            VoidPlatingSheetsNeeded = voidSheetsNeeded,
+            VoidPlatingSheetsAvailable = voidSheetsAvailable,
+            VoidEmpLatticeCount = voidEmpCount,
+            VoidEmpLatticeCost = voidEmpCount <= 0
+                ? 0
+                : ShipyardServicePricing.ApplyMultiplier(
+                    console.Comp.VoidEmpLatticeCost * voidEmpCount,
+                    ShipyardServicePricing.GetReinforceMultiplier(classes)),
+            VoidEmpOrgansNeeded = ionOrgansNeeded,
+            VoidEmpOrgansAvailable = ionOrgansAvailable
         };
     }
 
@@ -925,24 +1046,24 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
         return true;
     }
 
-    private int CountStructureUpgrades(Entity<ShipyardServiceConsoleComponent> console, EntityUid shuttle, bool regular)
+    private int CountStructureUpgrades(Entity<ShipyardServiceConsoleComponent> console, EntityUid shuttle, ShipyardStructureUpgradeKind kind)
     {
         var count = 0;
         foreach (var uid in GetGridChildren(shuttle))
         {
-            if (TryGetStructureUpgrade(console, uid, regular, out _))
+            if (TryGetStructureUpgrade(console, uid, kind, out _))
                 count++;
         }
 
         return count;
     }
 
-    private int ApplyStructureUpgrades(Entity<ShipyardServiceConsoleComponent> console, EntityUid shuttle, bool regular)
+    private int ApplyStructureUpgrades(Entity<ShipyardServiceConsoleComponent> console, EntityUid shuttle, ShipyardStructureUpgradeKind kind)
     {
         var toReplace = new List<(EntityUid Uid, EntProtoId Next)>();
         foreach (var uid in GetGridChildren(shuttle))
         {
-            if (TryGetStructureUpgrade(console, uid, regular, out var next))
+            if (TryGetStructureUpgrade(console, uid, kind, out var next))
                 toReplace.Add((uid, next));
         }
 
@@ -956,9 +1077,9 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
         return upgraded;
     }
 
-    private int ApplyStructureUpgradeOnEntity(Entity<ShipyardServiceConsoleComponent> console, EntityUid uid, bool regular)
+    private int ApplyStructureUpgradeOnEntity(Entity<ShipyardServiceConsoleComponent> console, EntityUid uid, ShipyardStructureUpgradeKind kind)
     {
-        if (!TryGetStructureUpgrade(console, uid, regular, out var next))
+        if (!TryGetStructureUpgrade(console, uid, kind, out var next))
             return 0;
 
         return ReplaceEntity(uid, next) ? 1 : 0;
@@ -967,7 +1088,7 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
     private bool TryGetStructureUpgrade(
         Entity<ShipyardServiceConsoleComponent> console,
         EntityUid uid,
-        bool regular,
+        ShipyardStructureUpgradeKind kind,
         out EntProtoId next)
     {
         next = default;
@@ -978,12 +1099,20 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
         if (proto == null)
             return false;
 
-        var map = regular ? console.Comp.RegularUpgrades : console.Comp.ReinforcedUpgrades;
-        if (map.TryGetValue(proto, out next))
+        var map = kind switch
+        {
+            ShipyardStructureUpgradeKind.Reinforce => console.Comp.RegularUpgrades,
+            ShipyardStructureUpgradeKind.Plastitanium => console.Comp.ReinforcedUpgrades,
+            ShipyardStructureUpgradeKind.VoidPlating => console.Comp.VoidPlatingUpgrades,
+            ShipyardStructureUpgradeKind.VoidEmpLattice => console.Comp.VoidEmpLatticeUpgrades,
+            _ => null
+        };
+
+        if (map != null && map.TryGetValue(proto, out next))
             return true;
 
         var diagonal = _tags.HasTag(uid, DiagonalTag) || proto.Contains("Diagonal", StringComparison.Ordinal);
-        if (regular)
+        if (kind == ShipyardStructureUpgradeKind.Reinforce)
         {
             if (_tags.HasTag(uid, WallT1Tag) && !_tags.HasTag(uid, WallT2Tag) && !_tags.HasTag(uid, WallT3Tag))
             {
@@ -994,13 +1123,106 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             return false;
         }
 
-        if (_tags.HasTag(uid, WallT2Tag) && !_tags.HasTag(uid, WallT3Tag))
+        if (kind == ShipyardStructureUpgradeKind.Plastitanium)
         {
-            next = diagonal ? "WallPlastitaniumDiagonal" : "WallPlastitanium";
-            return next != proto;
+            if (_tags.HasTag(uid, WallT2Tag) && !_tags.HasTag(uid, WallT3Tag))
+            {
+                next = diagonal ? "WallPlastitaniumDiagonal" : "WallPlastitanium";
+                return next != proto;
+            }
         }
 
         return false;
+    }
+
+    private static readonly ProtoId<StackPrototype> VoidPlatingStack = "VoidPlating";
+    private static readonly ProtoId<StackPrototype> IonOrganStack = "IonOrgan";
+
+    private int CountStackOnShuttle(EntityUid shuttle, ProtoId<StackPrototype> stackType)
+    {
+        var total = 0;
+        foreach (var uid in GetGridChildren(shuttle))
+            total += CountStackRecursive(uid, stackType);
+
+        return total;
+    }
+
+    private int CountStackRecursive(EntityUid uid, ProtoId<StackPrototype> stackType)
+    {
+        var total = 0;
+        if (TryComp<StackComponent>(uid, out var stack) && stack.StackTypeId == stackType)
+            total += stack.Count;
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            return total;
+
+        foreach (var container in _containers.GetAllContainers(uid, manager))
+        {
+            foreach (var contained in container.ContainedEntities)
+                total += CountStackRecursive(contained, stackType);
+        }
+
+        return total;
+    }
+
+    private bool TryConsumeStackFromShuttle(EntityUid shuttle, ProtoId<StackPrototype> stackType, int amount)
+    {
+        if (amount <= 0)
+            return true;
+
+        if (CountStackOnShuttle(shuttle, stackType) < amount)
+            return false;
+
+        var remaining = amount;
+        foreach (var uid in GetGridChildren(shuttle))
+        {
+            if (remaining <= 0)
+                break;
+
+            remaining = ConsumeStackRecursive(uid, stackType, remaining);
+        }
+
+        return remaining <= 0;
+    }
+
+    private int ConsumeStackRecursive(EntityUid uid, ProtoId<StackPrototype> stackType, int remaining)
+    {
+        if (remaining <= 0)
+            return 0;
+
+        if (TryComp<StackComponent>(uid, out var stack) && stack.StackTypeId == stackType)
+        {
+            var take = Math.Min(remaining, stack.Count);
+            if (take > 0 && _stacks.Use(uid, take, stack))
+                remaining -= take;
+        }
+
+        if (remaining <= 0)
+            return 0;
+
+        if (!TryComp<ContainerManagerComponent>(uid, out var manager))
+            return remaining;
+
+        foreach (var container in _containers.GetAllContainers(uid, manager))
+        {
+            var contained = container.ContainedEntities.ToArray();
+            foreach (var child in contained)
+            {
+                remaining = ConsumeStackRecursive(child, stackType, remaining);
+                if (remaining <= 0)
+                    return 0;
+            }
+        }
+
+        return remaining;
+    }
+
+    private enum ShipyardStructureUpgradeKind : byte
+    {
+        Reinforce,
+        Plastitanium,
+        VoidPlating,
+        VoidEmpLattice
     }
 
     private bool ReplaceEntity(EntityUid uid, EntProtoId next)
@@ -1065,6 +1287,12 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             ShipyardServiceAction.Plastitanium => ShipyardServicePricing.ApplyMultiplier(
                 console.Comp.PlastitaniumCost * applied,
                 ShipyardServicePricing.GetReinforceMultiplier(classes)),
+            ShipyardServiceAction.VoidPlating => ShipyardServicePricing.ApplyMultiplier(
+                console.Comp.VoidPlatingCost * applied,
+                ShipyardServicePricing.GetReinforceMultiplier(classes)),
+            ShipyardServiceAction.VoidEmpLattice => ShipyardServicePricing.ApplyMultiplier(
+                console.Comp.VoidEmpLatticeCost * applied,
+                ShipyardServicePricing.GetReinforceMultiplier(classes)),
             _ => 0
         };
     }
@@ -1097,12 +1325,18 @@ public sealed partial class ShipyardServiceSystem : EntitySystem
             ShipyardServiceAction.UpgradeParts => (
                 name,
                 Loc.GetString("shipyard-service-marker-parts", ("name", name), ("count", count))),
-            ShipyardServiceAction.Reinforce when TryGetStructureUpgrade(console, uid, regular: true, out var next) => (
+            ShipyardServiceAction.Reinforce when TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.Reinforce, out var next) => (
                 name,
                 Loc.GetString("shipyard-service-marker-reinforce", ("name", name), ("next", GetProtoName(next)))),
-            ShipyardServiceAction.Plastitanium when TryGetStructureUpgrade(console, uid, regular: false, out var next) => (
+            ShipyardServiceAction.Plastitanium when TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.Plastitanium, out var next) => (
                 name,
                 Loc.GetString("shipyard-service-marker-plastitanium", ("name", name), ("next", GetProtoName(next)))),
+            ShipyardServiceAction.VoidPlating when TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.VoidPlating, out var nextVoid) => (
+                name,
+                Loc.GetString("shipyard-service-marker-void-plating", ("name", name), ("next", GetProtoName(nextVoid)))),
+            ShipyardServiceAction.VoidEmpLattice when TryGetStructureUpgrade(console, uid, ShipyardStructureUpgradeKind.VoidEmpLattice, out var nextEmp) => (
+                name,
+                Loc.GetString("shipyard-service-marker-void-emp", ("name", name), ("next", GetProtoName(nextEmp)))),
             _ => (name, Loc.GetString($"shipyard-service-action-{action.ToString().ToLowerInvariant()}"))
         };
     }

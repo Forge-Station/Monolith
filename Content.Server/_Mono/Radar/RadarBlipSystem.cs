@@ -217,6 +217,10 @@ public sealed partial class RadarBlipSystem : EntitySystem
                     (float)(seeker.CurrentSpeed * 0.2),
                     0));
         }
+
+        /// Forge-Change-Start: void-worm trail as velocity-matched blips (smooth client extrapolation)
+        AssembleVoidWormTrails(sourcePositions, component!);
+        /// Forge-Change-End
     }
 
     private GridFrameCache GetGridFrame(EntityUid grid)

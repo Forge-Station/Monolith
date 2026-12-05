@@ -1,0 +1,23 @@
+# Optional belt choices — referenced from faction belt groups (not separate role groups),
+# otherwise they conflict with the required EmpireBelt / RenegateBelt / TsfmcBelt slot.
+
+- type: loadout
+  id: SpecialSabreTsf
+  name: loadout-special-sabre-tsf
+  price: 0
+  equipment:
+    belt: SeniorOfficerSheathFilled
+
+- type: loadout
+  id: SpecialSabreSiv
+  name: loadout-special-sabre-siv
+  price: 0
+  equipment:
+    belt: AstraCardinalSheathFilled
+
+- type: loadout
+  id: SpecialSabreVkr
+  name: loadout-special-sabre-vkr
+  price: 0
+  equipment:
+    belt: BrigadeCommanderSheathFilled

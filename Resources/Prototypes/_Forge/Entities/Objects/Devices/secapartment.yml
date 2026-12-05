@@ -354,7 +354,7 @@
   suffix: Powered
   components:
   - type: Sprite
-    sprite: _Forge/Objects/Devices/secapartments/NT.rsi
+    sprite: _Forge/Objects/Devices/secapartments/TTI.rsi
     layers:
     - state: base
     - state: powered
@@ -379,8 +379,8 @@
     department: MD
     visibleCompanies:
     - MD
-    squadIconPrefix: NanoTrasenSquadIcon
-    uiTheme: SecApUiThemeNanoTrasen
+    squadIconPrefix: TraumaSquadIcon
+    uiTheme: SecApUiThemeTrauma
   - type: AccessReader
     access: [["TraumaSecApartment"]]
   - type: ActivatableUIRequiresAccess

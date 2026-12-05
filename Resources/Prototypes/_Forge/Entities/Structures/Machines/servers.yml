@@ -123,7 +123,7 @@
       sprite: _Forge/Structures/Machines/server.rsi
       layers:
         - state: server-crew
-        - state: variant-crew-nt
+        - state: variant-trauma
     - type: DeviceNetwork
       deviceNetId: Wireless
       transmitFrequencyId: CrewTTIMonitor

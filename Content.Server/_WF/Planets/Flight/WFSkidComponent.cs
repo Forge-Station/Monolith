@@ -32,4 +32,7 @@ public sealed partial class WFSkidComponent : Component
 
     /// <summary>Detached wreckage: wears and scars terrain but skips the occupant crush.</summary>
     public bool Debris;
+
+    /// <summary>When the skid was first updated; debris still moving long after is wedged and is settled. Ported from https://github.com/VanguardControl/Wolfgate/pull/914</summary>
+    public TimeSpan Started;
 }

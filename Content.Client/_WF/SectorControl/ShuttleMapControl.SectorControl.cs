@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Forge.Leviathans;
 using Content.Client._WF.SectorControl;
 using Robust.Client.Graphics;
 
@@ -18,12 +19,14 @@ public sealed partial class ShuttleMapControl
         // Map space to pixels: the inverse offset, then the same Y flip and scale ScalePosition applies.
         var worldToView = matty * Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) * Matrix3x2.CreateTranslation(MidPointVector);
         var bounds = new UIBox2(0f, 0f, PixelSize.X, PixelSize.Y);
+        var habitats = EntManager.System<LeviathanHabitatClientSystem>();
         _sectorOverlay.DrawFills(handle, view, worldToView);
         _sectorOverlay.DrawBorders(handle, view, worldToView);
         _sectorOverlay.DrawContests(handle, system, view, worldToView, Font, UIScale, bounds);
         _sectorOverlay.DrawRetakes(handle, system, view, worldToView, Font, UIScale, bounds);
         _sectorOverlay.DrawClearing(handle, system, view, worldToView, Font, UIScale, bounds);
+        _sectorOverlay.DrawLeviathanHabitats(handle, system, habitats, view.Map, worldToView, Font, UIScale, bounds);
         _sectorOverlay.DrawCallsigns(handle, view, worldToView, Font, UIScale, MinimapScale, bounds);
-        _sectorOverlay.DrawLegend(handle, system, Font, UIScale);
+        _sectorOverlay.DrawLegend(handle, system, Font, UIScale, habitats);
     }
 }

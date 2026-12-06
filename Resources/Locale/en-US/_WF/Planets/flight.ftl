@@ -106,3 +106,8 @@ wf-landing-kit-out-of-reach = Move closer to install the landing conversion.
 
 wf-crash-apc-fault-examine = The power regulator is damaged and intermittently cuts out. Recalibrate it with a multitool.
 wf-crash-apc-fault-repaired = You recalibrate the damaged APC regulator. Its output is stable again.
+
+# Ported from https://github.com/VanguardControl/Wolfgate/pull/883
+wf-orbit-flight-refused = There is no air to fly in up here.
+wf-orbit-flight-stopped = There is no air up here and you stop flying.
+wf-orbit-flight-ceiling = The air thins out above you. You can't fly any higher.

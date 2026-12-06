@@ -18,6 +18,9 @@ public static class CompanyOrgLimits
 
     public const int RelationCooldownSeconds = 120;
 
+    /// <summary>After a war is declared, peace cannot be offered, demanded or accepted for this long.</summary>
+    public const int PeaceTalksDelayMinutes = 30;
+
     public const int MaxBankBalance = 2_000_000_000;
     public const int MaxBankTransaction = 100_000_000;
 

@@ -478,17 +478,17 @@
     # Forge-change-end
 
 - type: spaceBiome
-  id: MonoEmptyFallback # We need nothing to generate under 18000, but Far Reaches 4 would generate instead, so we need a useless thing.
+  id: MonoEmptyFallback # We need nothing to generate under 36000, but Far Reaches 4 would generate instead, so we need a useless thing.
   priority: 1
-  distanceRange: 0, 18000
+  distanceRange: 0, 36000
   noiseRanges: {}
 
-# 9km Ring
+# 18km Ring, between Fervidus and Merak.
 - type: spaceBiome
   id: MonoWorldgenAsteroidRing9km
   parent: NFBiomeBase
   priority: 50
-  distanceRange: 8750, 9000
+  distanceRange: 17500, 18000
   chunkComponents:
   - type: DebrisFeaturePlacerController
     densityNoiseChannel: DensityHigh
@@ -642,7 +642,7 @@
 - type: spaceBiome
   id: MonoRareAsteroidsFallback
   priority: 1
-  distanceRange: 0, 18000
+  distanceRange: 0, 36000
   noiseRanges: {}
   chunkComponents:
   - type: DebrisFeaturePlacerController
@@ -691,7 +691,7 @@
   id: MonoWorldgenVeryFarT1
   parent: NFBiomeBase
   priority: -1
-  distanceRange: 18000, 24000 # WOLFGATE(Lattice): wider Lattice bands, Detune 18-24 km
+  distanceRange: 36000, 48000 # WOLFGATE(Lattice): wider Lattice bands, Detune 36-48 km
   chunkComponents:
   - type: DebrisFeaturePlacerController
     densityNoiseChannel: DensityRare
@@ -819,7 +819,7 @@
   id: MonoWorldgenVeryFarT2Inner
   parent: MonoWorldgenVeryFarT1
   priority: -2
-  distanceRange: 24000, 31000 # WOLFGATE(Lattice): wider Lattice bands, Dissonance 24-31 km
+  distanceRange: 48000, 62000 # WOLFGATE(Lattice): wider Lattice bands, Dissonance 48-62 km
   chunkComponents:
   - type: NoiseDrivenDebrisSelector
     noiseChannel: WreckRare
@@ -847,7 +847,7 @@
   id: MonoWorldgenVeryFarT2Middle
   parent: MonoWorldgenVeryFarT1
   priority: -3
-  distanceRange: 31000, 40000 # WOLFGATE(Lattice): wider Lattice bands, Feedback 31-40 km
+  distanceRange: 62000, 80000 # WOLFGATE(Lattice): wider Lattice bands, Feedback 62-80 km
   chunkComponents:
   - type: NoiseDrivenDebrisSelector
     noiseChannel: WreckRare

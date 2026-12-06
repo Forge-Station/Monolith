@@ -107,6 +107,8 @@
     turnInValues:
       FederationMilitaryCredit: 45
       Doubloon: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
   - type: Sprite
     sprite: _WF/Asf/Clothing/Back/modsuit_aegis.rsi
   - type: ToggleableClothing

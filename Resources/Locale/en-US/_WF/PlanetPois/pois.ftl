@@ -1,6 +1,7 @@
 wf-poi-unknown-signal = Unknown signal
 wf-poi-signal-identified = Signal identified: { $name }.
 
+wf-poi-expedition-site = Expedition site
 wf-poi-asclepiu-research = Overgrown research station
 wf-poi-asclepiu-clinic = Derelict clinic
 wf-poi-asclepiu-dorms = Abandoned dormitory

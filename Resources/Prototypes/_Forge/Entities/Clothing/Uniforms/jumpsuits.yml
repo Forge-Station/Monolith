@@ -1,6 +1,6 @@
 # region Empire
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireConsul
   name: Imperial consul uniform
   description: Cool Imperial consul uniform.
@@ -11,7 +11,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/navy_gold.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireTech
   name: Imperial technican uniform
   description: Cool Imperial inquisitor uniform.
@@ -22,7 +22,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tech.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireSweater
   name: Imperial sweater
   description: Cool Imperial sweater.
@@ -33,7 +33,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_sweater.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireInq
   name: Imperial inquisitor uniform
   description: Cool Imperial inquisitor uniform.
@@ -44,7 +44,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitEmpireInqAlt
   name: Imperial inquisitor uniform
   description: Cool Imperial inquisitor uniform.
@@ -55,7 +55,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/inquisitor_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitNeophyte
   name: neophyte uniform
   description: Empire neophyte uniform.
@@ -66,7 +66,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitNeophyteAlt
   name: neophyte uniform
   description: Empire neophyte uniform.
@@ -77,7 +77,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_neo_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitAuxilia
   name: auxilia uniform
   description: Empire auxilia uniform.
@@ -88,7 +88,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitAuxiliaAlt
   name: auxilia uniform
   description: Empire auxilia uniform.
@@ -99,7 +99,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_aux_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitPraetorian
   name: praetorian uniform
   description: Empire praetorian uniform.
@@ -110,7 +110,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitPraetorianAlt
   name: praetorian uniform
   description: Empire praetorian uniform.
@@ -121,7 +121,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_pre_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitTessarian
   name: tessarian uniform
   description: Empire tessarian uniform.
@@ -132,7 +132,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tessarian.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitTessarianAlt
   name: tessarian uniform
   description: Empire tessarian uniform.
@@ -143,7 +143,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_tes_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreaf
   name: lord uniform
   description: Empire lord uniform.
@@ -154,7 +154,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafAlt
   name: lord uniform
   description: Empire lord uniform.
@@ -165,7 +165,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_alt.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafInitialD
   name: lord uniform
   description: Empire lord uniform.
@@ -176,7 +176,7 @@
       sprite: _Forge/Clothing/Uniforms/Jumpsuits/empire_lord_d.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: [ClothingUniformBase, BaseFactionGearImperialT1]
   id: ClothingUniformJumpsuitLordPreafFormal
   name: lord uniform
   description: Empire lord uniform.
@@ -189,7 +189,7 @@
 # region Renegates
 
 - type: entity
-  parent: [UnsensoredClothingUniformBase]
+  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
   suffix: Ренегаты
   id: ClothingUniformJumpsuitRenegates
   name: renegates jumpsuit
@@ -201,7 +201,7 @@
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate.rsi
 
 - type: entity
-  parent: [UnsensoredClothingUniformBase]
+  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
   suffix: Ренегаты
   id: ClothingUniformSuitRenegates
   name: renegates suit
@@ -211,6 +211,22 @@
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate_suit.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/renegate_suit.rsi
+
+# region TSF
+- type: entity
+  parent: [ ClothingUniformBase, BaseFactionGearTSFT0 ]
+  id: ClothingUniformJumpsuitTSFMCElite
+  name: elite tsf suit
+  description: A uniform gifted to the Federation by an unknown mercenary company. It is highly comfortable, whether one is stationed on a flagship or conducting combat operations.
+  suffix: TSF
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tsf_elite.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/tsf_elite.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorVitals
 
 # region Company
 - type: entity
@@ -260,6 +276,51 @@
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/jumpsuit_techniclogistic.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/jumpsuit_techniclogistic.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitVdvtyelnyazhka
+  name: VDV tyelnyazhka
+  description: An old piece of the uniform of the Airborne Troops of the USSP. Unfortunately, in space there is no sky and no air.
+  suffix: USSP
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/vdv_tyelnyazhka.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/vdv_tyelnyazhka.rsi
+  - type: StaticPrice
+    price: 10
+    vendPrice: 250
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitViperGroupTankTop
+  name: Viper tank top
+  description: VG-jumpsuit-desc
+  suffix: VG
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
+  - type: StaticPrice
+    price: 0
+    vendPrice: 1150
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitHME
+  name: HME jumpsuit
+  description: HME-jumpsuit-desc
+  suffix: HME
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/hme_suit.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/hme_suit.rsi
+  - type: StaticPrice
+    price: 80
+    vendPrice: 250
 
 #region Other
 - type: entity
@@ -561,22 +622,6 @@
     randomMode: false
     mode: SensorVitals
 
-# Harmony Medical Enterprises company
-
-- type: entity
-  parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitHME
-  name: HME jumpsuit
-  description: HME-jumpsuit-desc
-  components:
-  - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/hme_suit.rsi
-  - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/hme_suit.rsi
-  - type: StaticPrice
-    price: 80
-    vendPrice: 250
-
 
 - type: entity
   parent: [BaseC2ContrabandUnredeemable, ClothingUniformBase]
@@ -633,33 +678,35 @@
   - type: Clothing
     sprite: _Forge/Clothing/Uniforms/Jumpsuits/sr.rsi
 
-# Viper company group
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformJumpsuitMercBlack
+  name: formal black uniform
+  description: Dress uniforms for combat — so that, in the event of victory, one looks impeccable, and in the event of death, one departs with dignity.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_black.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_black.rsi
 
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitViperGroupTankTop
-  name: Viper tank top
-  description: VG-jumpsuit-desc
+  id: ClothingUniformJumpsuitMercBlackElite
+  name: elite mercenary uniform
+  description: A perfect addition to the mercenary look. Created by Blu_FI to ensure you look "sharp as a tack!"
   components:
   - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_naim_black.rsi
   - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/viper_group_tanktop.rsi
-  - type: StaticPrice
-    price: 0
-    vendPrice: 1150
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_naim_black.rsi
 
-# USSP(k) company
 - type: entity
   parent: ClothingUniformBase
-  id: ClothingUniformJumpsuitVdvtyelnyazhka
-  name: VDV tyelnyazhka
-  description: An old piece of the uniform of the Airborne Troops of the USSP. Unfortunately, in space there is no sky and no air.
+  id: ClothingUniformJumpsuitMercBlackPremium
+  name: premium jumpsuit
+  description: A jumpsuit for true officers. Look absolutely sharp—as if you’ve just stepped out of a tailor’s shop!
   components:
   - type: Sprite
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/vdv_tyelnyazhka.rsi
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_officer.rsi
   - type: Clothing
-    sprite: _Forge/Clothing/Uniforms/Jumpsuits/vdv_tyelnyazhka.rsi
-  - type: StaticPrice
-    price: 10
-    vendPrice: 250
+    sprite: _Forge/Clothing/Uniforms/Jumpsuits/elite_officer.rsi

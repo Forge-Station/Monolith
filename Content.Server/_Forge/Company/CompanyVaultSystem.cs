@@ -68,7 +68,8 @@ public sealed class CompanyVaultSystem : EntitySystem
 
     public async Task Open(EntityUid actor, ICommonSession session, string companyId)
     {
-        if (!IsMember(session, companyId))
+        // Members without the safe permission cannot open it at all.
+        if (!IsMember(session, companyId) || !_companies.HasPermission(session, companyId, CompanyPermission.Vault))
         {
             _popup.PopupEntity(Loc.GetString("company-vault-denied"), actor, actor);
             return;
@@ -101,7 +102,7 @@ public sealed class CompanyVaultSystem : EntitySystem
                 return;
             }
 
-            vaultComp.Writable = _companies.HasPermission(session, companyId, CompanyPermission.Vault);
+            vaultComp.Writable = true;
             _transform.SetCoordinates(vault, new EntityCoordinates(actor, Vector2.Zero));
             vaultComp.OpenedBy = actor;
             _storage.OpenStorageUI(vault, actor, silent: true);

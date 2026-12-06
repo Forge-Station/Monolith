@@ -182,58 +182,65 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         _updateTimer = 0f;
 
-        var biomes = AllEntityQuery<BiomeComponent>();
-
-        while (biomes.MoveNext(out var biome))
+        /// Forge-Change-Start: always clear _activeChunks even if LoadChunks throws (missing biome entity protos)
+        try
         {
-            if (biome.LifeStage < ComponentLifeStage.Running)
-                continue;
+            var biomes = AllEntityQuery<BiomeComponent>();
 
-            _activeChunks.Add(biome, _tilePool.Get());
-            _markerChunks.GetOrNew(biome);
-        }
+            while (biomes.MoveNext(out var biome))
+            {
+                if (biome.LifeStage < ComponentLifeStage.Running)
+                    continue;
 
-        ProcessPlayerChunkRequests();
+                // Forge-Change: dedupe — same BiomeComponent can appear twice after WF planet layers spawn
+                if (_activeChunks.ContainsKey(biome))
+                    continue;
+                _activeChunks.Add(biome, _tilePool.Get());
+                _markerChunks.GetOrNew(biome);
+            }
 
-        // Early exit if no players around chunk
-        if (_handledEntities.Count == 0)
-        {
-            CleanupUpdateCycle();
-            return;
-        }
+            ProcessPlayerChunkRequests();
 
-        var loadBiomes = AllEntityQuery<BiomeComponent, MapGridComponent>();
+            // Early exit if no players around chunk
+            if (_handledEntities.Count == 0)
+                return;
 
-        _unloadTimer += frameTime;
-        var shouldUnload = _unloadTimer > UnloadInterval;
-        WfBeginUnload(); // WOLFGATE(Planets): planet layers unload on their own schedule, see BiomeSystem.WFUnload.cs
+            var loadBiomes = AllEntityQuery<BiomeComponent, MapGridComponent>();
 
-        while (loadBiomes.MoveNext(out var gridUid, out var biome, out var grid))
-        {
-            // If not MapInit don't run it.
-            if (biome.LifeStage < ComponentLifeStage.Running)
-                continue;
+            _unloadTimer += frameTime;
+            var shouldUnload = _unloadTimer > UnloadInterval;
+            WfBeginUnload(); // WOLFGATE(Planets): planet layers unload on their own schedule, see BiomeSystem.WFUnload.cs
 
-            if (!biome.Enabled)
-                continue;
+            while (loadBiomes.MoveNext(out var gridUid, out var biome, out var grid))
+            {
+                // If not MapInit don't run it.
+                if (biome.LifeStage < ComponentLifeStage.Running)
+                    continue;
 
-            // Only process biomes with active chunks
-            if (!_activeChunks.ContainsKey(biome))
-                continue;
+                if (!biome.Enabled)
+                    continue;
 
-            LoadChunks(biome, gridUid, grid, biome.Seed);
+                // Only process biomes with active chunks
+                if (!_activeChunks.ContainsKey(biome))
+                    continue;
 
-            if (WfUnload(biome, gridUid, grid)) // WOLFGATE(Planets): a planet layer is left to its own unloader
-                continue;
+                LoadChunks(biome, gridUid, grid, biome.Seed);
+
+                if (WfUnload(biome, gridUid, grid)) // WOLFGATE(Planets): a planet layer is left to its own unloader
+                    continue;
+
+                if (shouldUnload)
+                    UnloadChunks(biome, gridUid, grid, biome.Seed);
+            }
 
             if (shouldUnload)
-                UnloadChunks(biome, gridUid, grid, biome.Seed);
+                _unloadTimer = 0f;
         }
-
-        if (shouldUnload)
-            _unloadTimer = 0f;
-
-        CleanupUpdateCycle();
+        finally
+        {
+            CleanupUpdateCycle();
+        }
+        /// Forge-Change-End
     }
 
     private void CleanupUpdateCycle()

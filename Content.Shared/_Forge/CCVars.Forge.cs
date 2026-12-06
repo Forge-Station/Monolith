@@ -49,6 +49,21 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<string> CompanyUiPalette =
         CVarDef.Create("forge.company_ui_palette", "CompanyUiGrey", CVar.CLIENTONLY | CVar.ARCHIVE);
 
+    #region PlanetHints
+    /// <summary>
+    ///     Bit set of the planet-flight hints this client has already been shown, so each appears once per player.
+    ///     Zero shows them all again.
+    /// </summary>
+    public static readonly CVarDef<int> PlanetHintsSeen =
+        CVarDef.Create("forge.planet_hints_seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Whether planet-flight hints are shown at all.
+    /// </summary>
+    public static readonly CVarDef<bool> PlanetHintsEnabled =
+        CVarDef.Create("forge.planet_hints", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Discord
     public static readonly CVarDef<string> DiscordApiUrl =
         CVarDef.Create("jerry.discord_api_url", "", CVar.CONFIDENTIAL | CVar.SERVERONLY);
@@ -277,10 +292,10 @@ public sealed class ForgeCCVars
     #region Drone_Inner_Zone
     /// <summary>
     ///     Radius of the inner worldgen zone (meters from map origin) that procedural drones must flee.
-    ///     Must stay in sync with MonoEmptyFallback distanceRange max in basic.yml (18000).
+    ///     Must stay in sync with MonoEmptyFallback distanceRange max in basic.yml (36000).
     /// </summary>
     public static readonly CVarDef<float> DroneInnerZoneRadius =
-        CVarDef.Create("forge.drone.inner_zone_radius", 18000f, CVar.SERVERONLY);
+        CVarDef.Create("forge.drone.inner_zone_radius", 36000f, CVar.SERVERONLY);
 
     /// <summary>
     ///     Minimum seconds after flee starts before a procedural drone grid is deleted.
@@ -299,5 +314,12 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> DroneInnerZoneCheckInterval =
         CVarDef.Create("forge.drone.inner_zone_check_interval", 15f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     When true, faction bases (СИВ, TSF, Renegades POIs) are placed on the centre of the sector hex they land in,
+    ///     so the hex they hold is centred on them instead of the base sitting at its edge.
+    /// </summary>
+    public static readonly CVarDef<bool> PoiSnapFactionToHex =
+        CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
     #endregion
 }

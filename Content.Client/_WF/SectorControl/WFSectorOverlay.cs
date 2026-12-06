@@ -1,5 +1,7 @@
 using System.Numerics;
+using Content.Client._Forge.Leviathans;
 using Robust.Client.Graphics;
+using Robust.Shared.Map;
 
 namespace Content.Client._WF.SectorControl;
 
@@ -14,6 +16,9 @@ public sealed class WFSectorOverlay
 
     /// <summary>The dim neutral colour of a freed cell that is clearing.</summary>
     public static readonly Color ClearingColor = Color.FromHex("#8a949c");
+
+    /// <summary>Forge leviathan habitat fill colour.</summary>
+    public static readonly Color LeviathanHabitatColor = LeviathanHabitatClientSystem.HabitatColor;
 
     /// <summary>The cell width on screen above which held cells print their callsign.</summary>
     private const float LabelPixels = 60f;
@@ -111,6 +116,32 @@ public sealed class WFSectorOverlay
         }
     }
 
+    /// <summary>Paints hexes occupied by living forge leviathans as pulsing habitat cells.</summary>
+    public void DrawLeviathanHabitats(
+        DrawingHandleScreen handle,
+        WFSectorClientSystem system,
+        LeviathanHabitatClientSystem habitats,
+        MapId map,
+        in Matrix3x2 worldToView,
+        Font font,
+        float scale,
+        UIBox2 bounds)
+    {
+        var paint = habitats.GetPaint(map);
+        if (paint.Count == 0)
+            return;
+
+        var pulse = system.Pulse;
+        var color = LeviathanHabitatColor;
+        var label = Loc.GetString("forge-leviathan-habitat-label");
+        foreach (var cell in paint)
+        {
+            Draw(handle, DrawPrimitiveTopology.TriangleList, cell.Fill, worldToView, color.WithAlpha(0.10f + 0.12f * pulse));
+            Draw(handle, DrawPrimitiveTopology.LineList, cell.Outline, worldToView, color.WithAlpha(0.55f + 0.35f * pulse));
+            DrawCentred(handle, font, scale, Vector2.Transform(cell.Centre, worldToView), label, color, bounds);
+        }
+    }
+
     /// <summary>A contest countdown as m:ss, or h:mm:ss from an hour up, never below zero.</summary>
     public static string FormatRemaining(TimeSpan remaining)
     {
@@ -141,7 +172,12 @@ public sealed class WFSectorOverlay
     }
 
     /// <summary>Lists the legend lines, each after a swatch of its faction's colour, from a corner.</summary>
-    public void DrawLegend(DrawingHandleScreen handle, WFSectorClientSystem system, Font font, float scale)
+    public void DrawLegend(
+        DrawingHandleScreen handle,
+        WFSectorClientSystem system,
+        Font font,
+        float scale,
+        LeviathanHabitatClientSystem? habitats = null)
     {
         var legend = new List<WFSectorLegendView>(system.Legend);
         if (system.TryGetAnyMap(out var map) && map.Disputed.Count > 0)
@@ -152,6 +188,9 @@ public sealed class WFSectorOverlay
 
         if (system.TryGetAnyMap(out var freed) && freed.Clearing.Count > 0)
             legend.Add(new WFSectorLegendView(ClearingColor, Loc.GetString("wf-sector-map-legend-clearing")));
+
+        if (habitats is { Cells.Count: > 0 })
+            legend.Add(new WFSectorLegendView(LeviathanHabitatColor, Loc.GetString("wf-sector-map-legend-leviathan")));
 
         if (legend.Count == 0)
             return;

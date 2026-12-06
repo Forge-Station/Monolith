@@ -144,18 +144,31 @@ public sealed class WFSectorTollSystem : EntitySystem
         return saw && !foreign;
     }
 
+    // Forge-Change-Start: the toll grows with the hex's distance from the centre
+    /// <summary>Each 10 km from the origin adds one more base toll: a hex 40 km out costs 5 times the base.</summary>
+    private const float TollStepMetres = 10000f;
+
+    /// <summary>The toll for passage through a hex: the base toll, plus a base toll for every 10 km its centre lies from the origin.</summary>
+    public int TollAt(WFSectorCell cell)
+    {
+        var distance = WFSectorHex.Centre(cell, _territory.CellSize).Length();
+        return Toll + (int) (Toll * distance / TollStepMetres);
+    }
+    // Forge-Change-End
+
     private bool TryCharge(EntityUid grid, ProtoId<CompanyPrototype> holder, WFSectorCell cell)
     {
+        var amount = TollAt(cell); // Forge-Change: scaled by distance
         var payer = Payer(grid, holder);
-        if (payer is not { } mob || !_bank.TryBankWithdraw(mob, Toll))
+        if (payer is not { } mob || !_bank.TryBankWithdraw(mob, amount))
             return false;
 
-        _ = _companies.TryDepositBank(holder, Toll);
+        _ = _companies.TryDepositBank(holder, amount);
         if (TryComp<ActorComponent>(mob, out var actor))
         {
             var name = _prototypes.TryIndex(holder, out var company) ? Loc.GetString(company.Name) : holder.Id;
             _chat.DispatchServerMessage(actor.PlayerSession, Loc.GetString("wf-sector-toll-paid",
-                ("amount", Toll), ("company", name), ("callsign", WFSectorHex.Callsign(cell))));
+                ("amount", amount), ("company", name), ("callsign", WFSectorHex.Callsign(cell))));
         }
 
         return true;

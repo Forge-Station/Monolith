@@ -123,6 +123,9 @@ public sealed class WFPlanetPoiSite
     /// <summary>The station running an expedition on the site, and whether one has already cleared it this round.</summary>
     public EntityUid? ExpeditionClaim;
     public bool Cleared;
+
+    /// <summary>An expedition already standing here with no console contract. Clearing it pays on the site.</summary>
+    public bool Wild;
 }
 
 /// <summary>

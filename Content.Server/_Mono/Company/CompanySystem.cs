@@ -204,6 +204,9 @@ public sealed partial class CompanySystem : EntitySystem
     public void ApplyCompanyToMob(EntityUid mob, ProtoId<CompanyPrototype> company, ICommonSession session)
     {
         var companyComp = EnsureComp<CompanyComponent>(mob);
+        // Forge-Change-Start: the PDA re-applies membership on every open; starter items (encryption keys) must spawn only once.
+        var companyChanged = companyComp.CompanyName != company;
+        // Forge-Change-End
         companyComp.CompanyName = company;
         Dirty(mob, companyComp);
 
@@ -213,7 +216,7 @@ public sealed partial class CompanySystem : EntitySystem
             SyncProfileCompany(session.UserId, prefs.SelectedCharacterIndex, profile, company);
         }
 
-        if (_prototypeManager.TryIndex(company, out var proto))
+        if (companyChanged && _prototypeManager.TryIndex(company, out var proto))
         {
             foreach (var special in proto.Special)
                 special.AfterEquip(mob);

@@ -243,7 +243,7 @@
 - type: entity
   name: NEK'o HP-12 Saigak (12 gauge)
   # Don't parent to BaseWeaponShotgun because it differs significantly
-  parent: [BaseItem, BaseGunWieldable]
+  parent: [BaseItem, BaseGunWieldable, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponShotgunSaigak
   description: The same Saiga known to many, but made from slightly different materials. Uses 12 gauge shotgun shells.
@@ -303,7 +303,7 @@
 
 - type: entity
   name: PaxChry Defensie-12 (12 gauge)
-  parent: [ ForgeBaseWeaponFrameShotgunWieldable ]
+  parent: [ForgeBaseWeaponFrameShotgunWieldable, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponShotgunDefensie
   description: A simple hunting shotgun equipped with a non-removable drum magazine, which makes it slightly uncomfortable to handle. In your case, you will be hunting a larger target. It can only be loaded manually, so don't forget to bring a bandolier.
@@ -362,10 +362,10 @@
 
 #region Empire
 - type: entity
-  parent: [BaseWeaponCustomCell, BaseGunWieldable]
+  parent: [BaseWeaponCustomCell, BaseGunWieldable, BaseFactionGearImperialT3]
   id: WeaponEnergyShotgunKiller
   name: AE E-SG 'Killer'
-  description: An energy weapon that fires shotgun-like spreads. The magazine serves as its battery.
+  description: An energy weapon that fires shotgun-like spreads. Uses energy cartridge magazines.
   components:
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Shotguns/e_sg.rsi
@@ -408,11 +408,9 @@
     slots:
       gun_magazine:
         name: gun_magazine
-        startingItem: MagazinePowerShotgun
+        startingItem: MagazineHEVShotgun # Forge-change: energy cells -> cartridges
         insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         whitelist:
           tags:
-          - HEVPowerCellShotgun
-  - type: BatterySlotRequiresToggle
-    itemSlot: gun_magazine
+          - MagazineHEVShotgun

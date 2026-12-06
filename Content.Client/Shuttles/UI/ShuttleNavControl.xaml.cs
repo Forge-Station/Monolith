@@ -748,6 +748,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         // Draw blips using the same grid-relative transformation approach as docks
         foreach (var blip in rawBlips)
         {
+            // Forge-Change: local void worms are drawn every frame from the predicted path.
+            if (IsLocalVoidWormBlip(blip.NetUid))
+                continue;
+
             var position = Vector2.Transform(_transform.ToMapCoordinates(blip.Position).Position, worldToView);
             var color = blip.Config.Color.WithAlpha(0.8f);
             var box = new Box2Rotated(blip.Config.Bounds, 0);
@@ -819,6 +823,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         }
         #endregion
         DrawForgeNavMarkers(handle, worldToView, xform.MapID);
+        DrawForgeVoidWorms(handle, worldToView, xform.MapID, monoViewBounds); // Forge-Change: smooth worm trail
         DrawWfLatticeDeadZones(handle); // WOLFGATE(Lattice): in the Coda the radar goes blind in wandering wedges.
         DrawWfCoordinateReadout(handle); // WOLFGATE(Waypoints): cursor and scanner coordinates over everything else.
     }

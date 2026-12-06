@@ -18,7 +18,7 @@ NPC beacons (`WFSectorBeaconImmortal`, or `immortal: true` with `autoActivate` a
 a beacon, or flying it out of its cell, frees the cell and the colour goes. A parked ship does not retake a cell a
 beacon still holds.
 
-A foreign crewed ship that stays in a held hex for ten seconds pays 500 spesos, once per stay, into the holding
+A foreign crewed ship that stays in a held hex for ten seconds pays 500 spesos, plus 500 for every 10 km the hex lies from the origin (Forge change), once per stay, into the holding
 company's bank (`WFSectorTollSystem`). Its own ships pay nothing. Destroying a beacon tells every company the hex,
 at once. `WFSectorTradeSystem.Quote` is the later price tilt for a station moved into a held hex: the holder buys at
 0.9 and others at 1.15. It returns even prices until that move exists. Inside 30 km about a third of asteroid fields appear. Past 30 km a cluster is heavier and more often metallic.

@@ -61,6 +61,19 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
 
     private async void OnUiMessage(EntityUid uid, CompanyManagementCartridgeComponent component, CartridgeMessageEvent args)
     {
+        // async void: an exception here would otherwise vanish without a log line.
+        try
+        {
+            await HandleUiMessage(uid, args);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Company PDA action failed: {e}");
+        }
+    }
+
+    private async Task HandleUiMessage(EntityUid uid, CartridgeMessageEvent args)
+    {
         if (args is not CompanyManagementUiMessageEvent msg)
             return;
 
@@ -75,303 +88,59 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
             case CompanyManagementUiAction.FoundOutpost:
                 break;
 
-            case CompanyManagementUiAction.SetBulletin:
-                if (company != null && msg.Text != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.EditBulletin))
-                {
-                    await _company.SetBulletin(company.Value, msg.Text, session.UserId);
-                }
-                break;
-
             case CompanyManagementUiAction.BankDeposit:
-                if (company != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.BankDeposit) &&
-                    msg.Amount > 0 &&
-                    msg.Amount <= CompanyOrgLimits.MaxBankTransaction)
-                {
-                    var bankLock = GetActorBankLock(session.UserId.UserId);
-                    await bankLock.WaitAsync();
-                    try
-                    {
-                        if (_bank.TryBankWithdraw(args.Actor, msg.Amount))
-                        {
-                            if (!await _company.TryDepositBank(company.Value, msg.Amount, session.UserId))
-                                _bank.TryBankDeposit(args.Actor, msg.Amount, tax: false);
-                        }
-                    }
-                    finally
-                    {
-                        bankLock.Release();
-                    }
-                }
-                break;
-
             case CompanyManagementUiAction.BankWithdraw:
-                if (company != null && _company.IsAtWar(company.Value))
-                {
-                    Deny(args.Actor, "company-war-no-withdraw");
-                    break;
-                }
-
-                if (company != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.BankWithdraw) &&
-                    msg.Amount > 0 &&
-                    msg.Amount <= CompanyOrgLimits.MaxBankTransaction)
-                {
-                    var bankLock = GetActorBankLock(session.UserId.UserId);
-                    await bankLock.WaitAsync();
-                    try
-                    {
-                        if (await _company.TryWithdrawBank(company.Value, msg.Amount, session.UserId))
-                        {
-                            if (!_bank.TryBankDeposit(args.Actor, msg.Amount, tax: false))
-                                await _company.TryDepositBank(company.Value, msg.Amount, session.UserId);
-                        }
-                    }
-                    finally
-                    {
-                        bankLock.Release();
-                    }
-                }
+                await HandleBank(args.Actor, session, company, msg);
                 break;
 
             case CompanyManagementUiAction.SetRelation:
-                if (company != null && msg.CompanyId != null &&
-                    msg.RelationKind == CompanyRelationKind.War &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.DeclareWar))
-                {
-                    var before = _company.GetRelation(company.Value, msg.CompanyId);
-                    if (before == CompanyRelationKind.War)
-                        break;
-
-                    var cost = _company.ScaleDiplomacy(company.Value, CompanyOrgLimits.WarCost);
-                    if (!await TrySpend(args.Actor, company.Value, cost, session.UserId))
-                        break;
-
-                    var declared = await _company.SetRelation(company.Value, msg.CompanyId, CompanyRelationKind.War, session.UserId);
-                    if (!declared.Ok)
-                    {
-                        await _company.TryDepositBank(company.Value, cost, session.UserId);
-                        Deny(args.Actor, "company-spend-relation-failed");
-                        break;
-                    }
-
-                    AnnounceRelation(company.Value, msg.CompanyId, "company-relation-announce-war", msg.Text);
-                    if (declared.JoinedAllies.Count > 0)
-                        AnnounceAllyWar(msg.CompanyId, company.Value, declared.JoinedAllies);
-                }
-                break;
-
             case CompanyManagementUiAction.SetAutoJoinAllyWars:
-                if (company != null &&
-                    (_company.HasPermission(session, company.Value, CompanyPermission.DeclareWar) ||
-                     _company.HasPermission(session, company.Value, CompanyPermission.DeclareAlliance)))
-                {
-                    await _company.SetAutoJoinAllyWars(company.Value, msg.BoolValue);
-                }
-                break;
-
             case CompanyManagementUiAction.OfferAlliance:
-                await HandleAlliance(args.Actor, session, company, msg, withdraw: false);
-                break;
-
             case CompanyManagementUiAction.WithdrawAlliance:
-                await HandleAlliance(args.Actor, session, company, msg, withdraw: true);
-                break;
-
             case CompanyManagementUiAction.ClearRelation:
-                if (company != null && msg.CompanyId != null &&
-                    (_company.HasPermission(session, company.Value, CompanyPermission.DeclareWar) ||
-                     _company.HasPermission(session, company.Value, CompanyPermission.DeclareAlliance)))
-                {
-                    var before = _company.GetRelation(company.Value, msg.CompanyId);
-                    if (before != CompanyRelationKind.Alliance)
-                        break;
-
-                    var cost = _company.ScaleDiplomacy(company.Value, CompanyOrgLimits.BreakAllianceCost);
-                    if (!await TrySpend(args.Actor, company.Value, cost, session.UserId))
-                        break;
-
-                    if (!await _company.ClearRelation(company.Value, msg.CompanyId, session.UserId))
-                    {
-                        await _company.TryDepositBank(company.Value, cost, session.UserId);
-                        Deny(args.Actor, "company-spend-relation-failed");
-                        break;
-                    }
-
-                    AnnounceRelation(company.Value, msg.CompanyId, "company-relation-announce-alliance-ended", msg.Text);
-                }
-                break;
-
             case CompanyManagementUiAction.OfferFreePeace:
-                await HandlePeace(args.Actor, session, company, msg, offer: true);
-                break;
-
             case CompanyManagementUiAction.SetPeaceRansom:
-                await HandlePeace(args.Actor, session, company, msg, ransom: true);
-                break;
-
             case CompanyManagementUiAction.AcceptPeaceRansom:
-                await HandlePeace(args.Actor, session, company, msg, accept: true);
+            case CompanyManagementUiAction.DeclineAlliance:
+            case CompanyManagementUiAction.DeclinePeace:
+                await HandleDiplomacy(args.Actor, session, company, msg);
                 break;
 
-            case CompanyManagementUiAction.OpenVault:
-                if (company != null)
-                    await _vault.Open(args.Actor, session, company.Value.Id);
-                break;
-
-            case CompanyManagementUiAction.BuyProject:
-                await BuyProject(args.Actor, session, company, msg.Text);
-                break;
-
-            case CompanyManagementUiAction.BuySupply:
-                await BuySupply(args.Actor, session, company, msg.Text);
-                break;
-
-            case CompanyManagementUiAction.BuyShip:
-                await BuyShip(args.Actor, session, company, msg.Text);
-                break;
-
-            case CompanyManagementUiAction.AcceptContract:
-                await AcceptContract(args.Actor, session, company, msg.Text, funded: false);
-                break;
-
-            case CompanyManagementUiAction.FundContract:
-                await AcceptContract(args.Actor, session, company, msg.Text, funded: true);
-                break;
-
-            case CompanyManagementUiAction.TurnInContract:
-                Deny(args.Actor, "company-job-board-where");
-                break;
-
-            case CompanyManagementUiAction.PostCreditJob:
-                await PostCreditJob(args.Actor, session, company, msg.Text, msg.Amount);
-                break;
-
-            case CompanyManagementUiAction.PostItemJob:
-                await PostItemJob(args.Actor, session, company, msg.Text);
-                break;
-
-            case CompanyManagementUiAction.AcceptJob:
-                await AcceptJob(args.Actor, session, company, msg.Text);
-                break;
-
-            case CompanyManagementUiAction.AbandonJob:
-                await AbandonJob(args.Actor, session, company);
-                break;
-
-            case CompanyManagementUiAction.CancelJob:
-                await CancelJob(args.Actor, session, company, msg.Text, args.Actor);
-                break;
-
-            case CompanyManagementUiAction.CancelContract:
-                await CancelContract(args.Actor, session, company);
-                break;
-
+            case CompanyManagementUiAction.SetBulletin:
             case CompanyManagementUiAction.InvitePlayer:
-                if (company != null && msg.Text != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.Invite))
-                {
-                    var lookup = await _locator.LookupIdByNameAsync(msg.Text);
-                    if (lookup != null)
-                        await _company.InvitePlayer(company.Value, lookup.UserId, session.UserId);
-                }
-                break;
-
             case CompanyManagementUiAction.AcceptInvite:
-                if (await _company.AcceptInvite(msg.GuidValue, session.UserId) &&
-                    session.AttachedEntity is { } joinedMob)
-                {
-                    var joinedCompany = _company.GetMemberForCharacter(session.UserId,
-                        _company.TryGetCharacterContext(session.UserId, out var slot, out _) ? slot : 0);
-                    if (joinedCompany != null)
-                        _companySystem.ApplyCompanyToMob(joinedMob, joinedCompany.Value.Company, session);
-                }
-                break;
-
             case CompanyManagementUiAction.DeclineInvite:
             case CompanyManagementUiAction.CancelInvite:
-                await _company.DeclineInvite(msg.GuidValue, session.UserId);
-                break;
-
             case CompanyManagementUiAction.KickMember:
-                if (company != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.Kick))
-                {
-                    var kicked = new NetUserId(msg.GuidValue);
-                    if (await _company.KickMember(company.Value, kicked, session.UserId, msg.CharacterSlot) &&
-                        _player.TryGetSessionById(kicked, out var kickedSession) &&
-                        kickedSession.AttachedEntity is { } kickedMob)
-                    {
-                        _companySystem.ClearCompanyFromMob(kickedMob, company.Value, kickedSession);
-                    }
-                }
+            case CompanyManagementUiAction.SetRecruitingOpen:
+            case CompanyManagementUiAction.LeaveCompany:
+                await HandleMembers(args.Actor, session, company, msg);
                 break;
 
             case CompanyManagementUiAction.CreateRole:
-                if (company != null && msg.Text != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.ManageRoles))
-                {
-                    var grantable = _company.IsOwnerSession(session, company.Value)
-                        ? CompanyPermission.All
-                        : _company.GetPermissions(session, company.Value);
-                    var perms = msg.Permissions & grantable;
-                    var tier = _company.ClampGrantableAccessTier(session, company.Value, msg.AccessTier);
-                    await _company.CreateRole(company.Value, msg.Text, perms, tier);
-                }
-                break;
-
             case CompanyManagementUiAction.UpdateRole:
-                if (company != null && msg.Text != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.ManageRoles))
-                {
-                    var grantable = _company.IsOwnerSession(session, company.Value)
-                        ? CompanyPermission.All
-                        : _company.GetPermissions(session, company.Value);
-                    var perms = msg.Permissions & grantable;
-                    var tier = _company.ClampGrantableAccessTier(session, company.Value, msg.AccessTier);
-                    if (await _company.UpdateRole(company.Value, msg.GuidValue, msg.Text, perms, tier))
-                    {
-                        _companySystem.RefreshAccessForMembers(
-                            company.Value,
-                            _company.GetMembersWithRole(company.Value, msg.GuidValue));
-                    }
-                }
-                break;
-
             case CompanyManagementUiAction.DeleteRole:
-                if (company != null &&
-                    _company.HasPermission(session, company.Value, CompanyPermission.ManageRoles))
-                {
-                    var deletedRole = msg.GuidValue;
-                    var affected = _company.GetMembersWithRole(company.Value, deletedRole).ToList();
-                    if (await _company.DeleteRole(company.Value, deletedRole))
-                        _companySystem.RefreshAccessForMembers(company.Value, affected);
-                }
-                break;
-
             case CompanyManagementUiAction.AssignRole:
-                if (company != null &&
-                    (_company.HasPermission(session, company.Value, CompanyPermission.AssignAccess) ||
-                     _company.HasPermission(session, company.Value, CompanyPermission.ManageRoles)) &&
-                    msg.GuidValue2 is { } roleId &&
-                    _company.CanAssignRole(session, company.Value, roleId))
-                {
-                    var target = new NetUserId(msg.GuidValue);
-                    if (await _company.AssignRole(company.Value, target, roleId, session.UserId, msg.CharacterSlot))
-                    {
-                        if (_player.TryGetSessionById(target, out var targetSession) &&
-                            targetSession.AttachedEntity is { } mob)
-                        {
-                            _companySystem.ApplyCompanyAccessTags(mob, company.Value, targetSession);
-                        }
-                    }
-                }
+                await HandleRoles(args.Actor, session, company, msg);
                 break;
 
-            case CompanyManagementUiAction.SetRecruitingOpen:
-                if (company != null && _company.IsOwnerSession(session, company.Value))
-                    await _company.SetRecruitingOpen(company.Value, msg.BoolValue, session.UserId);
+            case CompanyManagementUiAction.OpenVault:
+            case CompanyManagementUiAction.BuyProject:
+            case CompanyManagementUiAction.BuySupply:
+            case CompanyManagementUiAction.BuyShip:
+            case CompanyManagementUiAction.AcceptContract:
+            case CompanyManagementUiAction.FundContract:
+            case CompanyManagementUiAction.TurnInContract:
+            case CompanyManagementUiAction.PostCreditJob:
+            case CompanyManagementUiAction.PostItemJob:
+            case CompanyManagementUiAction.AcceptJob:
+            case CompanyManagementUiAction.AbandonJob:
+            case CompanyManagementUiAction.CancelJob:
+            case CompanyManagementUiAction.CancelContract:
+            case CompanyManagementUiAction.ReportJobDone:
+            case CompanyManagementUiAction.ApproveJob:
+            case CompanyManagementUiAction.RejectJob:
+                await HandleOperations(args.Actor, session, company, msg);
                 break;
         }
 
@@ -379,6 +148,18 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
     }
 
     private async void UpdateUi(EntityUid cartridge, EntityUid loader, EntityUid actor)
+    {
+        try
+        {
+            await UpdateUiAsync(cartridge, loader, actor);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Company PDA state update failed: {e}");
+        }
+    }
+
+    private async Task UpdateUiAsync(EntityUid cartridge, EntityUid loader, EntityUid actor)
     {
         if (!TryGetActorSession(actor, out var session))
             return;
@@ -571,173 +352,9 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
         return false;
     }
 
-    private async Task HandlePeace(EntityUid actor, ICommonSession session, ProtoId<CompanyPrototype>? company, CompanyManagementUiMessageEvent msg, bool offer = false, bool ransom = false, bool accept = false)
+    private (string, object) CompanyLabelOf(ProtoId<CompanyPrototype> company)
     {
-        if (company == null || msg.CompanyId == null ||
-            !_company.HasPermission(session, company.Value, CompanyPermission.DeclareWar))
-            return;
-
-        if (ransom && (msg.Amount < 1 || msg.Amount > CompanyOrgLimits.MaxPeaceRansomPercent))
-        {
-            Deny(actor, "company-peace-percent", ("max", CompanyOrgLimits.MaxPeaceRansomPercent));
-            return;
-        }
-
-        var outcome = offer
-            ? await _company.TryOfferFreePeace(company.Value, msg.CompanyId, session.UserId)
-            : ransom
-                ? await _company.TrySetPeaceRansom(company.Value, msg.CompanyId, msg.Amount, session.UserId)
-                : accept
-                    ? await _company.TryAcceptPeaceRansom(company.Value, msg.CompanyId, session.UserId)
-                    : default;
-
-        if (!outcome.Ok)
-        {
-            Deny(actor, "company-peace-failed");
-            return;
-        }
-
-        if (outcome.Concluded)
-        {
-            AnnouncePeace(company.Value, msg.CompanyId, msg.Text, outcome.Percent, outcome.Amount);
-            _popup.PopupEntity(Loc.GetString("company-peace-done"), actor, actor);
-            return;
-        }
-
-        if (ransom)
-            _popup.PopupEntity(Loc.GetString("company-peace-ransom-set", ("percent", outcome.Percent)), actor, actor);
-        else
-            _popup.PopupEntity(Loc.GetString("company-peace-offered"), actor, actor);
-    }
-
-    private async Task HandleAlliance(EntityUid actor, ICommonSession session, ProtoId<CompanyPrototype>? company, CompanyManagementUiMessageEvent msg, bool withdraw)
-    {
-        if (company == null || msg.CompanyId == null ||
-            !_company.HasPermission(session, company.Value, CompanyPermission.DeclareAlliance))
-            return;
-
-        if (withdraw)
-        {
-            if (await _company.TryWithdrawAllianceOffer(company.Value, msg.CompanyId, session.UserId))
-                _popup.PopupEntity(Loc.GetString("company-alliance-withdrawn"), actor, actor);
-            else
-                Deny(actor, "company-alliance-failed");
-            return;
-        }
-
-        var outcome = await _company.TryOfferAlliance(company.Value, msg.CompanyId, session.UserId);
-        if (!outcome.Ok)
-        {
-            var otherName = _proto.TryIndex<CompanyPrototype>(msg.CompanyId, out var other)
-                ? CompanyLabel(other.Name)
-                : msg.CompanyId;
-            var cost = CompanyNumbers.Format(_company.ScaleDiplomacy(company.Value, CompanyOrgLimits.AllianceCost));
-            switch (outcome.Fail)
-            {
-                case CompanyAllianceFail.AtWar:
-                    Deny(actor, "company-alliance-at-war");
-                    break;
-                case CompanyAllianceFail.NoFunds:
-                    Deny(actor, "company-alliance-no-funds", ("cost", cost));
-                    break;
-                case CompanyAllianceFail.TheirNoFunds:
-                    Deny(actor, "company-alliance-their-no-funds", ("other", otherName));
-                    break;
-                default:
-                    Deny(actor, "company-alliance-failed");
-                    break;
-            }
-
-            return;
-        }
-
-        if (outcome.Concluded)
-        {
-            AnnounceRelation(company.Value, msg.CompanyId, "company-relation-announce-alliance", msg.Text);
-            _popup.PopupEntity(Loc.GetString("company-alliance-done"), actor, actor);
-            return;
-        }
-
-        _popup.PopupEntity(Loc.GetString(outcome.AlreadyOffered
-            ? "company-alliance-waiting-popup"
-            : "company-alliance-offered"), actor, actor);
-    }
-
-    private void AnnouncePeace(ProtoId<CompanyPrototype> company, string otherId, string? statement, int percent, int amount)
-    {
-        if (!_proto.TryIndex<CompanyPrototype>(company, out var self) ||
-            !_proto.TryIndex<CompanyPrototype>(otherId, out var other))
-            return;
-
-        var message = percent > 0
-            ? Loc.GetString("company-relation-announce-peace-ransom",
-                ("other", CompanyLabel(other.Name)),
-                ("percent", percent),
-                ("amount", amount))
-            : Loc.GetString("company-relation-announce-peace-free", ("other", CompanyLabel(other.Name)));
-        if (RelationStatement(statement) is { } words)
-            message = Loc.GetString("company-relation-announce-statement", ("message", message), ("statement", words));
-
-        _chat.DispatchGlobalAnnouncement(
-            message,
-            CompanyLabel(self.Name),
-            playSound: true,
-            colorOverride: Color.FromHex("#f5d76e"));
-    }
-
-    private void AnnounceAllyWar(string victimId, ProtoId<CompanyPrototype> aggressor, IReadOnlyList<string> allyIds)
-    {
-        if (!_proto.TryIndex<CompanyPrototype>(victimId, out var victim) ||
-            !_proto.TryIndex(aggressor, out var aggressorProto))
-            return;
-
-        var names = new List<string>();
-        foreach (var allyId in allyIds)
-        {
-            if (_proto.TryIndex<CompanyPrototype>(allyId, out var ally))
-                names.Add(CompanyLabel(ally.Name));
-        }
-
-        if (names.Count == 0)
-            return;
-
-        _chat.DispatchGlobalAnnouncement(
-            Loc.GetString("company-relation-announce-ally-war",
-                ("aggressor", CompanyLabel(aggressorProto.Name)),
-                ("allies", string.Join(", ", names))),
-            CompanyLabel(victim.Name),
-            playSound: true,
-            colorOverride: Color.FromHex("#f5d76e"));
-    }
-
-    private void AnnounceRelation(ProtoId<CompanyPrototype> company, string otherId, string messageId, string? statement)
-    {
-        if (!_proto.TryIndex<CompanyPrototype>(company, out var self) ||
-            !_proto.TryIndex<CompanyPrototype>(otherId, out var other))
-            return;
-
-        var message = Loc.GetString(messageId, ("other", CompanyLabel(other.Name)));
-        if (RelationStatement(statement) is { } words)
-            message = Loc.GetString("company-relation-announce-statement", ("message", message), ("statement", words));
-
-        _chat.DispatchGlobalAnnouncement(
-            message,
-            CompanyLabel(self.Name),
-            playSound: true,
-            colorOverride: Color.FromHex("#f5d76e"));
-    }
-
-    private static string? RelationStatement(string? text)
-    {
-        if (string.IsNullOrWhiteSpace(text))
-            return null;
-
-        var words = text.Replace('\r', ' ').Replace('\n', ' ').Trim();
-        if (words.Length == 0)
-            return null;
-        if (words.Length > CompanyOrgLimits.MaxRelationStatementLength)
-            words = words[..CompanyOrgLimits.MaxRelationStatementLength];
-        return words;
+        return ("other", _proto.TryIndex(company, out var proto) ? CompanyLabel(proto.Name) : company.Id);
     }
 
     private string CompanyLabel(string name)

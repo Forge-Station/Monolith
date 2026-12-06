@@ -109,6 +109,17 @@
   name: Urist McVoxster
   abstract: true
   components:
+  - type: ActionGrant # Forge: frame ability, a short leap
+    actions:
+    - ActionGravityJump
+  - type: JumpAbility # Forge
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
   - type: Wagging # Wolfgate: this species has wag-capable tails but had no Wagging Tail action
   - type: Icon
     sprite: _FarHorizons/Mobs/Species/Proto-Vox/parts.rsi
@@ -599,6 +610,7 @@
   id: BaseMobProtoKin
   abstract: true
   components:
+    - type: ProtogenFace # Forge: LED face mood, glow, overheat
     # WOLFGATE(Wolfmed): M4, OD16: a wound host, so Wolfmed decides its state (plan 9.2 group D). Not reparented to
     # BaseMobSpeciesOrganic: that would add a respirator to a species with no lungs. LayingDown for the crawl.
     - type: WoundHost
@@ -1226,6 +1238,17 @@
   id: BaseMobProtoReptile
   abstract: true
   components:
+  - type: ActionGrant # Forge: frame ability, a short leap
+    actions:
+    - ActionGravityJump
+  - type: JumpAbility # Forge
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
   - type: Wagging # Wolfgate: this species has wag-capable tails but had no Wagging Tail action
   - type: HumanoidAppearance
     species: ProtoReptile
@@ -1676,6 +1699,17 @@
   name: Urist McFelinster
   abstract: true
   components:
+  - type: ActionGrant # Forge: frame ability, a short leap
+    actions:
+    - ActionGravityJump
+  - type: JumpAbility # Forge
+    jumpDistance: 3
+    jumpSound:
+      path: /Audio/Weapons/punchmiss.ogg
+      params:
+        pitch: 1.33
+        volume: -5
+        variation: 0.05
   - type: HumanoidAppearance
     species: ProtoFeline
     hideLayersOnEquip:
@@ -2059,6 +2093,17 @@
   id: BaseMobProtoAvali
   abstract: true
   components:
+    - type: ActionGrant # Forge: frame ability, a short leap
+      actions:
+      - ActionGravityJump
+    - type: JumpAbility # Forge
+      jumpDistance: 3.5
+      jumpSound:
+        path: /Audio/Weapons/punchmiss.ogg
+        params:
+          pitch: 1.33
+          volume: -5
+          variation: 0.05
     - type: Wagging # Wolfgate: this species has wag-capable tails but had no Wagging Tail action
     - type: Tag
       tags:

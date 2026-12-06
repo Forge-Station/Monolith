@@ -52,11 +52,26 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         _nextOffer = state.NextOffer;
         Container.RemoveAllChildren();
 
+        // WOLFGATE(PlanetExpeditions): empty board while worlds form, or when every site is taken.
+        if (state.Missions.Count == 0 && !state.Claimed)
+        {
+            Container.AddChild(new Label
+            {
+                Text = Loc.GetString("wf-expedition-window-waiting"),
+                HorizontalAlignment = HAlignment.Center,
+                VerticalAlignment = VAlignment.Center,
+                Align = Label.AlignMode.Center,
+                Margin = new Thickness(12f),
+            });
+        }
+
         for (var i = 0; i < state.Missions.Count; i++)
         {
             var missionParams = state.Missions[i];
             var config = missionParams.MissionType;
             var mission = _salvage.GetMission(missionParams.MissionType, missionParams.Difficulty, missionParams.Seed);
+            if (missionParams.WfExtraMinutes > 0)
+                mission.Duration += TimeSpan.FromMinutes(missionParams.WfExtraMinutes);
 
             // Mission title
             var missionStripe = new StripeBack()
@@ -256,6 +271,7 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             }
 
             // Claim
+            var takenByOther = missionParams.WfTaken && state.ActiveMission != missionParams.Index;
             var claimButton = new Button()
             {
                 HorizontalExpand = true,
@@ -264,13 +280,16 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
                 Margin = new Thickness(0f, 8f, 0f, 0f), // Forge-Change
                 Pressed = state.ActiveMission == missionParams.Index,
                 ToggleMode = true,
-                Disabled = state.Claimed || state.Cooldown,
+                Disabled = state.Claimed || state.Cooldown || takenByOther,
             };
 
             claimButton.Label.Margin = new Thickness(0f, 5f);
 
             claimButton.OnPressed += _ =>
             {
+                if (takenByOther)
+                    return;
+
                 // Forge-Change-Start: extra-hard hive needs an explicit confirm.
                 if (missionParams.Difficulty != DifficultyRating.ExtraHard)
                 {
@@ -296,6 +315,11 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             if (state.ActiveMission == missionParams.Index)
             {
                 claimButton.Text = Loc.GetString("salvage-expedition-window-claimed");
+                claimButton.AddStyleClass(StyleBase.ButtonCaution);
+            }
+            else if (takenByOther)
+            {
+                claimButton.Text = Loc.GetString("wf-expedition-window-taken");
                 claimButton.AddStyleClass(StyleBase.ButtonCaution);
             }
             else

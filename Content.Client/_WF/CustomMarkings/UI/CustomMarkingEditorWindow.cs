@@ -4,6 +4,7 @@ using Content.Client._WF.UserInterface.Controls;
 using Content.Client.Lobby;
 using Content.Shared._WF.CustomMarkings;
 using Content.Shared.Preferences;
+using Robust.Shared.Prototypes; // Forge-Change
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -52,6 +53,7 @@ public sealed partial class CustomMarkingEditorWindow : CustomMarkingWindow
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; // Forge-Change
 
     private readonly CustomMarkingSystem _system;
     private readonly LobbyUIController _lobby;
@@ -467,7 +469,12 @@ public sealed partial class CustomMarkingEditorWindow : CustomMarkingWindow
             _placement.AddItem(Loc.GetString(PlacementName(placement)), (int) placement);
         }
 
-        _placement.SelectId((int) (entry?.Placement ?? CustomMarkingPlacement.Skin));
+        // Forge-Change: a new mark on a Protogen is most likely a face, which has to be over the visor and lights
+        var defaultPlacement = profile != null
+                               && Content.Shared._Forge.Protogen.ProtogenFrames.InFamily(_prototype, profile.Species)
+            ? CustomMarkingPlacement.Hair
+            : CustomMarkingPlacement.Skin;
+        _placement.SelectId((int) (entry?.Placement ?? defaultPlacement));
         _openedName = CustomMarkingRules.CleanName(name);
         _openedPlacement = Placement;
         _placement.OnItemSelected += args =>

@@ -62,7 +62,12 @@ public sealed partial class WFPlanetPoiSystem : EntitySystem
             return;
 
         var forced = _cfg.GetCVar(PlanetCVars.PoiTable);
-        var tableId = forced.Length > 0 ? new ProtoId<WFPlanetPoiTablePrototype>(forced) : surface.Pois;
+        // WOLFGATE(PlanetExpeditions): on-demand expedition worlds use a thin mission table.
+        ProtoId<WFPlanetPoiTablePrototype>? tableId = forced.Length > 0
+            ? new ProtoId<WFPlanetPoiTablePrototype>(forced)
+            : TryComp<Content.Shared._WF.PlanetExpeditions.WFExpeditionPlanetComponent>(args.Ground, out var expedition)
+                ? expedition.PoiTable
+                : surface.Pois;
 
         if (tableId is not { } id)
             return;

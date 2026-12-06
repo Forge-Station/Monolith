@@ -3,6 +3,7 @@ using Content.Server.Explosion.EntitySystems;
 using Content.Server.Shuttles.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 
 namespace Content.Server._WF.Planets.Flight;
@@ -42,6 +43,9 @@ public sealed partial class WFFlightSystem
     private const float SkidTileSlope = 2f;
     private const float SkidTileMaxIntensity = 2f;
 
+    /// <summary>How long a crash section may skid before it is settled where it lies. Ported from https://github.com/VanguardControl/Wolfgate/pull/914</summary>
+    public static readonly TimeSpan DebrisSettleTime = TimeSpan.FromSeconds(8);
+
     /// <summary>Interval for skid damage, crushing and ploughing, so their sounds don't fire every tick.</summary>
     public static readonly TimeSpan SkidBiteInterval = TimeSpan.FromSeconds(0.25);
 
@@ -72,6 +76,19 @@ public sealed partial class WFFlightSystem
             if (!_zLevels.WfHasSkidGround(grid)
                 || !TryComp<PhysicsComponent>(grid, out var body) || !TryComp<MapGridComponent>(grid, out var gridComp))
             {
+                EndSkid(grid, skid);
+                continue;
+            }
+
+            if (skid.Started == TimeSpan.Zero)
+                skid.Started = _timing.CurTime;
+
+            // Crash sections wedged against each other or the hull never slow below the stop speed, and every bump is a
+            // shuttle impact plus a fresh wall scan: three pieces took a live server to over 100 ms/s. Debris still
+            // moving this long after the crash is left lying where it is.
+            if (skid.Debris && _timing.CurTime - skid.Started >= DebrisSettleTime)
+            {
+                SettleDebris(grid, body);
                 EndSkid(grid, skid);
                 continue;
             }
@@ -220,6 +237,14 @@ public sealed partial class WFFlightSystem
     private static float Projection(Vector2i indices, Vector2 heading)
     {
         return Vector2.Dot(new Vector2(indices.X + 0.5f, indices.Y + 0.5f), heading);
+    }
+
+    /// <summary>Stops a wedged crash section and makes it static, so it lies as wreckage instead of jostling forever.</summary>
+    private void SettleDebris(EntityUid grid, PhysicsComponent body)
+    {
+        _physics.SetLinearVelocity(grid, Vector2.Zero, body: body);
+        _physics.SetAngularVelocity(grid, 0f, body: body);
+        _physics.SetBodyType(grid, BodyType.Static, body: body);
     }
 
     private void EndSkid(EntityUid grid, WFSkidComponent skid)

@@ -66,7 +66,7 @@
 
 #region Empire
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafect
   name: lord-preafect cloak
   description: A lord's luxurious cloak, indicating his allegiance to aristocratic circles.
@@ -76,7 +76,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectOrange
   name: lord-preafect cloak
   description: A lord's luxurious cloak, signifying his allegiance to the Imperial military forces.
@@ -86,7 +86,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_o.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectViolet
   name: lord-preafect cloak
   description: A lord's luxurious cloak symbolizing his devotion to the church.
@@ -96,7 +96,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_v.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakEmpirePreafectDiplomacy
   name: lord-preafect cloak
   description: A lord's luxurious cloak symbolizing his allegiance to the Imperial Diplomatic Corps.
@@ -106,7 +106,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/preafect_d.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakShoulderEmpire
   name: Empire shoulder cloak
   description: Luxurious cloak, worn by officers
@@ -116,7 +116,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/shoulder_cloak.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakTrenchEmpire
   name: Empire trench cloak
   description: A trench coat draped over the shoulders.
@@ -126,7 +126,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Empire/trench_cloak.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearImperialT1]
   id: ClothingNeckCloakVulpcaninCloakEmpire
   name: vulpcanin cloak
   description: Natural materials
@@ -137,7 +137,7 @@
 
 #region Renegate
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckCloakRenegade
   name: renegade cloak
   suffix: Ренегаты
@@ -147,7 +147,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Renegade/renegade.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckCloakRenegadeCaptain
   name: renegade captain cloak
   suffix: Ренегаты
@@ -157,7 +157,7 @@
     sprite: _Forge/Clothing/Neck/Cloaks/Renegade/renegadecaptain.rsi
 
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckMantleRenegade
   name: renegade's mantle
   suffix: Ренегаты

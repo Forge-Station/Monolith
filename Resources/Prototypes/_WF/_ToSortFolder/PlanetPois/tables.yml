@@ -38,7 +38,7 @@
     theme: WFWreckThemeVerda
     minCount: 1
     maxCount: 2
-  difficulty: Moderate
+  difficulty: Hazardous
   roads:
     # Few roads join few sites, so a site off them can be well out: its footpath reaches that far.
     trailLength: 480
@@ -431,7 +431,7 @@
     theme: WFWreckThemeFervidus
     minCount: 1
     maxCount: 3
-  difficulty: Hazardous
+  difficulty: Minor
   roads:
     tile: FloorDarkPavement
     width: 3
@@ -513,7 +513,7 @@
     theme: WFWreckThemeThrascias
     minCount: 1
     maxCount: 3
-  difficulty: Hazardous
+  difficulty: Extreme
   roads:
     tile: FloorSnowDug
     width: 3
@@ -688,7 +688,7 @@
     maxCount: 3
     # The world is small and its sites keep far from the edge; the wrecks need not.
     edgeMargin: 24
-  difficulty: Extreme
+  difficulty: ExtraHard
   roads:
     tile: FloorDirt
     width: 3

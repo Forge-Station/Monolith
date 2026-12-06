@@ -135,7 +135,7 @@ least 4, four is 1).
 
 **Coda-only encounters.** An encounter with `latticeBand` above zero is placed at its distances from the sector's centre
 and only where the band is at least that; with no Lattice it falls back to distances from a player. The Monolith hulk,
-the guarded hulk and the adrift freighter use band 4 at 41-47 km.
+the guarded hulk and the adrift freighter use band 4 at 82-94 km.
 
 **Lore and guide.** The lore book keeps The Unmooring, The Lattice and The Choir in its Forbidden chapter
 (`Resources/ServerInfo/_WF/LoreBook`); The Sector Today, The Collapse and The Monolith link to them. The guidebook page

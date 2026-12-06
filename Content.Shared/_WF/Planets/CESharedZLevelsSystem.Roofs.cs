@@ -25,4 +25,17 @@ public abstract partial class CESharedZLevelsSystem
 
         return TryComp<RoofComponent>(grid, out var roof) && _wfRoof.IsRooved((grid, gridComp, roof), tile);
     }
+
+    /// <summary>
+    /// Whether a body stands on a vessel on a planet layer, so the vessel's roof stops it flying up out of it. The mirror
+    /// of <see cref="WfRoofedBelow"/>, which lands a body from above on that roof. Ported from https://github.com/VanguardControl/Wolfgate/pull/883
+    /// </summary>
+    private bool WfRoofedAbove(EntityUid body)
+    {
+        var xform = Transform(body);
+        if (xform.GridUid is not { } grid || grid == xform.MapUid || !HasComp<WFPlanetLayerComponent>(xform.MapUid))
+            return false;
+
+        return !HasComp<WFPlanetCityGridComponent>(grid);
+    }
 }

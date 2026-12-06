@@ -1,0 +1,416 @@
+# 30u bottles for the genetics crate. Names reuse the reagent locale ids.
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePolymeraseChemistryBottle
+  name: reagent-name-gene-polymerase
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-polymerase
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePolymerase
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GeneLigaseChemistryBottle
+  name: reagent-name-gene-ligase
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-ligase
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GeneLigase
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GeneNucleaseChemistryBottle
+  name: reagent-name-gene-nuclease
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-nuclease
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GeneNuclease
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: RestrictEnzymeIChemistryBottle
+  name: reagent-name-restrict-enzyme-1
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-restrict-enzyme-1
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RestrictEnzymeI
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: RestrictEnzymeIIChemistryBottle
+  name: reagent-name-restrict-enzyme-2
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-restrict-enzyme-2
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RestrictEnzymeII
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: RestrictEnzymeIIIChemistryBottle
+  name: reagent-name-restrict-enzyme-3
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-restrict-enzyme-3
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RestrictEnzymeIII
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: RestrictEnzymeIVChemistryBottle
+  name: reagent-name-restrict-enzyme-4
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-restrict-enzyme-4
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: RestrictEnzymeIV
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerPhysicalChemistryBottle
+  name: reagent-name-gene-primer-physical
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-physical
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerPhysical
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerVisionChemistryBottle
+  name: reagent-name-gene-primer-vision
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-vision
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerVision
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerMetabolismChemistryBottle
+  name: reagent-name-gene-primer-metabolism
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-metabolism
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerMetabolism
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerNeuralChemistryBottle
+  name: reagent-name-gene-primer-neural
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-neural
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerNeural
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerAdaptationChemistryBottle
+  name: reagent-name-gene-primer-adaptation
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-adaptation
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerAdaptation
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: GenePrimerMorphologyChemistryBottle
+  name: reagent-name-gene-primer-morphology
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-gene-primer-morphology
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: GenePrimerMorphology
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideAAChemistryBottle
+  name: reagent-name-nucleotide-aa
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-aa
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideAA
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideCCChemistryBottle
+  name: reagent-name-nucleotide-cc
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-cc
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideCC
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideGGChemistryBottle
+  name: reagent-name-nucleotide-gg
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-gg
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideGG
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideTTChemistryBottle
+  name: reagent-name-nucleotide-tt
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-tt
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideTT
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideFFChemistryBottle
+  name: reagent-name-nucleotide-ff
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-ff
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideFF
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideETChemistryBottle
+  name: reagent-name-nucleotide-et
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-et
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideET
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideHEChemistryBottle
+  name: reagent-name-nucleotide-he
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-he
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideHE
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideCGChemistryBottle
+  name: reagent-name-nucleotide-cg
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-cg
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideCG
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideATChemistryBottle
+  name: reagent-name-nucleotide-at
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-at
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideAT
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideTAChemistryBottle
+  name: reagent-name-nucleotide-ta
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-ta
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideTA
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideGAChemistryBottle
+  name: reagent-name-nucleotide-ga
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-ga
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideGA
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideTCChemistryBottle
+  name: reagent-name-nucleotide-tc
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-tc
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideTC
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: NucleotideBDChemistryBottle
+  name: reagent-name-nucleotide-bd
+  suffix: 30u
+  components:
+  - type: Label
+    currentLabel: reagent-name-nucleotide-bd
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: NucleotideBD
+          Quantity: 30

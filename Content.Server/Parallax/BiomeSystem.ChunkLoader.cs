@@ -2,6 +2,7 @@
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
 using System.Linq;
 
 
@@ -122,6 +123,11 @@ public sealed partial class BiomeSystem
             {
                 if (WfLayRoll(component, gridUid, grid, indices, entPrototype, loadedEntities)) // WOLFGATE(Planets): a planet's rock spawner is rolled here from its tile, so the rock unloads and comes back the same
                     return;
+
+                /// Forge-Change-Start: skip missing/abstract biome entities instead of crashing the load pass
+                if (!ProtoMan.TryIndex(entPrototype, out EntityPrototype? proto) || proto.Abstract)
+                    return;
+                /// Forge-Change-End
 
                 var ent = Spawn(entPrototype, _mapSystem.GridTileToLocal(gridUid, grid, indices));
 

@@ -31,8 +31,8 @@ public enum CompanyPermission : long
     /// <summary>Post a treasury-funded contract.</summary>
     PostContracts = 1L << 15,
     /// <summary>
-    /// Put items into the company safe and take them out.
-    /// Without this flag a member can still open the safe and read papers.
+    /// Open the company safe, put items in and take them out.
+    /// Without this flag the safe does not open at all.
     /// </summary>
     Vault = 1L << 16,
 

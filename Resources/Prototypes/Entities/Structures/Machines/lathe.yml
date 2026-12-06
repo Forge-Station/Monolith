@@ -283,6 +283,7 @@
     - RCD # Mono!
     - WFXenobiologyTools # WOLFGATE(Xenobiology): slime scanner and xenovac
     - WFSectorBeaconPack # WOLFGATE(SectorControl): company claim beacons
+    - ForgeLeviathanMaterials # Forge — process void hide into plating
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - DynamicAmmoRecipePack
@@ -368,6 +369,8 @@
       - Ingot
   - type: RequireProjectileTarget
 
+# NOTE: ForgeLeviathanMaterials is on Protolathe (hide → plating), not the circuit imprinter.
+
 - type: entity
   id: CircuitImprinterHyperConvection
   parent: [CircuitImprinter, BaseHyperlathe]
@@ -378,6 +381,32 @@
     sprite: Structures/Machines/circuit_imprinter_hypercon.rsi
   - type: Machine
     board: CircuitImprinterHyperConvectionMachineCircuitboard
+  # Inherits CircuitImprinter Lathe fields except dynamicPacks: child replaces the whole list, so duplicate parent packs + T4/T5.
+  - type: Lathe
+    dynamicPacks:
+    - MonoEconomyLatheBoards # Mono
+    - EngineeringBoards
+    - CargoBoards
+    - MedicalBoards
+    - ServiceBoards
+    - ScienceBoards
+    - CameraBoards
+    - MechBoards
+    - ShuttleBoards
+    - NFEngineeringBoards # Frontier
+    - NFMedicalBoards # Frontier + Shitmed Change
+    - NFServiceBoards # Frontier
+    - MonoAdvancedShuttleComponents # Mono
+    - CarpCaller # Mono
+    - MechBoardsPlus
+    - AiCoreBoard
+    - S2MechBoards
+    - EngineeringBoardsGoob #Goob Factorio port
+    - ReactorCircuitboards # FH edit
+    - ServiceBoardsGoob #Forge-Change
+    - WFXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
+    - ForgeHyperConvectionFSGTier4Boards # Forge — FSG T4 boards (disk-unlocked), hyper imprinter only
+    - ForgeHyperConvectionLeviathanT5 # Forge — leviathan organ-gated T5 weapons/shields
 
 - type: entity
   id: ExosuitFabricator
@@ -620,6 +649,7 @@
     - MedicalClothingStatic
     - EmptyMedkitsStatic
     - SurgeryStatic
+    - GeneticsLabStatic
     - NFMedicalStatic # Frontier
     dynamicPacks:
     - Chemistry

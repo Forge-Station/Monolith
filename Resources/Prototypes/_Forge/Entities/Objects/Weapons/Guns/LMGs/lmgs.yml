@@ -44,7 +44,7 @@
 #region Renegate
 - type: entity
   name: NEK'o AR-400 (5.56x45mm)
-  parent: [BaseWeaponLightMachineGun, BaseGunWieldable]
+  parent: [BaseWeaponLightMachineGun, BaseGunWieldable, BaseFactionGearRenegateT3]
   suffix: Ренегаты
   id: WeaponLmgAR400
   description: This is likely a makeshift modified machine gun, given the lack of a bipod and the attached foregrip. Be careful when firing, and brace yourself for terrible recoil. Chambered in 5.56x45mm, accepts both box and standard magazines.
@@ -125,7 +125,7 @@
 
 - type: entity
   name: NEK'o Raskolnikov 99-LMG (7.62x51mm)
-  parent: [BaseWeaponLightMachineGun, BaseGunWieldable]
+  parent: [BaseWeaponLightMachineGun, BaseGunWieldable, BaseFactionGearRenegateT3]
   suffix: Ренегаты
   id: WeaponLmgType99
   description: An old machine gun whose design dates back to the Terran Wars. Surprisingly, its "pirated" versions are circulating online with blueprints. Your machine guns version has been modified for assault operations and ship boardings, resulting in the fixed bipod. This is for those who hold onto old beliefs and convictions.
@@ -203,10 +203,10 @@
 
 #region Empire
 - type: entity
-  parent: BaseWeaponCustomCell
+  parent: [BaseWeaponCustomCell, BaseFactionGearImperialT3]
   id: WeaponEnergyLMGHeavion
   name: AE E-LMG 'Heavion'
-  description: An improved energy machine gun with reinforced components for sustained fire. Uses specialized power cells.
+  description: An improved energy machine gun with reinforced components for sustained fire. Uses energy cartridge magazines.
   components:
   - type: Item
     size: Huge
@@ -233,10 +233,10 @@
     slots:
       gun_magazine:
         name: gun_magazine
-        startingItem: MagazinePowerHeavion
+        startingItem: MagazineHEVLMG # Forge-change: energy cells -> cartridges
         whitelist:
           tags:
-          - HEVPowerCellLMG
+          - MagazineHEVLMG
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/LMGs/heavion.rsi
     layers:
@@ -267,5 +267,3 @@
     walkModifier: 0.9 # 0.7->0.9
     sprintModifier: 0.75 # 0.6->0.75
   - type: AmmoCounter
-  - type: BatterySlotRequiresToggle
-    itemSlot: gun_magazine

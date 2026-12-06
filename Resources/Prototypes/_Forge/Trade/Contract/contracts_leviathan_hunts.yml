@@ -1,0 +1,13 @@
+- type: ncLeviathanHuntContract
+  id: ForgeLeviathanHunt
+  name: "Охота на левиафана"
+  description: "В глубоком космосе замечена живая мегафауна. Примите заказ — секторный позывной и пинпоинтер выдадут при принятии. Уничтожьте цель; трофей сдавать не нужно."
+  icon: MobForgeVoidDrake
+  activeTimeLimitSeconds: 5400
+  reward:
+  - type: Currency
+    currency: BankCredit
+    count: 450000
+  - type: Pool
+    pool: ForgeExpeditionRewardElite
+    count: { min: 4, max: 7 }

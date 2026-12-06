@@ -204,8 +204,14 @@ public sealed partial class WFBiotypeSystem : SharedWFBiotypeSystem
         if (!TryComp(mob, out HandsComponent? hands))
             return;
 
+        // Before MapInit the body has no parts yet (prototype swap only); nothing to reconcile.
+        if (!TryComp(mob, out BodyComponent? body) ||
+            body.RootContainer == default ||
+            body.RootContainer.ContainedEntity is null)
+            return;
+
         var kept = new HashSet<string>();
-        foreach (var (part, _) in _body.GetBodyChildrenOfType(mob, BodyPartType.Hand))
+        foreach (var (part, _) in _body.GetBodyChildrenOfType(mob, BodyPartType.Hand, body))
         {
             if (_containers.TryGetContainingContainer((part, null, null), out var container))
                 kept.Add(container.ID);

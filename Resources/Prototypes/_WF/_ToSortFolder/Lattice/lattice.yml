@@ -1,4 +1,4 @@
-# The Lattice round the sector's centre. Band edges follow the drone rings (18, 24, 31 and 40 km on the default
+# The Lattice round the sector's centre. Band edges follow the drone rings (36, 48, 62 and 80 km on the default
 # worldgen); the edges here are used when the rings don't line up. Drift rates are per second, out of 100. Yield
 # multiplies asteroid ore; exotic is exotic matter shards per vein.
 - type: wfLatticeProfile
@@ -69,14 +69,14 @@
     color: "#60c0e0"
   - name: wf-lattice-band-slack
     message: wf-lattice-enter-slack
-    edge: 18000
+    edge: 36000
     drift: 0.05
     chip: Advisory
     color: "#e0b040"
     yield: 1.1
   - name: wf-lattice-band-adrift
     message: wf-lattice-enter-adrift
-    edge: 24000
+    edge: 48000
     drift: 0.15
     chip: Warning
     color: "#e08030"
@@ -84,7 +84,7 @@
     exotic: 0.005
   - name: wf-lattice-band-untethered
     message: wf-lattice-enter-untethered
-    edge: 31000
+    edge: 62000
     drift: 0.4
     chip: Warning
     color: "#e04030"
@@ -94,7 +94,7 @@
     ftl: false
   - name: wf-lattice-band-deep
     message: wf-lattice-enter-deep
-    edge: 40000
+    edge: 80000
     drift: 1
     driftGrowth: 4
     garbled: true

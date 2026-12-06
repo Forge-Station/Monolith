@@ -283,6 +283,7 @@ namespace Content.Client.Lobby.UI
             RefreshSpecies();
 
             SpeciesPicker.OnSpeciesSelected += SetSpecies; // WOLFGATE(Humanoid)
+            Markings.OnForgeSpeciesRequested += SetSpecies; // Forge-Change: Protogen body frames are species
             SpeciesPicker.OnSpeciesInfoRequested += OpenSpeciesGuidebook; // WOLFGATE(Humanoid)
             SpeciesButton.OnItemSelected += args =>
             {
@@ -1073,8 +1074,11 @@ namespace Content.Client.Lobby.UI
             SpeciesButton.Clear();
             _species.Clear();
 
-            _species.AddRange(_prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(o => o.RoundStart));
-            var speciesIds = _species.Select(o => o.ID).ToList();
+            // Forge-Change-Start: Protogen frames stay valid species but are picked inside the Protogen card, not listed.
+            var playable = _prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(o => o.RoundStart).ToList();
+            _species.AddRange(playable.Where(o => !Content.Shared._Forge.Protogen.ProtogenFrames.IsFrame(o)));
+            var speciesIds = playable.Select(o => o.ID).ToList();
+            // Forge-Change-End
 
             for (var i = 0; i < _species.Count; i++)
             {
@@ -1450,6 +1454,10 @@ namespace Content.Client.Lobby.UI
             JobList.RemoveAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
+            // Forge-Change-Start: the tab is a single button that opens the combined profession and loadout window
+            if (ForgeBuildJobEntry())
+                return;
+            // Forge-Change-End
             var firstCategory = true;
 
             // Get all displayed departments

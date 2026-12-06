@@ -71,6 +71,7 @@ public sealed partial class WolfgateSpeciesPicker : BoxContainer
     /// <summary>Marks a card as chosen without raising <see cref="OnSpeciesSelected"/>.</summary>
     public void SetSelected(string species)
     {
+        species = Content.Shared._Forge.Protogen.ProtogenFrames.FamilyOf(_prototypeManager, species); // Forge-Change: a frame shows as Protogen
         _selected = species;
         if (_cards.TryGetValue(species, out var card))
             card.Pressed = true; // the group unpresses the others
@@ -84,7 +85,9 @@ public sealed partial class WolfgateSpeciesPicker : BoxContainer
     {
         Clear();
 
-        var all = _prototypeManager.EnumeratePrototypes<SpeciesPrototype>().Where(s => s.RoundStart).ToList();
+        var all = _prototypeManager.EnumeratePrototypes<SpeciesPrototype>()
+            .Where(s => s.RoundStart && !Content.Shared._Forge.Protogen.ProtogenFrames.IsFrame(s)) // Forge-Change: frames live in the Protogen card
+            .ToList();
 
         // Species that vary another one get their own panel under its name; everything else shares a panel,
         // because 25 panels of one card each reads worse than one panel of 25.

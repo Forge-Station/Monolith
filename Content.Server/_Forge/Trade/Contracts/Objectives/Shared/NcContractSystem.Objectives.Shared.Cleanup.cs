@@ -28,9 +28,13 @@ public sealed partial class NcContractSystem : EntitySystem
             _objectiveRuntime.ByTarget.Remove(target);
             state.TargetEntity = null;
 
-            if (deleteTrackedEntities && !TerminatingOrDeleted(target))
+            if (deleteTrackedEntities &&
+                !state.PreserveBoundWorldTarget &&
+                !TerminatingOrDeleted(target))
                 Del(target);
         }
+
+        state.PreserveBoundWorldTarget = false;
 
         DeactivateTrackedDeliveryDropoff(key, state);
 

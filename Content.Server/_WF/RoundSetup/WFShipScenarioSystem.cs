@@ -5,6 +5,7 @@ using Content.Server._Mono.ShipRepair;
 using Content.Server._NF.Bank;
 using Content.Server._NF.SectorServices;
 using Content.Server._NF.Shipyard.Systems;
+using Content.Server._WF.PlanetExpeditions;
 using Content.Server._WF.ShipAccess;
 using Content.Server.GameTicking;
 using Content.Server.Hands.Systems;
@@ -187,6 +188,8 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         }, new[] { hull }, VesselStationName(vessel));
         EnsureComp<WFShipScenarioStationComponent>(station).LobbyId = lobbyId;
         AddVesselExpeditions(station, vessel);
+        if (faction != WFCrewFaction.None)
+            EnsureComp<WFExpeditionFactionBoardComponent>(station);
         EnsureComp<WFShipScenarioComponent>(hull).LobbyId = lobbyId;
         _scenarios.Add(lobbyId, new Scenario(hull, station, vessel.ID, location) { Faction = faction, PurchaseJob = job });
         return true;

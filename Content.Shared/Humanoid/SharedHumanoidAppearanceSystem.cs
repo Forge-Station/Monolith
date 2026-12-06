@@ -430,6 +430,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
         humanoid.EyeColor = eyeColor;
         humanoid.CustomSpeciesName = profile.CustomSpeciesName;
+        humanoid.CustomMarkings = new List<Content.Shared._WF.CustomMarkings.CustomMarking>(profile.CustomMarkings); // Forge-Change: custom marks of the profile reach the body
         // End WOLFGATE
 
         SetSkinColor(uid, profile.Appearance.SkinColor, false, verify: !profile.MismatchedParts); // WOLFGATE(Species): Mismatched parts lets the skin take any colour

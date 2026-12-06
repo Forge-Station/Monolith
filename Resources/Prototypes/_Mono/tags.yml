@@ -670,6 +670,9 @@
 
 - type: Tag
   id: WallT4
+
+- type: Tag
+  id: WallT5
 # Bomb Collars
 
 - type: Tag

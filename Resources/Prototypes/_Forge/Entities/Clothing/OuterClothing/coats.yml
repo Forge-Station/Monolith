@@ -1,6 +1,6 @@
 # region Empire
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireWindbreaker
   name: empire guardian windbreaker
   description: Windbreaker for empire guardians
@@ -52,7 +52,7 @@
         ents: []
 
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireInqWindbreaker
   name: empire inquisitor windbreaker
   description: Windbreaker for empire inquisitor
@@ -196,7 +196,7 @@
         ents: []
 
 - type: entity
-  parent: ClothingOuterCoatHoSTrench
+  parent: [ClothingOuterCoatHoSTrench, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireLord
   name: lord armored greatcoat
   description: lord armored greatcoat
@@ -220,7 +220,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafect
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat
@@ -244,7 +244,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafectA
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat
@@ -353,3 +353,31 @@
     sprite: _Forge/Clothing/Old/OuterClothing/Coats/windbreaker_paramedic.rsi
   - type: Clothing
     sprite: _Forge/Clothing/Old/OuterClothing/Coats/windbreaker_paramedic.rsi
+
+- type: entity
+  parent: [ ClothingOuterCoatSyndicateOfficer, ClothingOuterStorageFoldableBase ]
+  id: ClothingOuterCoatMercBlack
+  name: dark elite armored jacket
+  description: A black armored jacket created by Blu.FI as stylish protection for expeditions. It can withstand mild cold.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/OuterClothing/Coats/armored_black_naim.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/OuterClothing/Coats/armored_black_naim.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: [ ClothingOuterCoatSyndicateOfficer, ClothingOuterStorageFoldableBase ]
+  id: ClothingOuterCoatMercWhite
+  name: white elite armored jacket
+  description: A white armored jacket created by Blu.FI as stylish protection for expeditions. It can withstand mild cold.
+  components:
+  - type: Sprite
+    sprite: _Forge/Clothing/OuterClothing/Coats/armored_white_naim.rsi
+  - type: Clothing
+    sprite: _Forge/Clothing/OuterClothing/Coats/armored_white_naim.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.1

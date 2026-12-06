@@ -163,10 +163,16 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         }
         var vessel = _prototypes.Index<VesselPrototype>(vesselId!);
         reason = "wf-round-setup-ship-load-failed";
-        if (!_loader.TryLoadGrid(mapId, vessel.ShuttlePath, out var loaded, offset: _random.NextVector2(1500f, 6000f)))
+        /// Forge-Change-Start: account hangar launches fly the stored grid, which already carries its components
+        var forgeHangar = IsForgeHangarLaunch(lobbyId);
+        Entity<MapGridComponent>? loaded;
+        if (forgeHangar ? !TryLoadForgeHangarHull(lobbyId, out loaded)
+            : !_loader.TryLoadGrid(mapId, vessel.ShuttlePath, out loaded, offset: _random.NextVector2(1500f, 6000f)))
             return false;
-        var hull = loaded.Value.Owner;
-        EntityManager.AddComponents(hull, vessel.AddComponents);
+        var hull = loaded!.Value.Owner;
+        if (!forgeHangar)
+            EntityManager.AddComponents(hull, vessel.AddComponents);
+        /// Forge-Change-End
         if (!HasComp<ShuttleComponent>(hull) || !TryFindFloor(hull, out _))
         {
             Del(hull);
@@ -309,6 +315,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
     public void RemoveScenario(int lobbyId)
     {
         _assignedShips.Remove(lobbyId);
+        _forgeHangarLaunches.Remove(lobbyId); // Forge-Change: account hangar launches
         if (_scenarios.TryGetValue(lobbyId, out var scenario) && scenario.Used)
             _scenarios.Remove(lobbyId);
         else
@@ -380,5 +387,6 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
     {
         foreach (var id in _scenarios.Keys.Concat(_assignedShips.Keys).Distinct().ToArray())
             RemoveScenario(id);
+        _forgeHangarLaunches.Clear(); // Forge-Change: account hangar launches
     }
 }

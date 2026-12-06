@@ -103,6 +103,7 @@ public sealed partial class WFRoundSetupSystem : EntitySystem
         InitializeSpawning();
         InitializeDemo();
         InitializeBroadcast();
+        InitializeForgeHangar(); // Forge-Change: account hangar launches, see _Forge/RoundSetup
     }
 
     /// <inheritdoc/>

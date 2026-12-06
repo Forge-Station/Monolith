@@ -107,7 +107,7 @@ wolfmed-autodoc-window-locked = ОПЕРАЦИЯ НЕИЗВЕСТНА. ВСТА�
 guide-entry-wolfmed-autodoc = Автодок
 
 wolfmed-autodoc-no-climb = В эту капсулу ложатся внутрь, а не залезают сверху.
-wolfmed-autodoc-status-waiting-garment = ОЖИДАНИЕ: { $item } В СЛОТЕ { $slot }
+wolfmed-autodoc-status-waiting-garment = ОЖИДАНИЕ: { $item } В ОТСЕКЕ { $slot }
 wolfmed-autodoc-organ-breastsorgan = грудь
 wolfmed-autodoc-organ-penisorgan = пенис
 wolfmed-autodoc-organ-testiclesorgan = яички

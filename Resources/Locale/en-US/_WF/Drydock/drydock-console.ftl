@@ -61,3 +61,13 @@ drydock-console-break-aborted-power = The cranes lost power. Breaking stopped. R
 
 drydock-salvaged-flatpack-name = salvaged { $name } flatpack
 drydock-salvaged-flatpack-description = { CAPITALIZE(INDEFINITE($name)) } { $name } stripped off a broken hull. It unpacks damaged.
+
+drydock-console-break-indestructible = This hull is too tough for the cranes to break.
+drydock-console-voucher-used = Repair started: { $count } { $count ->
+    [one] item
+   *[other] items
+}, paid by your repair voucher.
+drydock-voucher-examine-ship = Issued to the [color=yellow]{ $ship }[/color]. It repairs that ship only.
+drydock-voucher-issued-crew = [font size=16][bold]FREE REPAIR EARNED![/bold][/font] The { $ship } gets one full repair at the Anvilhold Drydock, on the house. { $holder } holds the voucher.
+drydock-voucher-issued-holder = [font size=16][bold]FREE REPAIR EARNED![/bold][/font] The { $ship } gets one full repair at the Anvilhold Drydock, on the house. The voucher is in your hands: keep it on you when the cranes start.
+drydock-voucher-issued-popup = FREE REPAIR EARNED!

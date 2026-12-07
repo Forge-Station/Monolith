@@ -68,7 +68,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
             RequestAutopilot?.Invoke(coords, angle);
         };
 
-        DockContainer.DockRequest += (entity, netEntity, _) =>
+        DockContainer.DockRequest += (entity, netEntity) =>
         {
             DockRequest?.Invoke(entity, netEntity);
         };

@@ -160,8 +160,6 @@
           prob: 0.015
         - id: Type35Flatpack
           prob: 0.015
-        - id: FTLDrive50Flatpack
-          prob: 0.01
         - id: GeneratorRTG
           prob: 0.02
         - id: SpawnDungeonLootArmoryRare

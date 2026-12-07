@@ -17,10 +17,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.375
-        Heat: 0.525
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.425
+        Heat: 0.575
         Radiation: 0.3
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -65,10 +65,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.375
-        Heat: 0.475
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.525
         Radiation: 0.25
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -127,7 +127,7 @@
       coefficients:
         Blunt: 0.55
         Slash: 0.55
-        Piercing: 0.4
+        Piercing: 0.425
         Heat: 0.55
         Radiation: 0.5
         Caustic: 0.5
@@ -227,10 +227,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.3
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Shock: 0.8
         Radiation: 0.4
         Caustic: 0.5
@@ -293,10 +293,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.3
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.7
@@ -339,10 +339,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.225
-        Heat: 0.375
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Shock: 0.6
         Radiation: 0.15
         Caustic: 0.6
@@ -378,10 +378,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.375
-        Slash: 0.375
-        Piercing: 0.225
-        Heat: 0.35
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Shock: 0.6
         Radiation: 0.1
         Caustic: 0.6
@@ -439,11 +439,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.4
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.45
         Shock: 0.75
-        Heat: 0.4
+        Heat: 0.45
         Radiation: 0.1
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -607,10 +607,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.35
-        Heat: 0.475
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance

@@ -44,6 +44,9 @@
   abstract: true
   components:
   - type: WolfmedBodyPart
+    # Forge-Change-Start: smaller head aim target (default 0.1) so headshots are less common
+    aimSize: 0.07
+    # Forge-Change-End
     fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     amputationThresholds:
       Slash: 200

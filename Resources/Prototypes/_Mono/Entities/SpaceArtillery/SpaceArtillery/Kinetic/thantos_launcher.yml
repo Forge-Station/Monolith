@@ -30,7 +30,7 @@
     recoil: 2500 # 100x
     minAngle: 0
     maxAngle: 0
-    burstCooldown: 20
+    burstCooldown: 7.21 # Forge-Change: ship rebalance B
     burstFireRate: 2
     shotsPerBurst: 2
     selectedMode: Burst
@@ -43,9 +43,9 @@
     Sabotageable: false # Forge-Change
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 350
+    autoRechargeRate: 2200 # Forge-Change: ship rebalance B
   - type: SpaceArtillery
-    powerChargeRate: 350
+    powerChargeRate: 2200 # Forge-Change: ship rebalance B
     powerUsePassive: 1000
     powerUseActive: 7500
   - type: Actions

@@ -1,6 +1,8 @@
 // Copyright Rane (elijahrane@gmail.com) 2025
 // All rights reserved. Relicensed under AGPL with permission
 
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
+using Content.Shared._Lua.AmmoLoader; // Forge-Change
 using Content.Shared._Mono.FireControl;
 using Content.Shared._WF.ShipShields; // WOLFGATE(ShipShields)
 using Content.Shared._WF.AsteroidMining; // WOLFGATE(AsteroidMining)
@@ -26,6 +28,15 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
         _window = this.CreateWindow<FireControlWindow>();
 
         _window.OnServerRefresh += OnRefreshServer;
+        // Forge-Change-Start: ammo loader tab of the console.
+        _window.ForgeSetAmmoSource(Owner);
+        _window.ForgeAmmoOpened += () => SendMessage(new ShipAmmoConsoleRequestMessage());
+        _window.ForgeAmmoClosed += () => SendMessage(new ShipAmmoConsoleCloseMessage());
+        _window.ForgeSetProfile += (turret, mode, ammo) => SendMessage(new ShipAmmoSetProfileMessage(turret, mode, ammo));
+        _window.ForgeFeedTurret += turret => SendMessage(new ShipAmmoFeedTurretMessage(turret));
+        _window.ForgeUnloadTurret += turret => SendMessage(new AmmoLoaderUnloadTurretMessage(turret));
+        _window.ForgeFeedAll += () => SendMessage(new AmmoLoaderReplenishMessage());
+        // Forge-Change-End
         _window.CombatMessage += SendMessage; // WOLFGATE(CombatConsole): send group and flare commands through the console UI.
 
         _window.Radar.OnRadarClick += (coords) =>
@@ -98,6 +109,8 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
     {
         base.ReceiveMessage(message);
 
+        if (message is ShipAmmoConsoleStateMessage ammoState) // Forge-Change
+            _window?.ForgeUpdateAmmo(ammoState.State);
         if (message is WFShipShieldHelmUpdateMessage update)
             _window?.WfUpdateShields(update.ShieldShunt);
         if (message is WFMiningBeamGunneryUpdateMessage mining) // WOLFGATE(AsteroidMining): the mining laser panel's scan

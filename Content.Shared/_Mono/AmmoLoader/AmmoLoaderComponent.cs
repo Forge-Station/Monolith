@@ -1,3 +1,4 @@
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Shared.DeviceLinking;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -62,6 +63,18 @@ public sealed partial class AmmoLoaderComponent : Component
     /// </summary>
     [ViewVariables]
     public List<EntityUid> GridGuns = new();
+
+    /// <summary>
+    /// Cap per ammo class, in rounds. A class missing here has no cap of its own.
+    /// </summary>
+    [DataField]
+    public Dictionary<ShipAmmoClass, int> ClassLimits = new();
+
+    /// <summary>
+    /// Space kept free for a class so one kind of ammo cannot crowd the others out.
+    /// </summary>
+    [DataField]
+    public Dictionary<ShipAmmoClass, int> ClassReserve = new();
     // Forge-Change-End
 }
 

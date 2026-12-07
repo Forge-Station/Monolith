@@ -1,4 +1,6 @@
 using Content.Server.Power.EntitySystems; // Mono
+using Content.Shared._Forge.CCVars; // Forge
+using Robust.Shared.Configuration; // Forge
 using Content.Shared.Shuttles.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
@@ -20,6 +22,7 @@ namespace Content.Server.Shuttles.Systems;
 public sealed partial class ShuttleConsoleSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // Forge
 
     private const float ShuttleFTLRange = 1536f; // Mono 512 -> 1536
     private const float ShuttleFTLMassThreshold = 100f; // Mono: now a soft limit, ships under the limit just stop you from shorter distance
@@ -151,6 +154,14 @@ public sealed partial class ShuttleConsoleSystem
             // TODO: Session popup
             return;
         }
+
+        // Forge-Change-Start: no jumps within the current map, only to another map
+        if (targetMap == Transform(shuttleUid.Value).MapID && !_cfg.GetCVar(ForgeCCVars.FtlSameMapJumps))
+        {
+            _popup.PopupEntity(Loc.GetString("forge-shuttle-console-ftl-same-map"), ent.Owner, wfActor, PopupType.Medium);
+            return;
+        }
+        // Forge-Change-End
 
         // Check shuttle can FTL to this target.
         if (!_shuttle.CanFTLTo(shuttleUid.Value, targetMap, ent))

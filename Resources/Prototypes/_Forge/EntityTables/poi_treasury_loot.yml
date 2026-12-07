@@ -343,8 +343,6 @@
     - !type:EntSelector
       id: WeaponTurretLongbowCircuitboard
     - !type:EntSelector
-      id: MachineDriveCTLA50Circuitboard
-    - !type:EntSelector
       id: WeaponTurretM220Circuitboard
     - !type:EntSelector
       id: WeaponLaserTurretPrometheusCircuitboard

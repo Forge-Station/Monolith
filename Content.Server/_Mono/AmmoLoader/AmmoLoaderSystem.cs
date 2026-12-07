@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared._Lua.AmmoLoader;
@@ -74,7 +75,17 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         }
 
         if (!CanInsert(ent, ent.Comp, args.Used))
+        {
+            // Forge-Change-Start: say why when a class cap or reserve is the reason.
+            if (IsBlockedByClassRules(ent, args.Used))
+            {
+                _popup.PopupEntity(Loc.GetString("ammo-loader-class-full"), ent, args.User);
+                args.Handled = true;
+            }
+            // Forge-Change-End
+
             return;
+        }
 
         if (_containers.Insert(args.Used, ent.Comp.Container))
         {
@@ -96,6 +107,10 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
             return false;
 
         if (AmmoLoaderCapacity.IsEmptyAmmoContainer(EntityManager, entity))
+            return false;
+
+        // Forge-Change: per-class caps and reserves.
+        if (!ShipAmmoStorage.CanFit(EntityManager, component, entity, out _))
             return false;
 
         if (!HasComp<BallisticAmmoProviderComponent>(entity) &&
@@ -419,7 +434,8 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         var incomingUnits = AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, item);
         var currentUnits = AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, loader.Comp);
 
-        if (currentUnits + incomingUnits > loader.Comp.MaxCapacity)
+        if (currentUnits + incomingUnits > loader.Comp.MaxCapacity ||
+            !ShipAmmoStorage.CanFit(EntityManager, loader.Comp, item, out _)) // Forge-Change: class caps
         {
             if (user != null)
                 _popup.PopupEntity(Loc.GetString("ammo-loader-insert-fail"), loader, user.Value);
@@ -477,7 +493,7 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         return false;
     }
 
-    private bool IsAmmoCompatible(Entity<AmmoLoaderComponent> loader, EntityUid artillery, EntityUid ammoEntity)
+    public bool IsAmmoCompatible(Entity<AmmoLoaderComponent> loader, EntityUid artillery, EntityUid ammoEntity)
     {
         if (!_gun.TryGetGun(artillery, out var gunUid, out _))
             return false;

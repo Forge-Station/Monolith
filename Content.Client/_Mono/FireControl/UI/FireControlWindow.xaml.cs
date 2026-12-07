@@ -50,6 +50,7 @@ public sealed partial class FireControlWindow : FancyWindow
         DockToggle.OnToggled += OnDockTogglePressed;
         DockToggle.Pressed = NavRadar.ShowDocks;
         WfInitializeCombatConsole(); // WOLFGATE(CombatConsole): compose the instrument deck and fire-group controls.
+        ForgeInitAmmoTab(); // Forge-Change: ammo loader tab, after the deck is composed
     }
 
     private void SelectAllWeapons(BaseButton.ButtonEventArgs args)

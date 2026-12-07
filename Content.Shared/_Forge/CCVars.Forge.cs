@@ -361,4 +361,13 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<float> HangarStoreFeeMultiplier =
         CVarDef.Create("forge.hangar.store_fee_multiplier", 2.5f, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
+
+    #region Shuttle FTL
+    /// <summary>
+    ///     Whether a shuttle may bluespace-jump (FTL) to a point on the map it is already on.
+    ///     When false only jumps to another map work.
+    /// </summary>
+    public static readonly CVarDef<bool> FtlSameMapJumps =
+        CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+    #endregion
 }

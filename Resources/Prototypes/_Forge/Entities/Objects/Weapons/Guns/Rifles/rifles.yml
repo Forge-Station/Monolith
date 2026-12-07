@@ -11,21 +11,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineRifle45
+        startingItem: Magazine45_ACPSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - MagazineRifle45
+            - Magazine45_ACPSubMachineGunFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol45
+        startingItem: Cartridge45_ACPFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol45
+            - Cartridge45_ACPFMJ
 
 - type: entity
   id: ForgeBaseWeaponFrameRifleSniperNanotrasen
@@ -83,11 +83,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle30
+  #       startingItem: Cartridge762x51mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle30
+  #           - Cartridge762x51mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -154,11 +154,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle30
+  #       startingItem: Cartridge762x51mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle30
+  #           - Cartridge762x51mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -227,11 +227,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle20
+  #       startingItem: Cartridge556x45mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle20
+  #           - Cartridge556x45mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -304,21 +304,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineRifle45
+        startingItem: Magazine45_ACPSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - MagazineRifle45
+            - Magazine45_ACPSubMachineGunFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol45
+        startingItem: Cartridge45_ACPFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol45
+            - Cartridge45_ACPFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -394,11 +394,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle30
+  #       startingItem: Cartridge762x51mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle30
+  #           - Cartridge762x51mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -455,11 +455,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle30
+  #       startingItem: Cartridge762x51mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle30
+  #           - Cartridge762x51mmFMJ
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
@@ -526,11 +526,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle20
+  #       startingItem: Cartridge556x45mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #         - ForgeCartridgeRifle20
+  #         - Cartridge556x45mmFMJ
   - type: SpeedModifiedOnWield
     sprintModifier: 0.9
   - type: ContainerContainer
@@ -588,21 +588,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineRifle45
+        startingItem: Magazine45_ACPSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - MagazineRifle45
+            - Magazine45_ACPSubMachineGunFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol45
+        startingItem: Cartridge45_ACPFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol45
+            - Cartridge45_ACPFMJ
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot

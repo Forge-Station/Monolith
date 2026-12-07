@@ -89,6 +89,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<StationDeedSpawnerComponent, MapInitEvent>(OnInitDeedSpawner);
+        InitializeHangar(); // Forge-Change: account hangar, see _Forge/Shipyard/Systems/ShipyardSystem.Hangar.cs
     }
     public override void Shutdown()
     {

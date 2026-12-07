@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Server.Power.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
+using Content.Shared._Forge.CCVars; // Forge
 using Content.Shared._WF.Shuttles;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
@@ -131,6 +132,7 @@ public sealed class WFFtlDriveTest
     {
         // The accepted request starts an FTL jump, which leaves a hyperspace map behind.
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        pair.Server.CfgMan.SetCVar(ForgeCCVars.FtlSameMapJumps, true); // Forge: the jump below stays on one map
         var map = await pair.CreateTestMap();
         var entities = pair.Server.EntMan;
         await pair.Server.WaitAssertion(() =>

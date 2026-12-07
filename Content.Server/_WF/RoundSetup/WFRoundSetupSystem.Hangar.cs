@@ -26,10 +26,8 @@ public sealed partial class WFRoundSetupSystem
 
     private bool ChargeHangar(Lobby lobby, ICommonSession host, out string error)
     {
-        _ = lobby;
-        _ = host;
-        error = "wf-round-setup-live-unavailable";
-        return false;
+        // Forge-Change: the account hangar is the only kind of hangar crew on this fork
+        return ChargeForgeHangar(lobby, host, out error);
     }
 
     /// <summary>Undoes a half-finished ship launch.</summary>
@@ -38,8 +36,8 @@ public sealed partial class WFRoundSetupSystem
         _ships.Rollback(lobby.Id);
     }
 
-    private static void MarkHangarShip(Lobby lobby)
+    private void MarkHangarShip(Lobby lobby) // Forge-Change: non-static
     {
-        _ = lobby;
+        FinishForgeHangarLaunch(lobby); // Forge-Change: account hangar launches
     }
 }

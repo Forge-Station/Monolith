@@ -322,4 +322,52 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<bool> PoiSnapFactionToHex =
         CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
     #endregion
+
+    #region Hangar
+    /// <summary>
+    ///     Enables the account hangar on shipyard consoles: vessels stored there survive between rounds.
+    /// </summary>
+    public static readonly CVarDef<bool> HangarEnabled =
+        CVarDef.Create("forge.hangar.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots per player account (shared by all of the player's characters) without a sponsor tier.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsDefault =
+        CVarDef.Create("forge.hangar.slots_default", 1, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots for sponsors of tier 3 and above.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsSponsor =
+        CVarDef.Create("forge.hangar.slots_sponsor", 2, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots for the top sponsor tier. This tier can also download stored vessel files.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsSponsorMax =
+        CVarDef.Create("forge.hangar.slots_sponsor_max", 3, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Seconds a player has to wait between two vessel file downloads.
+    /// </summary>
+    public static readonly CVarDef<float> HangarExportCooldown =
+        CVarDef.Create("forge.hangar.export_cooldown", 30f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Storing a vessel costs this many times its appraisal (the full market value the console appraises,
+    ///     before the sale rate). 0 makes storing free.
+    /// </summary>
+    public static readonly CVarDef<float> HangarStoreFeeMultiplier =
+        CVarDef.Create("forge.hangar.store_fee_multiplier", 2.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
+    #region Shuttle FTL
+    /// <summary>
+    ///     Whether a shuttle may bluespace-jump (FTL) to a point on the map it is already on.
+    ///     When false only jumps to another map work.
+    /// </summary>
+    public static readonly CVarDef<bool> FtlSameMapJumps =
+        CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+    #endregion
 }

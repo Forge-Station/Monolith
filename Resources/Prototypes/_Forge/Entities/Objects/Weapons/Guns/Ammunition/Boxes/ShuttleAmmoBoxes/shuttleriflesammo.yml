@@ -7,11 +7,11 @@
     tags:
       - ShuttleShotgunShellsBox
   - type: BallisticAmmoProvider
-    proto: ForgeShellShotgunBuckshot
+    proto: ShellShotgun12_gaugeBuckshot
     mayTransfer: true
     whitelist:
        tags:
-         - ShellShotgun
+         - ShellShotgun12_gaugeBuckshot
     capacity: 24
     soundRack:
       path: /Audio/Weapons/Guns/Bolt/lmg_bolt_closed.ogg
@@ -48,11 +48,11 @@
     tags:
       - ShuttleSmgRifleAmmoBox
   - type: BallisticAmmoProvider
-    proto: ForgeCartridgePistol35
+    proto: Cartridge9x19mmFMJ
     mayTransfer: true
     whitelist:
        tags:
-         - ForgeCartridgePistol35
+         - Cartridge9x19mmFMJ
     capacity: 100
     soundRack:
       path: /Audio/Weapons/Guns/Bolt/lmg_bolt_closed.ogg
@@ -89,10 +89,10 @@
     tags:
       - ShuttleRifleAmmoBox
   - type: BallisticAmmoProvider
-    proto: ForgeCartridgeRifle30
+    proto: Cartridge762x51mmFMJ
     whitelist:
        tags:
-         - ForgeCartridgeRifle30
+         - Cartridge762x51mmFMJ
     capacity: 150
     mayTransfer: true
     soundRack:

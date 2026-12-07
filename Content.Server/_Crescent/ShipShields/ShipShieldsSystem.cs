@@ -398,6 +398,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         InitializeCommands();
         InitializeEmitters();
+        InitializeForgeHitscan(); // Forge-Change: hitscan beams charge the shield pool
     }
 
     // Forge-Change-Start

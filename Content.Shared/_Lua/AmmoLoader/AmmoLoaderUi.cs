@@ -2,7 +2,10 @@
 // Copyright (c) 2026 LuaCorp Contributors
 // See AGPLv3.txt for details.
 
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Shared._Mono.AmmoLoader;
+using Content.Shared._Mono.ShipGuns; // Forge-Change
+using System.Numerics; // Forge-Change
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -65,6 +68,7 @@ public sealed class AmmoLoaderInventoryGroup
     public EntProtoId PrototypeId;
     public int Count;
     public bool IsEmpty;
+    public ShipAmmoKind Kind; // Forge-Change
 
     public AmmoLoaderInventoryGroup()
     {
@@ -88,6 +92,15 @@ public sealed class AmmoLoaderLinkedTurret
     public int AmmoCount;
     public int AmmoCapacity;
     public bool CanModifyAmmo;
+
+    // Forge-Change-Start: feed profile and status for the gun table.
+    public ShipAmmoFeedMode FeedMode = ShipAmmoFeedMode.WhenEmpty;
+    public EntProtoId? PreferredAmmo;
+    public ShipAmmoGunStatus Status;
+    public List<EntProtoId> CompatibleAmmo = new();
+    public Vector2 LocalPosition;
+    public ShipGunType GunType = ShipGunType.Other;
+    // Forge-Change-End
 
     public AmmoLoaderLinkedTurret()
     {
@@ -120,6 +133,10 @@ public sealed class AmmoLoaderBoundUserInterfaceState : BoundUserInterfaceState
     public int CurrentCount;
     public int MaxCapacity;
     public int MaxConnections;
+
+    // Forge-Change: per-class usage of the storage.
+    public List<ShipAmmoClassUsage> ClassUsage = new();
+    public Vector2 LoaderPosition;
 
     public AmmoLoaderBoundUserInterfaceState()
     {

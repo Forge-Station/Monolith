@@ -114,6 +114,27 @@ public sealed partial class WFRoundSetupWindow
                 UpdateInfo();
         }
 
+        /// Forge-Change-Start: account hangar vessels preview their stored grid
+        public void SetGridText(string key, string yaml, string? name)
+        {
+            var changed = _vessel != null || _released;
+            _vessel = null;
+            _released = false;
+            _preview.SetGridText(key, yaml, name);
+            if (changed)
+                _info.SetMessage(string.Empty);
+            else
+                UpdateInfo();
+        }
+
+        public void ShowMessage(string locId)
+        {
+            _vessel = null;
+            _released = false;
+            _preview.ShowMessage(locId);
+        }
+        /// Forge-Change-End
+
         public void Release()
         {
             if (_released)

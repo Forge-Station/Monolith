@@ -398,7 +398,7 @@
             </BoxContainer>
             <BoxContainer Name="AugmentsTab" Orientation="Vertical" Margin="8">
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <wfa:WFAugmentEditor Name="AugmentEditor" HorizontalExpand="True" />
+                    <wfa:WFAugmentEditor Name="AugmentEditor" HorizontalExpand="True" VerticalExpand="True" />
                 </ScrollContainer>
             </BoxContainer>
             <BoxContainer Name="VoiceTab" Orientation="Vertical" Margin="8">

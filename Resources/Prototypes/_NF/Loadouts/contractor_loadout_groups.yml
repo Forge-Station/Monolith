@@ -218,7 +218,6 @@
   - WFContractorClothingUniformJumpskirtPerformerClown
   - WFContractorClothingUniformJumpsuitClownFormal
   - WFContractorClothingUniformJumpskirtClownFormal
-  - WFContractorCoolCoyoteClothesSexyclown
   - WFContractorClothingUniformJumpsuitMimeCropped
   - WFContractorClothingUniformJumpskirtMimeCropped
   - WFContractorClothingUniformJumpsuitMimeNouveau
@@ -228,7 +227,6 @@
   - WFContractorClothingUniformJumpsuitMimeSuaveWhite
   - WFContractorClothingUniformJumpsuitMimeSuaveBlack
   - WFContractorMimeFrillsUniformSuit
-  - WFContractorCoolCoyoteClothesSexymime
   # WOLFGATE END
 
   fallbacks:

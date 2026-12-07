@@ -1,0 +1,314 @@
+- type: loadout
+  id: WFContractorCandyClownUniformSuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFCandyClownUniformSuit
+
+- type: loadout
+  id: WFContractorClothingHeadHatCircusClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    head: WFClothingHeadHatCircusClown
+
+- type: loadout
+  id: WFContractorClothingHeadHatMimeBowler
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    head: WFClothingHeadHatMimeBowler
+
+- type: loadout
+  id: WFContractorClothingHeadJesterEvilHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    head: WFClothingHeadJesterEvilHat
+
+- type: loadout
+  id: WFContractorClothingMaskClownNose
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  storage:
+    back:
+    - WFClothingMaskClownNose
+
+- type: loadout
+  id: WFContractorClothingMaskMimeSecurity
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  storage:
+    back:
+    - WFClothingMaskMimeSecurity
+
+- type: loadout
+  id: WFContractorClothingMaskSusMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  storage:
+    back:
+    - WFClothingMaskSusMime
+
+- type: loadout
+  id: WFContractorClothingNeckRuffle
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    neck: WFClothingNeckRuffle
+
+- type: loadout
+  id: WFContractorClothingOuterCoatJokester
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    outerClothing: WFClothingOuterCoatJokester
+
+- type: loadout
+  id: WFContractorClothingOuterCoatPufferMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    outerClothing: WFClothingOuterCoatPufferMime
+
+- type: loadout
+  id: WFContractorClothingShoesCircus
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: WFClothingShoesCircus
+
+- type: loadout
+  id: WFContractorClothingShoesJesterEvilJanglers
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: WFClothingShoesJesterEvilJanglers
+
+- type: loadout
+  id: WFContractorClothingShoesJokester
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: WFClothingShoesJokester
+
+- type: loadout
+  id: WFContractorClothingShoesMimeBoots
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: WFClothingShoesMimeBoots
+
+- type: loadout
+  id: WFContractorClothingUniformCircusClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformCircusClown
+
+- type: loadout
+  id: WFContractorClothingUniformJesterEvil
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJesterEvil
+
+- type: loadout
+  id: WFContractorClothingUniformJokester
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJokester
+
+- type: loadout
+  id: WFContractorClothingUniformJumpskirtClownFormal
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpskirtClownFormal
+
+- type: loadout
+  id: WFContractorClothingUniformJumpskirtMimeCropped
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpskirtMimeCropped
+
+- type: loadout
+  id: WFContractorClothingUniformJumpskirtMimeNouveau
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpskirtMimeNouveau
+
+- type: loadout
+  id: WFContractorClothingUniformJumpskirtPerformerClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpskirtPerformerClown
+
+- type: loadout
+  id: WFContractorClothingUniformJumpskirtPerformerMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpskirtPerformerMime
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitClownFormal
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitClownFormal
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitMimeCropped
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitMimeCropped
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitMimeNouveau
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitMimeNouveau
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitMimeSuaveBlack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitMimeSuaveBlack
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitMimeSuaveWhite
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitMimeSuaveWhite
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitPerformerClown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitPerformerClown
+
+- type: loadout
+  id: WFContractorClothingUniformJumpsuitPerformerMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFClothingUniformJumpsuitPerformerMime
+
+- type: loadout
+  id: WFContractorMimeFrillsUniformSuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFMimeFrillsUniformSuit
+
+- type: loadout
+  id: WFContractorSpottedClownUniformSuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFSpottedClownUniformSuit
+
+- type: loadout
+  id: WFContractorStripedClownUniformSuit
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 0
+  equipment:
+    jumpsuit: WFStripedClownUniformSuit
+
+- type: loadout
+  id: WFContractorClothingUnderSocksMime
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  price: 0
+  equipment:
+    shoes: WFClothingUnderSocksMime

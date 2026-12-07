@@ -190,13 +190,3 @@
   id: ClothingHeadHelmetCombatPDV
   abstract: true
   categories: [ HideSpawnMenu ]
-
-# parent: BaseFlora
-- type: entity
-  parent: BaseStructure
-  id: WFDrydockCrane
-  abstract: true
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _WF/Drydock/crane_machine.rsi

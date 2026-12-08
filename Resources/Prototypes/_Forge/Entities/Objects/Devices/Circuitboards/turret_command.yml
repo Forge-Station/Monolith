@@ -11,7 +11,7 @@
 
 - type: entity
   parent: BaseComputerCircuitboard
-  id: ComputerTurretCommandTTIShuttleircuitboard
+  id: ComputerTurretCommandTTIShuttleCircuitboard
   name: TTI ship turret command console board
   description: A computer printed circuit board for a ship turret command console.
   components:

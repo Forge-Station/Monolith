@@ -193,6 +193,8 @@
   components:
   - type: AccessReader
     access: [["TurretCommandTraumaShuttle"]]
+  - type: Computer
+    board: ComputerTurretCommandTTIShuttleCircuitboard
 
 - type: entity
   parent: ComputerTurretCommandUSSP

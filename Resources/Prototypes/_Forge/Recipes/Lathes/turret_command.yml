@@ -8,8 +8,8 @@
 
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe
-  id: ComputerTurretCommandTTIShuttleircuitboard
-  result: ComputerTurretCommandTTIShuttleircuitboard
+  id: ComputerTurretCommandTTIShuttleCircuitboard
+  result: ComputerTurretCommandTTIShuttleCircuitboard
   categories:
   - Circuitry
   - Turrets

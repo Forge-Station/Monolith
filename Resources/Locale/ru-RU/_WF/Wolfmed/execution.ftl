@@ -1,37 +1,31 @@
-wolfmed-execution-ballistic-weak = Голова { THE($victim) } откидывается назад, из раны хлещет кровь!
-wolfmed-execution-ballistic-weak-machine = Голова { THE($victim) } откидывается назад, из пробоины льётся жидкость!
-wolfmed-execution-ballistic-medium = Затылок { THE($victim) } разлетается вдребезги!
-wolfmed-execution-ballistic-heavy = Голова { THE($victim) } разлетается на куски!
-wolfmed-execution-energy-weak = В голове { THE($victim) } прожигается дымящаяся дыра!
-wolfmed-execution-energy-medium = Голова { THE($victim) } насквозь обугливается дочерна!
-wolfmed-execution-energy-heavy = Голова { THE($victim) } сгорает в пепел!
-wolfmed-execution-energy-heavy-machine = Голова { THE($victim) } плавится в шлак!
-wolfmed-execution-blade-weak = Горло { THE($victim) } перерезано, хлещет кровь!
-wolfmed-execution-blade-weak-machine = Шея { THE($victim) } рассечена, вытекает жидкость!
-wolfmed-execution-blade-medium = Горло { THE($victim) } перерезано до самой кости!
-wolfmed-execution-blade-medium-machine = Шея { THE($victim) } перерублена наполовину!
-wolfmed-execution-blade-heavy = Голова { THE($victim) } слетает с плеч!
-wolfmed-execution-blunt-weak = Череп { THE($victim) } трескается под ударом!
-wolfmed-execution-blunt-weak-machine = Обшивка головы { THE($victim) } сминается под ударом!
-wolfmed-execution-blunt-medium = Череп { THE($victim) } проломлен внутрь!
-wolfmed-execution-blunt-medium-machine = Голова { THE($victim) } расплющена ударом!
-wolfmed-execution-blunt-heavy = Голова { THE($victim) } превращается в кровавое месиво!
-wolfmed-execution-blunt-heavy-machine = Голова { THE($victim) } разбита в груду металлолома!
-wolfmed-execution-bludgeon-initial-internal = Вы заносите { INSTRUMENTAL($weapon) } над головой { THE($victim) }.
-wolfmed-execution-bludgeon-initial-external = { CAPITALIZE(THE($attacker)) } заносит { $weapon } над головой { THE($victim) }.
-wolfmed-execution-bludgeon-complete-internal = Вы обрушиваете { INSTRUMENTAL($weapon) } на череп { THE($victim) }!
-wolfmed-execution-bludgeon-complete-external = { CAPITALIZE(THE($attacker)) } обрушивает { $weapon } на череп { THE($victim) }!
-wolfmed-execution-bludgeon-self-initial-internal = Вы заносите { INSTRUMENTAL($weapon) } над собственной головой.
-wolfmed-execution-bludgeon-self-initial-external = { CAPITALIZE(THE($attacker)) } заносит { $weapon } над собственной головой.
-wolfmed-execution-bludgeon-self-complete-internal = Вы обрушиваете { INSTRUMENTAL($weapon) } на собственный череп!
-wolfmed-execution-bludgeon-self-complete-external = { CAPITALIZE(THE($attacker)) } обрушивает { $weapon } на собственный череп!
-wolfmed-execution-confirm-title = Казнить
-wolfmed-execution-confirm-text = Убить { THE($victim) } с помощью { INSTRUMENTAL($weapon) }? Это действие необратимо.
-wolfmed-execution-confirm-accept = Подтвердить действие
-wolfmed-execution-confirm-deny = Отмена
-wolfmed-execution-confirm-self-title = Завершить текущую сессию
-wolfmed-execution-confirm-self-text = Оборвать жизнь этого тела с помощью { INSTRUMENTAL($weapon) }? Вы не сможете вернуться в это тело.
-wolfmed-execution-confirm-self-text-plain = Использовать { INSTRUMENTAL($weapon) } для добивания?
-wolfmed-execution-confirm-self-accept = Подтвердить
-wolfmed-execution-confirm-self-deny = Отмена
-wolfmed-execution-refuse = { CAPITALIZE(THE($weapon)) } не может быть использовано.
+wf-execution-verb-text = Добить
+wf-execution-verb-message = Завершить жизнь выбранного тела
+
+# All the below localisation strings have access to the following variables
+# target (the person being executed)
+# attacker (the person executing the target)
+# item (the item being used to execute the target)
+wf-execution-popup-gun-initial-internal = Вы приставляете дуло { GENITIVE($item) } к своей голове.
+wf-execution-popup-gun-initial-external = { CAPITALIZE(THE($attacker)) } приставляет дуло { GENITIVE($item) } к голове { GENITIVE($target) }.
+wf-execution-popup-gun-complete-internal = Вы нажимаете на спусковой крючок { GENITIVE($item) }!
+wf-execution-popup-gun-complete-external = { CAPITALIZE(THE($attacker)) } нажимает на спусковой крючок { GENITIVE($item) }!
+wf-execution-popup-gun-clumsy-internal = Вы промахиваетесь мимо головы и вышибаете себе мозги! Упс.
+wf-execution-popup-gun-clumsy-external = { CAPITALIZE(THE($attacker)) } промахивается мимо головы и сносит себе полчерепа! Упс.
+wf-execution-popup-gun-empty = { CAPITALIZE(THE($item)) } издаёт сухой щелчок.
+
+wf-execution-popup-melee-initial-internal = Вы готовитесь перерезать себе горло { INSTRUMENTAL($item) }.
+wf-execution-popup-melee-initial-external = { CAPITALIZE(THE($attacker)) } замахивается { INSTRUMENTAL($item) }, готовясь добить { ACCUSATIVE($target) }.
+wf-execution-popup-melee-complete-internal = Вы перерезаете себе горло { INSTRUMENTAL($item) }!
+wf-execution-popup-melee-complete-external = { CAPITALIZE(THE($attacker)) } перерезает горло { DATIVE($target) } { INSTRUMENTAL($item) }!
+
+wf-execution-popup-self-suicide-disabled = Самоубийство отключено.
+wf-execution-popup-target-alive = Цель всё ещё в сознании или сопротивляется.
+wf-execution-popup-target-not-crit = Цель должна быть в критическом состоянии или без сознания.
+wf-execution-popup-no-item = У вас в руках нет подходящего оружия.
+wf-execution-popup-invalid-item = { CAPITALIZE($item) } не подходит для добивания.
+
+wf-execution-window-title = Завершить текущую сессию
+wf-execution-window-confirm-self = Оборвать жизнь этого тела с помощью { INSTRUMENTAL($item) }? Вы не сможете вернуться в это тело.
+wf-execution-window-confirm-other = Убить { ACCUSATIVE($target) } с помощью { INSTRUMENTAL($item) }? Это действие необратимо.
+wf-execution-window-confirm-button = Подтвердить
+wf-execution-window-cancel-button = Отмена

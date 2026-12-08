@@ -7,7 +7,7 @@ namespace Content.Client._WF.RoundSetup;
 
 public sealed partial class WFRoundSetupWindow
 {
-    private enum SetupView : byte { Browse, Create, Saved, MyLobby }
+    private enum SetupView : byte { Browse, Create, Saved, MyLobby, ForgeHangar } // Forge-Change: ForgeHangar
     private enum LobbyPage : byte { Overview, Ship, Admission, Roles }
 
     private readonly ScenarioColumns _navigation = new() { HorizontalExpand = true };
@@ -165,12 +165,13 @@ public sealed partial class WFRoundSetupWindow
             if (own == null)
             {
                 _navigation.AddChild(NavigationButton("flow-browse", () => Navigate(SetupView.Browse), _view == SetupView.Browse));
-                _navigation.AddChild(NavigationButton("flow-create", OpenCreate, _view is SetupView.Create or SetupView.Saved, !state.CanJoin && !state.CanJoinLive));
+                _navigation.AddChild(NavigationButton("flow-create", OpenCreate, _view is SetupView.Create or SetupView.Saved or SetupView.ForgeHangar, !state.CanJoin && !state.CanJoinLive)); // Forge-Change: ForgeHangar
             }
             switch (_view)
             {
                 case SetupView.Create: BuildScenarios(state); break;
                 case SetupView.Saved: BuildSavedSetups(state); break;
+                case SetupView.ForgeHangar: BuildForgeHangar(state); break; // Forge-Change: account hangar launches
                 case SetupView.MyLobby when own != null: BuildOwnLobby(state, own); break;
                 default: BuildBrowser(state); break;
             }
@@ -236,7 +237,7 @@ public sealed partial class WFRoundSetupWindow
         var load = Button("load-saved-scenario", () => { _selectedSavedId = null; Navigate(SetupView.Saved); },
             state.SavedSetups.Length == 0, "saved-empty-help");
         load.Name = "RoundSetupLoadSaved";
-        _body.AddChild(load);
+        _body.AddChild(Row(load, ForgeHangarButton(state))); // Forge-Change: account hangar launches
         _body.AddChild(Heading("choose-scenario"));
         _body.AddChild(Description("create-help"));
         _body.AddChild(Heading("crew-title"));

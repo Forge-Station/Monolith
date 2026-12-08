@@ -11,7 +11,7 @@ namespace Content.Server._Mono.AmmoLoader;
 
 public sealed partial class AmmoLoaderSystem
 {
-    private const float ReplenishInterval = 2f;
+    private const float ReplenishInterval = 0.5f; // Forge-Change: was 2f, a dry gun is refilled sooner
 
     private float _replenishAccumulator;
 
@@ -70,46 +70,7 @@ public sealed partial class AmmoLoaderSystem
         loader.Comp.GridGuns.AddRange(guns);
     }
 
-    /// <summary>Fills assigned guns that are empty or short. Returns how many guns took ammo.</summary>
-    public int TryReplenish(Entity<AmmoLoaderComponent> loader, EntityUid? user = null)
-    {
-        var fed = 0;
-        foreach (var gun in GetLinkedArtillery(loader))
-        {
-            if (IsInfiniteSupply(gun))
-                continue;
-
-            if (!TryGetTurretAmmoState(gun, out _, out var count, out var capacity, out var canModify) || !canModify)
-                continue;
-
-            if (capacity > 0 && count >= capacity)
-                continue;
-
-            // A magazine that still has rounds stays in the gun. Only an empty slot gets a new one.
-            if (IsMagazineGun(gun) && count > 0)
-                continue;
-
-            if (!TryFindBestAmmo(loader, gun, out var ammo))
-                continue;
-
-            var proto = MetaData(ammo).EntityPrototype?.ID;
-            if (proto == null)
-                continue;
-
-            if (TryLoadAmmoToTurret(loader, gun, proto, user))
-                fed++;
-        }
-
-        if (user != null)
-        {
-            var message = fed > 0
-                ? Loc.GetString("ammo-loader-replenished", ("count", fed))
-                : Loc.GetString("ammo-loader-replenish-none");
-            _popup.PopupEntity(message, loader, user.Value);
-        }
-
-        return fed;
-    }
+    // Forge-Change: TryReplenish and the ammo choice moved to Forge/ShipAmmo/AmmoLoaderSystem.Forge.cs.
 
     private void OnExamined(Entity<AmmoLoaderComponent> ent, ref ExaminedEvent args)
     {
@@ -168,28 +129,5 @@ public sealed partial class AmmoLoaderSystem
             return false;
 
         return TryComp<BallisticAmmoProviderComponent>(magazine, out var magazineAmmo) && magazineAmmo.InfiniteUnspawned;
-    }
-
-    private bool TryFindBestAmmo(Entity<AmmoLoaderComponent> loader, EntityUid artillery, out EntityUid ammo)
-    {
-        ammo = default;
-        var bestCount = -1;
-        foreach (var contained in loader.Comp.Container.ContainedEntities)
-        {
-            if (AmmoLoaderCapacity.IsEmptyAmmoContainer(EntityManager, contained))
-                continue;
-
-            if (!IsAmmoCompatible(loader, artillery, contained))
-                continue;
-
-            var count = AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, contained);
-            if (count <= bestCount)
-                continue;
-
-            bestCount = count;
-            ammo = contained;
-        }
-
-        return bestCount > 0;
     }
 }

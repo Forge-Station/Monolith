@@ -56,6 +56,8 @@ public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterfa
             _menu.HideSellControls();
             _menu.TargetIdButton.Disabled = true;
         }
+
+        OpenHangar(); // Forge-Change: account hangar, also over an NPC dealer's counter
     }
 
     private void Populate(List<string> availablePrototypes, List<string> unavailablePrototypes, bool freeListings, bool validId)
@@ -81,6 +83,7 @@ public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterfa
         var castState = (ShipyardConsoleInterfaceState) state;
         Populate(castState.ShipyardPrototypes.available, castState.ShipyardPrototypes.unavailable, castState.FreeListings, castState.IsTargetIdPresent);
         _menu?.UpdateState(castState);
+        UpdateHangarState(castState); // Forge-Change: account hangar
     }
 
     protected override void Dispose(bool disposing)

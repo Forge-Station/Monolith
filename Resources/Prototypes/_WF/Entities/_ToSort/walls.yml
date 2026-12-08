@@ -12,6 +12,13 @@
     sprite: _WF/ShipArmor/durasteel.rsi
   - type: Icon
     sprite: _WF/ShipArmor/durasteel.rsi
+  - type: IconSmooth
+    key: walls-plastitanium
+    base: plastitanium
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls-plastitanium, walls ]
+      base: plastitanium
   - type: Construction
     graph: WFDurasteelWall
     node: durasteelWall
@@ -93,6 +100,13 @@
     sprite: _WF/ShipArmor/rdurasteel.rsi
   - type: Icon
     sprite: _WF/ShipArmor/rdurasteel.rsi
+  - type: IconSmooth
+    key: walls-plastitanium
+    base: plastitanium
+    states:
+    - !type:CornerSpriteSmoothing
+      mask: [ walls-plastitanium, walls ]
+      base: plastitanium
   - type: Construction
     graph: WFDurasteelWall
     node: durasteelWall

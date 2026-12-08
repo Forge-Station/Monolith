@@ -47,6 +47,7 @@
     whitelist:
       tags:
       - ShellKS23
+      - ShellShotgun23x75mmBuckshot # Forge: Mono 23x75mm
     capacity: 3
     proto: ShellKS23Base
   - type: ContainerContainer
@@ -76,6 +77,7 @@
     whitelist:
       tags:
       - ShellKS23
+      - ShellShotgun23x75mmBuckshot # Forge: Mono 23x75mm
     capacity: 3
     proto: ShellKS23Beanbag
   - type: ContainerContainer
@@ -125,11 +127,11 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineShotgunDrum
+        startingItem: Magazine12_gaugeBuckshot
         priority: 2
         whitelist:
           tags:
-          - MagazineShotgun
+          - Magazine12_gaugeBuckshot
         whitelistFailPopup: gun-magazine-whitelist-fail
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
@@ -191,11 +193,11 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineShotgunDrum
+        startingItem: Magazine12_gaugeBuckshot
         priority: 2
         whitelist:
           tags:
-          - MagazineShotgun
+          - Magazine12_gaugeBuckshot
         whitelistFailPopup: gun-magazine-whitelist-fail
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
@@ -228,10 +230,10 @@
       path: /Audio/_Forge/Weapons/Guns/Gunshots/shotgun_metal.ogg
   - type: BallisticAmmoProvider
     capacity: 10
-    proto: ForgeShellShotgunBuckshot
+    proto: ShellShotgun12_gaugeBuckshot
     whitelist:
       tags:
-      - ShellShotgun
+      - ShellShotgun12_gaugeBuckshot
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Shotguns/chimera.rsi
   - type: Clothing

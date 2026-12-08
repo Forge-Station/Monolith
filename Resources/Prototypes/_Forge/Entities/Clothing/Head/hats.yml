@@ -299,6 +299,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/Head/Helmets/nfsd_armored.rsi
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.8

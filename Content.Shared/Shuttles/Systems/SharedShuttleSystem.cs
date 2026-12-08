@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._Forge.CCVars; // Forge
 using Content.Shared._Mono.Ships;
 using Content.Shared.CCVar;
 using Content.Shared.Containers.ItemSlots;
@@ -47,8 +48,10 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         var mapUid = Maps.GetMap(targetMap);
         var shuttleMap = _xformQuery.GetComponent(shuttleUid).MapID;
 
+        // Forge-Change-Start: jumps across the current map are disabled, only map-to-map FTL remains
         if (shuttleMap == targetMap)
-            return true;
+            return _cfg.GetCVar(ForgeCCVars.FtlSameMapJumps);
+        // Forge-Change-End
 
         if (!WfAllowFTL(shuttleUid, mapUid)) // WOLFGATE(Planets): you only FTL out of a planet network from orbit, and never FTL into an orbit layer.
             return false;

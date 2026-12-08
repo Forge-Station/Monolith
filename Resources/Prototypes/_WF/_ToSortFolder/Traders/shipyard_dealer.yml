@@ -42,6 +42,13 @@
     action: BuyShip
     argument: ComputerShipyardSr
     requires: Id
+  # Forge-Change-Start: account hangar, stored through the same civilian listing
+  - prompt: forge-trader-shipyard-prompt-hangar
+    response: forge-trader-shipyard-response-hangar
+    action: BuyShip
+    argument: ComputerShipyard
+    requires: Id
+  # Forge-Change-End
   - prompt: trader-shipyard-prompt-who
     response: trader-shipyard-response-who
     action: None

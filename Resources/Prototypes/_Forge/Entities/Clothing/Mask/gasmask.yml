@@ -134,6 +134,7 @@
   - type: FlashImmunity
   - type: EyeProtection
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.95

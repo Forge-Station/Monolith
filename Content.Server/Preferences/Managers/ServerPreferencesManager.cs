@@ -119,6 +119,8 @@ namespace Content.Server.Preferences.Managers
 
             profile.EnsureValid(session, _dependencies);
 
+            var wfSentBalance = (profile as HumanoidCharacterProfile)?.BankBalance; // WOLFGATE(Augments): the balance the client last saw, to tell a stale copy
+
             // Mono
             if (!authoritative && profile is HumanoidCharacterProfile humanoid)
             {
@@ -132,8 +134,8 @@ namespace Content.Server.Preferences.Managers
             var wfAugmentsSettled = false;
             if (!authoritative && profile is HumanoidCharacterProfile wfAugmented)
             {
-                wfAugmentsSettled = SettleAugments(userId, ref wfAugmented,
-                    curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile);
+                wfAugmentsSettled = SettleAugments(userId, slot, ref wfAugmented,
+                    curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile, wfSentBalance);
                 profile = wfAugmented;
             }
             // WOLFGATE END

@@ -69,6 +69,7 @@ public sealed partial class WFRoundSetupWindow
             section.AddChild(Description(ShipStartKey(lobby.ShipStart)));
             preview.SetVessel(vessel);
             preview.ToolTip = vessel?.Description;
+            ApplyForgeHangarPreview(lobby, preview); // Forge-Change: account hangar launches
             AddShipPreviewLayout(section, preview);
             return;
         }
@@ -130,6 +131,7 @@ public sealed partial class WFRoundSetupWindow
         });
         section.AddChild(location);
 
+        ApplyForgeHangarPreview(lobby, preview); // Forge-Change: account hangar launches
         AddShipPreviewLayout(section, preview);
     }
 

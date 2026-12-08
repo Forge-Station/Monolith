@@ -254,8 +254,13 @@ public sealed partial class ShipyardSystem
         try
         {
             using var reader = new StringReader(data);
-            if (!_mapLoader.TryLoadGrid(ShipyardMap.Value, reader, "used ship", out var grid,
+            /// Forge-Change-Start: the save drops references to the old station on purpose (MissingEntityBehaviour.Ignore),
+            /// so the resulting "invalid" references are expected and not worth an error each
+            var options = DeserializationOptions.Default;
+            options.LogInvalidEntities = false;
+            if (!_mapLoader.TryLoadGrid(ShipyardMap.Value, reader, "used ship", out var grid, options,
                     offset: new Vector2(500f + _shuttleIndex, 1f)))
+            /// Forge-Change-End
             {
                 return false;
             }

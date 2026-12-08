@@ -13,10 +13,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.5
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.525
+        Heat: 0.525
         Cold: 0.5
         Radiation: 0.4
         Shock: 0.5
@@ -96,10 +96,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.4
-        Heat: 0.2
+        Blunt: 0.625
+        Slash: 0.625
+        Piercing: 0.45
+        Heat: 0.4
         Cold: 0.2
         Radiation: 0.01
         Shock: 0.6
@@ -137,10 +137,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.5
-        Heat: 0.4
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.575
+        Heat: 0.5
         Cold: 0.4
         Radiation: 0.1
         Shock: 0.6
@@ -182,10 +182,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.2
-        Heat: 0.2
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.5
         Cold: 0.2
         Radiation: 0
         Shock: 0.3
@@ -221,10 +221,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.35
-        Heat: 0.35
+        Blunt: 0.575
+        Slash: 0.575
+        Piercing: 0.475
+        Heat: 0.475
         Cold: 0.35
         Radiation: 0
         Shock: 0.35
@@ -332,8 +332,8 @@
       coefficients:
         Blunt: 0.75
         Slash: 0.55
-        Piercing: 0.25
-        Heat: 0.25
+        Piercing: 0.4
+        Heat: 0.4
         Radiation: 0
         Shock: 0.3
         Poison: 0.3

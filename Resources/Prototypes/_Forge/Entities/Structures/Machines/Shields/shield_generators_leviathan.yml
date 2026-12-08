@@ -10,7 +10,7 @@
     Requires a starfire gland to fabricate.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 5200
+    healPerSecond: 4400
     damageExp: 0.95
     baseDraw: 130000
     maxDraw: 390000
@@ -114,15 +114,15 @@
     Requires a warp core to fabricate.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 2800
+    healPerSecond: 3600
     damageExp: 1.0
     baseDraw: 125000
     maxDraw: 375000
     unpoweredBonus: 5.0
-    damageLimit: 580000
+    damageLimit: 600000
     shieldTier: 5
     bluespaceTeleportImmune: true
-    damageOverloadTimePunishment: 180
+    damageOverloadTimePunishment: 200
     shieldColor: "#5DFFC8"
     collisionResistanceMultiplier: 0.25
     shieldExplosionDamageMultiplier: 0
@@ -217,15 +217,15 @@
     Requires an ion organ to fabricate.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 3000
+    healPerSecond: 3600
     damageExp: 1.02
     baseDraw: 120000
-    maxDraw: 360000
+    maxDraw: 400000
     unpoweredBonus: 5.2
-    damageLimit: 560000
+    damageLimit: 600000
     shieldTier: 5
     bluespaceTeleportImmune: true
-    damageOverloadTimePunishment: 170
+    damageOverloadTimePunishment: 200
     shieldColor: "#88a0ff"
     collisionResistanceMultiplier: 0.35
     shieldEmpDamageMultiplier: 0

@@ -213,7 +213,6 @@
     - id: ComputerIFFCircuitboard
     - id: GunneryControlComputerCircuitboard
     - id: GyroscopeMachineCircuitboard
-    - id: MachineDriveCTLA25Circuitboard
     - id: MachineGCSLowCircuitboard
     - id: MachineShieldMS100Circuitboard
     - id: MiniGravityGeneratorCircuitboard

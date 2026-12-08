@@ -1,6 +1,7 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                            xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                            xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                           xmlns:hangar="clr-namespace:Content.Client._Forge.Shipyard.Hangar"
                            SetSize="640 680"
                            Resizable="False">
     <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="0 8 0 2">
@@ -141,6 +142,10 @@
                     Text="{Loc 'shipyard-console-rename-button'}"
                     Disabled="True" />
         </BoxContainer>
+
+        <!-- Forge-Change-Start: account hangar -->
+        <hangar:ShipyardHangarPanel Name="HangarPanel" Access="Public" />
+        <!-- Forge-Change-End -->
 
         <!-- Footer -->
         <BoxContainer Orientation="Vertical" Margin="0 5 0 0" >

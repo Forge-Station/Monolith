@@ -90,13 +90,14 @@ namespace Content.Server.Shuttles.Components
         };
 
         // Forge-Change - BioScan
-        [DataField]
+        // Forge-Change: runtime scan state is not saved; StartEndTime has no serializer and broke grid saving.
+        [ViewVariables]
         public bool BioScanActive;
 
-        [DataField]
+        [ViewVariables]
         public EntityUid? BioScanTarget;
 
-        [DataField]
+        [ViewVariables]
         public StartEndTime BioScanTime;
 
         [DataField]

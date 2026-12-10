@@ -1,4 +1,5 @@
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Power.Generator;
 
 namespace Content.Server.Power.Generator;
@@ -12,6 +13,13 @@ public sealed partial class GeneratorSignalControlSystem: EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<GeneratorSignalControlComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<GeneratorSignalControlComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, GeneratorSignalControlComponent component, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        SignalReceivedEvent ev = args;
+        OnSignalReceived(uid, component, ev);
     }
 
     /// <summary>

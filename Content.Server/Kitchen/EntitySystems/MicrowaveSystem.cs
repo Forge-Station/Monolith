@@ -19,6 +19,7 @@ using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Construction.EntitySystems;
 using Content.Shared.Database;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Destructible;
 using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
@@ -98,6 +99,7 @@ namespace Content.Server.Kitchen.EntitySystems
             SubscribeLocalEvent<MicrowaveComponent, SuicideByEnvironmentEvent>(OnSuicideByEnvironment);
 
             SubscribeLocalEvent<MicrowaveComponent, SignalReceivedEvent>(OnSignalReceived);
+            SubscribeLocalEvent<MicrowaveComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
 
             SubscribeLocalEvent<MicrowaveComponent, MicrowaveStartCookMessage>((u, c, m) => Wzhzhzh(u, c, m.Actor));
             SubscribeLocalEvent<MicrowaveComponent, MicrowaveEjectMessage>(OnEjectMessage);
@@ -502,6 +504,12 @@ namespace Content.Server.Kitchen.EntitySystems
                 return;
 
             Wzhzhzh(ent.Owner, ent.Comp, null);
+        }
+
+        private void OnLogicSignalReceived(Entity<MicrowaveComponent> ent, ref SignalReceivedEvent<LogicStatePayload> args)
+        {
+            SignalReceivedEvent ev = args;
+            OnSignalReceived(ent, ref ev);
         }
 
         public void UpdateUserInterfaceState(EntityUid uid, MicrowaveComponent component)

@@ -31,6 +31,7 @@ public sealed partial class StationAiCustomizationWindow : FancyWindow
     private string _forceNamePrefix = string.Empty;
     private TimeSpan _cooldownEnd;
     private bool _screensInitialized;
+    private bool _showScreenCustomization = true;
 
     public StationAiCustomizationWindow()
     {
@@ -90,12 +91,16 @@ public sealed partial class StationAiCustomizationWindow : FancyWindow
             HorizontalExpand = true,
             VerticalExpand = true,
         };
-        content.AddChild(preview);
-        content.AddChild(label);
-        button.AddChild(content);
 
-        button.OnPressed += _ => SelectScreen(screen.ID);
-        ScreenGrid.AddChild(button);
+        if (!screen.Hidden)
+        {
+            content.AddChild(preview);
+            content.AddChild(label);
+            button.AddChild(content);
+
+            button.OnPressed += _ => SelectScreen(screen.ID);
+            ScreenGrid.AddChild(button);
+        }
         _screens.Add(screen.ID, button);
     }
 
@@ -113,12 +118,18 @@ public sealed partial class StationAiCustomizationWindow : FancyWindow
     public void UpdateState(StationAiCustomizationState state)
     {
         EnsureScreens();
+        _showScreenCustomization = state.AllowScreenCustomization;
+        ScreenLabel.Visible = _showScreenCustomization;
+        SelectedPreview.Visible = _showScreenCustomization;
+        ScreenScroll.Visible = _showScreenCustomization;
+        ColorLabel.Visible = _showScreenCustomization;
+        ColorSelector.Visible = _showScreenCustomization;
         _forceNamePrefix = state.ForceNamePrefix;
         NamePrefixLabel.Text = _forceNamePrefix;
         NamePrefixLabel.Visible = _forceNamePrefix.Length > 0;
         NameEdit.Text = state.Name;
         ColorSelector.Color = state.Color;
-        SelectScreen(_screens.ContainsKey(state.Screen) ? state.Screen : (ProtoId<StationAiScreenPrototype>) "StationAiScreenDefault");
+        SelectScreen(_screens.ContainsKey(state.Screen) ? state.Screen : (ProtoId<StationAiScreenPrototype>)"StationAiScreenDefault");
         _cooldownEnd = _timing.CurTime + TimeSpan.FromSeconds(state.CooldownSeconds);
         UpdateCooldown();
     }

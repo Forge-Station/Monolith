@@ -95,13 +95,13 @@ public sealed partial class LogicGateSystem : EntitySystem
         {
             ent.Comp.StateA = SignalState.Momentary;
             DirtyField(ent.AsNullable(), nameof(LogicGateComponent.StateA));
-            _appearance.SetData(ent.Owner, LogicGateVisuals.InputA, false); //If A == High => Sets input A sprite to True
+            _appearance.SetData(ent.Owner, LogicGateVisuals.InputA, true);
         }
         else if (args.Port == ent.Comp.InputPortB)
         {
             ent.Comp.StateB = SignalState.Momentary;
             DirtyField(ent.AsNullable(), nameof(LogicGateComponent.StateB));
-            _appearance.SetData(ent.Owner, LogicGateVisuals.InputB, false); //If B == High => Sets input B sprite to True
+            _appearance.SetData(ent.Owner, LogicGateVisuals.InputB, true);
         }
 
         UpdateOutput(ent);

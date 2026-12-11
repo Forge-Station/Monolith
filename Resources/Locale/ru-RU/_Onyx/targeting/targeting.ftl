@@ -1,0 +1,10 @@
+targeting-part-head = Голова
+targeting-part-torso = Торс
+targeting-part-left-arm = Левая рука
+targeting-part-left-hand = Левая кисть
+targeting-part-right-arm = Правая рука
+targeting-part-right-hand = Правая кисть
+targeting-part-left-leg = Левая нога
+targeting-part-left-foot = Левая стопа
+targeting-part-right-leg = Правая нога
+targeting-part-right-foot = Правая стопа

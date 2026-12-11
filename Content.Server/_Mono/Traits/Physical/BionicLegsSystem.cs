@@ -85,6 +85,15 @@ public sealed partial class BionicLegsSystem : EntitySystem
         {
             var oldEntities = container.ContainedEntities.ToArray();
 
+            // WOLFGATE(Augments) START: cut the old leg loose like an augment swap, so the body keeps its leg markings
+            if (parentPart.Body is { } body)
+            {
+                foreach (var oldEntity in oldEntities)
+                    _bodySystem.WfCutLoose(body, oldEntity);
+                oldEntities = container.ContainedEntities.ToArray();
+            }
+            // WOLFGATE END
+
             foreach (var oldEntity in oldEntities)
             {
                 if (TryComp(oldEntity, out BodyPartComponent? oldPart))

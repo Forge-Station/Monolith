@@ -97,6 +97,15 @@ public sealed partial class PrybarProstheticsSystem : EntitySystem
         {
             var oldEntities = container.ContainedEntities.ToArray();
 
+            // WOLFGATE(Augments) START: cut the old arm loose like an augment swap, so the body keeps its arm markings
+            if (parentPart.Body is { } body)
+            {
+                foreach (var oldEntity in oldEntities)
+                    _bodySystem.WfCutLoose(body, oldEntity);
+                oldEntities = container.ContainedEntities.ToArray();
+            }
+            // WOLFGATE END
+
             foreach (var oldEntity in oldEntities)
             {
                 if (TryComp(oldEntity, out BodyPartComponent? oldPart))

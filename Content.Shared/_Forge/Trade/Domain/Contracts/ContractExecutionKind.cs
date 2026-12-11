@@ -13,5 +13,6 @@ public enum ContractExecutionKind : byte
     HuntObjective = 3,
     GhostRoleObjective = 4,
     ArtifactStudyObjective = 5,
-    DroneHuntObjective = 6
+    DroneHuntObjective = 6,
+    LeviathanHuntObjective = 7
 }

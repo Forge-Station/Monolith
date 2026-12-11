@@ -1,0 +1,11 @@
+health-analyzer-wound-part-summary = { $part }: { $details }
+health-analyzer-wound-bleeding-short = наружное кровотечение
+health-analyzer-wound-internal-bleeding-short = внутреннее кровотечение
+health-analyzer-wound-scars-short = шрамы: { $count }
+health-analyzer-wound-pain-short = боль: { $pain }
+health-analyzer-wound-functionality-impaired = функция снижена
+health-analyzer-wound-functionality-disabled = функция утрачена
+health-analyzer-wound-functionality-unavailable = часть отсутствует
+health-analyzer-wound-clotting-inprogress = свёртывание крови
+health-analyzer-wound-clotting-complete = кровотечение остановлено
+health-analyzer-wound-clotting-mixed = частичный гемостаз

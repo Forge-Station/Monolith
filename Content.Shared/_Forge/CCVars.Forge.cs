@@ -43,6 +43,27 @@ public sealed class ForgeCCVars
         CVarDef.Create("voice.barks_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
 
+    /// <summary>
+    /// Selected company PDA UI palette prototype id. Colored palettes require sponsor.
+    /// </summary>
+    public static readonly CVarDef<string> CompanyUiPalette =
+        CVarDef.Create("forge.company_ui_palette", "CompanyUiGrey", CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    #region PlanetHints
+    /// <summary>
+    ///     Bit set of the planet-flight hints this client has already been shown, so each appears once per player.
+    ///     Zero shows them all again.
+    /// </summary>
+    public static readonly CVarDef<int> PlanetHintsSeen =
+        CVarDef.Create("forge.planet_hints_seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Whether planet-flight hints are shown at all.
+    /// </summary>
+    public static readonly CVarDef<bool> PlanetHintsEnabled =
+        CVarDef.Create("forge.planet_hints", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Discord
     public static readonly CVarDef<string> DiscordApiUrl =
         CVarDef.Create("jerry.discord_api_url", "", CVar.CONFIDENTIAL | CVar.SERVERONLY);
@@ -229,6 +250,19 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> StorageScale =
         CVarDef.Create("forge.ui.storage_scale", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Simplified interface for weak computers: the lobby does not load or play an animated background and
+    ///     console instruments drop their decorative drawing (brushed metal, fasteners, glass reflections, chamfers).
+    /// </summary>
+    public static readonly CVarDef<bool> UiSimplified =
+        CVarDef.Create("forge.ui.simplified", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Whether the lobby character card is open. Closed by default, so the centre stays clear for the lobby art.
+    /// </summary>
+    public static readonly CVarDef<bool> LobbyCharacterOpen =
+        CVarDef.Create("forge.lobby.character_open", false, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
 
     #region Other
@@ -258,10 +292,10 @@ public sealed class ForgeCCVars
     #region Drone_Inner_Zone
     /// <summary>
     ///     Radius of the inner worldgen zone (meters from map origin) that procedural drones must flee.
-    ///     Must stay in sync with MonoEmptyFallback distanceRange max in basic.yml (18000).
+    ///     Must stay in sync with MonoEmptyFallback distanceRange max in basic.yml (36000).
     /// </summary>
     public static readonly CVarDef<float> DroneInnerZoneRadius =
-        CVarDef.Create("forge.drone.inner_zone_radius", 18000f, CVar.SERVERONLY);
+        CVarDef.Create("forge.drone.inner_zone_radius", 36000f, CVar.SERVERONLY);
 
     /// <summary>
     ///     Minimum seconds after flee starts before a procedural drone grid is deleted.
@@ -280,5 +314,60 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> DroneInnerZoneCheckInterval =
         CVarDef.Create("forge.drone.inner_zone_check_interval", 15f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     When true, faction bases (СИВ, TSF, Renegades POIs) are placed on the centre of the sector hex they land in,
+    ///     so the hex they hold is centred on them instead of the base sitting at its edge.
+    /// </summary>
+    public static readonly CVarDef<bool> PoiSnapFactionToHex =
+        CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
+    #endregion
+
+    #region Hangar
+    /// <summary>
+    ///     Enables the account hangar on shipyard consoles: vessels stored there survive between rounds.
+    /// </summary>
+    public static readonly CVarDef<bool> HangarEnabled =
+        CVarDef.Create("forge.hangar.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots per player account (shared by all of the player's characters) without a sponsor tier.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsDefault =
+        CVarDef.Create("forge.hangar.slots_default", 1, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots for sponsors of tier 3 and above.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsSponsor =
+        CVarDef.Create("forge.hangar.slots_sponsor", 2, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Hangar slots for the top sponsor tier. This tier can also download stored vessel files.
+    /// </summary>
+    public static readonly CVarDef<int> HangarSlotsSponsorMax =
+        CVarDef.Create("forge.hangar.slots_sponsor_max", 3, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Seconds a player has to wait between two vessel file downloads.
+    /// </summary>
+    public static readonly CVarDef<float> HangarExportCooldown =
+        CVarDef.Create("forge.hangar.export_cooldown", 30f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Storing a vessel costs this many times its appraisal (the full market value the console appraises,
+    ///     before the sale rate). 0 makes storing free.
+    /// </summary>
+    public static readonly CVarDef<float> HangarStoreFeeMultiplier =
+        CVarDef.Create("forge.hangar.store_fee_multiplier", 2.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
+    #region Shuttle FTL
+    /// <summary>
+    ///     Whether a shuttle may bluespace-jump (FTL) to a point on the map it is already on.
+    ///     When false only jumps to another map work.
+    /// </summary>
+    public static readonly CVarDef<bool> FtlSameMapJumps =
+        CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
     #endregion
 }

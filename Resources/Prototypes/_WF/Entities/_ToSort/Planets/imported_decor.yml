@@ -1,0 +1,331 @@
+# Decor and props used by Wolfgate planet maps that this build was missing.
+# Ported from Wolfgate and flattened: the Nuclear14 / RMC14 parent chains and construction graphs are not imported,
+# so each entity carries its own components and has no Construction component.
+
+# ADT
+- type: entity
+  parent: Poweredlight
+  id: ADTHeliosLightAmber
+  suffix: Гелиос, янтарная
+  components:
+  - type: PoweredLight
+    hasLampOnSpawn: LightTube
+
+# Nuclear14: chairs (parent: Chair)
+- type: entity
+  parent: Chair
+  id: N14ChairMetalBlue
+  description: A metal chair for sitting on.
+  suffix: blue
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: metal_chair_blue
+
+- type: entity
+  parent: N14ChairMetalBlue
+  id: N14ChairMetalBlueBroken
+  suffix: blue, broken
+  components:
+  - type: Sprite
+    state: metal_chair_blue_broken
+
+# Nuclear14: floor decor
+- type: entity
+  id: N14DecorFloorTrashbags6
+  name: trash bags
+  description: some old trash bags
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_6
+    noRot: true
+    drawdepth: FloorObjects
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+            radius: 0.20
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+# Nuclear14: plant pot
+- type: entity
+  parent: PottedPlantBase
+  id: N14PlantpotBroken4
+  name: plant pot
+  description: A broken plant pot.
+  suffix: broken
+  components:
+  - type: Fixtures
+  - type: Physics
+    canCollide: False
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    state: pot-4-broken
+    noRot: true
+
+# Nuclear14: toilet filled with water
+- type: entity
+  parent: SeatBase
+  id: N14ToiletWater
+  name: toilet
+  description: Waste not, want not
+  suffix: filled water
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: toilet
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Anchorable
+  - type: Physics
+    bodyType: Static
+  - type: Transform
+    anchored: true
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 40
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: AmbientSound
+    enabled: false
+    volume: -8
+    range: 8
+    sound:
+      path: /Audio/Ambience/Objects/drain.ogg
+  - type: ContainerContainer
+    containers:
+      stash: !type:ContainerSlot {}
+  - type: SolutionContainerManager
+    solutions:
+      drainBuffer:
+        maxVol: 500
+      toilet:
+        maxVol: 250
+        reagents:
+        - ReagentId: Water
+          Quantity: 200
+  - type: Drain
+    autoDrain: false
+  - type: DumpableSolution
+    solution: drainBuffer
+  - type: SolutionRegeneration
+    solution: toilet
+    generated:
+      reagents:
+      - ReagentId: Water
+        Quantity: 2
+
+# Polaris stool
+- type: entity
+  parent: StoolBase
+  id: PolarisStool
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/stools.rsi
+    state: stool_preview_polaris
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+# RMC14: bunk bed (VehicleSmashable is not present in this build)
+- type: entity
+  parent: Bed
+  id: RMCBedBunk
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Furniture/bed.rsi
+    state: bunk_black
+    snapCardinals: false
+  - type: Transform
+    anchored: true
+    noRot: false
+  - type: Physics
+    bodyType: Static
+  - type: InteractionOutline
+  - type: HealOnBuckle
+    damage: {}
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Icon
+    sprite: _RMC14/Structures/Furniture/bed.rsi
+    state: bunk_black
+
+# RMC14 props: Tyrargo half-track wreck
+- type: entity
+  id: RMCPropTyrargoVehicleHalfTrackAltDestroyed
+  name: M255 Armored Half-Track
+  description: A UN half-track, used everywhere in the Marine Corps. Comes in multiple different configurations, from being able to haul troops to mounting a mobile mortar. Versatile and cheap. This one appears to be non-functional due to overuse during the recent outbreak.
+  suffix: Alt, Destroyed
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    noRot: false
+  # No fixtures: walked and driven through, nothing moves them.
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+    fixedRotation: false
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_halftrack.rsi
+    state: truck_alt_broken
+  - type: Clickable
+  - type: InteractionOutline
+
+# RMC14 props: damaged cargo crane
+- type: entity
+  id: RMCPropVehicleCargoCraneDestroyed
+  name: cargo crane
+  description: A crane used for loading and unloading cargo.
+  components:
+  - type: Transform
+    noRot: false
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/vehicles2.rsi
+    offset: 0, 0
+    noRot: true
+    state: crane_damaged
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Climbable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.8,-0.9,0.8,0.9"
+        density: 190
+        layer:
+        - TableLayer
+
+# Starlight: round wooden table
+- type: entity
+  id: RoundTableWood
+  parent: BaseStructure
+  name: round wooden table
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
+    state: round_wood
+    snapCardinals: true
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+          params:
+            volume: -6
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Anchorable
+  - type: Transform
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask: [ TableMask ]
+        layer: [ TableLayer ]
+  - type: Climbable
+  - type: Clickable
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 3
+  - type: StaticPrice
+    price: 30
+  - type: Icon
+    sprite: _Starlight/Structures/Furniture/Tables/roundtable.rsi
+    state: round_wood

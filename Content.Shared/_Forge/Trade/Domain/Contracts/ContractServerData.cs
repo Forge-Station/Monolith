@@ -30,6 +30,7 @@ public sealed partial class ContractServerData
     public bool IsGhostRoleObjective => ExecutionKind == ContractExecutionKind.GhostRoleObjective;
     public bool IsArtifactStudyObjective => ExecutionKind == ContractExecutionKind.ArtifactStudyObjective;
     public bool IsDroneHuntObjective => ExecutionKind == ContractExecutionKind.DroneHuntObjective;
+    public bool IsLeviathanHuntObjective => ExecutionKind == ContractExecutionKind.LeviathanHuntObjective;
 
     public bool HasInventoryDeliverySpawnSupport =>
         IsInventoryDelivery && !string.IsNullOrWhiteSpace(Config.DeliverySpawnPrototype);

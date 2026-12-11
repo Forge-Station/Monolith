@@ -68,6 +68,6 @@
   - type: RevolverAmmoProvider
     whitelist:
       tags:
-        - ForgeCartridgePistol45
+        - Cartridge45_ACPFMJ
         - ForgeSpeedLoaderPistol45
-    proto: ForgeCartridgePistol45
+    proto: Cartridge45_ACPFMJ

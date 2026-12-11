@@ -1,0 +1,19 @@
+- type: entity
+  name: imperial contraband hand-in console
+  parent: ComputerContrabandPalletConsole
+  id: ComputerContrabandPalletConsoleImperial
+  description: Takes contraband from the pallets and pays for it in imperial tokens, for foreign-faction gear and anomaly loot.
+  components:
+  - type: ContrabandPalletConsole
+    cashType: ImperialMark
+    faction: Imperial
+
+- type: entity
+  name: renegade contraband hand-in console
+  parent: ComputerContrabandPalletConsole
+  id: ComputerContrabandPalletConsoleRenegade
+  description: Takes contraband from the pallets and pays for it in renegade tokens, for foreign-faction gear and anomaly loot.
+  components:
+  - type: ContrabandPalletConsole
+    cashType: RenegadeScrip
+    faction: Renegates

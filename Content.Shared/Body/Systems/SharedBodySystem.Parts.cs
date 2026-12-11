@@ -245,6 +245,9 @@ public partial class SharedBodySystem
     private void OnBodyPartRemoved(Entity<BodyPartComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         // Body part removed from another body part.
+        if (WfCuttingLoose) // WOLFGATE(Augments): a part cut loose for an augment isn't lost
+            return;
+
         var removedUid = args.Entity;
         var slotId = args.Container.ID;
 
@@ -812,7 +815,18 @@ public partial class SharedBodySystem
         walkSpeed /= body.RequiredLegs;
         sprintSpeed /= body.RequiredLegs;
         acceleration /= body.RequiredLegs;
+
+        // WOLFGATE(Wolfmed) START: playtest 2, a wound host with no working leg drags itself on its arms.
+        // It keeps a base to move from, WolfmedCrawlSystem sets how fast, and the modifiers are refreshed against the
+        // new base.
+        var woundHost = _queryWoundHost.HasComp(bodyId);
+        if (woundHost && walkSpeed <= 0f)
+            (walkSpeed, sprintSpeed, acceleration) = Content.Shared._WF.Wolfmed.Consciousness.WolfmedCrawlSystem.LeglessBase;
+
         Movement.ChangeBaseSpeed(bodyId, walkSpeed, sprintSpeed, acceleration, movement);
+        if (woundHost) // WOLFGATE(Wolfmed): playtest 2
+            Movement.RefreshMovementSpeedModifiers(bodyId, movement);
+        // WOLFGATE END
     }
 
     #endregion

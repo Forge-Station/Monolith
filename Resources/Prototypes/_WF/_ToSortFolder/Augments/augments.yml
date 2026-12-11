@@ -1,0 +1,530 @@
+# Every piece of cyberware a character can carry between rounds, and the choices in the creator's Augments tab.
+# A new cybernetic part, organ or upgrading autosurgeon belongs here too, or it is lost at the end of each round.
+
+- type: wfAugment
+  id: WFAugmentCyberLeftArm
+  name: wf-augment-cyber-arm
+  description: wf-augment-cyber-arm-desc
+  slot: LeftArm
+  kind: Limb
+  part: WFAugmentLeftArm
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberRightArm
+  name: wf-augment-cyber-arm
+  description: wf-augment-cyber-arm-desc
+  slot: RightArm
+  kind: Limb
+  part: WFAugmentRightArm
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberLeftLeg
+  name: wf-augment-cyber-leg
+  description: wf-augment-cyber-leg-desc
+  slot: LeftLeg
+  kind: Limb
+  part: WFAugmentLeftLeg
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberRightLeg
+  name: wf-augment-cyber-leg
+  description: wf-augment-cyber-leg-desc
+  slot: RightLeg
+  kind: Limb
+  part: WFAugmentRightLeg
+  styled: true
+
+# Plain cybernetic hands and feet: cosmetic, so free and never scavenged.
+
+- type: wfAugment
+  id: WFAugmentCyberLeftHand
+  slot: LeftHand
+  kind: Limb
+  part: LeftHandCybernetic
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberRightHand
+  slot: RightHand
+  kind: Limb
+  part: RightHandCybernetic
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberLeftFoot
+  slot: LeftFoot
+  kind: Limb
+  part: LeftFootCybernetic
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentCyberRightFoot
+  slot: RightFoot
+  kind: Limb
+  part: RightFootCybernetic
+  styled: true
+
+# The chest converted in place: styled like the cyber limbs, synthetic, and holding a third implant. A torso can't be
+# swapped like a limb, since the rest of the body hangs from it.
+- type: wfAugment
+  id: WFAugmentCyberChest
+  name: wf-augment-cyber-chest
+  description: wf-augment-cyber-chest-desc
+  icon: { sprite: Objects/Specific/Robotics/cyborg_parts.rsi, state: borg_chest }
+  slot: Chest
+  kind: Plating
+  styled: true
+  implantSlots: 3
+  price: 400000
+
+# The cyberware found, bought and installed in rounds. Each is bought once in the creator or kept from a round
+# it was installed in; scavengers find the part, organ or autosurgeon, rarer the dearer it is. Better limbs hold more
+# implants (implantSlots); an implant's slot is the part it goes in, and host says whether that part must be synthetic.
+# The creator draws the installed entity's sprite beside each; autosurgeons all look alike, so implants name an icon.
+
+- type: wfAugment
+  id: WFAugmentJawsOfLifeLeftArm
+  slot: LeftArm
+  kind: Limb
+  part: JawsOfLifeLeftArm
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentJawsOfLifeRightArm
+  slot: RightArm
+  kind: Limb
+  part: JawsOfLifeRightArm
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentSpeedLeftLeg
+  slot: LeftLeg
+  kind: Limb
+  part: SpeedLeftLeg
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentSpeedRightLeg
+  slot: RightLeg
+  kind: Limb
+  part: SpeedRightLeg
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentDexLeftHand
+  slot: LeftHand
+  kind: Limb
+  part: DexLeftHand
+  styled: true
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentDexRightHand
+  slot: RightHand
+  kind: Limb
+  part: DexRightHand
+  styled: true
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentCyberEyes
+  slot: Eyes
+  kind: Organ
+  organ: BasicCyberneticEyes
+  price: 75000
+
+- type: wfAugment
+  id: WFAugmentSecurityEyes
+  slot: Eyes
+  kind: Organ
+  organ: SecurityCyberneticEyes
+  price: 150000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentMedicalEyes
+  slot: Eyes
+  kind: Organ
+  organ: MedicalCyberneticEyes
+  price: 150000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentThermalTintEyes
+  name: wf-augment-thermal-tint-eyes
+  description: wf-augment-thermal-tint-eyes-desc
+  slot: Eyes
+  kind: Organ
+  organ: WFAugmentThermalTintEyes
+  price: 1000000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentInternalAirSystem
+  slot: Lungs
+  kind: Organ
+  organ: OrganInternalAirSystem
+  price: 150000
+
+- type: wfAugment
+  id: WFAugmentScrubberLiver
+  slot: Liver
+  kind: Organ
+  organ: WFAugmentScrubberLiver
+  price: 150000
+
+- type: wfAugment
+  id: WFAugmentPDVHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganPDVAdvancedHeart
+  price: 250000
+
+- type: wfAugment
+  id: WFAugmentSakimotoHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartMMCSakimoto
+  price: 500000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentShuntHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartTSFShunt
+  price: 750000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentLeukoSandevistan
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartTSFSandevistan
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentSandevistan
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartSandevistan
+  price: 2500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentLeftMantisBlade
+  name: wf-augment-mantis-blade-left
+  description: wf-augment-mantis-blade-desc
+  icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon }
+  slot: LeftArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: AutosurgeonLeftMantisBladeMieyo
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentRightMantisBlade
+  name: wf-augment-mantis-blade-right
+  description: wf-augment-mantis-blade-desc
+  icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon-mirrored }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: AutosurgeonRightMantisBladeMieyo
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentDermalArmor
+  name: wf-augment-dermal-armor
+  description: wf-augment-dermal-armor-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: armor-chest }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonDermalArmorPDV
+  price: 600000
+
+- type: wfAugment
+  id: WFAugmentHaloBurst
+  name: wf-augment-halo-burst
+  description: wf-augment-halo-burst-desc
+  icon: { sprite: Objects/Weapons/Grenades/shrapnelgrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHaloBurst
+  price: 2500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentHaloStun
+  name: wf-augment-halo-stun
+  description: wf-augment-halo-stun-desc
+  icon: { sprite: Objects/Weapons/Grenades/stingergrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHaloStun
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentMuscleFibers
+  name: wf-augment-muscle-fibers
+  description: wf-augment-muscle-fibers-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: muscule }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonMuscleFibersMieyo
+  price: 500000
+
+- type: wfAugment
+  id: WFAugmentLeftToolArm
+  name: wf-augment-tool-arm
+  description: wf-augment-tool-arm-desc
+  icon: { sprite: _WF/Augments/tool_arm.rsi, state: implant }
+  slot: LeftArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonLeftToolArm
+  price: 300000
+
+- type: wfAugment
+  id: WFAugmentRightToolArm
+  name: wf-augment-tool-arm
+  description: wf-augment-tool-arm-desc
+  icon: { sprite: _WF/Augments/tool_arm.rsi, state: implant }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonRightToolArm
+  price: 300000
+
+- type: wfAugment
+  id: WFAugmentLeftSmartlink
+  name: wf-augment-smartlink
+  description: wf-augment-smartlink-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: circuit }
+  slot: LeftHand
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonLeftSmartlink
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentRightSmartlink
+  name: wf-augment-smartlink
+  description: wf-augment-smartlink-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: circuit }
+  slot: RightHand
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonRightSmartlink
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentLeftFingerLighter
+  name: wf-augment-finger-lighter
+  description: wf-augment-finger-lighter-desc
+  icon: { sprite: Objects/Tools/lighters.rsi, state: zippo_icon_base }
+  slot: LeftHand
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonLeftFingerLighter
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentRightFingerLighter
+  name: wf-augment-finger-lighter
+  description: wf-augment-finger-lighter-desc
+  icon: { sprite: Objects/Tools/lighters.rsi, state: zippo_icon_base }
+  slot: RightHand
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonRightFingerLighter
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentLeftArmLaser
+  name: wf-augment-arm-laser
+  description: wf-augment-arm-laser-desc
+  icon: { sprite: _WF/Augments/arm_laser.rsi, state: icon }
+  slot: LeftArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonLeftArmLaser
+  price: 1200000
+
+- type: wfAugment
+  id: WFAugmentRightArmLaser
+  name: wf-augment-arm-laser
+  description: wf-augment-arm-laser-desc
+  icon: { sprite: _WF/Augments/arm_laser.rsi, state: icon }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonRightArmLaser
+  price: 1200000
+
+# One shield to a body: two would cover front and back at once.
+- type: wfAugment
+  id: WFAugmentLeftHandShield
+  name: wf-augment-hand-shield
+  description: wf-augment-hand-shield-desc
+  icon: { sprite: Objects/Weapons/Melee/e_shield.rsi, state: eshield-icon }
+  slot: LeftHand
+  kind: Upgrade
+  host: Synthetic
+  exclusive: HandShield
+  autosurgeon: WFAutosurgeonLeftHandShield
+  price: 1000000
+
+- type: wfAugment
+  id: WFAugmentRightHandShield
+  name: wf-augment-hand-shield
+  description: wf-augment-hand-shield-desc
+  icon: { sprite: Objects/Weapons/Melee/e_shield.rsi, state: eshield-icon }
+  slot: RightHand
+  kind: Upgrade
+  host: Synthetic
+  exclusive: HandShield
+  autosurgeon: WFAutosurgeonRightHandShield
+  price: 1000000
+
+- type: wfAugment
+  id: WFAugmentOpticalCamo
+  name: wf-augment-optical-camo
+  description: wf-augment-optical-camo-desc
+  icon: { sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon } # WOLFGATE(Augments): mod_modules.rsi is not in this repo
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonOpticalCamo
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentShoulderCannon
+  name: wf-augment-shoulder-cannon
+  description: wf-augment-shoulder-cannon-desc
+  icon: { sprite: _WF/Augments/shoulder_cannon.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonShoulderCannon
+  price: 2000000
+  order: 20
+
+# Monolith's removed combat traits (Vigor, Tenacity, Trap Avoider), back as cyberware that is paid for and can be lost.
+# Tenacity raised the damage crit threshold, which Wolfmed doesn't use, so the pain editor dulls pain instead.
+- type: wfAugment
+  id: WFAugmentAdrenalBooster
+  name: wf-augment-adrenal-booster
+  description: wf-augment-adrenal-booster-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: booster }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonAdrenalBooster
+  price: 600000
+  speciesBlacklist: [ Oni ]
+
+- type: wfAugment
+  id: WFAugmentPainEditor
+  name: wf-augment-pain-editor
+  description: wf-augment-pain-editor-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: cranial_aug }
+  slot: Head
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonPainEditor
+  price: 400000
+
+- type: wfAugment
+  id: WFAugmentReflexBooster
+  name: wf-augment-reflex-booster
+  description: wf-augment-reflex-booster-desc
+  icon: { sprite: _WF/Augments/reflex_booster.rsi, state: icon }
+  slot: Head
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonReflexBooster
+  price: 1000000
+
+- type: wfAugment
+  id: WFAugmentHoloProjector
+  name: wf-augment-holo-projector
+  description: wf-augment-holo-projector-desc
+  icon: { sprite: _WF/Augments/holo_projector.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHoloProjector
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentLeftThreatSole
+  name: wf-augment-threat-sole
+  description: wf-augment-threat-sole-desc
+  icon: { sprite: Objects/Misc/landmine.rsi, state: landmine }
+  slot: LeftFoot
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonLeftThreatSole
+  price: 300000
+  speciesBlacklist: [ Felinid, Tajaran, Harpy ]
+
+- type: wfAugment
+  id: WFAugmentRightThreatSole
+  name: wf-augment-threat-sole
+  description: wf-augment-threat-sole-desc
+  icon: { sprite: Objects/Misc/landmine.rsi, state: landmine }
+  slot: RightFoot
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonRightThreatSole
+  price: 300000
+  speciesBlacklist: [ Felinid, Tajaran, Harpy ]
+
+- type: wfAugment
+  id: WFAugmentNutrimentPump
+  name: wf-augment-nutriment-pump
+  description: wf-augment-nutriment-pump-desc
+  icon: { sprite: _WF/Augments/implants.rsi, state: nutriment_pump }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonNutrimentPump
+  price: 200000
+
+- type: wfAugment
+  id: WFAugmentReviver
+  name: wf-augment-reviver
+  description: wf-augment-reviver-desc
+  icon: { sprite: _WF/Augments/implants.rsi, state: reviver }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonReviver
+  price: 1200000
+
+- type: wfAugment
+  id: WFAugmentIatricMonitor
+  name: wf-augment-iatric-monitor
+  description: wf-augment-iatric-monitor-desc
+  icon: { sprite: _WF/Augments/implants.rsi, state: iatric_monitor }
+  slot: Head
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonIatricMonitor
+  price: 150000

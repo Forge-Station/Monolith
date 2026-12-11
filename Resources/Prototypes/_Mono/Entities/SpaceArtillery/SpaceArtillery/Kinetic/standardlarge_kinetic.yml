@@ -41,7 +41,7 @@
     maxAngle: 1
     fireRate: 0.2
     recoil: 50 # 2x
-    burstCooldown: 10
+    burstCooldown: 24.7 # Forge-Change: ship rebalance B
     burstFireRate: 2
     shotsPerBurst: 2
     selectedMode: Burst
@@ -68,7 +68,7 @@
       rotate: true
       bounds: "-1.5,-1.5,1.5,1.5"
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 220mmCartridge
@@ -99,6 +99,8 @@
     proto: 220mmCartridgeSmartCluster
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  - type: Gun
+    burstCooldown: 13.0 # Forge-Change: ship rebalance B
 
 - type: entity
   id: WeaponTurretCyrexaHECluster
@@ -115,6 +117,8 @@
     proto: 220mmCartridgeHECluster
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  - type: Gun
+    burstCooldown: 10.9 # Forge-Change: ship rebalance B
 
 # AK820 120mm
 
@@ -180,7 +184,7 @@
       rotate: true
       bounds: "-1.5,-1.5,1.5,1.5"
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 120mmCartridge
@@ -271,7 +275,7 @@
       rotate: true
       bounds: "-1.5,-1.5,1.5,1.5"
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 220mmCartridge
@@ -325,7 +329,7 @@
     projectileSpeed: 550
     minAngle: 0
     maxAngle: 1
-    fireRate: 0.1
+    fireRate: 0.0377 # Forge-Change: ship rebalance B
     recoil: 75 # 3x
     shootThermalSignature: 80000000 # ~9km after firing
     soundGunshot:
@@ -339,7 +343,7 @@
     powerUseActive: 0
   - type: Actions
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 255mmCartridge
@@ -418,7 +422,7 @@
     powerUseActive: 0
   - type: Actions
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 255mmCartridge
@@ -487,7 +491,7 @@
     maxAngle: 0
     fireRate: 0.2
     recoil: 50 # 2x
-    burstCooldown: 10
+    burstCooldown: 14.9 # Forge-Change: ship rebalance B
     burstFireRate: 2
     shotsPerBurst: 2
     selectedMode: Burst
@@ -539,7 +543,7 @@
   description: A giant, stupid howitzer. A stupid low velocity, a stupid long reload, and a stupidly powerful explosion if you can get it to hit. No AP whatsover.
   components:
   - type: StaticPrice
-    price: 15000
+    price: 18000 # Forge-Change: ship rebalance B
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/r300.rsi
     layers:
@@ -567,7 +571,7 @@
     projectileSpeed: 40 # Perhaps the slowest shipweapon. Im investing all my yummy pyrotechnics into explosive power and none into propellant.
     minAngle: 0
     maxAngle: 0
-    fireRate: 0.05
+    fireRate: 0.0312 # Forge-Change: ship rebalance B
     recoil: 300
     selectedMode: SemiAuto
     availableModes: SemiAuto
@@ -645,7 +649,7 @@
     maxAngle: 7
     fireRate: 11
     recoil: 10 # 2/5x
-    burstCooldown: 8
+    burstCooldown: 9.73 # Forge-Change: ship rebalance B
     burstFireRate: 11
     shotsPerBurst: 15
     selectedMode: Burst

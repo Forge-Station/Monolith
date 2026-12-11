@@ -317,3 +317,8 @@ Resources/MapImages
 /MonolithSecrets
 
 AGENTS.md
+
+# Graphify generated artifacts (regenerate with: python Tools/build_graphify.py)
+graphify-out/*
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/README.md

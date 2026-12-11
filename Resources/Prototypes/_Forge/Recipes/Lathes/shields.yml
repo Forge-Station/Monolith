@@ -199,3 +199,50 @@
   parent: BaseGoldCircuitboardRecipe
   id: MachineShieldFSG305VCircuitboard
   result: MachineShieldFSG305VCircuitboard
+
+# Leviathan T5 — organ-gated (hyper imprinter pack)
+
+- type: latheRecipe
+  parent: BaseBluespaceCircuitboardRecipe
+  id: MachineShieldForgeDrakeMantleCircuitboard
+  result: MachineShieldForgeDrakeMantleCircuitboard
+  materials:
+    Steel: 400
+    Glass: 1200
+    Gold: 500
+    Plasma: 400
+    Uranium: 300
+    Bluespace: 200
+    Plastitanium: 250
+    Iridite: 120
+    StarfireGland: 100
+
+- type: latheRecipe
+  parent: BaseBluespaceCircuitboardRecipe
+  id: MachineShieldForgeWormCoilCircuitboard
+  result: MachineShieldForgeWormCoilCircuitboard
+  materials:
+    Steel: 400
+    Glass: 1200
+    Gold: 500
+    Plasma: 400
+    Uranium: 300
+    Bluespace: 200
+    Plastitanium: 250
+    Iridite: 120
+    WarpCore: 100
+
+- type: latheRecipe
+  parent: BaseBluespaceCircuitboardRecipe
+  id: MachineShieldForgeMedusaVeilCircuitboard
+  result: MachineShieldForgeMedusaVeilCircuitboard
+  materials:
+    Steel: 400
+    Glass: 1200
+    Gold: 500
+    Plasma: 400
+    Uranium: 300
+    Bluespace: 200
+    Plastitanium: 250
+    Iridite: 120
+    IonOrgan: 100

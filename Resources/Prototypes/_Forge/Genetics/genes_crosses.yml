@@ -1,0 +1,114 @@
+# Complex mutations. They are not on a scanner branch.
+# The recipe is the interleaved codon lines of the two parent entities, closed by one restriction site.
+
+- type: gene
+  id: GeneCrossVenomScale
+  name: gene-cross-venom-name
+  description: gene-cross-venom-desc
+  quality: Good
+  instability: 22
+  weight: 0
+  sequenceLength: 7
+  branch: Adaptation
+  complex: true
+  parents:
+  - MobReptilian
+  - MobGeneSpaceCobra
+  components:
+  - type: DamageProtectionBuff
+    modifiers:
+      crossVenom:
+        id: GeneCrossVenomScale
+        coefficients:
+          Heat: 0.45
+          Poison: 0.45
+  - type: GeneticDamageModifier
+    coefficient: 0.85
+
+- type: gene
+  id: GeneCrossAbyssSight
+  name: gene-cross-abyss-name
+  description: gene-cross-abyss-desc
+  quality: Good
+  instability: 18
+  weight: 0
+  sequenceLength: 7
+  branch: Vision
+  complex: true
+  parents:
+  - MobMoth
+  - MobGeneSpaceSpider
+  components:
+  - type: NightVision
+    enabled: true
+    relayOverlay: false
+
+- type: gene
+  id: GeneCrossPelagic
+  name: gene-cross-pelagic-name
+  description: gene-cross-pelagic-desc
+  quality: Good
+  instability: 26
+  weight: 0
+  sequenceLength: 7
+  branch: Adaptation
+  complex: true
+  parents:
+  - MobGeneSpaceCarp
+  - MobGeneShark
+  components:
+  - type: BreathingImmunity
+  - type: PressureImmunity
+
+- type: gene
+  id: GeneCrossBurrow
+  name: gene-cross-burrow-name
+  description: gene-cross-burrow-desc
+  quality: Good
+  instability: 14
+  weight: 0
+  sequenceLength: 7
+  branch: Physical
+  complex: true
+  parents:
+  - MobMouse
+  - MobDwarf
+  components:
+  - type: GeneticMovespeed
+    walkModifier: 1.15
+    sprintModifier: 1.2
+
+- type: gene
+  id: GeneCrossMycelium
+  name: gene-cross-mycelium-name
+  description: gene-cross-mycelium-desc
+  quality: Good
+  instability: 20
+  weight: 0
+  sequenceLength: 7
+  branch: Metabolism
+  complex: true
+  parents:
+  - MobSlimePerson
+  - MobDiona
+  components:
+  - type: GeneticRegen
+    healPerTick: 1.5
+    interval: 4s
+
+- type: gene
+  id: GeneCrossFlock
+  name: gene-cross-flock-name
+  description: gene-cross-flock-desc
+  quality: Good
+  instability: 16
+  weight: 0
+  sequenceLength: 7
+  branch: Neural
+  complex: true
+  parents:
+  - MobVox
+  - MobBee
+  components:
+  - type: Insulated
+    coefficient: 0.35

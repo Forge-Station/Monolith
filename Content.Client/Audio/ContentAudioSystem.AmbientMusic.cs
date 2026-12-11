@@ -116,6 +116,8 @@ public sealed partial class ContentAudioSystem
         if (!_timing.IsFirstTimePredicted) //otherwise this will tick like 5x faster on client. thanks prediction
             return;
 
+        WfUpdatePlanetMusic(); // WOLFGATE(Planets): planet soundscapes replace ordinary ambient music.
+
         if (_initialStationMusicBool)
         {
             _initialStationMusicTimer += frameTime;
@@ -210,6 +212,16 @@ public sealed partial class ContentAudioSystem
     }
 
 
+    /// Forge-Change-Start: ambient music prototypes may point at a collection with a different id
+    private SoundCollectionPrototype GetMusicCollection(AmbientMusicPrototype proto)
+    {
+        if (proto.Sound is SoundCollectionSpecifier { Collection: { } collection })
+            return _proto.Index(collection);
+
+        return _proto.Index<SoundCollectionPrototype>(proto.ID);
+    }
+    /// Forge-Change-End
+
     /// <summary>
     /// Helper function to replay ambient music after it's done.
     /// </summary>
@@ -221,7 +233,7 @@ public sealed partial class ContentAudioSystem
             _lastBiome = _proto.Index<SpaceBiomePrototype>(_defaultBiomeProto);
         }
 
-        SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
+        SoundCollectionPrototype soundcol = GetMusicCollection(_musicProto) /* Forge-Change */;
 
         string path = _random.Pick(soundcol.PickFiles).ToString(); //picks a random track. if someone really cared we could make it make sure it doesnt play the same track twice
 
@@ -311,7 +323,7 @@ public sealed partial class ContentAudioSystem
 
                 _currentlyPlaying = MusicType.Combat;
 
-                SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
+                SoundCollectionPrototype soundcol = GetMusicCollection(_musicProto) /* Forge-Change */;
                 string path = _random.Pick(soundcol.PickFiles).ToString();
                 PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _combatMusicFadeInTime, true);
                 return;
@@ -345,7 +357,7 @@ public sealed partial class ContentAudioSystem
                 _currentlyPlaying = MusicType.Grid;
 
                 _musicProto = _proto.Index<AmbientMusicPrototype>(music.AmbientMusicPrototype);
-                SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
+                SoundCollectionPrototype soundcol = GetMusicCollection(_musicProto) /* Forge-Change */;
                 string path = _random.Pick(soundcol.PickFiles).ToString();
                 PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _ambientMusicFadeInTime, false);
                 return;
@@ -395,7 +407,7 @@ public sealed partial class ContentAudioSystem
             _lastGrid = newGrid;
             _currentlyPlaying = MusicType.Biome;
 
-            SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
+            SoundCollectionPrototype soundcol = GetMusicCollection(_musicProto) /* Forge-Change */;
             string path = _random.Pick(soundcol.PickFiles).ToString();
             PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _ambientMusicFadeInTime, false);
             return;
@@ -419,6 +431,16 @@ public sealed partial class ContentAudioSystem
     /// <param name="fadein"> Seconds for the music to fade in. Put 0 for no fadein. </param>
     private void PlayMusicTrack(string path, float volume, float fadein, bool combatMode)
     {
+        // WOLFGATE(Planets) START: no ordinary ambient music on a planet, whether a biome, grid, timer or combat-exit request asked.
+        if (!combatMode && WfOnPlanet())
+        {
+            DisableAmbientMusic();
+            _isCombatMusicPlaying = false;
+            _replayAmbientMusicBool = false;
+            return;
+        }
+        // WOLFGATE END
+
         _isCombatMusicPlaying = combatMode;
         FadeOut(_ambientMusicStream);
 

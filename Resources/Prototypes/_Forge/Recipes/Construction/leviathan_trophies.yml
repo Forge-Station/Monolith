@@ -1,0 +1,44 @@
+- type: construction
+  id: TrophyForgeVoidDrake
+  graph: ForgeLeviathanTrophyDrake
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: drake
+  startNode: start
+  targetNode: trophy
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: construction
+  id: TrophyForgeVoidWorm
+  graph: ForgeLeviathanTrophyWorm
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: worm
+  startNode: start
+  targetNode: trophy
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition
+
+- type: construction
+  id: TrophyForgeVoidMedusa
+  graph: ForgeLeviathanTrophyMedusa
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: medusa
+  startNode: start
+  targetNode: trophy
+  category: construction-category-furniture
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true
+  conditions:
+  - !type:WallmountCondition

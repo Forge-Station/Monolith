@@ -17,5 +17,7 @@ public sealed partial class SatiationSpeedModifierComponent : Component
     /// keyed by the <see cref="SatiationTypePrototype">satiation types</see> they are thresholds for.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
-    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<float>> Satiations;
+    // Forge-Change-Start: initialize so client-side state handling never hits a null dictionary
+    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<float>> Satiations = new();
+    // Forge-Change-End
 }

@@ -1,0 +1,236 @@
+# Forge-Renegates: chat ranks picked in the loadout's chat rank tab, unlocked by playtime on the job (same idea as the PDV/TSF/Empire ladders).
+
+# Flunky
+- type: loadout
+  id: RenegateRankFlunkyRecruit
+  name: forge-renegate-rank-name-recruit
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-recruit
+
+- type: loadoutEffectGroup
+  id: RenegateRankFlunky10h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobFlunky
+      time: 36000 # 10hr
+
+- type: loadout
+  id: RenegateRankFlunkyRifleman
+  name: forge-renegate-rank-name-rifleman
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankFlunky10h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-rifleman
+
+- type: loadoutEffectGroup
+  id: RenegateRankFlunky30h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobFlunky
+      time: 108000 # 30hr
+
+- type: loadout
+  id: RenegateRankFlunkyVeteran
+  name: forge-renegate-rank-name-veteran
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankFlunky30h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-veteran
+
+- type: loadoutGroup
+  id: RenegateRanksFlunky
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - RenegateRankFlunkyRecruit
+  - RenegateRankFlunkyRifleman
+  - RenegateRankFlunkyVeteran
+  fallbacks:
+  - RenegateRankFlunkyRecruit
+
+
+# Quack
+- type: loadout
+  id: RenegateRankQuackOrderly
+  name: forge-renegate-rank-name-orderly
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-orderly
+
+- type: loadoutEffectGroup
+  id: RenegateRankQuack10h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobQuack
+      time: 36000 # 10hr
+
+- type: loadout
+  id: RenegateRankQuackFieldMedic
+  name: forge-renegate-rank-name-fieldmedic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankQuack10h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-fieldmedic
+
+- type: loadoutEffectGroup
+  id: RenegateRankQuack30h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobQuack
+      time: 108000 # 30hr
+
+- type: loadout
+  id: RenegateRankQuackSawbones
+  name: forge-renegate-rank-name-sawbones
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankQuack30h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-sawbones
+
+- type: loadoutGroup
+  id: RenegateRanksQuack
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - RenegateRankQuackOrderly
+  - RenegateRankQuackFieldMedic
+  - RenegateRankQuackSawbones
+  fallbacks:
+  - RenegateRankQuackOrderly
+
+
+# Foreman
+- type: loadout
+  id: RenegateRankForemanHand
+  name: forge-renegate-rank-name-hand
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-hand
+
+- type: loadoutEffectGroup
+  id: RenegateRankForeman10h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobForeman
+      time: 36000 # 10hr
+
+- type: loadout
+  id: RenegateRankForemanMechanic
+  name: forge-renegate-rank-name-mechanic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankForeman10h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-mechanic
+
+- type: loadoutEffectGroup
+  id: RenegateRankForeman30h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobForeman
+      time: 108000 # 30hr
+
+- type: loadout
+  id: RenegateRankForemanMaster
+  name: forge-renegate-rank-name-master
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankForeman30h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-master
+
+- type: loadoutGroup
+  id: RenegateRanksForeman
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - RenegateRankForemanHand
+  - RenegateRankForemanMechanic
+  - RenegateRankForemanMaster
+  fallbacks:
+  - RenegateRankForemanHand
+
+
+# Overseer
+- type: loadout
+  id: RenegateRankOverseerSergeant
+  name: forge-renegate-rank-name-sergeant
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-sergeant
+
+- type: loadoutEffectGroup
+  id: RenegateRankOverseer15h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobOverseer
+      time: 54000 # 15hr
+
+- type: loadout
+  id: RenegateRankOverseerLieutenant
+  name: forge-renegate-rank-name-lieutenant
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankOverseer15h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-lieutenant
+
+- type: loadoutEffectGroup
+  id: RenegateRankOverseer40h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobOverseer
+      time: 144000 # 40hr
+
+- type: loadout
+  id: RenegateRankOverseerCaptain
+  name: forge-renegate-rank-name-captain
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: RenegateRankOverseer40h
+  components:
+  - type: ChatRank
+    rank: forge-renegate-rank-captain
+
+- type: loadoutGroup
+  id: RenegateRanksOverseer
+  name: loadout-group-chatrank
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - RenegateRankOverseerSergeant
+  - RenegateRankOverseerLieutenant
+  - RenegateRankOverseerCaptain
+  fallbacks:
+  - RenegateRankOverseerSergeant

@@ -47,6 +47,7 @@
     whitelist:
       tags:
       - ShellKS23
+      - ShellShotgun23x75mmBuckshot # Forge: Mono 23x75mm
     capacity: 3
     proto: ShellKS23Base
   - type: ContainerContainer
@@ -76,6 +77,7 @@
     whitelist:
       tags:
       - ShellKS23
+      - ShellShotgun23x75mmBuckshot # Forge: Mono 23x75mm
     capacity: 3
     proto: ShellKS23Beanbag
   - type: ContainerContainer
@@ -125,11 +127,11 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineShotgunDrum
+        startingItem: Magazine12_gaugeBuckshot
         priority: 2
         whitelist:
           tags:
-          - MagazineShotgun
+          - Magazine12_gaugeBuckshot
         whitelistFailPopup: gun-magazine-whitelist-fail
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
@@ -191,11 +193,11 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineShotgunDrum
+        startingItem: Magazine12_gaugeBuckshot
         priority: 2
         whitelist:
           tags:
-          - MagazineShotgun
+          - Magazine12_gaugeBuckshot
         whitelistFailPopup: gun-magazine-whitelist-fail
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
@@ -228,10 +230,10 @@
       path: /Audio/_Forge/Weapons/Guns/Gunshots/shotgun_metal.ogg
   - type: BallisticAmmoProvider
     capacity: 10
-    proto: ForgeShellShotgunBuckshot
+    proto: ShellShotgun12_gaugeBuckshot
     whitelist:
       tags:
-      - ShellShotgun
+      - ShellShotgun12_gaugeBuckshot
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Shotguns/chimera.rsi
   - type: Clothing
@@ -243,7 +245,7 @@
 - type: entity
   name: NEK'o HP-12 Saigak (12 gauge)
   # Don't parent to BaseWeaponShotgun because it differs significantly
-  parent: [BaseItem, BaseGunWieldable]
+  parent: [BaseItem, BaseGunWieldable, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponShotgunSaigak
   description: The same Saiga known to many, but made from slightly different materials. Uses 12 gauge shotgun shells.
@@ -303,7 +305,7 @@
 
 - type: entity
   name: PaxChry Defensie-12 (12 gauge)
-  parent: [ ForgeBaseWeaponFrameShotgunWieldable ]
+  parent: [ForgeBaseWeaponFrameShotgunWieldable, BaseFactionGearRenegateT2]
   suffix: Ренегаты
   id: WeaponShotgunDefensie
   description: A simple hunting shotgun equipped with a non-removable drum magazine, which makes it slightly uncomfortable to handle. In your case, you will be hunting a larger target. It can only be loaded manually, so don't forget to bring a bandolier.
@@ -362,7 +364,7 @@
 
 #region Empire
 - type: entity
-  parent: [BaseWeaponCustomCell, BaseGunWieldable]
+  parent: [BaseWeaponCustomCell, BaseGunWieldable, BaseFactionGearImperialT3]
   id: WeaponEnergyShotgunKiller
   name: AE E-SG 'Killer'
   description: An energy weapon that fires shotgun-like spreads. Uses energy cartridge magazines.

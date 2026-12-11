@@ -1193,8 +1193,8 @@ public sealed class WolfmedLifeSystem : EntitySystem
     }
 
     /// <summary>
-    /// A pain shock on a body that has already bled out stops the heart instead. Off by default since M1a
-    /// (<see cref="WolfmedCVars.ArrestShockBlood"/> 0): pain is never a route to death.
+    /// A pain shock on a body that has already bled out stops the heart as well.
+    /// Forge-Change: enabled by default at <see cref="WolfmedCVars.ArrestShockBlood"/> = 0.5f (zero disables).
     /// </summary>
     private void OnPainShock(ref WolfmedPainShockEvent args)
     {

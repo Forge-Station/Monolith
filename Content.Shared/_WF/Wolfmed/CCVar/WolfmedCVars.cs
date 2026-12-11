@@ -167,11 +167,11 @@ public sealed class WolfmedCVars
         CVarDef.Create("wolfmed.arrest_oxygenation", 0.15f, CVar.SERVERONLY);
 
     /// <summary>
-    /// Blood volume fraction at or under which a pain shock stops the heart instead of stunning. Zero turns
-    /// that trigger off (M1a: pain is never a route to death).
+    /// Blood volume fraction at or under which a pain shock stops the heart in addition to stunning.
+    /// Forge-Change: restored to 0.5f by default; zero disables the trigger.
     /// </summary>
     public static readonly CVarDef<float> ArrestShockBlood =
-        CVarDef.Create("wolfmed.arrest_shock_blood", 0f, CVar.SERVERONLY);
+        CVarDef.Create("wolfmed.arrest_shock_blood", 0.5f, CVar.SERVERONLY); // Forge-Change
 
     /// <summary>
     /// Sepsis progress at or past which sepsis is a route on the analyzer and, with wolfmed.brain_sepsis_seconds or

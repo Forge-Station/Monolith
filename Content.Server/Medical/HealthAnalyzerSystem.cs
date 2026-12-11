@@ -7,6 +7,8 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item.ItemToggle;
@@ -40,6 +42,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
     {
@@ -148,10 +152,15 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     }
 
     /// <summary>
-    /// Turn off when placed into a storage item or moved between slots/hands
+    /// Keep scanning in hands and inventory slots, but turn off inside storage items.
     /// </summary>
     private void OnInsertedIntoContainer(Entity<HealthAnalyzerComponent> uid, ref EntGotInsertedIntoContainerMessage args)
     {
+        if (_hands.IsHolding(args.Container.Owner, uid.Owner, out _)
+            || _inventory.TryGetSlotContainer(args.Container.Owner, args.Container.ID, out var slot, out _)
+            && slot == args.Container)
+            return;
+
         if (uid.Comp.ScannedEntity is { } patient)
             StopAnalyzingEntity(uid, patient);
     }

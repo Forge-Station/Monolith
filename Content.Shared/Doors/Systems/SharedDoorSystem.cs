@@ -167,12 +167,6 @@ public abstract partial class SharedDoorSystem : EntitySystem
         else
             _activeDoors.Add(ent);
 
-        // Keep fixtures, occluder and sprite state in sync with replicated DoorComponent (e.g. after reconnect).
-        // Without this, Appearance can lag behind or mismatch, and Update can advance transitions on stale visuals.
-        // Denying/welded/emagging stay solid: the panel is still shut, so dropping the occluder lets you see through.
-        SetCollidable(ent, IsDoorSolid(door), door);
-        AppearanceSystem.SetData(ent, DoorVisuals.State, door.State);
-
         RaiseLocalEvent(ent, new DoorStateChangedEvent(door.State));
     }
 
@@ -219,6 +213,9 @@ public abstract partial class SharedDoorSystem : EntitySystem
         }
 
         door.State = state;
+        if (state == DoorState.Opening && door.Occludes)
+            _occluder.SetEnabled(uid, false);
+
         Dirty(uid, door);
         RaiseLocalEvent(uid, new DoorStateChangedEvent(state));
 
@@ -527,7 +524,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
     /// True while the panel still blocks movement, air and sight.
     /// Access-denied, welded and emag sparks do not open the door.
     /// </summary>
-    private static bool IsDoorSolid(DoorComponent door)
+    protected static bool IsDoorSolid(DoorComponent door)
     {
         return door.State switch
         {
@@ -805,6 +802,10 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
             if (Paused(ent))
                 continue;
+
+            // bump callbacks must not destroy contacts during prediction reset (Monolith-Station/space-wizards#5158).
+            if (door.State == DoorState.Opening)
+                SetCollidable(ent, false, door);
 
             if (door.NextStateChange.Value < time)
                 NextState(ent, time);

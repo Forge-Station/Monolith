@@ -90,10 +90,15 @@ public abstract partial class SharedItemMapperSystem : EntitySystem
     /// <returns>false if <c>msg.Container.Owner</c> is not a storage, true otherwise.</returns>
     private bool TryGetLayers(EntityUid uid, ItemMapperComponent itemMapper, out List<string> showLayers)
     {
-        var containedLayers = _container.GetAllContainers(uid)
-            .Where(c => itemMapper.ContainerWhitelist?.Contains(c.ID) ?? true)
-            .SelectMany(cont => cont.ContainedEntities)
-            .ToArray();
+        // Forge-Change-Start: RT 298 event ordering can run this before the container manager is added;
+        // the engine's empty AllContainersEnumerable throws, so treat a missing manager as no contents.
+        var containedLayers = TryComp<ContainerManagerComponent>(uid, out var containerManager)
+            ? _container.GetAllContainers(uid, containerManager)
+                .Where(c => itemMapper.ContainerWhitelist?.Contains(c.ID) ?? true)
+                .SelectMany(cont => cont.ContainedEntities)
+                .ToArray()
+            : Array.Empty<EntityUid>();
+        // Forge-Change-End
 
         var list = new List<string>();
         foreach (var mapLayerData in itemMapper.MapLayers.Values)

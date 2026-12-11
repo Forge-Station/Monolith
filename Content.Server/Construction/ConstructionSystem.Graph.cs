@@ -364,7 +364,7 @@ namespace Content.Server.Construction
             var newTransform = Transform(newUid);
             TransformSystem.AttachToGridOrMap(newUid, newTransform); // in case in hands or a container
             newTransform.LocalRotation = transform.LocalRotation;
-            newTransform.Anchored = transform.Anchored;
+            TransformSystem.TryAnchor((newUid, newTransform, null), transform.Anchored); // Forge-Change: RT 298 Anchored is read-only
 
             // Container transferring.
             if (containerManager != null)

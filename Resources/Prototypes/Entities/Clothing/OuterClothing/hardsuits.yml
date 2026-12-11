@@ -221,6 +221,10 @@
     onUse: false
     onActivate: false
   - type: MiningScanner
+  # Forge-Change-Start: let the wearer switch the built-in ore scanner off
+  - type: ToggleClothing
+    action: ActionForgeToggleSuitMiningScanner
+  # Forge-Change-End
   - type: WFWoundWard
     examine: wf-armor-spec-mining-examine
     hardens:
@@ -754,6 +758,10 @@
     onUse: false
     onActivate: false
   - type: MiningScanner
+  # Forge-Change-Start: let the wearer switch the built-in ore scanner off
+  - type: ToggleClothing
+    action: ActionForgeToggleSuitMiningScanner
+  # Forge-Change-End
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/luxury.rsi
   - type: Clothing

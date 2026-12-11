@@ -173,6 +173,10 @@
     onUse: false
     onActivate: false
   - type: MiningScanner
+  # Forge-Change-Start: let the wearer switch the built-in ore scanner off
+  - type: ToggleClothing
+    action: ActionForgeToggleSuitMiningScanner
+  # Forge-Change-End
   - type: Sprite
     sprite: _NF/Clothing/OuterClothing/Hardsuits/maxim_prototype.rsi
   - type: Clothing

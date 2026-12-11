@@ -1,6 +1,9 @@
 - type: construction
   id: TrophyForgeVoidDrake
   graph: ForgeLeviathanTrophyDrake
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: drake
   startNode: start
   targetNode: trophy
   category: construction-category-furniture
@@ -13,6 +16,9 @@
 - type: construction
   id: TrophyForgeVoidWorm
   graph: ForgeLeviathanTrophyWorm
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: worm
   startNode: start
   targetNode: trophy
   category: construction-category-furniture
@@ -25,6 +31,9 @@
 - type: construction
   id: TrophyForgeVoidMedusa
   graph: ForgeLeviathanTrophyMedusa
+  icon:
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: medusa
   startNode: start
   targetNode: trophy
   category: construction-category-furniture

@@ -10,7 +10,8 @@
     gender: Male
     appearance:
       hair: HumanHairBalding
-      hairColor: "#8A3B1C"
+      hairColor: # WOLFGATE(Drydock): hairColor is a list in this fork (Corvax-Wega hair extended)
+        - "#8A3B1C"
       facialHair: HumanFacialHairDwarf
       facialHairColor: "#8A3B1C"
       eyeColor: "#4A5D7A"

@@ -36,7 +36,6 @@
     - state: starfire
       shader: unshaded
   - type: Projectile
-    ignoreWeaponGrid: true
     damage:
       types:
         Heat: 160
@@ -100,7 +99,6 @@
       shader: unshaded
   - type: Projectile
     deleteOnCollide: true
-    ignoreWeaponGrid: true
     damage:
       types:
         Caustic: 55
@@ -282,7 +280,6 @@
       shader: unshaded
   - type: Projectile
     deleteOnCollide: true
-    ignoreWeaponGrid: true
     damage:
       types:
         Shock: 70

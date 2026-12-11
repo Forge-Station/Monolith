@@ -84,6 +84,11 @@ public sealed partial class NPCSteeringSystem
                 var doorStatus = HandleDoor(uid, component, doorEnt, door);
                 if (doorStatus != SteeringObstacleStatus.Failed)
                     return doorStatus;
+
+                // Forge-Change-Start: NPCs must not open or smash firelocks they cannot pry
+                if (HasComp<FirelockComponent>(doorEnt))
+                    return SteeringObstacleStatus.Failed;
+                // Forge-Change-End
             }
 
             // Try climbing obstacles. A door we could not open still falls through to smashing.
@@ -191,7 +196,9 @@ public sealed partial class NPCSteeringSystem
         // NextDoorAttempt stays set after the wait, so a second refusal can fall through to prying or smashing.
         var alreadyWaited = component.NextDoorAttempt != default;
 
-        if (door.State == DoorState.Closed && (component.Flags & PathFlags.Interact) != 0x0)
+        // Forge-Change-Start: firelocks are not opened by hand; only prying NPCs get through
+        if (door.State == DoorState.Closed && (component.Flags & PathFlags.Interact) != 0x0 && !HasComp<FirelockComponent>(doorEnt))
+        // Forge-Change-End
         {
             if (_doors.TryOpen(doorEnt, door, uid))
             {

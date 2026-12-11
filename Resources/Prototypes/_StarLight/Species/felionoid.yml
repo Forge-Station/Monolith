@@ -1,7 +1,7 @@
 - type: species
   id: Felionoid
   name: species-name-felionoid
-  roundStart: true
+  roundStart: false # Forge-Change: hidden from lobby species selection for now
   prototype: MobFelionoid
   sprites: MobFelionoidSprites
   markingLimits: MobFelionoidMarkingLimits

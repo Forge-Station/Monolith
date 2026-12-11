@@ -4,7 +4,7 @@
 - type: species
   id: Canine
   name: species-name-canine
-  roundStart: true
+  roundStart: false # WOLFGATE(Species): hidden from lobby species selection for now (Forge)
   prototype: MobCanine
   sprites: MobCanineSprites
   defaultSkinTone: "#985629"

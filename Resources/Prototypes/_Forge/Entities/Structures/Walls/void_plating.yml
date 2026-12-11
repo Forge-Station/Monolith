@@ -12,7 +12,6 @@
     color: "#6b5b8c"
   - type: Icon
     sprite: Structures/Walls/plastitanium.rsi
-    color: "#6b5b8c"
   - type: IconSmooth
     key: walls
     base: plastitanium
@@ -69,13 +68,12 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/plastitanium_diagonal.rsi
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
     state: state0
     color: "#6b5b8c"
   - type: Icon
-    sprite: Structures/Walls/plastitanium_diagonal.rsi
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
     state: state0
-    color: "#6b5b8c"
   - type: IconSmooth
     mode: Diagonal
     key: walls
@@ -136,12 +134,12 @@
     color: "#88a0ff"
   - type: Icon
     sprite: Structures/Walls/plastitanium.rsi
-    color: "#88a0ff"
   - type: EmpAbsorbingWall
     absorbFraction: 0.35
     absorbDamage:
-      Shock: 40
-      Structural: 80
+      types:
+        Shock: 40
+        Structural: 80
   - type: StaticPrice
     price: 280
   - type: Tag
@@ -158,18 +156,18 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/plastitanium_diagonal.rsi
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
     state: state0
     color: "#88a0ff"
   - type: Icon
-    sprite: Structures/Walls/plastitanium_diagonal.rsi
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
     state: state0
-    color: "#88a0ff"
   - type: EmpAbsorbingWall
     absorbFraction: 0.35
     absorbDamage:
-      Shock: 40
-      Structural: 80
+      types:
+        Shock: 40
+        Structural: 80
   - type: StaticPrice
     price: 280
   - type: Tag

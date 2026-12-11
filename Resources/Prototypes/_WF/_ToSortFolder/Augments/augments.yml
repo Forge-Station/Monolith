@@ -410,7 +410,7 @@
   id: WFAugmentOpticalCamo
   name: wf-augment-optical-camo
   description: wf-augment-optical-camo-desc
-  icon: { sprite: _Goobstation/Objects/Specific/Robotics/mod_modules.rsi, state: cloak_traitor }
+  icon: { sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon } # WOLFGATE(Augments): mod_modules.rsi is not in this repo
   slot: Chest
   kind: Upgrade
   autosurgeon: WFAutosurgeonOpticalCamo

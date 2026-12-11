@@ -59,6 +59,13 @@
   name: stealth hardsuit
   description: A hardsuit with stealth plating for covert operations. The field can be switched on and off from the helmet, which it needs to work, and it fades while you're moving. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: sabotage suit gets a spall liner like other combat suits
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+  # Forge-Change-End
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi
   - type: Item

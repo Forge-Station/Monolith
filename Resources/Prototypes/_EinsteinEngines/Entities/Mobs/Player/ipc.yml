@@ -22,7 +22,7 @@
   # is not declared: BloodstreamSystem's EnsureSolution EnsureComp's it. No circulatoryStream:
   # IpcBodyPartProfile stays on the primary Organic stream, exactly as Onyx's does (P5-D3).
   # bloodlossThreshold: 0.5
-    chemicalMaxVolume: 30 (U16) because an IPC has no metabolizer - OrganIPCPump's Metabolizer block is
+  # chemicalMaxVolume: 30 (U16) because an IPC has no metabolizer - OrganIPCPump's Metabolizer block is
   # commented out (_EinsteinEngines/Body/Organs/ipc.yml) - so a 250u chemical solution would be a trap.
   # InjectableSolution is deliberately NOT added; Onyx gets it by parenting MobBloodstream
   # (Entities/Mobs/base.yml), Wolfgate does not, and nothing can metabolise what is injected.

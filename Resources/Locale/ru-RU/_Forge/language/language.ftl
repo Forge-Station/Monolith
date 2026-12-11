@@ -252,3 +252,7 @@ language-NewKinPidgin-name = Ка'ракк
 language-NewKinPidgin-description =
     Упрощённый и искажённый диалект, собранный низшими кастами воксов.
     Для непосвящённых звучит как хаотичный визг, но сами воксы различают в нём смысл.
+
+language-Nehina-name = Нехина
+language-Nehina-description = Язык ферокси, хорошо приспособленный для речи под водой океанических планет.
+chat-language-Nehina-name = Нехина

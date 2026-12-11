@@ -283,9 +283,10 @@
   components:
   - type: Sprite
     sprite: _WF/Augments/halo_orb.rsi
-    state: orb
     drawdepth: Effects
-    shader: unshaded
+    layers: # WOLFGATE(Augments): Sprite has no top-level shader field
+    - state: orb
+      shader: unshaded
     noRot: true
   - type: PointLight
     color: "#ffa733"
@@ -334,10 +335,11 @@
   components:
   - type: Sprite
     sprite: _WF/Augments/halo_shield.rsi
-    state: shield
     drawdepth: Effects
-    shader: unshaded
     noRot: true
+    layers: # WOLFGATE(Augments): Sprite has no top-level shader field
+    - state: shield
+      shader: unshaded
   - type: PointLight
     color: "#ffd84a"
     radius: 2
@@ -352,11 +354,12 @@
   components:
   - type: Sprite
     sprite: Effects/explosion.rsi
-    state: explosionfast
     scale: 0.8, 0.8 # the blast's reach
     drawdepth: Effects
     noRot: true
-    shader: unshaded
+    layers: # WOLFGATE(Augments): Sprite has no top-level shader field
+    - state: explosionfast
+      shader: unshaded
   - type: TimedDespawn
     lifetime: 0.48
   - type: PointLight
@@ -417,12 +420,13 @@
   components:
   - type: Sprite
     sprite: Effects/chempuff.rsi
-    state: chempuff
     drawdepth: Effects
-    shader: unshaded
     noRot: true
     scale: 2, 2
     color: "#a8f4ffcc"
+    layers: # WOLFGATE(Augments): Sprite has no top-level shader field
+    - state: chempuff
+      shader: unshaded
   - type: PointLight
     color: "#7fe6ff"
     radius: 1.5
@@ -591,7 +595,7 @@
   components:
   - type: InstantAction
     useDelay: 1
-    icon: { sprite: _Goobstation/Objects/Specific/Robotics/mod_modules.rsi, state: cloak_traitor }
+    icon: { sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon } # WOLFGATE(Augments): mod_modules.rsi is not in this repo
     itemIconStyle: NoItem
     event: !type:WFToggleOpticalCamoEvent
 

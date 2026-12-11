@@ -7,3 +7,13 @@
     sprite: _WF/Asf/Clothing/Back/backpack.rsi
   - type: Clothing
     sprite: _WF/Asf/Clothing/Back/backpack.rsi
+
+# WOLFGATE(Asf): satchel was referenced by the ASF loadout and vendor but never defined
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: WFAsfClothingBackpackSatchel
+  components:
+  - type: Sprite
+    sprite: _WF/Asf/Clothing/Back/satchel.rsi
+  - type: Clothing
+    sprite: _WF/Asf/Clothing/Back/satchel.rsi

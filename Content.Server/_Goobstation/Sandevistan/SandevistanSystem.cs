@@ -2,6 +2,7 @@ using Content.Shared._Goobstation.Sandevistan;
 using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared.Abilities;
 using Content.Shared.Actions;
+using Content.Shared.Damage.Systems; // Forge-Change
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Popups;
@@ -19,6 +20,7 @@ public sealed class SandevistanSystem : EntitySystem
     [Dependency] private readonly MovementSpeedModifierSystem _speed = default!;
     [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly IGameTiming _timing = default!;
+    [Dependency] private readonly StaminaSystem _stamina = default!; // Forge-Change
 
     public override void Initialize()
     {
@@ -55,6 +57,7 @@ public sealed class SandevistanSystem : EntitySystem
                 && _timing.CurTime >= comp.DisableAt)
             {
                 Disable(uid, comp);
+                _stamina.TakeStaminaDamage(uid, comp.StaminaCost, visual: false); // Forge-Change
                 continue;
             }
 
@@ -83,6 +86,7 @@ public sealed class SandevistanSystem : EntitySystem
             _audio.Stop(ent.Comp.RunningSound);
             _audio.PlayEntity(ent.Comp.EndSound, ent, ent);
             Disable(ent, ent.Comp);
+            _stamina.TakeStaminaDamage(ent, ent.Comp.StaminaCost, visual: false); // Forge-Change
             return;
         }
 

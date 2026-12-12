@@ -76,7 +76,6 @@
     consoleType: Security
     # companyName: TSF # Forge-change
     vessels:
-    - Welder
     - Hoplite
     - Shiv
     - Syringe
@@ -263,8 +262,6 @@
     - Mercury
     - Sentinel
     - Dagger
-    - Calypso
-    - Razorback
 
 # end T1
 
@@ -1157,7 +1154,6 @@
     consoleType: USSP
     # companyName: USSP # Forge-change
     vessels:
-    - Svinya
     - Gruznyk
     - Natisk
     - Strayk
@@ -1187,31 +1183,6 @@
     # companyName: USSP # Forge-change
     vessels:
     - Remontnik
-  - type: StaticPrice
-    vendPrice: 20000
-
-- type: entity
-  parent: BaseShipLPCRenewable
-  id: ShipVoucherAkula
-  name: USSP Akula LPC [T1]
-  description: A small card that contains the data for the procurement of a Akula-class patrol vessel.
-  components:
-  - type: Sprite
-    sprite: _Mono/Objects/Misc/lpcnew.rsi
-    layers:
-    - state: icon
-    - state: screen
-      color: "#b40505"
-    - state: screen5
-      color: "#b40505"
-      shader: unshaded
-  - type: ShipyardVoucher
-    destroyOnEmpty: false
-    cooldown: 3600 # one hour
-    consoleType: USSP
-    # companyName: USSP # Forge-change
-    vessels:
-    - Akula
   - type: StaticPrice
     vendPrice: 20000
 

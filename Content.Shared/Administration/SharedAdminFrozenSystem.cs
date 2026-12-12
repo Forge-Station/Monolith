@@ -26,7 +26,7 @@ public abstract partial class SharedAdminFrozenSystem : EntitySystem
         SubscribeLocalEvent<AdminFrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(OnFrozenShutdown); // Forge-Change: RT 297 ComponentShutdown is a by-ref struct
         SubscribeLocalEvent<AdminFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<AdminFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, AttackAttemptEvent>(OnAttempt);
@@ -80,6 +80,13 @@ public abstract partial class SharedAdminFrozenSystem : EntitySystem
     {
         _blocker.UpdateCanMove(uid);
     }
+
+    /// Forge-Change-Start: RT 297 ComponentShutdown is a by-ref struct, no longer EntityEventArgs
+    private void OnFrozenShutdown(Entity<AdminFrozenComponent> ent, ref ComponentShutdown args)
+    {
+        _blocker.UpdateCanMove(ent);
+    }
+    /// Forge-Change-End
 
     private void OnEmoteAttempt(EntityUid uid, AdminFrozenComponent component, EmoteAttemptEvent args)
     {

@@ -1,8 +1,8 @@
 - type: vessel
   id: pioner3
   parent: BaseVessel
-  name: МР пионер
-  description: Мелкий щатл собраный по чертежам прошлой эпохи, зарекомендовал себя как легендарная рабочая лошадка.
+  name: МР Пионер
+  description: Мелкий шатл собраный по чертежам прошлой эпохи, зарекомендовал себя как легендарная рабочая лошадка.
   price: 17250
   category: Small
   group: Shipyard
@@ -13,7 +13,7 @@
 
 - type: gameMap
   id: pioner3
-  mapName: 'МР пионер'
+  mapName: 'МР Пионер'
   mapPath: /SharedMaps/_Forge/Shuttles/Civilian/pioner3.yml
   minPlayers: 0
   stations:
@@ -21,7 +21,7 @@
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'пионер CIV{1}'
+          mapNameTemplate: 'Пионер CIV{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

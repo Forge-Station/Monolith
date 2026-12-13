@@ -818,9 +818,9 @@ public sealed class WolfmedBreathingClockTest : GameTest
         });
     }
 
-    /// <summary>P14: a pain shock at 45% blood stuns and floors the patient and never stops the heart.</summary>
+    /// <summary>Forge-Change: a pain shock at 45% blood stops the heart ("shock"), while 60% blood only stuns.</summary>
     [Test]
-    public async Task PainShockNoArrestTest()
+    public async Task PainShockArrestAtLowBloodTest() // Forge-Change
     {
         await OverrideCVar(Side.Server, WolfmedCVars.PainScale, 1f); // playtest 5: Blunt 60 + 40 reaches the shock line at Onyx's figures
 
@@ -830,8 +830,9 @@ public sealed class WolfmedBreathingClockTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(WolfmedCVars.ArrestShockBlood.DefaultValue, Is.EqualTo(0f),
-                "the pain-shock arrest is back on by default.");
+            // Forge-Change-Start
+            Assert.That(WolfmedCVars.ArrestShockBlood.DefaultValue, Is.EqualTo(0.5f),
+                "the pain-shock arrest default changed.");
 
             s.SetAir(map.MapUid, true);
             var body = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
@@ -847,12 +848,25 @@ public sealed class WolfmedBreathingClockTest : GameTest
                 "the fixture fainted, so the shock's stun cannot be checked.");
             s.Advance(body, 5);
 
+            var safeBody = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+            s.SetBlood(safeBody, 0.60f);
+            Assert.That(routing.TryApplyPartDamage(safeBody, s.Part(safeBody, BodyPartType.Torso), WolfmedScenario.Spec("Blunt", 60)));
+            Assert.That(routing.TryApplyPartDamage(safeBody, s.Part(safeBody, BodyPartType.Arm, BodyPartSymmetry.Left), WolfmedScenario.Spec("Blunt", 40)));
+            Assert.That(SEntMan.GetComponent<WolfmedConsciousnessComponent>(safeBody).Cause, Is.Not.EqualTo(WolfmedCause.PainFaint),
+                "the safe fixture fainted, so the shock's stun cannot be checked.");
+            s.Advance(safeBody, 5);
+
             Assert.Multiple(() =>
             {
-                Assert.That(SEntMan.HasComponent<StunnedComponent>(body), Is.True, "no pain shock fired.");
-                Assert.That(SEntMan.HasComponent<WolfmedCardiacArrestComponent>(body), Is.False,
-                    "a pain shock at 45% blood stopped the heart.");
+                Assert.That(SEntMan.HasComponent<StunnedComponent>(body), Is.True, "no pain shock fired at 45% blood.");
+                Assert.That(SEntMan.TryGetComponent<WolfmedCardiacArrestComponent>(body, out var arrest), Is.True,
+                    "a pain shock at 45% blood did not stop the heart.");
+                Assert.That(arrest?.Cause, Is.EqualTo("shock"));
+                Assert.That(SEntMan.HasComponent<StunnedComponent>(safeBody), Is.True, "no pain shock fired at 60% blood.");
+                Assert.That(SEntMan.HasComponent<WolfmedCardiacArrestComponent>(safeBody), Is.False,
+                    "a pain shock at 60% blood stopped the heart.");
             });
+            // Forge-Change-End
         });
     }
 

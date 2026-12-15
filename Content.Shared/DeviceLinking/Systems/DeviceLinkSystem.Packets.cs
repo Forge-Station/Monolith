@@ -96,8 +96,10 @@ public sealed partial class DeviceLinkSystem
 
         SetInvokeCounter(sink!, invokeCounter + 1);
 
-        //Just skip using device networking if the source or the sink doesn't support it
-        if (!_deviceNetworkQuery.HasComp(source) || !_deviceNetworkQuery.TryComp(sink, out var sinkNetwork))
+        // Linked ports are only valid within DeviceLinkSource range; deliver locally when in range so
+        // devices on other device nets (e.g. AtmosDevices air alarms) do not rely on wireless routing.
+        if (!_deviceNetworkQuery.HasComp(source) || !_deviceNetworkQuery.TryComp(sink, out var sinkNetwork)
+            || InRange(source.Owner, sink.Owner, source.Comp.Range))
         {
             var eventArgs = new SignalReceivedEvent(sinkPort, source);
             RaiseLocalEvent(sink, ref eventArgs);
@@ -143,10 +145,10 @@ public sealed partial class DeviceLinkSystem
 
         SetInvokeCounter(sink!, invokeCounter + 1);
 
-        //Just skip using device networking if the source or the sink doesn't support it
-        if (!_deviceNetworkQuery.HasComp(source) || !_deviceNetworkQuery.TryComp(sink, out var sinkNetwork))
+        if (!_deviceNetworkQuery.HasComp(source) || !_deviceNetworkQuery.TryComp(sink, out var sinkNetwork)
+            || InRange(source.Owner, sink.Owner, source.Comp.Range))
         {
-            var eventArgs = new SignalReceivedEvent(sinkPort, source);
+            var eventArgs = new SignalReceivedEvent<T>(sinkPort, data, source.Owner);
             RaiseLocalEvent(sink, ref eventArgs);
             return;
         }

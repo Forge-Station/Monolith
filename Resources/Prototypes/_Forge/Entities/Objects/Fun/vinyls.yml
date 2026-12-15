@@ -1358,3 +1358,19 @@
       path: /Audio/_Goobstation/RadioStation/music/A-Guy/Tomfoolery-Required.ogg
 
 
+#region RU-BI
+
+- type: entity
+  name: "vinyl disk: Ру-Би - Даст"
+  description: A dark vinyl record with a ruby label and golden dust speckles.
+  id: VinylDiskRuBiDust
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Fun/rubi_dust.rsi
+    state: icon
+  - type: Vinyl
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/Ru-Bi/dust.ogg
+
+#endregion

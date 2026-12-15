@@ -45,7 +45,9 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         var otherName = ToPrettyString(target);
         // Get damage required for destructible before base applies damage
-        var damageRequired = FixedPoint2.Zero;
+        /// Forge-Change-Start: non-damageable hard targets (indestructible walls/windows) must stop penetrating rounds instead of costing 0
+        var damageRequired = FixedPoint2.MaxValue;
+        /// Forge-Change-End
         if (TryComp<DamageableComponent>(target, out var damageableComponent))
         {
             damageRequired = _destructibleSystem.DestroyedAt(target);

@@ -29,6 +29,7 @@ rcd-component-must-build-on-subfloor-message = You can only build that on expose
 rcd-component-cannot-build-on-subfloor-message = You can't build that on exposed subfloor!
 rcd-component-cannot-build-on-occupied-tile-message = You can't build here, the space is already occupied!
 rcd-component-cannot-build-identical-tile = That tile already exists there!
+rcd-component-cannot-build-identical-entity = That entity already exists here!
 
 
 ### Category names
@@ -38,8 +39,12 @@ rcd-component-latticetiles = Lattice tiles
 rcd-component-platingtiles = Plating tiles
 rcd-component-windows-and-grilles = Windows and grilles
 rcd-component-airlocks = Airlocks
+rcd-component-windoor = Windoor
 rcd-component-electrical = Electrical
 rcd-component-lighting = Lighting
+rcd-component-diagonal-windows = Diagonal Windows
+rcd-component-whole-windows = Whole Windows
+rcd-component-directional-windows = Directional Windows
 # Forge-Change: RPD radial categories (Goob-Station/Goob-Station#1203)
 rcd-component-piping = Piping
 rcd-component-pumpsvalves = Pumps and valves

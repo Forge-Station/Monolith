@@ -43,6 +43,81 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.armor.suit_emp_seconds", 12f, CVar.SERVER | CVar.REPLICATED);
     #endregion
 
+    #region Auction
+    /// <summary>
+    ///     Whether players can list and buy lots on the sector auction terminals.
+    /// </summary>
+    public static readonly CVarDef<bool> AuctionEnabled =
+        CVarDef.Create("forge.auction.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the asking price the seller pays up front to list a lot. Not refunded.
+    /// </summary>
+    public static readonly CVarDef<float> AuctionListingFee =
+        CVarDef.Create("forge.auction.listing_fee", 0.02f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Smallest listing fee in spesos, whatever the price.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionMinListingFee =
+        CVarDef.Create("forge.auction.min_listing_fee", 50, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the price the auction keeps when a lot sells; the seller gets the rest.
+    /// </summary>
+    public static readonly CVarDef<float> AuctionCommission =
+        CVarDef.Create("forge.auction.commission", 0.05f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Highest asking price of one lot.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionMaxPrice =
+        CVarDef.Create("forge.auction.max_price", 5_000_000, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Most objects (each stack or crate counts as one) in a single lot.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionMaxItemsPerLot =
+        CVarDef.Create("forge.auction.max_items_per_lot", 20, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Lot slots every player has for free: lots on sale or waiting to be taken back each take one.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionBaseSlots =
+        CVarDef.Create("forge.auction.base_slots", 3, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Most lot slots a player can have, bought ones included.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionMaxSlots =
+        CVarDef.Create("forge.auction.max_slots", 10, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Price of the first extra slot; the n-th bought slot costs n times this. Slots last the round.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionSlotPrice =
+        CVarDef.Create("forge.auction.slot_price", 15_000, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Smallest raise over the top bid, as a share of it (at least 1 speso).
+    /// </summary>
+    public static readonly CVarDef<float> AuctionMinBidStep =
+        CVarDef.Create("forge.auction.min_bid_step", 0.05f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     A bid this many seconds or less before the end pushes the end back to this many seconds from now,
+    ///     so nobody wins by bidding in the last instant. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<int> AuctionAntiSnipeSeconds =
+        CVarDef.Create("forge.auction.anti_snipe_seconds", 120, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Durations in minutes a seller can pick for a lot, comma separated.
+    /// </summary>
+    public static readonly CVarDef<string> AuctionDurations =
+        CVarDef.Create("forge.auction.durations", "15,30,60,120", CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Wolfmed fixes
     /// <summary>
     ///     Whether the marrow's blood loss grows with the dose: wolfmed.rad_marrow_rate times dose over

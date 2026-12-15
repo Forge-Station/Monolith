@@ -338,6 +338,7 @@
     - CircuitFloorsStatic
     - NFScienceBoardsStatic # Frontier
     - NFServiceBoardsStatic # Frontier
+    - ForgeAuctionBoardsStatic # Forge-Change: auction terminal board
     - NFSalvageBoardsStatic # Frontier
     dynamicPacks:
     - MonoEconomyLatheBoards # Mono

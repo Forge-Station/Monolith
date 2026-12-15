@@ -1,0 +1,17 @@
+- type: entity
+  parent: NFBasePDACartridge
+  id: AuctionCartridge
+  name: auction cartridge
+  description: Browse the sector auction, bid, buy out and manage your lots from anywhere.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-y
+  - type: UIFragment
+    ui: !type:AuctionCartridgeUi
+  - type: Cartridge
+    programName: forge-auction-program-name
+    icon:
+      sprite: Objects/Economy/cash.rsi
+      state: cash_1000
+  - type: AuctionCartridge

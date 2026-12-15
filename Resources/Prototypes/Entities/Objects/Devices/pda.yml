@@ -84,6 +84,7 @@
       - BountyContractsCartridge # Frontier
       - AstroNavCartridge # Frontier
       - CompanyManagementCartridge # Forge
+      - AuctionCartridge # Forge-Change: sector auction
       - NanoChatCartridge # DeltaV
     cartridgeSlot:
       priority: -1

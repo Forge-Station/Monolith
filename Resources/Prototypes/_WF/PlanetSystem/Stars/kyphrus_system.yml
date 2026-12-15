@@ -1,0 +1,53 @@
+# Kyphrus, the sector's collapsed sun, and the six worlds inside Monolith's drone belt (36 km).
+# Distances are metres, twice the old orbits. The two outer worlds share an orbit and sit on opposite sides of the star.
+
+- type: starType
+  id: StarKyphrus
+  name: Kyphrus
+  shader: WFBlackHole
+  solarMass: 2
+  color: "#ffb060"
+
+- type: starSystem
+  id: SystemKyphrus
+  star: StarKyphrus
+  planets:
+  - planet: PlanetFervidus
+    distance: 12400 # 12.4 km
+    angle: 0.2
+  - planet: PlanetMerak
+    distance: 18800 # 18.8 km
+    angle: 1.5
+  - planet: PlanetAsclepiu
+    distance: 23000 # 23 km
+    angle: 2.7
+  - planet: PlanetAerumna
+    distance: 28000 # 28 km
+    angle: 3.9
+  - planet: PlanetThrascias
+    distance: 29000 # 29 km
+    angle: 5.1
+  - planet: WFPlanetCarcinoma
+    distance: 29000 # 29 km, opposite Thrascias
+    angle: 1.9584
+
+# The star-system spawner looks these up by id. The registry names them and pins them to the sector map.
+- type: entity
+  id: StarEntity
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+
+- type: entity
+  id: PlanetEntity
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+
+- type: entity
+  id: StarSystemKyphrus
+  parent: BaseGameRule
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StarSystemRule
+    system: SystemKyphrus

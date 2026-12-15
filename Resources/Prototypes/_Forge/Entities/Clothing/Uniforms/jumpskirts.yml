@@ -1,6 +1,6 @@
 # region Renegates
 - type: entity
-  parent: [UnsensoredClothingUniformBase]
+  parent: [UnsensoredClothingUniformBase, BaseFactionGearRenegateT1]
   suffix: Ренегаты
   id: ClothingUniformJumpskirtRenegates
   name: renegates jumpskirt

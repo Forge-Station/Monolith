@@ -129,6 +129,9 @@ public sealed partial class NcContractCard
             if (c.ExecutionKind == ContractExecutionKind.DroneHuntObjective)
                 return Loc.GetString("nc-store-contract-drone-hunt-turn-in-header");
 
+            if (c.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+                return Loc.GetString("nc-store-contract-turn-in-header");
+
             return c.HuntCompletionMode switch
             {
                 NcHuntCompletionMode.BodyTurnIn => Loc.GetString("nc-store-contract-hunt-body-turn-in-header"),
@@ -156,6 +159,9 @@ public sealed partial class NcContractCard
                     "nc-store-contract-drone-hunt-turn-in-note",
                     ("item", ResolveProtoName(c.TurnInItem)));
             }
+
+            if (c.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+                return string.Empty;
 
             return c.HuntCompletionMode switch
             {

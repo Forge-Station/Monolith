@@ -17,7 +17,8 @@ public sealed partial class NcContractSystem : EntitySystem
         if (!_objectiveRuntime.ByTarget.TryGetValue(args.Target, out var key))
             return;
 
-        if (!TryGetObjectiveContract(key, out _, out var contract) || !contract.IsHuntObjective)
+        if (!TryGetObjectiveContract(key, out _, out var contract) ||
+            !(contract.IsHuntObjective || contract.IsLeviathanHuntObjective))
             return;
 
         if (!_objectiveRuntime.ByContract.TryGetValue(key, out var state))

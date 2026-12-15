@@ -1,0 +1,19 @@
+# Anvilhold Drydock: a shipyard buys hull stock, parts and reactor fuel.
+- type: entity
+  parent: BaseCargoChute
+  id: WFCargoChuteAnvilhold
+  name: Anvilhold drydock turn-in chute
+  description: A machine with piping systems that lead into the drydock's stores, accepting export goods for trade deeds.
+  components:
+  - type: Dispenser
+    defaultItem: PaperWrittenDispenserInstructions
+    inventory:
+      TradeGoodSupplies: SpaceCash3000
+      TradeGoodChemicalSupplies: SpaceCash3500
+      TradeGoodMetals: SpaceCash5500
+      TradeGoodScrap: SpaceCash4500
+      TradeGoodComponents: SpaceCash6000
+      TradeGoodEquipment: SpaceCash3500
+      TradeGoodShipComponents: SpaceCash8000
+      TradeGoodFissionFuel: SpaceCash20000
+      TradeGoodFusionFuel: SpaceCash12000

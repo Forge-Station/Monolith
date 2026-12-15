@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "b.y. mersen for Monolith Forge",
+  "size": { "x": 32, "y": 32 },
+  "states": [
+    { "name": "rack" },
+    { "name": "glass-1" },
+    { "name": "glass-2" },
+    { "name": "glass-3" },
+    { "name": "glass-4" },
+    { "name": "glass-5" },
+    { "name": "glass-6" },
+    { "name": "glass-7" },
+    { "name": "glass-8" },
+    { "name": "liquid-1" },
+    { "name": "liquid-2" },
+    { "name": "liquid-3" },
+    { "name": "liquid-4" },
+    { "name": "liquid-5" },
+    { "name": "liquid-6" },
+    { "name": "liquid-7" },
+    { "name": "liquid-8" }
+  ]
+}

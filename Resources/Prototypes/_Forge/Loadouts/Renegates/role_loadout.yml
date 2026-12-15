@@ -25,6 +25,7 @@
   - RenegateFirearm
   - RenegateMag
   - FactionArmorPlates
+  - RenegateRanksFlunky # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Quack
@@ -54,6 +55,7 @@
   - RenegateFirearm
   - RenegateMag
   - FactionArmorPlates
+  - RenegateRanksQuack # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Foreman
@@ -83,6 +85,7 @@
   - RenegateFirearm
   - RenegateMag
   - FactionArmorPlates
+  - RenegateRanksForeman # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Overseer
@@ -112,6 +115,7 @@
   - RenegateFirearm
   - RenegateMag
   - FactionArmorPlates
+  - RenegateRanksOverseer # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Draftsman

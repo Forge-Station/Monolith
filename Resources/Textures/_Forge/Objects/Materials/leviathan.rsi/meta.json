@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Generated for Corvax Forge leviathan rewards (placeholder art).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "starfire_gland"
+    },
+    {
+      "name": "warp_core"
+    },
+    {
+      "name": "ion_organ"
+    },
+    {
+      "name": "void_hide"
+    },
+    {
+      "name": "void_plating"
+    },
+    {
+      "name": "void_plating_2"
+    },
+    {
+      "name": "void_plating_3"
+    }
+  ]
+}

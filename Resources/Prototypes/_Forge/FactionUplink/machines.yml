@@ -1,0 +1,107 @@
+- type: entity
+  parent: [StorePresetImperialUplink, VendingMachine]
+  id: VendingMachineImperialUplink
+  name: imperial requisition station
+  description: A requisition station of the Sacred Vermillion Empire. Trades hardsuits, arms and supplies for marks earned by handing in contraband.
+  components:
+  - type: VendingMachine
+    cashSlot: Null
+    offState: tti
+    brokenState: broken
+    normalState: normal-unshaded
+    ejectState: eject-unshaded
+    denyState: deny-unshaded
+  - type: Advertise
+    pack: FactionUplinkAds
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/VendingMachines/tti_vendor.rsi
+    noRot: true
+    layers:
+    - state: tti
+      map: [ "enum.VendingMachineVisualLayers.Base" ]
+    - state: normal-unshaded
+      map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.3
+    color: "#ab7a52"
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: Store
+    categories:
+    - UplinkFactionSuits
+    - UplinkFactionWeapons
+    - UplinkFactionAmmo
+    - UplinkFactionUtility
+    - UplinkFactionExplosives
+    - UplinkFactionMedical
+    balance:
+      ImperialMark: 0
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - Imperial
+    popupMessage: company-faction-uplink-access-denied
+  - type: Tag
+    tags:
+    - FactionStaticUplinkImperial
+
+- type: entity
+  parent: [StorePresetRenegadeUplink, VendingMachine]
+  id: VendingMachineRenegadeUplink
+  name: renegade requisition station
+  description: A requisition station of the Renegade colonies. Trades hardsuits, arms and supplies for scrip earned by handing in contraband.
+  components:
+  - type: VendingMachine
+    cashSlot: Null
+    offState: tti
+    brokenState: broken
+    normalState: normal-unshaded
+    ejectState: eject-unshaded
+    denyState: deny-unshaded
+  - type: Advertise
+    pack: FactionUplinkAds
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/VendingMachines/tti_vendor.rsi
+    noRot: true
+    layers:
+    - state: tti
+      map: [ "enum.VendingMachineVisualLayers.Base" ]
+    - state: normal-unshaded
+      map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.3
+    color: "#6B2D2D"
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: Store
+    categories:
+    - UplinkFactionSuits
+    - UplinkFactionWeapons
+    - UplinkFactionAmmo
+    - UplinkFactionUtility
+    - UplinkFactionExplosives
+    - UplinkFactionMedical
+    balance:
+      RenegadeScrip: 0
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - Renegates
+    popupMessage: company-faction-uplink-access-denied
+  - type: Tag
+    tags:
+    - FactionStaticUplinkRenegade

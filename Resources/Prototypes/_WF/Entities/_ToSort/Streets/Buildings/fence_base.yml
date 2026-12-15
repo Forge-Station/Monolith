@@ -1,0 +1,60 @@
+# CMFence / RMCFenceBroken: spawnable bases for Streets hybrisa fences and PlanetComms maps.
+# Sprites reuse the already-ported hybrisa fence RSI (RMC fences.rsi was not shipped).
+
+- type: entity
+  parent: BaseFenceMetal
+  id: CMFence
+  name: fence
+  description: A metal fence.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WF/Streets/Structures/hybrisa_fences.rsi
+    state: fence0
+  - type: InteractionOutline
+  - type: Clickable
+  - type: IconSmooth
+    key: fences
+    base: fence
+    mode: CardinalFlags
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Items/wirecutter.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          RMCFenceBroken:
+            min: 1
+            max: 1
+        offset: 0
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseStructure
+  id: RMCFenceBroken
+  name: broken fence
+  description: A broken metal fence.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WF/Streets/Structures/hybrisa_fences.rsi
+    state: brokenfence0
+  - type: Clickable
+  - type: InteractionOutline
+  - type: IconSmooth
+    key: fences
+    base: brokenfence
+    mode: CardinalFlags
+  - type: Physics
+    canCollide: false

@@ -32,7 +32,7 @@ public abstract partial class SharedGeneticsSystem : EntitySystem
             if (!Prototypes.TryIndex<GenePrototype>(id, out var proto))
                 continue;
 
-            total += proto.Instability;
+            total += proto.Instability + state.InstabilityBonus;
         }
 
         genome.Instability = total;

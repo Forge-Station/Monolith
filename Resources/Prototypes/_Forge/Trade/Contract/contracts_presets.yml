@@ -23,6 +23,10 @@
       minVisible: 1
       maxVisible: 2
       fillWeight: 2
+    - pool: ForgeExpeditionLeviathanHuntOrders
+      minVisible: 0
+      maxVisible: 1
+      fillWeight: 1
     - pool: ForgeExpeditionArtifactStudyOrders
       minVisible: 3
       maxVisible: 3
@@ -175,4 +179,14 @@
     weight: 2
   - type: DroneHunt
     id: ForgeDroneHuntHeavy
+    weight: 1
+
+- type: ncContractOfferPool
+  id: ForgeExpeditionLeviathanHuntOrders
+  name: "Левиафаны"
+  order: 23
+  color: "#7B4EA3"
+  entries:
+  - type: LeviathanHunt
+    id: ForgeLeviathanHunt
     weight: 1

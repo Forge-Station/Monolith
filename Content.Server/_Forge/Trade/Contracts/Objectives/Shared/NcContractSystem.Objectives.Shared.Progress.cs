@@ -75,6 +75,11 @@ public sealed partial class NcContractSystem : EntitySystem
         public EntityUid? HuntPendingPinpointerUser;
         public bool HuntTargetWasKilled;
         public EntityCoordinates? LastKnownTargetCoordinates;
+        /// <summary>
+        /// When true, CleanupObjectiveRuntime unregisters TargetEntity but never deletes it
+        /// (used for world-bound targets such as leviathans).
+        /// </summary>
+        public bool PreserveBoundWorldTarget;
         public EntityUid? ProofEntity;
         public bool ProofSpawned;
         public string ProofToken = string.Empty;

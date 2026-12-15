@@ -63,6 +63,7 @@ public sealed partial class NcContractSystem : EntitySystem
         GhostRole = 4,
         ArtifactStudy = 5,
         DroneHunt = 6,
+        LeviathanHunt = 7,
     }
 
     private sealed class ContractPoolCandidate
@@ -71,6 +72,7 @@ public sealed partial class NcContractSystem : EntitySystem
         public NcGhostRoleContractPrototype? GhostRole;
         public NcHuntContractPrototype? Hunt;
         public NcDroneHuntContractPrototype? DroneHunt;
+        public NcLeviathanHuntContractPrototype? LeviathanHunt;
         public string Id = string.Empty;
         public ContractPoolCandidateKind Kind;
         public string OfferPoolColor = string.Empty;

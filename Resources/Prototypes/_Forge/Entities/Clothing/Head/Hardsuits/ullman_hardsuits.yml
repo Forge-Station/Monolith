@@ -24,6 +24,7 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -56,11 +57,13 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
-      flatReductions:
-        Blunt: 10
-        Slash: 10
-        Piercing: 10
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
   - type: HideLayerClothing
     slots:
     - Hair

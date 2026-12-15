@@ -1,3 +1,4 @@
+using Content.Server._Mono.Deathrattle.Components;
 using Content.Server._Mono.Planets;
 using Content.Server.Administration.Logs;
 using Content.Server.Body.Systems;
@@ -43,6 +44,7 @@ using Content.Shared.Roles;
 using Robust.Shared.Map.Components;
 using Content.Server._Forge.ReviveReward; // Forge-change: medical update is real??
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Medical.CrewMonitoring;
 
 namespace Content.Server.Explosion.EntitySystems
 {
@@ -259,6 +261,13 @@ namespace Content.Server.Explosion.EntitySystems
             var grid = ownerXform.GridUid;
             var gridText = grid is null ? "" : MetaData(grid.Value).EntityName;
 
+            var implantProto = MetaData(uid).EntityPrototype;
+            if (grid is { } jammedGrid
+                && TryComp<JamDeathrattlesComponent>(jammedGrid, out var jamComp)
+                && implantProto != null
+                && !jamComp.Exclusions.Contains(implantProto.ID))
+                return;
+
             if (HasComp<MapComponent>(grid) && !HasComp<PlanetMapComponent>(grid))
                 gridText = "";
 
@@ -287,13 +296,26 @@ namespace Content.Server.Explosion.EntitySystems
                         {
                             var message = mobstate.PreviousState == MobState.Dead ? reviveMessage : critMessage;
                             _radioSystem.SendRadioMessage(uid, message, radioChannel, uid, null, language);
+                            /// Forge-Change-Start
+                            if (mobstate.PreviousState != MobState.Dead)
+                                RaiseLocalEvent(new CrewMonitoringSosEvent(
+                                    MetaData(implanted.ImplantedEntity.Value).EntityName,
+                                    MobState.Critical,
+                                    x,
+                                    y));
                             break;
+                            /// Forge-Change-End
                         }
                     case MobState.Dead:
                         {
                             _radioSystem.SendRadioMessage(uid, deathMessage, radioChannel, uid, null, language);
-
                             // Forge-change-start
+                            RaiseLocalEvent(new CrewMonitoringSosEvent(
+                                MetaData(implanted.ImplantedEntity.Value).EntityName,
+                                MobState.Dead,
+                                x,
+                                y));
+
                             if (TryComp<ReviveRewardComponent>(uid, out var reviveReward))
                             {
                                 reviveReward.Death = true;

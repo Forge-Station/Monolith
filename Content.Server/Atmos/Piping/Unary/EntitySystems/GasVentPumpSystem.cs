@@ -17,6 +17,7 @@ using Content.Shared.Atmos.Visuals;
 using Content.Shared.Audio;
 using Content.Shared.Database;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.DeviceNetwork.Events;
@@ -57,6 +58,7 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             SubscribeLocalEvent<GasVentPumpComponent, ComponentInit>(OnInit);
             SubscribeLocalEvent<GasVentPumpComponent, ExaminedEvent>(OnExamine);
             SubscribeLocalEvent<GasVentPumpComponent, SignalReceivedEvent>(OnSignalReceived);
+            SubscribeLocalEvent<GasVentPumpComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
             SubscribeLocalEvent<GasVentPumpComponent, GasAnalyzerScanEvent>(OnAnalyzed);
             SubscribeLocalEvent<GasVentPumpComponent, WeldableChangedEvent>(OnWeldChanged);
             SubscribeLocalEvent<GasVentPumpComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
@@ -303,6 +305,12 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
                 component.PressureChecks = VentPressureBound.ExternalBound;
                 UpdateState(uid, component);
             }
+        }
+
+        private void OnLogicSignalReceived(EntityUid uid, GasVentPumpComponent component, ref SignalReceivedEvent<LogicStatePayload> args)
+        {
+            SignalReceivedEvent ev = args;
+            OnSignalReceived(uid, component, ref ev);
         }
 
         private void UpdateState(EntityUid uid, GasVentPumpComponent vent, AppearanceComponent? appearance = null)

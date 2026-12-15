@@ -7,6 +7,7 @@ using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
+using Content.Shared.Wagging;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -182,6 +183,20 @@ public partial class SharedBodySystem
             _humanoid.SetLayerVisibility((target, bodyAppearance), visualLayer, true, null);
             foreach (var marking in markingList)
             {
+                // Part appearances cache markings independently of the body's current appearance.
+                // Reattaching or refreshing a part must not append the same marking again,
+                // including a static tail whose animated counterpart is already on the body.
+                if (_markingManager.TryGetMarking(marking, out var prototype)
+                    && bodyAppearance.MarkingSet.Markings.TryGetValue(prototype.MarkingCategory, out var existing))
+                {
+                    var suffix = TryComp<WaggingComponent>(target, out var wagging) ? wagging.Suffix : "Animated";
+                    if (existing.Any(current => current.MarkingId == marking.MarkingId
+                        || prototype.MarkingCategory == MarkingCategories.Tail
+                        && (current.MarkingId == marking.MarkingId + suffix
+                            || marking.MarkingId == current.MarkingId + suffix)))
+                        continue;
+                }
+
                 _humanoid.AddMarking(target, marking.MarkingId, marking.MarkingColors, true, true, bodyAppearance);
             }
         }

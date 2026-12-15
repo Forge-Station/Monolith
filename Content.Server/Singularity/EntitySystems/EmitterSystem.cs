@@ -7,7 +7,9 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.Projectiles;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared.Database;
+using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
 using Content.Shared.Lock;
@@ -53,6 +55,50 @@ namespace Content.Server.Singularity.EntitySystems
             SubscribeLocalEvent<EmitterComponent, UpgradeExamineEvent>(OnUpgradeExamine);
             SubscribeLocalEvent<EmitterComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
             SubscribeLocalEvent<EmitterComponent, SignalReceivedEvent>(OnSignalReceived);
+            SubscribeLocalEvent<EmitterComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
+        }
+
+        private void OnLogicSignalReceived(EntityUid uid, EmitterComponent component, ref SignalReceivedEvent<LogicStatePayload> args)
+        {
+            // must anchor the emitter for signals to work
+            if (TryComp<PhysicsComponent>(uid, out var phys) && phys.BodyType != BodyType.Static)
+                return;
+
+            var active = args.Data.State is SignalState.High or SignalState.Momentary;
+
+            if (args.Port == component.OffPort)
+            {
+                if (active)
+                    SwitchOff(uid, component);
+                return;
+            }
+
+            if (args.Port == component.OnPort)
+            {
+                if (active)
+                    SwitchOn(uid, component);
+                else
+                    SwitchOff(uid, component);
+                return;
+            }
+
+            if (args.Port == component.TogglePort)
+            {
+                if (!active)
+                    return;
+
+                if (component.IsOn)
+                    SwitchOff(uid, component);
+                else
+                    SwitchOn(uid, component);
+                return;
+            }
+
+            if (active && component.SetTypePorts.TryGetValue(args.Port, out var boltType))
+            {
+                component.BoltType = boltType;
+                Dirty(uid, component);
+            }
         }
 
         private void OnAnchorStateChanged(EntityUid uid, EmitterComponent component, ref AnchorStateChangedEvent args)

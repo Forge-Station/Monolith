@@ -1,0 +1,24 @@
+- type: technology  
+  id: UsspBasicClothing  
+  name: research-technology-ussp-clothing  
+  entityIcon: ClothingUniformUSSP  
+  discipline: Ussp  
+  tier: 1  
+  cost: 25000  
+  recipeUnlocks:  
+  - ClothingHeadHatBeretVdv  
+  - ClothingUniformJumpsuitVdvtyelnyazhka  
+  - ClothingUniformUSSP  
+  - ClothingUniformServiceDressUSSP  
+  - ClothingBackpackDuffelUSSP  
+  - ClothingBackpackUSSP  
+  - ClothingBackpackSatchelUSSP  
+  - ClothingOuterCoatUSSP  
+  - ClothingHeadHelmetHeavyUSSP  
+  - ClothingHeadHelmetCombatUSSP  
+  - ClothingHeadHatUSSPCommissarCap  
+  - ClothingHeadHatUSSPOfficerCap  
+  - ClothingNeckCloakUssp  
+  technologyPrerequisites:  
+  - UniversalMaterialResearchT1  
+  position: 12, 0

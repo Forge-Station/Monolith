@@ -1,0 +1,126 @@
+# USSP apparel (unlocked by UsspBasicClothing).  
+  
+- type: latheRecipe  
+  abstract: true  
+  id: USSPApparelRecipe  
+  parent: BaseToolRecipe  
+  categories:  
+  - USSP  
+  
+- type: latheRecipe  
+  abstract: true  
+  id: USSPHelmetRecipe  
+  parent: NFBaseHelmetRecipe  
+  categories:  
+  - USSP  
+  
+#region Uniform  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingUniformUSSP  
+  result: ClothingUniformUSSP  
+  completetime: 5  
+  materials:  
+    Cloth: 500  
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingUniformServiceDressUSSP  
+  result: ClothingUniformServiceDressUSSP  
+  completetime: 6  
+  materials:  
+    Cloth: 600  
+    Durathread: 200   
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingUniformJumpsuitVdvtyelnyazhka  
+  result: ClothingUniformJumpsuitVdvtyelnyazhka  
+  completetime: 5  
+  materials:  
+    Cloth: 400  
+  
+#region Head  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingHeadHatBeretVdv  
+  result: ClothingHeadHatBeretVdv  
+  completetime: 5  
+  materials:  
+    Cloth: 300  
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingHeadHatUSSPOfficerCap  
+  result: ClothingHeadHatUSSPOfficerCap  
+  completetime: 5  
+  materials:  
+    Cloth: 300  
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingHeadHatUSSPCommissarCap  
+  result: ClothingHeadHatUSSPCommissarCap  
+  completetime: 5  
+  materials:  
+    Cloth: 300   
+  
+- type: latheRecipe  
+  parent: USSPHelmetRecipe  
+  id: ClothingHeadHelmetCombatUSSP  
+  result: ClothingHeadHelmetCombatUSSP  
+  
+- type: latheRecipe  
+  parent: USSPHelmetRecipe  
+  id: ClothingHeadHelmetHeavyUSSP  
+  result: ClothingHeadHelmetHeavyUSSP  
+  completetime: 8  
+  materials:  
+    Steel: 500  
+    Plasteel: 200  
+    Cloth: 300  
+  
+#region Back  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingBackpackUSSP  
+  result: ClothingBackpackUSSP  
+  completetime: 5  
+  materials:  
+    Cloth: 1000  
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingBackpackSatchelUSSP  
+  result: ClothingBackpackSatchelUSSP  
+  completetime: 5  
+  materials:  
+    Cloth: 1000  
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingBackpackDuffelUSSP  
+  result: ClothingBackpackDuffelUSSP  
+  completetime: 5  
+  materials:  
+    Cloth: 1000  
+  
+#region Outer/Neck  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingOuterCoatUSSP  
+  result: ClothingOuterCoatUSSP  
+  completetime: 6  
+  materials:  
+    Cloth: 800  
+    Durathread: 200    
+  
+- type: latheRecipe  
+  parent: USSPApparelRecipe  
+  id: ClothingNeckCloakUssp  
+  result: ClothingNeckCloakUssp  
+  completetime: 6  
+  materials:  
+    Cloth: 800  
+    Durathread: 300  
+

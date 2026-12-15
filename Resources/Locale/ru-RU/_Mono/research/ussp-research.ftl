@@ -5,6 +5,7 @@ research-technology-ussp-guns-basic = СССП Базовое вооружени
 research-technology-ussp-ships-basic = СССП Шаттлы Т-1
 research-technology-ussp-suits-basic = СССП Базовые скафандры
 research-technology-ussp-explosives-basic = СССП Взрывчатка
+research-technology-ussp-clothing = СССП Форма и экипировка
 
 # T2 СССП
 research-technology-ussp-guns-medium = СССП Стандартное вооружение

@@ -9,6 +9,7 @@
   - ClothingOuterHardsuitUsspL10USSP
   - ClothingOuterHardsuitUsspL10AUSSP
   technologyPrerequisites:
+  - UsspBasicClothing 
   - UniversalMaterialResearchT1
   position: 12, 1
 

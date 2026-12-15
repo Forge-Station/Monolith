@@ -43,3 +43,21 @@
   recipes:
   - USSPTechfabMachineCircuitboard
   - ShipVoucherUsspT0Recipe
+
+- type: latheRecipePack  
+  id: MonoUSSPClothingDynamic  
+  recipes:  
+  - ClothingHeadHatBeretVdv  
+  - ClothingUniformJumpsuitVdvtyelnyazhka  
+  - ClothingUniformUSSP  
+  - ClothingUniformServiceDressUSSP  
+  - ClothingBackpackDuffelUSSP  
+  - ClothingBackpackUSSP  
+  - ClothingBackpackSatchelUSSP  
+  - ClothingOuterCoatUSSP  
+  - ClothingHeadHelmetHeavyUSSP  
+  - ClothingHeadHelmetCombatUSSP  
+  - ClothingHeadHatUSSPCommissarCap  
+  - ClothingHeadHatUSSPOfficerCap  
+  - ClothingNeckCloakUssp
+

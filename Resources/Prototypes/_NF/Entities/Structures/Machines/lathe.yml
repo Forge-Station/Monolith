@@ -231,6 +231,7 @@
     - ForgeMercenaryVouchers # Forge-Change
     - ForgeTurretMercenary # Forge-Change
     - ForgeTurretKits # Forge-Change
+    - MonoUSSPClothingDynamic # Forge-Change
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFMercenaryTechfabDeprecatedEmag

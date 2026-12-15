@@ -5,15 +5,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: CompanyVault
-  - type: Storage
-    grid:
-    - 0,0,2,2
-    maxItemSize: Huge
+  - type: SlotStorage
+    slots: 3
     clickInsert: false
-    openOnActivate: false
     blacklist:
       components:
-      - MobState
       - CompanyVault
   - type: ContainerContainer
     containers:
@@ -21,5 +17,5 @@
         ents: []
   - type: UserInterface
     interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
+      enum.SlotStorageUiKey.Key:
+        type: SlotStorageBoundUserInterface

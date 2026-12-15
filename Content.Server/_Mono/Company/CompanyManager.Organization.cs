@@ -109,6 +109,7 @@ public sealed partial class CompanyManager
 
         await LoadDevelopment();
         await LoadJobs();
+        await LoadCompanyExtras();
 
         // Clean leftover resolved invite rows from older builds.
         await _db.PurgeResolvedCompanyInvitations();

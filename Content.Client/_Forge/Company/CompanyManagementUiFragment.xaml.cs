@@ -45,11 +45,40 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
     private readonly BoxContainer _jobsTab = new() { Orientation = LayoutOrientation.Vertical, VerticalExpand = true, HorizontalExpand = true, Margin = new Thickness(6) };
     private readonly BoxContainer _rolesTab = new() { Orientation = LayoutOrientation.Vertical, VerticalExpand = true, HorizontalExpand = true, Margin = new Thickness(6) };
 
+    private const int TabInfo = 0;
+    private const int TabPeople = 1;
+    private const int TabRelations = 2;
+    private const int TabOffers = 3;
+    private const int TabRoles = 4;
+    private const int TabLogs = 5;
+    private const int TabDevelopment = 6;
+    private const int TabJobs = 7;
+
+    private readonly CompanyLogFormatter _logFormatter;
+    private readonly CompanyDiplomacyMapControl _map = new();
+
+    // Every state push rebuilds the tabs; these keep what the player was doing across it.
+    private readonly List<ScrollContainer> _scrolls = new();
+    private readonly Dictionary<string, string> _drafts = new();
+    private readonly Dictionary<string, LineEdit> _draftEdits = new();
+    private Vector2[]? _pendingScroll;
+    private int _pendingScrollFrames;
+
+    private string? _armedKey;
+    private DateTime _armedUntil;
+    private (Button Button, string Text)? _armedButton;
+
+    /// <summary>A rebuild asked for from inside a control's own event, run on the next frame instead.</summary>
+    private Action? _deferredRebuild;
+
+    private bool _relationsMap;
+    private bool _dossierOpen;
+    private CompanyLogCategory _logFilter = CompanyLogCategory.All;
+
     private CompanyManagementUiState? _state;
     private bool _editingBulletin;
     private Guid? _editingRoleId;
     private string? _selectedRelationCompany;
-    private bool _leaveArmed;
     private DateTime? _peaceLockEnds;
     private Label? _peaceLockLabel;
 
@@ -83,6 +112,7 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
         _cfg = IoCManager.Resolve<IConfigurationManager>();
         _sponsors = IoCManager.Resolve<ISharedSponsorManager>();
         _players = IoCManager.Resolve<IPlayerManager>();
+        _logFormatter = new CompanyLogFormatter(_proto);
 
         var initialPalette = ResolvePalette(_cfg.GetCVar(ForgeCCVars.CompanyUiPalette));
         _styles = new CompanyManagementStyles(
@@ -115,6 +145,36 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
 
         Tabs.TabFontColorOverride = _styles.Theme.TabActive;
         Tabs.TabFontColorInactiveOverride = _styles.Theme.TabInactive;
+
+        _map.OnSelected += id =>
+        {
+            _selectedRelationCompany = id;
+            PreserveView(RebuildRelations);
+        };
+        ApplyMapTheme();
+    }
+
+    private void ApplyMapTheme()
+    {
+        var theme = _styles.Theme;
+        _map.SetTheme(
+            _styles.Inner.GetRegularFont(12),
+            _styles.Inner.GetRegularFont(10),
+            _styles.Inner.GetBoldFont(12),
+            theme.ListPanelBackground,
+            theme.Divider,
+            theme.Text,
+            theme.SubText);
+        _map.SetTexts(new CompanyDiplomacyMapControl.Texts
+        {
+            War = Loc.GetString("company-ui-map-legend-war"),
+            Alliance = Loc.GetString("company-ui-map-legend-alliance"),
+            Pending = Loc.GetString("company-ui-map-legend-pending"),
+            Others = Loc.GetString("company-ui-map-legend-others"),
+            Hint = Loc.GetString("company-ui-map-hint"),
+            Inner = Loc.GetString("company-ui-map-ring-inner"),
+            Outer = Loc.GetString("company-ui-map-ring-outer"),
+        });
     }
 
     private bool IsSponsor()
@@ -196,6 +256,7 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
         _styles.SetPalette(palette);
         Stylesheet = _styles.CreateFragmentStylesheet();
         ApplyChrome();
+        ApplyMapTheme();
         Tabs.TabFontColorOverride = palette.TabActive;
         Tabs.TabFontColorInactiveOverride = palette.TabInactive;
 
@@ -230,16 +291,155 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
         _suppressPaletteEvents = false;
     }
 
-    private static ScrollContainer WrapScroll(Control child)
+    private ScrollContainer WrapScroll(Control child)
     {
         var scroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         scroll.AddChild(child);
+        _scrolls.Add(scroll);
         return scroll;
+    }
+
+    /// <summary>
+    /// Runs a rebuild without throwing the player's place away: scroll offsets, the focused text field
+    /// and its caret come back afterwards. Typed text survives through <see cref="Draft"/>.
+    /// </summary>
+    private void PreserveView(Action rebuild)
+    {
+        var scroll = new Vector2[_scrolls.Count];
+        for (var i = 0; i < _scrolls.Count; i++)
+            scroll[i] = _scrolls[i].GetScrollValue();
+
+        string? focused = null;
+        var caret = 0;
+        foreach (var (key, edit) in _draftEdits)
+        {
+            if (edit.Disposed || !edit.HasKeyboardFocus())
+                continue;
+            focused = key;
+            caret = edit.CursorPosition;
+            break;
+        }
+
+        _draftEdits.Clear();
+        rebuild();
+
+        if (focused != null && _draftEdits.TryGetValue(focused, out var again))
+        {
+            again.GrabKeyboardFocus();
+            again.CursorPosition = Math.Min(caret, again.Text.Length);
+        }
+
+        // Layout of the new children lands over the next frames; set the offsets until it has.
+        _pendingScroll = scroll;
+        _pendingScrollFrames = 3;
+        RestoreScroll();
+    }
+
+    private void RestoreScroll()
+    {
+        if (_pendingScroll == null)
+            return;
+
+        for (var i = 0; i < _scrolls.Count && i < _pendingScroll.Length; i++)
+            _scrolls[i].SetScrollValue(_pendingScroll[i]);
+    }
+
+    /// <summary>A text field whose content outlives rebuilds of its tab.</summary>
+    private LineEdit Draft(string key, string? placeholder = null)
+    {
+        var edit = _styles.MakeLineEdit(placeholder, _drafts.GetValueOrDefault(key));
+        edit.OnTextChanged += args => _drafts[key] = args.Text;
+        _draftEdits[key] = edit;
+        return edit;
+    }
+
+    private void ClearDraft(string key)
+    {
+        _drafts.Remove(key);
+        if (_draftEdits.TryGetValue(key, out var edit) && !edit.Disposed)
+            edit.Text = string.Empty;
+    }
+
+    /// <summary>
+    /// A button for something hard to undo: the first press arms it, a second press within a few seconds acts.
+    /// </summary>
+    private Button ConfirmButton(string key, string text, Action action)
+    {
+        var armedText = Loc.GetString("company-ui-confirm", ("action", text));
+        var armed = _armedKey == key && DateTime.UtcNow < _armedUntil;
+        var button = _styles.MakeButton(armed ? armedText : text);
+        if (armed)
+        {
+            button.ModulateSelfOverride = CompanyDiplomacyMapControl.WarColor;
+            _armedButton = (button, text);
+        }
+
+        button.OnPressed += _ =>
+        {
+            if (_armedKey == key && DateTime.UtcNow < _armedUntil)
+            {
+                _armedKey = null;
+                _armedButton = null;
+                button.Text = text;
+                button.ModulateSelfOverride = null;
+                action();
+                return;
+            }
+
+            DisarmConfirm();
+            _armedKey = key;
+            _armedUntil = DateTime.UtcNow.AddSeconds(4);
+            _armedButton = (button, text);
+            button.Text = armedText;
+            button.ModulateSelfOverride = CompanyDiplomacyMapControl.WarColor;
+        };
+        return button;
+    }
+
+    private void DisarmConfirm()
+    {
+        if (_armedButton is { } armed && !armed.Button.Disposed)
+        {
+            armed.Button.Text = armed.Text;
+            armed.Button.ModulateSelfOverride = null;
+        }
+
+        _armedButton = null;
+        _armedKey = null;
+    }
+
+    private static bool TryParseAmount(string? text, out int value)
+    {
+        value = 0;
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+
+        var clean = text.Replace(" ", string.Empty).Replace("\u00a0", string.Empty).Replace(",", string.Empty).Replace("_", string.Empty);
+        return int.TryParse(clean, out value) && value > 0;
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        if (_pendingScrollFrames > 0)
+        {
+            RestoreScroll();
+            if (--_pendingScrollFrames == 0)
+                _pendingScroll = null;
+        }
+
+        if (_deferredRebuild is { } deferred)
+        {
+            _deferredRebuild = null;
+            PreserveView(deferred);
+        }
+
+        if (_armedKey != null && DateTime.UtcNow >= _armedUntil)
+            DisarmConfirm();
+
+        UpdateJobFormHints();
+        UpdateJobTimers();
 
         if (_peaceLockEnds is not { } ends)
             return;
@@ -263,8 +463,11 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
 
     public void UpdateState(CompanyManagementUiState state)
     {
-        _editingBulletin = false;
-        _leaveArmed = false;
+        PreserveView(() => ApplyState(state));
+    }
+
+    private void ApplyState(CompanyManagementUiState state)
+    {
         _peaceLockEnds = null;
         _peaceLockLabel = null;
         _state = state;
@@ -281,6 +484,10 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
                 ("tier", Loc.GetString($"company-pda-access-{state.AccessTier.ToString().ToLowerInvariant()}")))
             : Loc.GetString("company-pda-invites-only");
 
+        HeaderEmblem.RemoveAllChildren();
+        if (state.HasCompany)
+            HeaderEmblem.AddChild(CompanyEmblem(state.CompanyIconId, state.CompanyColor, 44));
+
         RebuildInfo();
         RebuildRoster();
         RebuildRelations();
@@ -289,7 +496,54 @@ public sealed partial class CompanyManagementUiFragment : BoxContainer
         RebuildLogs();
         RebuildDevelopment();
         RebuildJobs();
+        UpdateTabTitles(state);
+        UpdateWarBanner(state);
     }
+
+    private void UpdateTabTitles(CompanyManagementUiState state)
+    {
+        Tabs.SetTabTitle(TabPeople, state.HasCompany
+            ? Loc.GetString("company-ui-tab-people-count", ("online", state.OnlineCount), ("total", state.Roster.Count))
+            : Loc.GetString("company-pda-tab-people"));
+
+        var wars = state.Relations.Count(rel => rel.Kind == CompanyRelationKind.War);
+        Tabs.SetTabTitle(TabRelations, wars > 0
+            ? Loc.GetString("company-ui-tab-relations-wars", ("count", wars))
+            : Loc.GetString("company-pda-tab-relations"));
+
+        var openJobs = state.Jobs.Count(job => !job.Ours && !job.TakenByUs && !job.TakenByOther);
+        Tabs.SetTabTitle(TabJobs, openJobs > 0
+            ? Loc.GetString("company-ui-tab-jobs-count", ("count", openJobs))
+            : Loc.GetString("company-pda-tab-jobs"));
+    }
+
+    private void UpdateWarBanner(CompanyManagementUiState state)
+    {
+        WarBanner.Visible = state.HasCompany && state.AtWar;
+        if (!WarBanner.Visible)
+            return;
+
+        var enemies = state.Relations
+            .Where(rel => rel.Kind == CompanyRelationKind.War)
+            .Select(rel => Display(rel.OtherCompanyName))
+            .ToList();
+
+        var red = CompanyDiplomacyMapControl.WarColor;
+        WarBanner.PanelOverride = _styles.MakePanelBox(red.WithAlpha(0.14f), red, 1, new Thickness(8, 4, 8, 4));
+        WarBannerTitle.Text = Loc.GetString("company-ui-war-banner-title");
+        WarBannerTitle.FontColorOverride = red;
+        var banner = new FormattedMessage();
+        banner.PushColor(_styles.Theme.Text);
+        banner.AddText(Loc.GetString("company-ui-war-banner",
+            ("enemies", string.Join(", ", enemies)),
+            ("frozen", WarFreezeText(state))));
+        banner.Pop();
+        WarBannerText.SetMessage(banner);
+        WarBanner.ToolTip = WarFreezeText(state);
+    }
+
+    /// <summary>Money as the company tabs write it, for the custom-drawn controls.</summary>
+    public static string FormatMoney(long value) => Money(value);
 
     private static string Money(long value)
     {

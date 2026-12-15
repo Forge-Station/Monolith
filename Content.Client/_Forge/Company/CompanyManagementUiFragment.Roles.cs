@@ -60,7 +60,7 @@ public sealed partial class CompanyManagementUiFragment
             create.OnPressed += _ =>
             {
                 _editingRoleId = null;
-                RebuildRoles();
+                PreserveView(RebuildRoles);
             };
             list.AddChild(create);
         }
@@ -70,7 +70,12 @@ public sealed partial class CompanyManagementUiFragment
 
         foreach (var role in state.Roles)
         {
-            var title = $"{RoleLabel(role.Name)} — {Loc.GetString($"company-pda-access-{role.AccessTier.ToString().ToLowerInvariant()}")}{(role.IsDefault ? " *" : "")}";
+            var holders = state.Roster.Count(member => member.RoleId == role.RoleId);
+            var title = Loc.GetString("company-ui-role-title",
+                ("name", RoleLabel(role.Name)),
+                ("tier", Loc.GetString($"company-pda-access-{role.AccessTier.ToString().ToLowerInvariant()}")),
+                ("count", holders),
+                ("default", role.IsDefault ? Loc.GetString("company-ui-role-default") : string.Empty));
             if (!canManage)
             {
                 var summary = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2 };
@@ -86,7 +91,7 @@ public sealed partial class CompanyManagementUiFragment
             pick.OnPressed += _ =>
             {
                 _editingRoleId = roleId;
-                RebuildRoles();
+                PreserveView(RebuildRoles);
             };
             list.AddChild(pick);
         }
@@ -164,12 +169,12 @@ public sealed partial class CompanyManagementUiFragment
 
         if (!role.IsDefault && !CompanyRolePresets.IsPreset(role.Name))
         {
-            var del = _styles.MakeButton(Loc.GetString("company-pda-delete-role"));
-            del.OnPressed += _ => Send(new CompanyManagementUiMessageEvent
-            {
-                Action = CompanyManagementUiAction.DeleteRole,
-                GuidValue = roleId,
-            });
+            var del = ConfirmButton($"delete-role-{roleId}", Loc.GetString("company-pda-delete-role"), () =>
+                Send(new CompanyManagementUiMessageEvent
+                {
+                    Action = CompanyManagementUiAction.DeleteRole,
+                    GuidValue = roleId,
+                }));
             actions.AddChild(del);
         }
 
@@ -232,6 +237,7 @@ public sealed partial class CompanyManagementUiFragment
             {
                 Text = Loc.GetString($"company-pda-perm-{perm.ToString().ToLowerInvariant()}"),
                 Pressed = (permissions & perm) != 0,
+                ToolTip = Loc.GetString($"company-ui-perm-desc-{perm.ToString().ToLowerInvariant()}"),
             };
             _styles.StyleCheckBox(box);
             checks[perm] = box;

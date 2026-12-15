@@ -26,9 +26,9 @@ public static class CompanyOrgLimits
 
     public const int MaxMembersPerCompany = 64;
 
-    /// <summary>Company safe grid. Stored per company so a later upgrade can raise it.</summary>
-    public const int VaultGrid = 3;
-    public const int VaultGridMax = 12;
+    /// <summary>Company safe slots: one item or stack each. Stored per company so a later upgrade can raise it.</summary>
+    public const int VaultSlots = 3;
+    public const int VaultSlotsMax = 12;
 
     public const int WarCost = 5_000_000;
     public const int AllianceCost = 2_500_000;
@@ -54,6 +54,12 @@ public static class CompanyOrgLimits
     public const int MaxOpenJobsPerCompany = 3;
     public const int MinJobCredit = 1_000;
     public const int MaxJobItemCount = 100;
+
+    /// <summary>A taken job goes back on the board if it is not reported done within this time.</summary>
+    public const int JobDeadlineMinutes = 60;
+
+    /// <summary>After the poster rejects a report, the taker has at least this long left.</summary>
+    public const int JobRejectGraceMinutes = 15;
 
     public const int MaxDoorsPerSetMessage = 64;
     public const float DoorConfigureCooldownSeconds = 1f;

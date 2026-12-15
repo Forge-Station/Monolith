@@ -3150,13 +3150,13 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             if (!await reader.ReadAsync(cancel))
                 return new CompanyVaultRecord();
 
-            var width = reader.IsDBNull(0) ? CompanyOrgLimits.VaultGrid : Convert.ToInt32(reader.GetValue(0));
-            var height = reader.IsDBNull(1) ? CompanyOrgLimits.VaultGrid : Convert.ToInt32(reader.GetValue(1));
+            var width = reader.IsDBNull(0) ? CompanyOrgLimits.VaultSlots : Convert.ToInt32(reader.GetValue(0));
+            var height = reader.IsDBNull(1) ? CompanyOrgLimits.VaultSlots : Convert.ToInt32(reader.GetValue(1));
             var items = reader.IsDBNull(2) ? "[]" : reader.GetString(2);
             return new CompanyVaultRecord
             {
-                Width = Math.Clamp(width, 1, CompanyOrgLimits.VaultGridMax),
-                Height = Math.Clamp(height, 1, CompanyOrgLimits.VaultGridMax),
+                Width = Math.Clamp(width, 1, CompanyOrgLimits.VaultSlotsMax),
+                Height = Math.Clamp(height, 1, CompanyOrgLimits.VaultSlotsMax),
                 Items = ReadVaultItems(items),
             };
         }

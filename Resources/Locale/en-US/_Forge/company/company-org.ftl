@@ -244,9 +244,15 @@ company-pda-save-role = Save role
 company-pda-bank-balance = Company balance: { $balance }
 company-vault-name = Company safe
 company-vault-desc = The company's shared safe. What is inside stays for the next shift.
-company-vault-open = Open safe { $width }×{ $height }
-company-vault-view = View safe { $width }×{ $height }
-company-vault-note = Papers and items stay here between shifts. The safe is { $width }×{ $height }. It can be enlarged later.
+company-vault-open = Open safe ({ $slots } { $slots ->
+    [one] slot
+   *[other] slots
+})
+company-vault-view = View safe ({ $slots } { $slots ->
+    [one] slot
+   *[other] slots
+})
+company-vault-note = Papers and items stay here between shifts. Each slot takes one item of any size, or a whole stack. The safe has { $slots } slots now. More can be added later.
 company-vault-note-read = Your role has no safe permission, so the safe stays closed. Ask the leader to grant it.
 company-vault-readonly = Without the safe permission you can only look.
 company-vault-busy = Someone else already has the safe open.

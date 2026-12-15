@@ -1,5 +1,5 @@
+using Content.Shared._Forge.SlotStorage; // Forge-Change: slot list instead of grid storage
 using Content.Shared.Database;
-using Content.Shared.Storage;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
@@ -18,7 +18,7 @@ public sealed partial class SafetyDepositBoxSystem
     /// Takes out anything the box refuses that is tucked inside a stored item, such as a cell in a device's slot,
     /// and hands it back. Returns how many came out.
     /// </summary>
-    private int EjectNestedRefused(EntityUid player, EntityUid boxEntity, StorageComponent storage)
+    private int EjectNestedRefused(EntityUid player, EntityUid boxEntity, SlotStorageComponent storage) // Forge-Change: slot list
     {
         var refused = new List<EntityUid>();
         foreach (var item in storage.Container.ContainedEntities)
@@ -35,7 +35,7 @@ public sealed partial class SafetyDepositBoxSystem
         return refused.Count;
     }
 
-    private void FindNestedRefused(EntityUid parent, StorageComponent storage, List<EntityUid> refused)
+    private void FindNestedRefused(EntityUid parent, SlotStorageComponent storage, List<EntityUid> refused) // Forge-Change: slot list
     {
         if (!TryComp<ContainerManagerComponent>(parent, out var manager))
             return;

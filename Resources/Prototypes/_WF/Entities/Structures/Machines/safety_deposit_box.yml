@@ -4,7 +4,8 @@
 - type: entity
   id: SafetyDepositBoxBase
   abstract: true
-  parent: BaseStorageItem
+  # Forge-Change-Start: list storage, one item or stack per slot, instead of the grid
+  parent: BaseItem
   components:
   - type: GenericVisualizer
     visuals:
@@ -12,8 +13,19 @@
         base:
           True: { state: icon-open }
           False: { state: icon }
-  - type: Storage
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.SlotStorageUiKey.Key:
+        type: SlotStorageBoundUserInterface
+  - type: ActivatableUI
+    key: enum.SlotStorageUiKey.Key
+  - type: SlotStorage
     blacklist:
+  # Forge-Change-End
       components:
       - IdCard # Fuckery, abusable
       - Currency # Balance
@@ -50,7 +62,7 @@
 - type: entity
   id: SafetyDepositBoxSmall
   name: safety deposit box (small)
-  description: A small secure box for storing valuables. Can hold 2x2 items.
+  description: A small secure box for storing valuables. Holds 2 items of any size; a stack counts as one. # Forge-Change: slots
   parent: SafetyDepositBoxBase
   components:
   - type: Sprite
@@ -60,15 +72,15 @@
     size: Small
   - type: SafetyDepositBox
     cost: 2000000
-  - type: Storage
-    maxItemSize: Small
-    grid:
-    - 0,0,1,1
+  # Forge-Change-Start: slots instead of a grid
+  - type: SlotStorage
+    slots: 2
+  # Forge-Change-End
 
 - type: entity
   id: SafetyDepositBoxMedium
   name: safety deposit box (medium)
-  description: A medium secure box for storing valuables. Can hold 2x4 items.
+  description: A medium secure box for storing valuables. Holds 4 items of any size; a stack counts as one. # Forge-Change: slots
   parent: SafetyDepositBoxBase
   components:
   - type: Sprite
@@ -78,15 +90,15 @@
     size: Normal
   - type: SafetyDepositBox
     cost: 3500000
-  - type: Storage
-    maxItemSize: Normal
-    grid:
-    - 0,0,1,3
+  # Forge-Change-Start: slots instead of a grid
+  - type: SlotStorage
+    slots: 4
+  # Forge-Change-End
 
 - type: entity
   id: SafetyDepositBoxLarge
   name: safety deposit box (large)
-  description: A large secure box for storing valuables. Can hold 2x6 items.
+  description: A large secure box for storing valuables. Holds 6 items of any size; a stack counts as one. # Forge-Change: slots
   parent: SafetyDepositBoxBase
   components:
   - type: Sprite
@@ -96,10 +108,10 @@
     size: Large
   - type: SafetyDepositBox
     cost: 5000000
-  - type: Storage
-    maxItemSize: Large
-    grid:
-    - 0,0,1,5
+  # Forge-Change-Start: slots instead of a grid
+  - type: SlotStorage
+    slots: 6
+  # Forge-Change-End
 
 - type: entity
   id: SafetyDepositConsole

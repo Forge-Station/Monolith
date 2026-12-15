@@ -169,10 +169,10 @@ company-pda-perm-orderships = заказы кораблей
 company-pda-perm-fundprojects = цели компании
 company-pda-perm-postcontracts = контракты компании
 company-spend-section-research = Исследования
-company-research-intro = В архив компании попадает 10% стоимости каждой изученной технологии. Архив не сбрасывается между сменами. Плюшки открываются очень долго и остаются на следующие смены.
+company-research-intro = В архив компании попадает 10% стоимости каждой изученной технологии. Архив не сбрасывается между сменами. Бонусы открываются очень долго и остаются на следующие смены.
 company-research-archive-now = Сейчас в архиве: { $points }
 company-research-need = Порог архива: { $cost }
-company-research-left = До плюшки ещё: { $amount }
+company-research-left = До открытия ещё: { $amount }
 company-research-opened = Плюшка открыта и уже действует.
 company-research-gained = В архив компании +{ $gain }. Всего { $total }.
 company-research-supply = Полевые заметки
@@ -245,9 +245,17 @@ company-pda-save-role = Сохранить роль
 company-pda-bank-balance = Казна компании: { $balance }
 company-vault-name = Сейф компании
 company-vault-desc = Общий сейф компании. Вещи внутри остаются на следующую смену.
-company-vault-open = Открыть сейф { $width }×{ $height }
-company-vault-view = Посмотреть сейф { $width }×{ $height }
-company-vault-note = Бумаги и вещи остаются здесь между сменами. Сейчас сейф { $width }×{ $height }. Позже его можно увеличить.
+company-vault-open = Открыть сейф ({ $slots } { $slots ->
+    [one] ячейка
+    [few] ячейки
+   *[other] ячеек
+})
+company-vault-view = Посмотреть сейф ({ $slots } { $slots ->
+    [one] ячейка
+    [few] ячейки
+   *[other] ячеек
+})
+company-vault-note = Бумаги и вещи остаются здесь между сменами. В каждую ячейку кладётся один предмет любого размера, стак — целиком. Сейчас ячеек: { $slots }. Позже их можно добавить.
 company-vault-note-read = У вашей роли нет права на сейф, поэтому он закрыт. Попросите лидера выдать это право.
 company-vault-readonly = Без права на сейф можно только смотреть.
 company-vault-busy = Сейф уже открыт у другого человека.

@@ -127,6 +127,7 @@ public sealed partial class CompanyManager
             job.TakerId = company.Id;
             job.Status = JobWorking;
             await _db.UpsertCompanyJob(job);
+            await SetJobDeadline(job.Id, DateTime.UtcNow + TimeSpan.FromMinutes(CompanyOrgLimits.JobDeadlineMinutes));
             await AddLog(company, CompanyLogType.ContractPosted, $"Accepted job {job.Id} from {job.PosterId}", actor);
             return null;
         }
@@ -148,6 +149,8 @@ public sealed partial class CompanyManager
             job.TakerId = null;
             job.Status = JobWorking;
             await _db.UpsertCompanyJob(job);
+            await SetJobDeadline(job.Id, null);
+            await CountJob(company.Id, abandoned: true);
             await AddLog(company, CompanyLogType.ContractPosted, $"Abandoned job {job.Id}", actor);
             return null;
         }
@@ -256,6 +259,10 @@ public sealed partial class CompanyManager
 
             job.Status = JobWorking;
             await _db.UpsertCompanyJob(job);
+            // A rejection late in the term must not run the taker out of time on the spot.
+            var grace = DateTime.UtcNow + TimeSpan.FromMinutes(CompanyOrgLimits.JobRejectGraceMinutes);
+            if (GetJobDeadline(job.Id) is not { } deadline || deadline < grace)
+                await SetJobDeadline(job.Id, grace);
             await AddLog(company, CompanyLogType.ContractPosted, $"Rejected the report for job {job.Id}", actor);
             return (null, job.TakerId);
         }
@@ -279,6 +286,8 @@ public sealed partial class CompanyManager
 
             _jobs.Remove(job);
             await _db.DeleteCompanyJob(job.Id);
+            await SetJobDeadline(job.Id, null);
+            await CountJob(company.Id, completed: true);
             await AddLog(company, CompanyLogType.ContractCompleted, $"Finished job {job.Id} from {job.PosterId}", actor);
             return job;
         }
@@ -345,9 +354,19 @@ public sealed partial class CompanyManager
         if (job.TakerId != null)
             takerName = _proto.TryIndex<CompanyPrototype>(job.TakerId, out var taker) ? taker.Name : job.TakerId;
 
+        var (takerDone, takerFailed) = job.TakerId != null ? GetJobRecord(job.TakerId) : (0, 0);
+        var (posterDone, posterFailed) = GetJobRecord(job.PosterId);
         return new CompanyJobData
         {
             Id = job.Id,
+            TakerId = job.TakerId,
+            DeadlineUnix = job.TakerId != null && GetJobDeadline(job.Id) is { } deadline
+                ? new DateTimeOffset(deadline).ToUnixTimeSeconds()
+                : 0,
+            TakerDone = takerDone,
+            TakerFailed = takerFailed,
+            PosterDone = posterDone,
+            PosterFailed = posterFailed,
             PosterId = job.PosterId,
             PosterName = name,
             Description = job.Description,

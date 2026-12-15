@@ -142,6 +142,13 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
             case CompanyManagementUiAction.RejectJob:
                 await HandleOperations(args.Actor, session, company, msg);
                 break;
+
+            case CompanyManagementUiAction.StartFundraiser:
+            case CompanyManagementUiAction.CancelFundraiser:
+            case CompanyManagementUiAction.PledgeFundraiser:
+            case CompanyManagementUiAction.FinishFundraiser:
+                await HandleFundraiser(args.Actor, session, company, msg);
+                break;
         }
 
         UpdateUi(uid, GetEntity(args.LoaderUid), args.Actor);
@@ -216,8 +223,7 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
             : CompanyAccessTier.None;
         state.Bulletin = _company.GetBulletin(company.Value);
         state.BankBalance = _company.GetBankBalance(company.Value);
-        state.VaultWidth = _vault.GetWidth(company.Value.Id);
-        state.VaultHeight = _vault.GetHeight(company.Value.Id);
+        state.VaultSlots = _vault.GetSlots(company.Value.Id);
         state.AtWar = _company.IsAtWar(company.Value);
         state.SpendableBalance = _company.GetSpendableBalance(company.Value);
         state.WarReserve = CompanyOrgLimits.WarTreasuryReserve;
@@ -241,11 +247,33 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
                 Note = c.Note,
                 Color = c.Color,
                 IconId = c.Icon?.Id,
+                MemberCount = _company.GetCompanyMembers(c.ID).Count,
+                JobsDone = _company.GetJobRecord(c.ID).Done,
+                JobsFailed = _company.GetJobRecord(c.ID).Failed,
             })
+            .ToList();
+
+        state.CompanyIconId = companyProto.Icon?.Id;
+        state.CompanyColor = companyProto.Color;
+        state.OnlineCount = state.Roster.Count(member => member.Online);
+        var visible = state.InviteableCompanies.Select(c => c.Id).ToHashSet();
+        visible.Add(company.Value.Id);
+        state.WorldRelations = _company.GetWorldRelations()
+            .Where(rel => visible.Contains(rel.CompanyA) && visible.Contains(rel.CompanyB))
             .ToList();
 
         FillDevelopment(state, company.Value, isOwner);
         state.Jobs = _company.VisibleJobs(company.Value.Id).ToList();
+        (state.JobsDone, state.JobsFailed) = _company.GetJobRecord(company.Value.Id);
+        if (_company.TryGetFundraiser(company.Value, out var fundGoal, out var fundPool, out var pledges))
+        {
+            state.FundraiserProject = fundGoal;
+            state.FundraiserPool = (int) Math.Min(fundPool, int.MaxValue);
+            state.FundraiserPledges = pledges
+                .OrderByDescending(p => p.Amount)
+                .Select(p => new CompanyPledgeData { Name = p.Name, Amount = (int) Math.Min(p.Amount, int.MaxValue) })
+                .ToList();
+        }
 
         _cartridgeLoader.UpdateCartridgeUiState(loader, state);
     }

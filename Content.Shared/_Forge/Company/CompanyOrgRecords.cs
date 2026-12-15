@@ -55,6 +55,22 @@ public sealed class CompanyPickerEntry
     public string Note = string.Empty;
     public Color Color = Color.White;
     public string? IconId;
+    /// <summary>Whitelisted members of the company. Sizes its node on the diplomacy map.</summary>
+    public int MemberCount;
+    /// <summary>Jobs this company finished and failed as a taker.</summary>
+    public int JobsDone;
+    public int JobsFailed;
+}
+
+/// <summary>
+/// One war or alliance anywhere in the sector, for the diplomacy map. Neutral pairs are not sent.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class CompanyWorldRelationData
+{
+    public string CompanyA = string.Empty;
+    public string CompanyB = string.Empty;
+    public CompanyRelationKind Kind;
 }
 
 [Serializable, NetSerializable]
@@ -77,6 +93,7 @@ public sealed class CompanyLogData
     public long Id;
     public CompanyLogType LogType;
     public string Message = string.Empty;
-    public TimeSpan Timestamp;
+    /// <summary>UTC time the entry was written.</summary>
+    public DateTime Timestamp;
     public string? ActorName;
 }

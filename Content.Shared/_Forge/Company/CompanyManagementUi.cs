@@ -46,9 +46,28 @@ public sealed class CompanyManagementUiState : BoundUserInterfaceState
     public int ActiveContractTreasuryPay;
     public bool ActiveContractFunded;
     public long ResearchPoints;
-    public int VaultWidth = CompanyOrgLimits.VaultGrid;
-    public int VaultHeight = CompanyOrgLimits.VaultGrid;
+    public int VaultSlots = CompanyOrgLimits.VaultSlots;
     public List<CompanyJobData> Jobs = new();
+    /// <summary>Our own icon and color, for the overview header and the diplomacy map centre.</summary>
+    public string? CompanyIconId;
+    public Color CompanyColor = Color.White;
+    public int OnlineCount;
+    /// <summary>Every war and alliance in the sector, ours included.</summary>
+    public List<CompanyWorldRelationData> WorldRelations = new();
+    /// <summary>Our own record as a job taker.</summary>
+    public int JobsDone;
+    public int JobsFailed;
+    /// <summary>The goal the members are raising money for, if any.</summary>
+    public string? FundraiserProject;
+    public int FundraiserPool;
+    public List<CompanyPledgeData> FundraiserPledges = new();
+}
+
+[Serializable, NetSerializable]
+public sealed class CompanyPledgeData
+{
+    public string Name = string.Empty;
+    public int Amount;
 }
 
 [Serializable, NetSerializable]
@@ -70,6 +89,14 @@ public sealed class CompanyJobData
     public bool Reported;
     /// <summary>The poster confirmed the job. The taker can now claim the reward at a task board.</summary>
     public bool Approved;
+    public string? TakerId;
+    /// <summary>When the taker runs out of time, unix seconds; 0 when nobody has taken it.</summary>
+    public long DeadlineUnix;
+    /// <summary>Jobs the taker / poster finished and failed (dropped or ran out of time) as a taker.</summary>
+    public int TakerDone;
+    public int TakerFailed;
+    public int PosterDone;
+    public int PosterFailed;
 }
 
 public static class CompanyJobReward
@@ -148,6 +175,10 @@ public enum CompanyManagementUiAction : byte
     ReportJobDone,
     ApproveJob,
     RejectJob,
+    StartFundraiser,
+    CancelFundraiser,
+    PledgeFundraiser,
+    FinishFundraiser,
 }
 
 [Serializable, NetSerializable]

@@ -11,8 +11,7 @@ using Content.Shared._WF.SafetyDepositBox.BUI;
 using Content.Shared._WF.SafetyDepositBox.Components;
 using Content.Shared._WF.SafetyDepositBox.Events;
 using Content.Shared.Database;
-using Content.Shared.Storage;
-using Content.Shared.Storage.EntitySystems;
+using Content.Shared._Forge.SlotStorage; // Forge-Change: slot list instead of grid storage
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Labels.Components;
 using Content.Shared.Labels.EntitySystems;
@@ -37,7 +36,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private IServerDbManager _dbManager = default!;
-    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedSlotStorageSystem _slotStorage = default!; // Forge-Change: slot list instead of grid storage
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedLabelSystem _label = default!; // Wicce: LabelSystem -> SharedLabelSystem
     [Dependency] private IServerPreferencesManager _prefsManager = default!;
@@ -361,7 +360,9 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         }
 
         // Serialize the contents
-        if (!TryComp<StorageComponent>(boxEntity.Value, out var storageComp))
+        // Forge-Change-Start: boxes hold a slot list now
+        if (!TryComp<SlotStorageComponent>(boxEntity.Value, out var storageComp))
+        // Forge-Change-End
         {
             ConsolePopup(player, Loc.GetString("safety-deposit-console-error-no-storage"));
             PlayDenySound(uid, component);
@@ -377,7 +378,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
         EntityUid player,
         EntityUid boxEntity,
         SafetyDepositBoxComponent boxComp,
-        StorageComponent storageComp)
+        SlotStorageComponent storageComp) // Forge-Change: slot list
     {
         var entityDataList = new List<string>();
         var nestedRefused = EjectNestedRefused(player, boxEntity, storageComp);
@@ -614,7 +615,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
 
             // Deserialize and spawn items into the box
             var refused = 0;
-            if (TryComp<StorageComponent>(boxEntity, out var storageComp))
+            if (TryComp<SlotStorageComponent>(boxEntity, out var storageComp)) // Forge-Change: slot list
             {
                 foreach (var itemData in box.Items)
                 {
@@ -634,7 +635,11 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                         ClearSavedCooldowns(itemEntity);
 
                         // Insert into storage
-                        if (!_storage.Insert(boxEntity, itemEntity, out _, storageComp: storageComp, playSound: false))
+                        // Forge-Change-Start: a box saved with more items than slots keeps them all;
+                        // only what the box refuses outright, such as a bag, comes back beside it.
+                        if (!_slotStorage.CanAccept((boxEntity, storageComp), itemEntity, out _) ||
+                            !_slotStorage.InsertRestored((boxEntity, storageComp), itemEntity))
+                        // Forge-Change-End
                         {
                             DropRefusedItem(player, boxId, boxEntity, itemEntity);
                             refused++;
@@ -649,7 +654,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             }
             else
             {
-                Log.Error($"Box entity {boxEntity} has no StorageComponent!");
+                Log.Error($"Box entity {boxEntity} has no SlotStorageComponent!"); // Forge-Change: slot list
             }
 
             // Clear items from database

@@ -11,7 +11,7 @@ namespace Content.Client._Forge.Company;
 /// </summary>
 public sealed class CompanyManagementWindow : FancyWindow
 {
-    public static readonly Vector2 PreferredSize = new(1080, 680);
+    public static readonly Vector2 PreferredSize = new(1240, 760);
     public static readonly Vector2 PreferredMinSize = new(860, 540);
 
     public CompanyManagementUiFragment Fragment { get; }

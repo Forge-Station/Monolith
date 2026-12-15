@@ -3,9 +3,11 @@ safety-deposit-console-title = Safety Deposit Box Console
 safety-deposit-console-header = Safety Deposit Box Management
 safety-deposit-console-purchase-section = Purchase New Box
 safety-deposit-console-bank-payment-note = Cost will be deducted from your bank account.
-safety-deposit-console-purchase-small = Small (2x2) - ${$cost}
-safety-deposit-console-purchase-medium = Medium (2x4) - ${$cost}
-safety-deposit-console-purchase-large = Large (2x6) - ${$cost}
+# Forge-Change-Start: boxes hold slots, one item or stack each
+safety-deposit-console-purchase-small = Small (2 slots) - ${$cost}
+safety-deposit-console-purchase-medium = Medium (4 slots) - ${$cost}
+safety-deposit-console-purchase-large = Large (6 slots) - ${$cost}
+# Forge-Change-End
 safety-deposit-console-deposit-section = Deposit Box
 safety-deposit-console-box-in-slot = Box {$id} in slot
 safety-deposit-console-no-box-in-slot = No box in slot

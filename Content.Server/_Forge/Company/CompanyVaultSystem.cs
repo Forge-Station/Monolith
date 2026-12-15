@@ -7,13 +7,10 @@ using Content.Server.Popups;
 using Content.Server._Mono.Company;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
+using Content.Shared._Forge.SlotStorage;
 using Content.Shared.GameTicking;
-using Content.Shared.Paper;
-using Content.Shared.Storage;
-using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Timing.Components;
 using Content.Shared.Timing.Systems;
-using Content.Shared.UserInterface;
 using Robust.Shared.Containers;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
@@ -24,23 +21,25 @@ namespace Content.Server._Forge.Company;
 
 /// <summary>
 /// One safe per company. Items are written to the database, so they are still there next shift.
-/// The grid size is stored with them; <see cref="TryResize"/> is how a later upgrade grows it.
+/// The safe is a list of slots, one item or stack each. The slot count is stored with the items;
+/// <see cref="TryResize"/> is how a later upgrade grows it.
 /// </summary>
 public sealed class CompanyVaultSystem : EntitySystem
 {
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private CompanyManager _companies = default!;
-    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedSlotStorageSystem _slots = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private MapLoaderSystem _loader = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private PaperSystem _paper = default!;
 
     private readonly Dictionary<string, EntityUid> _vaults = new();
-    private readonly Dictionary<string, (int Width, int Height)> _sizes = new();
+    private readonly Dictionary<string, int> _sizes = new();
     private readonly Dictionary<string, SemaphoreSlim> _gates = new();
+    private readonly HashSet<EntityUid> _toNullspace = new();
     private bool _shuttingDown;
 
     public override void Initialize()
@@ -48,22 +47,17 @@ public sealed class CompanyVaultSystem : EntitySystem
         SubscribeLocalEvent<CompanyVaultComponent, EntInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<CompanyVaultComponent, EntRemovedFromContainerMessage>(OnRemoved);
         SubscribeLocalEvent<CompanyVaultComponent, BoundUIClosedEvent>(OnUiClosed);
-        // Broadcast, not a StorageComponent subscription: that one already belongs to SharedStorageSystem.
+        SubscribeLocalEvent<CompanyVaultComponent, SlotStorageLockedEvent>(OnLockedCheck);
+        // Broadcast: a guard for anything that reaches the container without going through the slot list.
         SubscribeLocalEvent<ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
         SubscribeLocalEvent<ContainerIsRemovingAttemptEvent>(OnRemoveAttempt);
-        SubscribeAllEvent<StorageInteractWithItemEvent>(OnReadItem);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
         _ = LoadSizes();
     }
 
-    public int GetWidth(string companyId)
+    public int GetSlots(string companyId)
     {
-        return _sizes.TryGetValue(companyId, out var size) ? size.Width : CompanyOrgLimits.VaultGrid;
-    }
-
-    public int GetHeight(string companyId)
-    {
-        return _sizes.TryGetValue(companyId, out var size) ? size.Height : CompanyOrgLimits.VaultGrid;
+        return _sizes.TryGetValue(companyId, out var slots) ? slots : CompanyOrgLimits.VaultSlots;
     }
 
     public async Task Open(EntityUid actor, ICommonSession session, string companyId)
@@ -86,10 +80,9 @@ public sealed class CompanyVaultSystem : EntitySystem
                 comp.CompanyId = companyId;
                 comp.Restoring = true;
                 var record = await _db.GetCompanyVault(companyId);
-                comp.Width = record.Width;
-                comp.Height = record.Height;
-                ApplyGrid(vault, record.Width, record.Height);
-                _sizes[companyId] = (record.Width, record.Height);
+                comp.Slots = record.Width;
+                _slots.SetSlots(vault, record.Width);
+                _sizes[companyId] = record.Width;
                 Restore(vault, comp, record.Items);
                 comp.Restoring = false;
                 _vaults[companyId] = vault;
@@ -105,7 +98,7 @@ public sealed class CompanyVaultSystem : EntitySystem
             vaultComp.Writable = true;
             _transform.SetCoordinates(vault, new EntityCoordinates(actor, Vector2.Zero));
             vaultComp.OpenedBy = actor;
-            _storage.OpenStorageUI(vault, actor, silent: true);
+            _ui.OpenUi(vault, SlotStorageUiKey.Key, actor);
             if (!vaultComp.Writable)
                 _popup.PopupEntity(Loc.GetString("company-vault-readonly"), actor, actor);
         }
@@ -122,12 +115,12 @@ public sealed class CompanyVaultSystem : EntitySystem
     }
 
     /// <summary>
-    /// Changes the safe's grid. Items already inside stay put. A later company upgrade calls this.
+    /// Changes how many slots the safe has. Items already inside stay, even past a smaller count.
+    /// A later company upgrade calls this.
     /// </summary>
-    public async Task<bool> TryResize(string companyId, int width, int height)
+    public async Task<bool> TryResize(string companyId, int slots)
     {
-        width = Math.Clamp(width, 1, CompanyOrgLimits.VaultGridMax);
-        height = Math.Clamp(height, 1, CompanyOrgLimits.VaultGridMax);
+        slots = Math.Clamp(slots, 1, CompanyOrgLimits.VaultSlotsMax);
 
         var gate = Gate(companyId);
         await gate.WaitAsync();
@@ -137,19 +130,18 @@ public sealed class CompanyVaultSystem : EntitySystem
                 Exists(vault) &&
                 TryComp(vault, out CompanyVaultComponent? comp))
             {
-                comp.Width = width;
-                comp.Height = height;
-                ApplyGrid(vault, width, height);
+                comp.Slots = slots;
+                _slots.SetSlots(vault, slots);
                 var items = ReadItems(vault);
                 items.AddRange(comp.Unloaded);
-                _sizes[companyId] = (width, height);
-                await _db.SetCompanyVault(companyId, width, height, items);
+                _sizes[companyId] = slots;
+                await _db.SetCompanyVault(companyId, slots, 1, items);
                 return true;
             }
 
             var record = await _db.GetCompanyVault(companyId);
-            _sizes[companyId] = (width, height);
-            await _db.SetCompanyVault(companyId, width, height, record.Items);
+            _sizes[companyId] = slots;
+            await _db.SetCompanyVault(companyId, slots, 1, record.Items);
             return true;
         }
         catch (Exception ex)
@@ -173,7 +165,7 @@ public sealed class CompanyVaultSystem : EntitySystem
                     continue;
 
                 var record = await _db.GetCompanyVault(proto.ID);
-                _sizes[proto.ID] = (record.Width, record.Height);
+                _sizes[proto.ID] = record.Width;
             }
         }
         catch (Exception ex)
@@ -194,21 +186,42 @@ public sealed class CompanyVaultSystem : EntitySystem
 
     private void OnContentsChanged(EntityUid uid, CompanyVaultComponent comp, ContainerModifiedMessage args)
     {
-        if (comp.Restoring || _shuttingDown || args.Container.ID != StorageComponent.ContainerId)
+        if (comp.Restoring || _shuttingDown || args.Container.ID != SlotStorageComponent.ContainerId)
             return;
 
         _ = Save(uid, comp);
     }
 
+    private void OnLockedCheck(EntityUid uid, CompanyVaultComponent comp, ref SlotStorageLockedEvent args)
+    {
+        if (!comp.Writable && !comp.Restoring)
+            args.Locked = true;
+    }
+
     private void OnUiClosed(EntityUid uid, CompanyVaultComponent comp, BoundUIClosedEvent args)
     {
-        if (!StorageComponent.StorageUiKey.Key.Equals(args.UiKey) || args.Actor != comp.OpenedBy)
+        if (!SlotStorageUiKey.Key.Equals(args.UiKey) || args.Actor != comp.OpenedBy)
             return;
 
         comp.OpenedBy = null;
         comp.Writable = false;
-        if (Exists(uid))
-            _transform.SetMapCoordinates(uid, MapCoordinates.Nullspace);
+        // Not moved here: the UI system is still closing this window. SetMapCoordinates cannot take nullspace.
+        _toNullspace.Add(uid);
+    }
+
+    public override void Update(float frameTime)
+    {
+        if (_toNullspace.Count == 0)
+            return;
+
+        foreach (var uid in _toNullspace)
+        {
+            // Opened again before this tick: it stays with whoever has it now.
+            if (TryComp(uid, out CompanyVaultComponent? comp) && comp.OpenedBy == null)
+                _transform.DetachEntity(uid, Transform(uid));
+        }
+
+        _toNullspace.Clear();
     }
 
     private void OnCleanup(RoundRestartCleanupEvent ev)
@@ -221,7 +234,7 @@ public sealed class CompanyVaultSystem : EntitySystem
 
             var items = ReadItems(vault);
             items.AddRange(comp.Unloaded);
-            _ = _db.SetCompanyVault(company, comp.Width, comp.Height, items);
+            _ = _db.SetCompanyVault(company, comp.Slots, 1, items);
         }
     }
 
@@ -236,8 +249,8 @@ public sealed class CompanyVaultSystem : EntitySystem
 
             var items = ReadItems(uid);
             items.AddRange(comp.Unloaded);
-            _sizes[comp.CompanyId] = (comp.Width, comp.Height);
-            await _db.SetCompanyVault(comp.CompanyId, comp.Width, comp.Height, items);
+            _sizes[comp.CompanyId] = comp.Slots;
+            await _db.SetCompanyVault(comp.CompanyId, comp.Slots, 1, items);
         }
         catch (Exception ex)
         {
@@ -249,10 +262,14 @@ public sealed class CompanyVaultSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Puts saved items back. Everything goes in, even past the slot count or a bag saved back when the safe
+    /// was a grid: the company can take those out, but not put them back.
+    /// </summary>
     private void Restore(EntityUid vault, CompanyVaultComponent comp, List<string> items)
     {
         comp.Unloaded.Clear();
-        if (!TryComp<StorageComponent>(vault, out var storage))
+        if (!TryComp<SlotStorageComponent>(vault, out var storage))
             return;
 
         foreach (var data in items)
@@ -268,7 +285,7 @@ public sealed class CompanyVaultSystem : EntitySystem
 
                 var item = loaded.Value.Owner;
                 ClearCooldowns(item);
-                if (!_storage.Insert(vault, item, out _, storageComp: storage, playSound: false))
+                if (!_slots.InsertRestored((vault, storage), item))
                 {
                     QueueDel(item);
                     comp.Unloaded.Add(data);
@@ -285,7 +302,7 @@ public sealed class CompanyVaultSystem : EntitySystem
     private List<string> ReadItems(EntityUid vault)
     {
         var list = new List<string>();
-        if (!TryComp<StorageComponent>(vault, out var storage))
+        if (!TryComp<SlotStorageComponent>(vault, out var storage))
             return list;
 
         foreach (var item in storage.Container.ContainedEntities)
@@ -305,16 +322,6 @@ public sealed class CompanyVaultSystem : EntitySystem
         }
 
         return list;
-    }
-
-    private void ApplyGrid(EntityUid vault, int width, int height)
-    {
-        if (!TryComp<StorageComponent>(vault, out var storage))
-            return;
-
-        storage.Grid.Clear();
-        storage.Grid.Add(new Box2i(0, 0, Math.Max(0, width - 1), Math.Max(0, height - 1)));
-        Dirty(vault, storage);
     }
 
     private void ClearCooldowns(EntityUid item)
@@ -344,23 +351,6 @@ public sealed class CompanyVaultSystem : EntitySystem
             return;
 
         args.Cancel();
-    }
-
-    /// <summary>
-    /// A click in read-only mode cannot take the item. Papers still open for reading.
-    /// </summary>
-    private void OnReadItem(StorageInteractWithItemEvent msg, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession.AttachedEntity is not { } actor)
-            return;
-
-        if (!TryGetEntity(msg.StorageUid, out var storage) || !TryGetEntity(msg.InteractedItemUid, out var item))
-            return;
-
-        if (!IsInsideReadOnlyVault(storage.Value))
-            return;
-
-        _paper.TryOpenReadUi(item.Value, actor);
     }
 
     private bool IsInsideReadOnlyVault(EntityUid uid)

@@ -38,10 +38,9 @@ public sealed partial class CompanyManagementUiFragment
             .ThenBy(company => Display(company.Name))
             .ToList();
 
-        _relationsTab.AddChild(BuildAllyWarToggle(state));
-
         if (companies.Count == 0)
         {
+            _relationsTab.AddChild(BuildAllyWarToggle(state));
             _relationsTab.AddChild(_styles.MakeListPanel(_styles.MakeText(Loc.GetString("company-pda-relations-none")), verticalExpand: false));
             return;
         }
@@ -49,17 +48,35 @@ public sealed partial class CompanyManagementUiFragment
         if (_selectedRelationCompany == null || companies.All(company => company.Id != _selectedRelationCompany))
             _selectedRelationCompany = companies[0].Id;
 
-        var wars = companies.Count(company => kindById.GetValueOrDefault(company.Id) == CompanyRelationKind.War);
-        var allies = companies.Count(company => kindById.GetValueOrDefault(company.Id) == CompanyRelationKind.Alliance);
-        var summary = new BoxContainer
+        // Toolbar: list / map switch, standing counts, the ally-war switch.
+        var toolbar = new BoxContainer
         {
             Orientation = LayoutOrientation.Horizontal,
-            SeparationOverride = 16,
-            Margin = new Thickness(2, 0, 2, 6),
+            SeparationOverride = 6,
+            Margin = new Thickness(0, 0, 0, 6),
         };
-        summary.AddChild(StanceLabel(Loc.GetString("company-pda-relations-war-count", ("count", wars)), CompanyRelationKind.War));
-        summary.AddChild(StanceLabel(Loc.GetString("company-pda-relations-alliance-count", ("count", allies)), CompanyRelationKind.Alliance));
-        _relationsTab.AddChild(summary);
+        var listMode = ModeButton(Loc.GetString("company-ui-relations-list"), !_relationsMap, () =>
+        {
+            _relationsMap = false;
+            PreserveView(RebuildRelations);
+        });
+        var mapMode = ModeButton(Loc.GetString("company-ui-relations-map"), _relationsMap, () =>
+        {
+            _relationsMap = true;
+            PreserveView(RebuildRelations);
+        });
+        toolbar.AddChild(listMode);
+        toolbar.AddChild(mapMode);
+
+        var wars = companies.Count(company => kindById.GetValueOrDefault(company.Id) == CompanyRelationKind.War);
+        var allies = companies.Count(company => kindById.GetValueOrDefault(company.Id) == CompanyRelationKind.Alliance);
+        var counts = new BoxContainer { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 14, Margin = new Thickness(10, 0, 0, 0), VerticalAlignment = VAlignment.Center };
+        counts.AddChild(StanceLabel(Loc.GetString("company-pda-relations-war-count", ("count", wars)), CompanyRelationKind.War));
+        counts.AddChild(StanceLabel(Loc.GetString("company-pda-relations-alliance-count", ("count", allies)), CompanyRelationKind.Alliance));
+        toolbar.AddChild(counts);
+        toolbar.AddChild(new Control { HorizontalExpand = true });
+        toolbar.AddChild(BuildAllyWarToggle(state));
+        _relationsTab.AddChild(toolbar);
 
         var columns = new BoxContainer
         {
@@ -69,19 +86,135 @@ public sealed partial class CompanyManagementUiFragment
             SeparationOverride = 10,
         };
 
-        var list = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4, Margin = new Thickness(4) };
-        foreach (var company in companies)
+        if (_relationsMap)
         {
-            var kind = kindById.GetValueOrDefault(company.Id);
-            list.AddChild(BuildRelationRow(company, kind, company.Id == _selectedRelationCompany, state));
+            columns.AddChild(BuildDiplomacyMap(state, companies, kindById));
         }
+        else
+        {
+            var left = new BoxContainer { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true, SeparationOverride = 4 };
+            var search = Draft(RelationSearchDraft, Loc.GetString("company-ui-relations-search"));
+            search.OnTextChanged += _ => _deferredRebuild = RebuildRelations;
+            left.AddChild(search);
 
-        // No scroll of its own: the whole tab already scrolls, a second one made two bars side by side.
-        columns.AddChild(_styles.MakeListPanel(list, verticalExpand: false));
+            var query = _drafts.GetValueOrDefault(RelationSearchDraft)?.Trim();
+            var list = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2, Margin = new Thickness(4) };
+            foreach (var company in companies)
+            {
+                if (!string.IsNullOrEmpty(query) &&
+                    !Display(company.Name).Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    continue;
+                }
+
+                var kind = kindById.GetValueOrDefault(company.Id);
+                list.AddChild(BuildRelationRow(company, kind, company.Id == _selectedRelationCompany, state));
+            }
+
+            // No scroll of its own: the whole tab already scrolls, a second one made two bars side by side.
+            left.AddChild(_styles.MakeListPanel(list, verticalExpand: false));
+            columns.AddChild(left);
+        }
 
         var selected = companies.First(company => company.Id == _selectedRelationCompany);
         columns.AddChild(BuildRelationDetail(selected, kindById.GetValueOrDefault(selected.Id), state));
         _relationsTab.AddChild(columns);
+    }
+
+    private const string RelationSearchDraft = "relation-search";
+
+    private Control BuildDiplomacyMap(
+        CompanyManagementUiState state,
+        List<CompanyPickerEntry> companies,
+        Dictionary<string, CompanyRelationKind> kindById)
+    {
+        var self = new CompanyDiplomacyMapControl.Node
+        {
+            Id = state.CompanyId?.Id ?? string.Empty,
+            Name = Display(state.CompanyName),
+            Color = state.CompanyColor,
+            Icon = TryGetCompanyIcon(state.CompanyIconId, out var selfIcon) ? selfIcon : null,
+            Members = state.MemberCount,
+        };
+
+        var names = companies.ToDictionary(company => company.Id, company => Display(company.Name));
+        if (state.CompanyId is { } ownId)
+            names[ownId.Id] = Display(state.CompanyName);
+
+        var nodes = companies.Select(company =>
+        {
+            var kind = kindById.GetValueOrDefault(company.Id);
+            var pending = AlliancePending(state, company.Id, kind);
+            return new CompanyDiplomacyMapControl.Node
+            {
+                Id = company.Id,
+                Name = Display(company.Name),
+                Color = company.Color,
+                Icon = TryGetCompanyIcon(company.IconId, out var icon) ? icon : null,
+                Members = company.MemberCount,
+                Kind = kind,
+                Pending = pending,
+                Lines = MapCardLines(company, kind, pending, state, names),
+            };
+        });
+
+        _map.SetData(self, nodes, state.WorldRelations, _selectedRelationCompany);
+        _map.Orphan();
+
+        var frame = new PanelContainer
+        {
+            HorizontalExpand = true,
+            VerticalExpand = true,
+            MinHeight = 480,
+            PanelOverride = _styles.MakePanelBox(_styles.Theme.ListPanelBackground, _styles.Theme.ListPanelBorder, 1, new Thickness(2)),
+        };
+        frame.AddChild(_map);
+        return frame;
+    }
+
+    /// <summary>What the map card says about a company when hovered.</summary>
+    private List<(string, Color?)> MapCardLines(
+        CompanyPickerEntry company,
+        CompanyRelationKind kind,
+        bool pending,
+        CompanyManagementUiState state,
+        Dictionary<string, string> names)
+    {
+        var lines = new List<(string, Color?)>();
+        var stance = pending
+            ? Loc.GetString("company-pda-relation-alliance-pending")
+            : Loc.GetString($"company-pda-relation-{kind.ToString().ToLowerInvariant()}");
+        lines.Add((Loc.GetString("company-ui-map-card-stance", ("stance", stance)),
+            pending ? CompanyDiplomacyMapControl.AllianceColor : kind == CompanyRelationKind.Neutral ? null : RelationColor(kind)));
+        lines.Add((Loc.GetString("company-ui-map-card-members", ("count", company.MemberCount)), null));
+        lines.Add((Loc.GetString("company-ui-map-card-record", ("record", Reliability(company.JobsDone, company.JobsFailed))),
+            company.JobsDone + company.JobsFailed > 0 ? ReliabilityColor(company.JobsDone, company.JobsFailed) : null));
+
+        var wars = new List<string>();
+        var allies = new List<string>();
+        foreach (var rel in state.WorldRelations)
+        {
+            string? other = rel.CompanyA == company.Id ? rel.CompanyB : rel.CompanyB == company.Id ? rel.CompanyA : null;
+            if (other == null || !names.TryGetValue(other, out var name))
+                continue;
+            (rel.Kind == CompanyRelationKind.War ? wars : allies).Add(name);
+        }
+
+        lines.Add((wars.Count == 0
+            ? Loc.GetString("company-ui-map-card-no-wars")
+            : Loc.GetString("company-ui-map-card-wars", ("list", ShortList(wars))), wars.Count > 0 ? CompanyDiplomacyMapControl.WarColor : null));
+        lines.Add((allies.Count == 0
+            ? Loc.GetString("company-ui-map-card-no-allies")
+            : Loc.GetString("company-ui-map-card-allies", ("list", ShortList(allies))), allies.Count > 0 ? CompanyDiplomacyMapControl.AllianceColor : null));
+        lines.Add((Loc.GetString("company-ui-map-card-click"), null));
+        return lines;
+    }
+
+    private static string ShortList(List<string> names)
+    {
+        return names.Count <= 3
+            ? string.Join(", ", names)
+            : Loc.GetString("company-ui-map-card-more", ("list", string.Join(", ", names.Take(3))), ("count", names.Count - 3));
     }
 
     private Control BuildAllyWarToggle(CompanyManagementUiState state)
@@ -106,16 +239,10 @@ public sealed partial class CompanyManagementUiFragment
             });
         };
 
-        var body = new BoxContainer
-        {
-            Orientation = LayoutOrientation.Vertical,
-            SeparationOverride = 4,
-        };
-        body.AddChild(box);
-        body.AddChild(_styles.MakeText(Loc.GetString("company-ally-war-purpose"), _styles.Theme.SubText));
-        var card = _styles.MakeCard(body);
-        card.Margin = new Thickness(0, 0, 0, 6);
-        return card;
+        box.HorizontalExpand = false;
+        box.ToolTip = Loc.GetString("company-ally-war-purpose");
+        box.VerticalAlignment = VAlignment.Center;
+        return box;
     }
 
     private Control BuildRelationRow(CompanyPickerEntry company, CompanyRelationKind kind, bool selected, CompanyManagementUiState state)
@@ -165,7 +292,7 @@ public sealed partial class CompanyManagementUiFragment
         button.OnPressed += _ =>
         {
             _selectedRelationCompany = id;
-            RebuildRelations();
+            PreserveView(RebuildRelations);
         };
         button.AddChild(card);
         return button;
@@ -182,7 +309,7 @@ public sealed partial class CompanyManagementUiFragment
         var root = new BoxContainer
         {
             Orientation = LayoutOrientation.Vertical,
-            SetWidth = 340,
+            HorizontalExpand = true,
             SeparationOverride = 8,
         };
 
@@ -213,40 +340,38 @@ public sealed partial class CompanyManagementUiFragment
 
         root.AddChild(_styles.MakeText(Loc.GetString($"company-pda-relation-blurb-{kind.ToString().ToLowerInvariant()}"), color));
 
-        AddRichBlock(root, "company-pda-relation-dossier", Display(company.Description));
-        AddRichBlock(root, "company-pda-relation-note", Display(company.Note));
-
         var canWar = state.IsOwner || (state.Permissions & CompanyPermission.DeclareWar) != 0;
         var canAlliance = state.IsOwner || (state.Permissions & CompanyPermission.DeclareAlliance) != 0;
         var actions = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4 };
-        if (state.AtWar)
-            actions.AddChild(_styles.MakeText(WarFreezeText(state)));
         LineEdit? statement = null;
         if (canWar || canAlliance)
         {
-            statement = _styles.MakeLineEdit(Loc.GetString("company-pda-relation-statement"));
+            statement = Draft($"statement-{company.Id}", Loc.GetString("company-pda-relation-statement"));
             actions.AddChild(statement);
         }
 
         string? Words() => string.IsNullOrWhiteSpace(statement?.Text) ? null : statement.Text.Trim();
 
-        if (canWar)
+        // Declaring war on someone we already fight is impossible; the button only cluttered the panel.
+        if (canWar && kind != CompanyRelationKind.War)
         {
-            actions.AddChild(RelationButton(
+            var war = ConfirmButton($"war-{company.Id}",
                 Loc.GetString("company-pda-declare-war-priced", ("cost", Money(state.WarCost))),
-                kind == CompanyRelationKind.War || state.SpendableBalance < state.WarCost,
                 () => Send(new CompanyManagementUiMessageEvent
                 {
                     Action = CompanyManagementUiAction.SetRelation,
                     CompanyId = company.Id,
                     RelationKind = CompanyRelationKind.War,
                     Text = Words(),
-                })));
+                }));
+            war.HorizontalExpand = true;
+            war.Disabled = state.SpendableBalance < state.WarCost;
+            actions.AddChild(war);
             AddPriceNote(actions, state.WarCost, state.SpendableBalance, "company-diplomacy-war-purpose");
         }
 
         if (canAlliance && kind == CompanyRelationKind.War)
-            actions.AddChild(_styles.MakeText(Loc.GetString("company-alliance-at-war")));
+            actions.AddChild(_styles.MakeText(Loc.GetString("company-alliance-at-war"), _styles.Theme.SubText));
         else if (canAlliance && kind != CompanyRelationKind.Alliance)
             AddAlliancePanel(actions, company, RelationWith(state, company.Id), state, Words);
 
@@ -254,22 +379,63 @@ public sealed partial class CompanyManagementUiFragment
             AddPeacePanel(actions, company, RelationWith(state, company.Id), state, Words);
         else if ((canWar || canAlliance) && kind == CompanyRelationKind.Alliance)
         {
-            actions.AddChild(RelationButton(
+            var breakButton = ConfirmButton($"break-{company.Id}",
                 Loc.GetString("company-pda-break-alliance-priced", ("cost", Money(state.BreakAllianceCost))),
-                state.SpendableBalance < state.BreakAllianceCost,
                 () => Send(new CompanyManagementUiMessageEvent
                 {
                     Action = CompanyManagementUiAction.ClearRelation,
                     CompanyId = company.Id,
                     Text = Words(),
-                })));
+                }));
+            breakButton.HorizontalExpand = true;
+            breakButton.Disabled = state.SpendableBalance < state.BreakAllianceCost;
+            actions.AddChild(breakButton);
             AddPriceNote(actions, state.BreakAllianceCost, state.SpendableBalance, "company-diplomacy-break-purpose");
         }
 
         if (actions.ChildCount > 0)
-            root.AddChild(actions);
+        {
+            // Rules of war and peace are long and the same every time: folded until asked for.
+            var help = _styles.MakeButton(Loc.GetString(_relationHelp ? "company-ui-help-hide" : "company-ui-help-show"));
+            help.OnPressed += _ =>
+            {
+                _relationHelp = !_relationHelp;
+                PreserveView(RebuildRelations);
+            };
+            actions.AddChild(help);
+            root.AddChild(_styles.MakeActionPanel(actions));
+        }
 
-        return _styles.MakeCard(root);
+        // The dossier is lore: worth a read once, in the way every time after. Folded by default.
+        var hasDossier = !string.IsNullOrWhiteSpace(company.Description) || !string.IsNullOrWhiteSpace(company.Note);
+        if (hasDossier)
+        {
+            var toggle = _styles.MakeButton(Loc.GetString(_dossierOpen ? "company-ui-dossier-hide" : "company-ui-dossier-show"));
+            toggle.OnPressed += _ =>
+            {
+                _dossierOpen = !_dossierOpen;
+                PreserveView(RebuildRelations);
+            };
+            root.AddChild(toggle);
+            if (_dossierOpen)
+            {
+                AddRichBlock(root, "company-pda-relation-dossier", Display(company.Description));
+                AddRichBlock(root, "company-pda-relation-note", Display(company.Note));
+            }
+        }
+
+        var card = _styles.MakeCard(root);
+        card.HorizontalExpand = false;
+        card.SetWidth = 350;
+        return card;
+    }
+
+    private bool _relationHelp;
+
+    private void Help(BoxContainer parent, string text)
+    {
+        if (_relationHelp)
+            parent.AddChild(_styles.MakeText(text, _styles.Theme.SubText));
     }
 
     private static CompanyRelationData? RelationWith(CompanyManagementUiState state, string companyId)
@@ -294,7 +460,7 @@ public sealed partial class CompanyManagementUiFragment
         var other = Display(company.Name);
         var weOffer = terms?.WeOfferAlliance ?? false;
         var theyOffer = terms?.TheyOfferAlliance ?? false;
-        actions.AddChild(_styles.MakeText(Loc.GetString("company-diplomacy-alliance-purpose"), _styles.Theme.SubText));
+        Help(actions, Loc.GetString("company-diplomacy-alliance-purpose"));
 
         if (theyOffer)
             actions.AddChild(_styles.MakeText(Loc.GetString("company-alliance-they-offer", ("other", other))));
@@ -335,7 +501,7 @@ public sealed partial class CompanyManagementUiFragment
     {
         var other = Display(company.Name);
         var max = CompanyOrgLimits.MaxPeaceRansomPercent;
-        actions.AddChild(_styles.MakeText(Loc.GetString("company-peace-intro", ("max", max))));
+        Help(actions, Loc.GetString("company-peace-intro", ("max", max)));
 
         var weOffer = terms?.WeOfferFreePeace ?? false;
         var theyOffer = terms?.TheyOfferFreePeace ?? false;
@@ -382,20 +548,22 @@ public sealed partial class CompanyManagementUiFragment
 
         if (theirPercent > 0)
         {
-            actions.AddChild(RelationButton(
+            var defeat = ConfirmButton($"defeat-{company.Id}",
                 Loc.GetString("company-peace-accept-defeat", ("amount", Money(theirAmount))),
-                locked,
                 () => Send(new CompanyManagementUiMessageEvent
                 {
                     Action = CompanyManagementUiAction.AcceptPeaceRansom,
                     CompanyId = company.Id,
                     Text = words(),
-                })));
+                }));
+            defeat.HorizontalExpand = true;
+            defeat.Disabled = locked;
+            actions.AddChild(defeat);
         }
 
-        var percent = _styles.MakeLineEdit(Loc.GetString("company-peace-ransom-field", ("max", max)));
+        var percent = Draft($"ransom-{company.Id}", Loc.GetString("company-peace-ransom-field", ("max", max)));
         actions.AddChild(percent);
-        actions.AddChild(_styles.MakeText(Loc.GetString("company-peace-ransom-purpose", ("max", max))));
+        Help(actions, Loc.GetString("company-peace-ransom-purpose", ("max", max)));
         actions.AddChild(RelationButton(
             Loc.GetString("company-peace-set-ransom"),
             locked,
@@ -414,7 +582,7 @@ public sealed partial class CompanyManagementUiFragment
 
     private void AddPriceNote(BoxContainer root, int cost, int balance, string purposeId)
     {
-        root.AddChild(_styles.MakeText(Loc.GetString(purposeId), _styles.Theme.SubText));
+        Help(root, Loc.GetString(purposeId));
         root.AddChild(_styles.MakeText(Loc.GetString("company-spend-cost", ("cost", Money(cost)))));
         if (balance < cost)
             root.AddChild(_styles.MakeText(Loc.GetString("company-spend-short", ("amount", Money(cost - balance)))));

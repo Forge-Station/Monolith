@@ -30,13 +30,23 @@ public sealed partial class CompanyManager
     public async Task<List<CompanyLogData>> GetLogDatas(ProtoId<CompanyPrototype> company, int limit = 100)
     {
         var logs = await _db.GetCompanyLogs(company, limit);
+
+        // Name the actor by the character they joined with, else by their account.
+        var names = new Dictionary<Guid, string>();
+        foreach (var member in GetCompanyMembers(company))
+        {
+            var name = string.IsNullOrWhiteSpace(member.CharacterName) ? member.LastSeenUserName : member.CharacterName;
+            if (!string.IsNullOrWhiteSpace(name))
+                names.TryAdd(member.PlayerUserId, name);
+        }
+
         return logs.Select(l => new CompanyLogData
         {
             Id = l.Id,
             LogType = (CompanyLogType)l.LogType,
             Message = l.Message,
-            Timestamp = l.Timestamp.TimeOfDay,
-            ActorName = null,
+            Timestamp = DateTime.SpecifyKind(l.Timestamp, DateTimeKind.Utc),
+            ActorName = l.ActorUserId is { } actor ? names.GetValueOrDefault(actor) : null,
         }).ToList();
     }
 }

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Client.Guidebook.Richtext;
-using Content.Shared.Storage;
+using Content.Shared._Forge.SlotStorage; // Forge-Change: slot list instead of grid storage
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -33,7 +33,7 @@ public sealed partial class SafetyDepositRefusedEmbed : BoxContainer, IDocumentT
         control = null;
 
         if (!_prototype.TryIndex<EntityPrototype>(BoxProto, out var proto) ||
-            !proto.TryComp<StorageComponent>(out var storage, _factory) ||
+            !proto.TryComp<SlotStorageComponent>(out var storage, _factory) || // Forge-Change: slot list
             storage.Blacklist is not { } blacklist)
         {
             IoCManager.Resolve<ILogManager>().GetSawmill("wf.safetydeposit").Error($"Safety deposit refused list: {BoxProto} has no storage blacklist");

@@ -105,6 +105,37 @@ public sealed partial class CompanyManager
         data.TheyOfferAlliance = _allianceOffers.Contains((otherId, companyId));
     }
 
+    /// <summary>
+    /// Every non-neutral relation in the sector, each pair once. Feeds the diplomacy map.
+    /// </summary>
+    public List<CompanyWorldRelationData> GetWorldRelations()
+    {
+        var seen = new HashSet<(string, string)>();
+        var result = new List<CompanyWorldRelationData>();
+        foreach (var relations in _relations.Values)
+        {
+            foreach (var rel in relations)
+            {
+                var kind = (CompanyRelationKind) rel.RelationType;
+                if (kind == CompanyRelationKind.Neutral)
+                    continue;
+
+                var key = WarKey(rel.CompanyAId, rel.CompanyBId);
+                if (!seen.Add(key))
+                    continue;
+
+                result.Add(new CompanyWorldRelationData
+                {
+                    CompanyA = key.Item1,
+                    CompanyB = key.Item2,
+                    Kind = kind,
+                });
+            }
+        }
+
+        return result;
+    }
+
     public CompanyRelationKind GetRelation(ProtoId<CompanyPrototype> company, ProtoId<CompanyPrototype> other)
     {
         if (!_relations.TryGetValue(company, out var relations))

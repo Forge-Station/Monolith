@@ -4,6 +4,7 @@ namespace Content.Server._Forge.Company;
 
 /// <summary>
 /// The company's shared safe. It lives off the map and is brought to whoever opens it.
+/// Its contents are a list of slots, see <see cref="Content.Shared._Forge.SlotStorage.SlotStorageComponent"/>.
 /// </summary>
 [RegisterComponent]
 public sealed partial class CompanyVaultComponent : Component
@@ -12,10 +13,7 @@ public sealed partial class CompanyVaultComponent : Component
     public string CompanyId = string.Empty;
 
     [ViewVariables]
-    public int Width = CompanyOrgLimits.VaultGrid;
-
-    [ViewVariables]
-    public int Height = CompanyOrgLimits.VaultGrid;
+    public int Slots = CompanyOrgLimits.VaultSlots;
 
     /// <summary>True while saved items are being put back, so that insert does not write the safe halfway.</summary>
     [ViewVariables]

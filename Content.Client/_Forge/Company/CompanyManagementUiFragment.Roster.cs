@@ -38,13 +38,19 @@ public sealed partial class CompanyManagementUiFragment
 
         if (state.IsOwner || (state.Permissions & CompanyPermission.Invite) != 0)
         {
-            var inviteName = _styles.MakeLineEdit(Loc.GetString("company-pda-invite-player"));
+            var inviteName = Draft("invite", Loc.GetString("company-pda-invite-player"));
             var inviteBtn = _styles.MakeButton(Loc.GetString("company-pda-invite"));
-            inviteBtn.OnPressed += _ => Send(new CompanyManagementUiMessageEvent
+            inviteBtn.OnPressed += _ =>
             {
-                Action = CompanyManagementUiAction.InvitePlayer,
-                Text = inviteName.Text,
-            });
+                if (string.IsNullOrWhiteSpace(inviteName.Text))
+                    return;
+                Send(new CompanyManagementUiMessageEvent
+                {
+                    Action = CompanyManagementUiAction.InvitePlayer,
+                    Text = inviteName.Text.Trim(),
+                });
+                ClearDraft("invite");
+            };
 
             var inviteRow = new BoxContainer
             {
@@ -68,6 +74,14 @@ public sealed partial class CompanyManagementUiFragment
         });
         _rosterTab.AddChild(header);
 
+        if (state.Roster.Count > 6)
+        {
+            var search = Draft("roster-search", Loc.GetString("company-ui-roster-search"));
+            search.OnTextChanged += _ => _deferredRebuild = RebuildRoster;
+            search.Margin = new Thickness(0, 0, 0, 4);
+            _rosterTab.AddChild(search);
+        }
+
         var list = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 2, Margin = new Thickness(4) };
         if (state.Roster.Count == 0)
         {
@@ -75,8 +89,23 @@ public sealed partial class CompanyManagementUiFragment
         }
         else
         {
-            foreach (var member in state.Roster)
+            var query = _drafts.GetValueOrDefault("roster-search")?.Trim();
+            var ordered = state.Roster
+                .OrderByDescending(member => member.Owner)
+                .ThenByDescending(member => member.Online)
+                .ThenBy(member => member.CharacterName ?? member.PlayerName);
+            foreach (var member in ordered)
+            {
+                var name = member.CharacterName ?? member.PlayerName;
+                if (!string.IsNullOrEmpty(query) &&
+                    !name.Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
+                    !RoleLabel(member.RoleName).Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    continue;
+                }
+
                 list.AddChild(BuildMemberCard(member, state));
+            }
         }
 
         _rosterTab.AddChild(_styles.MakeListPanel(list));
@@ -91,17 +120,14 @@ public sealed partial class CompanyManagementUiFragment
         var name = member.CharacterName ?? member.PlayerName;
         if (member.Owner)
             name += $" [{Loc.GetString("company-pda-leader-tag")}]";
+        nameRow.AddChild(MemberDot(member.Online));
         nameRow.AddChild(_styles.MakeHeading(name));
-        if (member.Online)
+        nameRow.AddChild(new Label
         {
-            nameRow.AddChild(new Label
-            {
-                Text = "●",
-                FontColorOverride = _styles.Theme.TabActive,
-                HorizontalAlignment = HAlignment.Right,
-                HorizontalExpand = true,
-            });
-        }
+            Text = Loc.GetString(member.Online ? "company-ui-online" : "company-ui-offline"),
+            FontColorOverride = member.Online ? OnlineColor : _styles.Theme.SubText,
+            VerticalAlignment = VAlignment.Center,
+        });
 
         body.AddChild(nameRow);
         body.AddChild(_styles.MakeText(
@@ -111,26 +137,31 @@ public sealed partial class CompanyManagementUiFragment
 
         if (!member.Owner && (state.IsOwner || (state.Permissions & CompanyPermission.Kick) != 0))
         {
-            var kick = _styles.MakeButton(Loc.GetString("company-pda-kick"));
             var id = member.PlayerUserId;
             var slot = member.CharacterSlot;
-            kick.OnPressed += _ => Send(new CompanyManagementUiMessageEvent
-            {
-                Action = CompanyManagementUiAction.KickMember,
-                GuidValue = id,
-                CharacterSlot = slot,
-            });
+            var kick = ConfirmButton($"kick-{id}-{slot}", Loc.GetString("company-pda-kick"), () =>
+                Send(new CompanyManagementUiMessageEvent
+                {
+                    Action = CompanyManagementUiAction.KickMember,
+                    GuidValue = id,
+                    CharacterSlot = slot,
+                }));
             actions.AddChild(kick);
         }
 
-        if (state.Roles.Count > 0 &&
+        if (!member.Owner && state.Roles.Count > 0 &&
             (state.IsOwner || (state.Permissions & CompanyPermission.ManageRoles) != 0 ||
              (state.Permissions & CompanyPermission.AssignAccess) != 0))
         {
             var roleOpt = new OptionButton { MinWidth = 120 };
             _styles.StyleOption(roleOpt);
             for (var i = 0; i < state.Roles.Count; i++)
+            {
                 roleOpt.AddItem(RoleLabel(state.Roles[i].Name), i);
+                if (state.Roles[i].RoleId == member.RoleId)
+                    roleOpt.SelectId(i);
+            }
+            roleOpt.OnItemSelected += args => roleOpt.SelectId(args.Id);
 
             var assign = _styles.MakeButton(Loc.GetString("company-pda-assign-role"));
             var playerId = member.PlayerUserId;
@@ -155,6 +186,8 @@ public sealed partial class CompanyManagementUiFragment
             body.AddChild(actions);
 
         var card = _styles.MakeCard(body);
+        if (!member.Online)
+            card.Modulate = Color.White.WithAlpha(0.75f);
         if (member.Online)
         {
             card.PanelOverride = _styles.MakePanelBox(

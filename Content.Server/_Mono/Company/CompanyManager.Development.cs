@@ -142,6 +142,16 @@ public sealed partial class CompanyManager
         owned.Add(projectId);
         await SaveDevelopment(company);
         await AddLog(company, CompanyLogType.ProjectUnlocked, $"Unlocked {projectId} for {project.Cost}", actor);
+
+        await _fundGate.WaitAsync();
+        try
+        {
+            await SettleFundraiserFor(company, projectId, actor);
+        }
+        finally
+        {
+            _fundGate.Release();
+        }
         return true;
     }
 

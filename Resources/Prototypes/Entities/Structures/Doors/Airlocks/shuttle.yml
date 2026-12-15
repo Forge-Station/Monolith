@@ -132,6 +132,9 @@
   - type: Fixtures
     fixtures:
       fix1:
+        shape: # Forge-Change: RT 298 fixtures need an explicit shape (was the engine default)
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
         layer:     #removed opaque from the layer, allowing lasers to pass through glass airlocks
         - GlassAirlockLayer
   - type: Construction # Frontier

@@ -301,6 +301,32 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.poi_capture.sales_tax_rate", 0.1f, CVar.SERVERONLY);
     #endregion
 
+    #region Pricing
+    /// <summary>
+    ///     Enables dynamic recipe-based pricing in place of StaticPrice where applicable.
+    /// </summary>
+    public static readonly CVarDef<bool> DynamicPricingEnabled =
+        CVarDef.Create("forge.pricing.dynamic_enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Prototype ID of the active <c>DynamicPricingProfilePrototype</c>.
+    /// </summary>
+    public static readonly CVarDef<string> DynamicPricingProfile =
+        CVarDef.Create("forge.pricing.profile", "ForgeDefaultPricingProfile", CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Global multiplier applied to recipe-derived base prices.
+    /// </summary>
+    public static readonly CVarDef<float> DynamicPricingRecipeMultiplier =
+        CVarDef.Create("forge.pricing.recipe_cost_multiplier", 1.0f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Synchronizes server-calculated dynamic item prices to open vending machine UIs.
+    /// </summary>
+    public static readonly CVarDef<bool> DynamicPricingVendingSyncEnabled =
+        CVarDef.Create("forge.pricing.vending_sync_enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
     #region TTS
     /// <summary>
     /// URL of the TTS server API.

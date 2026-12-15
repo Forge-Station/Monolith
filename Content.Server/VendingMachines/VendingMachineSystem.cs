@@ -37,8 +37,11 @@ using Content.Server._NF.Contraband.Systems; // Frontier
 using Content.Shared.Stacks; // Frontier
 using Content.Server.Stack;
 using Content.Server._Forge.Shuttles.Systems;
+using Content.Server._Forge.Pricing.Abstractions; // Forge-Change
 using Content.Server._Mono.VendingMachine;
+using Content.Server.Station.Systems; // Forge-Change
 using Content.Shared._Forge.CCVars;
+using Content.Shared._Forge.Pricing; // Forge-Change
 using Content.Shared._Mono.Traits.Physical;
 using Robust.Shared.Containers; // Frontier
 
@@ -65,6 +68,7 @@ namespace Content.Server.VendingMachines
         [Dependency] private VendingMachinePurchaseSystem _vendingPurchase = default!; // Mono
         [Dependency] private PoiTreasurySystem _poiTreasury = default!; // Forge-Change
         [Dependency] private IConfigurationManager _cfgManager = default!; // Forge-Change
+        [Dependency] private ServerStationSystem _station = default!; // Forge-Change
 
         private const float WallVendEjectDistanceFromWall = 1f;
 
@@ -326,6 +330,43 @@ namespace Content.Server.VendingMachines
             return true;
         }
 
+        // Forge-Change-Start: unified server-side vendor price calculation with PricingContext
+        /// <summary>
+        /// Calculates the server-authoritative purchase price of an item in this vending machine.
+        /// </summary>
+        public int GetItemPrice(EntityUid uid, EntityPrototype proto, VendingMachineComponent component)
+        {
+            if (!component.RequiresCash)
+                return 0;
+
+            var gridUid = Transform(uid).GridUid;
+            var stationUid = _station.GetOwningStation(uid);
+            var context = PricingContext.ForBuy(gridUid, stationUid, uid);
+
+            var price = _pricing.GetEstimatedPrice(proto, context);
+            // Somewhere deep in the code of pricing, a hardcoded 20 dollar value exists for anything without
+            // a staticprice component for some god forsaken reason, and I cant find it or think of another way to
+            // get an accurate price from a prototype with no staticprice comp.
+            // this will undoubtably lead to vending machine exploits if I cant find wtf pricing system is doing.
+            // also stacks, food, solutions, are handled poorly too f
+            if (price == 0)
+                price = 20;
+
+            if (TryComp<MarketModifierComponent>(uid, out var modifier))
+                price *= modifier.Mod;
+
+            var totalPrice = (int) price;
+
+            // If any price has a vendor price, explicitly use its value - higher OR lower, over others.
+            var priceVend = _pricing.GetEstimatedVendPrice(proto);
+            if (priceVend > 0.0) // if vending price exists, overwrite it.
+                totalPrice = (int) priceVend;
+
+            totalPrice = WfTradeBuyPrice(uid, proto, totalPrice); // WOLFGATE(TradeGoods): trade vendors charge the station's live price
+            return totalPrice;
+        }
+        // Forge-Change-End
+
         // Frontier: custom vending check
         /// <summary>
         /// Checks whether the user is authorized to use the vending machine, then ejects the provided item if true
@@ -340,25 +381,7 @@ namespace Content.Server.VendingMachines
             if (!_prototypeManager.TryIndex<EntityPrototype>(itemId, out var proto))
                 return;
 
-            var price = _pricing.GetEstimatedPrice(proto);
-            // Somewhere deep in the code of pricing, a hardcoded 20 dollar value exists for anything without
-            // a staticprice component for some god forsaken reason, and I cant find it or think of another way to
-            // get an accurate price from a prototype with no staticprice comp.
-            // this will undoubtably lead to vending machine exploits if I cant find wtf pricing system is doing.
-            // also stacks, food, solutions, are handled poorly too f
-            if (price == 0)
-                price = 20;
-
-            if (TryComp<MarketModifierComponent>(component.Owner, out var modifier))
-                price *= modifier.Mod;
-
-            var totalPrice = component.RequiresCash ? (int) price : 0;
-
-            // If any price has a vendor price, explicitly use its value - higher OR lower, over others.
-            var priceVend = _pricing.GetEstimatedVendPrice(proto);
-            if (priceVend > 0.0 && component.RequiresCash) // if vending price exists, overwrite it.
-                totalPrice = (int) priceVend;
-            totalPrice = WfTradeBuyPrice(uid, proto, totalPrice); // WOLFGATE(TradeGoods): trade vendors charge the station's live price
+            var totalPrice = GetItemPrice(uid, proto, component); // Forge-Change
 
             if (IsAuthorized(uid, sender, component))
             {
@@ -661,6 +684,7 @@ namespace Content.Server.VendingMachines
             RestockInventoryFromPrototype(uid, vendComponent);
 
             Dirty(uid, vendComponent);
+            RaiseLocalEvent(new ForgeVendingInventoryChangedEvent(uid)); // Forge-Change
             TryUpdateVisualState(uid, vendComponent);
         }
 

@@ -11,6 +11,7 @@ using Content.Shared._Mono.Economy.Components; // Mono
 // WOLFGATE END
 using Robust.Client.GameObjects;
 using Content.Shared._NF.Bank.Components; // Frontier
+using Content.Shared._Forge.Pricing.Vending; // Forge-Change
 using Content.Shared.Containers.ItemSlots; // Frontier
 using Content.Shared.Stacks; // Frontier
 
@@ -39,6 +40,8 @@ namespace Content.Client.VendingMachines
         // End Frontier
         [ViewVariables]
         private bool _requiresCash; // mono
+        [ViewVariables]
+        private Dictionary<string, int>? _serverPrices; // Forge-Change
 
         public VendingMachineBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
         {
@@ -99,8 +102,22 @@ namespace Content.Client.VendingMachines
             }
             // End Frontier
 
-            _menu?.Populate(_cachedInventory, true, _mod, _balance, _cashSlotBalance, _requiresCash);
+            _menu?.Populate(_cachedInventory, true, _mod, _balance, _cashSlotBalance, _requiresCash, _serverPrices); // Forge-Change
         }
+
+        // Forge-Change-Start: store server-authoritative item prices and refresh menu when open
+        protected override void UpdateState(BoundUserInterfaceState state)
+        {
+            base.UpdateState(state);
+
+            if (state is ForgeVendingPricesBuiState priceState)
+            {
+                _serverPrices = priceState.Prices;
+                if (_menu != null)
+                    Update();
+            }
+        }
+        // Forge-Change-End
 
         public void Refresh() => Update();
 

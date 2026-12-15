@@ -17,7 +17,7 @@
     # #  Sheriff: 1
   # - type: BluespaceErrorRule
     # groups:
-      # grid: !type:GridSpawnGroup
+      # grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
         # nameLoc:
         # - station-event-bluespace-name-SyndicateWeaponsCache
         # minimumDistance: 1500
@@ -59,7 +59,7 @@
     # #  Sheriff: 1
   # - type: BluespaceErrorRule
     # groups:
-      # grid: !type:GridSpawnGroup
+      # grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
         # nameLoc:
         # - station-event-bluespace-name-SecureNTVault
         # minimumDistance: 1500
@@ -100,7 +100,7 @@
     # #  Sheriff: 1
   # - type: BluespaceErrorRule
     # groups:
-      # grid: !type:GridSpawnGroup
+      # grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
         # nameLoc:
         # - station-event-bluespace-name-SecureNTVault
         # minimumDistance: 1500
@@ -139,7 +139,7 @@
     # reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
   # - type: BluespaceErrorRule
     # groups:
-      # grid: !type:GridSpawnGroup
+      # grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
         # nameLoc:
         # - station-event-bluespace-name-UnidentifiedVessel
         # minimumDistance: 1500
@@ -179,7 +179,7 @@
     # reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
   # - type: BluespaceErrorRule
     # groups:
-      # grid: !type:GridSpawnGroup
+      # grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
         # nameLoc:
         # - station-event-bluespace-name-UnidentifiedVessel
         # minimumDistance: 2500
@@ -212,7 +212,7 @@
 #     reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
 #   - type: BluespaceErrorRule
 #     groups:
-#       grid: !type:GridSpawnGroup
+#       grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
 #         nameLoc:
 #         - station-event-bluespace-name-UnidentifiedVessel
 #         minimumDistance: 1500
@@ -249,7 +249,7 @@
 #     reoccurrenceDelay: 240 # Mono: From 8 to 4 hours
 #   - type: BluespaceErrorRule
 #     groups:
-#       grid: !type:GridSpawnGroup
+#       grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
 #         nameLoc:
 #         - station-event-bluespace-name-UnidentifiedVessel
 #         minimumDistance: 1500
@@ -285,7 +285,7 @@
 #     maxOccurrences: 1
 #   - type: BluespaceErrorRule
 #     groups:
-#       grid: !type:GridSpawnGroup
+#       grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
 #         nameLoc:
 #         - station-event-bluespace-name-Cave
 #         minimumDistance: 1500
@@ -321,7 +321,7 @@
 #     reoccurrenceDelay: 120 # Mono: From 4 to 2 hours
 #   - type: BluespaceErrorRule
 #     groups:
-#       grid: !type:GridSpawnGroup
+#       grid: !type:BluespaceGridSpawnGroup # Forge-Change: RT 298 needs exact type tag
 #         nameLoc:
 #         - station-event-bluespace-name-BrokenMcDelivery
 #         minCount: 2

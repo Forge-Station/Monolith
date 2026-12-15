@@ -6,6 +6,10 @@
   id: ClothingHeadHelmetBase
   abstract: true
   components:
+  # Forge-Change-Start: helmets take a head plate
+  - type: ForgePlateCarrier
+    zones: [Head]
+  # Forge-Change-End
   - type: Armor #Values seem to let the user survive one extra hit if attacked consistently.
     coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
     modifiers:

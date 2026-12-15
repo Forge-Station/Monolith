@@ -11,15 +11,18 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  - type: ArmorPlateItem
-    maxDurability: 50
-    walkSpeedModifier: 0.95
-    sprintSpeedModifier: 0.95
-    staminaDamageMultiplier: 1.0
-    absorptionRatios:
-      Blunt: 0.7
-      Slash: 0.7
-      Burn: 1.2
+  # Forge-Change-Start: Mono plates are T1 chest plates of the Forge plate model
+  - type: ForgeArmorPlate
+    size: Chest
+    kind: Normal
+    tier: 1
+    maxDurability: 150
+    meleeMultiplier: 0.8
+    staminaMultiplier: 0.3
+    speedModifier: 0.98
+    repairMaterial: Steel
+    repairPerSheet: 30
+  # Forge-Change-End
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -43,14 +46,20 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  - type: ArmorPlateItem
-    maxDurability: 50
-    walkSpeedModifier: 0.95
-    sprintSpeedModifier: 0.95
-    staminaDamageMultiplier: 1.0
-    absorptionRatios:
-      Piercing: 0.7
-      Burn: 1.2
+  # Forge-Change-Start: Mono plates are T1 chest plates of the Forge plate model
+  - type: ForgeArmorPlate
+    size: Chest
+    kind: Normal
+    tier: 1
+    maxDurability: 150
+    meleeMultiplier: 1.25
+    staminaMultiplier: 0.3
+    speedModifier: 0.98
+    repairMaterial: Glass
+    repairPerSheet: 30
+    typeMultipliers:
+      Heat: 1.5
+  # Forge-Change-End
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -74,14 +83,21 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  - type: ArmorPlateItem
-    maxDurability: 50
-    walkSpeedModifier: 0.95
-    sprintSpeedModifier: 0.95
-    staminaDamageMultiplier: 1.0
-    absorptionRatios:
-      Heat: 0.7
-      Piercing: 1.2
+  # Forge-Change-Start: Mono plates are T1 chest plates of the Forge plate model
+  - type: ForgeArmorPlate
+    size: Chest
+    kind: Normal
+    tier: 1
+    maxDurability: 150
+    meleeMultiplier: 1.0
+    staminaMultiplier: 0.3
+    speedModifier: 0.98
+    repairMaterial: Plasteel
+    repairPerSheet: 30
+    typeMultipliers:
+      Heat: 0.5
+      Piercing: 1.5
+  # Forge-Change-End
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -105,16 +121,23 @@
   - type: Item
     sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
     size: Normal
-  - type: ArmorPlateItem
-    maxDurability: 25
-    walkSpeedModifier: 1.1
-    sprintSpeedModifier: 1.1
-    staminaDamageMultiplier: 2
-    absorptionRatios:
-      Burn: 1.2
-      Piercing: 1.2
-      Blunt: 1.2
-      Slash: 1.2
+  # Forge-Change-Start: Mono plates are T1 chest plates of the Forge plate model
+  - type: ForgeArmorPlate
+    size: Chest
+    kind: Light
+    tier: 1
+    maxDurability: 90
+    meleeMultiplier: 1.0
+    staminaMultiplier: 0.4
+    speedModifier: 1.0
+    repairMaterial: Plastic
+    repairPerSheet: 18
+    typeMultipliers:
+      Blunt: 1.25
+      Slash: 1.25
+      Piercing: 1.25
+      Heat: 1.25
+  # Forge-Change-End
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible

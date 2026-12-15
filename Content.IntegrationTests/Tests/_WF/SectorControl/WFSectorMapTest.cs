@@ -69,7 +69,7 @@ public sealed class WFSectorMapTest : WFSectorTestBase
             var ev = sync.Build(MapData.MapId);
             Assert.That(ev.Claims, Is.Empty);
             Assert.That(ev.Sector, Is.True, "The round's map is the sector map.");
-            sync.SendTo(ServerSession);
+            sync.SendTo(ServerSession!);
         });
 
         await RunTicks(30);
@@ -421,14 +421,14 @@ public sealed class WFSectorMapTest : WFSectorTestBase
         await Server.WaitPost(() =>
         {
             var minds = SEntMan.System<SharedMindSystem>();
-            minds.WipeMind(ServerSession.ContentData()?.Mind);
+            minds.WipeMind(ServerSession!.ContentData()?.Mind);
             ghost = SEntMan.SpawnEntity("MobObserver", new EntityCoordinates(MapData.MapUid, open));
             netGhost = SEntMan.GetNetEntity(ghost);
-            minds.TransferTo(minds.CreateMind(ServerSession.UserId).Owner, ghost);
+            minds.TransferTo(minds.CreateMind(ServerSession!.UserId).Owner, ghost);
         });
 
         await RunTicks(30);
-        Assert.That(ServerSession.AttachedEntity, Is.EqualTo(ghost), "The player is the ghost.");
+        Assert.That(ServerSession!.AttachedEntity, Is.EqualTo(ghost), "The player is the ghost.");
         var controller = UiMan.GetUIController<WFSectorMapUIController>();
         await Client.WaitPost(() => controller.OpenWindow());
         await RunTicks(10);

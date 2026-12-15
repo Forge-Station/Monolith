@@ -20,6 +20,8 @@ namespace Content.Shared._WF.Wolfmed.Armor;
 /// </remarks>
 public sealed class WolfmedPartArmorSystem : EntitySystem
 {
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeArmorPlateSystem _forgePlates = default!; // Forge-Change: plate armour
+
     /// <inheritdoc />
     public override void Initialize()
     {
@@ -31,6 +33,16 @@ public sealed class WolfmedPartArmorSystem : EntitySystem
     /// <summary>Applies this armour's per-part or global penetration-adjusted modifiers to the routed part's damage.</summary>
     private void OnPartDamageModify(EntityUid uid, ArmorComponent component, InventoryRelayedEvent<PartDamageModifyEvent> args)
     {
+        // Forge-Change-Start: on a hit, suit coefficients only lengthen a plate's life; the body takes plate types whole
+        var plateTypes = _forgePlates.TakePlateTypes(args.Args);
+        ApplyPartArmor(component, args);
+        if (plateTypes != null)
+            args.Args.Damage += plateTypes;
+    }
+
+    private void ApplyPartArmor(ArmorComponent component, InventoryRelayedEvent<PartDamageModifyEvent> args)
+    {
+        // Forge-Change-End
         foreach (var profile in component.PartModifiers) // Onyx SharedArmorSystem.cs:114-122, first match wins.
         {
             if (profile.Parts.Count != 0 && !profile.Parts.Contains(args.Args.PartType) ||

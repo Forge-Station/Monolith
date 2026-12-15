@@ -114,7 +114,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
             Transform.SetCoordinates(SPlayer, new EntityCoordinates(otherMap.MapUid, 0, 0));
             camera = SEntMan.SpawnEntity(null, new EntityCoordinates(MapData.MapUid, 1000, 0));
             SEntMan.AddComponent<EyeComponent>(camera);
-            Server.System<ViewSubscriberSystem>().AddViewSubscriber(camera, ServerSession);
+            Server.System<ViewSubscriberSystem>().AddViewSubscriber(camera, ServerSession!);
             AddSpeaker();
             track = PrepareTrack(id, MapData.Grid.Owner);
             Assert.That(Recipients(track), Is.Empty);
@@ -133,7 +133,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
         {
             Assert.That(Recipients(track), Has.Count.EqualTo(1));
             Assert.That(SEntMan.GetComponent<TransformComponent>(SPlayer).MapID, Is.EqualTo(otherMap.MapId));
-            Server.System<ViewSubscriberSystem>().RemoveViewSubscriber(camera, ServerSession);
+            Server.System<ViewSubscriberSystem>().RemoveViewSubscriber(camera, ServerSession!);
             Server.System<InternetSoundSystem>().StopForGrid(MapData.Grid.Owner);
         });
         await RunTicks(20);
@@ -216,7 +216,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
             track = PrepareTrack(id, MapData.Grid.Owner);
         });
         await WaitForAsset(id);
-        var oldChannel = ServerSession.Channel;
+        var oldChannel = ServerSession!.Channel;
         await Pair.Disconnect();
         await Server.WaitAssertion(() => Assert.That(Recipients(track), Does.Not.Contain(oldChannel)));
         await Client.WaitAssertion(() => Assert.That(Resources().Has(id), Is.False));
@@ -253,7 +253,7 @@ public sealed class ShipPaAudienceTest : InteractionTest
                     return manager.StartTransfer(channel, info);
                 });
             typeof(InternetSoundSystem).GetField("_transfer", Fields)!.SetValue(Server.System<InternetSoundSystem>(), probe.Object);
-            handshake = (Task) manager.GetType().GetMethod("ServerHandshake")!.Invoke(manager, new object[] { ServerSession.Channel })!;
+            handshake = (Task) manager.GetType().GetMethod("ServerHandshake")!.Invoke(manager, new object[] { ServerSession!.Channel })!;
         });
         for (var i = 0; i < 120 && !handshake.IsCompleted; i++)
             await RunTicks(1);

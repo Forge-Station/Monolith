@@ -23,6 +23,7 @@ public sealed partial class WFSoftShieldSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SharedPersonalShieldSystem _shield = default!;
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitEmpSystem _forgeEmp = default!; // Forge-Change: an EMP knocks suit electronics out
 
     public override void Initialize()
     {
@@ -123,6 +124,7 @@ public sealed partial class WFSoftShieldSystem : EntitySystem
     private bool TryGetActiveShield(EntityUid suit, out PersonalShieldComponent shield)
     {
         return TryComp(suit, out shield!) && shield.IsUp && shield.Runtime.Charge > 0f &&
+               !_forgeEmp.IsOffline(suit) && // Forge-Change: an EMP knocks the shield out
                _inventory.InSlotWithFlags(suit, shield.Shield.RequiredSlot);
     }
 }

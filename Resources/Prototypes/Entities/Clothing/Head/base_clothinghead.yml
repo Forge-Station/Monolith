@@ -145,6 +145,10 @@
   name: base hardsuit helmet
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: hardsuit helmets take a head plate
+  - type: ForgePlateCarrier
+    zones: [Head]
+  # Forge-Change-End
   - type: BreathMask
   - type: Sprite
     state: icon # default state used by most inheritors

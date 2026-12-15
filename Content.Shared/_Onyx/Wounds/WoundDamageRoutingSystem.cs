@@ -769,7 +769,17 @@ public sealed partial class WoundDamageRoutingSystem : EntitySystem
                 partComponent.PartType,
                 partComponent.Symmetry,
                 localized,
-                _routedModifiers.GetValueOrDefault(body).ArmorPenetration); // WOLFGATE(Wolfmed): D23, HOOK 10 armours the part here.
+                _routedModifiers.GetValueOrDefault(body).ArmorPenetration) // WOLFGATE(Wolfmed): D23, HOOK 10 armours the part here.
+            {
+                // Forge-Change-Start: armour plates need to know what dealt the hit
+                Origin = origin,
+                Tool = _routedModifiers.GetValueOrDefault(body).Tool,
+                IsExplosion = _explosionDamage.Contains(body),
+                // Forge-Change-End
+            };
+            // Forge-Change-Start: rounds that spread over neighbouring parts (RIP) split the hit before any armour
+            RaiseLocalEvent(body, modify);
+            // Forge-Change-End
             if (!_ignoreResistances.Contains(body) && // WOLFGATE(Wolfmed): M6: P25, ignoreResistances skips the part's armour too
                 TryComp(body, out InventoryComponent? inventory))
                 _inventory.RelayEvent((body, inventory), modify);

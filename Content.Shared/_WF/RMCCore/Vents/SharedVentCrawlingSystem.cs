@@ -54,7 +54,6 @@ public abstract partial class SharedVentCrawlingSystem : EntitySystem
         SubscribeLocalEvent<VentExitComponent, VentExitDoafterEvent>(OnVentExitDoafter);
 
         SubscribeLocalEvent<VentCrawlableComponent, MapInitEvent>(OnVentDuctInit);
-        SubscribeLocalEvent<VentCrawlableComponent, ReAnchorEvent>(OnVentReanchor);
         SubscribeLocalEvent<VentCrawlableComponent, MoveEvent>(OnVentDuctMove);
         SubscribeLocalEvent<VentCrawlableComponent, AnchorStateChangedEvent>(OnVentAnchorChanged);
         // WOLFGATE: RMC empties destroyed containers through RMCStorageSystem, which isn't ported; destruction empties the vent instead
@@ -102,7 +101,11 @@ public abstract partial class SharedVentCrawlingSystem : EntitySystem
         Dirty(vent);
     }
 
-    private void OnVentReanchor(Entity<VentCrawlableComponent> vent, ref ReAnchorEvent args)
+    /// <summary>
+    /// A grid split moved the vent to a new grid: turn its travel direction with the new grid's rotation.
+    /// RT 298 removed ReAnchorEvent; this runs from the anchor event with <c>Reanchoring</c> set.
+    /// </summary>
+    private void OnVentReanchor(Entity<VentCrawlableComponent> vent)
     {
         if (_net.IsClient)
             return;
@@ -125,6 +128,15 @@ public abstract partial class SharedVentCrawlingSystem : EntitySystem
 
     private void OnVentAnchorChanged(Entity<VentCrawlableComponent> vent, ref AnchorStateChangedEvent args)
     {
+        // A reanchor (grid split) keeps the vent in place: crawlers stay inside, only the direction turns.
+        if (args.Reanchoring)
+        {
+            if (args.Anchored)
+                OnVentReanchor(vent);
+
+            return;
+        }
+
         EmptyVent(vent);
     }
 

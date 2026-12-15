@@ -120,3 +120,10 @@ entity = "TippyClippy"
 
 [voice]
 barks_enabled = true
+
+# Armour rework: bullets land where aimed, so the time to kill depends on armour and ammo, not a roll.
+[wolfmed]
+aim_scatter = false
+# Armour rework: about two minutes from a stopped heart to brain death (60 s to drain the brain, 60 s to kill it).
+brain_arrest_seconds = 60.0
+brain_damage_rate = 0.25

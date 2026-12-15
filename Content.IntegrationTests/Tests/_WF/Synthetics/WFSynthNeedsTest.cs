@@ -36,7 +36,7 @@ public sealed class WFSynthNeedsTest
             {
                 var satiation = entMan.System<SatiationSystem>();
                 var hasNeeds = entMan.TryGetComponent<SatiationComponent>(synth, out var needs);
-                Assert.That(hasNeeds && satiation.GetValueOrNull((synth, needs), SatiationSystem.Hunger) != null, Is.False, "a synthetic gets hungry.");
+                Assert.That(hasNeeds && satiation.GetValueOrNull((synth, needs!), SatiationSystem.Hunger) != null, Is.False, "a synthetic gets hungry.");
                 Assert.That(hasNeeds && satiation.GetValueOrNull((synth, needs!), SatiationSystem.Thirst) != null, Is.False, "a synthetic gets thirsty.");
                 Assert.That(entMan.System<SharedBodySystem>().TryGetBodyOrganEntityComps<StomachComponent>(synth, out _), Is.False,
                     "a synthetic has a stomach, so it can eat and drink.");

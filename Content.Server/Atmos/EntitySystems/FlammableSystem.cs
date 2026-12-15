@@ -53,6 +53,7 @@ namespace Content.Server.Atmos.EntitySystems
         [Dependency] private AudioSystem _audio = default!;
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private IGameTiming _timing = default!;
+        [Dependency] private Content.Server._Forge.ArmorPlates.ForgeEvenFireSystem _forgeFire = default!; // Forge-Change: fire burns the whole body
 
         private EntityQuery<InventoryComponent> _inventoryQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -495,7 +496,11 @@ namespace Content.Server.Atmos.EntitySystems
                     if (_inventoryQuery.TryComp(uid, out var inv))
                         _inventory.RelayEvent((uid, inv), ref ev);
 
-                    _damageableSystem.TryChangeDamage(uid, flammable.Damage * flammable.FireStacks * ev.Multiplier, interruptsDoAfters: false);
+                    // Forge-Change-Start: fire burns every body part evenly
+                    var fireDamage = flammable.Damage * flammable.FireStacks * ev.Multiplier;
+                    if (!_forgeFire.TryBurnEvenly(uid, fireDamage))
+                        _damageableSystem.TryChangeDamage(uid, fireDamage, interruptsDoAfters: false);
+                    // Forge-Change-End
 
                     AdjustFireStacks(uid, flammable.FirestackFade * (flammable.Resisting ? 15f : 1f), flammable, flammable.OnFire);
                 }

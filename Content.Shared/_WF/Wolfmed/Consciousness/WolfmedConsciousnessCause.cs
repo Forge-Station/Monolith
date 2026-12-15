@@ -66,6 +66,14 @@ public enum WolfmedCause : byte
     /// under the line. Not Dying: only the organ damage that follows kills, through the failing lungs.
     /// </summary>
     SepticShock = 21,
+
+    // Forge-Change-Start: armour rework, the torso and head take a body down by how hurt they are
+    /// <summary>
+    /// Forge: traumatic shock. Brute and burn damage on the torso and head past forge.wolfmed.trauma_down (Downed)
+    /// and forge.wolfmed.trauma_out (Unconscious). It lifts as the wounds are treated.
+    /// </summary>
+    TraumaticShock = 22,
+    // Forge-Change-End
 }
 
 /// <summary>One bit per <see cref="WolfmedCause"/>: 1 shifted by the cause's value.</summary>
@@ -94,6 +102,7 @@ public enum WolfmedCauseFlags : uint
     Cold = 1u << (int) WolfmedCause.Cold,
     Heat = 1u << (int) WolfmedCause.Heat,
     SepticShock = 1u << (int) WolfmedCause.SepticShock, // Playtest 5
+    TraumaticShock = 1u << (int) WolfmedCause.TraumaticShock, // Forge-Change: armour rework
 }
 
 /// <summary>
@@ -155,6 +164,7 @@ public static class WolfmedCauses
         WolfmedCause.Sedation,
         WolfmedCause.Toxin, // M5
         WolfmedCause.SepticShock, // Playtest 5
+        WolfmedCause.TraumaticShock, // Forge-Change: armour rework
         WolfmedCause.Cold,
         WolfmedCause.Heat,
         WolfmedCause.Radiation,

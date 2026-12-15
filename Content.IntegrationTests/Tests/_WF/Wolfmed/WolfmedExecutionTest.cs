@@ -1397,7 +1397,7 @@ public sealed class WolfmedExecutionTest : GameTest
     /// <summary>Puts the test player into a fresh body of this prototype.</summary>
     private async Task<EntityUid> Possess(string prototype, TestMapData map)
     {
-        Assert.That(ServerSession, Is.Not.Null, "These tests need a connected pair.");
+        Assert.That(ServerSession!, Is.Not.Null, "These tests need a connected pair.");
         var session = ServerSession!;
         var minds = SEntMan.System<SharedMindSystem>();
         EntityUid body = default;

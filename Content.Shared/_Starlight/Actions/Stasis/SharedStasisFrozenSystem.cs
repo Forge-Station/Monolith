@@ -31,7 +31,7 @@ public abstract partial class SharedStasisFrozenSystem : EntitySystem
         SubscribeLocalEvent<StasisFrozenComponent, ThrowAttemptEvent>(OnCancellableAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<StasisFrozenComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<StasisFrozenComponent, ComponentShutdown>(OnShutdown); // Forge-Change: RT 298 made ComponentShutdown a by-ref struct
         SubscribeLocalEvent<StasisFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<StasisFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<StasisFrozenComponent, AttackAttemptEvent>(OnCancellableAttempt);
@@ -115,6 +115,13 @@ public abstract partial class SharedStasisFrozenSystem : EntitySystem
 
         args.Cancel();
     }
+
+    /// Forge-Change-Start: RT 298 made ComponentShutdown a by-ref struct
+    private void OnShutdown(EntityUid uid, StasisFrozenComponent component, ref ComponentShutdown args)
+    {
+        _blocker.UpdateCanMove(uid);
+    }
+    /// Forge-Change-End
 
     /// <summary>
     /// Updates the entity's movement state.

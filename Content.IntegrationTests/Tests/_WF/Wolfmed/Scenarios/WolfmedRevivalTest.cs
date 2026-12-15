@@ -314,7 +314,7 @@ public sealed class WolfmedRevivalTest : GameTest
         });
 
         // --- Suicide: the same injury, and a ghost that cannot come back. ---
-        Assert.That(ServerSession, Is.Not.Null, "The suicide half needs a connected pair.");
+        Assert.That(ServerSession!, Is.Not.Null, "The suicide half needs a connected pair.");
         var session = ServerSession!;
         EntityUid body = default, mindId = default;
         await Server.WaitPost(() =>

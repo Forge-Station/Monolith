@@ -1,0 +1,9 @@
+- type: entity
+  id: ActionForgeOpenPlates
+  name: Armor plates
+  description: Open the plate window of your suit and helmet.
+  components:
+  - type: InstantAction
+    clientExclusive: true
+    icon: { sprite: _Forge/Objects/ArmorPlates/plate_kit.rsi, state: steel }
+    event: !type:ForgeOpenPlatesActionEvent {}

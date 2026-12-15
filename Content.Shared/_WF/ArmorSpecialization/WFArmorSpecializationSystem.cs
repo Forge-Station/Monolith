@@ -22,6 +22,7 @@ public sealed partial class WFArmorSpecializationSystem : EntitySystem
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitEmpSystem _forgeEmp = default!; // Forge-Change: an EMP knocks suit electronics out
 
     public override void Initialize()
     {
@@ -61,6 +62,9 @@ public sealed partial class WFArmorSpecializationSystem : EntitySystem
 
     private void OnSeverAttempt(Entity<WFLimbLockComponent> ent, ref InventoryRelayedEvent<WolfmedSeverAttemptEvent> args)
     {
+        if (_forgeEmp.IsOffline(ent)) // Forge-Change: an EMP knocks the limb lock out
+            return;
+
         if (!WolfmedArmorCoverage.Covers(EntityManager, ent.Owner, args.Args.Part))
             return;
 
@@ -70,7 +74,8 @@ public sealed partial class WFArmorSpecializationSystem : EntitySystem
 
     private void OnPainRelief(Entity<WFPainDampenerComponent> ent, ref InventoryRelayedEvent<WolfmedArmorPainReliefEvent> args)
     {
-        args.Args.Relief += ent.Comp.Relief;
+        if (!_forgeEmp.IsOffline(ent)) // Forge-Change: an EMP knocks the pain dampener out
+            args.Args.Relief += ent.Comp.Relief;
     }
 
     private void OnCoatDamageModify(Entity<WFAblativeCoatComponent> ent, ref InventoryRelayedEvent<DamageModifyEvent> args)

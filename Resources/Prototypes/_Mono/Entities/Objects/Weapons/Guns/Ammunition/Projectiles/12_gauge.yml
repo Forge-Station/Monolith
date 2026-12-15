@@ -336,6 +336,9 @@
         Piercing: 80
         Structural: 300
     armorPenetration: -0.9
+  # Forge-Change-Start: plate model - RIP spreads half its damage over the neighbouring parts
+  - type: ForgeSplitHit
+  # Forge-Change-End
 
 #armor-piercing ammo
 - type: entity

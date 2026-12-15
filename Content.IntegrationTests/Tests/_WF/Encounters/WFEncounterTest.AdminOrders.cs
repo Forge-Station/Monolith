@@ -39,7 +39,7 @@ public sealed partial class WFEncounterTest
                 extorter = SpawnBountyEncounter("WFTestSimExtorter", new Vector2(-12000, -20000));
                 hauler = SpawnBountyEncounter("WFTestSimHauler", new Vector2(-14000, -20000));
                 var admin = Server.System<WFEncounterAdminSystem>();
-                var state = admin.BuildState(ServerSession);
+                var state = admin.BuildState(ServerSession!);
                 Assert.That(state.Targets.Select(target => target.Grid), Does.Contain(SEntMan.GetNetEntity(grid)), "The player's ship is a target.");
                 var ship = state.Encounters.Single(entry => entry.Uid == SEntMan.GetNetEntity(extorter)).Ships.Single();
                 Assert.That(ship.Extorter && ship.Virtual, Is.True);
@@ -48,17 +48,17 @@ public sealed partial class WFEncounterTest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(hauler), Key = "ship",
                     Order = WFEncounterAdminOrder.Extort, OrderTarget = SEntMan.GetNetEntity(grid),
-                }, ServerSession), Is.EqualTo(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wf-encounter-admin-order-not-extorter")), "A hauler can't extort.");
+                }, ServerSession!), Is.EqualTo(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wf-encounter-admin-order-not-extorter")), "A hauler can't extort.");
                 Assert.That(admin.Handle(new WFEncounterAdminRequest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(extorter), Key = "ship",
                     Order = WFEncounterAdminOrder.Extort,
-                }, ServerSession), Is.EqualTo(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wf-encounter-admin-order-no-target")), "Extorting needs a target.");
+                }, ServerSession!), Is.EqualTo(Server.ResolveDependency<Robust.Shared.Localization.ILocalizationManager>().GetString("wf-encounter-admin-order-no-target")), "Extorting needs a target.");
                 admin.Handle(new WFEncounterAdminRequest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(extorter), Key = "ship",
                     Order = WFEncounterAdminOrder.Extort, OrderTarget = SEntMan.GetNetEntity(grid),
-                }, ServerSession);
+                }, ServerSession!);
                 var extort = Ship(extorter).Extort!;
                 Assert.That(extort.Phase, Is.EqualTo(WFExtortPhase.Close), "Ordered, it goes after its mark.");
                 Assert.That(extort.Mark, Is.EqualTo(grid));
@@ -78,7 +78,7 @@ public sealed partial class WFEncounterTest
                 Assert.That(admin.Handle(new WFEncounterAdminRequest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(hauler), Key = "ship", Order = WFEncounterAdminOrder.SpawnNow,
-                }, ServerSession), Does.Not.Contain("could not"));
+                }, ServerSession!), Does.Not.Contain("could not"));
             });
             await Until(() => !Ship(hauler).Virtual && !Ship(hauler).Building, 20, "Spawn now builds the simulated hauler's hull.");
             await Server.WaitAssertion(() =>
@@ -87,7 +87,7 @@ public sealed partial class WFEncounterTest
                 admin.Handle(new WFEncounterAdminRequest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(hauler), Key = "ship", Order = WFEncounterAdminOrder.Hold,
-                }, ServerSession);
+                }, ServerSession!);
                 var row = Server.System<WFCrewObjectiveSystem>().Snapshot()
                     .First(crew => crew.Grid == SEntMan.GetNetEntity(Ship(hauler).Grid) && crew.Group == Ship(hauler).Group);
                 Assert.That(row.Objectives.Single().Kind, Is.EqualTo(Content.Shared._WF.NpcCrew.WFCrewObjectiveKind.Hold), "Hold leaves it one order: hold.");
@@ -96,7 +96,7 @@ public sealed partial class WFEncounterTest
                 admin.Handle(new WFEncounterAdminRequest
                 {
                     Action = WFEncounterAdminAction.Order, Target = SEntMan.GetNetEntity(hauler), Key = "ship", Order = WFEncounterAdminOrder.SendAway,
-                }, ServerSession);
+                }, ServerSession!);
                 var comp = SEntMan.GetComponent<WFEncounterComponent>(hauler);
                 Assert.That(comp.Pinned, Is.False, "Sent away, a kept encounter is no longer kept.");
                 Assert.That(comp.Resolution, Is.EqualTo(WFEncounterResolution.Completed));

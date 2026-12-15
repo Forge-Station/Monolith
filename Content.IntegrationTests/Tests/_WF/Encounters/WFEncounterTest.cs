@@ -215,24 +215,24 @@ public sealed partial class WFEncounterTest : InteractionTest
             Assert.That(admin.Handle(new WFEncounterAdminRequest
             {
                 Action = WFEncounterAdminAction.Scheduler, IntervalMin = 5, IntervalMax = 60, MaxActive = 3,
-            }, ServerSession), Is.Not.Null, "An interval under 30 seconds is refused.");
+            }, ServerSession!), Is.Not.Null, "An interval under 30 seconds is refused.");
             Assert.That(config.GetCVar(EncountersCVars.MaxActive), Is.EqualTo(cap));
             Assert.That(admin.Handle(new WFEncounterAdminRequest
             {
                 Action = WFEncounterAdminAction.Scheduler, IntervalMin = 60, IntervalMax = 120, MaxActive = 3, Paused = true,
-            }, ServerSession), Is.Null);
+            }, ServerSession!), Is.Null);
             var state = admin.BuildState();
             Assert.That(state.MaxActive, Is.EqualTo(3));
             Assert.That(state.Paused, Is.True);
             Assert.That(state.Enabled, Is.False);
             Assert.That(state.NextIn, Is.LessThan(0f), "A disabled scheduler has no next attempt.");
 
-            Assert.That(admin.Handle(new WFEncounterAdminRequest { Action = WFEncounterAdminAction.Spawn, Prototype = "Nope" }, ServerSession),
+            Assert.That(admin.Handle(new WFEncounterAdminRequest { Action = WFEncounterAdminAction.Spawn, Prototype = "Nope" }, ServerSession!),
                 Is.Not.Null);
             Assert.That(admin.Handle(new WFEncounterAdminRequest
             {
                 Action = WFEncounterAdminAction.Spawn, Prototype = Convoy, Distance = 800,
-            }, ServerSession), Is.Null);
+            }, ServerSession!), Is.Null);
             state = admin.BuildState();
             Assert.That(state.Encounters.Single().Ships, Has.Count.EqualTo(2));
             Assert.That(state.Encounters.Single().Ships.All(ship => ship.Exists && ship.Crew > 0), Is.True);
@@ -242,7 +242,7 @@ public sealed partial class WFEncounterTest : InteractionTest
             Assert.That(admin.Handle(new WFEncounterAdminRequest
             {
                 Action = WFEncounterAdminAction.End, Target = state.Encounters.Single().Uid,
-            }, ServerSession), Is.Null);
+            }, ServerSession!), Is.Null);
             Assert.That(Server.System<WFEncounterSystem>().IsRunning(Convoy), Is.False);
 
             config.SetCVar(EncountersCVars.MaxActive, cap);
@@ -604,7 +604,7 @@ public sealed partial class WFEncounterTest : InteractionTest
             rewards.RecordHit(foe, grid.Owner);
             Assert.That(escorts.AreInFormation(friend, grid.Owner), Is.True, "The side being helped takes the ship for an ally.");
             Assert.That(escorts.AreInFormation(foe, grid.Owner), Is.False);
-            Assert.That(comp.Hits[ServerSession.UserId]["bad"], Is.EqualTo(WFEncounterRewardSystem.MinimumHits));
+            Assert.That(comp.Hits[ServerSession!.UserId]["bad"], Is.EqualTo(WFEncounterRewardSystem.MinimumHits));
 
             Server.System<WFEncounterSystem>().Resolve(encounter, WFEncounterResolution.Ended);
             Assert.That(escorts.AreInFormation(friend, grid.Owner), Is.False, "The alliance ends with the encounter.");

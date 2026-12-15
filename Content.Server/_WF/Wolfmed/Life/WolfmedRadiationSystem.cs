@@ -43,8 +43,24 @@ public sealed class WolfmedRadiationSystem : EntitySystem
             !HasComp<BloodstreamComponent>(body))
             return 0f;
 
-        return MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.RadiationMarrowRate));
+        // Forge-Change-Start: the loss grows with the dose, so a lethal dose kills
+        var rate = MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.RadiationMarrowRate));
+        if (_cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.RadiationLossScales))
+            rate *= GetRadiation(body) / line;
+
+        return rate;
+        // Forge-Change-End
     }
+
+    // Forge-Change-Start: a heavy dose knocks the patient out
+    /// <summary>Radiation against forge.wolfmed.rad_out: 1 at the line, 0 when off or for a machine.</summary>
+    public float GetOutLevel(EntityUid body)
+    {
+        var line = _cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.RadiationOut);
+        var radiation = GetRadiation(body);
+        return line > 0f && radiation > 0f && !_shutdown.IsMechanical(body) ? radiation / line : 0f;
+    }
+    // Forge-Change-End
 
     /// <summary>Radiation against the Downed line: 1 at the line. Never unconscious; nothing for a machine.</summary>
     public float GetDownLevel(EntityUid body)

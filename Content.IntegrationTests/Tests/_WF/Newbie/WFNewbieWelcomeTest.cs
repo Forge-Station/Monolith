@@ -57,7 +57,7 @@ public sealed class WFNewbieWelcomeTest : GameTest
     [Test]
     public async Task WelcomeThenCrewTest()
     {
-        Assert.That(ServerSession, Is.Not.Null, "This test needs a connected pair.");
+        Assert.That(ServerSession!, Is.Not.Null, "This test needs a connected pair.");
         await OverrideCVar(Side.Client, WFNewbieCVars.ShowWelcome, true);
         await CloseAll();
 

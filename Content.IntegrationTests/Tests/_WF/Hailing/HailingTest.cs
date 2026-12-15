@@ -517,7 +517,7 @@ public sealed class HailingTest : InteractionTest
         var console = Server.ResolveDependency<IConsoleHost>();
         EntityUid tester = default;
 
-        await Server.WaitPost(() => console.ExecuteCommand(ServerSession, "hailtest"));
+        await Server.WaitPost(() => console.ExecuteCommand(ServerSession!, "hailtest"));
         await RunSeconds(3.5f);
 
         await Server.WaitAssertion(() =>
@@ -550,7 +550,7 @@ public sealed class HailingTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(State(_console), Is.EqualTo(HailState.Connected), "The test pilot should answer a hail.");
-            console.ExecuteCommand(ServerSession, "hailtest clear");
+            console.ExecuteCommand(ServerSession!, "hailtest clear");
         });
 
         await RunSeconds(1.5f);
@@ -583,7 +583,7 @@ public sealed class HailingTest : InteractionTest
             Assert.That(verbs.Any(verb => verb.Text == Loc.GetString("hail-admin-verb")),
                 "An admin should get the verb on any shuttle console.");
 
-            Assert.That(admin.Start(ServerSession, _otherConsole), Is.Not.Null);
+            Assert.That(admin.Start(ServerSession!, _otherConsole), Is.Not.Null);
 
             var ring = SEntMan.GetComponent<HailConsoleComponent>(_otherConsole);
             Assert.That(ring.State, Is.EqualTo(HailState.Ringing));

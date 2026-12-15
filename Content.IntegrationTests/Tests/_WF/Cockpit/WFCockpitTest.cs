@@ -619,7 +619,7 @@ public sealed class WFCockpitTest : InteractionTest
         await Server.WaitAssertion(() =>
         {
             ghost = SEntMan.SpawnEntity("MobObserver", MapData.GridCoords);
-            Server.PlayerMan.SetAttachedEntity(ServerSession, ghost);
+            Server.PlayerMan.SetAttachedEntity(ServerSession!, ghost);
         });
         await RunTicks(5);
         await Client.WaitAssertion(() =>
@@ -637,7 +637,7 @@ public sealed class WFCockpitTest : InteractionTest
         });
         await Server.WaitAssertion(() =>
         {
-            Server.PlayerMan.SetAttachedEntity(ServerSession, SPlayer);
+            Server.PlayerMan.SetAttachedEntity(ServerSession!, SPlayer);
             SEntMan.DeleteEntity(ghost);
         });
         await RunTicks(5);

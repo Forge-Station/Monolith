@@ -412,13 +412,13 @@ public sealed class WFReaverFoundingTest : WFReaverTestBase
     {
         await StartCampaign();
         var admins = Server.ResolveDependency<IAdminManager>();
-        await Server.WaitPost(() => admins.PromoteHost(ServerSession));
-        for (var i = 0; i < 60 && !admins.HasAdminFlag(ServerSession, AdminFlags.Admin); i++)
+        await Server.WaitPost(() => admins.PromoteHost(ServerSession!));
+        for (var i = 0; i < 60 && !admins.HasAdminFlag(ServerSession!, AdminFlags.Admin); i++)
         {
             await RunTicks(1);
         }
 
-        Assert.That(admins.HasAdminFlag(ServerSession, AdminFlags.Admin), "The player never became an admin.");
+        Assert.That(admins.HasAdminFlag(ServerSession!, AdminFlags.Admin), "The player never became an admin.");
 
         var console = Client.ResolveDependency<IClientConsoleHost>();
         var output = new List<string>();
@@ -508,7 +508,7 @@ public sealed class WFReaverFoundingTest : WFReaverTestBase
     private async Task<List<string>> Run(List<string> output, string command)
     {
         await Client.WaitPost(output.Clear);
-        await Server.WaitPost(() => Server.ConsoleHost.ExecuteCommand(ServerSession, command));
+        await Server.WaitPost(() => Server.ConsoleHost.ExecuteCommand(ServerSession!, command));
         await RunTicks(5);
         var lines = new List<string>();
         await Client.WaitPost(() => lines.AddRange(output));

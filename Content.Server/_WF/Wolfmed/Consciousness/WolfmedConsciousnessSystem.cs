@@ -52,6 +52,7 @@ public sealed class WolfmedConsciousnessSystem : SharedWolfmedConsciousnessSyste
     [Dependency] private WolfmedToxinSystem _toxin = default!; // M5
     [Dependency] private WolfmedRadiationSystem _radiation = default!;
     [Dependency] private WolfmedBodyTemperatureSystem _temperature = default!;
+    [Dependency] private Content.Server._Forge.Wolfmed.ForgeTraumaticShockSystem _forgeTrauma = default!; // Forge-Change: armour rework
 
     /// <summary>
     /// How much of an external pressure is enough to put a body on the floor. 1 is unconscious, so anything
@@ -212,7 +213,11 @@ public sealed class WolfmedConsciousnessSystem : SharedWolfmedConsciousnessSyste
         {
             var (toxinDown, toxinOut) = _toxin.GetLevels(body);
             AddInput(WolfmedCause.Toxin, toxinDown, toxinOut);
-            AddInput(WolfmedCause.Radiation, _radiation.GetDownLevel(body), 0f);
+            AddInput(WolfmedCause.Radiation, _radiation.GetDownLevel(body), _radiation.GetOutLevel(body)); // Forge-Change: a heavy dose knocks out
+            // Forge-Change-Start: armour rework, traumatic shock from torso and head damage
+            var (traumaDown, traumaOut) = _forgeTrauma.GetLevels(body);
+            AddInput(WolfmedCause.TraumaticShock, traumaDown, traumaOut);
+            // Forge-Change-End
             var temperature = _temperature.GetLevels(body);
             AddInput(WolfmedCause.Cold, temperature.ColdDown, temperature.ColdOut);
             AddInput(WolfmedCause.Heat, temperature.HeatDown, temperature.HeatOut);

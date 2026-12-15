@@ -858,6 +858,7 @@
   minLimit: 1
   maxLimit: 1
   loadouts:
+  - FactionForgePlateKitSteelT1 # Forge-Change: plate kit that fits the chosen suit
   - FactionArmorPlatePierce
   - FactionArmorPlateBlunt_Slash
   fallbacks:

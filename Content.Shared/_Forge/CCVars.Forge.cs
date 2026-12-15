@@ -15,6 +15,76 @@ public sealed class ForgeCCVars
     // but not "Other" - he is an a/outsider (blame for everything)
     //                 (/◕ヮ◕)/  [___]  \(◕ヮ◕\)
 
+    #region Armor plates
+    /// <summary>
+    ///     Plate armour model: a hit's suit percentage only lengthens the life of the plate on the struck zone,
+    ///     the plate takes the rest on its durability, and only the overflow reaches the body. False restores
+    ///     suit coefficients on the body.
+    /// </summary>
+    public static readonly CVarDef<bool> ArmorPlateModel =
+        CVarDef.Create("forge.armor.plate_model", true, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Most Structural damage of a round that counts against a plate per hit.
+    /// </summary>
+    public static readonly CVarDef<float> ArmorPlateStructuralCap =
+        CVarDef.Create("forge.armor.plate_structural_cap", 50f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Whether a burning body takes its fire damage evenly on every part, rather than on one random part a tick.
+    /// </summary>
+    public static readonly CVarDef<bool> ArmorEvenFire =
+        CVarDef.Create("forge.armor.even_fire", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Seconds an EMP knocks out a worn combat suit's electronics: shields, servos and specialisations.
+    /// </summary>
+    public static readonly CVarDef<float> ArmorSuitEmpSeconds =
+        CVarDef.Create("forge.armor.suit_emp_seconds", 12f, CVar.SERVER | CVar.REPLICATED);
+    #endregion
+
+    #region Wolfmed fixes
+    /// <summary>
+    ///     Whether the marrow's blood loss grows with the dose: wolfmed.rad_marrow_rate times dose over
+    ///     wolfmed.rad_marrow_bleed, so a huge dose bleeds the body out in seconds instead of hours.
+    /// </summary>
+    public static readonly CVarDef<bool> RadiationLossScales =
+        CVarDef.Create("forge.wolfmed.rad_loss_scales", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Radiation at which radiation sickness knocks the patient out, not just down. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> RadiationOut =
+        CVarDef.Create("forge.wolfmed.rad_out", 300f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Poison past the toxic-coma line (wolfmed.consc_toxin_out) that adds one more wolfmed.toxin_clearance to the
+    ///     liver's rate: a heavy dose clears in minutes, not an hour. 0 keeps the flat rate.
+    /// </summary>
+    public static readonly CVarDef<float> ToxinClearanceExcess =
+        CVarDef.Create("forge.wolfmed.toxin_clearance_excess", 10f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Brute and burn on the torso and head that downs a body (traumatic shock). The armour rework counts body
+    ///     damage after the plate: the torso and head decide the fight, limbs only hurt.
+    /// </summary>
+    public static readonly CVarDef<float> TraumaDown =
+        CVarDef.Create("forge.wolfmed.trauma_down", 60f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Brute and burn on the torso and head that knocks a body out (traumatic shock, the armour rework's "100 to
+    ///     crit"). 0 turns traumatic shock off. Under forge.wolfmed.trauma_down the same damage only downs.
+    /// </summary>
+    public static readonly CVarDef<float> TraumaOut =
+        CVarDef.Create("forge.wolfmed.trauma_out", 100f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Seconds of a toxic coma after which the body counts as dying: the player is offered Succumb. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> ToxinComaDyingSeconds =
+        CVarDef.Create("forge.wolfmed.toxin_coma_dying_seconds", 60f, CVar.SERVERONLY);
+    #endregion
+
     #region Autokick
     /// <summary>
     ///     Minutes before kicking a latejoin player that has not clocked in.

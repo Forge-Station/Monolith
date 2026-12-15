@@ -84,7 +84,7 @@ public sealed class ShuttleExternalCameraTest : InteractionTest
             Assert.That(eye.Target, Is.EqualTo(anchor));
             Assert.That(eye.DrawFov, Is.True, "Only the client stops drawing FOV, the eye itself keeps it.");
             Assert.That(eye.PvsScale, Is.EqualTo(1f));
-            Assert.That(ServerSession.ViewSubscriptions, Does.Contain(anchor), "PVS should be sent around the anchor.");
+            Assert.That(ServerSession!.ViewSubscriptions, Does.Contain(anchor), "PVS should be sent around the anchor.");
             Assert.That(SEntMan.GetComponent<EyeComponent>(anchor).PvsScale, Is.EqualTo(2f),
                 "PVS range should grow around the anchor with the zoom.");
             Assert.That(SEntMan.GetComponent<ContentEyeComponent>(SPlayer).TargetZoom, Is.EqualTo(new Vector2(3f)));
@@ -138,7 +138,7 @@ public sealed class ShuttleExternalCameraTest : InteractionTest
             AssertAnchorAt(HullCentre, "Coming from a hull view should start over the middle again.");
 
             Assert.That(SEntMan.GetComponent<EyeComponent>(SPlayer).Target, Is.EqualTo(anchor));
-            Assert.That(ServerSession.ViewSubscriptions, Does.Contain(anchor),
+            Assert.That(ServerSession!.ViewSubscriptions, Does.Contain(anchor),
                 "The anchor should still be a PVS viewer after coming from a hull view.");
         });
 
@@ -179,7 +179,7 @@ public sealed class ShuttleExternalCameraTest : InteractionTest
             Assert.That(camera.Camera, Is.Null);
             Assert.That(camera.Grid, Is.Null);
             Assert.That(SEntMan.EntityExists(anchor), Is.False, "The anchor should go with the view.");
-            Assert.That(ServerSession.ViewSubscriptions, Does.Not.Contain(anchor));
+            Assert.That(ServerSession!.ViewSubscriptions, Does.Not.Contain(anchor));
 
             var eye = SEntMan.GetComponent<EyeComponent>(SPlayer);
             Assert.That(eye.Target, Is.Null);
@@ -214,7 +214,7 @@ public sealed class ShuttleExternalCameraTest : InteractionTest
         {
             Assert.That(SEntMan.HasComponent<ShuttleCameraComponent>(SPlayer), Is.False);
             Assert.That(SEntMan.EntityExists(anchor), Is.False, "The anchor should go with the pilot.");
-            Assert.That(ServerSession.ViewSubscriptions, Does.Not.Contain(anchor));
+            Assert.That(ServerSession!.ViewSubscriptions, Does.Not.Contain(anchor));
 
             var eye = SEntMan.GetComponent<EyeComponent>(SPlayer);
             Assert.That(eye.Target, Is.Null);
@@ -426,7 +426,7 @@ public sealed class ShuttleExternalCameraTest : InteractionTest
 
             var replacement = camera.Camera!.Value;
             Assert.That(SEntMan.GetComponent<EyeComponent>(SPlayer).Target, Is.EqualTo(replacement));
-            Assert.That(ServerSession.ViewSubscriptions, Does.Contain(replacement));
+            Assert.That(ServerSession!.ViewSubscriptions, Does.Contain(replacement));
         });
 
         await LeaveHelm();

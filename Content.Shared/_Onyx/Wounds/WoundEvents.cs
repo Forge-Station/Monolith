@@ -170,4 +170,15 @@ public sealed class PartDamageModifyEvent(
     // WOLFGATE(Wolfmed): D23/HOOK 10. Localized damage is armoured here rather than in DamageModifyEvent, so the armour
     // penetration the original TryChangeDamage call carried has to reach this event or every AP weapon loses its AP.
     public readonly float ArmorPenetration = armorPenetration;
+
+    /// Forge-Change-Start: armour plates need to know what dealt the hit
+    /// <summary>Who dealt the hit: the shooter or attacker, null for damage nobody dealt.</summary>
+    public EntityUid? Origin;
+
+    /// <summary>What dealt the hit: the projectile, the melee weapon, or null.</summary>
+    public EntityUid? Tool;
+
+    /// <summary>Whether the damage is an explosion's.</summary>
+    public bool IsExplosion;
+    /// Forge-Change-End
 }

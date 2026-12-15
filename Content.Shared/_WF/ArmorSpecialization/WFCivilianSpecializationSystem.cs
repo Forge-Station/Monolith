@@ -37,6 +37,7 @@ public sealed partial class WFCivilianSpecializationSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitEmpSystem _forgeEmp = default!; // Forge-Change: an EMP knocks suit electronics out
 
     public override void Initialize()
     {
@@ -90,7 +91,8 @@ public sealed partial class WFCivilianSpecializationSystem : EntitySystem
 
     private void OnToolSpeed(Entity<WFServoAssistComponent> ent, ref InventoryRelayedEvent<WFToolSpeedEvent> args)
     {
-        args.Args.Multiplier = MathF.Max(args.Args.Multiplier, ent.Comp.Multiplier);
+        if (!_forgeEmp.IsOffline(ent)) // Forge-Change: an EMP knocks the servos out
+            args.Args.Multiplier = MathF.Max(args.Args.Multiplier, ent.Comp.Multiplier);
     }
 
     private void OnRadSinkDamage(Entity<WFRadSinkComponent> ent, ref InventoryRelayedEvent<DamageModifyEvent> args)
@@ -168,7 +170,8 @@ public sealed partial class WFCivilianSpecializationSystem : EntitySystem
     /// <summary>Undoes the pull slowdown the pulling system applies to the wearer.</summary>
     private void OnHaulSpeed(Entity<WFHaulFrameComponent> ent, ref InventoryRelayedEvent<RefreshMovementSpeedModifiersEvent> args)
     {
-        if (!_inventory.TryGetContainingEntity(ent.Owner, out var wearer) ||
+        if (_forgeEmp.IsOffline(ent) || // Forge-Change: an EMP knocks the haul frame out
+            !_inventory.TryGetContainingEntity(ent.Owner, out var wearer) ||
             !TryComp(wearer, out PullerComponent? puller) || puller.Pulling is not { } pulled)
             return;
 
@@ -231,6 +234,9 @@ public sealed partial class WFCivilianSpecializationSystem : EntitySystem
     private void OnThrust(Entity<WFSuitThrustersComponent> ent, ref WFSuitThrustersEvent args)
     {
         var wearer = args.Performer;
+        if (_forgeEmp.IsOffline(ent)) // Forge-Change: an EMP knocks the thrusters out
+            return;
+
         if (!_gravity.IsWeightless(wearer))
         {
             _popup.PopupClient(Loc.GetString("wf-armor-spec-thrusters-gravity"), wearer, wearer);

@@ -78,9 +78,9 @@ public sealed partial class BarricadeTurnstileSystem : EntitySystem
         var approachAngle = (pos - otherPos).ToAngle();
         var rotateAngle = rot.ToWorldVec().ToAngle();
 
-        var diff = Math.Abs(approachAngle - rotateAngle) % MathHelper.TwoPi;
+        var diff = Math.Abs(approachAngle - rotateAngle) % Math.Tau;
         if (diff > Math.PI)
-            diff = MathHelper.TwoPi - diff;
+            diff = Math.Tau - diff;
 
         return diff < Math.PI / 4;
     }

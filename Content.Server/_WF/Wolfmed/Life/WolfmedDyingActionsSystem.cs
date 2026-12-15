@@ -67,6 +67,8 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
     [Dependency] private WolfmedExecutionSystem _execution = default!;
     [Dependency] private WolfmedLifeSystem _life = default!;
     [Dependency] private WolfmedOverheatSystem _overheat = default!; // M4
+    [Dependency] private Content.Server._Forge.Wolfmed.ForgeToxinComaSystem _forgeToxinComa = default!; // Forge-Change: a long toxic coma counts as dying
+    [Dependency] private Content.Shared.Popups.SharedPopupSystem _popup = default!; // Forge-Change: say that Succumb is there
 
     /// <summary>The open dialog per body. WordsMax is set when Last Words asked: the whisper comes after a yes.</summary>
     private readonly Dictionary<EntityUid, (WolfmedEndingChoice Choice, WolfmedChoiceEui? Eui, int? WordsMax)> _pending = new();
@@ -128,7 +130,8 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
     /// </summary>
     public bool IsDying(EntityUid body) =>
         !TerminatingOrDeleted(body) && _life.OwnsDeath(body) &&
-        (_life.InArrest(body) || _overheat.InThermalShutdown(body) || _shutdown.IsShutDown(body)) &&
+        (_life.InArrest(body) || _overheat.InThermalShutdown(body) || _shutdown.IsShutDown(body) ||
+         _forgeToxinComa.IsToxinDying(body)) && // Forge-Change: a long toxic coma counts as dying
         !_mobState.IsDead(body);
 
     /// <summary>Wolfmed, not upstream's kill-crit branch, decides how this body is left.</summary>
@@ -149,8 +152,15 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
             return;
 
         var comp = EnsureComp<WolfmedDyingActionsComponent>(body);
+        // Forge-Change-Start: say once that Succumb is there, so a dying player finds it
+        var announce = comp.Succumb == null;
+        // Forge-Change-End
         _actions.AddAction(body, ref comp.Succumb, SuccumbAction);
         _actions.AddAction(body, ref comp.LastWords, LastWordsAction);
+        // Forge-Change-Start: say once that Succumb is there, so a dying player finds it
+        if (announce)
+            _popup.PopupEntity(Loc.GetString("forge-succumb-offered"), body, body, Content.Shared.Popups.PopupType.LargeCaution);
+        // Forge-Change-End
     }
 
     /// <summary>
@@ -295,6 +305,14 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
                 ? Loc.GetString("wolfmed-succumb-dialog-text-shutdown", ("reason", reason), ("minutes", rot))
                 : Loc.GetString("wolfmed-succumb-dialog-text-shutdown-no-decay", ("reason", reason));
         }
+        // Forge-Change-Start: a long toxic coma is dying too, and says so
+        else if (!_life.InArrest(body) && _forgeToxinComa.IsToxinDying(body))
+        {
+            text = minutes is { } rot
+                ? Loc.GetString("forge-succumb-dialog-text-toxin", ("minutes", rot))
+                : Loc.GetString("forge-succumb-dialog-text-toxin-no-decay");
+        }
+        // Forge-Change-End
         else if (CompOrNull<WolfmedConsciousnessComponent>(body)?.Heartless == true)
         {
             // M4 (OD16): a species with no heart has circulatory collapse, not a stopped heart.

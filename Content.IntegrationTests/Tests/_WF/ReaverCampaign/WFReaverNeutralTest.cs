@@ -241,7 +241,7 @@ public sealed class WFReaverNeutralTest : WFReaverTestBase
             foreach (var job in new[] { "Fugitive", "Godfather" })
             {
                 SEntMan.RemoveComponent<CompanyComponent>(mob);
-                var spawned = new PlayerSpawnCompleteEvent(mob, ServerSession, job, false, true, 0, EntityUid.Invalid,
+                var spawned = new PlayerSpawnCompleteEvent(mob, ServerSession!, job, false, true, 0, EntityUid.Invalid,
                     HumanoidCharacterProfile.DefaultWithSpecies());
                 handler.Invoke(Server.System<CompanySystem>(), new object[] { spawned });
                 Assert.That(SEntMan.GetComponent<CompanyComponent>(mob).CompanyName.Id, Is.EqualTo(Underground), job);

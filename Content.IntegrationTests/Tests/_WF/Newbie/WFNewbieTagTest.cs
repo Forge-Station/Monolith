@@ -55,7 +55,7 @@ public sealed class WFNewbieTagTest : GameTest
     [Test]
     public async Task TagFollowsPlaytimeAndOptOutTest()
     {
-        Assert.That(ServerSession, Is.Not.Null, "This test needs a connected pair.");
+        Assert.That(ServerSession!, Is.Not.Null, "This test needs a connected pair.");
         var map = await WolfmedGameTest.CreateTestMap(Pair);
         var minds = SEntMan.System<SharedMindSystem>();
         _ship = map.Grid;

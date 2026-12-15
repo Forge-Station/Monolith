@@ -94,6 +94,11 @@ public sealed class WolfmedToxinSystem : EntitySystem
             return 0f;
 
         var rate = MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.ToxinClearance));
+        // Forge-Change-Start: a heavy dose clears faster, so a toxic coma does not last an hour
+        var excess = _cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.ToxinClearanceExcess);
+        if (excess > 0f)
+            rate *= 1f + MathF.Max(0f, GetLoad(body) - _cfg.GetCVar(WolfmedCVars.ConsciousnessToxinOut)) / excess;
+        // Forge-Change-End
         foreach (var (organ, _) in _body.GetBodyOrgans(body))
         {
             if (!HasComp<LiverComponent>(organ))

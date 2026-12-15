@@ -45,7 +45,7 @@ public sealed class WFBenchTest : InteractionTest
         var bank = SEntMan.System<BankSystem>();
         var prefs = Server.ResolveDependency<IServerPreferencesManager>();
         var cfg = Server.ResolveDependency<IConfigurationManager>();
-        var user = ServerSession.UserId;
+        var user = ServerSession!.UserId;
 
         // The offender's character holds 20,000 and carries their bank account.
         var save = Task.CompletedTask;
@@ -63,7 +63,7 @@ public sealed class WFBenchTest : InteractionTest
 
         int Balance()
         {
-            bank.TryGetBalance(ServerSession, out var balance);
+            bank.TryGetBalance(ServerSession!, out var balance);
             return balance;
         }
 

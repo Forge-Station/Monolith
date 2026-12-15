@@ -1036,5 +1036,12 @@
   minLimit: 0
   maxLimit: 1
   loadouts:
+  # Forge-Change-Start: plate kits that fit the chosen suit
+  - ContractorForgePlateKitPolymerT1
+  - ContractorForgePlateKitSteelT1
+  - ContractorForgePlateKitCeramicT1
+  - ContractorForgePlateKitAblativeT1
+  - ContractorForgePlateKitSteelT2
+  # Forge-Change-End
   - ContractorArmorPlateBlunt_Slash
   - ContractorArmorPlatePierce

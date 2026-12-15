@@ -1,6 +1,6 @@
 using Content.Shared._Goobstation.Clothing.Components;
 using Content.Shared._Goobstation.Clothing.Systems;
-using Content.Shared._Mono.ArmorPlate;
+using Content.Shared._Forge.ArmorPlates; // Forge-Change: plates moved to ForgePlateCarrier
 using Content.Shared._NF.Clothing.Components;
 using Content.Shared._Mono.PersonalShield;
 using Content.Shared.Clothing.Components;
@@ -33,7 +33,7 @@ public sealed class AsfModsuitTest
             foreach (var id in Chestplates)
             {
                 var proto = prototypes.Index<EntityPrototype>(id);
-                Assert.That(proto.TryGetComponent<ArmorPlateHolderComponent>(out _, factory), Is.True, $"{id} should accept armour plates.");
+                Assert.That(proto.TryGetComponent<ForgePlateCarrierComponent>(out _, factory) /* Forge-Change */, Is.True, $"{id} should accept armour plates.");
                 Assert.That(proto.TryGetComponent<HarpyHideWingsComponent>(out _, factory), Is.True, $"{id} should cover wings like a hardsuit.");
                 // The seal's ComponentToggler listens to ItemToggle; a toggle here would strip pressure protection.
                 Assert.That(proto.TryGetComponent<ItemToggleComponent>(out _, factory), Is.False, $"{id} must not carry an item toggle.");

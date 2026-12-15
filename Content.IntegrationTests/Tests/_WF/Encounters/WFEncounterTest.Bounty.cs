@@ -392,9 +392,9 @@ public sealed partial class WFEncounterTest
             grid = PutPlayerOnGrid(new Vector2(-26000, 36000));
             var player = SEntMan.GetEntity(Player);
             SEntMan.EnsureComponent<BankAccountComponent>(player);
-            Assert.That(Server.System<BankSystem>().TryGetBalance(ServerSession, out before), Is.True);
+            Assert.That(Server.System<BankSystem>().TryGetBalance(ServerSession!, out before), Is.True);
 
-            bounty.Fighters.Add(ServerSession.UserId);
+            bounty.Fighters.Add(ServerSession!.UserId);
             var mobs = Server.System<MobStateSystem>();
             SEntMan.EnsureComponent<MobStateComponent>(player);
             mobs.ChangeMobState(player, MobState.Dead);
@@ -405,7 +405,7 @@ public sealed partial class WFEncounterTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(SEntMan.GetComponent<WFEncounterBountyComponent>(encounter).State, Is.EqualTo(WFBountyState.Claimed));
-            Assert.That(Server.System<BankSystem>().TryGetBalance(ServerSession, out var after), Is.True);
+            Assert.That(Server.System<BankSystem>().TryGetBalance(ServerSession!, out var after), Is.True);
             Assert.That(after - before, Is.EqualTo(20000), "He earned it before he died.");
             Server.System<WFEncounterSystem>().End(encounter);
             SendPlayerHome(grid);

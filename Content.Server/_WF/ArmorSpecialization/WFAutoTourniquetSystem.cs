@@ -25,6 +25,7 @@ public sealed class WFAutoTourniquetSystem : EntitySystem
     [Dependency] private WolfmedWoundTraitSystem _traits = default!;
     [Dependency] private TourniquetSystem _tourniquets = default!;
     [Dependency] private WoundSystem _wounds = default!;
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitEmpSystem _forgeEmp = default!; // Forge-Change: an EMP knocks suit electronics out
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(0.5);
     private TimeSpan _nextCheck;
@@ -56,7 +57,8 @@ public sealed class WFAutoTourniquetSystem : EntitySystem
             Recharge((uid, tourniquet), now);
 
             // Worn in a clothing slot only; a suit carried in hand does nothing.
-            if (tourniquet.Charges <= 0 || !_inventory.TryGetContainingSlot(uid, out _) ||
+            if (tourniquet.Charges <= 0 || _forgeEmp.IsOffline(uid) || // Forge-Change: an EMP knocks the tourniquet out
+                !_inventory.TryGetContainingSlot(uid, out _) ||
                 !_inventory.TryGetContainingEntity(uid, out var wearer))
                 continue;
 

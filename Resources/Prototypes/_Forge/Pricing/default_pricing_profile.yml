@@ -9,7 +9,8 @@
   ensureCompositionFloor: true
   minPrice: 0.0
   maxRecursionDepth: 8
-  ignoredRecipeCategories:
-  - TradeCrates
-  ignoredComponents:
-  - WFTradeOrigin
+  blacklist:
+    recipeCategories:
+    - TradeCrates
+    components:
+    - WFTradeOrigin

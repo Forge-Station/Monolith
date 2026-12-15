@@ -1,6 +1,5 @@
 using Content.Shared._Forge.Pricing;
 using Content.Shared.Chemistry.Reagent;
-using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Materials;
 using Robust.Shared.Prototypes;
 
@@ -22,8 +21,6 @@ public readonly record struct RecipeCostCandidate(
 public interface IForgeRecipeResolver
 {
     bool DeductEmbeddedSolutionReagents { get; }
-
-    IReadOnlySet<ProtoId<LatheCategoryPrototype>> IgnoredRecipeCategories { get; }
 
     bool IncludeBreakdown { get; }
 

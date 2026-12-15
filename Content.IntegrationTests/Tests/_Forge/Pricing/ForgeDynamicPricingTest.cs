@@ -8,6 +8,7 @@ using Content.Server.Cargo.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Stack;
 using Content.Server.VendingMachines;
+using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Pricing;
 using Content.Shared._Forge.Pricing.Components;
 using Content.Shared._Forge.Pricing.Vending;
@@ -16,6 +17,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Materials;
 using Content.Shared.VendingMachines;
 using Robust.Server.GameObjects;
+using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -38,6 +40,10 @@ public sealed class ForgeDynamicPricingTest
     private static readonly string DisabledDynamicId = "ForgeTestDisabledDynamic";
     private static readonly string MaterialSheetId = "ForgeTestMaterialSheet";
     private static readonly string NonMaterialStackBoxId = "ForgeTestNonMaterialStackBox";
+    private static readonly string RuleSingleId = "ForgeTestRuleSingle";
+    private static readonly string RuleGroupAId = "ForgeTestRuleGroupA";
+    private static readonly string RuleBlacklistedId = "ForgeTestRuleBlacklisted";
+    private static readonly string ProfileBlacklistStaticId = "ForgeTestBlacklistStatic";
 
     [TestPrototypes]
     private const string TestPrototypes = @"
@@ -313,6 +319,153 @@ public sealed class ForgeDynamicPricingTest
     requiresCash: true
   - type: ApcPowerReceiver
     needsPower: false
+
+- type: Tag
+  id: ForgeTestRuleTag
+
+- type: Tag
+  id: ForgeTestRuleExcludedTag
+
+- type: latheCategory
+  id: ForgeTestRuleCat
+  name: lathe-category-parts
+
+- type: entity
+  id: ForgeTestRuleBase
+  abstract: true
+  name: forge test rule base
+  components:
+  - type: Item
+    size: Large
+  - type: DynamicPrice
+    economyCategory: TestMilitary
+
+- type: entity
+  id: ForgeTestRuleSingle
+  parent: ForgeTestRuleBase
+  name: forge test rule single
+  components:
+  - type: Tag
+    tags:
+    - ForgeTestRuleTag
+
+- type: entity
+  id: ForgeTestRuleGroupA
+  parent: ForgeTestRuleBase
+  name: forge test rule group a
+  components:
+  - type: Tag
+    tags:
+    - ForgeTestRuleTag
+
+- type: entity
+  id: ForgeTestRuleBlacklisted
+  parent: ForgeTestRuleBase
+  name: forge test rule blacklisted
+  components:
+  - type: Tag
+    tags:
+    - ForgeTestRuleTag
+    - ForgeTestRuleExcludedTag
+
+- type: latheRecipe
+  id: ForgeTestRuleSingleRecipe
+  result: ForgeTestRuleSingle
+  categories:
+  - ForgeTestRuleCat
+  completetime: 1
+  materials:
+    ForgeTestMatA: 50
+
+- type: latheRecipe
+  id: ForgeTestRuleGroupARecipe
+  result: ForgeTestRuleGroupA
+  categories:
+  - ForgeTestRuleCat
+  completetime: 1
+  materials:
+    ForgeTestMatA: 50
+
+- type: latheRecipe
+  id: ForgeTestRuleBlacklistedRecipe
+  result: ForgeTestRuleBlacklisted
+  categories:
+  - ForgeTestRuleCat
+  completetime: 1
+  materials:
+    ForgeTestMatA: 50
+
+- type: dynamicPriceModifier
+  id: ForgeTestGroupModifier
+  order: 10
+  whitelist:
+    requireAll: true
+    parents:
+    - ForgeTestRuleBase
+    components:
+    - Item
+    tags:
+    - ForgeTestRuleTag
+    sizes:
+    - Large
+    recipeCategories:
+    - ForgeTestRuleCat
+    economyCategories:
+    - TestMilitary
+  blacklist:
+    tags:
+    - ForgeTestRuleExcludedTag
+  multiplier: 1.5
+
+- type: dynamicPriceModifier
+  id: ForgeTestSingleModifier
+  order: 20
+  sides:
+  - Buy
+  whitelist:
+    prototypes:
+    - ForgeTestRuleSingle
+  flatDelta: 25
+  maxPrice: 170
+
+- type: dynamicPriceModifier
+  id: ForgeTestOverrideModifier
+  order: 5
+  whitelist:
+    prototypes:
+    - ForgeTestRuleBlacklisted
+  overridePrice: 333
+
+- type: Tag
+  id: ForgeTestProfileBlacklistTag
+
+- type: entity
+  id: ForgeTestBlacklistStatic
+  name: forge test blacklist static
+  components:
+  - type: StaticPrice
+    price: 777
+  - type: Tag
+    tags:
+    - ForgeTestProfileBlacklistTag
+
+- type: latheRecipe
+  id: ForgeTestBlacklistStaticRecipe
+  result: ForgeTestBlacklistStatic
+  categories:
+  - ForgeTestRuleCat
+  completetime: 1
+  materials:
+    ForgeTestMatA: 50
+
+- type: dynamicPricingProfile
+  id: ForgeTestBlacklistProfile
+  blacklist:
+    requireAll: true
+    tags:
+    - ForgeTestProfileBlacklistTag
+    recipeCategories:
+    - ForgeTestRuleCat
 ";
 
     [Test]
@@ -598,6 +751,146 @@ public sealed class ForgeDynamicPricingTest
                 dynamicPricing.UnregisterResourceProvider(resourceProvider);
                 dynamicPricing.UnregisterPriceModifier(priceModifier);
             });
+        }
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task InspectPriceBreaksDownBatteryContainersAndParts()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        var entMan = server.EntMan;
+        var protoMan = server.ProtoMan;
+        var pricing = entMan.System<PricingSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            const string smesProtoId = "SMESBasic";
+            var smes = entMan.SpawnEntity(smesProtoId, map.GridCoords);
+            var breakdown = pricing.InspectPrice(smes, PricingContext.Appraise);
+            var total = pricing.GetPrice(smes);
+
+            Assert.That(breakdown.TotalPrice, Is.EqualTo(total).Within(0.001));
+            Assert.That(breakdown.BatteryPrice, Is.EqualTo(800.0).Within(0.01));
+            Assert.That(breakdown.EventPrice, Is.EqualTo(800.0).Within(0.01));
+
+            var boardContainer = breakdown.Containers.FirstOrDefault(c => c.ContainerId == "machine_board");
+            Assert.That(boardContainer, Is.Not.Null);
+            var board = boardContainer!.Items.FirstOrDefault(i => i.PrototypeId == "SMESMachineCircuitboard");
+            Assert.That(board, Is.Not.Null);
+            Assert.That(board!.SlotResult.Source, Is.EqualTo(DynamicPriceSource.Recipe));
+            Assert.That(board.SlotPrice, Is.GreaterThan(0.0));
+
+            var partsContainer = breakdown.Containers.FirstOrDefault(c => c.ContainerId == "machine_parts");
+            Assert.That(partsContainer, Is.Not.Null);
+            var cells = partsContainer!.Items.Where(i => i.PrototypeId == "PowerCellSmall").ToList();
+            Assert.That(cells.Count, Is.EqualTo(4));
+            Assert.That(cells.All(c => c.BatteryPrice > 0.0), Is.True);
+
+            var capacitor = partsContainer.Items.FirstOrDefault(i => i.PrototypeId == "CapacitorStockPart");
+            Assert.That(capacitor, Is.Not.Null);
+            Assert.That(capacitor!.SlotResult.Source, Is.EqualTo(DynamicPriceSource.Recipe));
+
+            var cable = partsContainer.Items.FirstOrDefault(i => i.PrototypeId == "CableHVStack1");
+            Assert.That(cable, Is.Not.Null);
+            Assert.That(cable!.StackPrice, Is.GreaterThan(0.0));
+
+            var containerSum = breakdown.Containers.Sum(c => c.TotalPrice);
+            Assert.That(breakdown.ContainersPrice, Is.EqualTo(containerSum).Within(0.001));
+            Assert.That(breakdown.ContainersPrice, Is.GreaterThan(200.0));
+
+            entMan.DeleteEntity(smes);
+
+            var widgetProto = protoMan.Index<EntityPrototype>(WidgetId);
+            var estimated = pricing.InspectEstimatedPrice(widgetProto, PricingContext.Appraise);
+            Assert.That(estimated.TotalPrice, Is.EqualTo(pricing.GetEstimatedPrice(widgetProto)).Within(0.001));
+            Assert.That(estimated.SlotPrice, Is.EqualTo(100.0).Within(0.001));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ConfiguredWhitelistAndSingleItemModifiersWork()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var protoMan = server.ProtoMan;
+        var pricing = entMan.System<PricingSystem>();
+        var dynamicPricing = entMan.System<ForgeDynamicPricingSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var groupAProto = protoMan.Index<EntityPrototype>(RuleGroupAId);
+            var singleProto = protoMan.Index<EntityPrototype>(RuleSingleId);
+            var blacklistedProto = protoMan.Index<EntityPrototype>(RuleBlacklistedId);
+
+            // Group modifier applies x1.5 on raw 100.0 -> 150.0
+            Assert.That(pricing.GetEstimatedPrice(groupAProto, PricingContext.Appraise), Is.EqualTo(150.0).Within(0.001));
+            var groupInspect = dynamicPricing.InspectPrototypePrice(groupAProto, PricingContext.Appraise);
+            Assert.That(groupInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestGroupModifier"), Is.True);
+
+            // Single item modifier applies only on Buy side: 100 * 1.5 + 25 = 175, clamped to maxPrice 170
+            Assert.That(pricing.GetEstimatedPrice(singleProto, PricingContext.Appraise), Is.EqualTo(150.0).Within(0.001));
+            Assert.That(pricing.GetEstimatedPrice(singleProto, PricingContext.ForBuy()), Is.EqualTo(170.0).Within(0.001));
+            var singleBuyInspect = dynamicPricing.InspectPrototypePrice(singleProto, PricingContext.ForBuy());
+            Assert.That(singleBuyInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestGroupModifier"), Is.True);
+            Assert.That(singleBuyInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestSingleModifier"), Is.True);
+            Assert.That(singleBuyInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestSingleModifier(Max)"), Is.True);
+
+            // Blacklisted item skips group modifier and receives overridePrice 333
+            Assert.That(pricing.GetEstimatedPrice(blacklistedProto, PricingContext.Appraise), Is.EqualTo(333.0).Within(0.001));
+            var blacklistedInspect = dynamicPricing.InspectPrototypePrice(blacklistedProto, PricingContext.Appraise);
+            Assert.That(blacklistedInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestGroupModifier"), Is.False);
+            Assert.That(blacklistedInspect.Modifiers.Any(m => m.Source == "Rule:ForgeTestOverrideModifier(Override)"), Is.True);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ProfileBlacklistExcludesMatchingItemsFromAutoRecipePricing()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var protoMan = server.ProtoMan;
+        var cfg = server.ResolveDependency<IConfigurationManager>();
+        var pricing = entMan.System<PricingSystem>();
+        var dynamicPricing = entMan.System<ForgeDynamicPricingSystem>();
+
+        try
+        {
+            await server.WaitAssertion(() =>
+            {
+                var blacklistedProto = protoMan.Index<EntityPrototype>(ProfileBlacklistStaticId);
+                var widgetProto = protoMan.Index<EntityPrototype>(WidgetId);
+
+                // Under default profile, item uses recipe cost (100.0)
+                Assert.That(pricing.GetEstimatedPrice(blacklistedProto), Is.EqualTo(100.0).Within(0.001));
+                Assert.That(dynamicPricing.InspectPrototypePrice(blacklistedProto, PricingContext.Appraise).Source,
+                    Is.EqualTo(DynamicPriceSource.Recipe));
+
+                // Under ForgeTestBlacklistProfile, profile blacklist (tag + recipeCategory) falls back to StaticPrice (777.0)
+                cfg.SetCVar(ForgeCCVars.DynamicPricingProfile, "ForgeTestBlacklistProfile");
+
+                Assert.That(pricing.GetEstimatedPrice(blacklistedProto), Is.EqualTo(777.0).Within(0.001));
+                Assert.That(dynamicPricing.InspectPrototypePrice(blacklistedProto, PricingContext.Appraise).Source,
+                    Is.EqualTo(DynamicPriceSource.StaticFallback));
+
+                // Non-matching prototype still uses recipe pricing
+                Assert.That(pricing.GetEstimatedPrice(widgetProto), Is.EqualTo(100.0).Within(0.001));
+                Assert.That(dynamicPricing.InspectPrototypePrice(widgetProto, PricingContext.Appraise).Source,
+                    Is.EqualTo(DynamicPriceSource.Recipe));
+            });
+        }
+        finally
+        {
+            await server.WaitPost(() => cfg.SetCVar(ForgeCCVars.DynamicPricingProfile, "ForgeDefaultPricingProfile"));
         }
 
         await pair.CleanReturnAsync();

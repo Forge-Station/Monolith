@@ -1,4 +1,3 @@
-using Content.Shared.Lathe.Prototypes;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Forge.Pricing.Prototypes;
@@ -68,20 +67,15 @@ public sealed partial class DynamicPricingProfilePrototype : IPrototype
     public int MaxRecursionDepth = 8;
 
     /// <summary>
-    /// Lathe recipe categories ignored by dynamic pricing (e.g. TradeCrates managed by sector economy).
+    /// Optional filter opting matching items out of Auto recipe pricing (falling back to StaticPrice).
+    /// Supports prototypes, parents, components, tags, sizes, recipeCategories, economyCategories, and requireAll.
     /// </summary>
     [DataField]
-    public HashSet<ProtoId<LatheCategoryPrototype>> IgnoredRecipeCategories = new();
+    public DynamicPriceFilter? Blacklist;
 
     /// <summary>
-    /// Component names (without "Component" suffix) whose presence opts a prototype out of Auto recipe pricing.
+    /// Optional inline modifier rules evaluated after trade-side multipliers for this profile.
     /// </summary>
     [DataField]
-    public HashSet<string> IgnoredComponents = new();
-
-    /// <summary>
-    /// Prototype IDs that opt out of Auto recipe pricing and fall back to StaticPrice.
-    /// </summary>
-    [DataField]
-    public HashSet<EntProtoId> IgnoredPrototypes = new();
+    public List<DynamicPriceModifierRule> Modifiers = new();
 }

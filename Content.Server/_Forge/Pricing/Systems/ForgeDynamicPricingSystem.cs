@@ -10,10 +10,12 @@ using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.GameTicking;
+using Content.Shared.Item;
 using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Materials;
 using Content.Shared.Research.Prototypes;
 using Content.Shared.Stacks;
+using Content.Shared.Tag;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
@@ -26,17 +28,20 @@ namespace Content.Server._Forge.Pricing.Systems;
 public sealed partial class ForgeDynamicPricingSystem : EntitySystem
 {
     private const string DefaultProfileId = "ForgeDefaultPricingProfile";
-    private static readonly IReadOnlySet<ProtoId<LatheCategoryPrototype>> EmptyIgnoredCategories = new HashSet<ProtoId<LatheCategoryPrototype>>();
 
     [Dependency] private IPrototypeManager _protoMan = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IComponentFactory _compFactory = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
+    [Dependency] private TagSystem _tagSystem = default!;
 
     private readonly List<IForgeResourcePriceProvider> _resourceProviders = new();
     private readonly List<IForgeRecipeCostProvider> _recipeProviders = new();
     private readonly List<IForgePriceModifier> _modifiers = new();
     private readonly Dictionary<PricingCacheKey, DynamicPriceResult> _prototypeCache = new();
+    private readonly List<ResolvedRule> _activeRules = new();
+    private readonly Dictionary<string, HashSet<string>> _parentCache = new(StringComparer.Ordinal);
+    private bool _rulesDirty = true;
 
     private PrototypeResourcePriceProvider? _defaultResourceProvider;
     private LatheRecipeCostProvider? _defaultRecipeProvider;
@@ -47,6 +52,8 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
     private string _materialCompName = string.Empty;
     private string _physicalCompName = string.Empty;
     private string _dynamicPriceCompName = string.Empty;
+    private string _tagCompName = string.Empty;
+    private string _itemCompName = string.Empty;
 
     private bool _enabled = true;
     private string _profileId = DefaultProfileId;
@@ -65,6 +72,8 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         _materialCompName = _compFactory.GetComponentName<MaterialComponent>();
         _physicalCompName = _compFactory.GetComponentName<PhysicalCompositionComponent>();
         _dynamicPriceCompName = _compFactory.GetComponentName<DynamicPriceComponent>();
+        _tagCompName = _compFactory.GetComponentName<TagComponent>();
+        _itemCompName = _compFactory.GetComponentName<ItemComponent>();
 
         _defaultResourceProvider = new PrototypeResourcePriceProvider(_protoMan);
         _resourceProviders.Add(_defaultResourceProvider);
@@ -99,6 +108,7 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
     private void OnProfileChanged(string value)
     {
         _profileId = value;
+        _rulesDirty = true;
         InvalidateEconomyCache();
     }
 
@@ -114,13 +124,16 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
             args.WasModified<EntityPrototype>() ||
             args.WasModified<MaterialPrototype>() ||
             args.WasModified<ReagentPrototype>() ||
-            args.WasModified<DynamicPricingProfilePrototype>())
+            args.WasModified<DynamicPricingProfilePrototype>() ||
+            args.WasModified<DynamicPriceModifierPrototype>())
         {
             foreach (var provider in _recipeProviders)
             {
                 provider.RebuildIndex(_protoMan);
             }
 
+            _parentCache.Clear();
+            _rulesDirty = true;
             InvalidateEconomyCache();
         }
     }
@@ -530,7 +543,7 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         var respectZeroStatic = profile?.RespectZeroStaticPrice ?? true;
         if (mode == DynamicPriceMode.Auto)
         {
-            if (IsPrototypeExcluded(prototype, profile))
+            if (IsPrototypeExcluded(prototype, profile, dynComp?.EconomyCategory))
             {
                 baseCost = rawStaticPrice;
                 source = staticComp != null ? DynamicPriceSource.StaticFallback : DynamicPriceSource.None;
@@ -597,6 +610,27 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
 
         if (bestCandidate is { } winner)
         {
+            if (mode == DynamicPriceMode.Auto &&
+                profile?.Blacklist is { RecipeCategories.Count: > 0 } postBlacklist)
+            {
+                var winnerRecipe = _protoMan.TryIndex<LatheRecipePrototype>(winner.RecipeId, out var r) ? r : null;
+                if (MatchesFilter(postBlacklist, prototype, winnerRecipe, dynComp?.EconomyCategory))
+                {
+                    return ApplyModifiersAndFinish(
+                        prototype,
+                        entity,
+                        context,
+                        profile,
+                        dynComp,
+                        rawStaticPrice,
+                        staticComp != null ? DynamicPriceSource.StaticFallback : DynamicPriceSource.None,
+                        winningProvider: null,
+                        winningRecipe: null,
+                        ingredients: Array.Empty<RecipeIngredientBreakdown>(),
+                        modifierBreakdown);
+                }
+            }
+
             source = DynamicPriceSource.Recipe;
             winningProvider = winner.ProviderId;
             winningRecipe = winner.RecipeId;
@@ -685,6 +719,8 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         };
         modArgs.ApplyMultiplier($"Profile:{context.Side}", sideMultiplier);
 
+        ApplyConfiguredRules(ref modArgs, profile, winningRecipe);
+
         foreach (var modifier in _modifiers)
         {
             modifier.Apply(ref modArgs);
@@ -723,21 +759,287 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         };
     }
 
-    private bool IsPrototypeExcluded(EntityPrototype prototype, DynamicPricingProfilePrototype? profile)
+    private bool IsPrototypeExcluded(
+        EntityPrototype prototype,
+        DynamicPricingProfilePrototype? profile,
+        string? economyCategory)
     {
-        if (profile == null)
-            return false;
+        return profile?.Blacklist != null &&
+               MatchesFilter(profile.Blacklist, prototype, winningRecipe: null, economyCategory);
+    }
 
-        if (profile.IgnoredPrototypes.Contains(prototype.ID))
-            return true;
+    private void EnsureActiveRulesLoaded(DynamicPricingProfilePrototype? profile)
+    {
+        if (!_rulesDirty)
+            return;
 
-        foreach (var compName in profile.IgnoredComponents)
+        _activeRules.Clear();
+
+        foreach (var protoMod in _protoMan.EnumeratePrototypes<DynamicPriceModifierPrototype>())
         {
-            if (prototype.Components.ContainsKey(compName))
-                return true;
+            if (!protoMod.Enabled)
+                continue;
+
+            if (protoMod.Profiles is { Count: > 0 } &&
+                (profile == null || !protoMod.Profiles.Contains(profile.ID)))
+            {
+                continue;
+            }
+
+            _activeRules.Add(new ResolvedRule(
+                protoMod.ID,
+                protoMod.Order,
+                protoMod.Whitelist,
+                protoMod.Blacklist,
+                protoMod.Sides,
+                protoMod.Sources,
+                protoMod.Multiplier,
+                protoMod.FlatDelta,
+                protoMod.OverridePrice,
+                protoMod.MinPrice,
+                protoMod.MaxPrice));
         }
 
-        return false;
+        if (profile != null)
+        {
+            for (var i = 0; i < profile.Modifiers.Count; i++)
+            {
+                var rule = profile.Modifiers[i];
+                if (!rule.Enabled)
+                    continue;
+
+                var ruleId = string.IsNullOrWhiteSpace(rule.Id) ? $"ProfileRule#{i}" : rule.Id;
+                _activeRules.Add(new ResolvedRule(
+                    ruleId,
+                    rule.Order,
+                    rule.Whitelist,
+                    rule.Blacklist,
+                    rule.Sides,
+                    rule.Sources,
+                    rule.Multiplier,
+                    rule.FlatDelta,
+                    rule.OverridePrice,
+                    rule.MinPrice,
+                    rule.MaxPrice));
+            }
+        }
+
+        _activeRules.Sort(static (a, b) =>
+        {
+            var orderCmp = a.Order.CompareTo(b.Order);
+            return orderCmp != 0 ? orderCmp : string.CompareOrdinal(a.Id, b.Id);
+        });
+
+        _rulesDirty = false;
+    }
+
+    private void ApplyConfiguredRules(
+        ref DynamicPriceModifierArgs modArgs,
+        DynamicPricingProfilePrototype? profile,
+        string? winningRecipeId)
+    {
+        EnsureActiveRulesLoaded(profile);
+        if (_activeRules.Count == 0)
+            return;
+
+        LatheRecipePrototype? recipe = null;
+        if (winningRecipeId != null && _protoMan.TryIndex<LatheRecipePrototype>(winningRecipeId, out var indexedRecipe))
+            recipe = indexedRecipe;
+
+        foreach (var rule in _activeRules)
+        {
+            if (rule.Sides is { Count: > 0 } && !rule.Sides.Contains(modArgs.Context.Side))
+                continue;
+
+            if (rule.Sources is { Count: > 0 } && !rule.Sources.Contains(modArgs.Source))
+                continue;
+
+            if (rule.Whitelist == null ||
+                !MatchesFilter(rule.Whitelist, modArgs.Prototype, recipe, modArgs.EconomyCategory))
+            {
+                continue;
+            }
+
+            if (rule.Blacklist != null &&
+                MatchesFilter(rule.Blacklist, modArgs.Prototype, recipe, modArgs.EconomyCategory))
+            {
+                continue;
+            }
+
+            if (rule.OverridePrice is { } ov && double.IsFinite(ov))
+            {
+                var target = ClampPrice(ov);
+                var delta = target - modArgs.Price;
+                modArgs.Price = target;
+                modArgs.Breakdown?.Add(new PriceModifierEntry($"Rule:{rule.Id}(Override)", 1.0, delta));
+            }
+
+            modArgs.ApplyMultiplier($"Rule:{rule.Id}", rule.Multiplier);
+            modArgs.ApplyFlatDelta($"Rule:{rule.Id}", rule.FlatDelta);
+
+            if (rule.MinPrice is { } minP &&
+                double.IsFinite(minP) &&
+                minP > 0.0 &&
+                (rule.OverridePrice != null || modArgs.Price > 0.0) &&
+                modArgs.Price < minP)
+            {
+                var delta = minP - modArgs.Price;
+                modArgs.Price = minP;
+                modArgs.Breakdown?.Add(new PriceModifierEntry($"Rule:{rule.Id}(Min)", 1.0, delta));
+            }
+
+            if (rule.MaxPrice is { } maxP &&
+                double.IsFinite(maxP) &&
+                maxP >= 0.0 &&
+                modArgs.Price > maxP)
+            {
+                var delta = maxP - modArgs.Price;
+                modArgs.Price = maxP;
+                modArgs.Breakdown?.Add(new PriceModifierEntry($"Rule:{rule.Id}(Max)", 1.0, delta));
+            }
+        }
+    }
+
+    private bool MatchesFilter(
+        DynamicPriceFilter filter,
+        EntityPrototype prototype,
+        LatheRecipePrototype? winningRecipe,
+        string? economyCategory)
+    {
+        if (!filter.HasCriteria())
+            return false;
+
+        if (!filter.RequireAll)
+        {
+            if (filter.Prototypes is { Count: > 0 } && filter.Prototypes.Contains(prototype.ID))
+                return true;
+
+            if (filter.Parents is { Count: > 0 })
+            {
+                var parents = GetPrototypeParents(prototype);
+                foreach (var parentId in filter.Parents)
+                {
+                    if (parents.Contains(parentId))
+                        return true;
+                }
+            }
+
+            if (filter.Components is { Count: > 0 })
+            {
+                foreach (var compName in filter.Components)
+                {
+                    if (prototype.Components.ContainsKey(compName))
+                        return true;
+                }
+            }
+
+            if (filter.Tags is { Count: > 0 } &&
+                TryGetPrototypeComponent<TagComponent>(prototype, _tagCompName, out var tagComp) &&
+                _tagSystem.HasAnyTag(tagComp, filter.Tags))
+            {
+                return true;
+            }
+
+            if (filter.Sizes is { Count: > 0 } &&
+                TryGetPrototypeComponent<ItemComponent>(prototype, _itemCompName, out var itemComp) &&
+                filter.Sizes.Contains(itemComp.Size))
+            {
+                return true;
+            }
+
+            if (filter.RecipeCategories is { Count: > 0 } && winningRecipe != null)
+            {
+                foreach (var cat in filter.RecipeCategories)
+                {
+                    if (winningRecipe.Categories.Contains(cat))
+                        return true;
+                }
+            }
+
+            if (filter.EconomyCategories is { Count: > 0 } &&
+                economyCategory != null &&
+                filter.EconomyCategories.Contains(economyCategory))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        if (filter.Prototypes is { Count: > 0 } && !filter.Prototypes.Contains(prototype.ID))
+            return false;
+
+        if (filter.Parents is { Count: > 0 })
+        {
+            var parents = GetPrototypeParents(prototype);
+            foreach (var parentId in filter.Parents)
+            {
+                if (!parents.Contains(parentId))
+                    return false;
+            }
+        }
+
+        if (filter.Components is { Count: > 0 })
+        {
+            foreach (var compName in filter.Components)
+            {
+                if (!prototype.Components.ContainsKey(compName))
+                    return false;
+            }
+        }
+
+        if (filter.Tags is { Count: > 0 })
+        {
+            if (!TryGetPrototypeComponent<TagComponent>(prototype, _tagCompName, out var tagComp) ||
+                !_tagSystem.HasAllTags(tagComp, filter.Tags))
+            {
+                return false;
+            }
+        }
+
+        if (filter.Sizes is { Count: > 0 })
+        {
+            if (!TryGetPrototypeComponent<ItemComponent>(prototype, _itemCompName, out var itemComp) ||
+                !filter.Sizes.Contains(itemComp.Size))
+            {
+                return false;
+            }
+        }
+
+        if (filter.RecipeCategories is { Count: > 0 })
+        {
+            if (winningRecipe == null)
+                return false;
+
+            foreach (var cat in filter.RecipeCategories)
+            {
+                if (!winningRecipe.Categories.Contains(cat))
+                    return false;
+            }
+        }
+
+        if (filter.EconomyCategories is { Count: > 0 } &&
+            (economyCategory == null || !filter.EconomyCategories.Contains(economyCategory)))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private HashSet<string> GetPrototypeParents(EntityPrototype prototype)
+    {
+        if (_parentCache.TryGetValue(prototype.ID, out var cached))
+            return cached;
+
+        var parents = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (parentId, _) in _protoMan.EnumerateAllParents<EntityPrototype>(prototype.ID, includeSelf: false))
+        {
+            parents.Add(parentId);
+        }
+
+        _parentCache[prototype.ID] = parents;
+        return parents;
     }
 
     private double ComputeCompositionFloor(PhysicalCompositionComponent physComp, in PricingContext context)
@@ -899,6 +1201,19 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         return double.IsFinite(value) ? Math.Max(0.0, value) : 0.0;
     }
 
+    private readonly record struct ResolvedRule(
+        string Id,
+        int Order,
+        DynamicPriceFilter? Whitelist,
+        DynamicPriceFilter? Blacklist,
+        HashSet<PricingTradeSide>? Sides,
+        HashSet<DynamicPriceSource>? Sources,
+        double Multiplier,
+        double FlatDelta,
+        double? OverridePrice,
+        double? MinPrice,
+        double? MaxPrice);
+
     private readonly record struct PricingCacheKey(
         string PrototypeId,
         PricingTradeSide Side,
@@ -929,9 +1244,6 @@ public sealed partial class ForgeDynamicPricingSystem : EntitySystem
         }
 
         public bool DeductEmbeddedSolutionReagents => _profile?.DeductEmbeddedSolutionReagents ?? true;
-
-        public IReadOnlySet<ProtoId<LatheCategoryPrototype>> IgnoredRecipeCategories =>
-            _profile?.IgnoredRecipeCategories ?? EmptyIgnoredCategories;
 
         public bool IncludeBreakdown { get; }
 

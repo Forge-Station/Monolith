@@ -1,6 +1,5 @@
 using Content.Server._Forge.Pricing.Abstractions;
 using Content.Shared._Forge.Pricing;
-using Content.Shared.Lathe.Prototypes;
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -46,9 +45,6 @@ public sealed class LatheRecipeCostProvider : IForgeRecipeCostProvider
 
         foreach (var recipe in recipes)
         {
-            if (IsCategoryIgnored(recipe, resolver.IgnoredRecipeCategories))
-                continue;
-
             var breakdown = resolver.IncludeBreakdown ? new List<RecipeIngredientBreakdown>() : null;
             var grossTotal = 0.0;
             var netTotal = 0.0;
@@ -135,21 +131,5 @@ public sealed class LatheRecipeCostProvider : IForgeRecipeCostProvider
 
             results.Add(new RecipeCostCandidate(ProviderId, recipe.ID, netTotal, breakdown));
         }
-    }
-
-    private static bool IsCategoryIgnored(
-        LatheRecipePrototype recipe,
-        IReadOnlySet<ProtoId<LatheCategoryPrototype>> ignoredCategories)
-    {
-        if (ignoredCategories.Count == 0 || recipe.Categories.Count == 0)
-            return false;
-
-        foreach (var category in recipe.Categories)
-        {
-            if (ignoredCategories.Contains(category))
-                return true;
-        }
-
-        return false;
     }
 }

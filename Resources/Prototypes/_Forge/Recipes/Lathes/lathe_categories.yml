@@ -29,3 +29,7 @@
 - type: latheCategory
   id: Turrets
   name: lathe-category-turrets
+
+- type: latheCategory  
+  id: USSP  
+  name: lathe-category-ussp

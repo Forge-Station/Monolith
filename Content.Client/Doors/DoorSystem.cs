@@ -3,7 +3,8 @@ using Content.Shared.Doors.Systems;
 using Content.Shared.SprayPainter.Prototypes;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
-using Robust.Shared.Prototypes;
+using Robust.Client.GameStates;
+using Robust.Shared.Prototypes; /// Forge-Chane
 
 namespace Content.Client.Doors;
 
@@ -21,6 +22,7 @@ public sealed partial class DoorSystem : SharedDoorSystem
         base.Initialize();
         SubscribeLocalEvent<DoorComponent, AppearanceChangeEvent>(OnAppearanceChange);
         SubscribeLocalEvent<DoorComponent, AnimationCompletedEvent>(OnAnimationCompleted);
+        SubscribeLocalEvent<DoorComponent, ReenteredPvsEvent>(OnPvsReenter); // Monolith-Station#5164
     }
 
     private void OnAnimationCompleted(Entity<DoorComponent> entity, ref AnimationCompletedEvent args)
@@ -48,6 +50,7 @@ public sealed partial class DoorSystem : SharedDoorSystem
 
                 break;
         }
+        
     }
 
     protected override void OnComponentInit(Entity<DoorComponent> ent, ref ComponentInit args)
@@ -242,6 +245,12 @@ public sealed partial class DoorSystem : SharedDoorSystem
 
         if (targetSprite.BaseRSI != null)
             _sprite.SetBaseRsi(sprite.AsNullable(), targetSprite.BaseRSI);
+    }
+
+    /// <summary>Reset fixture collision after PVS full-state / re-enter (Robust 298).</summary>
+    private void OnPvsReenter(Entity<DoorComponent> ent, ref ReenteredPvsEvent ev) // Monolith-Station#5164
+    {
+        SetCollidable(ent, IsDoorSolid(ent.Comp), ent.Comp);
     }
 }
 /// Forge-Chane-End

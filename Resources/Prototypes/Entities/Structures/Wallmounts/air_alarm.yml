@@ -100,6 +100,11 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Metallic
+  # Forge-Change-Start
+  - type: RCDDeconstructable
+    cost: 2
+    delay: 1
+  # Forge-Change-End
   - type: Destructible
     thresholds:
       - trigger:
@@ -185,3 +190,9 @@
     - state: alarm_b1
       map: [ "enum.ConstructionVisuals.Layer" ]
   - type: Construction
+  - type: GenericVisualizer
+    visuals:
+      enum.ConstructionVisuals.Key:
+        enum.ConstructionVisuals.Layer:
+          assembly: { state: alarm_b1 }
+          electronics: { state: alarm_b1 }

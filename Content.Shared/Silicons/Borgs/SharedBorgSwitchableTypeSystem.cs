@@ -1,3 +1,4 @@
+using Content.Shared._Forge.Sponsor;
 using Content.Shared._Forge.TTS; // Forge-Change
 using Content.Shared.Actions;
 using Content.Shared.Interaction;
@@ -20,6 +21,7 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
+    [Dependency] private ISharedSponsorManager _sponsors = default!;
 
     public const string ActionId = "ActionSelectBorgType";
 
@@ -76,7 +78,9 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (ent.Comp.SelectedBorgType != null)
             return;
 
-        if (!ProtoMan.HasIndex(args.Prototype) || !ProtoMan.HasIndex(args.Subtype))
+        if (!ProtoMan.HasIndex(args.Prototype) ||
+            !ProtoMan.TryIndex(args.Subtype, out var subtype) ||
+            subtype.ParentBorgType != args.Prototype)
             return;
         //Mono: Selectable borg whitelist - Validation
         if (ent.Comp.TypeWhitelist.Count == 0)
@@ -85,6 +89,16 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
             return;
         }
         if (!ent.Comp.TypeWhitelist.Contains(args.Prototype))
+            return;
+
+        // The server resolves the account from the UI sender, not from client-provided preferences.
+        if (args.Actor != ent.Owner || !TryComp<ActorComponent>(args.Actor, out var actor))
+            return;
+
+        var level = _sponsors.TryGetSponsor(actor.PlayerSession.UserId, out var sponsorLevel)
+            ? sponsorLevel
+            : SponsorLevel.None;
+        if (!subtype.IsAvailableTo(level))
             return;
 
         SelectBorgModule(ent, args.Prototype, args.Subtype);

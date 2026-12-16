@@ -25,6 +25,9 @@ public partial class SubtypeSelection : Control
     public void FillContainer(BorgTypePrototype parentPrototype, SponsorLevel level)
     {
         OptionsContainer.RemoveAllChildren();
+        SponsorOptionsContainer.RemoveAllChildren();
+        Scroll.HScroll = Scroll.HScrollTarget = 0;
+        SponsorScroll.HScroll = SponsorScroll.HScrollTarget = 0;
         SelectedBorgSubtype = null;
 
         var group = new ButtonGroup();
@@ -35,11 +38,17 @@ public partial class SubtypeSelection : Control
                      .Where(s => s.ParentBorgType == parentPrototype)
                      .OrderBy(s => s.RequiredSponsorLevel))
         {
+            var isSponsored = borgSubtype.RequiredSponsorLevel != SponsorLevel.None;
             var locked = !borgSubtype.IsAvailableTo(level);
             var button = new Button { Disabled = locked };
             var entPrototypeView = new EntityPrototypeView { MouseFilter = MouseFilterMode.Ignore };
             entPrototypeView.SetPrototype(borgSubtype.DummyPrototype);
             entPrototypeView.Scale *= 2;
+            if (isSponsored)
+            {
+                entPrototypeView.SetSize = new(86, 88);
+                entPrototypeView.Stretch = SpriteView.StretchMode.Fit;
+            }
             button.AddChild(entPrototypeView);
 
             if (locked)
@@ -67,7 +76,9 @@ public partial class SubtypeSelection : Control
                 };
             }
 
-            OptionsContainer.AddChild(button);
+            (isSponsored ? SponsorOptionsContainer : OptionsContainer).AddChild(button);
         }
+
+        SponsorSection.Visible = SponsorOptionsContainer.ChildCount > 0;
     }
 }

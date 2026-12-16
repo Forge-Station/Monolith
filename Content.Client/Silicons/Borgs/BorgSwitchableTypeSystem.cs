@@ -27,6 +27,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         base.Initialize();
 
         SubscribeLocalEvent<BorgSwitchableTypeComponent, AfterAutoHandleStateEvent>(AfterStateHandler);
+        SubscribeLocalEvent<BorgSwitchableSubtypeComponent, AfterAutoHandleStateEvent>(AfterSubtypeStateHandler);
         SubscribeLocalEvent<BorgSwitchableTypeComponent, ComponentStartup>(OnComponentStartup);
     }
 
@@ -38,6 +39,13 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
     private void AfterStateHandler(Entity<BorgSwitchableTypeComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         UpdateEntityAppearance(ent);
+    }
+
+    private void AfterSubtypeStateHandler(Entity<BorgSwitchableSubtypeComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        // The subtype can arrive after the selected type in the same game state.
+        if (TryComp<BorgSwitchableTypeComponent>(ent.Owner, out var type))
+            UpdateEntityAppearance((ent.Owner, type));
     }
 
     protected override void UpdateEntityAppearance(

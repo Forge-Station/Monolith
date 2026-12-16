@@ -267,20 +267,6 @@
 
 - type: latheRecipe
   parent: BaseVoucherRecipe
-  id: ShipVoucherUsspAkula
-  result: ShipVoucherAkula
-  completetime: 10
-  materials:
-    Steel: 5000
-    Plasteel: 5000
-    Glass: 5000
-    Plasma: 5000
-    Uranium: 5000
-    Silver: 5000
-    Gold: 5000
-
-- type: latheRecipe
-  parent: BaseVoucherRecipe
   id: ShipVoucherUsspDrakon
   result: ShipVoucherDrakon
   completetime: 10

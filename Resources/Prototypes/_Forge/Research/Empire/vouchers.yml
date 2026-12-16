@@ -1,17 +1,4 @@
 - type: technology
-  id: EmpireVouchersGermesT1
-  name: research-technology-empire-vouchers-t1-germes
-  entityIcon: ShipVoucherGermes
-  discipline: Empire
-  tier: 1
-  cost: 80000
-  recipeUnlocks:
-  - RecipeShipVoucherGermes
-  technologyPrerequisites:
-  - UniversalMaterialResearchT3
-  position: 12, 10
-
-- type: technology
   id: EmpireVouchersFortresst3
   name: research-technology-empire-vouchers-t3-fortress
   entityIcon: ShipVoucherFortress

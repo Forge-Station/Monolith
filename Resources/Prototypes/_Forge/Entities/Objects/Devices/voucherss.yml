@@ -60,26 +60,6 @@
 
 - type: entity
   parent: BaseShipLPCOneUse
-  id: ShipVoucherGermes
-  name: Empire Germes LPC
-  suffix: Империя
-  description: A small card that contains the data for the procurement of a Azimut-class destroyer from the flagship's reserves.
-  components:
-  - type: Sprite
-    sprite: _Forge/Objects/Misc/emp_lpc.rsi
-    layers:
-    - state: etech
-  - type: ShipyardVoucher
-    destroyOnEmpty: true
-    consoleType: Empire
-    vessels:
-    - Germes
-  - type: StaticPrice
-    vendPrice: 180000
-
-
-- type: entity
-  parent: BaseShipLPCOneUse
   id: ShipVoucherFortress
   name: Empire Fortress LPC
   suffix: Империя

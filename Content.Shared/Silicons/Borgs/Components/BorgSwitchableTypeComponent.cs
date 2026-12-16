@@ -1,3 +1,4 @@
+using Content.Shared._Forge.Sponsor;
 using Content.Shared.Actions;
 using Content.Shared.Radio;
 using Robust.Shared.GameStates;
@@ -65,6 +66,13 @@ public sealed class BorgSelectTypeMessage(ProtoId<BorgTypePrototype> prototype, 
     public ProtoId<BorgTypePrototype> Prototype = prototype;
     // Goobstation: Customizable borgs sprites
     public ProtoId<BorgSubtypePrototype> Subtype = subtype;
+}
+
+[Serializable, NetSerializable]
+public sealed class BorgSelectTypeState(SponsorLevel sponsorLevel) : BoundUserInterfaceState
+{
+    private readonly byte _sponsorLevel = (byte) sponsorLevel;
+    public SponsorLevel SponsorLevel => (SponsorLevel) _sponsorLevel;
 }
 
 /// <summary>

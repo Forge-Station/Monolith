@@ -1,4 +1,3 @@
-using Content.Shared._Forge.Sponsor;
 using Content.Shared._Forge.TTS; // Forge-Change
 using Content.Shared.Actions;
 using Content.Shared.Interaction;
@@ -21,7 +20,6 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actionsSystem = default!;
     [Dependency] private SharedUserInterfaceSystem _userInterface = default!;
     [Dependency] private InteractionPopupSystem _interactionPopup = default!;
-    [Dependency] private ISharedSponsorManager _sponsors = default!;
 
     public const string ActionId = "ActionSelectBorgType";
 
@@ -95,14 +93,13 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (args.Actor != ent.Owner || !TryComp<ActorComponent>(args.Actor, out var actor))
             return;
 
-        var level = _sponsors.TryGetSponsor(actor.PlayerSession.UserId, out var sponsorLevel)
-            ? sponsorLevel
-            : SponsorLevel.None;
-        if (!subtype.IsAvailableTo(level))
+        if (!CanSelectSubtype(actor.PlayerSession, subtype))
             return;
 
         SelectBorgModule(ent, args.Prototype, args.Subtype);
     }
+
+    protected virtual bool CanSelectSubtype(ICommonSession session, BorgSubtypePrototype subtype) => false;
 
     //
     // Implementation

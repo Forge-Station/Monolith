@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
+using Content.Shared._Forge.Sponsor;
 using Content.Shared.Guidebook;
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
@@ -23,6 +24,7 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
     [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private BorgTypePrototype? _selectedBorgType;
+    private SponsorLevel _sponsorLevel;
 
     public event Action<ProtoId<BorgTypePrototype>, ProtoId<BorgSubtypePrototype>>? ConfirmedBorgType;
     private static readonly List<ProtoId<GuideEntryPrototype>> GuidebookEntries = new() { "Cyborgs", "Robotics" };
@@ -56,12 +58,22 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
             chassisList.SetPrototype(borgType.DummyPrototype);
             chassisList.OnMouseEntered += _ =>
             {
-                _selectedBorgType = borgType;
-                UpdateInformation(borgType);
+                if (_selectedBorgType != borgType)
+                    UpdateInformation(borgType);
             };
             SelectionsContainer.AddChild(chassisList);
         }
         // Goobstation-End: Customizable borgs sprites
+    }
+
+    public void SetSponsorLevel(SponsorLevel level)
+    {
+        if (_sponsorLevel == level)
+            return;
+
+        _sponsorLevel = level;
+        if (_selectedBorgType is { } type)
+            UpdateInformation(type);
     }
 
     private void UpdateInformation(BorgTypePrototype prototype)
@@ -70,25 +82,25 @@ public sealed partial class BorgSelectTypeMenu : FancyWindow
 
         InfoContents.Visible = true;
         InfoPlaceholder.Visible = false;
-        ConfirmTypeButton.Disabled = false;
 
         NameLabel.Text = PrototypeName(prototype);
         DescriptionLabel.Text = Loc.GetString($"borg-type-{prototype.ID}-desc");
         ChassisView.SetPrototype(prototype.DummyPrototype);
 
         // Goobstation: Customizable borgs sprites
-        SubtypeSelection.FillContainer(prototype);
+        SubtypeSelection.FillContainer(prototype, _sponsorLevel);
         ConfirmTypeButton.Disabled = true;
     }
 
     private void ConfirmButtonPressed(BaseButton.ButtonEventArgs obj)
     {
         if (_selectedBorgType == null ||
-            SubtypeSelection.SelectedBorgSubtype == null ||
-            SubtypeSelection.SelectedBorgSubtype.ParentBorgType != _selectedBorgType)
+            SubtypeSelection.SelectedBorgSubtype is not { } subtype ||
+            subtype.ParentBorgType != _selectedBorgType ||
+            !subtype.IsAvailableTo(_sponsorLevel))
             return;
 
-        ConfirmedBorgType?.Invoke(_selectedBorgType, SubtypeSelection.SelectedBorgSubtype);
+        ConfirmedBorgType?.Invoke(_selectedBorgType, subtype);
     }
 
     private static string PrototypeName(BorgTypePrototype prototype)

@@ -152,15 +152,30 @@ namespace Content.Server.GameTicking
             var character = GetPlayerProfile(player);
 
             var jobBans = _banManager.GetJobBans(player.UserId);
-            if (jobBans == null || jobId != null && jobBans.Contains(jobId))
+            if (jobBans == null)
+            {
+                if (!silent && jobId != null)
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("game-ticker-join-player-data-not-ready"));
                 return;
+            }
+
+            if (jobId != null && jobBans.Contains(jobId))
+            {
+                if (!silent)
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("game-ticker-join-role-unavailable"));
+                return;
+            }
 
             if (jobId != null)
             {
                 var ev = new IsJobAllowedEvent(player, new ProtoId<JobPrototype>(jobId));
                 RaiseLocalEvent(ref ev);
                 if (ev.Cancelled)
+                {
+                    if (!silent)
+                        _chatManager.DispatchServerMessage(player, Loc.GetString("game-ticker-join-role-unavailable"));
                     return;
+                }
             }
 
             SpawnPlayer(player, character, station, jobId, lateJoin, silent);
@@ -189,7 +204,11 @@ namespace Content.Server.GameTicking
 
             // WOLFGATE(RoundSetup) START: require authenticated scenario membership on every spawn path
             if (!EntityManager.System<Content.Server._WF.RoundSetup.WFRoundSetupSystem>().CanSpawnOnStation(player, station))
+            {
+                if (!silent && jobId != null)
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("game-ticker-join-station-unavailable"));
                 return;
+            }
             // WOLFGATE END
 
             if (lateJoin && DisallowLateJoin)
@@ -369,7 +388,11 @@ namespace Content.Server.GameTicking
                 return;
 
             if (!_userDb.IsLoadComplete(player))
+            {
+                if (!silent && jobId != null)
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("game-ticker-join-player-data-not-ready"));
                 return;
+            }
             // Mono/BF14 start
             if (jobId != null)
             {

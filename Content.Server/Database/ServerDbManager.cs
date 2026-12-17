@@ -570,22 +570,25 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile));
         }
 
+        // Forge-Change: overlapping character saves of one player delete the same rows and lose the newer profile.
+        private readonly Content.Server._Forge.Database.ForgeSerialQueue<NetUserId> _forgePrefsWrites = new();
+
         public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index))); // Forge-Change: one write per player at a time
         }
 
         public Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // Forge-Change: one write per player at a time
         }
 
         public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot))); // Forge-Change: one write per player at a time
         }
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)

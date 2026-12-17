@@ -27,7 +27,7 @@ forge-plate-popup-repaired = You patch {THE($plate)} up to {$percent}%.
 forge-plate-verb-remove = Pull out the {$zone} plate
 forge-plate-verb-remove-message = Takes a few seconds; getting hit interrupts it.
 
-forge-plate-carrier-examine = A [color=cyan]{$class}[/color] suit: it takes [color=cyan]{$percent}%[/color] off a hit before the plate. Without a plate a hit goes through whole.
+forge-plate-carrier-examine = A [color=cyan]{$class}[/color] suit: it takes [color=cyan]{$percent}%[/color] off a hit before the plate. Without a plate it still takes that much off on its own.
 forge-plate-carrier-examine-slot = - {CAPITALIZE($zone)}: {$plate}, [color={$color}]{$percent}%[/color]
 forge-plate-carrier-examine-empty = - {CAPITALIZE($zone)}: [color=red]no plate[/color]
 forge-plate-carrier-examine-emp = [color=yellow]Its electronics are down after an EMP: no shield, servos or specialisations.[/color]

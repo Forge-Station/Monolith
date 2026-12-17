@@ -140,9 +140,9 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
     public static float ClassPercent(ForgeSuitClass suitClass) => suitClass switch
     {
-        ForgeSuitClass.Light => 0.15f,
-        ForgeSuitClass.Medium => 0.25f,
-        _ => 0.40f,
+        ForgeSuitClass.Light => 0.25f,
+        ForgeSuitClass.Medium => 0.40f,
+        _ => 0.65f,
     };
 
     /// <summary>The share of a hit the suit takes off before the plate.</summary>
@@ -312,8 +312,15 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (!IsPlateHit(ev) || !IsWorn(ent, ev.Body) || ZoneFor(ev.PartType) is not { } zone)
             return;
 
-        if (!GetZones(ent).Contains(zone) || !TryGetPlate(ent, zone, out var plate))
+        if (!GetZones(ent).Contains(zone))
             return;
+
+        // An empty slot: the suit's own percentage still comes off the hit, there is just no plate behind it.
+        if (!TryGetPlate(ent, zone, out var plate))
+        {
+            ev.Damage = SuitOnly(ent, ev.Damage);
+            return;
+        }
 
         var laser = IsLaser(ev.Damage, ev.Tool);
         var result = Resolve(ent, plate, ev.Damage, ev.ArmorPenetration, ev.Tool, ev.Origin);
@@ -465,6 +472,20 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         return new PlateHit(body, MathF.Min(cost, durability), held);
     }
 
+    /// <summary>A hit on a zone with an empty slot: the plate damage types lose the suit's percentage.</summary>
+    public DamageSpecifier SuitOnly(Entity<ForgePlateCarrierComponent> carrier, DamageSpecifier incoming)
+    {
+        var body = new DamageSpecifier(incoming);
+        var keep = 1f - GetPercent(carrier);
+        foreach (var type in PlateDamageTypes)
+        {
+            if (body.DamageDict.TryGetValue(type, out var amount) && amount > FixedPoint2.Zero)
+                body.DamageDict[type] = amount * keep;
+        }
+
+        return body;
+    }
+
     private bool IsMelee(EntityUid? tool) =>
         tool is { } uid && !HasComp<ProjectileComponent>(uid) && HasComp<MeleeWeaponComponent>(uid);
 
@@ -499,7 +520,8 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
     /// <summary>
     /// Every combat suit takes plates: outer armour that cuts Piercing or Heat gets a carrier even when its prototype
-    /// never asked for one, so no suit is left that only had percentages.
+    /// never asked for one, so no suit is left that only had percentages. Helmets that cut any plate type get a head
+    /// slot the same way.
     /// </summary>
     /// <summary>
     /// With the plate model on, a carrier's coefficients for the plate damage types never touch an attack (the plates
@@ -534,14 +556,27 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     private void OnArmorMapInit(Entity<ArmorComponent> ent, ref MapInitEvent args)
     {
         if (HasComp<ForgePlateCarrierComponent>(ent) ||
-            !TryComp(ent, out ClothingComponent? clothing) ||
-            (clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
+            !TryComp(ent, out ClothingComponent? clothing))
             return;
 
         if (ent.Comp.Modifiers is not { } modifiers)
             return;
 
         var coefficients = modifiers.Coefficients;
+
+        // A helmet that stops anything a plate would take gets a head slot, whatever base it was built on: hardsuit
+        // helmets of other layers copy the base instead of inheriting it.
+        if ((clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
+        {
+            if ((clothing.Slots & SlotFlags.HEAD) == 0 ||
+                PlateDamageTypes.All(type => coefficients.GetValueOrDefault(type, 1f) >= CombatCoefficient))
+                return;
+
+            // Zones set before the add, so its init makes only the head container.
+            AddComp(ent, new ForgePlateCarrierComponent { Zones = new List<ForgePlateZone> { ForgePlateZone.Head } }); // no [..]: sandbox
+            return;
+        }
+
         if (coefficients.GetValueOrDefault("Piercing", 1f) >= CombatCoefficient &&
             coefficients.GetValueOrDefault("Heat", 1f) >= CombatCoefficient)
             return;

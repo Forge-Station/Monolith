@@ -27,6 +27,10 @@ public sealed class ForgePlateActionSystem : EntitySystem
 
     private void OnGetActions(Entity<ForgePlateCarrierComponent> ent, ref GetItemActionsEvent args)
     {
+        // A carrier added at map init by another system may have missed its own map init.
+        if (ent.Comp.ActionEntity == null)
+            _actionContainer.EnsureAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
+
         if (ent.Comp.ActionEntity is not { } action || args.SlotFlags is not { } slot)
             return;
 

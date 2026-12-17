@@ -25,12 +25,12 @@
     size: Chest
     kind: Light
     tier: 1
-    maxDurability: 90
+    maxDurability: 135
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 18
+    repairPerSheet: 27
   - type: StaticPrice
     price: 26
 
@@ -49,12 +49,12 @@
     size: Chest
     kind: Light
     tier: 2
-    maxDurability: 115
+    maxDurability: 172
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 23
+    repairPerSheet: 34
   - type: StaticPrice
     price: 63
 
@@ -73,12 +73,12 @@
     size: Chest
     kind: Light
     tier: 3
-    maxDurability: 135
+    maxDurability: 202
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 27
+    repairPerSheet: 40
   - type: StaticPrice
     price: 128
 
@@ -97,12 +97,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 30
+    repairPerSheet: 45
   - type: StaticPrice
     price: 44
 
@@ -121,12 +121,12 @@
     size: Chest
     kind: Normal
     tier: 2
-    maxDurability: 190
+    maxDurability: 285
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 38
+    repairPerSheet: 57
   - type: StaticPrice
     price: 104
 
@@ -145,12 +145,12 @@
     size: Chest
     kind: Normal
     tier: 3
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 45
+    repairPerSheet: 68
   - type: StaticPrice
     price: 214
 
@@ -169,12 +169,12 @@
     size: Chest
     kind: Heavy
     tier: 1
-    maxDurability: 240
+    maxDurability: 360
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 48
+    repairPerSheet: 72
   - type: StaticPrice
     price: 70
 
@@ -193,12 +193,12 @@
     size: Chest
     kind: Heavy
     tier: 2
-    maxDurability: 300
+    maxDurability: 450
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 60
+    repairPerSheet: 90
   - type: StaticPrice
     price: 164
 
@@ -217,12 +217,12 @@
     size: Chest
     kind: Heavy
     tier: 3
-    maxDurability: 360
+    maxDurability: 540
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 72
+    repairPerSheet: 108
   - type: StaticPrice
     price: 343
 
@@ -241,12 +241,12 @@
     size: Limb
     kind: Light
     tier: 1
-    maxDurability: 68
+    maxDurability: 102
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 14
+    repairPerSheet: 21
   - type: StaticPrice
     price: 20
 
@@ -265,12 +265,12 @@
     size: Limb
     kind: Light
     tier: 2
-    maxDurability: 86
+    maxDurability: 129
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 17
+    repairPerSheet: 26
   - type: StaticPrice
     price: 47
 
@@ -289,12 +289,12 @@
     size: Limb
     kind: Light
     tier: 3
-    maxDurability: 101
+    maxDurability: 152
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 20
+    repairPerSheet: 30
   - type: StaticPrice
     price: 96
 
@@ -313,12 +313,12 @@
     size: Limb
     kind: Normal
     tier: 1
-    maxDurability: 112
+    maxDurability: 168
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 22
+    repairPerSheet: 33
   - type: StaticPrice
     price: 33
 
@@ -337,12 +337,12 @@
     size: Limb
     kind: Normal
     tier: 2
-    maxDurability: 142
+    maxDurability: 213
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 28
+    repairPerSheet: 42
   - type: StaticPrice
     price: 78
 
@@ -361,12 +361,12 @@
     size: Limb
     kind: Normal
     tier: 3
-    maxDurability: 169
+    maxDurability: 254
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 34
+    repairPerSheet: 51
   - type: StaticPrice
     price: 161
 
@@ -385,12 +385,12 @@
     size: Limb
     kind: Heavy
     tier: 1
-    maxDurability: 180
+    maxDurability: 270
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 36
+    repairPerSheet: 54
   - type: StaticPrice
     price: 53
 
@@ -409,12 +409,12 @@
     size: Limb
     kind: Heavy
     tier: 2
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 45
+    repairPerSheet: 68
   - type: StaticPrice
     price: 123
 
@@ -433,12 +433,12 @@
     size: Limb
     kind: Heavy
     tier: 3
-    maxDurability: 270
+    maxDurability: 405
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 54
+    repairPerSheet: 81
   - type: StaticPrice
     price: 257
 
@@ -457,12 +457,12 @@
     size: Head
     kind: Light
     tier: 1
-    maxDurability: 54
+    maxDurability: 108
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 11
+    repairPerSheet: 22
   - type: StaticPrice
     price: 15
 
@@ -481,12 +481,12 @@
     size: Head
     kind: Light
     tier: 2
-    maxDurability: 69
+    maxDurability: 138
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 14
+    repairPerSheet: 28
   - type: StaticPrice
     price: 37
 
@@ -505,12 +505,12 @@
     size: Head
     kind: Light
     tier: 3
-    maxDurability: 81
+    maxDurability: 162
     meleeMultiplier: 0.8
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Steel
-    repairPerSheet: 16
+    repairPerSheet: 32
   - type: StaticPrice
     price: 77
 
@@ -529,12 +529,12 @@
     size: Head
     kind: Normal
     tier: 1
-    maxDurability: 90
+    maxDurability: 180
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 18
+    repairPerSheet: 36
   - type: StaticPrice
     price: 26
 
@@ -553,12 +553,12 @@
     size: Head
     kind: Normal
     tier: 2
-    maxDurability: 114
+    maxDurability: 228
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 23
+    repairPerSheet: 46
   - type: StaticPrice
     price: 62
 
@@ -577,12 +577,12 @@
     size: Head
     kind: Normal
     tier: 3
-    maxDurability: 135
+    maxDurability: 270
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 27
+    repairPerSheet: 54
   - type: StaticPrice
     price: 128
 
@@ -601,12 +601,12 @@
     size: Head
     kind: Heavy
     tier: 1
-    maxDurability: 144
+    maxDurability: 288
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 29
+    repairPerSheet: 58
   - type: StaticPrice
     price: 42
 
@@ -625,12 +625,12 @@
     size: Head
     kind: Heavy
     tier: 2
-    maxDurability: 180
+    maxDurability: 360
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 36
+    repairPerSheet: 72
   - type: StaticPrice
     price: 98
 
@@ -649,12 +649,12 @@
     size: Head
     kind: Heavy
     tier: 3
-    maxDurability: 216
+    maxDurability: 432
     meleeMultiplier: 0.8
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Steel
-    repairPerSheet: 43
+    repairPerSheet: 86
   - type: StaticPrice
     price: 206
 
@@ -673,12 +673,12 @@
     size: Chest
     kind: Light
     tier: 1
-    maxDurability: 90
+    maxDurability: 135
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 18
+    repairPerSheet: 27
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -699,12 +699,12 @@
     size: Chest
     kind: Light
     tier: 2
-    maxDurability: 115
+    maxDurability: 172
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 23
+    repairPerSheet: 34
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -725,12 +725,12 @@
     size: Chest
     kind: Light
     tier: 3
-    maxDurability: 135
+    maxDurability: 202
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 27
+    repairPerSheet: 40
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -751,12 +751,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 30
+    repairPerSheet: 45
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -777,12 +777,12 @@
     size: Chest
     kind: Normal
     tier: 2
-    maxDurability: 190
+    maxDurability: 285
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 38
+    repairPerSheet: 57
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -803,12 +803,12 @@
     size: Chest
     kind: Normal
     tier: 3
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -829,12 +829,12 @@
     size: Chest
     kind: Heavy
     tier: 1
-    maxDurability: 240
+    maxDurability: 360
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 48
+    repairPerSheet: 72
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -855,12 +855,12 @@
     size: Chest
     kind: Heavy
     tier: 2
-    maxDurability: 300
+    maxDurability: 450
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 60
+    repairPerSheet: 90
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -881,12 +881,12 @@
     size: Chest
     kind: Heavy
     tier: 3
-    maxDurability: 360
+    maxDurability: 540
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 72
+    repairPerSheet: 108
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -907,12 +907,12 @@
     size: Limb
     kind: Light
     tier: 1
-    maxDurability: 68
+    maxDurability: 102
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 14
+    repairPerSheet: 21
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -933,12 +933,12 @@
     size: Limb
     kind: Light
     tier: 2
-    maxDurability: 86
+    maxDurability: 129
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 17
+    repairPerSheet: 26
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -959,12 +959,12 @@
     size: Limb
     kind: Light
     tier: 3
-    maxDurability: 101
+    maxDurability: 152
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 20
+    repairPerSheet: 30
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -985,12 +985,12 @@
     size: Limb
     kind: Normal
     tier: 1
-    maxDurability: 112
+    maxDurability: 168
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 22
+    repairPerSheet: 33
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1011,12 +1011,12 @@
     size: Limb
     kind: Normal
     tier: 2
-    maxDurability: 142
+    maxDurability: 213
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 28
+    repairPerSheet: 42
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1037,12 +1037,12 @@
     size: Limb
     kind: Normal
     tier: 3
-    maxDurability: 169
+    maxDurability: 254
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 34
+    repairPerSheet: 51
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1063,12 +1063,12 @@
     size: Limb
     kind: Heavy
     tier: 1
-    maxDurability: 180
+    maxDurability: 270
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 36
+    repairPerSheet: 54
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1089,12 +1089,12 @@
     size: Limb
     kind: Heavy
     tier: 2
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1115,12 +1115,12 @@
     size: Limb
     kind: Heavy
     tier: 3
-    maxDurability: 270
+    maxDurability: 405
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 54
+    repairPerSheet: 81
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1141,12 +1141,12 @@
     size: Head
     kind: Light
     tier: 1
-    maxDurability: 54
+    maxDurability: 108
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 11
+    repairPerSheet: 22
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1167,12 +1167,12 @@
     size: Head
     kind: Light
     tier: 2
-    maxDurability: 69
+    maxDurability: 138
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 14
+    repairPerSheet: 28
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1193,12 +1193,12 @@
     size: Head
     kind: Light
     tier: 3
-    maxDurability: 81
+    maxDurability: 162
     meleeMultiplier: 1.25
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Glass
-    repairPerSheet: 16
+    repairPerSheet: 32
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1219,12 +1219,12 @@
     size: Head
     kind: Normal
     tier: 1
-    maxDurability: 90
+    maxDurability: 180
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 18
+    repairPerSheet: 36
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1245,12 +1245,12 @@
     size: Head
     kind: Normal
     tier: 2
-    maxDurability: 114
+    maxDurability: 228
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 23
+    repairPerSheet: 46
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1271,12 +1271,12 @@
     size: Head
     kind: Normal
     tier: 3
-    maxDurability: 135
+    maxDurability: 270
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 27
+    repairPerSheet: 54
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1297,12 +1297,12 @@
     size: Head
     kind: Heavy
     tier: 1
-    maxDurability: 144
+    maxDurability: 288
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 29
+    repairPerSheet: 58
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1323,12 +1323,12 @@
     size: Head
     kind: Heavy
     tier: 2
-    maxDurability: 180
+    maxDurability: 360
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 36
+    repairPerSheet: 72
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1349,12 +1349,12 @@
     size: Head
     kind: Heavy
     tier: 3
-    maxDurability: 216
+    maxDurability: 432
     meleeMultiplier: 1.25
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Glass
-    repairPerSheet: 43
+    repairPerSheet: 86
     typeMultipliers:
       Heat: 1.5
   - type: StaticPrice
@@ -1375,12 +1375,12 @@
     size: Chest
     kind: Light
     tier: 1
-    maxDurability: 90
+    maxDurability: 135
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 18
+    repairPerSheet: 27
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1402,12 +1402,12 @@
     size: Chest
     kind: Light
     tier: 2
-    maxDurability: 115
+    maxDurability: 172
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 23
+    repairPerSheet: 34
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1429,12 +1429,12 @@
     size: Chest
     kind: Light
     tier: 3
-    maxDurability: 135
+    maxDurability: 202
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 27
+    repairPerSheet: 40
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1456,12 +1456,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 30
+    repairPerSheet: 45
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1483,12 +1483,12 @@
     size: Chest
     kind: Normal
     tier: 2
-    maxDurability: 190
+    maxDurability: 285
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 38
+    repairPerSheet: 57
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1510,12 +1510,12 @@
     size: Chest
     kind: Normal
     tier: 3
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1537,12 +1537,12 @@
     size: Chest
     kind: Heavy
     tier: 1
-    maxDurability: 240
+    maxDurability: 360
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 48
+    repairPerSheet: 72
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1564,12 +1564,12 @@
     size: Chest
     kind: Heavy
     tier: 2
-    maxDurability: 300
+    maxDurability: 450
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 60
+    repairPerSheet: 90
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1591,12 +1591,12 @@
     size: Chest
     kind: Heavy
     tier: 3
-    maxDurability: 360
+    maxDurability: 540
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 72
+    repairPerSheet: 108
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1618,12 +1618,12 @@
     size: Limb
     kind: Light
     tier: 1
-    maxDurability: 68
+    maxDurability: 102
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 14
+    repairPerSheet: 21
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1645,12 +1645,12 @@
     size: Limb
     kind: Light
     tier: 2
-    maxDurability: 86
+    maxDurability: 129
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 17
+    repairPerSheet: 26
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1672,12 +1672,12 @@
     size: Limb
     kind: Light
     tier: 3
-    maxDurability: 101
+    maxDurability: 152
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 20
+    repairPerSheet: 30
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1699,12 +1699,12 @@
     size: Limb
     kind: Normal
     tier: 1
-    maxDurability: 112
+    maxDurability: 168
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 22
+    repairPerSheet: 33
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1726,12 +1726,12 @@
     size: Limb
     kind: Normal
     tier: 2
-    maxDurability: 142
+    maxDurability: 213
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 28
+    repairPerSheet: 42
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1753,12 +1753,12 @@
     size: Limb
     kind: Normal
     tier: 3
-    maxDurability: 169
+    maxDurability: 254
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 34
+    repairPerSheet: 51
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1780,12 +1780,12 @@
     size: Limb
     kind: Heavy
     tier: 1
-    maxDurability: 180
+    maxDurability: 270
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 36
+    repairPerSheet: 54
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1807,12 +1807,12 @@
     size: Limb
     kind: Heavy
     tier: 2
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1834,12 +1834,12 @@
     size: Limb
     kind: Heavy
     tier: 3
-    maxDurability: 270
+    maxDurability: 405
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 54
+    repairPerSheet: 81
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1861,12 +1861,12 @@
     size: Head
     kind: Light
     tier: 1
-    maxDurability: 54
+    maxDurability: 108
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 11
+    repairPerSheet: 22
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1888,12 +1888,12 @@
     size: Head
     kind: Light
     tier: 2
-    maxDurability: 69
+    maxDurability: 138
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 14
+    repairPerSheet: 28
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1915,12 +1915,12 @@
     size: Head
     kind: Light
     tier: 3
-    maxDurability: 81
+    maxDurability: 162
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plasteel
-    repairPerSheet: 16
+    repairPerSheet: 32
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1942,12 +1942,12 @@
     size: Head
     kind: Normal
     tier: 1
-    maxDurability: 90
+    maxDurability: 180
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 18
+    repairPerSheet: 36
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1969,12 +1969,12 @@
     size: Head
     kind: Normal
     tier: 2
-    maxDurability: 114
+    maxDurability: 228
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 23
+    repairPerSheet: 46
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -1996,12 +1996,12 @@
     size: Head
     kind: Normal
     tier: 3
-    maxDurability: 135
+    maxDurability: 270
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 27
+    repairPerSheet: 54
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -2023,12 +2023,12 @@
     size: Head
     kind: Heavy
     tier: 1
-    maxDurability: 144
+    maxDurability: 288
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 29
+    repairPerSheet: 58
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -2050,12 +2050,12 @@
     size: Head
     kind: Heavy
     tier: 2
-    maxDurability: 180
+    maxDurability: 360
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 36
+    repairPerSheet: 72
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -2077,12 +2077,12 @@
     size: Head
     kind: Heavy
     tier: 3
-    maxDurability: 216
+    maxDurability: 432
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plasteel
-    repairPerSheet: 43
+    repairPerSheet: 86
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -2104,12 +2104,12 @@
     size: Chest
     kind: Light
     tier: 1
-    maxDurability: 90
+    maxDurability: 135
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 18
+    repairPerSheet: 27
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2133,12 +2133,12 @@
     size: Chest
     kind: Light
     tier: 2
-    maxDurability: 115
+    maxDurability: 172
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 23
+    repairPerSheet: 34
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2162,12 +2162,12 @@
     size: Chest
     kind: Light
     tier: 3
-    maxDurability: 135
+    maxDurability: 202
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 27
+    repairPerSheet: 40
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2191,12 +2191,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 30
+    repairPerSheet: 45
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2220,12 +2220,12 @@
     size: Chest
     kind: Normal
     tier: 2
-    maxDurability: 190
+    maxDurability: 285
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 38
+    repairPerSheet: 57
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2249,12 +2249,12 @@
     size: Chest
     kind: Normal
     tier: 3
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2278,12 +2278,12 @@
     size: Chest
     kind: Heavy
     tier: 1
-    maxDurability: 240
+    maxDurability: 360
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 48
+    repairPerSheet: 72
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2307,12 +2307,12 @@
     size: Chest
     kind: Heavy
     tier: 2
-    maxDurability: 300
+    maxDurability: 450
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 60
+    repairPerSheet: 90
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2336,12 +2336,12 @@
     size: Chest
     kind: Heavy
     tier: 3
-    maxDurability: 360
+    maxDurability: 540
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 72
+    repairPerSheet: 108
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2365,12 +2365,12 @@
     size: Limb
     kind: Light
     tier: 1
-    maxDurability: 68
+    maxDurability: 102
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 14
+    repairPerSheet: 21
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2394,12 +2394,12 @@
     size: Limb
     kind: Light
     tier: 2
-    maxDurability: 86
+    maxDurability: 129
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 17
+    repairPerSheet: 26
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2423,12 +2423,12 @@
     size: Limb
     kind: Light
     tier: 3
-    maxDurability: 101
+    maxDurability: 152
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 20
+    repairPerSheet: 30
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2452,12 +2452,12 @@
     size: Limb
     kind: Normal
     tier: 1
-    maxDurability: 112
+    maxDurability: 168
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 22
+    repairPerSheet: 33
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2481,12 +2481,12 @@
     size: Limb
     kind: Normal
     tier: 2
-    maxDurability: 142
+    maxDurability: 213
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 28
+    repairPerSheet: 42
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2510,12 +2510,12 @@
     size: Limb
     kind: Normal
     tier: 3
-    maxDurability: 169
+    maxDurability: 254
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 34
+    repairPerSheet: 51
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2539,12 +2539,12 @@
     size: Limb
     kind: Heavy
     tier: 1
-    maxDurability: 180
+    maxDurability: 270
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 36
+    repairPerSheet: 54
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2568,12 +2568,12 @@
     size: Limb
     kind: Heavy
     tier: 2
-    maxDurability: 225
+    maxDurability: 338
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 45
+    repairPerSheet: 68
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2597,12 +2597,12 @@
     size: Limb
     kind: Heavy
     tier: 3
-    maxDurability: 270
+    maxDurability: 405
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 54
+    repairPerSheet: 81
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2626,12 +2626,12 @@
     size: Head
     kind: Light
     tier: 1
-    maxDurability: 54
+    maxDurability: 108
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 11
+    repairPerSheet: 22
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2655,12 +2655,12 @@
     size: Head
     kind: Light
     tier: 2
-    maxDurability: 69
+    maxDurability: 138
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 14
+    repairPerSheet: 28
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2684,12 +2684,12 @@
     size: Head
     kind: Light
     tier: 3
-    maxDurability: 81
+    maxDurability: 162
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 16
+    repairPerSheet: 32
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2713,12 +2713,12 @@
     size: Head
     kind: Normal
     tier: 1
-    maxDurability: 90
+    maxDurability: 180
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 18
+    repairPerSheet: 36
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2742,12 +2742,12 @@
     size: Head
     kind: Normal
     tier: 2
-    maxDurability: 114
+    maxDurability: 228
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 23
+    repairPerSheet: 46
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2771,12 +2771,12 @@
     size: Head
     kind: Normal
     tier: 3
-    maxDurability: 135
+    maxDurability: 270
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plastic
-    repairPerSheet: 27
+    repairPerSheet: 54
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2800,12 +2800,12 @@
     size: Head
     kind: Heavy
     tier: 1
-    maxDurability: 144
+    maxDurability: 288
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 29
+    repairPerSheet: 58
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2829,12 +2829,12 @@
     size: Head
     kind: Heavy
     tier: 2
-    maxDurability: 180
+    maxDurability: 360
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 36
+    repairPerSheet: 72
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25
@@ -2858,12 +2858,12 @@
     size: Head
     kind: Heavy
     tier: 3
-    maxDurability: 216
+    maxDurability: 432
     meleeMultiplier: 1.0
     staminaMultiplier: 0.2
     speedModifier: 0.95
     repairMaterial: Plastic
-    repairPerSheet: 43
+    repairPerSheet: 86
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25

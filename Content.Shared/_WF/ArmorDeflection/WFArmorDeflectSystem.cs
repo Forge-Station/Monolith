@@ -9,6 +9,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
+using Robust.Shared.Timing; // Forge-Change
 
 namespace Content.Shared._WF.ArmorDeflection;
 
@@ -25,6 +26,7 @@ public sealed partial class WFArmorDeflectSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private IGameTiming _timing = default!; // Forge-Change
 
     public override void Initialize()
     {
@@ -39,11 +41,18 @@ public sealed partial class WFArmorDeflectSystem : EntitySystem
 
     private void OnEquipped(Entity<WFArmorDeflectComponent> ent, ref GotEquippedEvent args)
     {
+        /// Forge-Change-Start: the wearer component comes from the server; adding it while the client resets predicted entities crashes it
+        if (_timing.ApplyingState)
+            return;
+        /// Forge-Change-End
         EnsureComp<WFArmorDeflectWearerComponent>(args.Equipee);
     }
 
     private void OnUnequipped(Entity<WFArmorDeflectComponent> ent, ref GotUnequippedEvent args)
     {
+        if (_timing.ApplyingState) // Forge-Change
+            return;
+
         // Another deflecting piece may still be worn.
         if (!TryGetDeflector(args.Equipee, out _, except: ent.Owner))
             RemComp<WFArmorDeflectWearerComponent>(args.Equipee);

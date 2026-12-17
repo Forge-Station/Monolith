@@ -1,3 +1,4 @@
+using Content.Shared._Forge.CCVars; // Forge-Change
 using Content.Shared._WF.Wolfmed.Body;
 using Content.Shared._WF.Wolfmed.CCVar;
 using Content.Shared.Body.Part;
@@ -60,10 +61,13 @@ public sealed partial class WolfmedAimScatterSystem : EntitySystem
 
         // Half-width of the spread cone where it reaches the target, in tiles.
         var stray = range * (float) Math.Tan(Math.Min(spread, Math.PI / 2) / 2);
-        if (stray <= 0.0001f)
-            return best;
+        var chance = stray <= 0.0001f ? best : Math.Clamp(PartSize(aimed, aimedPart) / stray, worst, best);
 
-        return Math.Clamp(PartSize(aimed, aimedPart) / stray, worst, best);
+        // Forge-Change: headshots are rarer, even with a steady aim
+        if (aimedPart.PartType == BodyPartType.Head)
+            chance *= _cfg.GetCVar(ForgeCCVars.WolfmedAimHeadFactor);
+
+        return chance;
     }
 
     private float PartSize(EntityUid part, BodyPartComponent comp)
@@ -120,7 +124,7 @@ public sealed partial class WolfmedAimScatterSystem : EntitySystem
             (BodyPartType.Head, BodyPartType.Torso) => 1f,
             (BodyPartType.Torso, BodyPartType.Arm) => 1f,
             (BodyPartType.Torso, BodyPartType.Leg) => 1f,
-            (BodyPartType.Torso, BodyPartType.Head) => 0.5f,
+            (BodyPartType.Torso, BodyPartType.Head) => 0.25f, // Forge-Change: fewer torso misses end in the head (was 0.5)
             (BodyPartType.Arm, BodyPartType.Torso) => 2f,
             (BodyPartType.Arm, BodyPartType.Hand) => sameSide ? 1f : 0f,
             (BodyPartType.Hand, BodyPartType.Arm) => sameSide ? 2f : 0f,

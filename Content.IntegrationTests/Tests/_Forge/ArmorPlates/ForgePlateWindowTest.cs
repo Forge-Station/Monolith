@@ -28,7 +28,7 @@ public sealed class ForgePlateWindowTest : GameTest
             var entities = Server.EntMan;
             var suit = entities.SpawnEntity("ClothingOuterHardsuitSecurity", map.GridCoords); // medium: chest, arms, legs
             var plate = entities.SpawnEntity("ForgeArmorPlateSteelChestNormalT1", map.GridCoords);
-            entities.GetComponent<ForgeArmorPlateComponent>(plate).Durability = 75f;
+            entities.GetComponent<ForgeArmorPlateComponent>(plate).Durability = 112.5f; // half of 225
             var container = entities.System<SharedContainerSystem>()
                 .EnsureContainer<ContainerSlot>(suit, ForgeArmorPlateSystem.ContainerId(ForgePlateZone.Chest));
             Assert.That(entities.System<SharedContainerSystem>().Insert(plate, container), Is.True);
@@ -51,7 +51,7 @@ public sealed class ForgePlateWindowTest : GameTest
             var lines = window!.Lines;
             Assert.Multiple(() =>
             {
-                Assert.That(lines[ForgePlateZone.Chest].Text, Does.Contain("75/150").And.Contain("50%"));
+                Assert.That(lines[ForgePlateZone.Chest].Text, Does.Contain("113/225").And.Contain("50%"));
                 Assert.That(lines[ForgePlateZone.Arms].Text,
                     Is.EqualTo(Loc.GetString("forge-plate-ui-empty", ("zone", Loc.GetString("forge-plate-zone-arms")))));
                 Assert.That(lines[ForgePlateZone.Head].Text,

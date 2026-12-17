@@ -154,6 +154,13 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.wolfmed.trauma_out", 100f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     Multiplier on the chance that a shot aimed at the head lands there. The rest scatters to the neighbours as
+    ///     any other miss does.
+    /// </summary>
+    public static readonly CVarDef<float> WolfmedAimHeadFactor =
+        CVarDef.Create("forge.wolfmed.aim_head_factor", 0.6f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Seconds of a toxic coma after which the body counts as dying: the player is offered Succumb. 0 turns it off.
     /// </summary>
     public static readonly CVarDef<float> ToxinComaDyingSeconds =

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.IO;
 using Content.Client._WF.DoomArcade.Engine;
 using Content.Client._WF.GameHub;
@@ -159,7 +160,7 @@ public sealed partial class DoomArcadeScreen : Control
         var height = width / DisplayAspect;
         var left = (PixelWidth - width) / 2f;
         var top = (PixelHeight - height) / 2f;
-        handle.DrawTextureRect(_texture, new UIBox2(left, top, left + width, top + height));
+        handle.DrawTextureRect(_texture, ForgeBox.New(left, top, left + width, top + height));
     }
 
     private MemoryStream ReadResource(ResPath path)

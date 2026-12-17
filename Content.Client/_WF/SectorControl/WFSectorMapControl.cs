@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Globalization;
 using System.Numerics;
 using Content.Client._Forge.Leviathans;
@@ -335,7 +336,7 @@ public sealed partial class WFSectorMapControl : Control
         _readout.Clear();
         if (!ReadoutShown
             || _hover is not { } hover
-            || !new UIBox2(Vector2.Zero, PixelSize).Contains(hover)
+            || !ForgeBox.New(Vector2.Zero, PixelSize).Contains(hover)
             || !TryGetView(out var view))
         {
             return _readout;
@@ -364,7 +365,7 @@ public sealed partial class WFSectorMapControl : Control
             return null;
 
         CollectBlips(view.Map);
-        return Nearest(pixel, WorldToView(), new UIBox2(Vector2.Zero, PixelSize));
+        return Nearest(pixel, WorldToView(), ForgeBox.New(Vector2.Zero, PixelSize));
     }
 
     /// <summary>Whether a blip's name is printed: only the hovered blip's, at any zoom.</summary>
@@ -661,7 +662,7 @@ public sealed partial class WFSectorMapControl : Control
     {
         base.Draw(handle);
         var size = (Vector2) PixelSize;
-        var bounds = new UIBox2(Vector2.Zero, size);
+        var bounds = ForgeBox.New(Vector2.Zero, size);
         handle.DrawRect(bounds, BackingColor);
         if (size.X <= 0f || size.Y <= 0f)
             return;
@@ -726,7 +727,7 @@ public sealed partial class WFSectorMapControl : Control
             if (!bounds.Contains(point))
                 continue;
 
-            handle.DrawTextureRect(Glyph(GlyphFor(encounter.Category)), UIBox2.FromDimensions(point - glyph / 2f, glyph), WFEncounterColors.Category(encounter.Category));
+            handle.DrawTextureRect(Glyph(GlyphFor(encounter.Category)), ForgeBox.FromDimensions(point - glyph / 2f, glyph), WFEncounterColors.Category(encounter.Category));
             // Its threat rank in a row under the glyph.
             var rank = 9f * UIScale;
             var width = WFEncounterRanks.Width(encounter.Threat, rank);
@@ -784,8 +785,8 @@ public sealed partial class WFSectorMapControl : Control
 
         var labelScale = UIScale * 0.85f;
         var dimensions = handle.GetDimensions(_font, text, labelScale);
-        var right = UIBox2.FromDimensions(point + new Vector2(gap, -dimensions.Y / 2f), dimensions);
-        var left = UIBox2.FromDimensions(point - new Vector2(gap + dimensions.X, dimensions.Y / 2f), dimensions);
+        var right = ForgeBox.FromDimensions(point + new Vector2(gap, -dimensions.Y / 2f), dimensions);
+        var left = ForgeBox.FromDimensions(point - new Vector2(gap + dimensions.X, dimensions.Y / 2f), dimensions);
         UIBox2 box;
         if (LabelFits(right, bounds))
             box = right;
@@ -910,14 +911,14 @@ public sealed partial class WFSectorMapControl : Control
             at.Y = hover.Y - offset - size.Y;
 
         at = Vector2.Clamp(at, bounds.TopLeft, Vector2.Max(bounds.TopLeft, bounds.BottomRight - size));
-        handle.DrawRect(UIBox2.FromDimensions(at, size), Color.Black.WithAlpha(0.75f));
+        handle.DrawRect(ForgeBox.FromDimensions(at, size), Color.Black.WithAlpha(0.75f));
         var y = at.Y + pad;
         foreach (var line in lines)
         {
             var x = at.X + pad;
             if (line.Swatch is { } color)
             {
-                handle.DrawRect(UIBox2.FromDimensions(new Vector2(x, y + (lineHeight - swatch) / 2f), new Vector2(swatch)), color);
+                handle.DrawRect(ForgeBox.FromDimensions(new Vector2(x, y + (lineHeight - swatch) / 2f), new Vector2(swatch)), color);
                 x += swatch + gap;
             }
 

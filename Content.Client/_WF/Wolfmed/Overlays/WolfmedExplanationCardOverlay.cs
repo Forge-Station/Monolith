@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Shared._WF.Wolfmed.Consciousness;
@@ -151,13 +152,13 @@ public sealed partial class WolfmedExplanationCardOverlay : Overlay
 
         var box = WolfmedExplanationCardLayout.Box(bounds, width, height);
         handle.DrawRect(box, Panel.WithAlpha(Panel.A * Alpha));
-        handle.DrawRect(new UIBox2(box.Left, box.Top, box.Left + stripe, box.Bottom), accent.WithAlpha(Alpha));
+        handle.DrawRect(ForgeBox.New(box.Left, box.Top, box.Left + stripe, box.Bottom), accent.WithAlpha(Alpha));
 
         var left = box.Left + stripe + padding;
         var y = box.Top + padding;
 
         if (icon != null)
-            handle.DrawTextureRect(icon, UIBox2.FromDimensions(new Vector2(left, y), new Vector2(iconSize, iconSize)),
+            handle.DrawTextureRect(icon, ForgeBox.FromDimensions(new Vector2(left, y), new Vector2(iconSize, iconSize)),
                 Color.White.WithAlpha(Alpha));
 
         var textY = y + (headerHeight - headerText) / 2f;
@@ -195,7 +196,7 @@ public sealed partial class WolfmedExplanationCardOverlay : Overlay
                 foreach (var blocker in blockerIcons)
                 {
                     handle.DrawTextureRect(blocker,
-                        UIBox2.FromDimensions(new Vector2(x, y), new Vector2(blockerSize, blockerSize)),
+                        ForgeBox.FromDimensions(new Vector2(x, y), new Vector2(blockerSize, blockerSize)),
                         Color.White.WithAlpha(Alpha));
                     x += blockerSize + iconGap;
                 }
@@ -235,7 +236,7 @@ public sealed partial class WolfmedExplanationCardOverlay : Overlay
         for (var i = 0; i < Cells; i++)
         {
             var x = left + i * (cell + gap);
-            var box = new UIBox2(x, top, x + cell, top + height);
+            var box = ForgeBox.New(x, top, x + cell, top + height);
             var share = Math.Clamp(filled - i, 0f, 1f);
             if (bar != null && countdown == null)
                 share = i < bar.Value.Tenths ? 1f : 0f;
@@ -248,7 +249,7 @@ public sealed partial class WolfmedExplanationCardOverlay : Overlay
 
             handle.DrawRect(box, EmptyCell.WithAlpha(EmptyCell.A * Alpha));
             if (share > 0f)
-                handle.DrawRect(new UIBox2(x, top, x + cell * share, top + height), colour.WithAlpha(Alpha));
+                handle.DrawRect(ForgeBox.New(x, top, x + cell * share, top + height), colour.WithAlpha(Alpha));
         }
     }
 
@@ -366,7 +367,7 @@ public static class WolfmedExplanationCardLayout
     {
         var left = screen.Left + (screen.Width - width) / 2f;
         var bottom = screen.Top + screen.Height * BottomLine;
-        return new UIBox2(left, bottom - height, left + width, bottom);
+        return ForgeBox.New(left, bottom - height, left + width, bottom);
     }
 }
 

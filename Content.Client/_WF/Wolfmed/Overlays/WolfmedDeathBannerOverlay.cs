@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -47,11 +48,11 @@ public sealed partial class WolfmedDeathBannerOverlay : Overlay
         var middle = bounds.Top + bounds.Height / 2f;
 
         // Soft-edged band: a solid core with two fainter strips above and below it.
-        var core = new UIBox2(bounds.Left, middle - height / 2f, bounds.Right, middle + height / 2f);
+        var core = ForgeBox.New(bounds.Left, middle - height / 2f, bounds.Right, middle + height / 2f);
         handle.DrawRect(core, Color.Black.WithAlpha(0.72f * Alpha));
         var edge = height * 0.12f;
-        handle.DrawRect(new UIBox2(core.Left, core.Top - edge, core.Right, core.Top), Color.Black.WithAlpha(0.35f * Alpha));
-        handle.DrawRect(new UIBox2(core.Left, core.Bottom, core.Right, core.Bottom + edge), Color.Black.WithAlpha(0.35f * Alpha));
+        handle.DrawRect(ForgeBox.New(core.Left, core.Top - edge, core.Right, core.Top), Color.Black.WithAlpha(0.35f * Alpha));
+        handle.DrawRect(ForgeBox.New(core.Left, core.Bottom, core.Right, core.Bottom + edge), Color.Black.WithAlpha(0.35f * Alpha));
 
         var title = Loc.GetString(TitleKey);
         var scale = height * 0.5f / FontSize;

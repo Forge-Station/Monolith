@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -73,7 +74,7 @@ public sealed class ExamineSideColumn : Control
             if (!child.Visible)
                 continue;
 
-            child.Arrange(UIBox2.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, child.DesiredSize.Y)));
+            child.Arrange(ForgeBox.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, child.DesiredSize.Y)));
             y += child.DesiredSize.Y + Gap;
         }
 

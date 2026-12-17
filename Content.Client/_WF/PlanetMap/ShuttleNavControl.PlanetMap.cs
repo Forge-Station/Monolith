@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.PlanetMap;
 using Content.Shared._WF.PlanetCargoHubs;
@@ -203,7 +204,7 @@ public partial class ShuttleNavControl
     private void WfMapDrawSites(DrawingHandleScreen handle, Matrix3x2 worldToView, WFPlanetMapComponent map, float scale)
     {
         var size = 4f * UIScale;
-        var bounds = new UIBox2(new Vector2(-size * 4f), (Vector2) PixelSize + new Vector2(size * 4f));
+        var bounds = ForgeBox.New(new Vector2(-size * 4f), (Vector2) PixelSize + new Vector2(size * 4f));
         foreach (var site in map.Sites)
         {
             var point = Vector2.Transform(new Vector2(site.Position.X + 0.5f, site.Position.Y + 0.5f), worldToView);
@@ -217,7 +218,7 @@ public partial class ShuttleNavControl
                 var corners = WFPlanetMapMesh.BoxCorners(site.Bounds.BottomLeft, site.Bounds.TopRight, worldToView);
                 var min = Vector2.Min(Vector2.Min(corners[0], corners[1]), Vector2.Min(corners[2], corners[3]));
                 var max = Vector2.Max(Vector2.Max(corners[0], corners[1]), Vector2.Max(corners[2], corners[3]));
-                if (new UIBox2(min, max).Intersects(bounds))
+                if (ForgeBox.New(min, max).Intersects(bounds))
                 {
                     handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList,
                         new[] { corners[0], corners[1], corners[2], corners[0], corners[2], corners[3] }, WfMapCityFill);
@@ -246,7 +247,7 @@ public partial class ShuttleNavControl
 
     private void WfMapGlyph(DrawingHandleScreen handle, WFPlanetMapSiteKind kind, Vector2 point, float size, Color colour)
     {
-        var square = UIBox2.FromDimensions(point - new Vector2(size), new Vector2(size * 2f));
+        var square = ForgeBox.FromDimensions(point - new Vector2(size), new Vector2(size * 2f));
         switch (kind)
         {
             case WFPlanetMapSiteKind.Unknown:
@@ -256,7 +257,7 @@ public partial class ShuttleNavControl
                 handle.DrawString(Font, point - markSize / 2f, mark, UIScale * 0.7f, colour);
                 break;
             case WFPlanetMapSiteKind.House:
-                handle.DrawRect(UIBox2.FromDimensions(point - new Vector2(size, size * 0.4f), new Vector2(size * 2f, size * 1.4f)), colour, false);
+                handle.DrawRect(ForgeBox.FromDimensions(point - new Vector2(size, size * 0.4f), new Vector2(size * 2f, size * 1.4f)), colour, false);
                 handle.DrawLine(point + new Vector2(-size * 1.3f, -size * 0.4f), point + new Vector2(0f, -size * 1.4f), colour);
                 handle.DrawLine(point + new Vector2(0f, -size * 1.4f), point + new Vector2(size * 1.3f, -size * 0.4f), colour);
                 break;
@@ -267,7 +268,7 @@ public partial class ShuttleNavControl
                 break;
             case WFPlanetMapSiteKind.Vault:
                 handle.DrawRect(square, colour, false);
-                handle.DrawRect(UIBox2.FromDimensions(point - new Vector2(size * 0.4f), new Vector2(size * 0.8f)), colour);
+                handle.DrawRect(ForgeBox.FromDimensions(point - new Vector2(size * 0.4f), new Vector2(size * 0.8f)), colour);
                 break;
             case WFPlanetMapSiteKind.Facility:
                 handle.DrawRect(square, colour, false);
@@ -275,7 +276,7 @@ public partial class ShuttleNavControl
                 handle.DrawLine(square.TopRight, square.BottomLeft, colour);
                 break;
             case WFPlanetMapSiteKind.City:
-                handle.DrawRect(UIBox2.FromDimensions(point - new Vector2(size * 0.6f), new Vector2(size * 1.2f)), colour);
+                handle.DrawRect(ForgeBox.FromDimensions(point - new Vector2(size * 0.6f), new Vector2(size * 1.2f)), colour);
                 break;
             case WFPlanetMapSiteKind.Camp:
                 handle.DrawLine(point + new Vector2(-size * 1.2f, size), point + new Vector2(0f, -size * 1.2f), colour);
@@ -285,7 +286,7 @@ public partial class ShuttleNavControl
             case WFPlanetMapSiteKind.Depot:
                 // A crate in a ring, bigger than any other glyph.
                 handle.DrawCircle(point, size * 2.2f, colour, false);
-                handle.DrawRect(UIBox2.FromDimensions(point - new Vector2(size * 1.1f), new Vector2(size * 2.2f)), colour, false);
+                handle.DrawRect(ForgeBox.FromDimensions(point - new Vector2(size * 1.1f), new Vector2(size * 2.2f)), colour, false);
                 handle.DrawLine(point + new Vector2(-size * 1.1f, -size * 0.35f), point + new Vector2(size * 1.1f, -size * 0.35f), colour);
                 handle.DrawLine(point + new Vector2(-size * 1.1f, size * 0.35f), point + new Vector2(size * 1.1f, size * 0.35f), colour);
                 break;

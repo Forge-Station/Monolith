@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface.Controls;
@@ -62,7 +63,7 @@ public sealed class WFConsoleStyleBox : StyleBox
             pressed ? skin.ButtonPressed : _hover ? skin.ButtonHovered : skin.ButtonDefault;
         WFConsoleMetal.Bevel(handle, box, uiScale, skin.Ink, metal);
         var inset = new Vector2(3 * uiScale);
-        var cap = new UIBox2(box.TopLeft + inset, box.BottomRight - inset);
+        var cap = ForgeBox.New(box.TopLeft + inset, box.BottomRight - inset);
         WFConsoleMetal.MetalPanel(handle, cap, uiScale, face);
         if (pressed)
         {
@@ -87,13 +88,13 @@ public sealed class WFConsoleStyleBox : StyleBox
         var skin = WFInstrumentTheme.Skin;
         var center = new Vector2(box.Left + 16 * scale, box.Top + box.Height / 2);
         var half = new Vector2(7 * scale, MathF.Min(13 * scale, box.Height / 2 - 3 * scale));
-        var socket = new UIBox2(center - half, center + half);
+        var socket = ForgeBox.New(center - half, center + half);
         WFConsoleMetal.Bevel(handle, socket, scale, skin.Ink, skin.EdgeLight, true);
-        var rock = new UIBox2(socket.TopLeft + new Vector2(2 * scale), socket.BottomRight - new Vector2(2 * scale));
+        var rock = ForgeBox.New(socket.TopLeft + new Vector2(2 * scale), socket.BottomRight - new Vector2(2 * scale));
         var hingeY = center.Y + (pressed ? -2 : 2) * scale;
-        handle.DrawRect(new UIBox2(rock.Left, rock.Top, rock.Right, hingeY),
+        handle.DrawRect(ForgeBox.New(rock.Left, rock.Top, rock.Right, hingeY),
             _disabled ? skin.ButtonDisabled : pressed ? skin.GlassRaised : skin.TextMuted);
-        handle.DrawRect(new UIBox2(rock.Left, hingeY, rock.Right, rock.Bottom),
+        handle.DrawRect(ForgeBox.New(rock.Left, hingeY, rock.Right, rock.Bottom),
             _disabled ? skin.ButtonDisabled : pressed ? skin.TextMuted : skin.GlassRaised);
         handle.DrawLine(new Vector2(rock.Left, hingeY), new Vector2(rock.Right, hingeY), skin.Ink);
         var ribY = pressed ? rock.Bottom - 5 * scale : rock.Top + 2 * scale;
@@ -104,7 +105,7 @@ public sealed class WFConsoleStyleBox : StyleBox
                 _disabled ? skin.EdgeSoft : skin.EdgeLight);
         }
         var indicatorY = pressed ? rock.Top + 2 * scale : rock.Bottom - 3 * scale;
-        handle.DrawRect(new UIBox2(rock.Left + 2 * scale, indicatorY, rock.Right - 2 * scale, indicatorY + scale),
+        handle.DrawRect(ForgeBox.New(rock.Left + 2 * scale, indicatorY, rock.Right - 2 * scale, indicatorY + scale),
             _disabled ? skin.EdgeSoft : pressed ? accent : skin.EdgeLight);
     }
 }
@@ -127,7 +128,7 @@ public sealed class WFKnobStyleBox : StyleBox
         {
             var center = origin + new Vector2(side / 2);
             var skin = WFInstrumentTheme.Skin;
-            handle.DrawRect(UIBox2.FromDimensions(center - new Vector2(3, side / (2 * uiScale)) * uiScale,
+            handle.DrawRect(ForgeBox.FromDimensions(center - new Vector2(3, side / (2 * uiScale)) * uiScale,
                 new Vector2(6 * uiScale, side)), skin.Accent.WithAlpha(0.15f));
             handle.DrawLine(center - new Vector2(0, side / 2), center + new Vector2(0, side / 2), skin.Accent);
             handle.DrawCircle(center, 3 * uiScale, skin.Accent);

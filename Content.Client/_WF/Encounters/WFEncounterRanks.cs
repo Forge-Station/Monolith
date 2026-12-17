@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.Encounters;
 using Robust.Client.GameObjects;
@@ -60,7 +61,7 @@ public sealed class WFEncounterRanks
         var color = Tint(threat!.Value);
         for (var i = 0; i < count; i++)
         {
-            handle.DrawTextureRect(texture, UIBox2.FromDimensions(topLeft + new Vector2(i * size * 0.8f, 0f), new Vector2(size)), color);
+            handle.DrawTextureRect(texture, ForgeBox.FromDimensions(topLeft + new Vector2(i * size * 0.8f, 0f), new Vector2(size)), color);
         }
     }
 }

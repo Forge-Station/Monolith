@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client._WF.Stylesheets;
@@ -456,7 +457,7 @@ public sealed partial class WFDrydockBerthPlot : Control
     private void DrawBerth(DrawingHandleScreen handle, PlotFrame frame, WFDrydockConsoleState state, WolfgateSkin skin)
     {
         var view = BerthView(frame, state);
-        var box = new UIBox2(frame.ViewToScreen(view.BottomLeft), frame.ViewToScreen(view.TopRight));
+        var box = ForgeBox.New(frame.ViewToScreen(view.BottomLeft), frame.ViewToScreen(view.TopRight));
         var dash = MathF.Max(4 * UIScale, frame.Scale * 0.8f);
         var color = skin.Accent.WithAlpha(0.55f);
         Dashed(handle, box.TopLeft, box.TopRight, dash, color);
@@ -496,7 +497,7 @@ public sealed partial class WFDrydockBerthPlot : Control
                 case WFDrydockMarkKind.Tile:
                 {
                     var half = new Vector2(MathF.Max(2 * UIScale, size * 0.42f));
-                    var box = new UIBox2(at - half, at + half);
+                    var box = ForgeBox.New(at - half, at + half);
                     handle.DrawRect(box, skin.Danger.WithAlpha(0.16f * flicker));
                     handle.DrawRect(box, skin.Danger.WithAlpha(0.9f * flicker), false);
                     handle.DrawLine(box.TopLeft, box.BottomRight, skin.Danger.WithAlpha(0.6f * flicker));
@@ -567,7 +568,7 @@ public sealed partial class WFDrydockBerthPlot : Control
             var tip = At(pivotLocal + dir * crane.VisualExtension);
             Thick(handle, pivot, tip, MathF.Max(1.5f * UIScale, size * 0.2f), skin.Accent.WithAlpha(0.85f));
             var carriage = new Vector2(MathF.Max(2 * UIScale, size * 0.35f));
-            handle.DrawRect(new UIBox2(pivot - carriage, pivot + carriage), skin.Text);
+            handle.DrawRect(ForgeBox.New(pivot - carriage, pivot + carriage), skin.Text);
 
             var head = At(pivotLocal + dir * Math.Clamp(crane.VisualTrolley, 1f, crane.VisualExtension));
             var headRadius = MathF.Max(3 * UIScale, size * 0.5f);
@@ -593,7 +594,7 @@ public sealed partial class WFDrydockBerthPlot : Control
         var shipCenter = Vector2.Transform(_shipBounds.Center, toStation);
         var at = frame.ToScreen(shipCenter);
         var inset = 16 * UIScale;
-        var inner = new UIBox2(inset, inset, PixelWidth - inset, PixelHeight - inset);
+        var inner = ForgeBox.New(inset, inset, PixelWidth - inset, PixelHeight - inset);
         if (inner.Contains(at))
             return;
 
@@ -652,7 +653,7 @@ public sealed partial class WFDrydockBerthPlot : Control
         var width = Text(handle, _small!, status, statusAt, tint, center: false);
         if (time % 1f < 0.55f)
         {
-            var cursor = UIBox2.FromDimensions(statusAt + new Vector2(width + 3 * UIScale, 1 * UIScale),
+            var cursor = ForgeBox.FromDimensions(statusAt + new Vector2(width + 3 * UIScale, 1 * UIScale),
                 new Vector2(6 * UIScale, _small!.GetHeight(UIScale) - 2 * UIScale));
             handle.DrawRect(cursor, tint);
         }
@@ -662,7 +663,7 @@ public sealed partial class WFDrydockBerthPlot : Control
     private void DrawSweep(DrawingHandleScreen handle, WolfgateSkin skin, float time)
     {
         var y = time / 5f % 1f * (PixelHeight + 40 * UIScale) - 20 * UIScale;
-        handle.DrawRect(new UIBox2(0, y - 18 * UIScale, PixelWidth, y), skin.Accent.WithAlpha(0.025f));
+        handle.DrawRect(ForgeBox.New(0, y - 18 * UIScale, PixelWidth, y), skin.Accent.WithAlpha(0.025f));
         handle.DrawLine(new Vector2(0, y), new Vector2(PixelWidth, y), skin.Accent.WithAlpha(0.09f));
     }
 

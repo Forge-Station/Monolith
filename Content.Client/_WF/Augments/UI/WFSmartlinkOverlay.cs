@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Cockpit;
 using Content.Client._WF.Shuttles.UI;
@@ -145,8 +146,8 @@ public sealed partial class WFSmartlinkOverlay : Overlay
         {
             var corner = centre + new Vector2(x * half, y * half);
             // Each bracket runs from its corner along the top or bottom edge and the side, inwards.
-            var across = UIBox2.FromDimensions(new Vector2(x < 0 ? corner.X : corner.X - arm, y < 0 ? corner.Y : corner.Y - width), new Vector2(arm, width));
-            var down = UIBox2.FromDimensions(new Vector2(x < 0 ? corner.X : corner.X - width, y < 0 ? corner.Y : corner.Y - arm), new Vector2(width, arm));
+            var across = ForgeBox.FromDimensions(new Vector2(x < 0 ? corner.X : corner.X - arm, y < 0 ? corner.Y : corner.Y - width), new Vector2(arm, width));
+            var down = ForgeBox.FromDimensions(new Vector2(x < 0 ? corner.X : corner.X - width, y < 0 ? corner.Y : corner.Y - arm), new Vector2(width, arm));
             handle.DrawRect(across.Translated(new Vector2(1f)), ShadowColor);
             handle.DrawRect(down.Translated(new Vector2(1f)), ShadowColor);
             handle.DrawRect(across, SightColor);

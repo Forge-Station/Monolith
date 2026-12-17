@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._Forge.Leviathans;
 using Content.Client._WF.SectorControl;
@@ -18,7 +19,7 @@ public sealed partial class ShuttleMapControl
 
         // Map space to pixels: the inverse offset, then the same Y flip and scale ScalePosition applies.
         var worldToView = matty * Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) * Matrix3x2.CreateTranslation(MidPointVector);
-        var bounds = new UIBox2(0f, 0f, PixelSize.X, PixelSize.Y);
+        var bounds = ForgeBox.New(0f, 0f, PixelSize.X, PixelSize.Y);
         var habitats = EntManager.System<LeviathanHabitatClientSystem>();
         _sectorOverlay.DrawFills(handle, view, worldToView);
         _sectorOverlay.DrawBorders(handle, view, worldToView);

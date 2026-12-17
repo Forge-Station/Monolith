@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.PlanetSignals;
 using Content.Shared._FarHorizons.StarSystem;
@@ -102,7 +103,7 @@ public partial class ShuttleNavControl
             }
             else
             {
-                handle.DrawRect(UIBox2.FromDimensions(point - new Vector2(size, size), new Vector2(size, size) * 2f), color, false);
+                handle.DrawRect(ForgeBox.FromDimensions(point - new Vector2(size, size), new Vector2(size, size) * 2f), color, false);
             }
 
             var label = signal.Kind == WFPlanetSignalKind.Person
@@ -126,7 +127,7 @@ public partial class ShuttleNavControl
 
         var labelAt = (uiPosition + labelOffset) * UIScale;
         var labelSize = handle.GetDimensions(Font, label, UIScale * 0.9f);
-        _wfPlanetHits.Add((body, uiPosition * UIScale, MathF.Max(16f * UIScale, WfPlanetRadius(body)), UIBox2.FromDimensions(labelAt, labelSize)));
+        _wfPlanetHits.Add((body, uiPosition * UIScale, MathF.Max(16f * UIScale, WfPlanetRadius(body)), ForgeBox.FromDimensions(labelAt, labelSize)));
 
         int vessels = 0, sites = 0;
         var ours = WfOurGrid();

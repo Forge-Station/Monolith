@@ -1,5 +1,6 @@
 #nullable enable
 
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client.Resources;
@@ -93,10 +94,10 @@ public sealed partial class WFCockpitTcasPanel : Control
         var width = (PixelWidth - gap) / 2;
         var lampSize = new Vector2(width, 52 * UIScale);
         var phase = _reading.LampsAt(_timing.RealTime);
-        DrawLamp(handle, UIBox2.FromDimensions(Vector2.Zero, lampSize), _caution, skin.Caution, phase.Caution);
-        DrawLamp(handle, UIBox2.FromDimensions(new Vector2(width + gap, 0), lampSize), _warning, skin.Danger, phase.Warning);
-        DrawLamp(handle, UIBox2.FromDimensions(new Vector2(0, lampSize.Y + gap), lampSize), _ok, skin.Good, phase.Ok);
-        DrawLamp(handle, UIBox2.FromDimensions(new Vector2(width + gap, lampSize.Y + gap), lampSize), _fault, skin.Caution, phase.Fault);
+        DrawLamp(handle, ForgeBox.FromDimensions(Vector2.Zero, lampSize), _caution, skin.Caution, phase.Caution);
+        DrawLamp(handle, ForgeBox.FromDimensions(new Vector2(width + gap, 0), lampSize), _warning, skin.Danger, phase.Warning);
+        DrawLamp(handle, ForgeBox.FromDimensions(new Vector2(0, lampSize.Y + gap), lampSize), _ok, skin.Good, phase.Ok);
+        DrawLamp(handle, ForgeBox.FromDimensions(new Vector2(width + gap, lampSize.Y + gap), lampSize), _fault, skin.Caution, phase.Fault);
     }
 
     /// <summary>Illuminates the entire legend through glass, retaining readable dark legends when inactive.</summary>
@@ -105,8 +106,8 @@ public sealed partial class WFCockpitTcasPanel : Control
         var skin = WFInstrumentTheme.Skin;
         var inner = WFConsoleAnnunciator.Face(handle, box, UIScale, color, lit);
         var text = lit ? WFInstrumentTheme.Digital ? color : skin.Ink : skin.TextMuted;
-        Text(handle, _small, _tcas, new UIBox2(inner.Left + 3 * UIScale, box.Top + 7 * UIScale, inner.Right - 3 * UIScale, box.Top + 25 * UIScale), text);
-        Text(handle, _large, caption, new UIBox2(inner.Left + 3 * UIScale, box.Top + 23 * UIScale, inner.Right - 3 * UIScale, box.Top + 46 * UIScale), text);
+        Text(handle, _small, _tcas, ForgeBox.New(inner.Left + 3 * UIScale, box.Top + 7 * UIScale, inner.Right - 3 * UIScale, box.Top + 25 * UIScale), text);
+        Text(handle, _large, caption, ForgeBox.New(inner.Left + 3 * UIScale, box.Top + 23 * UIScale, inner.Right - 3 * UIScale, box.Top + 46 * UIScale), text);
     }
 
     private void Text(DrawingHandleScreen handle, Font font, string text, UIBox2 box, Color color)

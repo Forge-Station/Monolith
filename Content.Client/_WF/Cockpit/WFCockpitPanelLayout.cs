@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 
 namespace Content.Client._WF.Cockpit;
@@ -81,11 +82,11 @@ public static class WFCockpitPanelLayout
         var rowY = size.Y - bottom - Margin;
         if (!maximised)
         {
-            var big = UIBox2.FromDimensions(centerX, top + motion + Gap, main,
+            var big = ForgeBox.FromDimensions(centerX, top + motion + Gap, main,
                 Math.Max(80, height - bottom - motion - 2 * Gap));
-            var sideBox = UIBox2.FromDimensions(size.X - side - Margin, top, side, height);
-            return new Frame(UIBox2.FromDimensions(centerX, top, main, motion), swapped ? sideBox : big,
-                swapped ? big : sideBox, default, default, UIBox2.FromDimensions(centerX, rowY, main, bottom), true);
+            var sideBox = ForgeBox.FromDimensions(size.X - side - Margin, top, side, height);
+            return new Frame(ForgeBox.FromDimensions(centerX, top, main, motion), swapped ? sideBox : big,
+                swapped ? big : sideBox, default, default, ForgeBox.FromDimensions(centerX, rowY, main, bottom), true);
         }
 
         // The MFD takes over the world view and the side column. The motion gauges stay above it and the lower row
@@ -93,11 +94,11 @@ public static class WFCockpitPanelLayout
         var below = top + motion + Gap;
         var mfdTop = votes > 0 ? below + votes + Gap : below;
         var mfdBottom = rowY - Gap;
-        return new Frame(UIBox2.FromDimensions(centerX, top, main, motion), default,
-            UIBox2.FromDimensions(centerX, mfdTop, main, Math.Max(80, mfdBottom - mfdTop)),
-            UIBox2.FromDimensions(centerX, below, main, votes),
-            UIBox2.FromDimensions(centerX + main + (strip > 0 ? Gap : 0), top, strip, Math.Max(1, mfdBottom - top)),
-            UIBox2.FromDimensions(centerX, rowY, size.X - Margin - centerX, bottom), false);
+        return new Frame(ForgeBox.FromDimensions(centerX, top, main, motion), default,
+            ForgeBox.FromDimensions(centerX, mfdTop, main, Math.Max(80, mfdBottom - mfdTop)),
+            ForgeBox.FromDimensions(centerX, below, main, votes),
+            ForgeBox.FromDimensions(centerX + main + (strip > 0 ? Gap : 0), top, strip, Math.Max(1, mfdBottom - top)),
+            ForgeBox.FromDimensions(centerX, rowY, size.X - Margin - centerX, bottom), false);
     }
 
     /// <summary>Gives the shields what their controls need, up to <paramref name="maxShare"/> of the row, and the rest to communications.</summary>

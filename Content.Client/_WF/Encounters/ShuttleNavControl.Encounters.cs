@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using Content.Shared._WF.Encounters;
 using Robust.Client.GameObjects;
 using Robust.Shared.Utility;
@@ -142,7 +143,7 @@ public partial class ShuttleNavControl
             var glyph = 16f * UIScale;
             var glyphCentre = back - direction * (glyph * 0.5f + 2f * UIScale);
             var icon = group.Icon != WFEncounterIcon.Category ? group.Icon : EncounterGlyphFor(group.Category);
-            handle.DrawTextureRect(EncounterGlyph(icon), UIBox2.FromDimensions(glyphCentre - new Vector2(glyph / 2f), new Vector2(glyph)), group.Color);
+            handle.DrawTextureRect(EncounterGlyph(icon), ForgeBox.FromDimensions(glyphCentre - new Vector2(glyph / 2f), new Vector2(glyph)), group.Color);
         }
     }
 

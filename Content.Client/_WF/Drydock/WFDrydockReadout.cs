@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client.Resources;
@@ -84,18 +85,18 @@ public sealed class WFDrydockReadout : Control
         else if (_counter)
         {
             var captionHeight = 13 * UIScale;
-            var figure = new UIBox2(inset, inset, PixelWidth - inset, PixelHeight - captionHeight - 2 * UIScale);
+            var figure = ForgeBox.New(inset, inset, PixelWidth - inset, PixelHeight - captionHeight - 2 * UIScale);
             if (Lit)
                 handle.DrawRect(figure, color.WithAlpha(0.05f));
             WFInstrumentText.DrawFitted(handle, _digits, Value, figure, UIScale, color);
-            Fitted(handle, _small!, _caption, new UIBox2(inset, PixelHeight - captionHeight - UIScale,
+            Fitted(handle, _small!, _caption, ForgeBox.New(inset, PixelHeight - captionHeight - UIScale,
                 PixelWidth - inset, PixelHeight - 2 * UIScale), skin.TextMuted, center: true);
         }
         else
         {
             var captionWidth = MathF.Min(PixelWidth * 0.42f, handle.GetDimensions(_small!, _caption, UIScale).X + 10 * UIScale);
-            Fitted(handle, _small!, _caption, new UIBox2(inset + 2 * UIScale, 0, captionWidth, PixelHeight), skin.TextMuted, center: false);
-            var figure = new UIBox2(captionWidth, 4 * UIScale, PixelWidth - inset - 2 * UIScale, PixelHeight - 4 * UIScale);
+            Fitted(handle, _small!, _caption, ForgeBox.New(inset + 2 * UIScale, 0, captionWidth, PixelHeight), skin.TextMuted, center: false);
+            var figure = ForgeBox.New(captionWidth, 4 * UIScale, PixelWidth - inset - 2 * UIScale, PixelHeight - 4 * UIScale);
             Right(handle, _digits, Value, figure, color);
         }
 
@@ -119,10 +120,10 @@ public sealed class WFDrydockReadout : Control
     private void DrawRows(DrawingHandleScreen handle, IReadOnlyList<WFDrydockReadoutRow> rows, Color color, Color muted)
     {
         var inset = 7 * UIScale;
-        Fitted(handle, _small!, _caption, new UIBox2(inset, 0, PixelWidth - inset, ListTop * UIScale), muted, center: false);
+        Fitted(handle, _small!, _caption, ForgeBox.New(inset, 0, PixelWidth - inset, ListTop * UIScale), muted, center: false);
         if (rows.Count == 0)
         {
-            var empty = new UIBox2(inset, ListTop * UIScale, PixelWidth - inset, (ListTop + RowHeight) * UIScale);
+            var empty = ForgeBox.New(inset, ListTop * UIScale, PixelWidth - inset, (ListTop + RowHeight) * UIScale);
             Fitted(handle, _row!, EmptyText, empty, muted, center: false);
             return;
         }
@@ -130,12 +131,12 @@ public sealed class WFDrydockReadout : Control
         for (var i = 0; i < rows.Count; i++)
         {
             var top = (ListTop + i * RowHeight) * UIScale;
-            var line = new UIBox2(inset, top, PixelWidth - inset, top + RowHeight * UIScale);
+            var line = ForgeBox.New(inset, top, PixelWidth - inset, top + RowHeight * UIScale);
             var rowColor = rows[i].Tint ?? color;
             var amountWidth = handle.GetDimensions(_row!, rows[i].Amount, UIScale).X;
             var y = line.Center.Y - _row!.GetHeight(UIScale) / 2f;
             handle.DrawString(_row, new Vector2(line.Right - amountWidth, y), rows[i].Amount, UIScale, rowColor);
-            Fitted(handle, _row, rows[i].Name, new UIBox2(line.Left, line.Top, line.Right - amountWidth - 8 * UIScale, line.Bottom),
+            Fitted(handle, _row, rows[i].Name, ForgeBox.New(line.Left, line.Top, line.Right - amountWidth - 8 * UIScale, line.Bottom),
                 rowColor, center: false);
         }
     }

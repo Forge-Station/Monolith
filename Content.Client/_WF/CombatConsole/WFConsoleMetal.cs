@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 
@@ -33,14 +34,14 @@ public static class WFConsoleMetal
         // Forge-Change: the simplified interface keeps the bevelled face and skips brushing and wear, up to 64 rects and 38 lines a panel
         if (WFInstrumentTheme.Simplified)
             return;
-        var inner = new UIBox2(box.TopLeft + new Vector2(2 * scale), box.BottomRight - new Vector2(2 * scale));
+        var inner = ForgeBox.New(box.TopLeft + new Vector2(2 * scale), box.BottomRight - new Vector2(2 * scale));
         var bands = Math.Clamp((int) (inner.Height / (2 * scale)), 8, 64);
         for (var i = 0; i < bands; i++)
         {
             var top = inner.Top + inner.Height * i / bands;
             var bottom = inner.Top + inner.Height * (i + 1) / bands;
             var depth = (i + 0.5f) / bands;
-            handle.DrawRect(new UIBox2(inner.Left, top, inner.Right, bottom),
+            handle.DrawRect(ForgeBox.New(inner.Left, top, inner.Right, bottom),
                 Color.White.WithAlpha(0.012f * (1 - depth) * (1 - depth)));
         }
         var strokes = Math.Clamp((int) (inner.Height / (5 * scale)), 4, 36);

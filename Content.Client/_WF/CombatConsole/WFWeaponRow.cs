@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client.Resources;
 using Content.Client._WF.Stylesheets;
@@ -77,8 +78,8 @@ public sealed class WFWeaponRow : Control
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
         var name = LineHeight(NameLabel, _nameFont);
-        NameLabel.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(finalSize.X, name)));
-        SupplyLabel.Arrange(UIBox2.FromDimensions(new Vector2(0, name), new Vector2(finalSize.X, LineHeight(SupplyLabel, _supplyFont))));
+        NameLabel.Arrange(ForgeBox.FromDimensions(Vector2.Zero, new Vector2(finalSize.X, name)));
+        SupplyLabel.Arrange(ForgeBox.FromDimensions(new Vector2(0, name), new Vector2(finalSize.X, LineHeight(SupplyLabel, _supplyFont))));
         return finalSize;
     }
 
@@ -100,13 +101,13 @@ public sealed class WFWeaponRow : Control
     {
         base.Draw(handle);
         var skin = WFInstrumentTheme.Skin;
-        var bar = new UIBox2(0, Math.Max(0, PixelHeight - BarHeight * UIScale), PixelWidth, PixelHeight);
+        var bar = ForgeBox.New(0, Math.Max(0, PixelHeight - BarHeight * UIScale), PixelWidth, PixelHeight);
         handle.DrawRect(bar, skin.Ink);
         var reading = _reading;
         if (WFGaugeScale.Fraction(reading.Value, reading.Minimum, reading.Maximum) is not { } fraction)
             return;
         var color = reading.Tint ?? skin.Accent;
-        handle.DrawRect(new UIBox2(bar.Left, bar.Top, bar.Left + bar.Width * fraction, bar.Bottom),
+        handle.DrawRect(ForgeBox.New(bar.Left, bar.Top, bar.Left + bar.Width * fraction, bar.Bottom),
             color.WithAlpha(WFInstrumentTheme.Digital ? 0.85f : 0.65f));
     }
 }
@@ -133,6 +134,6 @@ public sealed class WFWeaponRowStyleBox : StyleBox
         handle.DrawLine(new Vector2(box.Left, box.Bottom - uiScale), box.BottomRight - Vector2.UnitY * uiScale,
             selected ? skin.Accent.WithAlpha(0.45f) : skin.EdgeSoft);
         if (selected)
-            handle.DrawRect(new UIBox2(box.Left, box.Top + 2 * uiScale, box.Left + 2 * uiScale, box.Bottom - 2 * uiScale), skin.Accent);
+            handle.DrawRect(ForgeBox.New(box.Left, box.Top + 2 * uiScale, box.Left + 2 * uiScale, box.Bottom - 2 * uiScale), skin.Accent);
     }
 }

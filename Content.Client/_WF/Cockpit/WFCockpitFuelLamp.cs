@@ -1,5 +1,6 @@
 #nullable enable
 
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client.Resources;
@@ -73,11 +74,11 @@ public sealed partial class WFCockpitFuelLamp : Control
         var lit = IsLit(_read(), _timing.RealTime);
         var inner = WFConsoleAnnunciator.Face(handle, PixelSizeBox, UIScale, Lens(skin), lit);
         var color = lit ? WFInstrumentTheme.Digital ? skin.Danger : skin.Ink : skin.TextMuted;
-        var legend = new UIBox2(inner.TopLeft + new Vector2(3 * UIScale),
+        var legend = ForgeBox.New(inner.TopLeft + new Vector2(3 * UIScale),
             inner.BottomRight - new Vector2(3 * UIScale));
         var split = legend.Top + legend.Height * 0.44f;
-        Text(handle, _small, _fuel, new UIBox2(legend.Left, legend.Top, legend.Right, split), color);
-        Text(handle, _large, _low, new UIBox2(legend.Left, split, legend.Right, legend.Bottom), color);
+        Text(handle, _small, _fuel, ForgeBox.New(legend.Left, legend.Top, legend.Right, split), color);
+        Text(handle, _large, _low, ForgeBox.New(legend.Left, split, legend.Right, legend.Bottom), color);
     }
 
     private void Text(DrawingHandleScreen handle, Font font, string text, UIBox2 box, Color color)

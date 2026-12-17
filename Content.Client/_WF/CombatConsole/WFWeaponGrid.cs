@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Robust.Client.UserInterface;
@@ -79,7 +80,7 @@ public sealed class WFWeaponGrid : Control
             var x = i % Columns == 0 ? 0 : first + Gap;
             var width = i % Columns == 0 ? first : Math.Max(0, finalSize.X - x);
             var y = i / Columns * (EntryHeight + Gap);
-            entries[i].Arrange(UIBox2.FromDimensions(new Vector2(x, y), new Vector2(width, EntryHeight)));
+            entries[i].Arrange(ForgeBox.FromDimensions(new Vector2(x, y), new Vector2(width, EntryHeight)));
         }
         return finalSize;
     }

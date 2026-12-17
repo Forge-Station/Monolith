@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Robust.Client.Graphics;
@@ -103,7 +104,7 @@ public partial class ShuttleNavControl
             if (!WfInstrument)
                 return false;
             var face = DrawMode == DrawModeEnum.Pressed ? _wfDown : DrawMode == DrawModeEnum.Hover ? _wfHover : _wfUp;
-            face.Draw(handle, UIBox2.FromDimensions(Vector2.Zero, PixelSize), UIScale);
+            face.Draw(handle, ForgeBox.FromDimensions(Vector2.Zero, PixelSize), UIScale);
             var active = WfActive?.Invoke() == true;
             var ink = Disabled ? ConsoleTheme.Muted : active ? ConsoleTheme.Accent : ConsoleTheme.Cream;
             var center = new Vector2(PixelWidth / 2f, PixelHeight / 2f);

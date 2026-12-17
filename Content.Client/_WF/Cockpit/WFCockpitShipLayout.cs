@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 
@@ -46,13 +47,13 @@ public sealed class WFCockpitShipLayout : Control
         {
             var width = Math.Max(0, size.X - Gap);
             var plotWidth = width * 0.5f;
-            return (UIBox2.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)),
-                UIBox2.FromDimensions(new Vector2(plotWidth + Gap, 0), new Vector2(width - plotWidth, size.Y)));
+            return (ForgeBox.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)),
+                ForgeBox.FromDimensions(new Vector2(plotWidth + Gap, 0), new Vector2(width - plotWidth, size.Y)));
         }
         var height = Math.Max(0, size.Y - Gap);
         // A short MFD keeps the plot usable and lets the details scroll beneath it.
         var plotHeight = height * WFCockpitMfdSplit.PlotShare(0.7f, size.Y);
-        return (UIBox2.FromDimensions(Vector2.Zero, new Vector2(size.X, plotHeight)),
-            UIBox2.FromDimensions(new Vector2(0, plotHeight + Gap), new Vector2(size.X, height - plotHeight)));
+        return (ForgeBox.FromDimensions(Vector2.Zero, new Vector2(size.X, plotHeight)),
+            ForgeBox.FromDimensions(new Vector2(0, plotHeight + Gap), new Vector2(size.X, height - plotHeight)));
     }
 }

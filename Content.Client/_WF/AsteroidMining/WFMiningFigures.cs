@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Shared._WF.AsteroidMining;
@@ -60,15 +61,15 @@ public sealed class WFMiningFigures : Control
         var width = (PixelWidth - gap * (_captions.Length - 1)) / _captions.Length;
         for (var i = 0; i < _captions.Length; i++)
         {
-            var box = UIBox2.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
-            var inner = new UIBox2(box.TopLeft + new Vector2(3 * UIScale), box.BottomRight - new Vector2(3 * UIScale));
+            var box = ForgeBox.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
+            var inner = ForgeBox.New(box.TopLeft + new Vector2(3 * UIScale), box.BottomRight - new Vector2(3 * UIScale));
             if (digital)
                 WFConsoleDigital.Panel(handle, box, UIScale, skin.Glass, skin.EdgeSoft, false, 4);
             else
                 WFConsoleMetal.Bevel(handle, box, UIScale, skin.Ink, skin.EdgeSoft, inset: true);
 
-            var caption = new UIBox2(inner.Left, inner.Top, inner.Right, inner.Top + inner.Height * 0.32f);
-            var value = new UIBox2(inner.Left, caption.Bottom + UIScale, inner.Right, inner.Bottom);
+            var caption = ForgeBox.New(inner.Left, inner.Top, inner.Right, inner.Top + inner.Height * 0.32f);
+            var value = ForgeBox.New(inner.Left, caption.Bottom + UIScale, inner.Right, inner.Bottom);
             WFInstrumentText.DrawFitted(handle, _small, _captions[i], caption, UIScale, skin.TextMuted);
             if (_target is { } rock)
             {

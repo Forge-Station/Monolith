@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.Augments;
 using Content.Shared.Humanoid;
@@ -96,16 +97,16 @@ public static class WFAugmentRegions
     /// </summary>
     public static UIBox2 Bounds(WFAugmentRegion region) => region switch
     {
-        WFAugmentRegion.Head => new UIBox2(10, 2, 21, 10),
-        WFAugmentRegion.Torso => new UIBox2(11, 10, 20, 23),
-        WFAugmentRegion.LeftArm => new UIBox2(20, 11, 24, 18),
-        WFAugmentRegion.LeftHand => new UIBox2(20, 18, 24, 22),
-        WFAugmentRegion.RightArm => new UIBox2(7, 11, 11, 18),
-        WFAugmentRegion.RightHand => new UIBox2(7, 18, 11, 22),
-        WFAugmentRegion.LeftLeg => new UIBox2(16, 23, 21, 29),
-        WFAugmentRegion.LeftFoot => new UIBox2(16, 29, 22, 32),
-        WFAugmentRegion.RightLeg => new UIBox2(11, 23, 16, 29),
-        _ => new UIBox2(10, 29, 16, 32),
+        WFAugmentRegion.Head => ForgeBox.New(10, 2, 21, 10),
+        WFAugmentRegion.Torso => ForgeBox.New(11, 10, 20, 23),
+        WFAugmentRegion.LeftArm => ForgeBox.New(20, 11, 24, 18),
+        WFAugmentRegion.LeftHand => ForgeBox.New(20, 18, 24, 22),
+        WFAugmentRegion.RightArm => ForgeBox.New(7, 11, 11, 18),
+        WFAugmentRegion.RightHand => ForgeBox.New(7, 18, 11, 22),
+        WFAugmentRegion.LeftLeg => ForgeBox.New(16, 23, 21, 29),
+        WFAugmentRegion.LeftFoot => ForgeBox.New(16, 29, 22, 32),
+        WFAugmentRegion.RightLeg => ForgeBox.New(11, 23, 16, 29),
+        _ => ForgeBox.New(10, 29, 16, 32),
     };
 }
 
@@ -259,17 +260,17 @@ public sealed class WFAugmentDoll : Control
             if (doll.Shape(region) is not { } shape)
             {
                 var bounds = WFAugmentRegions.Bounds(region);
-                var box = new UIBox2(bounds.TopLeft * toScreen, bounds.BottomRight * toScreen);
+                var box = ForgeBox.New(bounds.TopLeft * toScreen, bounds.BottomRight * toScreen);
                 handle.DrawRect(box, fill);
                 handle.DrawRect(box, color, filled: false);
-                handle.DrawRect(new UIBox2(box.TopLeft + Vector2.One, box.BottomRight - Vector2.One), color, filled: false);
+                handle.DrawRect(ForgeBox.New(box.TopLeft + Vector2.One, box.BottomRight - Vector2.One), color, filled: false);
                 return;
             }
 
             Vector2 Screen(float x, float y) => (shape.Origin + new Vector2(x, y) * shape.Scale) * toScreen;
 
             foreach (var (x, y) in shape.Mask.Pixels)
-                handle.DrawRect(new UIBox2(Screen(x, y), Screen(x + 1, y + 1)), fill);
+                handle.DrawRect(ForgeBox.New(Screen(x, y), Screen(x + 1, y + 1)), fill);
 
             // Each edge is a line along a pixel side; widen it inward-and-outward into a bar.
             foreach (var edge in shape.Mask.Edges)
@@ -277,7 +278,7 @@ public sealed class WFAugmentDoll : Control
                 var from = Screen(edge.Left, edge.Top);
                 var to = Screen(edge.Right, edge.Bottom);
                 var half = new Vector2(border / 2);
-                handle.DrawRect(new UIBox2(Vector2.Min(from, to) - half, Vector2.Max(from, to) + half), color);
+                handle.DrawRect(ForgeBox.New(Vector2.Min(from, to) - half, Vector2.Max(from, to) + half), color);
             }
         }
     }

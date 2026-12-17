@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.CombatConsole; // Forge-Change
@@ -39,11 +40,11 @@ public sealed partial class WFRecruitingGlow : Control
         // A button lays its children out inside its padding, so cover the parent's whole box instead of this control's.
         var origin = Parent == null ? Vector2.Zero : -(Vector2) PixelPosition;
         var size = Parent?.PixelSize ?? PixelSize;
-        var box = UIBox2.FromDimensions(origin, size);
+        var box = ForgeBox.FromDimensions(origin, size);
         handle.DrawRect(box, Accent.WithAlpha(0.04f + 0.08f * pulse));
         for (var inset = 0; inset < 2; inset++)
         {
-            handle.DrawRect(new UIBox2(box.Left + inset, box.Top + inset, box.Right - inset, box.Bottom - inset),
+            handle.DrawRect(ForgeBox.New(box.Left + inset, box.Top + inset, box.Right - inset, box.Bottom - inset),
                 Accent.WithAlpha(0.3f + 0.55f * pulse), false);
         }
     }

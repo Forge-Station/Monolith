@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -82,18 +83,18 @@ public sealed class WFAugmentEntry : Container
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
         var left = _icon.DesiredSize.X;
-        _icon.Arrange(UIBox2.FromDimensions(0, 0, left, finalSize.Y));
+        _icon.Arrange(ForgeBox.FromDimensions(0, 0, left, finalSize.Y));
         left += Gap;
 
         var right = finalSize.X;
         if (_amount != null)
         {
             right = Math.Max(right - _amount.DesiredSize.X, left);
-            _amount.Arrange(new UIBox2(right, 0, Math.Max(finalSize.X, right), finalSize.Y));
+            _amount.Arrange(ForgeBox.New(right, 0, Math.Max(finalSize.X, right), finalSize.Y));
             right = Math.Max(right - Gap, left);
         }
 
-        _text.Arrange(new UIBox2(left, 0, right, finalSize.Y));
+        _text.Arrange(ForgeBox.New(left, 0, right, finalSize.Y));
         return finalSize;
     }
 }

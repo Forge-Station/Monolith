@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Shared._WF.AsteroidMining;
@@ -262,7 +263,7 @@ public sealed partial class WFAsteroidScanner : Control
         var left = right ? center.X + half + gap : center.X - half - gap - width;
         left = Math.Clamp(left, 4f * scale, MathF.Max(4f * scale, PixelWidth - width - 4f * scale));
         var top = Math.Clamp(center.Y - half, 4f * scale, MathF.Max(4f * scale, PixelHeight - height - 4f * scale));
-        var box = UIBox2.FromDimensions(new Vector2(left, top), new Vector2(width, height));
+        var box = ForgeBox.FromDimensions(new Vector2(left, top), new Vector2(width, height));
         var alpha = _fade;
 
         // The leader leaves the tip of a bracket's upper corner, outside the heat ring, then runs level into the callout.
@@ -300,7 +301,7 @@ public sealed partial class WFAsteroidScanner : Control
                         skin.EdgeSoft.WithAlpha(alpha));
                     break;
                 case LineKind.Composition:
-                    WFMiningGauges.Composition(handle, UIBox2.FromDimensions(new Vector2(x, y + 4f * scale), new Vector2(inner, lineHeight - 8f * scale)),
+                    WFMiningGauges.Composition(handle, ForgeBox.FromDimensions(new Vector2(x, y + 4f * scale), new Vector2(inner, lineHeight - 8f * scale)),
                         _reading.Ores, scale, alpha);
                     break;
                 case LineKind.Divider:
@@ -317,7 +318,7 @@ public sealed partial class WFAsteroidScanner : Control
                         line.Kind == LineKind.Text ? muted : color);
                     var indent = line.Kind == LineKind.Ore ? 11f * scale : 0f;
                     if (line.Kind == LineKind.Ore)
-                        handle.DrawRect(UIBox2.FromDimensions(new Vector2(x, y + 3f * scale), new Vector2(7f * scale, 7f * scale)), color);
+                        handle.DrawRect(ForgeBox.FromDimensions(new Vector2(x, y + 3f * scale), new Vector2(7f * scale, 7f * scale)), color);
                     WFMiningGauges.TextLeft(handle, _text, line.Left, new Vector2(x + indent, y),
                         inner - indent - (figure > 0f ? figure + spacing : 0f), scale, line.Kind == LineKind.Ore ? skin.Text.WithAlpha(alpha) : muted);
                     break;

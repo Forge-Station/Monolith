@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Shared._WF.AsteroidMining;
@@ -113,9 +114,9 @@ public static class WFMiningGauges
         {
             var width = box.Width * Math.Clamp(ores[i].Fraction, 0f, 1f);
             var right = MathF.Min(box.Right, x + width);
-            handle.DrawRect(new UIBox2(x, box.Top, right, box.Bottom), ores[i].Color.WithAlpha(0.92f * alpha));
+            handle.DrawRect(ForgeBox.New(x, box.Top, right, box.Bottom), ores[i].Color.WithAlpha(0.92f * alpha));
             // A sheen along the top of each vein, so neighbouring colours stay apart.
-            handle.DrawRect(new UIBox2(x, box.Top, right, box.Top + MathF.Max(1f, box.Height * 0.25f)),
+            handle.DrawRect(ForgeBox.New(x, box.Top, right, box.Top + MathF.Max(1f, box.Height * 0.25f)),
                 Color.White.WithAlpha(0.18f * alpha));
             x = right;
             if (i < ores.Count - 1)

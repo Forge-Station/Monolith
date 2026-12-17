@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client.Viewport;
 using Content.Shared._NF.Shipyard.Prototypes;
@@ -315,7 +316,7 @@ public sealed partial class ShipPreviewControl : Control
 
         handle.DrawingHandleScreen.DrawTextureRect(
             _viewport.RenderTarget.Texture,
-            UIBox2.FromDimensions(Vector2.Zero, size));
+            ForgeBox.FromDimensions(Vector2.Zero, size));
     }
 
     protected override void ExitedTree()

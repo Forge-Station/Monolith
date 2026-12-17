@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -124,7 +125,7 @@ public sealed class WFHeadingInstrument : Control
     private void DrawDigital(DrawingHandleScreen handle)
     {
         var skin = WFInstrumentTheme.Skin;
-        WFConsoleDigital.Panel(handle, new UIBox2(Vector2.Zero, PixelSize), UIScale, skin.Glass, skin.EdgeSoft);
+        WFConsoleDigital.Panel(handle, ForgeBox.New(Vector2.Zero, PixelSize), UIScale, skin.Glass, skin.EdgeSoft);
         var radius = MathF.Max(1, MathF.Min(PixelWidth, PixelHeight) / 2f - 3 * UIScale);
         var center = new Vector2(PixelWidth / 2, PixelHeight / 2);
         WFConsoleDigital.Arc(handle, center, radius, UIScale, 0, MathF.Tau, skin.EdgeLight, ref _digitalVertices);
@@ -144,7 +145,7 @@ public sealed class WFHeadingInstrument : Control
             WFConsoleDigital.Dot(handle, tip, 3 * UIScale, skin.Accent, ref _digitalVertices);
         }
         var readout = new Vector2(MathF.Max(1, (radius - 16 * UIScale) * 2), 28 * UIScale);
-        WFInstrumentText.DrawFitted(handle, _font, _headingText, UIBox2.FromDimensions(center - readout / 2, readout), UIScale,
+        WFInstrumentText.DrawFitted(handle, _font, _headingText, ForgeBox.FromDimensions(center - readout / 2, readout), UIScale,
             heading == null ? skin.TextMuted : skin.Accent);
         handle.DrawLine(center + new Vector2(-18, 17) * UIScale, center + new Vector2(18, 17) * UIScale, skin.AccentDim);
     }

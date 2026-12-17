@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 
@@ -56,7 +57,7 @@ public sealed class ExamineChipFlow : Control
                 row = 0;
             }
 
-            child.Arrange(UIBox2.FromDimensions(new Vector2(x, y), size));
+            child.Arrange(ForgeBox.FromDimensions(new Vector2(x, y), size));
             x += size.X + Gap;
             row = MathF.Max(row, size.Y);
         }

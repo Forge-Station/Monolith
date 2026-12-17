@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -8,15 +9,17 @@ namespace Content.Client._WF.Branding;
 public sealed class WFBrandBars : Control
 {
     /// <summary>Bar colours sampled from logo.png, left to right.</summary>
+    // Forge-Change-Start: colours of the Corvax Forge nebula, violet to pink and gold
     public static readonly Color[] Colors =
     {
-        Color.FromHex("#56D4DC"),
-        Color.FromHex("#7BC86F"),
-        Color.FromHex("#E5C25B"),
-        Color.FromHex("#E0863F"),
-        Color.FromHex("#D95F4C"),
-        Color.FromHex("#C06BB4"),
+        Color.FromHex("#4B2160"),
+        Color.FromHex("#83479D"),
+        Color.FromHex("#B565C8"),
+        Color.FromHex("#E684C0"),
+        Color.FromHex("#F7BFD8"),
+        Color.FromHex("#F2C24E"),
     };
+    // Forge-Change-End
 
     /// <summary>True for a full-width rule of six equal segments, false for the upright mark.</summary>
     public bool Rule { get; init; }
@@ -41,7 +44,7 @@ public sealed class WFBrandBars : Control
             {
                 var left = MathF.Round(i * segment);
                 var right = MathF.Round((i + 1) * segment);
-                handle.DrawRect(new UIBox2(left, 0, right, size.Y), Colors[i].WithAlpha(Alpha));
+                handle.DrawRect(ForgeBox.New(left, 0, right, size.Y), Colors[i].WithAlpha(Alpha));
             }
 
             return;
@@ -53,7 +56,7 @@ public sealed class WFBrandBars : Control
         var x = MathF.Floor((size.X - (bar * Colors.Length + gap * (Colors.Length - 1))) / 2f);
         for (var i = 0; i < Colors.Length; i++)
         {
-            handle.DrawRect(new UIBox2(x, 0, x + bar, size.Y), Colors[i].WithAlpha(Alpha));
+            handle.DrawRect(ForgeBox.New(x, 0, x + bar, size.Y), Colors[i].WithAlpha(Alpha));
             x += bar + gap;
         }
     }

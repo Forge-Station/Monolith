@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.Wolfmed.Autodoc;
@@ -79,7 +80,7 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
         // Small embedded viewports get one readable status strip instead of microscopic panels.
         if (screen.Width < 960f || screen.Height < 480f)
         {
-            var compact = new UIBox2(screen.Left + screen.Width * 0.20f, screen.Top + screen.Height * 0.25f,
+            var compact = ForgeBox.New(screen.Left + screen.Width * 0.20f, screen.Top + screen.Height * 0.25f,
                 screen.Left + screen.Width * 0.68f, screen.Top + screen.Height * 0.25f + 32f);
             var text = DeathAlpha > 0.004f ? DeathTitle : PanicAlpha > 0.004f ? PanicTitle :
                 StandbyAlpha > 0.004f ? StandbyTitle : BannerAlpha > 0.004f ? Banner : Status;
@@ -142,7 +143,7 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
             Text(handle, font, area, row.Label, colour, size);
             if (row.Bar != null)
             {
-                Text(handle, font, new UIBox2(area.Left + column * WolfmedSyntheticHudLayout.BarColumn, area.Top,
+                Text(handle, font, ForgeBox.New(area.Left + column * WolfmedSyntheticHudLayout.BarColumn, area.Top,
                     area.Right, area.Bottom), row.Bar, colour, size);
             }
 
@@ -199,14 +200,14 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
         handle.DrawRect(screen, Color.FromHex("#04090c").WithAlpha(0.62f * StandbyAlpha));
 
         var centre = new Vector2(screen.Left + screen.Width / 2f, screen.Top + screen.Height / 2f);
-        Text(handle, bold, new UIBox2(screen.Left + 16f, centre.Y - line * 3f,
+        Text(handle, bold, ForgeBox.New(screen.Left + 16f, centre.Y - line * 3f,
             screen.Right - 16f, centre.Y), StandbyTitle, Phosphor.WithAlpha(StandbyAlpha * 0.85f), centred: true,
             maxScale: 3f);
 
         if (!RebootVisible)
             return;
 
-        Text(handle, font, new UIBox2(screen.Left + 16f, centre.Y + line,
+        Text(handle, font, ForgeBox.New(screen.Left + 16f, centre.Y + line,
             screen.Right - 16f, centre.Y + line * 2f), RebootText, Dim.WithAlpha(StandbyAlpha), centred: true);
     }
 
@@ -216,13 +217,13 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
 
         var x = screen.Left + screen.Width * 0.08f;
         var y = screen.Top + screen.Height * 0.16f;
-        Text(handle, font, new UIBox2(x, y, screen.Right - 16f, y + line), PanicTitle, Fail.WithAlpha(PanicAlpha));
+        Text(handle, font, ForgeBox.New(x, y, screen.Right - 16f, y + line), PanicTitle, Fail.WithAlpha(PanicAlpha));
         foreach (var row in Panic)
         {
             y += line;
             if (y + line > screen.Bottom - 16f)
                 break;
-            Text(handle, font, new UIBox2(x, y, screen.Right - 16f, y + line), row, Dim.WithAlpha(PanicAlpha * 0.85f));
+            Text(handle, font, ForgeBox.New(x, y, screen.Right - 16f, y + line), row, Dim.WithAlpha(PanicAlpha * 0.85f));
         }
     }
 
@@ -230,12 +231,12 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
     {
         var height = screen.Height * 0.16f;
         var middle = screen.Top + screen.Height / 2f;
-        var core = new UIBox2(screen.Left, middle - height / 2f, screen.Right, middle + height / 2f);
+        var core = ForgeBox.New(screen.Left, middle - height / 2f, screen.Right, middle + height / 2f);
         handle.DrawRect(core, Color.Black.WithAlpha(0.72f * DeathAlpha));
 
-        Text(handle, bold, new UIBox2(core.Left + 16f, core.Top + 6f, core.Right - 16f, middle),
+        Text(handle, bold, ForgeBox.New(core.Left + 16f, core.Top + 6f, core.Right - 16f, middle),
             DeathTitle, Phosphor.WithAlpha(DeathAlpha), centred: true, maxScale: 4f);
-        Text(handle, font, new UIBox2(core.Left + 16f, middle, core.Right - 16f, core.Bottom - 6f),
+        Text(handle, font, ForgeBox.New(core.Left + 16f, middle, core.Right - 16f, core.Bottom - 6f),
             DeathSub, Dim.WithAlpha(DeathAlpha * 0.9f), centred: true);
     }
 
@@ -244,7 +245,7 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
     {
         handle.DrawRect(box, Color.FromHex("#160706").WithAlpha(0.28f * alpha));
         for (var y = box.Top + 2f; y < box.Bottom; y += 3f)
-            handle.DrawRect(new UIBox2(box.Left, y, box.Right, y + 1f), Faint.WithAlpha(0.18f * alpha));
+            handle.DrawRect(ForgeBox.New(box.Left, y, box.Right, y + 1f), Faint.WithAlpha(0.18f * alpha));
 
         Frame(handle, box, Phosphor.WithAlpha(0.45f * alpha));
     }
@@ -268,7 +269,7 @@ public sealed class WolfmedSyntheticHudOverlay : Overlay
     }
 
     private UIBox2 Shift(UIBox2 box) =>
-        Jitter == 0f ? box : new UIBox2(box.Left + Jitter, box.Top, box.Right + Jitter, box.Bottom);
+        Jitter == 0f ? box : ForgeBox.New(box.Left + Jitter, box.Top, box.Right + Jitter, box.Bottom);
 
     private static UIBox2 Column(UIBox2 row, float start, float end) => new(
         row.Left + row.Width * start, row.Top, row.Left + row.Width * end - 4f, row.Bottom);

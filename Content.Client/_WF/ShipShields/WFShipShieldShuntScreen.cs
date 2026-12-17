@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Shared._WF.ShipShields;
@@ -480,10 +481,10 @@ public sealed partial class WFShipShieldShuntScreen : BoxContainer
                     continue;
                 if (child == last)
                 {
-                    child.Arrange(UIBox2.FromDimensions(new Vector2(column + Gap, 0f), new Vector2(column, child.DesiredSize.Y)));
+                    child.Arrange(ForgeBox.FromDimensions(new Vector2(column + Gap, 0f), new Vector2(column, child.DesiredSize.Y)));
                     continue;
                 }
-                child.Arrange(UIBox2.FromDimensions(new Vector2(0f, y), new Vector2(column, child.DesiredSize.Y)));
+                child.Arrange(ForgeBox.FromDimensions(new Vector2(0f, y), new Vector2(column, child.DesiredSize.Y)));
                 y += child.DesiredSize.Y + separation;
             }
             return finalSize;
@@ -508,11 +509,11 @@ public sealed partial class WFShipShieldShuntScreen : BoxContainer
                 if (child == last)
                 {
                     var top = MathF.Max(0f, (finalSize.Y - right) / 2f);
-                    child.Arrange(UIBox2.FromDimensions(new Vector2(MathF.Max(0f, finalSize.X - _flankWidth), top),
+                    child.Arrange(ForgeBox.FromDimensions(new Vector2(MathF.Max(0f, finalSize.X - _flankWidth), top),
                         new Vector2(_flankWidth, child.DesiredSize.Y)));
                     continue;
                 }
-                child.Arrange(UIBox2.FromDimensions(new Vector2(0f, y), new Vector2(_flankWidth, child.DesiredSize.Y)));
+                child.Arrange(ForgeBox.FromDimensions(new Vector2(0f, y), new Vector2(_flankWidth, child.DesiredSize.Y)));
                 y += child.DesiredSize.Y + separation;
             }
             return finalSize;
@@ -608,14 +609,14 @@ public sealed partial class WFShipShieldShuntScreen : BoxContainer
             {
                 var side = SideWidth(finalSize.X);
                 _flank.FlankWidth = side;
-                _settings.Arrange(UIBox2.FromDimensions(Vector2.Zero, finalSize));
-                _preview.Arrange(UIBox2.FromDimensions(new Vector2(side + Gap, 0f), new Vector2(MiddleWidth(finalSize.X, side), finalSize.Y)));
+                _settings.Arrange(ForgeBox.FromDimensions(Vector2.Zero, finalSize));
+                _preview.Arrange(ForgeBox.FromDimensions(new Vector2(side + Gap, 0f), new Vector2(MiddleWidth(finalSize.X, side), finalSize.Y)));
                 return finalSize;
             }
             var right = SettingsWidth(finalSize.X);
             var left = MathF.Max(0f, finalSize.X - right - Gap);
-            _preview.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(left, finalSize.Y)));
-            _settings.Arrange(UIBox2.FromDimensions(new Vector2(left + Gap, 0f), new Vector2(right, finalSize.Y)));
+            _preview.Arrange(ForgeBox.FromDimensions(Vector2.Zero, new Vector2(left, finalSize.Y)));
+            _settings.Arrange(ForgeBox.FromDimensions(new Vector2(left + Gap, 0f), new Vector2(right, finalSize.Y)));
             return finalSize;
         }
     }

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -105,7 +106,7 @@ public sealed class WFGlassReadout : PanelContainer
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
-        WFInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, PixelSize), UIScale);
+        WFInstrumentGlass.Window(handle, ForgeBox.New(Vector2.Zero, PixelSize), UIScale);
     }
 }
 
@@ -117,7 +118,7 @@ public sealed class WFGlassMeterLens : Control
 
     protected override void Draw(DrawingHandleScreen handle)
     {
-        WFInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, PixelSize), UIScale);
+        WFInstrumentGlass.Window(handle, ForgeBox.New(Vector2.Zero, PixelSize), UIScale);
         for (var i = 1; i < 20; i++)
         {
             var x = PixelWidth * i / 20f;

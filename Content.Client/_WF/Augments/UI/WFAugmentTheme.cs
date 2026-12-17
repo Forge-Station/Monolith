@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Stylesheets;
 using Content.Client.Resources;
@@ -181,6 +182,6 @@ public sealed class WFAugmentRule : Control
     {
         base.Draw(handle);
         var y = MathF.Floor(PixelSize.Y / 2f);
-        handle.DrawRect(new UIBox2(0, y, PixelSize.X, y + 1), _color);
+        handle.DrawRect(ForgeBox.New(0, y, PixelSize.X, y + 1), _color);
     }
 }

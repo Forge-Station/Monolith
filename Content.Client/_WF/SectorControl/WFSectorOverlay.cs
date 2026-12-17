@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._Forge.Leviathans;
 using Robust.Client.Graphics;
@@ -208,14 +209,14 @@ public sealed class WFSectorOverlay
         var swatch = lineHeight * 0.6f;
         var gap = 4f * scale;
         var top = margin;
-        var panel = UIBox2.FromDimensions(new Vector2(margin, top), new Vector2(width + swatch + gap * 3f, lineHeight * legend.Count + gap * 2f));
+        var panel = ForgeBox.FromDimensions(new Vector2(margin, top), new Vector2(width + swatch + gap * 3f, lineHeight * legend.Count + gap * 2f));
         handle.DrawRect(panel, Color.Black.WithAlpha(0.55f));
         var y = top + gap;
         foreach (var line in legend)
         {
             var x = margin + gap;
             var mid = y + lineHeight / 2f;
-            handle.DrawRect(UIBox2.FromDimensions(new Vector2(x, mid - swatch / 2f), new Vector2(swatch, swatch)), line.Color);
+            handle.DrawRect(ForgeBox.FromDimensions(new Vector2(x, mid - swatch / 2f), new Vector2(swatch, swatch)), line.Color);
             handle.DrawString(font, new Vector2(x + swatch + gap, y), line.Text, scale, line.Color);
             y += lineHeight;
         }

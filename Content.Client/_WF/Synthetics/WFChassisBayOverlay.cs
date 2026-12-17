@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Wolfmed.Autodoc;
 using Content.Client._WF.Wolfmed.Overlays;
@@ -29,7 +30,7 @@ public static class WFChassisBayLayout
         var height = WolfmedSyntheticHudLayout.LineHeight(scale) + WolfmedSyntheticHudLayout.Padding;
         var centre = screen.Left + screen.Width * 0.575f;
         var top = screen.Top + WolfmedSyntheticHudLayout.Margin;
-        return new UIBox2(centre - width / 2f, top, centre + width / 2f, top + height);
+        return ForgeBox.New(centre - width / 2f, top, centre + width / 2f, top + height);
     }
 }
 
@@ -79,17 +80,17 @@ public sealed class WFChassisBayOverlay : Overlay
 
     private static void DrawFrame(DrawingHandleScreen handle, UIBox2 screen, Color colour, float thickness)
     {
-        handle.DrawRect(new UIBox2(screen.Left, screen.Top, screen.Right, screen.Top + thickness), colour);
-        handle.DrawRect(new UIBox2(screen.Left, screen.Bottom - thickness, screen.Right, screen.Bottom), colour);
-        handle.DrawRect(new UIBox2(screen.Left, screen.Top, screen.Left + thickness, screen.Bottom), colour);
-        handle.DrawRect(new UIBox2(screen.Right - thickness, screen.Top, screen.Right, screen.Bottom), colour);
+        handle.DrawRect(ForgeBox.New(screen.Left, screen.Top, screen.Right, screen.Top + thickness), colour);
+        handle.DrawRect(ForgeBox.New(screen.Left, screen.Bottom - thickness, screen.Right, screen.Bottom), colour);
+        handle.DrawRect(ForgeBox.New(screen.Left, screen.Top, screen.Left + thickness, screen.Bottom), colour);
+        handle.DrawRect(ForgeBox.New(screen.Right - thickness, screen.Top, screen.Right, screen.Bottom), colour);
     }
 
     private static void DrawStrip(DrawingHandleScreen handle, UIBox2 box, Font font, string text, float alpha)
     {
         handle.DrawRect(box, Color.FromHex("#160e02").WithAlpha(0.55f * alpha));
-        handle.DrawRect(new UIBox2(box.Left, box.Top, box.Right, box.Top + 1f), Amber.WithAlpha(0.7f * alpha));
-        handle.DrawRect(new UIBox2(box.Left, box.Bottom - 1f, box.Right, box.Bottom), Amber.WithAlpha(0.7f * alpha));
+        handle.DrawRect(ForgeBox.New(box.Left, box.Top, box.Right, box.Top + 1f), Amber.WithAlpha(0.7f * alpha));
+        handle.DrawRect(ForgeBox.New(box.Left, box.Bottom - 1f, box.Right, box.Bottom), Amber.WithAlpha(0.7f * alpha));
 
         if (text.Length == 0)
             return;

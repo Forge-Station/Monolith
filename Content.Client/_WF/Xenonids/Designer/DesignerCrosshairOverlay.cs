@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -63,7 +64,7 @@ public sealed class DesignerCrosshairOverlay : Overlay
 
         var sight = _sprite.Frame0(crosshair);
         var sightSize = sight.Size * limitedScale * IconScale;
-        var rect = UIBox2.FromDimensions(mousePos - sightSize * 0.5f + Offset, sightSize);
+        var rect = ForgeBox.FromDimensions(mousePos - sightSize * 0.5f + Offset, sightSize);
         args.ScreenHandle.DrawTextureRect(sight, rect);
     }
 }

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Stylesheets;
 using Robust.Client.Graphics;
@@ -329,8 +330,8 @@ public sealed class WolfgateColorPopup : Popup
             var box = PixelSizeBox;
             handle.DrawTextureRect(Texture(), box);
             var x = box.Left + _owner._h * box.Width;
-            handle.DrawRect(new UIBox2(x - 2 * UIScale, box.Top, x + 2 * UIScale, box.Bottom), Color.Black, false);
-            handle.DrawRect(new UIBox2(x - 1 * UIScale, box.Top, x + 1 * UIScale, box.Bottom), Color.White, false);
+            handle.DrawRect(ForgeBox.New(x - 2 * UIScale, box.Top, x + 2 * UIScale, box.Bottom), Color.Black, false);
+            handle.DrawRect(ForgeBox.New(x - 1 * UIScale, box.Top, x + 1 * UIScale, box.Bottom), Color.White, false);
         }
 
         protected override void KeyBindDown(GUIBoundKeyEventArgs args)

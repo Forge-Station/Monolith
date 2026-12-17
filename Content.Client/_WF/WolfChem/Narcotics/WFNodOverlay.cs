@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -67,8 +68,8 @@ public sealed class WFNodOverlay : Overlay
         var solid = reach - edge;
         if (solid > 0f)
         {
-            handle.DrawRect(new UIBox2(box.Left, top, box.Right, top + solid), Color.Black);
-            handle.DrawRect(new UIBox2(box.Left, bottom - solid, box.Right, bottom), Color.Black);
+            handle.DrawRect(ForgeBox.New(box.Left, top, box.Right, top + solid), Color.Black);
+            handle.DrawRect(ForgeBox.New(box.Left, bottom - solid, box.Right, bottom), Color.Black);
         }
 
         var band = edge / EdgeBands;
@@ -80,8 +81,8 @@ public sealed class WFNodOverlay : Overlay
 
             var color = Color.Black.WithAlpha(1f - (i + 0.5f) / EdgeBands);
             var start = Math.Max(0f, from);
-            handle.DrawRect(new UIBox2(box.Left, top + start, box.Right, top + from + band), color);
-            handle.DrawRect(new UIBox2(box.Left, bottom - from - band, box.Right, bottom - start), color);
+            handle.DrawRect(ForgeBox.New(box.Left, top + start, box.Right, top + from + band), color);
+            handle.DrawRect(ForgeBox.New(box.Left, bottom - from - band, box.Right, bottom - start), color);
         }
     }
 }

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client._WF.Stylesheets;
@@ -64,7 +65,7 @@ public sealed class WFFtlDriveNotice : Control
         base.Draw(handle);
         var skin = WFInstrumentTheme.Skin;
         var danger = Tint;
-        var box = new UIBox2(Vector2.Zero, PixelSize);
+        var box = ForgeBox.New(Vector2.Zero, PixelSize);
         var bar = BarWidth * UIScale;
         if (WFInstrumentTheme.Digital)
             DrawDigital(handle, box, skin, danger, bar);
@@ -76,7 +77,7 @@ public sealed class WFFtlDriveNotice : Control
             _font = IoCManager.Resolve<IResourceCache>().GetFont(skin.MenuFonts, FontSize);
             _fontSkin = skin.Id;
         }
-        var area = new UIBox2(box.Left + bar + 10 * UIScale, box.Top + 4 * UIScale, box.Right - 8 * UIScale, box.Bottom - 4 * UIScale);
+        var area = ForgeBox.New(box.Left + bar + 10 * UIScale, box.Top + 4 * UIScale, box.Right - 8 * UIScale, box.Bottom - 4 * UIScale);
         var scale = Layout(handle, _font!, area.Width, area.Height);
         if (scale == 0)
             return;
@@ -98,9 +99,9 @@ public sealed class WFFtlDriveNotice : Control
     {
         WFConsoleMetal.Bevel(handle, box, UIScale, Color.InterpolateBetween(skin.Ink, danger, 0.2f), skin.EdgeLight, inset: true);
         var frame = 2 * UIScale;
-        handle.DrawRect(new UIBox2(box.Left + frame, box.Top + frame, box.Right - frame, box.Bottom - frame), danger, false);
+        handle.DrawRect(ForgeBox.New(box.Left + frame, box.Top + frame, box.Right - frame, box.Bottom - frame), danger, false);
         var inset = 4 * UIScale;
-        handle.DrawRect(new UIBox2(box.Left + inset, box.Top + inset, box.Left + inset + bar, box.Bottom - inset), danger);
+        handle.DrawRect(ForgeBox.New(box.Left + inset, box.Top + inset, box.Left + inset + bar, box.Bottom - inset), danger);
     }
 
     /// <summary>A clipped-corner glass panel with a lit bar down its edge.</summary>
@@ -108,7 +109,7 @@ public sealed class WFFtlDriveNotice : Control
     {
         WFConsoleDigital.Panel(handle, box, UIScale, Color.InterpolateBetween(skin.Glass, danger, 0.16f), danger, brackets: false, corner: 6);
         var inset = 4 * UIScale;
-        handle.DrawRect(new UIBox2(box.Left + inset, box.Top + inset, box.Left + inset + bar, box.Bottom - inset), danger);
+        handle.DrawRect(ForgeBox.New(box.Left + inset, box.Top + inset, box.Left + inset + bar, box.Bottom - inset), danger);
     }
 
     /// <summary>Fits the wording to the box in as few lines as the largest readable size allows, and returns that size.</summary>

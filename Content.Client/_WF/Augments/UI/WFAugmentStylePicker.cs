@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -93,7 +94,7 @@ public sealed class WFAugmentStylePicker : BoxContainer
         var margin = _theme.Popup.MinimumSize;
         var size = new Vector2(Math.Max(_scroll.DesiredSize.X + margin.X, Width), _scroll.DesiredSize.Y + margin.Y);
         Root.ModalRoot.AddChild(_popup);
-        _popup.Open(UIBox2.FromDimensions(GlobalPosition + new Vector2(0, Height + 1), size));
+        _popup.Open(ForgeBox.FromDimensions(GlobalPosition + new Vector2(0, Height + 1), size));
     }
 
     /// <summary>A style's icon and name in a row; the picker's own face cuts a name that doesn't fit.</summary>

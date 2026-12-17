@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 
@@ -35,11 +36,11 @@ public sealed class WFConsoleFrameStyleBox : StyleBox
             return;
 
         // Nested metal lips keep the active display clear of decoration and pointer input.
-        var outer = new UIBox2(box.TopLeft + new Vector2(5 * uiScale), box.BottomRight - new Vector2(5 * uiScale));
+        var outer = ForgeBox.New(box.TopLeft + new Vector2(5 * uiScale), box.BottomRight - new Vector2(5 * uiScale));
         WFConsoleMetal.Bevel(handle, outer, uiScale, skin.EdgeSoft, skin.EdgeLight);
-        var recess = new UIBox2(box.TopLeft + new Vector2(11 * uiScale), box.BottomRight - new Vector2(11 * uiScale));
+        var recess = ForgeBox.New(box.TopLeft + new Vector2(11 * uiScale), box.BottomRight - new Vector2(11 * uiScale));
         WFConsoleMetal.Bevel(handle, recess, uiScale, skin.Ink, skin.Edge, true);
-        var lip = new UIBox2(box.TopLeft + new Vector2(19 * uiScale), box.BottomRight - new Vector2(19 * uiScale));
+        var lip = ForgeBox.New(box.TopLeft + new Vector2(19 * uiScale), box.BottomRight - new Vector2(19 * uiScale));
         handle.DrawRect(lip, skin.EdgeSoft, false);
         var screw = 2.5f * uiScale;
         WFConsoleMetal.Screw(handle, outer.TopLeft + new Vector2(2 * uiScale), screw, skin.EdgeLight);

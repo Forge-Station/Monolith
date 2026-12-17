@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -27,9 +28,9 @@ public sealed class WFAugmentBackdrop : Control
 
         var step = GridStep * UIScale;
         for (var x = step; x < box.Width; x += step)
-            handle.DrawRect(new UIBox2(MathF.Floor(x), 0, MathF.Floor(x) + 1, box.Height), grid);
+            handle.DrawRect(ForgeBox.New(MathF.Floor(x), 0, MathF.Floor(x) + 1, box.Height), grid);
         for (var y = step; y < box.Height; y += step)
-            handle.DrawRect(new UIBox2(0, MathF.Floor(y), box.Width, MathF.Floor(y) + 1), grid);
+            handle.DrawRect(ForgeBox.New(0, MathF.Floor(y), box.Width, MathF.Floor(y) + 1), grid);
 
         handle.DrawRect(box, _theme.Line, filled: false);
 
@@ -47,6 +48,6 @@ public sealed class WFAugmentBackdrop : Control
 
     private void Bar(DrawingHandleScreen handle, Vector2 from, Vector2 to)
     {
-        handle.DrawRect(new UIBox2(Vector2.Min(from, to), Vector2.Max(from, to)), _theme.Accent);
+        handle.DrawRect(ForgeBox.New(Vector2.Min(from, to), Vector2.Max(from, to)), _theme.Accent);
     }
 }

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -102,25 +103,25 @@ public sealed class WFShipAccessLayout : Control
             var middle = plotWidth + Gap;
             _settings.Measure(new Vector2(column, size.Y));
             var settingsHeight = Math.Min(size.Y, _settings.DesiredSize.Y);
-            Place(_plot, UIBox2.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)));
-            Place(_settings, UIBox2.FromDimensions(new Vector2(middle, 0), new Vector2(column, settingsHeight)));
-            Place(_people, UIBox2.FromDimensions(new Vector2(middle, settingsHeight + Gap),
+            Place(_plot, ForgeBox.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)));
+            Place(_settings, ForgeBox.FromDimensions(new Vector2(middle, 0), new Vector2(column, settingsHeight)));
+            Place(_people, ForgeBox.FromDimensions(new Vector2(middle, settingsHeight + Gap),
                 new Vector2(column, Math.Max(0, size.Y - settingsHeight - Gap))));
-            Place(_doors, UIBox2.FromDimensions(new Vector2(middle + column + Gap, 0), new Vector2(column, size.Y)));
+            Place(_doors, ForgeBox.FromDimensions(new Vector2(middle + column + Gap, 0), new Vector2(column, size.Y)));
             return;
         }
         if (size.X >= 680)
         {
             var plotWidth = Math.Max(0, size.X - Gap) * 0.52f;
-            Place(_plot, UIBox2.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)));
-            Place(_details, UIBox2.FromDimensions(new Vector2(plotWidth + Gap, 0), new Vector2(Math.Max(0, size.X - plotWidth - Gap), size.Y)));
+            Place(_plot, ForgeBox.FromDimensions(Vector2.Zero, new Vector2(plotWidth, size.Y)));
+            Place(_details, ForgeBox.FromDimensions(new Vector2(plotWidth + Gap, 0), new Vector2(Math.Max(0, size.X - plotWidth - Gap), size.Y)));
             return;
         }
         // The diagram takes 60% of the page, or the room a usable plot needs when that is more; the details scroll in the rest.
         var room = Math.Max(0, size.Y - Gap);
         var plotHeight = Math.Clamp(Math.Max(room * 0.60f, Math.Min(PlotWanted, room - DetailsMin)), 0, room);
-        Place(_plot, UIBox2.FromDimensions(Vector2.Zero, new Vector2(size.X, plotHeight)));
-        Place(_details, UIBox2.FromDimensions(new Vector2(0, plotHeight + Gap), new Vector2(size.X, Math.Max(0, size.Y - plotHeight - Gap))));
+        Place(_plot, ForgeBox.FromDimensions(Vector2.Zero, new Vector2(size.X, plotHeight)));
+        Place(_details, ForgeBox.FromDimensions(new Vector2(0, plotHeight + Gap), new Vector2(size.X, Math.Max(0, size.Y - plotHeight - Gap))));
     }
 }
 

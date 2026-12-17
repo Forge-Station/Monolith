@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
@@ -12,12 +13,12 @@ public sealed partial class WFCockpitView
     private static Control BuildBrand(Action exit)
     {
         var texture = IoCManager.Resolve<IResourceCache>()
-            .GetResource<TextureResource>("/Textures/_WF/Branding/Logo/logo.png").Texture;
+            .GetResource<TextureResource>("/Textures/_Forge/Branding/Logo/logo.png").Texture; // Forge-Change: Forgespace logo
         var logo = new TextureRect
         {
             Name = "CockpitLogo",
             // The source wordmark has transparent margins intended for the full-screen splash.
-            Texture = new AtlasTexture(texture, new UIBox2(48, 67, 754, 199)),
+            Texture = new AtlasTexture(texture, ForgeBox.New(48, 67, 754, 199)),
             Stretch = TextureRect.StretchMode.KeepAspectCentered,
             CanShrink = true,
             HorizontalExpand = true,

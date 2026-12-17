@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Robust.Client.Graphics;
@@ -116,11 +117,11 @@ public sealed class WFVelocityVectorInstrument : Control
         }
         else if (reading != null)
             WFConsoleDigital.Dot(handle, origin, 2 * UIScale, tint, ref _vertices);
-        var readout = UIBox2.FromDimensions(center + new Vector2(-face * 0.725f, face * 0.21f),
+        var readout = ForgeBox.FromDimensions(center + new Vector2(-face * 0.725f, face * 0.21f),
             new Vector2(face * 1.45f, MathF.Min(18 * UIScale, face * 0.32f)));
         handle.DrawRect(readout, skin.Ink);
         WFInstrumentText.DrawFitted(handle, _digits, _speedText,
-            new UIBox2(readout.TopLeft + new Vector2(UIScale), Vector2.Max(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale))), UIScale, tint);
+            ForgeBox.New(readout.TopLeft + new Vector2(UIScale), Vector2.Max(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale))), UIScale, tint);
         if (!digital)
             WFInstrumentGlass.Round(handle, center, face + 2 * UIScale, UIScale);
         var captionScale = WFInstrumentText.FitScale(handle, _labels, _caption, UIScale, PixelWidth - 16 * UIScale, 18 * UIScale);

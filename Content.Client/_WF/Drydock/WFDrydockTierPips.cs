@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client.Resources;
@@ -61,7 +62,7 @@ public sealed class WFDrydockTierPips : Control
         var width = (PixelWidth - gap * (count - 1)) / count;
         for (var i = 0; i < count; i++)
         {
-            var box = UIBox2.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
+            var box = ForgeBox.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
             var lit = Lit && i < Tier;
             var color = i == count - 1 ? skin.Good : skin.Accent;
             var inner = WFConsoleAnnunciator.Face(handle, box, UIScale, color, lit);

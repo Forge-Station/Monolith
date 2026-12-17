@@ -4,7 +4,10 @@
   name: 'ASF Lantern Post'
   minimumDistance: 5500
   maximumDistance: 7000
-  spawnGroup: Required
+  # Forge-Change-Start: ASF is disabled until the faction is reworked. Restore "spawnGroup: Required" to bring it back.
+  spawnGroup: ForgeDisabled
+  spawnChance: -1
+  # Forge-Change-End
   gridPath: /Maps/_WF/Asf/lantern.yml
   addComponents:
   - type: IFF

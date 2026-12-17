@@ -27,7 +27,7 @@ forge-plate-popup-repaired = Вы залатали { $plate } до { $percent }%
 forge-plate-verb-remove = Вынуть плиту: { $zone }
 forge-plate-verb-remove-message = Займёт несколько секунд; попадание по вам прервёт действие.
 
-forge-plate-carrier-examine = [color=cyan]{ CAPITALIZE($class) }[/color] скафандр: снимает [color=cyan]{ $percent }%[/color] попадания до плиты. Без плиты попадание проходит в тело целиком.
+forge-plate-carrier-examine = [color=cyan]{ CAPITALIZE($class) }[/color] скафандр: снимает [color=cyan]{ $percent }%[/color] попадания до плиты. Без плиты снимает столько же, просто дальше идёт тело.
 forge-plate-carrier-examine-slot = - { CAPITALIZE($zone) }: { $plate }, [color={ $color }]{ $percent }%[/color]
 forge-plate-carrier-examine-empty = - { CAPITALIZE($zone) }: [color=red]нет плиты[/color]
 forge-plate-carrier-examine-emp = [color=yellow]Электроника отключена после ЭМИ: щит, сервоприводы и специализации не работают.[/color]

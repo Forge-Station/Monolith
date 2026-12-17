@@ -31,9 +31,9 @@ public sealed class ForgePlateRepairTest : GameTest
         await Server.WaitAssertion(() =>
         {
             user = entities.SpawnEntity("MobHuman", map.GridCoords);
-            plateUid = entities.SpawnEntity("ForgeArmorPlateSteelChestNormalT1", map.GridCoords); // 150, 30 a sheet
+            plateUid = entities.SpawnEntity("ForgeArmorPlateSteelChestNormalT1", map.GridCoords); // 225, 45 a sheet
             plate = entities.GetComponent<ForgeArmorPlateComponent>(plateUid);
-            plate.Durability = 100f;
+            plate.Durability = plate.MaxDurability - 50f;
             plate.Contamination = 5f;
 
             sheets = entities.SpawnEntity("SheetSteel", map.GridCoords);
@@ -48,7 +48,7 @@ public sealed class ForgePlateRepairTest : GameTest
             Assert.Multiple(() =>
             {
                 Assert.That(plate.Patched, Is.EqualTo(50f).Within(0.01f), "the sheets were not fitted.");
-                Assert.That(plate.Durability, Is.EqualTo(100f).Within(0.01f), "sheets alone must not repair the plate.");
+                Assert.That(plate.Durability, Is.EqualTo(plate.MaxDurability - 50f).Within(0.01f), "sheets alone must not repair the plate.");
             });
 
             Assert.That(hands.TryDrop(user, sheets), Is.True);

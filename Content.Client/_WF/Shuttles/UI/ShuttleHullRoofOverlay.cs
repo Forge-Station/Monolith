@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Client.Explosion;
 using Content.Client.Shuttles;
 using Content.Client.Viewport;
+using Content.Shared.Doors.Components; // Forge-Change: outer doors over the roof
+using Content.Shared.Tag; // Forge-Change: outer walls over the roof
 using Content.Shared._Mono.ShipGuns;
 using Content.Shared._WF.Shuttles;
 using Content.Shared.Atmos;
@@ -32,6 +34,18 @@ namespace Content.Client._WF.Shuttles.UI;
 /// </summary>
 public sealed partial class ShuttleHullRoofOverlay : Overlay
 {
+    /// Forge-Change-Start: Wolfgate's plating for the roof, and the outer shell drawn over it.
+    private const string RoofPlatingPath = "/Textures/_WF/Resprites/Wizden/Tiles/plating.png";
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window";
+    private static readonly Vector2i[] Around =
+    {
+        new(-1, -1), new(0, -1), new(1, -1), new(-1, 0), new(1, 0), new(-1, 1), new(0, 1), new(1, 1),
+    };
+
+    private readonly List<Entity<SpriteComponent, TransformComponent>> _shell = new();
+    /// Forge-Change-End
+
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -182,6 +196,7 @@ public sealed partial class ShuttleHullRoofOverlay : Overlay
         if (_drawn.Count == 0)
             return;
 
+        DrawShell(args); // Forge-Change
         DrawHardware(args);
         DrawFire(args);
         DrawExplosions(args);
@@ -206,6 +221,49 @@ public sealed partial class ShuttleHullRoofOverlay : Overlay
             handle.DrawPrimitives(topology, texture, new ReadOnlySpan<DrawVertexUV2DColor>(vertices, start, length));
         }
     }
+
+    /// Forge-Change-Start
+    /// <summary>
+    /// Walls, windows and doors on the hull's rim. Only tiles that already border open space, so nothing inside shows.
+    /// </summary>
+    private void DrawShell(in OverlayDrawArgs args)
+    {
+        var handle = args.WorldHandle;
+        var eyeRotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
+        var bounds = args.WorldAABB.Enlarged(HardwareMargin);
+        var tags = _entManager.System<TagSystem>();
+        _shell.Clear();
+
+        foreach (var gridUid in _drawn)
+        {
+            if (!_entManager.TryGetComponent<MapGridComponent>(gridUid, out var grid))
+                continue;
+
+            foreach (var tile in _roofs[gridUid].Rim)
+            {
+                var anchored = _map.GetAnchoredEntitiesEnumerator(gridUid, grid, tile);
+
+                while (anchored.MoveNext(out var uid))
+                {
+                    if (!_entManager.TryGetComponent<SpriteComponent>(uid.Value, out var sprite) || !sprite.Visible)
+                        continue;
+
+                    if (!_entManager.HasComponent<DoorComponent>(uid.Value) && !tags.HasAnyTag(uid.Value, WallTag, WindowTag))
+                        continue;
+
+                    _shell.Add((uid.Value, sprite, _entManager.GetComponent<TransformComponent>(uid.Value)));
+                }
+            }
+        }
+
+        _shell.Sort(static (a, b) => a.Comp1.DrawDepth.CompareTo(b.Comp1.DrawDepth));
+
+        foreach (var (uid, sprite, xform) in _shell)
+        {
+            DrawSprite(handle, (uid, sprite), xform, eyeRotation, bounds);
+        }
+    }
+    /// Forge-Change-End
 
     /// <summary>
     /// Puts back what belongs on the outside of a hull. The roof has no holes for it, since a hole
@@ -455,12 +513,11 @@ public sealed partial class ShuttleHullRoofOverlay : Overlay
         _plateVariants = 1;
 
         if (_proto.Resolve(PlatingTile, out var plating) &&
-            plating.Sprite is { } path &&
-            _resCache.TryGetResource<TextureResource>(path, out var texture))
+            _resCache.TryGetResource<TextureResource>(RoofPlatingPath, out var texture)) // Forge-Change
         {
             bare = Color.White;
             _plate = texture.Texture;
-            _plateVariants = Math.Max(1, (int) plating.Variants);
+            _plateVariants = 1; // Forge-Change: the roof texture is a single tile
         }
 
         _tiles = new TileRoof[_tileDefs.Count];
@@ -523,8 +580,15 @@ public sealed partial class ShuttleHullRoofOverlay : Overlay
         var outlineCount = 0;
         var outlineColor = Color.FromSrgb(OutlineColor);
 
+        roof.Rim.Clear(); // Forge-Change
+
         foreach (var (indices, id) in _roofed)
         {
+            // Forge-Change-Start: tiles with open space beside them, or cut corners, carry the outer shell.
+            if (_tiles[id].Shape.Count != 4 || Array.Exists(Around, side => !_roofed.ContainsKey(indices + side)))
+                roof.Rim.Add(indices);
+            // Forge-Change-End
+
             var origin = new Vector2(indices.X, indices.Y) * tileSize;
             var shape = _tiles[id].Shape;
             var color = _tiles[id].Color;
@@ -687,6 +751,7 @@ public sealed partial class ShuttleHullRoofOverlay : Overlay
         internal DrawVertexUV2DColor[] Outline = Array.Empty<DrawVertexUV2DColor>();
         internal bool Built;
         internal GameTick Tick;
+        internal readonly List<Vector2i> Rim = new(); // Forge-Change
 
         /// <summary>How many plating vertices there are, three to a triangle.</summary>
         public int Count { get; internal set; }

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "license": "All rights reserved",
+  "copyright": "base and normal-unshaded: Sprited by: hinzomnia (Discord) for Corvax Forge (Forge-Station). All rights reserved: use without permission of the authors is prohibited. Exception: broken, panel, eject-unshaded and deny-unshaded are taken from Shiptest and stay under CC-BY-SA-3.0.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "normal-unshaded"
+    },
+    {
+      "name": "eject-unshaded",
+      "delays": [
+        [
+          0.3,
+          0.3,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "deny-unshaded",
+      "delays": [
+        [
+          0.1,
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "broken"
+    },
+    {
+      "name": "panel"
+    }
+  ]
+}

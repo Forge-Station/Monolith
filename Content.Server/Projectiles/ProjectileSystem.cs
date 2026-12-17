@@ -62,6 +62,11 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         if (modifiedDamage == null)
         {
+            /// Forge-Change-Start: a ricocheted, reflected or dodged round is still in flight
+            if (LastHitDeflected)
+                return null;
+            /// Forge-Change-End
+
             // mono start
             if (!component.NoDamageDelete)
                 return null;

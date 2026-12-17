@@ -71,6 +71,14 @@ public sealed class WFArmorDeflectTest
             entities.EventBus.RaiseLocalEvent(human, ref heavyEv);
             Assert.That(heavyEv.Cancelled, Is.False, "A full-power rifle round gets through.");
 
+            // Forge-Change-Start: the ricochet stays live, so it can still damage whoever it hits next
+            var live = entities.SpawnEntity("Bullet9x19mmFMJ", new MapCoordinates(2, 0, mapId));
+            var liveComp = entities.GetComponent<ProjectileComponent>(live);
+            entities.System<Content.Server.Projectiles.ProjectileSystem>().ProjectileCollide(
+                (live, liveComp, entities.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(live)), human);
+            Assert.That(liveComp.ProjectileSpent, Is.False, "A ricochet must not be spent.");
+            // Forge-Change-End
+
             Assert.That(entities.GetComponent<DamageableComponent>(human).TotalDamage.Float(), Is.Zero);
 
             Assert.That(inventory.TryUnequip(human, "outerClothing", silent: true, force: true), Is.True);

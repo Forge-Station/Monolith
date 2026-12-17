@@ -119,7 +119,34 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         return false;
     }
 
-    private void OnStartCollide(EntityUid uid, ProjectileComponent component, ref StartCollideEvent args)
+    /// Forge-Change-Start
+    /// <summary>
+    /// Whether the last <see cref="ProjectileCollide(Entity{ProjectileComponent, PhysicsComponent}, EntityUid, MapCoordinates?, bool)"/>
+    /// was refused by a <see cref="ProjectileReflectAttemptEvent"/>, so the round must not be treated as spent.
+    /// </summary>
+    protected bool LastHitDeflected { get; private set; }
+
+    /// <summary>
+    /// A raycast round travels at a placeholder speed while it connects and has its old velocity restored a tick
+    /// later, which would undo a ricochet. Give it its real speed back along the new direction instead.
+    /// </summary>
+    private void EndRaycast(Entity<ProjectileComponent, PhysicsComponent> projectile)
+    {
+        var (uid, component, body) = projectile;
+        if (component.RaycastResetVelocity is not { } original)
+            return;
+
+        component.RaycastResetVelocity = null;
+        var current = _physics.GetMapLinearVelocity(uid, body);
+        if (current.LengthSquared() <= 0f)
+            return;
+
+        var target = Vector2.Normalize(current) * original.Length();
+        _physics.SetLinearVelocity(uid, body.LinearVelocity + (target - current), body: body);
+    }
+    /// Forge-Change-End
+
+    private void OnStartCollide(EntityUid uid,ProjectileComponent component, ref StartCollideEvent args)
     {
         // This is so entities that shouldn't get a collision are ignored.
         if (args.OurFixtureId != ProjectileFixture || !args.OtherFixture.Hard
@@ -143,6 +170,8 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     {
         var (uid, component, ourBody) = projectile;
 
+        LastHitDeflected = false; // Forge-Change
+
         // it's here so this check is only done once before possible hit
         var attemptEv = new ProjectileReflectAttemptEvent(uid, component, false);
         RaiseLocalEvent(target, ref attemptEv);
@@ -154,6 +183,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             // WOLFGATE END
 
             SetShooter(uid, component, target);
+            /// Forge-Change-Start: a deflected round stays live, and keeps its new direction
+            LastHitDeflected = true;
+            EndRaycast((uid, component, ourBody));
+            /// Forge-Change-End
             return null;
         }
 

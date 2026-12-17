@@ -1,0 +1,18 @@
+# restored
+# Prototypes/_Mono/currency.yml currency MMCIndustrialCredit
+- type: currency
+  id: MMCIndustrialCredit
+  displayName: store-currency-display-mmc
+  cash:
+    1: MMCIndustrialCredit1
+  canWithdraw: true
+
+# systems
+# Astraeus Reward Grants (ARG): paid by the Lantern Post bounty console, spent at the ASF grant kiosk.
+
+- type: currency
+  id: WFAsfRewardGrant
+  displayName: wf-asf-grant-currency
+  cash:
+    1: WFAsfRewardGrant1
+  canWithdraw: true

@@ -1,0 +1,21 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: WFComputerMobileDrydockCircuitboard
+  name: mobile drydock console board
+  components:
+  - type: ComputerBoard
+    prototype: WFComputerMobileDrydock
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: WFMobileDrydockCraneMachineCircuitboard
+  name: mobile drydock crane machine board
+  components:
+  - type: MachineBoard
+    prototype: WFMobileDrydockCrane
+    requirements:
+      Manipulator: 2
+      MatterBin: 2
+      Capacitor: 1
+    stackRequirements:
+      Steel: 10
+      Cable: 5

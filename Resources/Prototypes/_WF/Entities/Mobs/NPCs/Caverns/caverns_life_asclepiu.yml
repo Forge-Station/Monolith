@@ -1,0 +1,40 @@
+# ---- Wildlife ----
+# Reskins of the surface animals, blind and pale from the dark. Their recoloured sprites are made by
+# Tools/_WF/Caverns/gen_life_karst_cinder_sandstone.py.
+
+- type: entity
+  parent: MobBat
+  id: WFMobCavePaleBat
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: bat
+      sprite: _WF/Caverns/Life/asclepiu/pale_bat.rsi
+- type: entity
+  parent: MobFrog
+  id: WFMobCaveFrog
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: frog
+      sprite: _WF/Caverns/Life/asclepiu/cave_frog.rsi
+- type: entity
+  parent: MobCrab
+  id: WFMobCaveCrab
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: crab
+      sprite: _WF/Caverns/Life/asclepiu/cave_crab.rsi
+- type: entity
+  parent: MobGiantSpider
+  id: WFMobCaveSpider
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: tarantula
+      sprite: _WF/Caverns/Life/asclepiu/cave_spider.rsi

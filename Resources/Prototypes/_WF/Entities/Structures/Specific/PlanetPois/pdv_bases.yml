@@ -1,0 +1,16 @@
+- type: entity
+  parent: MarkerBase
+  id: SpawnMobPDV
+  name: PDV spawner
+  suffix: AI, Hostile, PDV
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+  - type: RandomSpawner
+    prototypes:
+    - MobPDVBaseA
+    - MobPDVBaseB
+    - MobPDVBaseC
+    - MobPDVBaseD

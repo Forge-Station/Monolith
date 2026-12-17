@@ -1,0 +1,60 @@
+# The Bench PDA app, installed on judges' PDAs at spawn: write tickets, read the ledger, post ordinances.
+- type: entity
+  parent: NFBasePDACartridge
+  id: WFBenchCartridge
+  name: bench cartridge
+  description: A PDA program holding the Common Writ, for writing tickets against it.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-sec
+  - type: Icon
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-sec
+  - type: UIFragment
+    ui: !type:BenchUi
+  - type: Cartridge
+    programName: wf-bench-program-name
+    icon:
+      sprite: Objects/Misc/books.rsi
+      state: icon_law
+    readonly: true
+  - type: WFBenchCartridge
+# The ticket a judge hands over: the charges, the fine and what was taken.
+- type: entity
+  parent: Paper
+  id: WFBenchTicket
+  name: bench ticket
+  description: A stamped ticket from the Bench of Caelestinus.
+# The Common Writ as a book; opens its page in the lore book. Judges spawn with one.
+- type: entity
+  id: WFBookCommonWrit
+  parent: BaseGuidebook
+  name: the Common Writ
+  description: The sector's law, bound in green by the Bench of Caelestinus.
+  components:
+  - type: Sprite
+    layers:
+    - state: paper
+    - state: cover_strong
+      color: "#1f4a3a"
+    - state: decor_wingette
+      color: "#d4c38a"
+    - state: icon_law
+      color: "#d4c38a"
+  - type: GuideHelp
+    openOnActivation: true
+    guides:
+    - WFCommonWrit
+  - type: Tag
+    tags:
+    - Book
+# The Bench's ARACHNE: the hacking harpoon, issued to judges' ships, drawing a fresh dart two minutes after each shot.
+- type: entity
+  id: WFBenchHarpoonGun
+  parent: WFHackHarpoonGunRaider
+  name: WRIT disabler harpoon
+  suffix: Small, Bench
+  description: The Bench's issue of the ARACHNE. Its dart cuts the target's FTL and locks it down on a 250 m cable, and your own guns hold fire until the cable is gone. A fresh dart is drawn two minutes after each shot.
+  components:
+  - type: WFBenchHarpoon

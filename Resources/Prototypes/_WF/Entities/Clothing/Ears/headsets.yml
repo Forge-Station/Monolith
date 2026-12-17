@@ -71,3 +71,16 @@
       key_slots:
       - EncryptionKeyCommon
       - WFAsfEncryptionKey
+
+- type: entity
+  parent: ClothingHeadset
+  id: ClothingHeadsetTsfCivilian
+  name: TSF radio
+  components:
+  - type: Clothing
+    sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd

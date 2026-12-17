@@ -1,0 +1,64 @@
+- type: biomeTemplate
+  id: WFBiomeFervidus
+  layers:
+  # A guaranteed floor below the borrowed template prevents incidental noise gaps.
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: FloorBasalt
+  - !type:BiomeMetaLayer
+    threshold: -1
+    template: WFOpenBasalt
+  # Wild slime patches (_WF/WildSlimes): a few sparse zones, each with a patch or two. The Cinder Vaults' slime layer
+  # shares both noises.
+  - !type:BiomeMetaLayer
+    template: WFFervidusSlimeZone
+    threshold: 0.68
+    noise: { seed: 232, noiseType: OpenSimplex2, frequency: 0.005 }
+- type: biomeTemplate
+  id: WFBiomeMerak
+  layers:
+  # A guaranteed floor below the borrowed template prevents incidental noise gaps.
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: WFFloorMerakDuneSand
+  - !type:BiomeMetaLayer
+    threshold: -1
+    template: WFMerakDesert
+  # Wild slime patches (_WF/WildSlimes) round the oases, over the desert: the oasis noise below the oasis. The Sandstone
+  # Galleries' grotto layer shares both noises.
+  - !type:BiomeMetaLayer
+    template: WFMerakSlimeZone
+    threshold: 0.7
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }
+- type: biomeTemplate
+  id: WFBiomeAerumna
+  layers:
+  # A guaranteed floor below the borrowed template prevents incidental noise gaps.
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: FloorChromite
+  - !type:BiomeMetaLayer
+    threshold: -1
+    template: WFShadowClearings
+  # Wild slime patches (_WF/WildSlimes) in the fungal forest: the forest's own noise from WFShadowClearings, a little
+  # inside its edge. The Umbral Deeps' slime layer shares both noises.
+  - !type:BiomeMetaLayer
+    template: WFAerumnaSlimeZone
+    threshold: 0.45
+    noise: { seed: 71, noiseType: OpenSimplex2, frequency: 0.009, fractalType: FBm, octaves: 2 }
+- type: biomeTemplate
+  id: WFBiomeThrascias
+  layers:
+  # A guaranteed floor below the borrowed template prevents incidental noise gaps.
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: FloorIce
+  - !type:BiomeMetaLayer
+    threshold: -1
+    template: WFThrasciasTerrain
+  # Wild slime patches (_WF/WildSlimes) beside the crystal fields, over the terrain: the plasma pools' noise below the
+  # field. The Rime Galleries' grotto layer shares both noises.
+  - !type:BiomeMetaLayer
+    template: WFThrasciasSlimeZone
+    threshold: 0.84
+    noise: { seed: 3, noiseType: OpenSimplex2, frequency: 0.004, fractalType: Ridged, octaves: 1 }

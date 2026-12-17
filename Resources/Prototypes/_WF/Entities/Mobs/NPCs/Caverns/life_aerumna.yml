@@ -1,0 +1,50 @@
+# A black bat that nests in the groves. It only flutters about.
+- type: entity
+  parent: [MobBat, WFCavernAerumnaNoBreath]
+  id: WFMobCavernDeepBat
+  components:
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: bat
+      sprite: _WF/Caverns/Life/deep_bat.rsi
+# A blind spider the colour of the chromite; it feels you coming through the rock.
+- type: entity
+  parent: [MobSpiderSpace, WFCavernAerumnaNoBreath]
+  id: WFMobCavernUmbralSpider
+  components:
+  - type: Sprite
+    color: "#7a5ab0"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      80: Critical
+      120: Dead
+# An ore crab grown from pink geode crystal; it drops what it is made of.
+- type: entity
+  parent: [MobPlasmaCrabNF, WFCavernAerumnaNoBreath]
+  id: WFMobCavernGeodeCrab
+  components:
+  - type: Sprite
+    color: "#ff8fe0"
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 4
+        Slash: 5
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 70
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardCrystalPink:
+            min: 1
+            max: 3
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

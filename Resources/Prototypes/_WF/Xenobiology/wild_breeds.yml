@@ -1,0 +1,662 @@
+# Aerumna's wild slimes: the umbral slime, near-black and half unseen, and the glowing lumen slime bred from it. They
+# need next to no air and the planet's natives (its xenonids among them) leave them be. They live in patches of
+# see-through pink crystal in the fungal forest, each over a geode chamber in the Umbral Deeps. The fungal forest's own
+# noise gates the patches and a blob noise lays them. The surface layers (from WFBiomeAerumna) and the cavern layers
+# (from WFCavernBiomeAerumna) share both noises: the cavern's seed is the surface's plus 7933, so each cavern noise seed
+# is the surface one less 7933, and lower thresholds make each chamber a little wider than its patch.
+
+# ---- Breeds ------------------------------------------------------------------------------------------------------
+
+- type: breed
+  breedName: umbral slime
+  id: WFUmbralMutation
+  producedExtract: WFUmbralSlimeExtract
+  components:
+  - type: Slime
+    breed: WFUmbralMutation
+    slimeColor: "#2a2238"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFLumenMutation
+  # Grows and splits only in Aerumna's cool air.
+  - type: WFSlimeClimate
+    minTemperature: 275
+    maxTemperature: 300
+  - type: BreathingImmunity
+  # Half unseen, always; close enough to examine.
+  - type: Stealth
+    lastVisibility: 0.35
+    minVisibility: 0.35
+    examineThreshold: 0.2
+# Bred only from umbral slimes; it breeds back to them.
+- type: breed
+  breedName: lumen slime
+  id: WFLumenMutation
+  producedExtract: WFLumenSlimeExtract
+  components:
+  - type: Slime
+    breed: WFLumenMutation
+    slimeColor: "#6fe8c8"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFUmbralMutation
+  # Grows and splits only in Aerumna's cool air.
+  - type: WFSlimeClimate
+    minTemperature: 275
+    maxTemperature: 300
+  - type: BreathingImmunity
+  - type: PointLight
+    radius: 2.5
+    energy: 1
+    color: "#6fe8c8"
+    castShadows: false
+# Wild breeds: no other breed mutates into these, so they come only from their worlds and from each other.
+
+# Carcinoma's slime. Blood heals it, the Gut's acid barely touches it, and it still hates water.
+- type: breed
+  breedName: carcinoma slime
+  id: WFCarcinomaMutation
+  producedExtract: WFCarcinomaSlimeExtract
+  components:
+  - type: Slime
+    breed: WFCarcinomaMutation
+    slimeColor: "#d0505e"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFMetastaticMutation
+  # Grows and splits only in Carcinoma's body warmth.
+  - type: WFSlimeClimate
+    minTemperature: 300
+    maxTemperature: 330
+  - type: Damageable
+    damageModifierSet: WFCarcinomaSlime
+    damageContainer: Biological
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 5
+      - !type:PopupMessage
+        type: Local
+        messages:
+        - slime-hurt-by-water-popup
+        probability: 0.25
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+  - type: WFReagentBathHeal
+    reagents:
+    - Blood
+    heal:
+      groups:
+        Brute: -1
+        Burn: -1
+# Bred only from carcinoma slimes; it breeds back to them.
+- type: breed
+  breedName: metastatic slime
+  id: WFMetastaticMutation
+  producedExtract: WFMetastaticSlimeExtract
+  components:
+  - type: Slime
+    breed: WFMetastaticMutation
+    slimeColor: "#7a0e22"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFCarcinomaMutation
+  # Grows and splits only in Carcinoma's body warmth.
+  - type: WFSlimeClimate
+    minTemperature: 300
+    maxTemperature: 330
+  - type: Damageable
+    damageModifierSet: WFCarcinomaSlime
+    damageContainer: Biological
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 5
+      - !type:PopupMessage
+        type: Local
+        messages:
+        - slime-hurt-by-water-popup
+        probability: 0.25
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+  - type: WFReagentBathHeal
+    reagents:
+    - Blood
+    heal:
+      groups:
+        Brute: -1
+        Burn: -1
+# Fervidus's wild slimes: the cinder slime and the obsidian slime bred from it. They need no air, shrug off heat and fire,
+# and steam and burn in water. They live in patches of see-through obsidian glass on the surface, each over a vault of the
+# Cinder Vaults lit red by a magma pool. A sparse zone noise picks where they may be and a blob noise lays the patches.
+# The surface layers (from WFBiomeFervidus) and the cavern layers (from WFCavernBiomeFervidus) share both noises: the
+# cavern's seed is the surface's plus 7919, so each cavern noise seed is the surface one less 7919, and lower thresholds
+# make each vault a little wider than its patch.
+
+# ---- Breeds ------------------------------------------------------------------------------------------------------
+
+- type: breed
+  breedName: cinder slime
+  id: WFCinderMutation
+  producedExtract: WFCinderSlimeExtract
+  components:
+  - type: Slime
+    breed: WFCinderMutation
+    slimeColor: "#ff7a2a"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFObsidianMutation
+  # Grows and splits only in Fervidus's heat.
+  - type: WFSlimeClimate
+    minTemperature: 340
+    maxTemperature: 480
+  - type: Damageable
+    damageModifierSet: WFCinderSlime
+    damageContainer: Biological
+  - type: BreathingImmunity
+  - type: Temperature
+    currentTemperature: 373.15
+    heatDamageThreshold: 5000
+    coldDamageThreshold: 200
+    specificHeat: 42
+    coldDamage:
+      types:
+        Cold: 1
+  - type: PointLight
+    radius: 2
+    energy: 1.2
+    color: "#ff7a2a"
+    castShadows: false
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 12
+      - !type:XenobioSmoke
+        smokePrototype: Smoke
+        duration: 3
+        spreadAmount: 3
+        sound:
+          path: /Audio/Effects/extinguish.ogg
+        probability: 0.5
+      - !type:PopupMessage
+        type: Local
+        messages:
+        - wf-cinder-slime-steam-popup
+        probability: 0.25
+# Bred only from cinder slimes; it breeds back to them.
+- type: breed
+  breedName: obsidian slime
+  id: WFObsidianMutation
+  producedExtract: WFObsidianSlimeExtract
+  components:
+  - type: Slime
+    breed: WFObsidianMutation
+    slimeColor: "#2a2030"
+    shouldHaveShader: true
+    shader: XenoMetallic
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFCinderMutation
+  # Grows and splits only in Fervidus's heat.
+  - type: WFSlimeClimate
+    minTemperature: 340
+    maxTemperature: 480
+  - type: Damageable
+    damageModifierSet: WFCinderSlime
+    damageContainer: Biological
+  - type: BreathingImmunity
+  - type: Temperature
+    currentTemperature: 373.15
+    heatDamageThreshold: 5000
+    coldDamageThreshold: 200
+    specificHeat: 42
+    coldDamage:
+      types:
+        Cold: 1
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Caustic: 12
+      - !type:XenobioSmoke
+        smokePrototype: Smoke
+        duration: 3
+        spreadAmount: 3
+        sound:
+          path: /Audio/Effects/extinguish.ogg
+        probability: 0.5
+      - !type:PopupMessage
+        type: Local
+        messages:
+        - wf-cinder-slime-steam-popup
+        probability: 0.25
+# Glassy and slow: it stores water, so water heals it and it spills some when it dies, and it digs in when hurt. It
+# shrugs off the desert's heat and grows and splits only in hot air.
+- type: breed
+  breedName: sandglass slime
+  id: WFSandglassMutation
+  producedExtract: WFSandglassSlimeExtract
+  components:
+  - type: Slime
+    breed: WFSandglassMutation
+    slimeColor: "#d6b07a"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFAmberMutation
+  - type: WFSlimeClimate
+    minTemperature: 305
+    maxTemperature: 340
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.2
+    baseSprintSpeed: 2.4
+  - type: Temperature
+    heatDamageThreshold: 360
+    coldDamageThreshold: 260
+    currentTemperature: 318.15
+    specificHeat: 42
+    coldDamage:
+      types:
+        Cold: 1
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+  - type: WFReagentBathHeal
+    reagents:
+    - Water
+    heal:
+      groups:
+        Brute: -1
+  - type: WFSpillOnDeath
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 15
+  - type: WFDigIn
+# Bred only from sandglass slimes, gold with a fossil speck; it breeds back to them.
+- type: breed
+  breedName: amber slime
+  id: WFAmberMutation
+  producedExtract: WFAmberSlimeExtract
+  components:
+  - type: Slime
+    breed: WFAmberMutation
+    slimeColor: "#e8a530"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFSandglassMutation
+  - type: WFSlimeClimate
+    minTemperature: 305
+    maxTemperature: 340
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.2
+    baseSprintSpeed: 2.4
+  - type: Temperature
+    heatDamageThreshold: 360
+    coldDamageThreshold: 260
+    currentTemperature: 318.15
+    specificHeat: 42
+    coldDamage:
+      types:
+        Cold: 1
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -2
+  - type: WFReagentBathHeal
+    reagents:
+    - Water
+    heal:
+      groups:
+        Brute: -1
+  - type: WFSpillOnDeath
+    solution:
+      reagents:
+      - ReagentId: Water
+        Quantity: 15
+  - type: WFDigIn
+# Breathes nothing and keeps its body at the world's cold, which can't hurt it; warm air does. Bathing in liquid plasma
+# heals it. It grows and splits only in deep cold, so it needs a cold pen.
+- type: breed
+  breedName: rime slime
+  id: WFRimeMutation
+  producedExtract: WFRimeSlimeExtract
+  components:
+  - type: Slime
+    breed: WFRimeMutation
+    slimeColor: "#cfe4ff"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFAuroraMutation
+  - type: WFSlimeClimate
+    minTemperature: 150
+    maxTemperature: 240
+  - type: BreathingImmunity
+  - type: Damageable
+    damageModifierSet: WFRimeSlime
+    damageContainer: Biological
+  - type: Temperature
+    heatDamageThreshold: 260
+    coldDamageThreshold: 0
+    currentTemperature: 190
+    specificHeat: 42
+    coldDamage: {}
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: ThermalRegulator
+    metabolismHeat: 200
+    radiatedHeat: 100
+    implicitHeatRegulation: 250
+    sweatHeatRegulation: 50
+    shiveringHeatRegulation: 500
+    normalBodyTemperature: 190
+    thermalRegulationTemperatureThreshold: 2
+  - type: WFReagentBathHeal
+    reagents:
+    - Plasma
+    heal:
+      groups:
+        Brute: -1
+        Burn: -1
+# Bred only from rime slimes, shimmering like an aurora; it breeds back to them.
+- type: breed
+  breedName: aurora slime
+  id: WFAuroraMutation
+  producedExtract: WFAuroraSlimeExtract
+  components:
+  - type: Slime
+    breed: WFAuroraMutation
+    slimeColor: "#7fffd4"
+    shouldHaveShader: true
+    shader: XenoBluespace
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFRimeMutation
+  - type: WFSlimeClimate
+    minTemperature: 150
+    maxTemperature: 240
+  - type: BreathingImmunity
+  - type: Damageable
+    damageModifierSet: WFRimeSlime
+    damageContainer: Biological
+  - type: Temperature
+    heatDamageThreshold: 260
+    coldDamageThreshold: 0
+    currentTemperature: 190
+    specificHeat: 42
+    coldDamage: {}
+    heatDamage:
+      types:
+        Heat: 1.5
+  - type: ThermalRegulator
+    metabolismHeat: 200
+    radiatedHeat: 100
+    implicitHeatRegulation: 250
+    sweatHeatRegulation: 50
+    shiveringHeatRegulation: 500
+    normalBodyTemperature: 190
+    thermalRegulationTemperatureThreshold: 2
+  - type: WFReagentBathHeal
+    reagents:
+    - Plasma
+    heal:
+      groups:
+        Brute: -1
+        Burn: -1
+# Water doesn't hurt the dew slime: it heals it, splashed on or bathed in. It grows and splits only in mild air, and
+# only while it sits in water.
+- type: breed
+  breedName: dew slime
+  id: WFDewMutation
+  producedExtract: WFDewSlimeExtract
+  components:
+  - type: Slime
+    breed: WFDewMutation
+    slimeColor: "#5cc8b0"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 4
+    mutationChance: 0.1
+    potentialMutations:
+    - WFBloomMutation
+  - type: WFSlimeClimate
+    minTemperature: 283
+    maxTemperature: 303
+    underfoot:
+    - Water
+    unsettled: wf-wild-slime-unsettled-water
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -1
+            Burn: -1
+  - type: WFReagentBathHeal
+    reagents:
+    - Water
+    heal:
+      groups:
+        Brute: -0.5
+        Burn: -0.5
+# Bred only from dew slimes, a flower on its back; it breeds back to them.
+- type: breed
+  breedName: bloom slime
+  id: WFBloomMutation
+  producedExtract: WFBloomSlimeExtract
+  components:
+  - type: Slime
+    breed: WFBloomMutation
+    slimeColor: "#ee8cc8"
+    defaultSlimeProto: WFMobSlimeTranslucentBaby
+    maxOffspring: 3
+    mutationChance: 0.3
+    potentialMutations:
+    - WFDewMutation
+  - type: WFSlimeClimate
+    minTemperature: 283
+    maxTemperature: 303
+    underfoot:
+    - Water
+    unsettled: wf-wild-slime-unsettled-water
+  - type: Reactive
+    groups:
+      Flammable:
+      - Touch
+      Extinguish:
+      - Touch
+    reactions:
+    - reagents:
+      - Water
+      - SpaceCleaner
+      methods:
+      - Touch
+      effects:
+      - !type:WashCreamPieReaction {}
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      effects:
+      - !type:HealthChange
+        damage:
+          groups:
+            Brute: -1
+            Burn: -1
+  - type: WFReagentBathHeal
+    reagents:
+    - Water
+    heal:
+      groups:
+        Brute: -0.5
+        Burn: -0.5

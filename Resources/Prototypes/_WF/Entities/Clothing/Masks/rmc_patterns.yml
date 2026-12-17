@@ -1,0 +1,77 @@
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockBlack
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/black.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/black.rsi
+
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/classic.rsi
+
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/desert.rsi
+
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/jungle.rsi
+
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/snow.rsi
+
+- type: entity
+  parent: WFRMCSmock
+  id: WFRMCLookSmockUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Mask/smock/urban.rsi

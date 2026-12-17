@@ -1,0 +1,519 @@
+- type: entity
+  parent: WFRMCPoncho
+  id: WFRMCLookPonchoJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/jungle.rsi
+
+- type: entity
+  parent: WFRMCPoncho
+  id: WFRMCLookPonchoDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/desert.rsi
+
+- type: entity
+  parent: WFRMCPoncho
+  id: WFRMCLookPonchoSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/snow.rsi
+
+- type: entity
+  parent: WFRMCPoncho
+  id: WFRMCLookPonchoUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/urban.rsi
+
+- type: entity
+  parent: WFRMCPoncho
+  id: WFRMCLookPonchoClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/poncho/classic.rsi
+
+- type: entity
+  parent: WFRMCNeckGuard
+  id: WFRMCLookNeckGuardJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/jungle.rsi
+
+- type: entity
+  parent: WFRMCNeckGuard
+  id: WFRMCLookNeckGuardDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/desert.rsi
+
+- type: entity
+  parent: WFRMCNeckGuard
+  id: WFRMCLookNeckGuardSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/snow.rsi
+
+- type: entity
+  parent: WFRMCNeckGuard
+  id: WFRMCLookNeckGuardUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/urban.rsi
+
+- type: entity
+  parent: WFRMCNeckGuard
+  id: WFRMCLookNeckGuardClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/neck_guard/classic.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchBlack
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/black.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/black.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/classic.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/desert.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/jungle.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/snow.rsi
+
+- type: entity
+  parent: WFRMCLegPouch
+  id: WFRMCLookLegPouchUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/leg_pouch/urban.rsi
+
+- type: entity
+  parent: WFRMCShoulderPads
+  id: WFRMCLookShoulderPadsJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/jungle.rsi
+
+- type: entity
+  parent: WFRMCShoulderPads
+  id: WFRMCLookShoulderPadsDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/desert.rsi
+
+- type: entity
+  parent: WFRMCShoulderPads
+  id: WFRMCLookShoulderPadsSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/snow.rsi
+
+- type: entity
+  parent: WFRMCShoulderPads
+  id: WFRMCLookShoulderPadsUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/urban.rsi
+
+- type: entity
+  parent: WFRMCShoulderPads
+  id: WFRMCLookShoulderPadsClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shoulder_pads/classic.rsi
+
+- type: entity
+  parent: WFRMCBracers
+  id: WFRMCLookBracersJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/jungle.rsi
+
+- type: entity
+  parent: WFRMCBracers
+  id: WFRMCLookBracersDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/desert.rsi
+
+- type: entity
+  parent: WFRMCBracers
+  id: WFRMCLookBracersSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/snow.rsi
+
+- type: entity
+  parent: WFRMCBracers
+  id: WFRMCLookBracersUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/urban.rsi
+
+- type: entity
+  parent: WFRMCBracers
+  id: WFRMCLookBracersClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/bracers/classic.rsi
+
+- type: entity
+  parent: WFRMCThighGuards
+  id: WFRMCLookThighGuardsJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/jungle.rsi
+
+- type: entity
+  parent: WFRMCThighGuards
+  id: WFRMCLookThighGuardsDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/desert.rsi
+
+- type: entity
+  parent: WFRMCThighGuards
+  id: WFRMCLookThighGuardsSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/snow.rsi
+
+- type: entity
+  parent: WFRMCThighGuards
+  id: WFRMCLookThighGuardsUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/urban.rsi
+
+- type: entity
+  parent: WFRMCThighGuards
+  id: WFRMCLookThighGuardsClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/thigh_guards/classic.rsi
+
+- type: entity
+  parent: WFRMCShinGuards
+  id: WFRMCLookShinGuardsJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/jungle.rsi
+
+- type: entity
+  parent: WFRMCShinGuards
+  id: WFRMCLookShinGuardsDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/desert.rsi
+
+- type: entity
+  parent: WFRMCShinGuards
+  id: WFRMCLookShinGuardsSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/snow.rsi
+
+- type: entity
+  parent: WFRMCShinGuards
+  id: WFRMCLookShinGuardsUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/urban.rsi
+
+- type: entity
+  parent: WFRMCShinGuards
+  id: WFRMCLookShinGuardsClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/shin_guards/classic.rsi
+
+- type: entity
+  parent: WFRMCGroinPlate
+  id: WFRMCLookGroinPlateJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/jungle.rsi
+
+- type: entity
+  parent: WFRMCGroinPlate
+  id: WFRMCLookGroinPlateDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/desert.rsi
+
+- type: entity
+  parent: WFRMCGroinPlate
+  id: WFRMCLookGroinPlateSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/snow.rsi
+
+- type: entity
+  parent: WFRMCGroinPlate
+  id: WFRMCLookGroinPlateClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Neck/groin_plate/classic.rsi

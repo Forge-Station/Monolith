@@ -1,0 +1,10 @@
+# The Choir's offer: using it joins the Choir.
+- type: entity
+  id: WFChoirActionAnswer
+  components:
+  - type: InstantAction
+    icon: { sprite: _WF/Remade/Interface/signal_actions.rsi, state: tracer }
+    event: !type:WFChoirAnswerEvent
+    raiseOnUser: true
+    checkCanInteract: false
+    checkConsciousness: false

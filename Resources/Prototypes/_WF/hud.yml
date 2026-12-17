@@ -1,0 +1,12 @@
+# Wolfgate HUD theme, paired with the Wolfgate (Futurist) UI skin. Listed first and used as the client default. # Forge-Change: Futurist is the default skin
+- type: hudTheme
+  id: WFTheme
+  name: ui-options-hud-theme-wolfgate
+  path: /Textures/_WF/Stylesheets/Interface/Wolfgate/
+  order: -2 # Forge-Change: was -1
+# Aphelion cassette-futurism theme, paired with the WolfgateRetro UI skin.
+- type: hudTheme
+  id: WFRetroTheme
+  name: ui-options-hud-theme-wolfgate-retro
+  path: /Textures/_WF/Stylesheets/Interface/WolfgateRetro/
+  order: -1 # Forge-Change: was -2

@@ -1,0 +1,2561 @@
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivBlueTruck
+- type: entity
+  parent: VehicleBoxVanBase
+  id: AU14VehicleCivBlueTruck
+  name: Blue truck
+  description: An old small cargo truck. Smells like pure juice. Still sturdy enough for transport.
+  suffix: Drivable, Box Van, CMU, Civilian
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/small_truck_blue.rsi
+    layers:
+    - map: [ base ]
+      state: small_truck_blue
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 10000
+## Emergency vehicles: the operator switches the lightbar
+
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivBrownCargoTruck
+- type: entity
+  parent: VehicleBoxVanBase
+  id: AU14VehicleCivBrownCargoTruck
+  name: Brown Truck with cargo
+  description: An old small cargo truck. Smells like pure juice. Still sturdy enough for transport.
+  suffix: Drivable, Box Van, CMU, Civilian
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/small_truck_brown_cargo.rsi
+    layers:
+    - map: [ base ]
+      state: small_truck_brown_cargo
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 10000
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivCivTruck1
+- type: entity
+  parent: VehicleBoxVanBase
+  id: AU14VehicleCivCivTruck1
+  name: Small Civilian Truck
+  description: An old small cargo truck. Still sturdy enough for transport.
+  suffix: Drivable, Box Van, CMU, Civilian
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/civtruck.rsi
+    layers:
+    - map: [ base ]
+      state: civtruck_1
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 10000
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivCivTruck2
+- type: entity
+  parent: VehicleBoxVanBase
+  id: AU14VehicleCivCivTruck2
+  name: Small We-Yu Civilian Truck
+  description: An old small cargo truck. Still sturdy enough for transport.
+  suffix: Drivable, Box Van, CMU, Civilian
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/civtruck.rsi
+    layers:
+    - map: [ base ]
+      state: civtruck_2
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 10000
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivCivTruck3
+- type: entity
+  parent: VehicleBoxVanBase
+  id: AU14VehicleCivCivTruck3
+  name: Small White Civilian Truck
+  description: An old small cargo truck. Still sturdy enough for transport.
+  suffix: Drivable, Box Van, CMU, Civilian
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/civtruck.rsi
+    layers:
+    - map: [ base ]
+      state: civtruck_3
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 10000
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivTruck
+- type: entity
+  parent: VehicleVanBase
+  id: AU14VehicleCivTruck
+  name: Civilian truck
+  description: An old military truck. This one seems to be working for civilians
+  suffix: Drivable, Van, CMU, Civilian
+  components:
+  - type: Damageable
+    damageModifierSet: VehicleFrameCLFVan
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/van.rsi
+    layers:
+    - map: [ base ]
+      state: truck_base
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: StaticPrice
+    price: 12000
+# Prototypes/_WF/Vehicles/CMU/civilian_vehicles.yml entity AU14VehicleCivVan
+- type: entity
+  parent: VehicleVanBase
+  id: AU14VehicleCivVan
+  name: Civilian van
+  description: An old military van. This one seems to be working for civilians
+  suffix: Drivable, Van, CMU, Civilian
+  components:
+  - type: Damageable
+    damageModifierSet: VehicleFrameCLFVan
+  - type: Sprite
+    sprite: _WF/Vehicles/CMU/hybrisa/van.rsi
+  - type: StaticPrice
+    price: 12000
+# Prototypes/_Mono/Entities/Objects/Weapons/Guns/Ammunition/Boxes/68x52mm.yml entity AmmoBox68x52mmCaselessPlasma
+- type: entity
+  parent: BaseAmmoBox68x52mmCaseless
+  id: AmmoBox68x52mmCaselessPlasma
+  name: ammunition box (6.8x52mm STANAG caseless plasma)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge68x52mmCaselessPlasma
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: plasma
+#big ammo boxes
+
+# Prototypes/_Mono/Entities/Objects/Economy/arc_furnace.yml entity ArmorPlateEconomy2
+- type: entity
+  name: heavy armor plate
+  description: A heavier, layered alloy armor plate. Heavy, but strong. Useful for things that need significant structural stability, or more commonly, the ability to take a hit.
+  parent: ArmorPlateEconomy2Broken
+  id: ArmorPlateEconomy2
+  components:
+  - type: Tag
+    tags:
+    - EconomyGood
+    - ArmorPlateEconomy2
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/bayponents.rsi
+    state: "armor2"
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1000
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ArmorPlateEconomy2Broken:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: StaticPrice
+    price: 3000
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVBurner
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVBurner
+  name: Burner Bundle
+  description: "A high caliber Burner rifle. Comes with some anti materiel and high explosive ammunition."
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponRifleBurner
+    - id: Magazine127x99mmExplosive
+    - id: Magazine127x99mm
+    - id: AmmoBox127x99mm
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVC4tBundle
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVC4tBundle
+  name: C-4 bundle
+  description: "Contains a lot of C-4 charges."
+  components:
+  - type: StorageFill
+    contents:
+    - id: C4
+      amount: 8
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledAtreides
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledAtreides
+  name: Atreides bundle
+  description: "A compact, one-handed Submachine Gun favored by hullcrashers, bundled with three 5.7x28mm magazines." #, and a Suppressor.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponSubMachineGunAtreides
+    - id: Magazine57x28mmSubMachineGunFMJ
+      amount: 3
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledGrenadeLauncher
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledGrenadeLauncher
+  name: China-Lake bundle
+  description: "An old China-Lake grenade launcher bundled with 11 rounds of various destruction capability."
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponLauncherChinaLake
+    - id: 40mmGrenadeThermobaric
+      amount: 4
+    - id: 40mmGrenadeFragmentation
+      amount: 4
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledLMG
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledLMG
+  name: L6 Saw bundle
+  description: "More dakka. A modernized L6 light machine gun, chambered in  7.62x39mm, bundled with 2 box magazines."
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponLightMachineGunL6
+    - id: Magazine762x39mmBox
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledSMG
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledSMG
+  name: C-20r bundle
+  description: "Old faithful; The classic C-20r Submachine Gun, bundled with three 9x19mm magazines." #, and a Suppressor.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponSubMachineGunC20r
+    - id: Magazine9x19mmSubMachineGunFMJ
+      amount: 3
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledShotgun
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledShotgun
+  name: Bulldog bundle
+  description: "Lean and mean: Contains a Bulldog Shotgun and four 12g buckshot drums." #, and a pair of Thermal Imaging Goggles.
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponShotgunBulldog
+    - id: Magazine12_gaugeBuckshot
+    - id: Magazine12_gaugeBuckshot
+    - id: Magazine12_gaugeBuckshot
+#     - id: ThermalImagingGoggles
+
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVFilledWSPR
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVFilledWSPR
+  name: WSPR bundle
+  description: "A bundle carrying a WSPR assault rifle, packed with 4 spare 7.62x39mm subsonic magazines and two ammo boxes."
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponRifleWSPR
+    - id: Magazine762x39mmSubsonic
+      amount: 4 # Mono 2->4
+    - id: AmmoBox762x39mmSubsonic # Mono
+      amount: 2
+# Prototypes/_Mono/Catalogs/Fills/Backpacks/duffelbag.yml entity ClothingBackpackDuffelPDVMedicalBundleFilled
+- type: entity
+  parent: ClothingBackpackDuffelSecurity
+  id: ClothingBackpackDuffelPDVMedicalBundleFilled
+  name: medical bundle
+  description: "All you need to get your comrades back in the fight."
+  components:
+  - type: StorageFill
+    contents:
+    - id: DefibrillatorSyndicate
+    - id: MedkitCombatFilled
+      amount: 2 # Frontier: 4<2
+    - id: CombatMedipen
+      amount: 4 # Mono: 4
+    - id: PunctAutoInjector
+      amount: 4 # Mono: 4
+    - id: PyraAutoInjector
+      amount: 4 # Mono: 4
+    - id: Stimpack
+      amount: 8  # Mono: 8
+# Trauma Armed Forces
+
+# Prototypes/_Mono/Entities/Objects/Specific/Crocus/tsf.yml entity CrocusBeaconBroken
+- type: entity
+  parent: BaseStructure
+  id: CrocusBeaconBroken
+  name: damaged radio uplink beacon
+  description: It'll need big repairs to bring back up. Begin repairs with 2 sheets of steel.
+  suffix: Crocus
+  components:
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/beacon.rsi
+    noRot: true
+    drawdepth: Mobs
+    layers:
+    - state: beacon
+    - state: beacon_lights
+      shader: unshaded
+    - state: beacon_lights_distress
+      shader: unshaded
+  - type: Construction
+    graph: CrocusRepairableBeacon
+    node: break
+  - type: SyndicateFOB
+  - type: StealTarget
+    stealGroup: BeaconDestroys
+  - type: ExtendDescription
+    descriptionList:
+    - description: This is a potential objective for TSF & PDV infantry in the area!
+      color: "#4f94ad"
+      requireDetailRange: false
+    - description: It's currently in maintenance mode and requires repairs to count towards the TSF objective.
+      color: "#eb4034"
+      requireDetailRange: false
+# Prototypes/_DV/Entities/Objects/Tools/gas_tank.yml entity DoubleEmergencyWaterVaporTank
+- type: entity
+  parent: DoubleEmergencyOxygenTank
+  id: DoubleEmergencyWaterVaporTank
+  name: double emergency water vapor tank
+  description: A high-grade dual-tank emergency life support container. It holds a decent amount of water vapor for its small size. It can hold 2.5 L of gas.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
+  - type: Item
+    sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
+  - type: Clothing
+    sprite: _DV/Objects/Tanks/emergency_double_water_vapor.rsi
+# Prototypes/_DV/Catalog/Fills/Items/gas_tanks.yml entity DoubleEmergencyWaterVaporTankFilled
+- type: entity
+  id: DoubleEmergencyWaterVaporTankFilled
+  parent: DoubleEmergencyWaterVaporTank
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # 15 minutes
+      volume: 2.5
+      moles:
+        - 0 # oxygen
+        - 0 # nitrogen
+        - 0 # CO2
+        - 0 # plasma
+        - 0 # tritium
+        - 1.025689525 # water vapor
+      temperature: 293.15
+  - type: Tag # Goobstation - For survival boxes
+    tags:
+    - EmergencyWaterVaporTank
+# Prototypes/_Mono/Entities/Objects/Weapons/Guns/Ammunition/Magazines/battery_cell.yml entity LargePowerCellPlasma68x52mm
+- type: entity
+  id: LargePowerCellPlasma68x52mm
+  parent: BaseMilitaryPowerCell
+  name: DEW-PLC plasma condenser (large)
+  description: A large and militarized power box for energy weapons, tweaked to function with ballistic firing mechanisms. Uses stored power to superheat particles into plasma before firing. Weak to EMP, but re-usable.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Power/plasmabattery.rsi
+    layers:
+    - map: [ "enum.PowerCellVisualLayers.Base" ]
+      state: base
+    - map: [ "enum.PowerCellVisualLayers.Unshaded" ]
+      state: o2
+      shader: unshaded
+  - type: Item
+    size: Normal
+  - type: Battery
+    maxCharge: 12000
+    startingCharge: 12000
+  - type: HitscanBatteryAmmoProvider
+    proto: Bullet68x52mmCaselessPlasma
+    fireCost: 200
+  - type: Tag
+    tags:
+    - Magazine68x52mmCaselessBoxSmall
+    - LargeMilitaryPowerCell
+  - type: ExtendDescription
+    descriptionList:
+    - description: Fits into TSF ballistic & chemical laser GPMGs.
+      color: "#4f94ad"
+      requireDetailRange: true
+# Prototypes/_Mono/Entities/Objects/Specific/mmc.yml entity MMCIndustrialCredit
+- type: entity
+  name: MMC industrial credit
+  parent: BaseItem
+  id: MMCIndustrialCredit
+  suffix: 100 MIC
+  description: A ticket for use at the MMC requisitions kiosk. Have a pheno-Mieyo day!
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Specific/MMC/mmc_ticket.rsi
+    state: ticket
+  - type: Item
+    sprite: _Mono/Objects/Specific/MMC/mmc_ticket.rsi
+    size: Tiny
+  - type: Stack
+    count: 100
+    stackType: MMCIndustrialCredit
+  - type: StaticPrice
+    price: 0
+  - type: StackPrice
+    price: 40
+  - type: Currency
+    price:
+      MMCIndustrialCredit: 1
+# Prototypes/_Mono/Entities/Objects/Weapons/Guns/Ammunition/Magazines/35mm_grenade.yml entity Magazine35mmGrenadeStinger
+- type: entity
+  id: Magazine35mmGrenadeStinger
+  name: "magazine (35x53mm grenade FL/ST)"
+  parent: BaseMagazine35mmGrenade
+  abstract: false
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge35mmGrenadeStinger
+    capacity: 6
+# Prototypes/_Mono/Entities/Objects/Weapons/Guns/Ammunition/Magazines/68x52mm.yml entity Magazine68x52mmCaselessPlasma
+- type: entity
+  id: Magazine68x52mmCaselessPlasma
+  name: "magazine (6.8x52mm STANAG caseless plasma)"
+  parent: BaseMagazine68x52mmCaseless
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge68x52mmCaselessPlasma
+  - type: Sprite
+    layers:
+    - state: pink
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+# Prototypes/_Mono/Entities/Objects/Devices/PDV_Gadgets/overwatch_jammer.yml entity OverwatchJammer
+- type: entity
+  parent: BaseItem
+  id: OverwatchJammer
+  name: overwatch jammer
+  description: A modified brick of C-4, the explosive inside has been replaced with a radio transmitter that constantly emits garbage noise. Overwatch consoles will not be able to detect whichever poor soul has this device attached to them.
+  components:
+  - type: Item
+    size: Small
+  - type: Sprite
+    sprite: _Mono/Objects/Devices/overwatch_jammer.rsi
+    state: icon
+  - type: Sticky
+    stickDelay: 5
+    unstickDelay: 5
+    stickPopupStart: comp-sticky-start-stick-jammer
+    stickPopupSuccess: comp-sticky-success-stick-jammer
+    unstickPopupStart: comp-sticky-start-unstick-jammer
+    unstickPopupSuccess: comp-sticky-success-unstick-jammer
+    whitelist: 
+      components:
+      - HumanoidAppearance
+  - type: ExtendDescription
+    descriptionList: 
+    - description: This item allows for the transport of corpses to Helios without revealing its coordinates to overwatch consoles.
+      color: "#4f94ad"
+      requireDetailRange: true
+# Prototypes/_Mono/Entities/Objects/Specific/Crocus/pdv.yml entity PDVThiefBeacon
+- type: entity
+  id: PDVThiefBeacon
+  name: PDV extraction beacon
+  description: A device that will extract materials placed around it at the end of the operation.
+  components:
+  - type: ThiefBeacon
+  - type: StealArea
+    range: 2 # Slightly larger than fulton beacon's random offset
+  - type: Item
+    size: Ginormous
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.4,0.25,0.1"
+        density: 200
+        mask:
+        - Impassable
+  - type: Foldable
+    folded: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Tag
+    tags:
+    - PDVStealArea
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.FoldedVisuals.State:
+        foldedLayer:
+          True: { state: folded_extraction }
+          False: { state: extraction_point }
+  - type: Sprite
+    sprite: Objects/Tools/thief_beacon.rsi
+    drawdepth: SmallObjects
+    noRot: true
+    layers:
+    - state: extraction_point
+      map: [ "foldedLayer" ]
+#suffix: WeYa, Destroyed, Flipped
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleAmbulance
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleAmbulance
+  name: ambulance
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: ambulance
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleAmbulanceF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleAmbulanceF
+  name: ambulance
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: ambulance_f
+# Heavy-Loader Truck
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanBlueGrey
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanBlueGrey
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: box_van_bluegrey
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanBlueGreyF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanBlueGreyF
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: box_van_bluegrey_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanMining
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanMining
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: box_van_mining
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanMiningF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanMiningF
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: box_van_mining_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanPizza
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanPizza
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: box_van_pizza
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanPizzaF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanPizzaF
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: box_van_pizza_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanWhite
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanWhite
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: box_van_white
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleBoxVanWhiteF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanWhiteF
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: box_van_white_f
+# Long Truck
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleCrawler
+- type: entity
+  parent: RMCPropVehicle2Base #Use East and West
+  id: RMCPropVehicleCrawler
+  suffix: Use East, West
+  name: colony crawler
+  description: It is a tread bound crawler used in harsh conditions. Manufactured by Miyahira, a subsidiary of We-Ya dedicated towards designing and manufacturing vehicles for the civilian market.
+  components:
+  - type: Sprite
+    state: crawler
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.6,-0.7,0.6,0.7"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleCrawlerCovered
+- type: entity
+  parent: RMCPropVehicleCrawler
+  id: RMCPropVehicleCrawlerCovered
+  components:
+  - type: Sprite
+    state: crawler_covered_bed
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleCrawlerCrate
+- type: entity
+  parent: RMCPropVehicleCrawler
+  id: RMCPropVehicleCrawlerCrate
+  components:
+  - type: Sprite
+    state: crawler_crate
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleCrawlerFuel
+- type: entity
+  parent: RMCPropVehicleCrawler
+  id: RMCPropVehicleCrawlerFuel
+  components:
+  - type: Sprite
+    state: crawler_fuel
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleCrawlerMining
+- type: entity
+  parent: RMCPropVehicleCrawler
+  id: RMCPropVehicleCrawlerMining
+  name: mining crawler
+  description: It is a tread bound crawler used in harsh conditions.
+  components:
+  - type: Sprite
+    state: mining_crawler
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLargeBase
+- type: entity
+  parent: RMCPropVehicleBase
+  id: RMCPropVehicleLargeBase
+  abstract: true
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,1.6,0.5"
+        density: 190
+        layer:
+        - MobMask
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/vehicles3.rsi
+    offset: 1.5, 0.5
+# Ambulance
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLoaderTruckBlueFilled
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLoaderTruckBlueFilled
+  name: heavy-loader truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded
+  components:
+  - type: Sprite
+    state: armored_truck_blue_loaded
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLoaderTruckBlueFilledF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLoaderTruckBlueFilledF
+  name: heavy-loader truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded, Flipped
+  components:
+  - type: Sprite
+    state: armored_truck_blue_loaded_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLoaderTruckTealFilled
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLoaderTruckTealFilled
+  name: heavy-loader truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded
+  components:
+  - type: Sprite
+    state: armored_truck_teal_loaded
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLoaderTruckTealFilledF
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLoaderTruckTealFilledF
+  name: heavy-loader truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded, Flipped
+  components:
+  - type: Sprite
+    state: armored_truck_teal_loaded_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLongTruckBlue
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLongTruckBlue
+  name: long-hauler truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: longtruck_blue
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,3.3,0.75"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLongTruckBrown
+- type: entity
+  parent: RMCPropVehicleLongTruckBlue
+  id: RMCPropVehicleLongTruckBrown
+  name: long-hauler truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: longtruck_brown
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLongTruckBrownF
+- type: entity
+  parent: RMCPropVehicleLongTruckBlue
+  id: RMCPropVehicleLongTruckBrownF
+  name: long-hauler truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: longtruck_brown_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLongTruckMining
+- type: entity
+  parent: RMCPropVehicleLongTruckBlue
+  id: RMCPropVehicleLongTruckMining
+  name: long-hauler truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: longtruck_mining
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleLongTruckMiningF
+- type: entity
+  parent: RMCPropVehicleLongTruckBlue
+  id: RMCPropVehicleLongTruckMiningF
+  name: long-hauler truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: longtruck_mining_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlack
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBlack
+  suffix: Black
+  components:
+  - type: Sprite
+    state: miyahira_black
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged1
+  id: RMCPropVehicleMonoSupronBlackDamaged1
+  suffix: Black, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged1Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlackDamaged1
+  id: RMCPropVehicleMonoSupronBlackDamaged1Flipped
+  suffix: Black, Damaged 1, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged1_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged3
+  id: RMCPropVehicleMonoSupronBlackDamaged3
+  suffix: Black, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged3Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlackDamaged3
+  id: RMCPropVehicleMonoSupronBlackDamaged3Flipped
+  suffix: Black, Damaged 3, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged3_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged5
+  id: RMCPropVehicleMonoSupronBlackDamaged5
+  suffix: Black, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDamaged5Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlackDamaged5
+  id: RMCPropVehicleMonoSupronBlackDamaged5Flipped
+  suffix: Black, Damaged 5, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged5_f
+# Blue damaged
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBlackDestroyed
+  suffix: Black, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged2
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackDestroyedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBlackDestroyedFlipped
+  suffix: Black, Damaged 2, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_black_damaged2_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlackFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBlackFlipped
+  suffix: Black, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_black_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlue
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBlue
+  suffix: Blue
+  components:
+  - type: Sprite
+    state: miyahira_blue
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged1
+  id: RMCPropVehicleMonoSupronBlueDamaged1
+  suffix: Blue, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged1Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlueDamaged1
+  id: RMCPropVehicleMonoSupronBlueDamaged1Flipped
+  suffix: Blue, Damaged 1, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged1_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged3
+  id: RMCPropVehicleMonoSupronBlueDamaged3
+  suffix: Blue, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged3Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlueDamaged3
+  id: RMCPropVehicleMonoSupronBlueDamaged3Flipped
+  suffix: Blue, Damaged 3, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged3_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged5
+  id: RMCPropVehicleMonoSupronBlueDamaged5
+  suffix: Blue, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDamaged5Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBlueDamaged5
+  id: RMCPropVehicleMonoSupronBlueDamaged5Flipped
+  suffix: Blue, Damaged 5, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged5_f
+# Brown damaged
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBlueDestroyed
+  suffix: Blue, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged2
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueDestroyedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBlueDestroyedFlipped
+  suffix: Blue, Damaged 2, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_blue_damaged2_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBlueFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBlueFlipped
+  suffix: Blue, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_blue_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrown
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBrown
+  suffix: Brown
+  components:
+  - type: Sprite
+    state: miyahira_brown
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged1
+  id: RMCPropVehicleMonoSupronBrownDamaged1
+  suffix: Brown, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged1Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBrownDamaged1
+  id: RMCPropVehicleMonoSupronBrownDamaged1Flipped
+  suffix: Brown, Damaged 1, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged1_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged3
+  id: RMCPropVehicleMonoSupronBrownDamaged3
+  suffix: Brown, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged3Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBrownDamaged3
+  id: RMCPropVehicleMonoSupronBrownDamaged3Flipped
+  suffix: Brown, Damaged 3, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged3_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged5
+  id: RMCPropVehicleMonoSupronBrownDamaged5
+  suffix: Brown, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDamaged5Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronBrownDamaged5
+  id: RMCPropVehicleMonoSupronBrownDamaged5Flipped
+  suffix: Brown, Damaged 5, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged5_f
+# Cop damaged
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBrownDestroyed
+  suffix: Brown, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged2
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownDestroyedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronBrownDestroyedFlipped
+  suffix: Brown, Damaged 2, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_brown_damaged2_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronBrownFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronBrownFlipped
+  suffix: Brown, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_brown_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronDesatBlue
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronDesatBlue
+  suffix: Desat Blue
+  components:
+  - type: Sprite
+    state: miyahira_desatblue
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronDesatBlueFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronDesatBlueFlipped
+  suffix: Desat Blue, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_desatblue_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreen
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronGreen
+  suffix: Green
+  components:
+  - type: Sprite
+    state: miyahira_green
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged1
+  id: RMCPropVehicleMonoSupronGreenDamaged1
+  suffix: Green, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged1Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronGreenDamaged1
+  id: RMCPropVehicleMonoSupronGreenDamaged1Flipped
+  suffix: Green, Damaged 1, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged1_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged3
+  id: RMCPropVehicleMonoSupronGreenDamaged3
+  suffix: Green, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged3Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronGreenDamaged3
+  id: RMCPropVehicleMonoSupronGreenDamaged3Flipped
+  suffix: Green, Damaged 3, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged3_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged5
+  id: RMCPropVehicleMonoSupronGreenDamaged5
+  suffix: Green, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDamaged5Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronGreenDamaged5
+  id: RMCPropVehicleMonoSupronGreenDamaged5Flipped
+  suffix: Green, Damaged 5, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged5_f
+# Lightblue damaged
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronGreenDestroyed
+  suffix: Green, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged2
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenDestroyedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronGreenDestroyedFlipped
+  suffix: Green, Damaged 2, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_green_damaged2_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronGreenFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronGreenFlipped
+  suffix: Green, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_green_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronLightBlue
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronLightBlue
+  suffix: LightBlue
+  components:
+  - type: Sprite
+    state: miyahira_lightblue
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronLightBlueFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronLightBlueFlipped
+  suffix: LightBlue, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_lightblue_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrange
+- type: entity
+  parent: RMCPropVehicleBase
+  id: RMCPropVehicleMonoSupronOrange
+  suffix: Orange
+  name: Mono-Supron
+  description: The 'Mono-Supron', a mass-produced civilian vehicle for the colonial markets, in and outside of the United Nations. Produced by 'Miyahira' a car marque and a subsidiary company of the Weston-Yamada Corporation.
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/vehicles.rsi
+    state: miyahira_orange
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrangeDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronOrangeDamaged1
+  suffix: Orange, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_orange_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrangeDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronOrangeDamaged3
+  suffix: Orange, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_orange_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrangeDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronOrangeDamaged5
+  suffix: Orange, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_orange_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrangeDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronOrangeDestroyed
+  suffix: Orange, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_orange_damaged2
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1750
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronOrangeFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronOrangeFlipped
+  suffix: Orange, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_orange_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronPink
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronPink
+  suffix: Pink
+  components:
+  - type: Sprite
+    state: miyahira_pink
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronPinkFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronPinkFlipped
+  suffix: Pink, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_pink_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronPurple
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronPurple
+  suffix: Purple
+  components:
+  - type: Sprite
+    state: miyahira_purple
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronPurpleFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronPurpleFlipped
+  suffix: Purple, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_purple_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronRed
+  suffix: Red
+  components:
+  - type: Sprite
+    state: miyahira_red
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged1
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged1
+  id: RMCPropVehicleMonoSupronRedDamaged1
+  suffix: Red, Damaged 1
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged1
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged1Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronRedDamaged1
+  id: RMCPropVehicleMonoSupronRedDamaged1Flipped
+  suffix: Red, Damaged 1, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged1_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged3
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged3
+  id: RMCPropVehicleMonoSupronRedDamaged3
+  suffix: Red, Damaged 3
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged3
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged3Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronRedDamaged3
+  id: RMCPropVehicleMonoSupronRedDamaged3Flipped
+  suffix: Red, Damaged 3, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged3_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged5
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDamaged5
+  id: RMCPropVehicleMonoSupronRedDamaged5
+  suffix: Red, Damaged 5
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged5
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDamaged5Flipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronRedDamaged5
+  id: RMCPropVehicleMonoSupronRedDamaged5Flipped
+  suffix: Red, Damaged 5, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged5_f
+# Taxi damaged
+
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDestroyed
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronRedDestroyed
+  suffix: Red, Damaged 2
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged2
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedDestroyedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrangeDestroyed
+  id: RMCPropVehicleMonoSupronRedDestroyedFlipped
+  suffix: Red, Damaged 2, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_red_damaged2_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronRedFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronRedFlipped
+  suffix: Red, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_red_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronTaxi
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronTaxi
+  suffix: Taxi
+  components:
+  - type: Sprite
+    state: miyahira_taxi
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronTaxiFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronTaxiFlipped
+  suffix: Taxi, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_taxi_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronTurquoise
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronTurquoise
+  suffix: Turquoise
+  components:
+  - type: Sprite
+    state: miyahira_turquoise
+# Prototypes/_WF/Vehicles/Props/prop_vehicles.yml entity RMCPropVehicleMonoSupronTurquoiseFlipped
+- type: entity
+  parent: RMCPropVehicleMonoSupronOrange
+  id: RMCPropVehicleMonoSupronTurquoiseFlipped
+  suffix: Turquoise, Flipped
+  components:
+  - type: Sprite
+    state: miyahira_turquoise_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckBlue
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleSmallTruckBlue
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: small_truck_blue
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,1.5,0.5"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckBlueF
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckBlueF
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: small_truck_blue_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckBrownCargo
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckBrownCargo
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded
+  components:
+  - type: Sprite
+    state: small_truck_brown_cargo
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckBrownCargoF
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckBrownCargoF
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Loaded, Flipped
+  components:
+  - type: Sprite
+    state: small_truck_brown_cargo_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckGarbage
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckGarbage
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: small_truck_garbage
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckGarbageF
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckGarbageF
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: small_truck_garbage_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckGreen
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckGreen
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: small_truck_green
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckGreenF
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckGreenF
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: small_truck_green_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckMining
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckMining
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: small_truck_mining
+# Prototypes/_WF/Vehicles/Props/prop_vehicles3.yml entity RMCPropVehicleSmallTruckMiningF
+- type: entity
+  parent: RMCPropVehicleSmallTruckBlue
+  id: RMCPropVehicleSmallTruckMiningF
+  name: small truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: small_truck_mining_f
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTractor
+- type: entity
+  parent: RMCPropVehicle2Base #Use East and West
+  id: RMCPropVehicleTractor
+  suffix: Use East, West
+  name: tractor
+  description: An old tractor, seems to be broken down.
+  components:
+  - type: Sprite
+    state: tractor
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.6,-0.9,0.6,0.9"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTractorDamaged
+- type: entity
+  parent: RMCPropVehicleTruck
+  id: RMCPropVehicleTractorDamaged
+  name: tractor
+  description: An old cargo truck, seems to be broken down.
+  components:
+  - type: Sprite
+    state: tractor_damaged
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTruck
+- type: entity
+  parent: RMCPropVehicle2Base #Use East and West
+  id: RMCPropVehicleTruck
+  suffix: Use East, West
+  name: truck
+  description: An old truck, seems to be broken down.
+  components:
+  - type: Sprite
+    state: truck
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.6,-0.9,0.6,0.9"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTruckBroken
+- type: entity
+  parent: RMCPropVehicleTruck
+  id: RMCPropVehicleTruckBroken
+  name: truck
+  description: An old truck, seems to be broken down.
+  components:
+  - type: Sprite
+    state: truck_damaged
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTruckCargo
+- type: entity
+  parent: RMCPropVehicleTruck
+  id: RMCPropVehicleTruckCargo
+  name: truck
+  description: An old cargo truck, seems to be broken down.
+  components:
+  - type: Sprite
+    state: truck_cargo
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleTruckMining
+- type: entity
+  parent: RMCPropVehicleTruck
+  id: RMCPropVehicleTruckMining
+  name: truck
+  description: An old mining truck, seems to be broken down.
+  components:
+  - type: Sprite
+    state: truck_mining
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleVan
+- type: entity
+  parent: RMCPropVehicle2Base #Use East and West
+  id: RMCPropVehicleVan
+  suffix: Use East, West [PropVan
+  name: van
+  description: An old van, seems to be broken down.
+  components:
+  - type: Sprite
+    state: van
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.8,0.5,0.8"
+        density: 190
+        layer:
+        - MobMask
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleVanCandy
+- type: entity
+  parent: RMCPropVehicleVan
+  id: RMCPropVehicleVanCandy
+  name: van
+  description: An old van, seems to be filled with... Candy?
+  components:
+  - type: Sprite
+    state: van_candy
+# Prototypes/_WF/Vehicles/Props/prop_vehicles2.yml entity RMCPropVehicleVanDamaged
+- type: entity
+  parent: RMCPropVehicleVan
+  id: RMCPropVehicleVanDamaged
+  name: van
+  description: An old van, seems to be broken down.
+  components:
+  - type: Sprite
+    state: van_damaged
+# Prototypes/_WF/Vehicles/Base/base_vehicle.yml entity RMCVehicleBase
+- type: entity
+  parent: WFVehicleUnarmedBase
+  id: RMCVehicleBase
+  abstract: true
+# Prototypes/_NF/Entities/Objects/Misc/implanters.yml entity RadioImplanterTsf
+- type: entity
+  id: RadioImplanterTsf
+  suffix: radio Tsf
+  parent:  BaseImplantOnlyImplanter
+  components:
+  - type: Implanter
+    implant: RadioImplantTsf
+# Prototypes/_Mono/Entities/Objects/Devices/PDV_Gadgets/reinforcement_teleporter.yml entity ReinforcementRadioPDVImperiroach
+- type: entity
+  parent: ReinforcementRadio
+  id: ReinforcementRadioPDVImperiroach
+  name: ImperiRoach reinforcement radio
+  description: Calls in a faithfully trained ImperiRoach with a microbomb to assist you.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-imperiroach-name
+    description: ghost-role-information-imperiroach-description
+    rules: ghost-role-information-imperiroach-rules
+    mindRoles:
+    - MindRoleGhostRoleTeamAntagonist
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: MobImperiRoach
+  - type: EmitSoundOnUse
+    sound: /Audio/Voice/Moth/moth_chitter.ogg
+# Prototypes/_Mono/Entities/Objects/Devices/TSF_Gadgets/reinforcement_teleporter.yml entity ReinforcementRadioTSFBoomRoach
+- type: entity
+  parent: ReinforcementRadio
+  id: ReinforcementRadioTSFBoomRoach
+  name: BoomRoach Reinforcement Radio
+  description: Calls in a faithfully trained boomroach to assist you.
+  components:
+  - type: GhostRole
+    name: ghost-role-information-boomroach-name
+    description: ghost-role-information-boomroach-description
+    rules: ghost-role-information-boomroach-rules
+    mindRoles:
+    - MindRoleGhostRoleFamiliar
+    raffle:
+      settings: default
+  - type: GhostRoleMobSpawner
+    prototype: MobBoomroach
+  - type: EmitSoundOnUse
+    sound: /Audio/Voice/Moth/moth_chitter.ogg
+# Prototypes/_Mono/Entities/SpaceArtillery/SpaceArtillery/Missile/Cartridge/sandbox_ammo.yml entity SandboxHEMissile
+- type: entity
+  id: SandboxHEMissile
+  name: SS-N-40 8K30 cruise missile (HE-SACLOS)
+  description: A high-velocity long-range cruise missile. Hard to shoot-down, hard to survive, and requires constant guidance from the gunnery console.
+  parent: BaseGrenade
+  components:
+  - type: Tag
+    tags:
+    - SandboxCruiseMissiles
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ShipMissileSandboxHE
+    deleteOnSpawn: true
+    muzzleFlash: null
+  - type: Sprite
+    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Explosives/sandbox.rsi
+    layers:
+    - state: 8k30
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals
+  - type: Flammable
+    fireSpread: true
+    firestackFade: -0.01
+    alwaysCombustible: true
+    damage:
+      types:
+        Heat: 1
+        Structural: 2
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Generic_mob_burning
+  - type: MultiHandedItem
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.5
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:ExplodeBehavior
+  - type: Explosive
+    explosionType: HardBomb
+    maxIntensity: 150
+    intensitySlope: 20
+    totalIntensity: 300
+  - type: ExplodeOnTrigger
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+# Nuke
+
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherCaelestinusT0
+- type: entity
+  parent: BaseShipLPCOneUse
+  id: ShipVoucherCaelestinusT0
+  name: caelestinus T0 ship voucher
+  description: Allows for one small Caelestinus ship purchase. Destroyed on sale.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon
+    - state: screen
+      color: "#9c2f2f"
+    - state: screen7
+      color: "#c43a3a"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: true
+    consoleType: Sr
+    companyName: Colonial
+    vessels:
+    - Hornet
+    - Lightning
+# Start T1
+
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherCaelestinusT1
+- type: entity
+  parent: BaseShipLPCOneUse
+  id: ShipVoucherCaelestinusT1
+  name: caelestinus T1 ship voucher
+  description: Allows for one medium Caelestinus ship purchase.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon
+    - state: screen
+      color: "#9c2f2f"
+    - state: screen7
+      color: "#c43a3a"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 1800 # 30 minutes
+    consoleType: Sr
+    companyName: Colonial
+    vessels:
+    - Petra
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherEuropaT3
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherEuropaT3
+  name: PDV Europa LPC [T3]
+  description: A small card that contains the data for the procurement of a Europa-class heavy corvette from the shipyard's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#1eff00"
+    - state: screen4
+      color: "#1eff00"
+      shader: unshaded
+  - type: Item
+    heldPrefix: pdv
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 5400 # 1 & 1/2 hours
+    consoleType: BlackMarket
+    companyName: PDV
+    vessels:
+    - Europa
+  - type: StaticPrice
+    vendPrice: 20000
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherKortikT3
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherKortikT3
+  name: PDV Kortik-R LPC [T3]
+  description: A small card that contains the data for the procurement of a Kortik-R-class heavy corvette from the shipyard's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#1eff00"
+    - state: screen4
+      color: "#1eff00"
+      shader: unshaded
+  - type: Item
+    heldPrefix: pdv
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 5400 # 1 & 1/2 hours
+    consoleType: BlackMarket
+    companyName: PDV
+    vessels:
+    - KortikR
+  - type: StaticPrice
+    vendPrice: 20000
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherLuda
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherLuda
+  name: TSFN Luda LPC [T4]
+  description: A small card that authorizes the procurement of a TSFN Luda-class strategic missile destroyer.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#05ffff"
+    - state: screen4
+      color: "#05ffff"
+      shader: unshaded
+  - type: Item
+    heldPrefix: tsf
+  - type: ShipyardVoucher
+    destroyOnEmpty: true # WOLFGATE(Drydock): single use, so a drydock repair undercuts printing another card
+    redemptionsLeft: 1 # WOLFGATE(Drydock)
+    consoleType: Security
+    companyName: TSF
+    cooldown: 14400 # two hour
+    vessels:
+    - Luda
+# TSF Fujian Fighters
+
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherMieyoSenkusha
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherMieyoSenkusha
+  name: MMC Senku-sha LPC [T1]
+  description: A small card that contains the data for the procurement of a Senku-sha-class corvette from the station's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#8c5619FF"
+    - state: screen1
+      color: "#fa860aFF"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 1800 # 30 minutes
+    consoleType: Mieyo
+    companyName: MMC
+    vessels:
+    - Senkusha
+  - type: StaticPrice
+    vendPrice: 325000
+#Viper Group
+
+# Start T2
+
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherMieyoYukikaze
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherMieyoYukikaze
+  name: MMC Yukikaze LPC [T1]
+  description: A small card that contains the data for the procurement of a Yukikaze-class corvette from the station's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#8c5619FF"
+    - state: screen1
+      color: "#fa860aFF"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 1800 # 30 minutes
+    consoleType: Mieyo
+    companyName: MMC
+    vessels:
+    - Yukikaze
+  - type: StaticPrice
+    vendPrice: 325000
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherPdvT3
+- type: entity
+  parent: ShipVoucherPdvT0
+  id: ShipVoucherPdvT3
+  name: PDV T3 ship voucher
+  description: Allows for one large PDV ship purchase. Destroyed on sale.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon
+    - state: screen
+      color: "#1eff00"
+    - state: screen7
+      color: "#1eff00"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 5400 # 1.5 hours
+    consoleType: BlackMarket
+    companyName: PDV
+    vessels:
+    - KortikR
+    - Europa
+    # WOLFGATE(OldVessels) START: classic ships returned at this tier
+    - Saintie
+    # WOLFGATE END
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherVGKeelback
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherVGKeelback
+  name: VG Keelback LPC [T2]
+  description: A small card that contains the data for the procurement of a Keelback-class Corvette from the station's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#8C191EFF"
+    - state: screen1
+      color: "#B42328FF"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 3600 # one hour
+    consoleType: Viper
+    companyName: TheViperGroup
+    vessels:
+    - Keelback
+  - type: StaticPrice
+    vendPrice: 325000
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherVGLancehead
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherVGLancehead
+  name: VG Lancehead LPC [T2]
+  description: A small card that contains the data for the procurement of a Lancehead-class artillery platform from the station's reserves.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#8C191EFF"
+    - state: screen1
+      color: "#B42328FF"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 7200 # Two Hours.
+    consoleType: Viper
+    companyName: TheViperGroup
+    vessels:
+    - Lancehead
+  - type: StaticPrice
+    vendPrice: 325000
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherVGLeviathan
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherVGLeviathan
+  name: VG Leviathan LPC [T3]
+  description: A small card that contains the data for the procurement of a Leviathan-class Frigate
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_capital
+    - state: screen
+      color: "#8C191EFF"
+    - state: screen1
+      color: "#B42328FF"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    cooldown: 7200 # Two Hours.
+    consoleType: Viper
+    companyName: TheViperGroup
+    vessels:
+    - Leviathan
+  - type: StaticPrice
+    vendPrice: 600000
+# Caelestinus
+
+# Start T0
+
+# Prototypes/_Mono/Entities/Objects/Devices/ship_vouchers.yml entity ShipVoucherZephyr
+- type: entity
+  parent: BaseShipLPCRenewable
+  id: ShipVoucherZephyr
+  name: TSF Zephyr LPC
+  description: A small card that authorizes the procurement of a Zephyr aboard the Fujian.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon_fighter
+    - state: screen
+      color: "#05ffff"
+    - state: screen4
+      color: "#05ffff"
+      shader: unshaded
+  - type: Item
+    heldPrefix: tsf
+  - type: ShipyardVoucher
+    destroyOnEmpty: true
+    redemptionsLeft: 1 # WOLFGATE(Drydock): single use, so a drydock repair undercuts printing another card
+    consoleType: Custom
+    companyName: TSF
+    vessels:
+    - ZephyrEC
+  - type: StaticPrice
+    vendPrice: 30000
+# PDV
+
+# Prototypes/_Mono/Entities/Objects/Misc/turret_spawner.yml entity SpawnMobWeaponTurretLaserPDVCrocus
+- type: entity
+  id: SpawnMobWeaponTurretLaserPDVCrocus
+  parent: SpawnMobWeaponTurretLaserTSFMC
+  name: PDV invulnverable laser turret spawner
+  suffix: PDV, Crocus
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - WeaponTurretLaserPDVCrocus
+# Prototypes/_Mono/Entities/Objects/Misc/turret_spawner.yml entity SpawnMobWeaponTurretLaserTSFMCCrocus
+- type: entity
+  id: SpawnMobWeaponTurretLaserTSFMCCrocus
+  parent: SpawnMobWeaponTurretLaserTSFMC
+  name: TSFMC invulnverable laser turret spawner
+  suffix: TSFMC, Crocus
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - WeaponTurretLaserTSFMCCrocus
+# Prototypes/_Mono/Entities/Objects/Misc/factioncurrency.yml entity TSFNaniteCanister
+- type: entity
+  parent: BaseItem
+  id: TSFNaniteCanister
+  name: federation nanite canister
+  description: A reinforced silvered-glass cylinder specially made to contain inert recombinative programmable nanites used for micro-scale advanced manufacturing outside the sector. The Dynasty's factories would love to get their hands on this.
+  suffix: 75 DC
+  components:
+  - type: Material
+  - type: Sprite
+    sprite: _Mono/Objects/TradeGoods/factiongoods.rsi #Feel free to make better sprites.
+    layers:
+    - state: nanitecanister
+      map: ["base"]
+  - type: Item
+    size: Normal
+  - type: Appearance
+  - type: Contraband
+    severity: FactionGear2
+    turnInValues:
+      Doubloon: 75
+      ImperialMark: 75 # Forge-Change: faction contraband
+      RenegadeScrip: 75 # Forge-Change: faction contraband
+    allowedDepartments: [ Security ]
+  - type: StaticPrice
+    price: 150000 #Slightly higher value value than DC turn-in
+# Prototypes/_Mono/Entities/Objects/Misc/factioncurrency.yml entity TSFNaniteCanisterLarge
+- type: entity
+  parent: TSFNaniteCanister
+  id: TSFNaniteCanisterLarge
+  name: federation bulk nanite canister
+  description: A large reinforced silvered-glass cylinder specially made to contain inert recombinative programmable nanites used for micro-scale advanced manufacturing outside the sector. The Dynasty's factories would love to get their hands on this.
+  suffix: CROCUS OBJECTIVE, 75 DC
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/TradeGoods/factiongoods.rsi #Feel free to make better sprites.
+    layers:
+    - state: nanitecanistercrocus
+      map: ["base"]
+  - type: Item
+    size: Huge
+  - type: StealTarget
+    stealGroup: FederalNanites
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3  # fite me
+        friction: 0.2
+      # Separate giant fixture for blocking this shit from entering crates
+      fix2:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1,-1,1,1"
+        density: 20
+        mask:
+        - None
+        restitution: 0.3  # fite me
+        friction: 0.2
+  - type: ExtendDescription
+    descriptionList:
+    - description: This is a potential objective for PDV infantry in the area!
+      color: "#4f94ad"
+      requireDetailRange: false
+# Prototypes/_Mono/Entities/Objects/Specific/Crocus/tsf.yml entity TSFThiefBeacon
+- type: entity
+  id: TSFThiefBeacon
+  parent: PDVThiefBeacon
+  name: TSF extraction beacon
+  description: A device that will extract materials placed around it at the end of the operation.
+  components:
+  - type: Tag
+    tags:
+    - TSFStealArea
+# Prototypes/Entities/Objects/Devices/Circuitboards/Machine/production.yml entity ThermobathMachineCircuitboard
+- type: entity
+  id: ThermobathMachineCircuitboard
+  parent: BaseMachineCircuitboard
+  name: thermobath machine board
+  description: A machine printed circuit board for a thermobath.
+  components:
+    - type: MachineBoard
+      prototype: MachineThermobath
+      requirements: # Frontier
+        Capacitor: 2 # Frontier stackRequirements<requirements
+      stackRequirements:
+        Glass: 1
+# Prototypes/_WF/Vehicles/Van/vehicles.yml entity VehicleBoxVan
+- type: entity
+  parent: VehicleBoxVanBase
+  id: VehicleBoxVan
+  suffix: Drivable, Box Van, Base
+# Prototypes/_WF/Vehicles/Van/vehicles.yml entity VehicleBoxVanBase
+- type: entity
+  parent: VehicleVanBase
+  id: VehicleBoxVanBase
+  abstract: true
+  name: box van
+  description: A rugged transport van fitted with a box body.
+  components:
+  - type: WarpPoint
+    follow: true
+    location: Box Van
+  - type: Fixtures
+    fixtures:
+      world:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.55,-0.35,0.55,1.4
+        density: 1000
+        mask:
+        - Impassable
+        - HighImpassable
+        - LowImpassable
+        - LargeMobLayer
+        - Vehicle
+        layer:
+        - LargeMobLayer
+        - Vehicle
+      mob:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.55,-0.35,0.55,1.4
+        density: 1000
+        mask:
+        - MidImpassable
+        - LargeMobLayer
+        layer:
+        - LargeMobLayer
+  - type: Sprite
+    offset: "0,0.5"
+    drawdepth: Mobs
+    sprite: _WF/Vehicles/box_van.rsi
+    layers:
+    - map: [ base ]
+      state: van_base
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+# Prototypes/_WF/Vehicles/Humvee/vehicles.yml entity VehicleHumvee
+- type: entity
+  parent: VehicleHumveeBase
+  id: VehicleHumvee
+  suffix: Drivable, Humvee, Base, Tracked
+  components:
+  - type: ItemSlots
+    slots:
+      turret:
+        whitelist:
+          components:
+          - HardpointItem
+      wheel-1:
+        whitelist:
+          components:
+          - VehicleWheelItem
+# Prototypes/_WF/Vehicles/Humvee/vehicles.yml entity VehicleHumveeBase
+- type: entity
+  parent: RMCVehicleBase
+  id: VehicleHumveeBase
+  abstract: true
+  name: humvee
+  description: A fast armored utility vehicle outfitted for patrols and support.
+  components:
+  - type: WarpPoint
+    follow: true
+    location: Humvee
+  - type: Fixtures
+    fixtures:
+      world:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.65,-1.2,0.65,1.2
+        density: 1000
+        mask:
+        - Impassable
+        - HighImpassable
+        - LowImpassable
+        - LargeMobLayer
+        - Vehicle
+        layer:
+        - LargeMobLayer
+        - Vehicle
+      mob:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.65,-1.2,0.65,1.2
+        density: 1000
+        mask:
+        - MidImpassable
+        - LargeMobLayer
+        layer:
+        - LargeMobLayer
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Vehicles/humvee.rsi
+    layers:
+    - map: [ base ]
+      state: humvee_base
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ primary ]
+      state: PRIMARY
+      visible: false
+    - map: [ secondary ]
+      state: SECONDARY
+      visible: false
+    - map: [ support ]
+      state: ATTACH
+      visible: false
+    - map: [ support-2 ]
+      state: ATTACH
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: PointLight
+    enabled: false
+    radius: 12
+    energy: 2.5
+    softness: 2
+    autoRot: true
+    offset: "0,0.9"
+  - type: ItemSlots
+    slots:
+      wheel-1:
+        whitelist:
+          components:
+          - VehicleWheelItem
+  - type: StaticPrice
+    price: 25000
+# Prototypes/_WF/Vehicles/Van/vehicles.yml entity VehicleVan
+- type: entity
+  parent: VehicleVanBase
+  id: VehicleVan
+  suffix: Drivable, Van, Base
+## CLF
+
+# Prototypes/_WF/Vehicles/Van/vehicles.yml entity VehicleVanBase
+- type: entity
+  parent: RMCVehicleBase
+  id: VehicleVanBase
+  abstract: true
+  name: van
+  description: A rugged transport van.
+  components:
+  - type: WarpPoint
+    follow: true
+    location: Van
+  - type: Fixtures
+    fixtures:
+      world:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.6,-1.2,0.6,1.5
+        density: 1000
+        mask:
+        - Impassable
+        - HighImpassable
+        - LowImpassable
+        - LargeMobLayer
+        - Vehicle
+        layer:
+        - LargeMobLayer
+        - Vehicle
+      mob:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.6,-1.2,0.6,1.5
+        density: 1000
+        mask:
+        - MidImpassable
+        - LargeMobLayer
+        layer:
+        - LargeMobLayer
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Vehicles/van.rsi
+    layers:
+    - map: [ base ]
+      state: van_base
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: PointLight
+    enabled: false
+    radius: 6
+    energy: 2.5
+    softness: 2
+    autoRot: true
+    offset: "0,0.9"
+  - type: ContainerContainer
+    containers:
+      wheel-1: !type:ContainerSlot
+        showEnts: false
+        occludes: true
+        ent: null
+  - type: ItemSlots
+    slots:
+      wheel-1:
+        whitelist:
+          components:
+          - VehicleWheelItem
+  - type: StaticPrice
+    price: 15000
+# Prototypes/_WF/Vehicles/Base/base_vehicle.yml entity WFVehicleUnarmedBase
+- type: entity
+  id: WFVehicleUnarmedBase
+  categories: [ WFVehicles ]
+  abstract: true
+  save: false
+  name: abstract vehicle
+  description: An abstract vehicle. Make sure to replace this!
+  components:
+  - type: LagCompensation
+  - type: Clickable
+  - type: WarpPoint
+    follow: true
+  # A vehicle outlives its owner's grid: no cleanup, no smashing by an arriving ship, not part of a ship sale or save.
+  - type: CleanupImmune
+  - type: FTLSmashImmune
+  - type: StaticPrice
+    price: 20000
+  # Driving off an edge with a z-level below, or losing the floor, drops the vehicle to that level (Docs/_WF/Vehicles/falling.md).
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      world:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.425,-1.2,0.425,1.2
+        density: 1000
+        mask:
+        - Impassable
+        - HighImpassable
+        - LowImpassable
+        - LargeMobLayer
+        - Vehicle
+        layer:
+        - LargeMobLayer
+        - Vehicle
+      mob:
+        shape:
+          !type:PhysShapeAabb
+          bounds: -0.425,-1.2,0.425,1.2
+        density: 1000
+        mask:
+        - MidImpassable
+        - LargeMobLayer
+        layer:
+        - LargeMobLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Vehicles/van.rsi
+    layers:
+    - map: [ base ]
+      state: van_base
+    - map: [ damaged_frame ]
+      state: damaged_frame
+      visible: false
+    - map: [ rmc-wheels ]
+      state: wheels_1
+  - type: SpriteMovement
+    movementLayers:
+      rmc-wheels:
+        state: wheels_0
+    noMovementLayers:
+      rmc-wheels:
+        state: wheels_1
+  - type: PointLight
+    lightMask: ConeSingle
+    enabled: false
+    radius: 6
+    energy: 2.5
+    softness: 2
+    autoRot: true
+    offset: "0,0.9"
+  - type: DoAfter
+  - type: InputMover
+  - type: ItemSlots
+  - type: Appearance
+# Prototypes/_DV/Entities/Objects/Tools/gas_tank.yml entity WaterVaporTank
+- type: entity
+  parent: OxygenTank
+  id: WaterVaporTank
+  name: water vapor tank
+  description: A standard cylindrical gas tank for water vapor. It can hold 5 L of gas.
+  components:
+  - type: Sprite
+    sprite: _DV/Objects/Tanks/water_vapor.rsi
+  - type: Item
+    sprite: _DV/Objects/Tanks/water_vapor.rsi
+  - type: Clothing
+    sprite: _DV/Objects/Tanks/water_vapor.rsi
+# Prototypes/_DV/Catalog/Fills/Items/gas_tanks.yml entity WaterVaporTankFilled
+- type: entity
+  id: WaterVaporTankFilled
+  parent: WaterVaporTank
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # 31 minutes
+      volume: 5
+      moles:
+        - 0 # oxygen
+        - 0 # nitrogen
+        - 0 # CO2
+        - 0 # plasma
+        - 0 # tritium
+        - 2.051379050 # water vapor
+      temperature: 293.15
+# Prototypes/_Mono/Entities/Objects/Weapons/Guns/Pistols/pistol.yml entity WeaponPistolDamocles
+- type: entity
+  name: UGR Damocles (9x19mm)
+  parent: BaseWeaponPistol
+  id: WeaponPistolDamocles
+  description: The Damocles holds a fearsome level of firepower, giving its holder an unwritten position as the ringleader of the underworld of the Perseus Arm. However, its reliance on the officially discontinued machine pistol magazine makes it unsustainable in prolonged firefights. Looking at it now, you can't tell if the blood is real or simply painted on in order to look more intimidating. 
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Weapons/Guns/Pistols/damocles.rsi
+    layers: # Mono
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine9x19mmPistolHighCapacityFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+            - Magazine9x19mmPistolHighCapacityFMJ
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge9x19mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+            - Cartridge9x19mmFMJ
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: Gun # Mono change - Sound for viper
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/viper_fire.ogg
+    fireRate: 7
+    damageModifier: 1.4
+  # WOLFGATE(SafetyDepositBox) START: the Godfather's exclusive sidearm can't be banked
+  # Sidearm is BaseWeaponPistol's tag: a child's tag list replaces its parent's.
+  - type: Tag
+    tags:
+    - Sidearm
+    - SafetyDepositBlacklist
+  # WOLFGATE END
+# Prototypes/_Mono/Entities/SpaceArtillery/SpaceArtillery/Kinetic/standardmedium_kinetic.yml entity WeaponTurretAC-35
+- type: entity
+  id: WeaponTurretAC-35
+  name: AC-35 Chaingun
+  parent:
+  - BallisticArtilleryMagazine
+  - BallisticArtilleryTier3HP
+  description: A quad-barrel, 25x170mm chaingun firing solid shot AP rounds, designed to be mounted upon fighters by Armamenti Corvus. Can be remotely activated or linked up to a GCS.
+  components:
+  - type: StaticPrice
+    price: 3000
+  - type: Sprite
+    sprite: _Mono/Objects/ShuttleWeapons/ac35.rsi
+    layers:
+    - state: ac35
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: AutoShootGun
+  - type: GunSignalControl
+  - type: Gun
+    fireRate: 14
+    recoil: 5 # 1/5x
+    projectileSpeed: 390
+    minAngle: 0
+    maxAngle: 2
+    shootThermalSignature: 200000 # ~4.5km signature if firing continuously
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/needler.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/lmg_empty.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 125
+  - type: SpaceArtillery
+    powerChargeRate: 125
+    powerUsePassive: 900
+    powerUseActive: 0
+  - type: Actions
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine35mm
+        insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine35mm
+        whitelistFailPopup: gun-magazine-whitelist-fail
+  - type: RadarBlip
+    radarColor: "#FF0000"
+    scale: 1.5
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: ShipRepairable
+    repairTime: 22
+    repairCost: 90
+  - type: HardpointAnchorableOnly
+    class: Ballistic
+    size: Medium

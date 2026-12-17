@@ -1,0 +1,78 @@
+# The Umbral Deeps' own life. Crawls and bedrock galleries: deep bats, umbral spiders, umbral caps and pale lichen.
+# Shadow groves: bats, shadow cats and glow slugs under dark wood. Geode chambers: geode crabs, geode clusters, bursters
+# and radiant crystal. The deep nest: xenos, wild weeds and eggs. Names are in Locale/en-US/_WF/Caverns/life_aerumna.ftl.
+
+# ---- Wildlife ---------------------------------------------------------------------------------------------------
+
+- type: entity
+  abstract: true
+  id: WFCavernAerumnaNoBreath
+  components:
+  - type: BreathingImmunity
+- type: entity
+  id: WFCavernFaunaAerumnaGrove
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaAerumnaGrove
+- type: entity
+  id: WFCavernFaunaAerumnaGeode
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaAerumnaGeode
+- type: entity
+  id: WFCavernFaunaAerumnaNest
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaAerumnaNest
+# ---- Plants -----------------------------------------------------------------------------------------------------
+
+# A cap that grows where the chromite is damp; pick it and cook it.
+- type: entity
+  parent: NebulaFloraPlantMushroom
+  id: WFCavernUmbralCapPlant
+  components:
+  - type: Sprite
+    layers:
+    - state: t_mushroom_blue1
+      color: "#c9b4ff"
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6" }
+          False: { scale: "1,1" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1.5
+    regrowTime: 600
+    table: !type:AllSelector
+      children:
+      - id: WFUmbralCap
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+- type: entity
+  id: WFCavernAcidSpit
+  parent: BaseBullet
+  categories: [HideSpawnMenu]
+  components:
+  - type: Sprite
+    layers:
+    - state: bullet
+      shader: unshaded
+      color: "#b6ff5a"
+  - type: Projectile
+    damage:
+      types:
+        Caustic: 8
+  - type: TimedDespawn
+    lifetime: 2
+  - type: Tracer
+    color: "#FFB6FF5A"
+    length: 1

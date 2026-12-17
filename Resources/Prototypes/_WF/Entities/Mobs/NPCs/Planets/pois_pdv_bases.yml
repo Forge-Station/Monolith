@@ -1,0 +1,40 @@
+- type: entity
+  parent: MobHumanoidHostileBase
+  id: MobPDVBaseA
+  name: vanguard trooper
+  suffix: AI, Hostile, PDV
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PirateNF
+  - type: RandomHumanoidAppearance
+    randomizeHair: true
+    randomizeName: true
+  - type: Loadout
+    prototypes:
+    - PDVMobGearA
+- type: entity
+  parent: MobPDVBaseA
+  id: MobPDVBaseB
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - PDVMobGearB
+- type: entity
+  parent: MobPDVBaseA
+  id: MobPDVBaseC
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - PDVMobGearC
+- type: entity
+  parent: MobPDVBaseA
+  id: MobPDVBaseD
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - PDVMobGearD

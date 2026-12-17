@@ -1,0 +1,29 @@
+- type: entity
+  parent: ClothingUniformTSFMC
+  id: WFRMCUniformDressEnlisted
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_enlisted.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_enlisted.rsi
+
+- type: entity
+  parent: ClothingUniformTSFMC
+  id: WFRMCUniformDressSenior
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_senior.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_senior.rsi
+
+- type: entity
+  parent: ClothingUniformTSFMC
+  id: WFRMCUniformDressGeneral
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_general.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_dress_general.rsi

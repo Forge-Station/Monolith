@@ -1,0 +1,156 @@
+# NPCs who play games for a stake (Content.Server/_WF/Minigames). Each PlayMinigame dialogue option names an offer of
+# the WFMinigameHost component by index in its argument.
+
+# A trader with the game window. UserInterface.interfaces is replaced wholesale by a child, so WFBaseTrader's entries
+# are carried forward.
+- type: entity
+  id: WFBaseMinigameHost
+  parent: WFBaseTrader
+  abstract: true
+  components:
+  - type: UserInterface
+    interfaces:
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      # Shitmed
+      enum.SurgeryUIKey.Key:
+        type: SurgeryBui
+      enum.TraderUiKey.Dialogue:
+        type: TraderBoundUserInterface
+        interactionRange: 3.5
+      enum.TraderUiKey.Shop:
+        type: TraderBoundUserInterface
+        interactionRange: 3.5
+      enum.TraderUiKey.UsedShips:
+        type: TraderBoundUserInterface
+        interactionRange: 3.5
+      enum.WFMinigameUiKey.Key:
+        type: MinigameBoundUserInterface
+        interactionRange: 3.5
+# Off the station: killable and unarmed, and runs when hurt (TraderFleeSystem).
+- type: entity
+  id: WFBaseMinigameHostWild
+  parent: WFBaseMinigameHost
+  abstract: true
+  components:
+  - type: WFCowardice
+  - type: HTN
+    rootTask:
+      task: WFTraderCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+- type: entity
+  id: WFMinigameDealer
+  parent: WFBaseMinigameHost
+  name: Vesna Kade
+  description: Deals cards, rolls dice and keeps a lockbox. Pay to play; the house pays big when it loses.
+  suffix: Minigames, Dealer
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFMinigameDealerProfile
+  - type: Loadout
+    prototypes: [ WFMinigameDealerGear ]
+  - type: Trader
+    dialogue: WFMinigameDealerDialogue
+  - type: WFMinigameHost
+    dailyCap: 40000
+    offers:
+    - game: HigherLower
+      difficulty: Normal
+      stake: 1000
+    - game: LiarsDice
+      difficulty: Normal
+      stake: 2000
+    - game: Lockbox
+      difficulty: Normal
+      stake: 2500
+- type: entity
+  id: WFMinigameSage
+  parent: WFBaseMinigameHost
+  name: Old Tamsin
+  description: An old woman with a head full of riddles and a pile of ore she never seems to lose.
+  suffix: Minigames, Sage
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFMinigameSageProfile
+  - type: Loadout
+    prototypes: [ WFMinigameSageGear ]
+  - type: Trader
+    dialogue: WFMinigameSageDialogue
+  - type: WFMinigameHost
+    dailyCap: 40000
+    offers:
+    - game: Riddles
+      difficulty: Normal
+      stake: 500
+    - game: Memory
+      difficulty: Normal
+      stake: 1000
+    - game: OrePiles
+      difficulty: Hard
+      stake: 5000
+- type: entity
+  id: WFMinigameGambler
+  parent: WFBaseMinigameHostWild
+  name: Dusty Rourke
+  description: A drifter with a deck of cards, a cup of dice and a habit of losing slowly.
+  suffix: Minigames, Gambler
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFMinigameGamblerProfile
+  - type: Loadout
+    prototypes: [ WFMinigameGamblerGear ]
+  - type: Trader
+    dialogue: WFMinigameGamblerDialogue
+    killable: true
+  - type: WFMinigameHost
+    dailyCap: 15000
+    offers:
+    - game: OrePiles
+      difficulty: Easy
+      stake: 500
+    - game: LiarsDice
+      difficulty: Easy
+      stake: 1000
+    - game: HigherLower
+      difficulty: Easy
+      stake: 500
+- type: entity
+  id: WFMinigameOldMiner
+  parent: WFBaseMinigameHostWild
+  name: Ezra Holloway
+  description: A hermit miner older than the tunnels he lives in. He plays for ore, not money.
+  suffix: Minigames, Old Wise Miner
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFMinigameOldMinerProfile
+  - type: Loadout
+    prototypes: [ WFMinigameOldMinerGear ]
+  - type: Trader
+    dialogue: WFMinigameOldMinerDialogue
+    killable: true
+  # A hermit who has seen worse than a gun.
+  - type: WFCowardice
+    cowardice: 0.1
+  - type: WFMinigameHost
+    dailyCap: 60000
+    offers:
+    - game: OrePiles
+      difficulty: Easy
+      stake: 500
+      rewards: [ GoldOre, SilverOre ]
+    - game: LiarsDice
+      difficulty: Normal
+      stake: 1500
+      rewards: [ DiamondOre, DiamondOre, UraniumOre ]
+    - game: OrePiles
+      difficulty: Hard
+      stake: 3000
+      rewards: [ MiningDrillDiamond, DiamondOre, DiamondOre, DiamondOre, DiamondOre, DiamondOre ]

@@ -1,0 +1,8 @@
+- type: startingGear
+  id: WFTraderClothesGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLoungewear
+    outerClothing: ClothingOuterVest
+    head: ClothingHeadHatBowlerHat
+    shoes: ClothingShoesBootsLaceup
+    gloves: ClothingHandsGlovesColorWhite

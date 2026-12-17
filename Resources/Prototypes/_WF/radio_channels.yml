@@ -15,3 +15,12 @@
   color: "#8a8f7a"
   maxRange: 400
 
+# restored
+# Prototypes/_WF/RoundSetup/radio.yml radioChannel WFCrew
+- type: radioChannel
+  id: WFCrew
+  name: wf-round-setup-radio
+  keycode: 'c'
+  frequency: 1499
+  color: "#70DCC8"
+  longRange: true

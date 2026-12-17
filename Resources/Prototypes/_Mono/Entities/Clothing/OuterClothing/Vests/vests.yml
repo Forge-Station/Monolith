@@ -41,3 +41,12 @@
     reduction: 0.85
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: ClothingOuterArmorBPVestLightPDV
+  name: PD-VI STZ-M bulletproof vest
+  description: Part of the STZ armor system for PD infantry. Moderately reinforced against bullets.
+  components:
+  - type: Clothing
+    sprite: _Mono/Clothing/OuterClothing/Armor/pdv.rsi

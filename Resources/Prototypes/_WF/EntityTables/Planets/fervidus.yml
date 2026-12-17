@@ -1,0 +1,19 @@
+- type: entityTable
+  id: WFFaunaFervidusAshfields
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WF/Birds); the leader spawns the rest.
+    - id: WFMobBirdAshHawk
+      weight: 2
+    - id: WFMobLaserRaptorFervidus
+      weight: 3
+    - id: WFMobAshGolem
+      weight: 2
+- type: entityTable
+  id: WFFaunaFervidusCrust
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCinderSlime
+      weight: 32
+    - id: WFMobHellspawnFervidus
+      weight: 1

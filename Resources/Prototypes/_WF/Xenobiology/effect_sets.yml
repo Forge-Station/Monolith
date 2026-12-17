@@ -6,7 +6,6 @@
   - !type:XenobioSpendExtract {}
   - !type:XenobioPlaySound
     sound: /Audio/Effects/Chemistry/bubbles.ogg
-
 - type: xenobioEffectSet
   id: XenobioExtractDelete
   effects:
@@ -14,7 +13,6 @@
     base: XenobioExtractBase
     once: false
   - !type:XenobioDelete {}
-
 - type: xenobioEffectSet
   id: XenobioExtractEvil
   effects:
@@ -25,7 +23,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction-evil
-
 - type: xenobioEffectSet
   id: XenobioExtractEvilBase
   effects:
@@ -36,7 +33,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction-evil
-
 - type: xenobioEffectSet
   id: XenobioExtractFail
   effects:
@@ -47,7 +43,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction-fail
-
 - type: xenobioEffectSet
   id: XenobioExtractFailBase
   effects:
@@ -58,7 +53,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction-fail
-
 - type: xenobioEffectSet
   id: XenobioExtractReaction
   effects:
@@ -69,7 +63,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction
-
 - type: xenobioEffectSet
   id: XenobioExtractReactionBase
   effects:
@@ -80,7 +73,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction
-
 - type: xenobioEffectSet
   id: XenobioExtractReagent
   effects:
@@ -93,7 +85,6 @@
     type: Pvs
     messages:
     - xeno-extract-reaction-reagent
-
 - type: xenobioEffectSet
   id: Ignite5
   effects:

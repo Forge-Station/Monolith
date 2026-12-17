@@ -1,0 +1,26 @@
+- type: damageModifierSet
+  id: WFRemadeGrowth
+  coefficients:
+    Blunt: 0.5
+    Slash: 0.5
+    Piercing: 0.5
+    Heat: 2
+    Cold: 0.5
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: damageModifierSet
+  id: WFRemadeLurkerShell
+  coefficients:
+    Blunt: 0.4
+    Piercing: 0.35
+    Slash: 0.5
+    Heat: 0.8
+    Caustic: 0.2
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0

@@ -13,7 +13,6 @@
   - TsfTierThreeVouchers
   - UraniumProcessingAdvanced
   position: 2, -34
-
 - type: technology
   id: WFPdvCapitalVouchers
   name: research-technology-wf-pdv-capital-vouchers

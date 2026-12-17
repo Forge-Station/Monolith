@@ -1,3 +1,4 @@
+using Content.Server._Forge.SectorBeacon; // Forge-Change
 using Content.Server._WF.NpcCrew.Systems;
 using Content.Server._WF.SectorControl.Components;
 using Content.Server.Administration.Managers;
@@ -42,6 +43,7 @@ public sealed class WFSectorBeaconSystem : EntitySystem
     [Dependency] private WFCrewSystem _crew = default!;
     [Dependency] private WFSectorSyncSystem _sync = default!;
     [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private ForgeBeaconTintSystem _tint = default!; // Forge-Change
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(1);
 
@@ -178,6 +180,7 @@ public sealed class WFSectorBeaconSystem : EntitySystem
         _meta.SetEntityName(beacon, Loc.GetString("wf-sector-beacon-named", ("company", name)));
         _lights.SetColor(beacon, faction.Color);
         _lights.SetEnabled(beacon, true);
+        _tint.SetColor(beacon, faction.Color); // Forge-Change
         RefreshLegend(faction.ID);
         return true;
     }
@@ -293,6 +296,7 @@ public sealed class WFSectorBeaconSystem : EntitySystem
         beacon.Comp.Cell = null;
         _meta.SetEntityName(beacon, Loc.GetString("wf-sector-beacon-name"));
         _lights.SetEnabled(beacon, false);
+        _tint.SetColor(beacon, Content.Shared._Forge.SectorBeacon.ForgeBeaconTintComponent.Unclaimed); // Forge-Change
         _territory.Release(beacon.Owner);
         if (faction is { } id)
             RefreshLegend(id);

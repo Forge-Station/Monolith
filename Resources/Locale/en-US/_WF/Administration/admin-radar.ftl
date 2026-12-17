@@ -18,3 +18,6 @@ wf-admin-radar-jump-search = Search players
 wf-admin-radar-jump-empty = No players
 wf-admin-radar-jump-entry = { $name } ({ $username })
 wf-admin-radar-jump-entry-ghost = { $name } ({ $username }), ghost
+
+wf-admin-radar-encounters = Encounters
+wf-admin-radar-encounters-tooltip = Show encounter markers, their warning and attack zones, and NPC crew tags.

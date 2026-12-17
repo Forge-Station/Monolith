@@ -18,3 +18,19 @@ wf-round-setup-join-crew = Crew
 wf-round-setup-join-crew-help = Find a crew, create a scenario, or return to your current crew setup.
 wf-round-setup-join-station-roles = Station Roles
 wf-round-setup-join-station-help = Take a job on a station. Paid jobs pay a salary while you work them.
+
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
+wf-round-setup-home-eyebrow = FORGESPACE / ROUND PREPARATION
+wf-round-setup-home-character = YOUR CHARACTER
+wf-round-setup-home-customize = Change character
+wf-round-setup-home-manage = Open my crew
+wf-round-setup-home-normal-help = Join Round with your saved character and job preferences.
+wf-round-setup-home-already-member = Leave your current crew before creating another.
+wf-round-setup-home-crews = CREW STARTS
+wf-round-setup-home-crew-heading = A shared start. Your own story.
+wf-round-setup-home-crew-help = Join a scenario crew below, or host a Ship or Crashlanded start.
+wf-round-setup-home-create = Create a crew
+wf-round-setup-home-comms = COMMUNICATIONS
+wf-round-setup-home-chat = Chat
+wf-round-setup-home-briefing = Round briefing
+wf-round-setup-home-briefing-vote = Active vote

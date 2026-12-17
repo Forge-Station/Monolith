@@ -1,7 +1,8 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 # Wolfgate Admin Tooling
 
 ## Admin menu tab
-admin-menu-wolfgate-tab = Wolfgate
+admin-menu-wolfgate-tab = Forgespace
 wf-admin-tab-spawn-vessel = Spawn Vessel
 
 ## Vessel spawn window

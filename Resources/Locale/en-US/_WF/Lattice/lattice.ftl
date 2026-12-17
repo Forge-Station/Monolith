@@ -217,3 +217,8 @@ wf-coda-fail-gyros = The gyroscopes spin down. The ship won't turn.
 wf-coda-fail-power = The lights go out. The breakers have tripped.
 
 surgery-popup-step-WFLatticeStepExciseSong = {$user} is cutting the song out of {$target}'s brain.
+
+wf-reagent-effect-guidebook-ground = { $chance ->
+        [1] Keeps
+        *[other] keep
+    } half the Drift felt off while it lasts and clears some from the head

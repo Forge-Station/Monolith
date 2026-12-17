@@ -1,0 +1,12 @@
+wf-signal-busy = You are busy.
+wf-signal-too-quiet = The stone is too quiet for that.
+wf-signal-cooldown = Not yet.
+wf-signal-no-psi = You don't have the strength.
+wf-signal-sanctuary = The Hymn doesn't reach here.
+wf-signal-far = Too far.
+wf-signal-nothing = Nothing happens.
+wf-signal-not-yours = You can't take that one.
+wf-signal-pulled = The Hymn does not carry you further.
+wf-signal-ability-none = Nothing to use it on.
+wf-signal-stone-gone = The stone is gone. You are let go.
+wf-signal-stone-quiet = The stone has gone quiet. You are let go.

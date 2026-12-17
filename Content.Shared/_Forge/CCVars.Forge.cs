@@ -541,4 +541,12 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<bool> FtlSameMapJumps =
         CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
     #endregion
+
+    #region Rules changes
+    /// <summary>
+    ///     Highest <c>forgeRulesChange</c> version this player has closed the popup on.
+    /// </summary>
+    public static readonly CVarDef<int> RulesChangesSeen =
+        CVarDef.Create("forge.rules_changes.seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
+    #endregion
 }

@@ -1,0 +1,16 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'forge-rules-changes-title'}"
+                      MinSize="500 360"
+                      SetSize="500 420">
+    <BoxContainer Orientation="Vertical" Margin="12" SeparationOverride="12">
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="EntriesContainer" Orientation="Vertical" SeparationOverride="12" />
+        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Button Name="RulesButton" Text="{Loc 'forge-rules-changes-open-rules'}" />
+            <Control HorizontalExpand="True" />
+            <Button Name="OkButton" Text="{Loc 'forge-rules-changes-ok'}" MinWidth="80" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

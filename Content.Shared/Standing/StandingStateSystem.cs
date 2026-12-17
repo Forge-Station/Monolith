@@ -17,6 +17,7 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Random;
+using Robust.Shared.Timing; // Forge-Change
 using Robust.Shared.Toolshed.Commands.Values;
 
 namespace Content.Shared.Standing;
@@ -30,6 +31,7 @@ public sealed partial class StandingStateSystem : EntitySystem
     [Dependency] private SharedBuckleSystem _buckle = default!; // WD EDIT
     [Dependency] private SharedTransformSystem _transform = default!; // Mono
     [Dependency] private IRobustRandom _random = default!; // Mono
+    [Dependency] private IGameTiming _timing = default!; // Forge-Change
 
     // If StandingCollisionLayer value is ever changed to more than one layer, the logic needs to be edited.
     private const int StandingCollisionLayer = (int) CollisionGroup.MidImpassable;
@@ -150,6 +152,12 @@ public sealed partial class StandingStateSystem : EntitySystem
 
         if (standingState.CurrentState is StandingState.Standing)
             return true;
+
+        /// Forge-Change-Start: never stand a body up while the client applies server state. Leg insertion, component
+        /// removal and PVS detach all reach this then, and the server doesn't resend an unchanged lying state.
+        if (_timing.ApplyingState)
+            return false;
+        /// Forge-Change-End
 
         if (TryComp(uid, out BuckleComponent? buckle) && buckle.Buckled && !_buckle.TryUnbuckle(uid, uid, buckleComp: buckle)) // WD EDIT
             return false;

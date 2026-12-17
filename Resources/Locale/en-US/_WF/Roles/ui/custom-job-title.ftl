@@ -1,0 +1,14 @@
+custom-job-title-button = Custom Job
+custom-job-title-button-tooltip = Set your own job title for { $job }.
+custom-job-title-window-title = Custom Job and Title: { $job }
+custom-job-title-window-hint = Replaces "{ $job }" on your ID card, PDA, crew manifest and station records. Your access and job icon stay { $job }'s. It can't be another job's name, except service jobs and Mercenary. Leave it empty to use { $job }.
+custom-job-title-status-default = Using { $job }.
+custom-job-title-status-valid = Shown as: { $title }
+custom-job-title-status-rejected = Not used: { $reason }
+custom-job-title-too-long = longer than { $max } characters.
+custom-job-title-bad-character = "{ $character }" isn't allowed. Use letters, numbers, spaces and - ' . , & / ( )
+custom-job-title-no-letters = needs at least one letter.
+custom-job-title-matches-job = that's the { $job } job.
+custom-job-title-blocked = that title is reserved.
+custom-job-title-blocked-word = "{ $word }" isn't allowed in job titles.
+custom-job-title-join-name = { $job } ({ $title })

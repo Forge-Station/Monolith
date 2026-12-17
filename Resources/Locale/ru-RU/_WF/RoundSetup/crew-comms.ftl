@@ -1,0 +1,16 @@
+wf-round-setup-radio-channel = Экипаж · { $crew }
+wf-round-setup-locator-label = КО
+wf-round-setup-locator-leader = Командир отряда: { $name }
+wf-round-setup-locator-self = Вы командуете этим экипажем.
+wf-round-setup-locator-down = Командир выведен из строя.
+wf-round-setup-locator-elsewhere = Командир на другой карте.
+wf-round-setup-locator-unavailable = Сигнал командира недоступен.
+wf-round-setup-locator-radio = Связь экипажа: :k
+wf-round-setup-request-popup-title = Заявка в экипаж
+wf-round-setup-request-popup-body = { $name } хочет присоединиться на должность: { $role }.
+wf-round-setup-request-popup-accept = Принять
+wf-round-setup-request-popup-reject = Отклонить
+wf-round-setup-request-popup-later = Позже
+wf-round-setup-request-popup-later-help = Скрыть карточку. Заявка останется в «Настройке экипажа» → «Кто может присоединиться».
+wf-round-setup-request-popup-unavailable = Перед принятием снова откройте набор и освободите место для этой должности в «Настройке экипажа».
+wf-round-setup-radio = Экипаж

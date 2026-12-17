@@ -4,6 +4,7 @@ bank-atm-menu-title = Галактический Банк NT
 bank-atm-menu-balance-label = Баланс аккаунта:{ " " }
 bank-atm-menu-no-bank = Нет аккаунта!
 bank-atm-menu-withdraw-button = Вывести
+bank-atm-menu-withdraw-amount = Сумма снятия
 bank-atm-menu-deposit-label = Внести сумму:{ " " }
 bank-atm-menu-no-deposit = Пусто
 bank-atm-menu-deposit-button = Внести

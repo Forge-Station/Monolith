@@ -1,0 +1,54 @@
+# Inside the fungal forest only (its own noise and threshold, from WFShadowClearings), then the patch blobs.
+- type: biomeTemplate
+  id: WFAerumnaSlimeZone
+  layers:
+  - !type:BiomeMetaLayer
+    template: WFAerumnaSlimePatch
+    threshold: 0.86
+    noise: { seed: 331, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WFCavernSlimeZoneAerumna
+  layers:
+  - !type:BiomeMetaLayer
+    template: WFCavernSlimeGrottoAerumna
+    threshold: 0.83
+    noise: { seed: -7602, noiseType: OpenSimplex2, frequency: 0.03 }
+# Crystal with pink crystal spurs and glowshrooms on it.
+- type: biomeTemplate
+  id: WFAerumnaSlimePatch
+  layers:
+  - !type:BiomeTileLayer
+    tile: WFFloorAerumnaPinkCrystal
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFFloorAerumnaPinkCrystal]
+    entities: [CrystalPink]
+    threshold: 0.93
+    noise: { seed: 333, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFFloorAerumnaPinkCrystal]
+    entities: [ShiptestFloraGlowshroom]
+    threshold: 0.94
+    noise: { seed: 334, noiseType: OpenSimplex2, frequency: 1 }
+# The geode chamber: crystal floor studded with pink crystal, geode clusters and shadow blooms.
+- type: biomeTemplate
+  id: WFCavernSlimeGrottoAerumna
+  layers:
+  - !type:BiomeTileLayer
+    tile: WFCavernFloorAerumnaPinkCrystal
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorAerumnaPinkCrystal]
+    entities: [CrystalPink]
+    threshold: 0.88
+    noise: { seed: 335, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorAerumnaPinkCrystal]
+    entities: [WFCavernGeodeCluster]
+    threshold: 0.92
+    noise: { seed: 336, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorAerumnaPinkCrystal]
+    entities: [WFCavernShadowBloom]
+    threshold: 0.92
+    noise: { seed: 337, noiseType: OpenSimplex2, frequency: 1 }

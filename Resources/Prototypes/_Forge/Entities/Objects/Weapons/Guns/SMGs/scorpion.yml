@@ -45,11 +45,11 @@
   #       whitelistFailPopup: gun-magazine-whitelist-fail
   #     gun_chamber:
   #       name: Chamber
-  #       startingItem: ForgeCartridgeRifle20
+  #       startingItem: Cartridge556x45mmFMJ
   #       priority: 1
   #       whitelist:
   #         tags:
-  #           - ForgeCartridgeRifle20
+  #           - Cartridge556x45mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

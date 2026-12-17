@@ -93,6 +93,18 @@ public sealed partial class GenePrototype : IPrototype
     [DataField]
     public int SequenceLength { get; private set; } = 4;
 
+    /// <summary>
+    /// This mutation is not written on a branch. It appears when the codes of <see cref="Parents"/> are crossed.
+    /// </summary>
+    [DataField]
+    public bool Complex { get; private set; }
+
+    /// <summary>
+    /// The two entity prototypes whose codon lines splice into this mutation.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> Parents { get; private set; } = new();
+
     [DataField]
     public Color OverlayColor { get; private set; } = Color.Transparent;
 

@@ -1,6 +1,6 @@
 #region Renegate
 - type: entity
-  parent: ClothingNeckBase
+  parent: [ClothingNeckBase, BaseFactionGearRenegateT1]
   id: ClothingNeckCloakRenegadePoncho
   name: renegade poncho
   suffix: Ренегаты

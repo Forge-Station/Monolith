@@ -1,0 +1,53 @@
+- type: startingGear
+  id: WFCityResidentGearCargo
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargo
+    outerClothing: ClothingOuterVestHazard
+    head: ClothingHeadHatHardhatYellow
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WFCityResidentGearEngineer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineering
+    outerClothing: ClothingOuterVestHazard
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WFCityResidentGearJanitor
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitJanitor
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WFCityResidentGearCook
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChef
+    outerClothing: ClothingOuterApronChef
+    head: ClothingHeadHatChef
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WFCityResidentGearBarkeep
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartender
+    outerClothing: ClothingOuterApronBar
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WFCityResidentGearFarmer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponics
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WFCityResidentGearClerk
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    outerClothing: ClothingOuterWinterCoat
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WFCityResidentGearMedic
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    outerClothing: ClothingOuterCoatLab
+    shoes: ClothingShoesColorWhite
+- type: startingGear
+  id: WFCityResidentGearLibrarian
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarian
+    shoes: ClothingShoesColorBlack

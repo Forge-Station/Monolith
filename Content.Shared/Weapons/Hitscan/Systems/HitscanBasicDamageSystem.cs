@@ -1,4 +1,6 @@
+using Content.Shared._Forge.Weapons; // Forge-Change
 using Content.Shared.Damage;
+using Content.Shared.Shuttles.Components; // Forge-Change
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
 
@@ -21,6 +23,15 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
             return;
 
         var dmg = ent.Comp.Damage * _damage.UniversalHitscanDamageModifier;
+
+        // Forge-Change-Start: mining beams deal reduced damage to ships (hull/armor on shuttle grids)
+        if (TryComp<HitscanShipDamageMultiplierComponent>(ent, out var shipMult)
+            && Transform(args.HitEntity.Value).GridUid is { } hitGrid
+            && HasComp<ShuttleComponent>(hitGrid))
+        {
+            dmg *= shipMult.Multiplier;
+        }
+        // Forge-Change-End
 
         var damageDealt = _damage.TryChangeDamage(args.HitEntity, dmg, origin: args.Gun, armorPenetration: ent.Comp.ArmorPenetration, ignoreResistances: ent.Comp.IgnoreResistances); // Mono - AP
 

@@ -1,0 +1,41 @@
+# Prototypes/_WF/Encounters/deed.yml entity WFEncounterShipDeed
+- type: entity
+  parent: BaseItem
+  id: WFEncounterShipDeed
+  name: ship's deed
+  description: The deed to a ship, signed by her late commander. Use it to keep her for good.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/bureaucracy.rsi
+    layers:
+    - state: paper_words
+    - state: paper_stamp-cap
+  - type: Item
+    size: Small
+  - type: WFEncounterDeed
+# Prototypes/_WF/Tether/installer.yml entity WFTetherInstaller
+- type: entity
+  id: WFTetherInstaller
+  name: tether installer
+  description: A rivet gun loaded with steel that bolts tether anchor eyes to the deck.
+  components:
+  - type: Sprite
+    sprite: _WF/Tether/installer.rsi
+    state: icon
+  - type: Item
+    sprite: _WF/Tether/installer.rsi
+    size: Normal
+  - type: Clickable
+  - type: InteractionOutline
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Sheet
+    materialWhiteList:
+    - Steel
+  - type: TetherInstaller
+    materialPerInstall: 200
+    range: 3
+    installDelay: 1.5
+  - type: StaticPrice
+    price: 400

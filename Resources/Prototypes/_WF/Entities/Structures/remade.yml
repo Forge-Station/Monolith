@@ -1,0 +1,119 @@
+- type: entity
+  id: WFMonolithHusk
+  components:
+  - type: Transform
+    noRot: true
+  - type: Clickable
+  - type: Sprite
+    noRot: true
+    sprite: _WF/Remade/Structures/scion.rsi
+    state: marker_normal_dormant
+    offset: 0,0.5
+    color: "#3a3636"
+  - type: TimedDespawn
+    lifetime: 900
+
+- type: entity
+  id: WFMonolithPrimeHusk
+  components:
+  - type: Transform
+    noRot: true
+  - type: Clickable
+  - type: Sprite
+    noRot: true
+    sprite: _WF/Remade/Structures/prime.rsi
+    state: marker_giant_dormant
+    offset: 0,2.56
+    color: "#3a3636"
+  - type: TimedDespawn
+    lifetime: 1800
+
+- type: entity
+  abstract: true
+  id: WFRemadeGrowthBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  # Soft, like kudzu: walked over, but a body for the physics to keep.
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+        density: 7
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - MidImpassable
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Appearance
+  - type: Damageable
+    damageModifierSet: WFRemadeGrowth
+  - type: Temperature
+    heatDamage:
+      types:
+        Heat: 5
+    coldDamage: {}
+    coldDamageThreshold: 0
+  - type: Flammable
+    damage:
+      types:
+        Heat: 3
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+
+- type: entity
+  parent: WFRemadeGrowthBase
+  id: WFRemadeNest
+  components:
+  - type: Sprite
+    sprite: _WF/Remade/Structures/growths.rsi
+    noRot: true
+    drawdepth: Objects
+    layers:
+    - map: [ "base" ]
+      sprite: _WF/Remade/Structures/nest.rsi
+      state: nest
+  - type: GenericVisualizer
+    visuals:
+      enum.WFGrowthVisuals.State:
+        base:
+          Growing: { sprite: _WF/Remade/Structures/growths.rsi, state: minigrowth4 }
+          Idle: { sprite: _WF/Remade/Structures/nest.rsi, state: nest }
+          Active: { sprite: _WF/Remade/Structures/nest.rsi, state: nest }
+  - type: PointLight
+    radius: 3.5
+    energy: 0.7
+    color: "#bcb10d"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: gib
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: WFGrowth
+    kind: WFRemadeNest
+  - type: WFNest

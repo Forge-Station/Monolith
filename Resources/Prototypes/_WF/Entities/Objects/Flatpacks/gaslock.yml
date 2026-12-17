@@ -1,0 +1,8 @@
+- type: entity
+  parent: AirlockFlatpack
+  id: GaslockFlatpack
+  name: gaslock flatpack
+  description: A flatpack used for constructing a full-size gaslock.
+  components:
+  - type: Flatpack
+    entity: Gaslock

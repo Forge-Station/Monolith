@@ -1,0 +1,14 @@
+# Aerumna's wild hive (WFAerumnaHive): what the world lays by itself, as opposed to what a xeno builds.
+# Names and descriptions are in Locale/_WF/Xenonids/ (or fallback entity names).
+
+# Weeds that came with the ground. They never spread, grow level 0 so any hive's weeds replace them, and slow outsiders
+# less than a hive's own would, so the region can be crossed on foot.
+- type: entity
+  parent: WFXenoWeedsBase
+  id: WFXenoWeedsWild
+  components:
+  - type: XenoWeeds
+    isSource: false
+    level: 0
+    speedMultiplierOutsider: 0.7
+    speedMultiplierOutsiderArmor: 0.75

@@ -470,6 +470,9 @@
   - type: DrakeHitscanGathering
     collectToGun: true
     teleportOre: false
+  # Forge-Change: mining beams deal 0.3x damage to ships (shield pool and hull)
+  - type: HitscanShipDamageMultiplier
+    multiplier: 0.3
 
 # Prometheus
 

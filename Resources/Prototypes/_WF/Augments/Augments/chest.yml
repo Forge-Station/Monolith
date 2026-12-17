@@ -1,0 +1,119 @@
+- type: wfAugment
+  id: WFAugmentCyberChest
+  name: wf-augment-cyber-chest
+  description: wf-augment-cyber-chest-desc
+  icon: { sprite: Objects/Specific/Robotics/cyborg_parts.rsi, state: borg_chest }
+  slot: Chest
+  kind: Plating
+  styled: true
+  implantSlots: 3
+  price: 400000
+
+- type: wfAugment
+  id: WFAugmentDermalArmor
+  name: wf-augment-dermal-armor
+  description: wf-augment-dermal-armor-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: armor-chest }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonDermalArmorPDV
+  price: 600000
+
+- type: wfAugment
+  id: WFAugmentHaloBurst
+  name: wf-augment-halo-burst
+  description: wf-augment-halo-burst-desc
+  icon: { sprite: Objects/Weapons/Grenades/shrapnelgrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHaloBurst
+  price: 2500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentHaloStun
+  name: wf-augment-halo-stun
+  description: wf-augment-halo-stun-desc
+  icon: { sprite: Objects/Weapons/Grenades/stingergrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHaloStun
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentMuscleFibers
+  name: wf-augment-muscle-fibers
+  description: wf-augment-muscle-fibers-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: muscule }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonMuscleFibersMieyo
+  price: 500000
+
+- type: wfAugment
+  id: WFAugmentOpticalCamo
+  name: wf-augment-optical-camo
+  description: wf-augment-optical-camo-desc
+  icon: { sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon } # WOLFGATE(Augments): mod_modules.rsi is not in this repo
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonOpticalCamo
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentShoulderCannon
+  name: wf-augment-shoulder-cannon
+  description: wf-augment-shoulder-cannon-desc
+  icon: { sprite: _WF/Augments/shoulder_cannon.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonShoulderCannon
+  price: 2000000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentAdrenalBooster
+  name: wf-augment-adrenal-booster
+  description: wf-augment-adrenal-booster-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: booster }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonAdrenalBooster
+  price: 600000
+  speciesBlacklist: [ Oni ]
+
+- type: wfAugment
+  id: WFAugmentHoloProjector
+  name: wf-augment-holo-projector
+  description: wf-augment-holo-projector-desc
+  icon: { sprite: _WF/Augments/holo_projector.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonHoloProjector
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentNutrimentPump
+  name: wf-augment-nutriment-pump
+  description: wf-augment-nutriment-pump-desc
+  icon: { sprite: _WF/Augments/implants.rsi, state: nutriment_pump }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonNutrimentPump
+  price: 200000
+
+- type: wfAugment
+  id: WFAugmentReviver
+  name: wf-augment-reviver
+  description: wf-augment-reviver-desc
+  icon: { sprite: _WF/Augments/implants.rsi, state: reviver }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WFAutosurgeonReviver
+  price: 1200000

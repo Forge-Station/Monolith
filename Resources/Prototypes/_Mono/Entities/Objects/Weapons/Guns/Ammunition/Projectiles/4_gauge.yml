@@ -289,6 +289,9 @@
     armorPenetration: -0.9
   - type: TimedDespawn # Forge-change
     lifetime: 0.45 # Forge-change
+  # Forge-Change-Start: plate model - RIP spreads half its damage over the neighbouring parts
+  - type: ForgeSplitHit
+  # Forge-Change-End
 
 #armor-piercing ammo
 - type: entity

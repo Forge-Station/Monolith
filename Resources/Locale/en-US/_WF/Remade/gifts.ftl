@@ -1,0 +1,16 @@
+ent-WFMonolithShard = monolith shard
+    .desc = A chip of black stone cut with writing. Warm to the touch. Slot it where a power cell goes and it never runs down.
+wf-noresale-examine = The stone made this. No buyer will touch it.
+wf-matter-no-eject = That is the stone's matter. It won't come out as sheets.
+wf-flesh-rise = {CAPITALIZE($target)} gasps. It is not a breath of life.
+wf-flesh-marked-examine = Something is wrong with {POSS-ADJ($target)} eyes. They don't quite follow you.
+wf-shard-chip-loose = Wrench the stone down first. It shifts when you push on it.
+wf-shard-chip-barred = The stone is silent here. Nothing comes away.
+wf-shard-chip-none-left = Nothing more will come away. Not yet.
+wf-shard-chip-start = You set {THE($tool)} against the stone and start cutting.
+wf-shard-chipped = A shard comes away. The stone hums louder.
+wf-shard-rooted = Black threads push out of the shard and into the deck.
+wf-shard-cut-free = You cut the shard free. The threads go slack.
+wf-shard-stuck = It is rooted in the deck. You would have to cut it free.
+wf-shard-examine = A chip of the stone. Slot it where a power cell goes and it never runs down. Left still near a stone that has woken, it takes root.
+wf-shard-examine-rooted = Black threads hold it to the deck. You would need something sharp to cut it free.

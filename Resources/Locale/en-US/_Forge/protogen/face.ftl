@@ -1,0 +1,11 @@
+forge-protogen-boop-verb = Boop
+forge-protogen-boop-popup = {CAPITALIZE(THE($user))} boops {THE($target)}.
+forge-protogen-overheat-start = Your cooling cannot keep up. You are running hot and slow.
+forge-protogen-overheat-end = Your systems have cooled down.
+forge-protogen-examine-happy = The face of {THE($target)} glows a happy green.
+forge-protogen-examine-sad = The face of {THE($target)} glows a sad blue.
+forge-protogen-examine-angry = The face of {THE($target)} glows an angry red.
+forge-protogen-examine-alert = The face of {THE($target)} flashes an alert yellow.
+forge-protogen-examine-glitch = The face of {THE($target)} flickers and glitches.
+forge-protogen-examine-off = The face of {THE($target)} is dark.
+forge-protogen-examine-overheated = {CAPITALIZE(THE($target))} is running hot, the face flickering with errors.

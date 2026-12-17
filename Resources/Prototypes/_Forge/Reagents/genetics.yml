@@ -1,0 +1,120 @@
+- type: reagent
+  id: GenePolymerase
+  name: reagent-name-gene-polymerase
+  group: Medicine
+  desc: reagent-desc-gene-polymerase
+  physicalDesc: reagent-physical-desc-mucus-like
+  flavor: medicine
+  color: "#7fd0ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.25
+      effects:
+      - !type:GenomeExtendPrimer
+        minPrimer: 2
+        conditions:
+        - !type:ReagentThreshold
+          max: 8
+      - !type:GenomeMutate
+        probability: 0.8
+        conditions:
+        - !type:ReagentThreshold
+          min: 8
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.5
+
+- type: reagent
+  id: GeneRestrictionEnzyme
+  name: reagent-name-gene-restriction
+  group: Toxins
+  desc: reagent-desc-gene-restriction
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#c45cff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.25
+      effects:
+      - !type:GenomeRestrict
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.8
+
+- type: reagent
+  id: GeneLigase
+  name: reagent-name-gene-ligase
+  group: Medicine
+  desc: reagent-desc-gene-ligase
+  physicalDesc: reagent-physical-desc-murky
+  flavor: medicine
+  color: "#9dffb0"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.25
+      effects:
+      - !type:GenomeLigate
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 0.3
+
+- type: reagent
+  id: GeneNuclease
+  name: reagent-name-gene-nuclease
+  group: Toxins
+  desc: reagent-desc-gene-nuclease
+  physicalDesc: reagent-physical-desc-bubbling
+  flavor: bitter
+  color: "#ffb15a"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.2
+      effects:
+      - !type:GenomeDigest
+        probability: 0.65
+      - !type:HealthChange
+        damage:
+          types:
+            Cellular: 1.2
+
+# Poured into a tube. The bottle name does not say which mark it opens.
+# vitrease AA, umbrase CG, ochrase TT, aurase GA.
+
+- type: reagent
+  id: RestrictEnzymeI
+  name: reagent-name-restrict-enzyme-1
+  group: Toxins
+  desc: reagent-desc-restrict-enzyme
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#b9c6e0"
+
+- type: reagent
+  id: RestrictEnzymeII
+  name: reagent-name-restrict-enzyme-2
+  group: Toxins
+  desc: reagent-desc-restrict-enzyme
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#d08050"
+
+- type: reagent
+  id: RestrictEnzymeIII
+  name: reagent-name-restrict-enzyme-3
+  group: Toxins
+  desc: reagent-desc-restrict-enzyme
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#c0a060"
+
+- type: reagent
+  id: RestrictEnzymeIV
+  name: reagent-name-restrict-enzyme-4
+  group: Toxins
+  desc: reagent-desc-restrict-enzyme
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: metallic
+  color: "#e6c84a"

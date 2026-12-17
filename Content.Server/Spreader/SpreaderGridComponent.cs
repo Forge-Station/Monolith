@@ -13,6 +13,7 @@ public sealed partial class SpreaderGridComponent : Component
     [DataField]
     public float UpdateSpacing = 1f;
 
-    [DataField]
+    // Forge-Change: runtime queues are rebuilt on grid init and cannot be serialized, which broke saving grids
+    [ViewVariables]
     public Dictionary<ProtoId<EdgeSpreaderPrototype>, Queue<Entity<EdgeSpreaderComponent>>> SpreadQueues = new();
 }

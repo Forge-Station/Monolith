@@ -1,0 +1,32 @@
+- type: wfAugment
+  id: WFAugmentCyberEyes
+  slot: Eyes
+  kind: Organ
+  organ: BasicCyberneticEyes
+  price: 75000
+
+- type: wfAugment
+  id: WFAugmentSecurityEyes
+  slot: Eyes
+  kind: Organ
+  organ: SecurityCyberneticEyes
+  price: 150000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentMedicalEyes
+  slot: Eyes
+  kind: Organ
+  organ: MedicalCyberneticEyes
+  price: 150000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentThermalTintEyes
+  name: wf-augment-thermal-tint-eyes
+  description: wf-augment-thermal-tint-eyes-desc
+  slot: Eyes
+  kind: Organ
+  organ: WFAugmentThermalTintEyes
+  price: 1000000
+  order: 20

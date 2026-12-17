@@ -1,0 +1,15 @@
+wf-round-setup-error-description = Описание — до 512 символов без неподдерживаемых управляющих знаков.
+wf-round-setup-saved-open-help = Откройте сценарий, чтобы увидеть описание, корабль и роли.
+wf-round-setup-back-create = К созданию экипажа
+wf-round-setup-back-saved = К сохранённым сценариям
+wf-round-setup-saved-personal-job = Ваша должность: { $job } · { $title }
+wf-round-setup-saved-role = { $role } · { $job } · мест: { $count }
+wf-round-setup-invite-players = Пригласить игроков
+wf-round-setup-send-invitation = Отправить приглашение
+wf-round-setup-invite-help = Приглашать можно игроков онлайн, которые ждут входа в раунд и не состоят в другом экипаже.
+wf-round-setup-invite-none = Некого пригласить
+wf-round-setup-invite-none-help = Подходящих игроков нет. Игрок должен быть онлайн, ждать входа в раунд и не состоять в экипаже.
+wf-round-setup-invite-select-help = Выберите персонажа, которого хотите пригласить.
+wf-round-setup-invite-send-help = Отправьте приглашение выбранному персонажу. Оно принимается в настройке экипажа.
+wf-round-setup-invite-response-help = Игрок открывает ваш экипаж в настройке экипажа, выбирает свободную роль и принимает приглашение.
+wf-round-setup-invite-reopen-help = Включите «Разрешить вход во время раунда» и сохраните настройки, прежде чем приглашать ещё.

@@ -25,6 +25,8 @@ public sealed class GeneRoundPayload
 public sealed partial class GeneticsSystem
 {
     private readonly Dictionary<string, GeneRoundPayload> _payloads = new();
+    private readonly Dictionary<string, List<string>> _entityCodes = new();
+    private static readonly string[] CrossSites = ["AA", "CG", "TT", "GA"];
 
     private void InitializeRecipes()
     {
@@ -35,6 +37,7 @@ public sealed partial class GeneticsSystem
     private void ClearRecipes()
     {
         _payloads.Clear();
+        _entityCodes.Clear();
     }
 
     public void EnsureRecipes()
@@ -46,54 +49,274 @@ public sealed partial class GeneticsSystem
         if (all.Count == 0)
             return;
 
-        var locked = all.Where(proto => proto.LockBranch || proto.SpeciesTarget != null).ToList();
-        var pool = all.Where(proto => !locked.Contains(proto)).ToList();
-        _random.Shuffle(pool);
-        var keep = Math.Clamp((int) MathF.Ceiling(pool.Count * 0.75f), Math.Min(8, pool.Count), pool.Count);
-        var selected = pool.Count == 0 ? new List<GenePrototype>() : pool.GetRange(0, keep);
-        foreach (var proto in locked)
+        var complex = all.Where(proto => proto.Complex).ToList();
+        var body = all.Where(proto => !proto.Complex && IsBodyForm(proto)).ToList();
+        var rest = all.Where(proto => !proto.Complex && !IsBodyForm(proto)).ToList();
+        PlaceCrosses(complex);
+        _random.Shuffle(rest);
+        if (rest.Count > 0)
         {
-            if (!selected.Contains(proto))
-                selected.Add(proto);
+            var keep = Math.Clamp((int) MathF.Ceiling(rest.Count * 0.75f), Math.Min(8, rest.Count), rest.Count);
+            rest = rest.GetRange(0, keep);
         }
 
-        if (!selected.Any(IsMorphGene))
+        PlaceBodyForms(body);
+        PlacePacked(rest);
+    }
+
+    /// <summary>
+    /// Complex mutations are the splice of two entity codes plus the restriction site that closes the pair.
+    /// They never occupy a scanner branch.
+    /// </summary>
+    private void PlaceCrosses(List<GenePrototype> complex)
+    {
+        foreach (var proto in complex)
         {
-            var morph = all.FirstOrDefault(IsMorphGene);
-            if (morph != null)
-                selected.Add(morph);
-        }
-
-        var branches = Enum.GetValues<GeneBranch>().Where(branch => branch != GeneBranch.Morphology).ToList();
-        _random.Shuffle(branches);
-
-        var used = new HashSet<string>();
-        var usedRecipes = new List<(int Offset, List<string> Recipe)>();
-        var shuffleIndex = 0;
-
-        foreach (var proto in selected)
-        {
-            if (proto.SpeciesTarget != null && IsSteelSpecies(proto.SpeciesTarget.Value))
+            if (proto.Parents.Count < 2)
                 continue;
-            var length = Math.Clamp(proto.SequenceLength, 2, DnaSequence.BranchLength);
-            var recipe = BuildUniqueRecipe(length, used, usedRecipes, out var offset);
-            usedRecipes.Add((offset, recipe));
 
-            var branch = proto.LockBranch || proto.SpeciesTarget != null
-                ? proto.Branch
-                : branches[shuffleIndex++ % branches.Count];
-
-            _payloads[proto.ID] = BuildPayload(proto, branch, recipe, offset);
+            var leftId = proto.Parents[0].ToString();
+            var rightId = proto.Parents[1].ToString();
+            var left = GetEntityCode(leftId);
+            var right = GetEntityCode(rightId);
+            var recipe = new List<string>(DnaSequence.BranchLength)
+            {
+                left[0], right[0], left[1], right[1], left[2], right[2],
+                CrossSites[StableHash(leftId + "|" + rightId) % CrossSites.Length],
+            };
+            _payloads[proto.ID] = BuildPayload(proto, proto.Branch, recipe, 0);
         }
     }
 
-    private static bool IsMorphGene(GenePrototype proto)
+    /// <summary>
+    /// Three codons that name an entity prototype for this round. The same prototype always reads the same line.
+    /// </summary>
+    public List<string> GetEntityCode(string prototypeId)
     {
-        return proto.PolymorphPool.Count > 0
-               || proto.MarkingPool.Count > 0
-               || proto.SpeciesForm
-               || proto.SpeciesTarget != null
-               || proto.ReplaceLimb;
+        if (_entityCodes.TryGetValue(prototypeId, out var existing))
+            return existing;
+
+        var hash = StableHash(prototypeId);
+        var code = new List<string>(3);
+        for (var i = 0; i < 3; i++)
+            code.Add(DnaSequence.Codons[(hash >> (i * 8)) % DnaSequence.Codons.Length]);
+
+        _entityCodes[prototypeId] = code;
+        return code;
+    }
+
+    public bool TryMatchCross(string left, string right, out string geneId)
+    {
+        EnsureRecipes();
+        foreach (var (id, _) in _payloads)
+        {
+            if (!Prototypes.TryIndex<GenePrototype>(id, out var proto) || !proto.Complex || proto.Parents.Count < 2)
+                continue;
+
+            var a = proto.Parents[0].ToString();
+            var b = proto.Parents[1].ToString();
+            if ((a == left && b == right) || (a == right && b == left))
+            {
+                geneId = id;
+                return true;
+            }
+        }
+
+        geneId = string.Empty;
+        return false;
+    }
+
+    public string EntityName(string prototypeId)
+    {
+        if (!Prototypes.TryIndex<EntityPrototype>(prototypeId, out var proto))
+            return prototypeId;
+
+        return Loc.GetString(proto.Name);
+    }
+
+    private static int StableHash(string text)
+    {
+        unchecked
+        {
+            var hash = 23;
+            foreach (var character in text)
+                hash = hash * 31 + character;
+
+            return hash & 0x7fffffff;
+        }
+    }
+
+    /// <summary>
+    /// Whole-body rewrites share Morphology. Each has its own recipe, and only one can match the strand.
+    /// </summary>
+    private void PlaceBodyForms(List<GenePrototype> body)
+    {
+        var used = new HashSet<string>();
+        var usedRecipes = new List<(int Offset, List<string> Recipe)>();
+        foreach (var proto in body)
+        {
+            if (proto.SpeciesTarget != null && IsSteelSpecies(proto.SpeciesTarget.Value))
+                continue;
+
+            var length = Math.Clamp(proto.SequenceLength, 2, DnaSequence.BranchLength);
+            var recipe = BuildUniqueRecipe(length, used, usedRecipes, out var offset);
+            usedRecipes.Add((offset, recipe));
+            _payloads[proto.ID] = BuildPayload(proto, GeneBranch.Morphology, recipe, offset);
+        }
+    }
+
+    /// <summary>
+    /// Other genes get non-overlapping windows, so a branch can express every gene that landed on it.
+    /// Long genes take a whole branch. Whatever does not fit is absent this round.
+    /// </summary>
+    private void PlacePacked(List<GenePrototype> genes)
+    {
+        var branches = Enum.GetValues<GeneBranch>().Where(branch => branch != GeneBranch.Morphology).ToList();
+        _random.Shuffle(branches);
+
+        var slots = new Dictionary<GeneBranch, List<(int Offset, int Length)>>();
+        foreach (var branch in branches)
+            slots[branch] = new();
+
+        var big = new List<GenePrototype>();
+        var small = new List<GenePrototype>();
+        foreach (var proto in genes)
+        {
+            var length = Math.Clamp(proto.SequenceLength, 2, DnaSequence.BranchLength);
+            if (length >= DnaSequence.BranchLength)
+                big.Add(proto);
+            else
+                small.Add(proto);
+        }
+
+        small.Sort((a, b) => a.SequenceLength.CompareTo(b.SequenceLength));
+        var bigBudget = Math.Clamp(branches.Count / 2, 1, Math.Max(1, branches.Count - 2));
+        var placedBig = 0;
+        foreach (var proto in big)
+        {
+            if (placedBig >= bigBudget)
+                break;
+
+            var branch = LockBranchOr(proto, branches[placedBig], slots);
+            if (slots[branch].Count > 0)
+                continue;
+
+            slots[branch].Add((0, DnaSequence.BranchLength));
+            _payloads[proto.ID] = BuildPayload(proto, branch, DnaSequence.Random(_random, DnaSequence.BranchLength), 0);
+            placedBig++;
+        }
+
+        foreach (var proto in small)
+        {
+            var length = Math.Clamp(proto.SequenceLength, 2, DnaSequence.BranchLength - 1);
+            if (!TryPickSlot(proto, slots, length, out var branch, out var offset))
+                continue;
+
+            slots[branch].Add((offset, length));
+            _payloads[proto.ID] = BuildPayload(proto, branch, DnaSequence.Random(_random, length), offset);
+        }
+    }
+
+    private static bool IsBodyForm(GenePrototype proto)
+    {
+        return proto.PolymorphPool.Count > 0 || proto.SpeciesTarget != null || proto.SpeciesForm;
+    }
+
+    private GeneBranch LockBranchOr(
+        GenePrototype proto,
+        GeneBranch fallback,
+        Dictionary<GeneBranch, List<(int Offset, int Length)>> slots)
+    {
+        if (proto.LockBranch && proto.Branch != GeneBranch.Morphology && slots.ContainsKey(proto.Branch))
+            return proto.Branch;
+
+        return fallback;
+    }
+
+    private bool TryPickSlot(
+        GenePrototype proto,
+        Dictionary<GeneBranch, List<(int Offset, int Length)>> slots,
+        int length,
+        out GeneBranch branch,
+        out int offset)
+    {
+        IEnumerable<GeneBranch> order = slots.Keys;
+        if (proto.LockBranch && proto.Branch != GeneBranch.Morphology && slots.ContainsKey(proto.Branch))
+            order = new[] { proto.Branch };
+
+        GeneBranch? best = null;
+        var bestOffset = 0;
+        var bestWaste = int.MaxValue;
+        foreach (var candidate in order)
+        {
+            if (!TryFit(slots[candidate], length, out var fitOffset, out var waste))
+                continue;
+
+            if (waste >= bestWaste)
+                continue;
+
+            bestWaste = waste;
+            best = candidate;
+            bestOffset = fitOffset;
+        }
+
+        if (best == null)
+        {
+            branch = default;
+            offset = 0;
+            return false;
+        }
+
+        branch = best.Value;
+        offset = bestOffset;
+        return true;
+    }
+
+    private static bool TryFit(List<(int Offset, int Length)> used, int length, out int offset, out int waste)
+    {
+        var occupied = new bool[DnaSequence.BranchLength];
+        foreach (var (off, len) in used)
+        {
+            for (var i = off; i < off + len && i < occupied.Length; i++)
+                if (i >= 0)
+                    occupied[i] = true;
+        }
+
+        var freeCount = 0;
+        foreach (var taken in occupied)
+        {
+            if (!taken)
+                freeCount++;
+        }
+
+        offset = 0;
+        waste = int.MaxValue;
+        var found = false;
+        for (var start = 0; start <= DnaSequence.BranchLength - length; start++)
+        {
+            var free = true;
+            for (var i = 0; i < length; i++)
+            {
+                if (!occupied[start + i])
+                    continue;
+
+                free = false;
+                break;
+            }
+
+            if (!free)
+                continue;
+
+            var leftover = freeCount - length;
+            if (leftover >= waste)
+                continue;
+
+            waste = leftover;
+            offset = start;
+            found = true;
+        }
+
+        return found;
     }
 
     private GeneRoundPayload BuildPayload(GenePrototype proto, GeneBranch branch, List<string> recipe, int offset)
@@ -325,8 +548,13 @@ public sealed partial class GeneticsSystem
         EnsureRecipes();
         foreach (var (id, payload) in _payloads)
         {
-            if (payload.Branch == branch)
-                yield return id;
+            if (payload.Branch != branch)
+                continue;
+
+            if (Prototypes.TryIndex<GenePrototype>(id, out var proto) && proto.Complex)
+                continue;
+
+            yield return id;
         }
     }
 
@@ -348,10 +576,22 @@ public sealed partial class GeneticsSystem
                 Quality = proto.Quality,
                 Branch = payload.Branch,
                 Sequence = DnaSequence.FormatOccupied(payload.RecipeOffset, payload.Recipe),
+                Complex = proto.Complex,
+                Parents = CrossParents(proto),
             });
         }
 
         return list.OrderBy(e => e.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+    }
+
+    private string CrossParents(GenePrototype proto)
+    {
+        if (!proto.Complex || proto.Parents.Count < 2)
+            return string.Empty;
+
+        return Loc.GetString("genetics-cross-pair",
+            ("a", EntityName(proto.Parents[0].ToString())),
+            ("b", EntityName(proto.Parents[1].ToString())));
     }
 
     public int GetRecipeOffset(string geneId)
@@ -367,6 +607,9 @@ public sealed partial class GeneticsSystem
 
     public bool IsAssembled(GenomeComponent genome, GenePrototype proto)
     {
+        if (proto.Complex)
+            return genome.Genes.TryGetValue(proto.ID, out var cross) && cross.Active;
+
         var strand = GetBranchSequence(genome, GetRoundBranch(proto.ID));
         return DnaSequence.Matches(strand, GetRecipe(proto.ID), GetRecipeOffset(proto.ID));
     }

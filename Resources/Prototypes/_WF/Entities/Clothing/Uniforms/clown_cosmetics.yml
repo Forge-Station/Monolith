@@ -1,0 +1,186 @@
+- type: entity
+  parent: [ClothingUniformBase]
+  id: WFClothingUniformCircusClown
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/circusclown.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/circusclown.rsi
+
+- type: entity
+  parent: [ClothingUniformBase]
+  id: WFClothingUniformJokester
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/clown_jokester.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/clown_jokester.rsi
+
+- type: entity
+  parent: [ClothingUniformBase]
+  id: WFClothingUniformJesterEvil
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/jesterevil.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/jesterevil.rsi
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - ClothMade
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitMimeCropped
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/mimecropped.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/mimecropped.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: WFClothingUniformJumpskirtMimeCropped
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/mimecropped.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/mimecropped.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitMimeNouveau
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/mimenouveau.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/mimenouveau.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: WFClothingUniformJumpskirtMimeNouveau
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/mimenouveau.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/mimenouveau.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFCandyClownUniformSuit
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/candy_clown.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/candy_clown.rsi
+  - type: Tag
+    tags:
+    - ClownSuit
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFStripedClownUniformSuit
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/striped_clown.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/striped_clown.rsi
+  - type: Tag
+    tags:
+    - ClownSuit
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFSpottedClownUniformSuit
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/clown_spots.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/clown_spots.rsi
+  - type: Tag
+    tags:
+    - ClownSuit
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitPerformerClown
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/performer_clown.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/performer_clown.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: WFClothingUniformJumpskirtPerformerClown
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/performer_clown.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/performer_clown.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitClownFormal
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/clown_distinguished.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/clown_distinguished.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: WFClothingUniformJumpskirtClownFormal
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/clown_distinguished.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/clown_distinguished.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitPerformerMime
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/performer_mime.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/performer_mime.rsi
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: WFClothingUniformJumpskirtPerformerMime
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/performer_mime.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpskirt/performer_mime.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitMimeSuaveWhite
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/suave-mime.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/suave-mime.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFClothingUniformJumpsuitMimeSuaveBlack
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/suave-mime-black.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/Jumpsuit/suave-mime-black.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WFMimeFrillsUniformSuit
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/mime_frills.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Uniforms/mime_frills.rsi

@@ -135,11 +135,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.6
+        Blunt: 0.425
+        Slash: 0.425
+        Piercing: 0.625
         Shock: 0.7
-        Heat: 0.6
+        Heat: 0.625
         Caustic: 0.1
         Radiation: 0.1
         Poison: 0.2

@@ -1,0 +1,97 @@
+# Plate kits: unpack into plates that fit the worn suit and helmet (ForgePlateKitSystem).
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: ForgePlateKitBase
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/ArmorPlates/plate_kit.rsi
+    layers:
+    - state: steel
+      map: [ "material" ]
+    - state: tier1
+      map: [ "tier" ]
+  - type: Item
+    sprite: _Forge/Objects/ArmorPlates/plate_kit.rsi
+    size: Normal
+
+- type: entity
+  parent: ForgePlateKitBase
+  id: ForgePlateKitPolymerT1
+  name: polymer plate kit (T1)
+  description: A set of polymer plates. Use it while wearing a suit to fit a plate of the right weight into every empty slot of the suit and helmet, a stowed hardsuit helmet included.
+  components:
+  - type: Sprite
+    layers:
+    - state: polymer
+      map: [ "material" ]
+    - state: tier1
+      map: [ "tier" ]
+  - type: ForgePlateKit
+    material: Polymer
+    tier: 1
+
+- type: entity
+  parent: ForgePlateKitBase
+  id: ForgePlateKitSteelT1
+  name: steel plate kit (T1)
+  description: A set of steel plates. Use it while wearing a suit to fit a plate of the right weight into every empty slot of the suit and helmet, a stowed hardsuit helmet included.
+  components:
+  - type: Sprite
+    layers:
+    - state: steel
+      map: [ "material" ]
+    - state: tier1
+      map: [ "tier" ]
+  - type: ForgePlateKit
+    material: Steel
+    tier: 1
+
+- type: entity
+  parent: ForgePlateKitBase
+  id: ForgePlateKitCeramicT1
+  name: ceramic plate kit (T1)
+  description: A set of ceramic plates. Use it while wearing a suit to fit a plate of the right weight into every empty slot of the suit and helmet, a stowed hardsuit helmet included.
+  components:
+  - type: Sprite
+    layers:
+    - state: ceramic
+      map: [ "material" ]
+    - state: tier1
+      map: [ "tier" ]
+  - type: ForgePlateKit
+    material: Ceramic
+    tier: 1
+
+- type: entity
+  parent: ForgePlateKitBase
+  id: ForgePlateKitAblativeT1
+  name: ablative plate kit (T1)
+  description: A set of ablative plates. Use it while wearing a suit to fit a plate of the right weight into every empty slot of the suit and helmet, a stowed hardsuit helmet included.
+  components:
+  - type: Sprite
+    layers:
+    - state: ablative
+      map: [ "material" ]
+    - state: tier1
+      map: [ "tier" ]
+  - type: ForgePlateKit
+    material: Ablative
+    tier: 1
+
+- type: entity
+  parent: ForgePlateKitBase
+  id: ForgePlateKitSteelT2
+  name: steel plate kit (T2)
+  description: A set of steel plates. Use it while wearing a suit to fit a plate of the right weight into every empty slot of the suit and helmet, a stowed hardsuit helmet included.
+  components:
+  - type: Sprite
+    layers:
+    - state: steel
+      map: [ "material" ]
+    - state: tier2
+      map: [ "tier" ]
+  - type: ForgePlateKit
+    material: Steel
+    tier: 2

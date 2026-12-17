@@ -1,0 +1,49 @@
+- type: wfAugment
+  id: WFAugmentCyberLeftHand
+  slot: LeftHand
+  kind: Limb
+  part: LeftHandCybernetic
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentDexLeftHand
+  slot: LeftHand
+  kind: Limb
+  part: DexLeftHand
+  styled: true
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentLeftSmartlink
+  name: wf-augment-smartlink
+  description: wf-augment-smartlink-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: circuit }
+  slot: LeftHand
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WFAutosurgeonLeftSmartlink
+  price: 800000
+
+- type: wfAugment
+  id: WFAugmentLeftFingerLighter
+  name: wf-augment-finger-lighter
+  description: wf-augment-finger-lighter-desc
+  icon: { sprite: Objects/Tools/lighters.rsi, state: zippo_icon_base }
+  slot: LeftHand
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonLeftFingerLighter
+  price: 100000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentLeftHandShield
+  name: wf-augment-hand-shield
+  description: wf-augment-hand-shield-desc
+  icon: { sprite: Objects/Weapons/Melee/e_shield.rsi, state: eshield-icon }
+  slot: LeftHand
+  kind: Upgrade
+  host: Synthetic
+  exclusive: HandShield
+  autosurgeon: WFAutosurgeonLeftHandShield
+  price: 1000000

@@ -1,0 +1,44 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from tgstation at commit https://github.com/tgstation/tgstation/commit/c7e14784b35b1a136351c396d3a546f461ee2451, whitened for tinting by Tools/_Forge/gen_plate_doll.py",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "head"
+        },
+        {
+            "name": "torso"
+        },
+        {
+            "name": "groin"
+        },
+        {
+            "name": "leftarm"
+        },
+        {
+            "name": "rightarm"
+        },
+        {
+            "name": "lefthand"
+        },
+        {
+            "name": "righthand"
+        },
+        {
+            "name": "leftleg"
+        },
+        {
+            "name": "rightleg"
+        },
+        {
+            "name": "leftfoot"
+        },
+        {
+            "name": "rightfoot"
+        }
+    ]
+}

@@ -1,0 +1,96 @@
+# Refits.
+
+# Missing parts.
+
+# Crane hydraulics when it starts moving.
+
+# Damage repair.
+
+# Random spots on the ship during a job.
+
+# Prototypes/_WF/Species/canine.yml species WFCanine
+- type: species
+  id: WFCanine
+  name: species-name-canine
+  roundStart: false # WOLFGATE(Species): hidden from lobby species selection for now (Forge)
+  prototype: WFMobCanine
+  sprites: WFMobCanineSprites
+  defaultSkinTone: "#985629"
+  markingLimits: WFMobCanineMarkingLimits
+  dollPrototype: WFMobCanineDummy
+  skinColoration: Hues
+  maleFirstNames: names_vulpkanin_male
+  femaleFirstNames: names_vulpkanin_female
+  lastNames: names_vulpkanin_last
+# Prototypes/_WF/Species/canine.yml supporting sprites
+- type: speciesBaseSprites
+  id: WFMobCanineSprites
+  sprites:
+    Head: WFMobCanineHead # the only difference from Vulpkanin: a snoutless head
+    Hair: MobHumanoidAnyMarking
+    FacialHair: MobHumanoidAnyMarking
+    Snout: MobHumanoidAnyMarking
+    Chest: MobVulpkaninTorso
+    UndergarmentTop: MobHumanoidAnyMarking
+    UndergarmentBottom: MobHumanoidAnyMarking
+    HeadTop: MobHumanoidAnyMarking
+    HeadSide: MobHumanoidAnyMarking
+    Tail: MobHumanoidAnyMarking
+    TailBehind: MobHumanoidAnyMarking
+    TailOversuit: MobHumanoidAnyMarking
+    Eyes: MobHumanoidEyes
+    LArm: MobVulpkaninLArm
+    RArm: MobVulpkaninRArm
+    LHand: MobVulpkaninLHand
+    RHand: MobVulpkaninRHand
+    LLeg: MobVulpkaninLLeg
+    RLeg: MobVulpkaninRLeg
+    LFoot: MobVulpkaninLFoot
+    RFoot: MobVulpkaninRFoot
+- type: humanoidBaseSprite
+  id: WFMobCanineHead
+  baseSprite:
+    sprite: _WF/Species/Mobs/Species/Canine/parts.rsi
+    state: head_m
+- type: humanoidBaseSprite
+  id: WFMobCanineHeadMale
+  baseSprite:
+    sprite: _WF/Species/Mobs/Species/Canine/parts.rsi
+    state: head_m
+- type: humanoidBaseSprite
+  id: WFMobCanineHeadFemale
+  baseSprite:
+    sprite: _WF/Species/Mobs/Species/Canine/parts.rsi
+    state: head_f
+- type: markingPoints
+  id: WFMobCanineMarkingLimits
+  points:
+    Hair:
+      points: 1
+      required: false
+    FacialHair:
+      points: 1
+      required: false
+    Tail:
+      points: 1
+      required: false
+      defaultMarkings: [ FoxTail ]
+    Head:
+      points: 4
+      required: false
+    Legs:
+      points: 8
+      required: false
+    Arms:
+      points: 8
+      required: false
+    Snout:
+      # Unlike Vulpkanin this is a real slot: the head has no muzzle of its own, so the snout marking is
+      # the whole muzzle and swapping it actually changes the face.
+      points: 1
+      required: true
+      defaultMarkings: [ SnoutLCanid ]
+    HeadTop:
+      points: 1
+      required: true
+      defaultMarkings: [ FoxEar ]

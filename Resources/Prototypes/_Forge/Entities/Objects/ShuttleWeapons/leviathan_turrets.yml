@@ -1,0 +1,169 @@
+# Leviathan T5 portable ship weapons — craft via organ-gated boards.
+
+# --- Drake: Starfire ---
+- type: entity
+  id: WeaponTurretForgeStarfirePortable
+  name: V-90 Starfire lance
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: Leviathan, T5, НЕ МАППИТЬ
+  description: A void-drake starfire organ wired into a capital energy lance. Melts shields first, then hull.
+  components:
+  - type: StaticPrice
+    price: 75000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_starfire.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 250000
+    startingCharge: 250000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.35
+    projectileSpeed: 110
+    shootThermalSignature: 80000000
+    soundGunshot:
+      path: /Audio/Magic/fireball.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 800
+  - type: SpaceArtillery
+    powerChargeRate: 800
+    powerUsePassive: 4000
+    powerUseActive: 0
+  - type: Actions
+  - type: ProjectileBatteryAmmoProvider
+    proto: ProjectileForgeVoidDrakeStarfire
+    fireCost: 12000
+  - type: RadarBlip
+    radarColor: "#C44DFF"
+    scale: 2.2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 400
+
+# --- Worm: Void Maw ---
+- type: entity
+  id: WeaponTurretForgeVoidMawPortable
+  name: V-W Void Maw driver
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: Leviathan, T5, НЕ МАППИТЬ
+  description: Spits void-worm acid at capital scale. Tears plating after the shield bubble fails.
+  components:
+  - type: StaticPrice
+    price: 70000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_voidmaw.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 220000
+    startingCharge: 220000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.45
+    projectileSpeed: 70
+    shootThermalSignature: 60000000
+    soundGunshot:
+      path: /Audio/Effects/Fluids/splat.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 700
+  - type: SpaceArtillery
+    powerChargeRate: 700
+    powerUsePassive: 3500
+    powerUseActive: 0
+  - type: Actions
+  - type: ProjectileBatteryAmmoProvider
+    proto: ProjectileForgeVoidWormAcid
+    fireCost: 10000
+  - type: RadarBlip
+    radarColor: "#5DFFC8"
+    scale: 2.2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 380
+
+# --- Medusa: Ion Harpoon ---
+- type: entity
+  id: WeaponTurretForgeIonHarpoonPortable
+  name: V-M Ion Harpoon battery
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: Leviathan, T5, НЕ МАППИТЬ
+  description: Medusa ion organs in a capital EMP lance. Shreds shields, then kills electronics.
+  components:
+  - type: StaticPrice
+    price: 72000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_ionharpoon.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 240000
+    startingCharge: 240000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 0.3
+    projectileSpeed: 100
+    shootThermalSignature: 50000000
+    soundGunshot:
+      path: /Audio/Effects/Lightning/lightningbolt.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 750
+  - type: SpaceArtillery
+    powerChargeRate: 750
+    powerUsePassive: 3800
+    powerUseActive: 0
+  - type: Actions
+  - type: ProjectileBatteryAmmoProvider
+    proto: ProjectileForgeVoidMedusaIon
+    fireCost: 11000
+  - type: RadarBlip
+    radarColor: "#88a0ff"
+    scale: 2.2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 390

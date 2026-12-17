@@ -1,0 +1,177 @@
+# Leviathan void plating — ~4× plastitanium HP (~12000). Shipyard upgrade from WallPlastitanium.
+
+- type: entity
+  parent: [ WallPlastitaniumIndestructible, BaseWallTierFive ]
+  id: WallVoidPlating
+  name: void plating wall
+  description: Leviathan-hide hull plating. Four times tougher than plastitanium once bonded at a drydock.
+  suffix: ""
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/plastitanium.rsi
+    color: "#6b5b8c"
+  - type: Icon
+    sprite: Structures/Walls/plastitanium.rsi
+  - type: IconSmooth
+    key: walls
+    base: plastitanium
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 11800
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ArmorThickness
+    thickness: 22
+    canBePierced: false
+  - type: ShipRepairable
+    repairTime: 14
+    repairCost: 20
+  - type: StaticPrice
+    price: 180
+  - type: RadiationBlocker
+    resistance: 8
+  - type: Tag
+    tags:
+    - Wall
+    - WallT5
+
+- type: entity
+  parent: [ WallPlastitaniumDiagonalIndestructible, BaseWallTierFive ]
+  id: WallVoidPlatingDiagonal
+  name: void plating wall
+  description: Leviathan-hide hull plating. Four times tougher than plastitanium once bonded at a drydock.
+  suffix: diagonal
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    state: state0
+    color: "#6b5b8c"
+  - type: Icon
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    state: state0
+  - type: IconSmooth
+    mode: Diagonal
+    key: walls
+    base: state
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 11800
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: ArmorThickness
+    thickness: 22
+    canBePierced: false
+  - type: ShipRepairable
+    repairTime: 14
+    repairCost: 20
+  - type: StaticPrice
+    price: 180
+  - type: RadiationBlocker
+    resistance: 8
+  - type: RCDDeconstructable
+    deconstructable: false
+  - type: Tag
+    tags:
+    - Wall
+    - WallT5
+    - Diagonal
+
+# EMP-absorbing lattice — medusa theme. Absorbs EMP pulses hitting the grid.
+
+- type: entity
+  parent: WallVoidPlating
+  id: WallVoidEmpLattice
+  name: void EMP lattice wall
+  description: Void plating threaded with medusa ion lattice. Absorbs EMP pulses so consoles behind it keep working.
+  components:
+  - type: Sprite
+    sprite: Structures/Walls/plastitanium.rsi
+    color: "#88a0ff"
+  - type: Icon
+    sprite: Structures/Walls/plastitanium.rsi
+  - type: EmpAbsorbingWall
+    absorbFraction: 0.35
+    absorbDamage:
+      types:
+        Shock: 40
+        Structural: 80
+  - type: StaticPrice
+    price: 280
+  - type: Tag
+    tags:
+    - Wall
+    - WallT5
+
+- type: entity
+  parent: WallVoidPlatingDiagonal
+  id: WallVoidEmpLatticeDiagonal
+  name: void EMP lattice wall
+  description: Void plating threaded with medusa ion lattice. Absorbs EMP pulses so consoles behind it keep working.
+  suffix: diagonal
+  components:
+  - type: Sprite
+    drawdepth: Walls
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    state: state0
+    color: "#88a0ff"
+  - type: Icon
+    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    state: state0
+  - type: EmpAbsorbingWall
+    absorbFraction: 0.35
+    absorbDamage:
+      types:
+        Shock: 40
+        Structural: 80
+  - type: StaticPrice
+    price: 280
+  - type: Tag
+    tags:
+    - Wall
+    - WallT5
+    - Diagonal

@@ -1,0 +1,36 @@
+# ---- Spawner tables, one per hall -------------------------------------------------------------------------------
+
+- type: entityTable
+  id: WFCavernFaunaThrasciasHollows
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCavernRimeBat
+      weight: 4
+    - id: WFMobCavernFrostWeaver
+      weight: 3
+    - id: MobArgocyteSlurva
+      weight: 2
+    - id: MobBearSpace
+      weight: 0.5
+- type: entityTable
+  id: WFCavernFaunaThrasciasFalls
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCavernRimeSlime
+      weight: 5
+    - id: WFMobThrasciasCrystalCrab
+      weight: 2
+    - id: WFMobCavernRimeBat
+      weight: 2
+    - id: MobArgocyteBarrier
+      weight: 1
+- type: entityTable
+  id: WFCavernFaunaThrasciasLake
+  table: !type:GroupSelector
+    children:
+    - id: MobPlasmaCrabNF
+      weight: 4
+    - id: WFMobThrasciasCrystalCrab
+      weight: 2
+    - id: MobWatcherIcewing
+      weight: 1

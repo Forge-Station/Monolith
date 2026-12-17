@@ -1,6 +1,6 @@
 # region Renegate
 - type: entity
-  parent: ClothingOuterStorageFoldableBase
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearRenegateT2]
   id: ClothingOuterArmorRenegates
   name: Renegates ballistic vest
   suffix: Ренегаты
@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/renegates.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -38,12 +39,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tsf_black.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.4
-        Heat: 0.5
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.475
+        Heat: 0.575
         Cold: 0.5
         Radiation: 0.4
         Caustic: 0.5
@@ -76,6 +78,8 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/vest_techniclogistic.rsi
     equippedState: equipped-OUTHERCLOTHING
+  - type: Armor
+    coverage: [Torso, Arm, Leg]
 
 #region Other
 - type: entity
@@ -89,12 +93,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/web_vest_sheriff.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.3
-        Heat: 0.3
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.45
+        Heat: 0.45
         Cold: 0.3
         Radiation: 0.5
         Shock: 0.5
@@ -115,12 +120,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/msf_vest.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.3
-        Slash: 0.3
-        Piercing: 0.2
-        Heat: 0.2
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.5
         Cold: 0.2
         Radiation: 0.3
         Shock: 0.2
@@ -145,11 +151,12 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tact_contractor.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
         Slash: 0.6
-        Piercing: 0.3
+        Piercing: 0.4
         Heat: 0.8
         Cold: 0.8
         Shock: 0.8
@@ -172,12 +179,13 @@
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.35
-        Heat: 0.3
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.475
+        Heat: 0.425
         Cold: 0.3
         Radiation: 0.5
         Shock: 0.5
@@ -198,6 +206,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tti_west.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.65
@@ -231,12 +240,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/commander_tti_vest.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.4
-        Heat: 0.5
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.475
+        Heat: 0.575
         Radiation: 0.4
         Caustic: 0.3
   - type: FireProtection

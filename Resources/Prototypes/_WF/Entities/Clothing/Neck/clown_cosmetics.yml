@@ -1,0 +1,6 @@
+- type: entity
+  parent: [ ClothingNeckBase]
+  id: WFClothingNeckRuffle
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Neck/Misc/ruffle.rsi

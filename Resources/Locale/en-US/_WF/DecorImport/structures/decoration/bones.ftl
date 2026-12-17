@@ -1,0 +1,17 @@
+ent-TgStatueBoneRib = colossal rib
+    .desc = It's staggering to think that something this big could have lived, let alone died.
+ent-TgStatueBoneRib2 = { ent-TgStatueBoneRib }
+    .desc = { ent-TgStatueBoneRib.desc }
+ent-TgStatueBoneSkull = colossal skull
+    .desc = The gaping maw of a dead, titanic monster.
+ent-TgBoneSkullHalf = colossal skull
+    .desc = The gaping maw of a dead, titanic monster. This one is cracked in half.
+ent-TgBoneSkullHalf2 = { ent-TgBoneSkullHalf }
+    .desc = { ent-TgBoneSkullHalf.desc }
+ent-CoyoteChompBonesLbone = bone
+ent-CoyoteChompBonesLribs = ribs
+ent-CoyoteChompBonesLribs1 = ribs
+ent-CoyoteChompBonesLskullW = forested skull
+    .desc = "If we are really dying, let us hear the rattle in our throats and feel cold in the extremities; if we are alive, let us go about our business." Beast, what were you, how did you die?
+ent-ADTAncientAnimalLeftBone = large bone
+    .desc = a large bone that belongs to the unknown creature.

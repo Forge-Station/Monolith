@@ -1,0 +1,84 @@
+- type: entity
+  id: HardpointBallisticLight
+  parent: BaseHardpoint
+  name: light ballistic hardpoint
+  components:
+  - type: Hardpoint
+    class: Ballistic
+    size: Light
+  - type: ApcPowerReceiver
+    powerLoad: 10000
+  - type: Sprite
+    sprite: _Crescent/Structures/hardpoints.rsi
+    state: medium
+  - type: ShipRepairable
+    repairTime: 40
+    repairCost: 15
+
+- type: entity
+  id: HardpointBallisticMedium
+  parent: BaseHardpoint
+  name: medium ballistic hardpoint
+  components:
+  - type: Hardpoint
+    class: Ballistic
+    size: Medium
+  - type: ApcPowerReceiver
+    powerLoad: 10000
+  - type: Sprite
+    sprite: _Crescent/Structures/hardpoints.rsi
+    state: medium
+  - type: ShipRepairable
+    repairTime: 60
+    repairCost: 20
+
+- type: entity
+  id: HardpointBallisticHeavy
+  parent: BaseHardpoint
+  name: heavy ballistic hardpoint
+  components:
+  - type: Hardpoint
+    class: Ballistic
+    size: Heavy
+  - type: ApcPowerReceiver
+    powerLoad: 10000
+  - type: Sprite
+    sprite: _Crescent/Structures/hardpoints.rsi
+    state: medium
+  - type: ShipRepairable
+    repairTime: 80
+    repairCost: 25
+
+- type: entity
+  id: HardpointBallisticSuperheavy
+  parent: BaseHardpoint
+  name: superheavy ballistic hardpoint
+  components:
+  - type: Hardpoint
+    class: Ballistic
+    size: Superheavy
+  - type: ApcPowerReceiver
+    powerLoad: 10000
+  - type: Sprite
+    sprite: _Crescent/Structures/hardpoints.rsi
+    state: medium
+  - type: ShipRepairable
+    repairTime: 100
+    repairCost: 30
+
+- type: entity
+  id: HardpointBallisticSuperlight
+  parent: BaseHardpoint
+  name: superlight ballistic hardpoint
+  components:
+  - type: Hardpoint
+    class: Ballistic
+    size: Superlight
+  - type: ApcPowerReceiver
+    powerLoad: 10000
+  - type: Sprite
+    sprite: _Crescent/Structures/hardpoints.rsi
+    state: medium
+  - type: ShipRepairable
+    repairTime: 20
+    repairCost: 10

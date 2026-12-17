@@ -1,0 +1,55 @@
+- type: decal
+  id: RMCDecalRoadTiremark1
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_1
+
+- type: decal
+  id: RMCDecalRoadTiremark2
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_2
+
+- type: decal
+  id: RMCDecalRoadTiremark3
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_3
+
+- type: decal
+  id: RMCDecalRoadTiremark4
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_4
+
+- type: decal
+  id: RMCDecalRoadTiremark5
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_5
+
+- type: decal
+  id: RMCDecalRoadTiremark6
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_6
+
+- type: decal
+  id: RMCDecalRoadTiremark7
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_7
+
+- type: decal
+  id: RMCDecalRoadTiremark8
+  tags: [ station, markings ]
+  sprite:
+    sprite: _WF/Streets/Decals/road.rsi
+    state: tiremarks_8

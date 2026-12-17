@@ -17,5 +17,7 @@ public sealed partial class ExaminableSatiationComponent : Component
     /// Examination localization string IDs per threshold per satiation type.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
-    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<LocId?>> Satiations;
+    // Forge-Change-Start: initialize so client-side state handling never hits a null dictionary
+    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<LocId?>> Satiations = new();
+    // Forge-Change-End
 }

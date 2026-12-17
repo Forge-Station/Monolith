@@ -1,6 +1,6 @@
 # BSII-20 "Requiem" hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegatebsii20
   name: BSII-20 "Requiem" hardsuit
   suffix: Renegates
@@ -46,7 +46,7 @@
 
 # lightweight jauggernaut hardsuit BSII-300 "Locksmith"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateLightweightJuggernaut
   name: lightweight jauggernaut hardsuit BSII-300 "Locksmith"
   suffix: Renegates
@@ -64,10 +64,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.425
-        Heat: 0.5
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Radiation: 0.275
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -90,7 +90,7 @@
 
 # CRIII-200 "Bug" hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegatecriii200
   name: CRIII-200 "Bug" hardsuit
   suffix: Renegates
@@ -108,10 +108,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.4
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.5
         Radiation: 0.3
         Shock: 0.8
         Caustic: 0.5
@@ -135,7 +135,7 @@
 
 # OIII-18 "Omega" hardsuit
 - type: entity
-  parent: [ ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, ClothingFlightProfileMedium ] # добавить биолок если такой появится
+  parent: [ ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, MonoEnergyShieldClothing, ClothingFlightProfileMedium ] # добавить биолок если такой появится
   id: ClothingOuterHardsuitRenegateEnergyShield
   name: OIII-18 "Omega" hardsuit
   suffix: Renegates
@@ -203,7 +203,7 @@
 
 # YIV3020 "Svyatogor" juggernaut suit
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, ClothingFlightProfileHard]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileHard]
   id: ClothingOuterHardsuitRenegateHeavyJuggernaut
   name: YIV3020 "Svyatogor" juggernaut suit
   suffix: Renegates
@@ -226,10 +226,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.25
-        Heat: 0.325
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.525
         Radiation: 0.15
         Shock: 0.6
         Caustic: 0.6
@@ -253,7 +253,7 @@
 
 # SYS-549 "Cloak"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateStealth
   name: hardsuit SYS-549 "Cloak"
   suffix: Renegates
@@ -298,7 +298,7 @@
 
 # RMP-240 "Cicada"
 - type: entity
-  parent: [ForgeClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearRenegateT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegateAdvancedLight
   name: hardsuit RMP-240 "Cicada"
   suffix: Renegates
@@ -318,10 +318,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.425
-        Slash: 0.425
-        Piercing: 0.4
-        Heat: 0.425
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.5
+        Heat: 0.525
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance
@@ -343,7 +343,7 @@
 
 # LRC-4034 "Prism"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegateReflectElite
   name: hardsuit LRC-4034 "Prism"
   suffix: Renegates
@@ -363,11 +363,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
+        Blunt: 0.575
+        Slash: 0.575
+        Piercing: 0.5
         Shock: 0.75
-        Heat: 0.4
+        Heat: 0.45
         Radiation: 0.05
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -395,7 +395,7 @@
 
 # CRIII-278 "Sequent"
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateCommander
   name: hardsuit CRIII-278 "Sequent"
   suffix: Renegates
@@ -410,10 +410,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.375
-        Heat: 0.35
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.475
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.5

@@ -1,0 +1,17 @@
+wolfmed-cause-traumaticshock = травматический шок
+wolfmed-cause-traumaticshock-title = Сбит с ног: травматический шок
+wolfmed-cause-traumaticshock-title-out = Без сознания: травматический шок
+wolfmed-cause-traumaticshock-symptom = Грудь и голова тяжело ранены. Тело отключается, чтобы выжить.
+wolfmed-cause-traumaticshock-help = Обработайте раны торса и головы: препараты от ушибов и ожогов, швы, бинты.
+wolfmed-cause-traumaticshock-help-blocked = Подняться поможет лечение торса и головы и устранение остальных проблем.
+wolfmed-cause-traumaticshock-help-out = Вы очнётесь, когда раны торса и головы будут обработаны.
+wolfmed-cause-traumaticshock-help-out-blocked = Вы не очнётесь, пока не вылечат торс и голову и не устранят остальные причины.
+wolfmed-cause-traumaticshock-down = Удары по телу сбивают вас с ног.
+wolfmed-cause-traumaticshock-out = Тело не выдерживает, и всё темнеет.
+wolfmed-cause-traumaticshock-wake = Вы приходите в себя, всё тело ноет.
+wolfmed-cause-traumaticshock-stand = Шок отступает настолько, что вы можете встать.
+wolfmed-vitals-cause-traumaticshock = травматический шок
+alerts-wolfmed-downed-traumaticshock-name = Сбит с ног: травматический шок
+alerts-wolfmed-downed-traumaticshock-desc = Торс и голова тяжело ранены. Обработайте эти раны, чтобы встать. Вы можете ползти.
+alerts-wolfmed-out-traumaticshock-name = Без сознания: травматический шок
+alerts-wolfmed-out-traumaticshock-desc = Вы очнётесь, когда раны торса и головы будут обработаны.

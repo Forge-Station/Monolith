@@ -3,6 +3,7 @@
   name: job-name-pilot
   description: job-description-pilot
   playTimeTracker: JobPilot
+  setPreference: false # Forge-Change: job disabled
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 28800 # mono - change to 8hrs

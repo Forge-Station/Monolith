@@ -1,0 +1,149 @@
+- type: entity
+  name: Imperial Mark
+  parent: BaseItem
+  id: ImperialMark
+  suffix: 100 IM
+  description: A token of the Sacred Vermillion Empire, paid for contraband handed in to the throne. It can be exchanged at an imperial requisition station.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/ttiuplinkcoin.rsi
+    state: coin_5
+    layers:
+    - state: coin_5
+      map: ["base"]
+  - type: Item
+    sprite: _Forge/Objects/Materials/ttiuplinkcoin.rsi
+    size: Tiny
+  - type: Stack
+    count: 100
+    stackType: ImperialMark
+    baseLayer: base
+    layerStates:
+    - coin
+    - coin_2
+    - coin_3
+    - coin_4
+    - coin_5
+  - type: StaticPrice
+    price: 0
+  - type: StackPrice
+    price: 400
+  - type: Currency
+    price:
+      ImperialMark: 1
+  - type: Appearance
+
+- type: entity
+  parent: ImperialMark
+  id: ImperialMark1
+  suffix: 1 IM
+  components:
+  - type: Sprite
+    state: coin
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: ImperialMark
+  id: ImperialMark5
+  suffix: 5 IM
+  components:
+  - type: Sprite
+    state: coin_2
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: ImperialMark
+  id: ImperialMark25
+  suffix: 25 IM
+  components:
+  - type: Sprite
+    state: coin_3
+  - type: Stack
+    count: 25
+
+- type: entity
+  parent: ImperialMark
+  id: ImperialMark50
+  suffix: 50 IM
+  components:
+  - type: Sprite
+    state: coin_4
+  - type: Stack
+    count: 50
+
+- type: entity
+  name: Renegade Scrip
+  parent: BaseItem
+  id: RenegadeScrip
+  suffix: 100 RS
+  description: A token of the Renegade colonies, paid for contraband handed in to the cause. It can be exchanged at a renegade requisition station.
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/ttiuplinkcoin.rsi
+    state: coin_5
+    layers:
+    - state: coin_5
+      map: ["base"]
+  - type: Item
+    sprite: _Forge/Objects/Materials/ttiuplinkcoin.rsi
+    size: Tiny
+  - type: Stack
+    count: 100
+    stackType: RenegadeScrip
+    baseLayer: base
+    layerStates:
+    - coin
+    - coin_2
+    - coin_3
+    - coin_4
+    - coin_5
+  - type: StaticPrice
+    price: 0
+  - type: StackPrice
+    price: 400
+  - type: Currency
+    price:
+      RenegadeScrip: 1
+  - type: Appearance
+
+- type: entity
+  parent: RenegadeScrip
+  id: RenegadeScrip1
+  suffix: 1 RS
+  components:
+  - type: Sprite
+    state: coin
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: RenegadeScrip
+  id: RenegadeScrip5
+  suffix: 5 RS
+  components:
+  - type: Sprite
+    state: coin_2
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: RenegadeScrip
+  id: RenegadeScrip25
+  suffix: 25 RS
+  components:
+  - type: Sprite
+    state: coin_3
+  - type: Stack
+    count: 25
+
+- type: entity
+  parent: RenegadeScrip
+  id: RenegadeScrip50
+  suffix: 50 RS
+  components:
+  - type: Sprite
+    state: coin_4
+  - type: Stack
+    count: 50

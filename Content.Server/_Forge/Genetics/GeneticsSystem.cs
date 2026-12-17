@@ -2,7 +2,9 @@ using System.Linq;
 using Content.Shared._EinsteinEngines.Silicon.Components;
 using Content.Shared._Forge.Genetics;
 using Content.Shared._Forge.Genetics.Components;
+using Content.Shared._Forge.Genetics.Mutations;
 using Content.Shared.Cloning;
+using Content.Shared.Damage.Components;
 using Content.Shared.Damage;
 using Content.Shared.Forensics.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -39,6 +41,8 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         base.Initialize();
         SubscribeLocalEvent<GenomeComponent, CloningEvent>(OnCloned);
         SubscribeLocalEvent<GenomeComponent, MapInitEvent>(OnGenomeInit);
+        // MapInit on humanoids is already taken by the synthetic chassis panel. Startup is free.
+        SubscribeLocalEvent<HumanoidAppearanceComponent, ComponentStartup>(OnHumanoidStartup);
         InitializeRadiation();
         InitializeInstability();
         InitializeRecipes();
@@ -51,6 +55,16 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         EnsureRecipes();
         EnsureBranches(ent.Comp);
         Dirty(ent);
+    }
+
+    private void OnHumanoidStartup(Entity<HumanoidAppearanceComponent> ent, ref ComponentStartup args)
+    {
+        if (IsSteel(ent))
+            return;
+
+        var genome = EnsureComp<GenomeComponent>(ent);
+        EnsureRecipes();
+        EnsureBranches(genome);
     }
 
     public void EnsureBranches(GenomeComponent genome)
@@ -80,6 +94,9 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
                 continue;
 
             state.AppliedComponents.Clear();
+            state.ProtectionKeys.Clear();
+            state.StackedCough = false;
+            state.StackedDamage = false;
             ApplyGeneComponents(args.Target, id, state);
             var ev = new GeneActivatedEvent(id);
             RaiseLocalEvent(args.Target, ref ev);
@@ -123,10 +140,10 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         if (!Prototypes.TryIndex<EntityPrototype>(species.Prototype, out var mob))
             return false;
 
-        if (mob.TryGetComponent<SiliconComponent>(out _, EntityManager.ComponentFactory))
+        if (mob.TryComp<SiliconComponent>(out _, EntityManager.ComponentFactory))
             return true;
 
-        return mob.TryGetComponent<DamageableComponent>(out var damage, EntityManager.ComponentFactory)
+        return mob.TryComp<DamageableComponent>(out var damage, EntityManager.ComponentFactory)
                && damage.DamageContainerID == SteelDamageContainer;
     }
 
@@ -218,6 +235,12 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         if (!Prototypes.TryIndex<GenePrototype>(geneId, out var proto))
             return false;
 
+        if (proto.Complex)
+        {
+            state.Identified = true;
+            return ImplantComplex(uid, geneId, GetRecipe(geneId), 0, genome);
+        }
+
         WriteRecipeToBranch(genome, proto);
         state.Identified = true;
         state.Completion = 100;
@@ -235,10 +258,12 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         if (!Prototypes.TryIndex<GenePrototype>(geneId, out var proto))
             return false;
 
-        if (requireAssembled && !IsAssembled(genome, proto))
+        if (requireAssembled && !state.Forced && !IsAssembled(genome, proto))
             return false;
 
-        RemoveGeneComponents(uid, state);
+        RemoveGeneComponents(uid, geneId, state);
+        state.Forced = false;
+        state.InstabilityBonus = 0;
         state.Active = false;
         RecalculateInstability(genome);
         RefreshVisuals(uid, genome);
@@ -399,26 +424,37 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
             return;
 
         EnsureBranches(genome);
-        var branch = _random.Pick(Enum.GetValues<GeneBranch>());
-        var strand = GetBranchSequence(genome, branch);
-        var index = _random.Next(strand.Count);
-        strand[index] = _random.Prob(0.65f)
-            ? DnaSequence.NextCodon(strand[index])
-            : _random.Pick(DnaSequence.Codons);
+        var flips = Math.Clamp(completionDelta / 12, 1, 4);
+        var touched = new HashSet<GeneBranch>();
+        for (var flip = 0; flip < flips; flip++)
+        {
+            var branch = _random.Pick(Enum.GetValues<GeneBranch>());
+            var strand = GetBranchSequence(genome, branch);
+            var index = _random.Next(strand.Count);
+            strand[index] = _random.Prob(0.65f)
+                ? DnaSequence.NextCodon(strand[index])
+                : _random.Pick(DnaSequence.Codons);
+            touched.Add(branch);
+        }
 
-        ClearAssemblyHints(genome, branch);
+        foreach (var branch in touched)
+            ClearAssemblyHints(genome, branch);
+
         SyncGeneCompletions(uid, genome);
         Dirty(uid, genome);
 
         if (!activateOnComplete)
             return;
 
-        foreach (var geneId in EnumerateRoundGenes(branch))
+        foreach (var branch in touched)
         {
-            if (!Prototypes.TryIndex<GenePrototype>(geneId, out var proto) || !IsAssembled(genome, proto))
-                continue;
+            foreach (var geneId in EnumerateRoundGenes(branch))
+            {
+                if (!Prototypes.TryIndex<GenePrototype>(geneId, out var proto) || !IsAssembled(genome, proto))
+                    continue;
 
-            TryActivateGene(uid, proto.ID, genome);
+                TryActivateGene(uid, proto.ID, genome);
+            }
         }
     }
 
@@ -436,17 +472,26 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         }
     }
 
-    private bool TryPickRandomGene(GenomeComponent genome, out string geneId)
+    /// <summary>
+    /// One non-complex gene from this round. Used when mutagen rewrites a blood tube.
+    /// </summary>
+    public bool TryPickTubeMutation(out string geneId)
+    {
+        return TryPickWeighted(proto =>
+                !proto.Complex
+                && proto.SequenceLength > 0
+                && IsGeneInRound(proto.ID),
+            out geneId);
+    }
+
+    private bool TryPickWeighted(Func<GenePrototype, bool> filter, out string geneId)
     {
         geneId = string.Empty;
         var options = new List<(string Id, float Weight)>();
 
         foreach (var proto in Prototypes.EnumeratePrototypes<GenePrototype>())
         {
-            if (!IsGeneInRound(proto.ID))
-                continue;
-
-            if (proto.Unique && genome.Genes.TryGetValue(proto.ID, out var existing) && existing.Active)
+            if (!filter(proto))
                 continue;
 
             options.Add((proto.ID, MathF.Max(proto.Weight, 0.01f)));
@@ -494,18 +539,110 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
         foreach (var (name, data) in proto.Components)
         {
             var newComp = (Component) Factory.GetComponent(name);
-            if (HasComp(uid, newComp.GetType()))
-                continue;
-
             object? temp = newComp;
             _serialization.CopyTo(data.Component, ref temp);
-            EntityManager.AddComponent(uid, (Component) temp!);
+            var copied = (Component) temp!;
+
+            if (copied is DamageProtectionBuffComponent protection)
+            {
+                MergeProtection(uid, state, protection);
+                continue;
+            }
+
+            if (copied is GeneticCoughComponent cough)
+            {
+                MergeCough(uid, geneId, state, cough);
+                continue;
+            }
+
+            if (copied is GeneticDamageModifierComponent damage)
+            {
+                MergeDamage(uid, geneId, state, damage);
+                continue;
+            }
+
+            if (HasComp(uid, copied.GetType()))
+                continue;
+
+            EntityManager.AddComponent(uid, copied);
             state.AppliedComponents.Add(name);
         }
     }
 
-    private void RemoveGeneComponents(EntityUid uid, GeneState state)
+    private void MergeProtection(EntityUid uid, GeneState state, DamageProtectionBuffComponent incoming)
     {
+        var buff = EnsureComp<DamageProtectionBuffComponent>(uid);
+        state.ProtectionKeys.Clear();
+        foreach (var (key, set) in incoming.Modifiers)
+        {
+            buff.Modifiers[key] = set;
+            state.ProtectionKeys.Add(key);
+        }
+
+        Dirty(uid, buff);
+    }
+
+    private void MergeCough(EntityUid uid, string geneId, GeneState state, GeneticCoughComponent incoming)
+    {
+        var cough = EnsureComp<GeneticCoughComponent>(uid);
+        var min = incoming.MinInterval;
+        var max = incoming.MaxInterval;
+        if (max < min)
+            (min, max) = (max, min);
+
+        cough.Sources[geneId] = new GeneticCoughSource
+        {
+            Emote = incoming.Emote,
+            MinInterval = min,
+            MaxInterval = max,
+            NextIncident = _timing.CurTime + TimeSpan.FromSeconds(_random.NextFloat(min, max)),
+        };
+        state.StackedCough = true;
+        Dirty(uid, cough);
+    }
+
+    private void MergeDamage(EntityUid uid, string geneId, GeneState state, GeneticDamageModifierComponent incoming)
+    {
+        var damage = EnsureComp<GeneticDamageModifierComponent>(uid);
+        damage.Factors[geneId] = incoming.Coefficient;
+        state.StackedDamage = true;
+        Dirty(uid, damage);
+    }
+
+    private void RemoveGeneComponents(EntityUid uid, string geneId, GeneState state)
+    {
+        if (state.ProtectionKeys.Count > 0 && TryComp<DamageProtectionBuffComponent>(uid, out var buff))
+        {
+            foreach (var key in state.ProtectionKeys)
+                buff.Modifiers.Remove(key);
+
+            state.ProtectionKeys.Clear();
+            if (buff.Modifiers.Count == 0)
+                RemComp<DamageProtectionBuffComponent>(uid);
+            else
+                Dirty(uid, buff);
+        }
+
+        if (state.StackedCough && TryComp<GeneticCoughComponent>(uid, out var cough))
+        {
+            cough.Sources.Remove(geneId);
+            state.StackedCough = false;
+            if (cough.Sources.Count == 0)
+                RemComp<GeneticCoughComponent>(uid);
+            else
+                Dirty(uid, cough);
+        }
+
+        if (state.StackedDamage && TryComp<GeneticDamageModifierComponent>(uid, out var damage))
+        {
+            damage.Factors.Remove(geneId);
+            state.StackedDamage = false;
+            if (damage.Factors.Count == 0)
+                RemComp<GeneticDamageModifierComponent>(uid);
+            else
+                Dirty(uid, damage);
+        }
+
         foreach (var name in state.AppliedComponents)
         {
             if (Factory.TryGetRegistration(name, out var registration))

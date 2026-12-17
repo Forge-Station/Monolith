@@ -1,0 +1,12 @@
+ent-WFRemadeNest = nest
+    .desc = A lump of flesh that slowly makes the dead get up. It never holds more than a couple at a time.
+wf-remade-snare-trip = Something coils round your legs and drags you down!
+wf-remade-maw-warn-self = The maw stretches out to grab you! Get off it now!
+wf-remade-maw-warn-other = The maw stretches out to grab {THE($target)}!
+wf-remade-maw-grab = The maw drags {THE($target)} into itself!
+wf-remade-maw-bite = The maw bites {THE($target)}.
+wf-remade-maw-limb = The maw tears a limb off {THE($target)} and swallows it!
+wf-remade-maw-pull = You get hold of {THE($target)} and start pulling.
+wf-remade-maw-struggle = You wrench against the maw.
+wf-remade-maw-freed = {CAPITALIZE(THE($target))} comes free of the maw.
+wf-remade-eye-watched = A shiver runs down your spine. You are being watched.

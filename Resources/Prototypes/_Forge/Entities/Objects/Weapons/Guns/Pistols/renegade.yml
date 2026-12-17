@@ -1,6 +1,6 @@
 - type: entity
   name: NEK'o Type-05 "Tiran" (5.7x28mm)
-  parent: BaseWeaponPistol
+  parent: [BaseWeaponPistol, BaseFactionGearImperialT2]
   id: WeaponPistolTiran
   description: A modern looking semi-automatic pistol for resistance forces. Convenient and energy-efficient, but uses small caliber cartridges.
   components:

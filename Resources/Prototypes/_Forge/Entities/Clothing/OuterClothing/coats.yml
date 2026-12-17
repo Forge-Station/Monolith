@@ -1,6 +1,6 @@
 # region Empire
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireWindbreaker
   name: empire guardian windbreaker
   description: Windbreaker for empire guardians
@@ -31,6 +31,7 @@
   name: empire guardian windbreaker
   components:
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -52,7 +53,7 @@
         ents: []
 
 - type: entity
-  parent: [ ClothingOuterStorageFoldableBase ]
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireInqWindbreaker
   name: empire inquisitor windbreaker
   description: Windbreaker for empire inquisitor
@@ -62,6 +63,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/empireinqwindbreaker.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -99,6 +101,7 @@
         occludes: true
         ents: []
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -121,6 +124,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/tti_robe.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.8
@@ -164,6 +168,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/operator.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -179,6 +184,7 @@
   id: ClothingOuterCoatEmpireOperatorOpened
   components:
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -196,7 +202,7 @@
         ents: []
 
 - type: entity
-  parent: ClothingOuterCoatHoSTrench
+  parent: [ClothingOuterCoatHoSTrench, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpireLord
   name: lord armored greatcoat
   description: lord armored greatcoat
@@ -206,6 +212,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/empirelord.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -220,7 +227,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafect
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat
@@ -230,6 +237,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/preafect.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -244,7 +252,7 @@
     damageCoefficient: 0.6
 
 - type: entity
-  parent: ClothingOuterStorageBase
+  parent: [ClothingOuterStorageBase, BaseFactionGearImperialT1]
   id: ClothingOuterCoatEmpirePreafectA
   name: empire preafect armored greatcoat
   description: empire preafect armored greatcoat
@@ -254,6 +262,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/preafect_a.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -304,12 +313,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/dso.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.3
-        Heat: 0.3
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.45
+        Heat: 0.45
         Radiation: 0.5
         Caustic: 0.5
   - type: FireProtection
@@ -328,12 +338,13 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Coats/syndicate.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.3
-        Heat: 0.3
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.45
+        Heat: 0.45
         Cold: 0.3
         Radiation: 0.5
         Shock: 0.5

@@ -1,0 +1,50 @@
+wf-crew-setup-navigation-tuning = Flight tuning...
+wf-crew-setup-navigation-help = Customize this scenario's flight limits. Selecting a profile replaces the values below; edits stay local until you create the crew or save its settings. Hull clearance still applies to orbit distances.
+wf-crew-setup-navigation-profile = Navigation profile
+wf-crew-setup-navigation-custom = Custom values
+wf-crew-setup-navigation-defaults = Safe defaults
+wf-crew-setup-navigation-reset = Reset flight tuning to safe defaults
+wf-crew-setup-navigation-bounds = Allowed range: { $min } to { $max }
+wf-crew-setup-navigation-invalid-value = Flight tuning: { $setting } must be a finite number from { $min } to { $max }.
+wf-crew-setup-navigation-invalid-hold = Flight tuning: the hold return tolerance must not exceed the hold drift limit.
+wf-crew-setup-navigation-category-speeds = Speeds
+wf-crew-setup-navigation-category-handling = Handling
+wf-crew-setup-navigation-category-clearances = Clearances
+wf-crew-setup-navigation-category-docking = Docking
+wf-crew-setup-navigation-cruise-speed = Travel speed (m/s, 0 = hull maximum)
+wf-crew-setup-navigation-follow-speed = Follow / escort speed (m/s, 0 = hull maximum)
+wf-crew-setup-navigation-loiter-speed = Loiter speed (m/s)
+wf-crew-setup-navigation-circle-speed = Circle speed (m/s)
+wf-crew-setup-navigation-attack-speed = Attack speed (m/s, 0 = hull maximum)
+wf-crew-setup-navigation-hold-correction-speed = Hold correction speed (m/s)
+wf-crew-setup-navigation-near-target-speed = Near-target speed (m/s, 0 = hull maximum)
+wf-crew-setup-navigation-maximum-turn-rate = Maximum turn rate (rad/s)
+wf-crew-setup-navigation-orbit-lookahead-angle = Orbit look-ahead angle (degrees)
+wf-crew-setup-navigation-thrust-multiplier = Linear thrust multiplier
+wf-crew-setup-navigation-angular-thrust-multiplier = Turning thrust multiplier
+wf-crew-setup-navigation-braking-lookahead = Braking lookahead (seconds)
+wf-crew-setup-navigation-speed-tolerance = Speed tolerance (m/s)
+wf-crew-setup-navigation-arrival-speed = Arrival speed tolerance (m/s)
+wf-crew-setup-navigation-hold-angular-speed = Hold turn tolerance (rad/s)
+wf-crew-setup-navigation-navigation-clearance = Hull clearance (metres)
+wf-crew-setup-navigation-hold-range = Hold drift limit (metres)
+wf-crew-setup-navigation-hold-return-range = Hold return tolerance (metres)
+wf-crew-setup-navigation-escort-range = Formation tolerance (metres)
+wf-crew-setup-navigation-escort-heading-range = Formation heading range (metres)
+wf-crew-setup-navigation-attack-range = Minimum attack radius (metres)
+wf-crew-setup-navigation-evasion-buffer = Evasion clearance (metres)
+wf-crew-setup-navigation-evasion-lookahead = Evasion lookahead (seconds)
+wf-crew-setup-navigation-dock-approach-speed = Dock approach speed (m/s)
+wf-crew-setup-navigation-dock-creep-speed = Dock final approach speed (m/s)
+wf-crew-setup-navigation-undock-speed = Undocking speed (m/s)
+wf-crew-setup-navigation-dock-evasion-buffer = Dock evasion clearance (metres)
+wf-crew-setup-navigation-dock-evasion-lookahead = Dock evasion lookahead (seconds)
+wf-crew-setup-navigation-dock-standoff = Dock approach distance (metres)
+wf-crew-setup-navigation-dock-alignment-range = Dock alignment distance (metres)
+wf-crew-setup-navigation-dock-standoff-range = Dock approach tolerance (metres)
+wf-crew-setup-navigation-dock-creep-range = Dock final tolerance (metres)
+wf-crew-setup-navigation-dock-settle-speed = Dock settle speed tolerance (m/s)
+wf-crew-setup-navigation-dock-settle-turn-rate = Dock settle turn tolerance (rad/s)
+wf-crew-setup-navigation-dock-approach-timeout = Dock approach timeout (seconds)
+wf-crew-setup-navigation-dock-settle-timeout = Dock settling timeout (seconds)
+wf-crew-setup-navigation-dock-creep-timeout = Dock final approach timeout (seconds)

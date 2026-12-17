@@ -283,3 +283,24 @@
     sprite: _Mono/Clothing/Belt/tarkhan.rsi
   - type: ExplosionResistance
     damageCoefficient: 0.5
+
+- type: entity
+  parent: ClothingBeltSheathVizier
+  id: ClothingBeltSheathVizierFilled
+  suffix: Filled
+  components:
+  - type: ContainerFill
+    containers:
+      sheath:
+      - WeaponVizierShamshir
+      holster:
+      - WeaponRevolverDragoon
+
+- type: entity
+  id: ClothingBeltPDVInfantry
+  name: PD infantry webbing
+  parent: NFClothingBeltStorageBase
+  description: Standard webbing for PD infantry.
+  components:
+  - type: Clothing
+    sprite: _Mono/Clothing/Belt/pdv_webbing.rsi

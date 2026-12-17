@@ -65,6 +65,8 @@ public sealed class ChannelSelectorButton : ChatPopupButton<ChannelSelectorPopup
             ChatSelectChannel.OOC => Color.LightSkyBlue,
             ChatSelectChannel.Dead => Color.MediumPurple,
             ChatSelectChannel.Admin => Color.HotPink,
+            ChatSelectChannel.Subtle => ChatChannelExtensions.SubtleColor, // WOLFGATE(Subtle)
+            ChatSelectChannel.SubtleOOC => ChatChannelExtensions.SubtleOocColor, // WOLFGATE(Subtle)
             _ => Color.DarkGray
         };
     }

@@ -84,6 +84,8 @@ public sealed partial class ChatUIController : UIController
         {SharedChatSystem.EmotesPrefix, ChatSelectChannel.Emotes},
         {SharedChatSystem.EmotesAltPrefix, ChatSelectChannel.Emotes},
         {SharedChatSystem.AdminPrefix, ChatSelectChannel.Admin},
+        {SharedChatSystem.SubtlePrefix, ChatSelectChannel.Subtle}, // WOLFGATE(Subtle)
+        {SharedChatSystem.SubtleOocPrefix, ChatSelectChannel.SubtleOOC}, // WOLFGATE(Subtle)
         {SharedChatSystem.RadioCommonPrefix, ChatSelectChannel.Radio},
         {SharedChatSystem.DeadPrefix, ChatSelectChannel.Dead},
         {SharedChatSystem.CollectiveMindPrefix, ChatSelectChannel.CollectiveMind}
@@ -98,6 +100,8 @@ public sealed partial class ChatUIController : UIController
         {ChatSelectChannel.OOC, SharedChatSystem.OOCPrefix},
         {ChatSelectChannel.Emotes, SharedChatSystem.EmotesPrefix},
         {ChatSelectChannel.Admin, SharedChatSystem.AdminPrefix},
+        {ChatSelectChannel.Subtle, SharedChatSystem.SubtlePrefix}, // WOLFGATE(Subtle)
+        {ChatSelectChannel.SubtleOOC, SharedChatSystem.SubtleOocPrefix}, // WOLFGATE(Subtle)
         {ChatSelectChannel.Radio, SharedChatSystem.RadioCommonPrefix},
         {ChatSelectChannel.Dead, SharedChatSystem.DeadPrefix},
         {ChatSelectChannel.CollectiveMind, SharedChatSystem.CollectiveMindPrefix} // Goobstation - Starlight collective mind port
@@ -535,6 +539,7 @@ public sealed partial class ChatUIController : UIController
         CanSendChannels |= ChatSelectChannel.LOOC;
         FilterableChannels |= ChatChannel.OOC;
         FilterableChannels |= ChatChannel.LOOC;
+        FilterableChannels |= ChatChannel.SubtleOOC; // WOLFGATE(Subtle)
 
         // can always hear server (nobody can actually send server messages).
         FilterableChannels |= ChatChannel.Server;
@@ -546,6 +551,7 @@ public sealed partial class ChatUIController : UIController
             FilterableChannels |= ChatChannel.Whisper;
             FilterableChannels |= ChatChannel.Radio;
             FilterableChannels |= ChatChannel.Emotes;
+            FilterableChannels |= ChatChannel.Subtle; // WOLFGATE(Subtle)
             FilterableChannels |= ChatChannel.Notifications;
 
             // Can only send local / radio / emote when attached to a non-ghost entity.
@@ -556,6 +562,8 @@ public sealed partial class ChatUIController : UIController
                 CanSendChannels |= ChatSelectChannel.Whisper;
                 CanSendChannels |= ChatSelectChannel.Radio;
                 CanSendChannels |= ChatSelectChannel.Emotes;
+                CanSendChannels |= ChatSelectChannel.Subtle; // WOLFGATE(Subtle)
+                CanSendChannels |= ChatSelectChannel.SubtleOOC; // WOLFGATE(Subtle)
             }
         }
 
@@ -937,10 +945,12 @@ public sealed partial class ChatUIController : UIController
                 break;
 
             case ChatChannel.Emotes:
+            case ChatChannel.Subtle: // WOLFGATE(Subtle)
                 AddSpeechBubble(msg, SpeechBubble.SpeechType.Emote);
                 break;
 
             case ChatChannel.LOOC:
+            case ChatChannel.SubtleOOC: // WOLFGATE(Subtle)
                 if (_config.GetCVar(CCVars.LoocAboveHeadShow))
                     AddSpeechBubble(msg, SpeechBubble.SpeechType.Looc);
                 break;

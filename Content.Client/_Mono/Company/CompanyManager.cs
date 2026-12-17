@@ -24,6 +24,7 @@ public sealed partial class CompanyManager
     public void Initialize()
     {
         _net.RegisterNetMessage<MsgCompanyWhitelist>(OnWhitelistMsg);
+        InitializeLobby(); // Forge-Change: lobby company tab
     }
 
     private void OnWhitelistMsg(MsgCompanyWhitelist msg)

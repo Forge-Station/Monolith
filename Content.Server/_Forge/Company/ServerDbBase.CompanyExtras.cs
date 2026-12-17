@@ -69,7 +69,78 @@ public abstract partial class ServerDbBase
                 PRIMARY KEY (company_id, user_id)
             )
             """);
+        await db.DbContext.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS company_public_texts (
+                company_id TEXT PRIMARY KEY NOT NULL,
+                text TEXT NOT NULL
+            )
+            """);
+        await db.DbContext.Database.ExecuteSqlRawAsync("""
+            CREATE TABLE IF NOT EXISTS company_seeded_relations (
+                seed_id TEXT PRIMARY KEY NOT NULL
+            )
+            """);
         _companyExtrasReady = true;
+    }
+
+    public async Task<Dictionary<string, string>> GetCompanyPublicTexts(CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+        var conn = await OpenExtras(db, cancel);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT company_id, text FROM company_public_texts";
+
+        var result = new Dictionary<string, string>();
+        await using var reader = await cmd.ExecuteReaderAsync(cancel);
+        while (await reader.ReadAsync(cancel))
+            result[reader.GetString(0)] = reader.GetString(1);
+        return result;
+    }
+
+    public async Task SetCompanyPublicText(string companyId, string text)
+    {
+        await using var db = await GetDb();
+        var conn = await OpenExtras(db);
+        await using var cmd = conn.CreateCommand();
+        if (string.IsNullOrEmpty(text))
+        {
+            cmd.CommandText = "DELETE FROM company_public_texts WHERE company_id = @id";
+        }
+        else
+        {
+            cmd.CommandText = """
+                INSERT INTO company_public_texts (company_id, text) VALUES (@id, @text)
+                ON CONFLICT (company_id) DO UPDATE SET text = EXCLUDED.text
+                """;
+            AddParam(cmd, "@text", text);
+        }
+
+        AddParam(cmd, "@id", companyId);
+        await cmd.ExecuteNonQueryAsync();
+    }
+
+    public async Task<HashSet<string>> GetCompanySeededRelations(CancellationToken cancel = default)
+    {
+        await using var db = await GetDb(cancel);
+        var conn = await OpenExtras(db, cancel);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT seed_id FROM company_seeded_relations";
+
+        var result = new HashSet<string>();
+        await using var reader = await cmd.ExecuteReaderAsync(cancel);
+        while (await reader.ReadAsync(cancel))
+            result.Add(reader.GetString(0));
+        return result;
+    }
+
+    public async Task AddCompanySeededRelation(string seedId)
+    {
+        await using var db = await GetDb();
+        var conn = await OpenExtras(db);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = "INSERT INTO company_seeded_relations (seed_id) VALUES (@id) ON CONFLICT (seed_id) DO NOTHING";
+        AddParam(cmd, "@id", seedId);
+        await cmd.ExecuteNonQueryAsync();
     }
 
     private static async Task<DbConnection> OpenExtras(DbGuard db, CancellationToken cancel = default)

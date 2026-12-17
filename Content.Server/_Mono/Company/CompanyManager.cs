@@ -36,6 +36,7 @@ public sealed partial class CompanyManager
 
         _net.RegisterNetMessage<MsgCompanyWhitelist>();
         _net.Connected += OnConnected;
+        InitializeLobby(); // Forge-Change: lobby company tab
 
         _ = LoadCompaniesData();
     }
@@ -60,6 +61,7 @@ public sealed partial class CompanyManager
     private void OnConnected(object? sender, NetChannelArgs e)
     {
         SendCompanyWhitelist(e.Channel);
+        SendPublicTexts(e.Channel); // Forge-Change: lobby company catalog
     }
 
     public HashSet<CompanyMemberRecord> GetCompanyMembers(ProtoId<CompanyPrototype> company)

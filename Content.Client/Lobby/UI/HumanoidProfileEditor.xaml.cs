@@ -61,7 +61,7 @@ namespace Content.Client.Lobby.UI
         private readonly LobbyUIController _controller;
         private readonly EntityWhitelistSystem _whitelist; // Frontier
         private readonly CompanyManager _companyManager; // Mono
-        private List<CompanyPrototype> _companyCatalog = new();
+        // Forge-Change: the company catalog moved to CompanyProfileTab
         // Mono start
         private readonly MapLoaderSystem _mapLoader;
         private readonly BoxContainer _savedItemsTab = new()
@@ -517,17 +517,17 @@ namespace Content.Client.Lobby.UI
 
             TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-company-tab")); // WOLFGATE(Humanoid): shifted by the species tab
 
-            RebuildCompanyCatalog();
+            // Forge-Change-Start: the company tab is its own control now
             _companyManager.CatalogUpdated += OnCompanyCatalogUpdated;
-
-            CompanyButton.OnItemSelected += args =>
+            CompanyTab.OnCompanyChosen += id =>
             {
-                CompanyButton.SelectId(args.Id);
-                if (args.Id < 0 || args.Id >= _companyCatalog.Count)
+                if (Profile == null || Profile.Company == id || !_companyManager.CanJoin(id))
                     return;
 
-                ShowCompanyCatalogEntry(_companyCatalog[args.Id], tryJoin: true);
+                Profile = Profile.WithCompany(id);
+                SetDirty();
             };
+            // Forge-Change-End
 
             #endregion Company
 
@@ -2592,91 +2592,16 @@ namespace Content.Client.Lobby.UI
             ExportButton.Disabled = false;
         }
 
+        // Forge-Change-Start: catalog, card and joining live in CompanyProfileTab
         private void OnCompanyCatalogUpdated()
         {
-            RebuildCompanyCatalog();
             UpdateCompanyControls();
-        }
-
-        private void RebuildCompanyCatalog()
-        {
-            // Full public catalog: closed companies stay readable, join is gated separately.
-            _companyCatalog = _prototypeManager.EnumeratePrototypes<CompanyPrototype>()
-                .Where(c => !c.Disabled && !c.Hidden)
-                .OrderBy(c => c.ID == "None" ? 0 : 1)
-                .ThenBy(c => c.Name, StringComparer.Ordinal)
-                .ToList();
-
-            CompanyButton.Clear();
-            for (var i = 0; i < _companyCatalog.Count; i++)
-            {
-                var company = _companyCatalog[i];
-                var label = _companyManager.CanJoin(company.ID) || company.ID == "None"
-                    ? company.Name
-                    : Loc.GetString("company-catalog-locked-name", ("name", company.Name));
-                CompanyButton.AddItem(label, i);
-            }
-        }
-
-        private void ShowCompanyCatalogEntry(CompanyPrototype company, bool tryJoin)
-        {
-            var description = !string.IsNullOrEmpty(company.Description)
-                ? Loc.GetString(company.Description)
-                : Loc.GetString("company-none-description");
-            CompanyDescriptionLabel.SetMessage(FormattedMessage.FromMarkupPermissive(description));
-
-            var diplomacy = _companyManager.FormatDiplomacy(company.ID);
-            CompanyDiplomacyLabel.Visible = !string.IsNullOrEmpty(diplomacy);
-            if (!string.IsNullOrEmpty(diplomacy))
-                CompanyDiplomacyLabel.SetMessage(FormattedMessage.FromMarkupPermissive(diplomacy));
-
-            if (!string.IsNullOrEmpty(company.Image))
-            {
-                CompanyImage.Texture = IoCManager.Resolve<IResourceCache>()
-                    .GetResource<TextureResource>(company.Image!).Texture;
-                CompanyImage.Visible = true;
-            }
-            else
-            {
-                CompanyImage.Visible = false;
-            }
-
-            var canJoin = _companyManager.CanJoin(company.ID);
-            if (company.ID == "None")
-            {
-                CompanyJoinStatusLabel.Text = string.Empty;
-                if (tryJoin && Profile?.Company != "None")
-                {
-                    Profile = Profile?.WithCompany("None");
-                    SetDirty();
-                }
-
-                return;
-            }
-
-            if (canJoin)
-            {
-                CompanyJoinStatusLabel.Text = Loc.GetString("company-catalog-joinable");
-                if (tryJoin && Profile?.Company != company.ID)
-                {
-                    Profile = Profile?.WithCompany(company.ID);
-                    SetDirty();
-                }
-            }
-            else
-            {
-                CompanyJoinStatusLabel.Text = Loc.GetString("company-catalog-readonly");
-                // Browsing a locked company must not change the saved affiliation.
-            }
         }
 
         private void UpdateCompanyControls()
         {
             if (Profile is null)
                 return;
-
-            if (_companyCatalog.Count == 0)
-                RebuildCompanyCatalog();
 
             // Rights removed: affiliation falls back to unemployed.
             if (Profile.Company != "None" && !_companyManager.CanJoin(Profile.Company))
@@ -2685,13 +2610,8 @@ namespace Content.Client.Lobby.UI
                 SetDirty();
             }
 
-            var index = _companyCatalog.FindIndex(c => c.ID == Profile.Company);
-            if (index < 0)
-                index = 0;
-
-            CompanyButton.SelectId(index);
-            if (index < _companyCatalog.Count)
-                ShowCompanyCatalogEntry(_companyCatalog[index], tryJoin: false);
+            CompanyTab.SetCurrent(Profile.Company);
         }
+        // Forge-Change-End
     }
 }

@@ -217,5 +217,7 @@ public sealed partial class CompanyManager
         }
 
         await LoadJobTerms();
+        await LoadPublicTexts();
+        await SeedStartingRelations();
     }
 }

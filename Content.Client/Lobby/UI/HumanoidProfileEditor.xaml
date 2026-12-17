@@ -3,6 +3,7 @@
          xmlns:humanoid="clr-namespace:Content.Client.Humanoid"
          xmlns:wfh="clr-namespace:Content.Client._WF.Humanoid"
          xmlns:wfa="clr-namespace:Content.Client._WF.Augments.UI"
+         xmlns:forge="clr-namespace:Content.Client._Forge.Company"
          HorizontalExpand="True"
          SeparationOverride="0">
     <!-- WOLFGATE(Stylesheets) START: creator rebuilt as cards with a preview column (also covers the root tag above, which
@@ -355,31 +356,13 @@
                     <BoxContainer Name="TraitsList" Orientation="Vertical" />
                 </ScrollContainer>
             </BoxContainer>
-            <!-- Company (Monolith) -->
+            <!-- Forge-Change-Start: company tab rebuilt like the company PDA (catalog, card, map, invites, public word).
+                 The root tag above gains the forge xmlns for it. The old card held CompanyButton, CompanyJoinStatusLabel,
+                 CompanyDescriptionLabel, CompanyDiplomacyLabel and CompanyImage. -->
             <BoxContainer Orientation="Vertical" Margin="8">
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="8">
-                        <PanelContainer StyleClasses="CreatorCard">
-                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-company-label'}" StyleClasses="CreatorFieldLabel" VAlign="Center" />
-                                <Control HorizontalExpand="True" />
-                                <OptionButton Name="CompanyButton" MinWidth="220" />
-                            </BoxContainer>
-                        </PanelContainer>
-                        <Label Name="CompanyJoinStatusLabel" StyleClasses="CreatorFieldLabel" />
-                        <PanelContainer StyleClasses="CreatorCard" MaxWidth="1200">
-                            <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                                <RichTextLabel Name="CompanyDescriptionLabel" VerticalAlignment="Top" HorizontalExpand="True" />
-                                <RichTextLabel Name="CompanyDiplomacyLabel" VerticalAlignment="Top" HorizontalExpand="True" />
-                            </BoxContainer>
-                        </PanelContainer>
-                        <BoxContainer HorizontalAlignment="Center">
-                            <TextureRect Name="CompanyImage" HorizontalAlignment="Center" Stretch="KeepAspect"
-                                         MinWidth="500" MaxWidth="500" MinHeight="400" MaxHeight="400" Visible="False" />
-                        </BoxContainer>
-                    </BoxContainer>
-                </ScrollContainer>
+                <forge:CompanyProfileTab Name="CompanyTab" />
             </BoxContainer>
+            <!-- Forge-Change-End -->
             <!-- Markings -->
             <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="8">
                 <!-- WOLFGATE(CustomMarkings): integrates the drawing library with the creator's marking cards -->

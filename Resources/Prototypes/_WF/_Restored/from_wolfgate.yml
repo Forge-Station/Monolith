@@ -3598,6 +3598,7 @@
   id: PDVCivilian
   name: Phaethon Dynasty
   color: "#D2B48C"
+  icon: ForgePDVCivilian # Forge-Change: company icon
   disabled: true
   companyUplinkCurrency: Doubloon
 
@@ -3607,6 +3608,7 @@
   name: Dynasty High Command
   description: pdv-highcomm-description
   color: "#D2B48C"
+  icon: ForgePDVHighComm # Forge-Change: company icon
   disabled: true
   whitelisted: true
 # DO NOT TOUCH
@@ -3656,6 +3658,7 @@
   id: TSFCivilian
   name: Trans-Solarian Federation
   color: "#047ABD"
+  icon: ForgeTSFCivilian # Forge-Change: company icon
   disabled: true
   companyUplinkCurrency: FederationMilitaryCredit
 
@@ -3665,6 +3668,7 @@
   name: Ashfall Reavers
   description: wf-company-ashfall-reavers-description
   color: "#c2461f"
+  icon: ForgeReavers # Forge-Change: company icon
   image: /Textures/_NF/Interface/Pirate/piratelogo.png
   disabled: true
 

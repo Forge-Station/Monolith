@@ -16,6 +16,7 @@
   name: Транс-Солнечная Федерация # Forge-change: locale
   description: solarfed-company-description # Forge-change
   color: "#047ABD"
+  icon: ForgeTSF # Forge-Change: company icon
   whitelisted: true
   companyUplinkCurrency: FederationMilitaryCredit
 

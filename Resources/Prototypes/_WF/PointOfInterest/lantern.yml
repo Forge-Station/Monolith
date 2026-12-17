@@ -37,11 +37,11 @@
         stationDescription: wf-asf-lantern-description
         lobbySortOrder: 5
       - type: StationJobs
-        availableJobs:
-          WFAsfEnvoy: [1, 1]
-          WFAsfEnforcer: [-1, -1]
-          WFAsfFieldResearcher: [-1, -1]
-          WFAsfColonist: [-1, -1]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnvoy: [1, 1] # Forge-Change: job disabled
+          # WFAsfEnforcer: [-1, -1] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [-1, -1] # Forge-Change: job disabled
+          # WFAsfColonist: [-1, -1] # Forge-Change: job disabled
       - type: StationDeadDropHintExempt
       - type: StationCargoBountyDatabase
         availableBounties:

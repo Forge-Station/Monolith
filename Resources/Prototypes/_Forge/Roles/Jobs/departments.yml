@@ -18,6 +18,7 @@
   - EmpireApotek # Soldier: Medical
   - EmpireTechnican # Soldier: Technican
   - Neophyte # Cadet/Recruit
+  - PdvBorg # Cyborg
 
 - type: department
   id: Renegates

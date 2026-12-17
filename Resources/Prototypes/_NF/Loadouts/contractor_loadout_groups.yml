@@ -232,6 +232,11 @@
   fallbacks:
   - ContractorClothingUniformJumpsuitColorGrey
   - ContractorClothingUniformJumpskirtColorGrey
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryJumpsuit
+  - MonoMercenaryJumpsuit
+  - MonoUSSPJumpsuit
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorBackpack
@@ -313,6 +318,11 @@
   - ContractorClothingBackpackMessengerMime
   fallbacks:
   - ContractorClothingBackpack
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryBackpack
+  - MonoMercenaryBackpack
+  - MonoUSSPBackpack
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorOuterClothing
@@ -413,6 +423,11 @@
   - WFContractorClothingOuterCoatJokester
   - WFContractorClothingOuterCoatPufferMime
   # WOLFGATE END
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryOuterClothing
+  - MonoMercenaryOuterClothing
+  - MonoUSSPOuterClothing
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorBelt
@@ -450,6 +465,10 @@
   - ContractorClothingBeltPunkRandomizedFilled # Punkish (Randomized visuals)
   - ContractorClothingBeltSheathFilled # Mono
   - ContractorClothingBeltChampion
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryBelt
+  - MonoMercenaryChestrig
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorShoes
@@ -520,6 +539,9 @@
   # WOLFGATE END
   fallbacks:
   - ContractorClothingShoesColorBlack
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryShoes
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorHead
@@ -612,6 +634,10 @@
   - WFContractorClothingHeadJesterEvilHat
   - WFContractorClothingHeadHatMimeBowler
   # WOLFGATE END
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryHead
+  - MonoUSSPHead
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorEars
@@ -637,6 +663,10 @@
   # - USSPHeadset # Mono
   fallbacks:
   - ContractorClothingHeadsetGreyCommon
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryEars
+  - USSPEars
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorGloves
@@ -664,6 +694,10 @@
   - ContractorClothingHandsGlovesBoxingYellow
 # - ContractorClothingHandsGlovesCaptain
   - ContractorClothingHandsGlovesColorWhite
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryGloves
+  - MonoMercenaryGloves
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorNeck
@@ -795,6 +829,10 @@
   - ContractorClothingEyesPunkInfoShades # Punkish (Randomized visuals)
   - ContractorClothingEyesEyepatchHudDiag
   - ContractorClothingEyesEyepatchHudMedical
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryGlasses
+  - MonoMercenaryBallisticGoggles
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorUtility # Right Hand - 1 only
@@ -886,6 +924,9 @@
   # WOLFGATE END
   fallbacks:
   - ContractorClothingMaskBreath
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryFace
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorTrinkets

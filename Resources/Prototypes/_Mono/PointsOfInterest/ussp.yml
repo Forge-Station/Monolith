@@ -57,14 +57,14 @@
           stationDescription: 'frontier-lobby-camelot-description'
           lobbySortOrder: 4
         - type: StationJobs
-          availableJobs:
-            USSPCommissar: [1, 1]
-            USSPSergeant: [4, 4]
-            USSPRifleman: [-1, -1]
-            VGCommander: [1, 1]
-            VGLieutenant: [2, 2]
-            VGInfanteer: [-1, -1]
-            Contractor: [-1, -1]
+          availableJobs: {} # Forge-Change: all jobs disabled
+            # USSPCommissar: [1, 1] # Forge-Change: job disabled
+            # USSPSergeant: [4, 4] # Forge-Change: job disabled
+            # USSPRifleman: [-1, -1] # Forge-Change: job disabled
+            # VGCommander: [1, 1] # Forge-Change: job disabled
+            # VGLieutenant: [2, 2] # Forge-Change: job disabled
+            # VGInfanteer: [-1, -1] # Forge-Change: job disabled
+            # Contractor: [-1, -1] # Forge-Change: job disabled
             #Pilot: [0, -1]
             #Mercenary: [0, -1]
           tags:

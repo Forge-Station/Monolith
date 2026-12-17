@@ -3,6 +3,7 @@
   name: wf-asf-job-enforcer
   description: wf-asf-job-enforcer-description
   playTimeTracker: JobWFAsfEnforcer
+  setPreference: false # Forge-Change: job disabled
   startingGear: WFAsfEnforcerGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

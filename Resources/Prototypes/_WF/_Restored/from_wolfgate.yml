@@ -9749,7 +9749,7 @@
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
-            Pirate: [ 0, 0 ]
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
             PdvBorg: [ 0, 0 ]
 
 # Prototypes/_Mono/Shipyard/CSec/hornet.yml gameMap Hornet
@@ -9804,7 +9804,7 @@
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
-            Pirate: [ 0, 0 ]
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
             PdvBorg: [ 0, 0 ]
 
 # Prototypes/_Mono/Shipyard/PDV/kynda.yml gameMap Kynda
@@ -9824,7 +9824,7 @@
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
-            Pirate: [ 0, 0 ]
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
             PdvBorg: [ 0, 0 ]
 
 # Prototypes/_Mono/Shipyard/PDV/ontos.yml gameMap Ontos
@@ -9844,7 +9844,7 @@
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
-            Pirate: [ 0, 0 ]
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
             PdvBorg: [ 0, 0 ]
 
 # Prototypes/_Mono/Shipyard/CivilianExp/pelican.yml gameMap Pelican

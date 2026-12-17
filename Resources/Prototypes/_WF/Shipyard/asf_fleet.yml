@@ -31,10 +31,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 - type: vessel
   id: WFAsfPorter
@@ -66,10 +66,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 - type: vessel
   id: WFAsfLamplighter
@@ -101,10 +101,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 # Armed hulls adapted from DSM Redemptor, Imparator, Dragoon and Praxis: plastitanium hulls, lasers first, a few
 # self-loading Serpent torpedoes, and shields from the gunship up.
@@ -139,10 +139,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 - type: vessel
   id: WFAsfBulwark
@@ -174,10 +174,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 - type: vessel
   id: WFAsfGuardian
@@ -210,10 +210,10 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled
 
 - type: vessel
   id: WFAsfLodestar
@@ -246,7 +246,7 @@
           !type:NanotrasenNameGenerator
           prefixCreator: '14'
       - type: StationJobs
-        availableJobs:
-          WFAsfEnforcer: [ 0, 0 ]
-          WFAsfFieldResearcher: [ 0, 0 ]
-          WFAsfColonist: [ 0, 0 ]
+        availableJobs: {} # Forge-Change: all jobs disabled
+          # WFAsfEnforcer: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfFieldResearcher: [ 0, 0 ] # Forge-Change: job disabled
+          # WFAsfColonist: [ 0, 0 ] # Forge-Change: job disabled

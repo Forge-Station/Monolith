@@ -10,8 +10,8 @@
   - type: StationJobs
     availableJobs:
       Contractor: [ -1, -1 ]
-      Pilot: [ -1, -1 ]
-      Mercenary: [ -1, -1 ]
+      # Pilot: [ -1, -1 ] # Forge-Change: job disabled
+      # Mercenary: [ -1, -1 ] # Forge-Change: job disabled
       StationEngineer: [ -1, -1 ]
       AtmosphericTechnician: [ -1, -1 ]
       MedicalDoctor: [ -1, -1 ]
@@ -42,7 +42,7 @@
   - type: StationJobs
     availableJobs:
       Contractor: [ -1, -1 ]
-      Pilot: [ -1, -1 ]
-      Mercenary: [ -1, -1 ]
+      # Pilot: [ -1, -1 ] # Forge-Change: job disabled
+      # Mercenary: [ -1, -1 ] # Forge-Change: job disabled
       StationEngineer: [ -1, -1 ]
       MedicalDoctor: [ -1, -1 ]

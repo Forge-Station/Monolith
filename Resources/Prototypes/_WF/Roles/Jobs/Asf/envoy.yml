@@ -3,6 +3,7 @@
   name: wf-asf-job-envoy
   description: wf-asf-job-envoy-description
   playTimeTracker: JobWFAsfEnvoy
+  setPreference: false # Forge-Change: job disabled
   startingGear: WFAsfEnvoyGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

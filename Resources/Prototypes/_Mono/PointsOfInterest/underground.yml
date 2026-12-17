@@ -53,9 +53,9 @@
           stationSubtext: 'frontier-lobby-underground-subtext'
           stationDescription: 'frontier-lobby-underground-description'
         - type: StationJobs
-          availableJobs:
-            Godfather: [ 1, 1 ]
-            Fugitive: [ 5, 5 ]
+          availableJobs: {} # Forge-Change: all jobs disabled
+            # Godfather: [ 1, 1 ] # Forge-Change: job disabled
+            # Fugitive: [ 5, 5 ] # Forge-Change: job disabled
           tags:
           - CentralCommand # no changing these slots
         - type: StationDeadDropHintExempt

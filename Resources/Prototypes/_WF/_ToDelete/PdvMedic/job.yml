@@ -24,7 +24,7 @@
   weight: 25
   displayWeight: 25
   assignedCompany: PDV
-  setPreference: true
+  setPreference: false # Forge-Change: job disabled
   access:
   - Pirate
   - Mercenary

@@ -3,6 +3,7 @@
   name: job-name-godfather
   description: job-description-godfather
   playTimeTracker: JobGodfather
+  setPreference: false # Forge-Change: job disabled
   requirements:
   - !type:OverallPlaytimeRequirement
     time: 54000 # 15 hours # mono

@@ -39,8 +39,8 @@
           availableJobs:
             PirateFirstMate: [ 1, 1 ] # Mono
             PDVDenasvar: [ 2, 2 ]
-            WFPdvJarrah: [ 2, 2 ] # WOLFGATE(PdvMedic): PDV field medic slots
-            Pirate: [ 8, 8 ] # Mono
+            # WFPdvJarrah: [ 2, 2 ] # WOLFGATE(PdvMedic): PDV field medic slots # Forge-Change: job disabled
+            # Pirate: [ 8, 8 ] # Mono # Forge-Change: job disabled
           tags:
           - PDVCommand
         - type: StationDeadDropReporting

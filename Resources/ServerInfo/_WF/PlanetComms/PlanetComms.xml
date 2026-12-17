@@ -1,7 +1,7 @@
 <Document>
   # Planetary Comms
 
-  Wolfgate's pull drags space-time around every world in the sector. Below orbit that drag smears the phase of ordinary radio until nothing can lock onto it. A [bold]mass transceiver[/bold] gets around this by riding a world's signals on a mass-modulated carrier, which the drag doesn't scramble.
+  Forgespace's pull drags space-time around every world in the sector. Below orbit that drag smears the phase of ordinary radio until nothing can lock onto it. A [bold]mass transceiver[/bold] gets around this by riding a world's signals on a mass-modulated carrier, which the drag doesn't scramble.
 
   <Box>
     <GuideEntityEmbed Entity="WFMassTransceiver"/>

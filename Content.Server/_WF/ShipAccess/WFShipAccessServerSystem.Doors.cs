@@ -235,16 +235,23 @@ public sealed partial class WFShipAccessServerSystem
     /// door's code, rule and seal, and the readers' own access comes back. A seal lifted without power keeps a
     /// bare rule until the bolts come up.
     /// </summary>
-    public void ClearForResale(EntityUid grid)
+    public void ClearForResale(EntityUid grid, bool keepSettings = false) // Forge-Change: keepSettings, for the account hangar
     {
         RemComp<WFShipAccessComponent>(grid);
-        RemComp<WFShipAccessCodeComponent>(grid);
+        if (!keepSettings) // Forge-Change
+            RemComp<WFShipAccessCodeComponent>(grid);
+        RemComp<Content.Server._Forge.Shipyard.Hangar.ForgeHangarTrustedComponent>(grid); // Forge-Change: a new owner keeps none of the hangar's people
 
         var children = Transform(grid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
             if (_accessReader.GetMainAccessReader(child, out var reader))
                 RestoreReader(reader.Value);
+
+            // Forge-Change-Start: the same owner gets their door rules, seals and codes back
+            if (keepSettings)
+                continue;
+            // Forge-Change-End
 
             RemComp<WFDoorCodeComponent>(child);
             if (!TryComp<WFDoorAccessRuleComponent>(child, out var rule))

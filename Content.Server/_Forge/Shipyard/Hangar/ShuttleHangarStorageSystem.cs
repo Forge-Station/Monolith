@@ -31,6 +31,33 @@ public sealed class HangarVesselEntry
     public bool PurchasedWithVoucher { get; set; }
     public string? PurchaseVoucherUid { get; set; }
     public int SpawnAppraisalValue { get; set; }
+
+    /// <summary>Who besides the deed holder was on the ship's allow list; listed again after retrieval.</summary>
+    public List<HangarTrustedPerson> Trusted { get; set; } = new();
+
+    /// <summary>The ship lock as it was stored; null on a ship without ship access, which keeps the default.</summary>
+    public bool? Locked { get; set; }
+}
+
+/// <summary>A player's character a stored vessel remembers as allowed aboard.</summary>
+public sealed class HangarTrustedPerson
+{
+    public Guid UserId { get; set; }
+    public string CharacterName { get; set; } = string.Empty;
+
+    /// <summary>The allow list entry's label and builder flag, restored with it.</summary>
+    public string Label { get; set; } = string.Empty;
+    public bool Builder { get; set; }
+
+    /// <summary>Doors whose own card list had this person, by their position on the grid.</summary>
+    public List<HangarDoorRef> Doors { get; set; } = new();
+}
+
+/// <summary>A door on a stored vessel; its position is the same after loading.</summary>
+public sealed class HangarDoorRef
+{
+    public float X { get; set; }
+    public float Y { get; set; }
 }
 
 

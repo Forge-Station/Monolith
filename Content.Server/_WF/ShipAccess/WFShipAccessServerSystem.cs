@@ -222,6 +222,7 @@ public sealed partial class WFShipAccessServerSystem : EntitySystem
     /// <summary>Empties the allow list and returns how many cards were on it.</summary>
     public int ClearAllowList(Entity<WFShipAccessComponent> ship)
     {
+        RemComp<Content.Server._Forge.Shipyard.Hangar.ForgeHangarTrustedComponent>(ship); // Forge-Change: also forget people the hangar has yet to list
         var count = ship.Comp.AllowList.Count;
         if (count == 0)
             return 0;

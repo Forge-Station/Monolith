@@ -75,7 +75,7 @@ public sealed partial class WFShipScenarioSystem
             return false;
         }
 
-        _shipyard.StripForResale(hull.Value);
+        _shipyard.StripForResale(hull.Value, sameOwner: true);
         _forgeHangarReinit.ReinitLoadedShip(hull.Value);
         loaded = (hull.Value, grid);
         return true;

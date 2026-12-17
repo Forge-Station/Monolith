@@ -36,6 +36,7 @@ public sealed partial class ShipyardSystem
     [Dependency] private SponsorManager _hangarSponsors = default!;
     [Dependency] private UsedShipMarketSystem _hangarUsedShips = default!;
     [Dependency] private UsedShipReinitSystem _hangarReinit = default!;
+    [Dependency] private ForgeHangarAccessSystem _hangarAccess = default!;
 
     /// <summary>Sponsor tier from which an account gets <see cref="ForgeCCVars.HangarSlotsSponsor"/> slots.</summary>
     public const SponsorLevel HangarSponsorTier = SponsorLevel.Level3;
@@ -177,6 +178,8 @@ public sealed partial class ShipyardSystem
             PurchasedWithVoucher = deed.PurchasedWithVoucher,
             PurchaseVoucherUid = deed.PurchaseVoucherUid,
             SpawnAppraisalValue = deed.SpawnAppraisalValue,
+            Trusted = _hangarAccess.Capture(shuttle),
+            Locked = _hangarAccess.CaptureLock(shuttle),
         };
 
         if (!_hangarStorage.TryStore(session.UserId, entry, gridYaml))
@@ -243,7 +246,7 @@ public sealed partial class ShipyardSystem
             _prototypeManager.TryIndex(entry.VesselPrototypeId, out design);
 
         // Exactly the used-ship lot's path: drop the stale owner bindings, redo map-init work, dock, deed.
-        StripForResale(shuttle);
+        StripForResale(shuttle, sameOwner: true);
         _hangarReinit.ReinitLoadedShip(shuttle);
 
         // A deed whose ship is gone would block the new one.
@@ -261,6 +264,7 @@ public sealed partial class ShipyardSystem
 
         RestoreHangarDeed(targetId, entry);
         RestoreHangarDeed(shuttle, entry);
+        _hangarAccess.Restore(shuttle, entry);
 
         if (!_hangarStorage.Remove(session.UserId, entry.Id))
             Log.Error($"Hangar vessel {entry.Id} of {session.UserId} was deployed but could not be removed from storage.");
@@ -352,6 +356,7 @@ public sealed partial class ShipyardSystem
         }
 
         RestoreHangarDeed(hull, entry);
+        _hangarAccess.Restore(hull, entry);
         var deeds = EntityQueryEnumerator<ShuttleDeedComponent>();
         while (deeds.MoveNext(out var deedUid, out var deed))
         {

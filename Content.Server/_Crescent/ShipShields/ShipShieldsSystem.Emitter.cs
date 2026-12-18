@@ -1,6 +1,7 @@
 using Content.Server._Crescent.ShipShields.Components;
 using Content.Shared._Crescent.ShipShields;
 using Content.Server.Power.Components;
+using Content.Shared.Construction.Components;
 using Content.Shared.Damage;
 using Content.Shared.Projectiles;
 using Robust.Shared.Physics.Components;
@@ -26,6 +27,28 @@ public partial class ShipShieldsSystem
     {
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentRemove>(OnRemoved);
+        SubscribeLocalEvent<ShipShieldEmitterComponent, AnchorAttemptEvent>(OnAnchorAttempt);
+    }
+
+    private void OnAnchorAttempt(EntityUid uid, ShipShieldEmitterComponent component, AnchorAttemptEvent args)
+    {
+        if (HasOtherAnchoredEmitter(uid))
+            args.Cancel();
+    }
+
+    private bool HasOtherAnchoredEmitter(EntityUid uid)
+    {
+        if (Transform(uid).GridUid is not { } grid)
+            return false;
+
+        var query = AllEntityQuery<ShipShieldEmitterComponent, TransformComponent>();
+        while (query.MoveNext(out var other, out _, out var xform))
+        {
+            if (other != uid && xform.Anchored && xform.GridUid == grid && !TerminatingOrDeleted(other))
+                return true;
+        }
+
+        return false;
     }
 
     private void OnRemoved(Entity<ShipShieldEmitterComponent> owner, ref ComponentRemove remove)

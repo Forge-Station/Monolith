@@ -162,7 +162,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             // Forge-Change-Start
             // Replicate emitter state via the networked component instead of pushing a full BUI refresh
             // to every shuttle/fire-control console on the grid each tick.
-            UpdateReplicatedEmitterState(uid, emitter, parent);
+            UpdateReplicatedEmitterState(uid, emitter, xform.Anchored ? parent : null);
             // Forge-Change-End
         }
     }
@@ -407,6 +407,12 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
     private void OnEmitterAnchorChanged(EntityUid uid, ShipShieldEmitterComponent emitter, ref AnchorStateChangedEvent args)
     {
+        if (args.Anchored && HasOtherAnchoredEmitter(uid))
+        {
+            _transformSystem.Unanchor(uid, Transform(uid));
+            return;
+        }
+
         if (!args.Anchored)
         {
             DropEmitterShield(uid, emitter);

@@ -3,7 +3,7 @@
                       xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
                       xmlns:subtype="clr-namespace:Content.Client.Silicons.Borgs"
                       Title="{Loc 'borg-select-type-menu-title'}"
-                      SetSize="600 540">
+                      SetSize="600 540"> <!-- Forge-Change: Window size accommodates sponsor previews. -->
     <BoxContainer Orientation="Vertical">
         <BoxContainer Orientation="Horizontal" VerticalExpand="True">
             <!-- Left pane: selection of borg type -->

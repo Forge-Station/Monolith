@@ -76,10 +76,12 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (ent.Comp.SelectedBorgType != null)
             return;
 
+        // Forge-Change-Start
         if (!ProtoMan.HasIndex(args.Prototype) ||
             !ProtoMan.TryIndex(args.Subtype, out var subtype) ||
             subtype.ParentBorgType != args.Prototype)
             return;
+            // Forge-Change-End
         //Mono: Selectable borg whitelist - Validation
         if (ent.Comp.TypeWhitelist.Count == 0)
         {
@@ -89,17 +91,19 @@ public abstract partial class SharedBorgSwitchableTypeSystem : EntitySystem
         if (!ent.Comp.TypeWhitelist.Contains(args.Prototype))
             return;
 
+        // Forge-Change-Start
         // The server resolves the account from the UI sender, not from client-provided preferences.
         if (args.Actor != ent.Owner || !TryComp<ActorComponent>(args.Actor, out var actor))
             return;
 
         if (!CanSelectSubtype(actor.PlayerSession, subtype))
             return;
+            // Forge-Change-End
 
         SelectBorgModule(ent, args.Prototype, args.Subtype);
     }
 
-    protected virtual bool CanSelectSubtype(ICommonSession session, BorgSubtypePrototype subtype) => false;
+    protected virtual bool CanSelectSubtype(ICommonSession session, BorgSubtypePrototype subtype) => false; // Forge-Change
 
     //
     // Implementation

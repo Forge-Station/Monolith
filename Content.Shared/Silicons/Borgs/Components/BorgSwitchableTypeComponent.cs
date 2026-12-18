@@ -1,4 +1,4 @@
-using Content.Shared._Forge.Sponsor;
+using Content.Shared._Forge.Sponsor; // Forge-Change
 using Content.Shared.Actions;
 using Content.Shared.Radio;
 using Robust.Shared.GameStates;
@@ -68,12 +68,14 @@ public sealed class BorgSelectTypeMessage(ProtoId<BorgTypePrototype> prototype, 
     public ProtoId<BorgSubtypePrototype> Subtype = subtype;
 }
 
+// Forge-Change-Start
 [Serializable, NetSerializable]
 public sealed class BorgSelectTypeState(SponsorLevel sponsorLevel) : BoundUserInterfaceState
 {
     private readonly byte _sponsorLevel = (byte) sponsorLevel;
     public SponsorLevel SponsorLevel => (SponsorLevel) _sponsorLevel;
 }
+// Forge-Change-End
 
 /// <summary>
 /// UI key used by the selection menu for <see cref="BorgSwitchableTypeComponent"/>.

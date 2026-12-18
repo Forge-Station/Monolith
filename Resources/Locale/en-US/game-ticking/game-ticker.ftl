@@ -48,6 +48,8 @@ game-run-level-PreRoundLobby = Pre-round lobby
 game-run-level-InRound = In round
 game-run-level-PostRound = Post round
 
+# Forge-Change-Start
 game-ticker-join-player-data-not-ready = Your player data is still loading. Try joining again in a moment.
 game-ticker-join-role-unavailable = You do not meet the requirements for that job, or you are restricted from it.
 game-ticker-join-station-unavailable = You cannot join this station directly. If you are in a crew lobby, join from Crew Setup or leave the crew first.
+# Forge-Change-End

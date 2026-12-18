@@ -29,13 +29,15 @@ public sealed class BorgSelectTypeUserInterface : BoundUserInterface
 
         _menu = this.CreateWindow<BorgSelectTypeMenu>();
         _menu.Populate(whitelist); //Mono
-        _menu.ConfirmedBorgType += (prototype, subtype) => SendMessage(new BorgSelectTypeMessage(prototype, subtype));
+        _menu.ConfirmedBorgType += (prototype, subtype) => SendMessage(new BorgSelectTypeMessage(prototype, subtype)); // Forge-Change
     }
 
+    // Forge-Change-Start
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
         if (state is BorgSelectTypeState selection)
             _menu?.SetSponsorLevel(selection.SponsorLevel);
     }
+    // Forge-Change-End
 }

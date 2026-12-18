@@ -1,4 +1,4 @@
-using Content.Shared._Forge.Sponsor;
+using Content.Shared._Forge.Sponsor; // Forge-Change
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -25,6 +25,7 @@ public sealed partial class BorgSubtypePrototype : IPrototype
     [DataField]
     public required ResPath SpritePath;
 
+    // Forge-Change-Start
     /// <summary>
     /// Optional base name for a static skin's body, mind lights (_e, _e_r) and flash light (_l).
     /// Without an override, the specialization supplies its usual sprite states.
@@ -39,6 +40,7 @@ public sealed partial class BorgSubtypePrototype : IPrototype
     public SponsorLevel RequiredSponsorLevel = SponsorLevel.None;
 
     public bool IsAvailableTo(SponsorLevel sponsorLevel) => sponsorLevel >= RequiredSponsorLevel;
+    // Forge-Change-End
 
     /// <summary>
     /// The parent borg type that the subtype will be shown under in the selection menu.

@@ -27,7 +27,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         base.Initialize();
 
         SubscribeLocalEvent<BorgSwitchableTypeComponent, AfterAutoHandleStateEvent>(AfterStateHandler);
-        SubscribeLocalEvent<BorgSwitchableSubtypeComponent, AfterAutoHandleStateEvent>(AfterSubtypeStateHandler);
+        SubscribeLocalEvent<BorgSwitchableSubtypeComponent, AfterAutoHandleStateEvent>(AfterSubtypeStateHandler); // Forge-Change
         SubscribeLocalEvent<BorgSwitchableTypeComponent, ComponentStartup>(OnComponentStartup);
     }
 
@@ -41,18 +41,21 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         UpdateEntityAppearance(ent);
     }
 
+    // Forge-Change-Start
     private void AfterSubtypeStateHandler(Entity<BorgSwitchableSubtypeComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         // The subtype can arrive after the selected type in the same game state.
         if (TryComp<BorgSwitchableTypeComponent>(ent.Owner, out var type))
             UpdateEntityAppearance((ent.Owner, type));
     }
+    // Forge-Change-End
 
     protected override void UpdateEntityAppearance(
         Entity<BorgSwitchableTypeComponent> entity,
         BorgTypePrototype prototype,
         BorgSubtypePrototype subtypePrototype)
     {
+        // Forge-Change-Start
         var spriteStateBase = subtypePrototype.SpriteStateBase;
         var bodyState = spriteStateBase ?? prototype.SpriteBodyState;
         var toggleLightState = spriteStateBase == null ? prototype.SpriteToggleLightState : $"{spriteStateBase}_l";
@@ -78,6 +81,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
                 (entity.Owner, chassis),
                 hasMindState,
                 noMindState);
+                // Forge-Change-End
 
             if (TryComp(entity, out AppearanceComponent? appearance))
             {
@@ -95,7 +99,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         }
         // DeltaV - borg pdas
 
-        if (spriteStateBase == null && prototype.SpriteBodyMovementState is { } movementState)
+        if (spriteStateBase == null && prototype.SpriteBodyMovementState is { } movementState) // Forge-Change
         {
             var spriteMovement = EnsureComp<SpriteMovementComponent>(entity);
             spriteMovement.NoMovementLayers.Clear();

@@ -19,12 +19,14 @@
   idleState: chitinid3 #Mono
   offset: -0.2, 0.1 # 0625
 
+# Forge-Change-Start
 # Use the default speech art until the feroxi-specific RSI states are available.
 - type: typingIndicator
   id: feroxi
   typingState: default0
   idleState: default3
   offset: 0, 0.2 # 0625
+  # Forge-Change-End
 
 # Wolfgate: ported from HardLight. The port brought no thaven sprites, so this uses the default speech
 # art and keeps only the offset; thaven0 does not exist and made the typing indicator throw.

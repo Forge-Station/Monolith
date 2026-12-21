@@ -3,6 +3,7 @@
   id: ClothingOuterHardsuitNexusWorker
   suffix: Нексус
   components:
+  - type: WFHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_worker_hardsuit.rsi
     state: icon
@@ -98,6 +99,7 @@
   id: ClothingOuterHardsuitNexusMilT3
   suffix: Нексус
   components:
+  - type: WFSoftShield
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_t3_mil_hardsuit.rsi
     state: icon

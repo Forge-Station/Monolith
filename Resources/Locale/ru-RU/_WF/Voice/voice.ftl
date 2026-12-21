@@ -28,5 +28,7 @@ speech-voice-filter-alien = Пришелец
 speech-voice-filter-insect = Насекомое
 speech-voice-filter-ghost = Призрак
 
-ui-options-speech-voices = Голоса персонажей (выкл.: у всех звук сообщения)
+# Forge-Change-Start
+ui-options-speech-voices = Барки (выкл.: вместо них TTS)
+# Forge-Change-End
 ui-options-speech-voices-volume = Голоса персонажей

@@ -28,5 +28,7 @@ speech-voice-filter-alien = Alien
 speech-voice-filter-insect = Insect
 speech-voice-filter-ghost = Ghost
 
-ui-options-speech-voices = Play character voices (off: everyone uses message sounds)
+# Forge-Change-Start
+ui-options-speech-voices = Barks (off: TTS instead)
+# Forge-Change-End
 ui-options-speech-voices-volume = Character voices

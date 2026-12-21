@@ -4,6 +4,9 @@
   name: JACKAL mk.II viper hardsuit
   description: A combat hardsuit adorned with signature markings of the Viper Group. The armor is remarkably flexible for the protection it offers.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFPainDampener
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): trauma gel.
   - type: WFWoundWard
     examine: wf-armor-spec-trauma-gel-examine
@@ -110,6 +113,12 @@
   name: IMP mk.IV viper hardsuit
   description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features reinforced plating and padding fitting for close encounters.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFWoundWard
+    examine: wf-armor-spec-tendon-ward-examine
+    blocks:
+    - WFWolfmedTendonCutWound
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): limb lock.
   - type: WFLimbLock
   - type: Sprite
@@ -161,6 +170,12 @@
   name: MEDUSA mk.VI viper hardsuit
   description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features a soft shield projector integrated into the suit. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFWoundWard
+    examine: wf-armor-spec-concussion-ward-examine
+    blocks:
+    - WFWolfmedConcussionWound
+  # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_shield.rsi
   - type: Item

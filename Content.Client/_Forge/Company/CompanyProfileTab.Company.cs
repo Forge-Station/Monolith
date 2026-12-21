@@ -328,7 +328,7 @@ public sealed partial class CompanyProfileTab
             };
             top.AddChild(edit);
 
-            if (!role.IsDefault && !CompanyRolePresets.IsPreset(role.Name))
+            if (!role.IsDefault && !CompanyRolePresets.IsPreset(role.Name) && !CompanyRanks.TryGetRank(_proto, id, out _))
             {
                 top.AddChild(Confirm($"role-{id}", Loc.GetString("company-ui-lobby-role-delete"), () =>
                     _companies.SendLobby(new MsgCompanyLobbyRequest { Action = CompanyLobbyAction.DeleteRole, RoleId = id })));

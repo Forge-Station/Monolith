@@ -37,6 +37,8 @@ public sealed partial class CompanyManager
         _net.RegisterNetMessage<MsgCompanyWhitelist>();
         _net.Connected += OnConnected;
         InitializeLobby(); // Forge-Change: lobby company tab
+        _prefs.CharacterDeleted += OnCharacterDeleted; // Forge-Change
+        _net.RegisterNetMessage<Content.Shared._Forge.Company.MsgCompanyJobAccess>(); // Forge-Change: company ranks
 
         _ = LoadCompaniesData();
     }
@@ -301,6 +303,7 @@ public sealed partial class CompanyManager
         _ = AddLog(company, Content.Shared._Forge.Company.CompanyLogType.OwnerChanged,
             owner ? $"{label} became owner" : $"{label} lost ownership",
             null);
+        SendJobAccess(userId); // Forge-Change: company ranks
         return true;
     }
 
@@ -345,6 +348,7 @@ public sealed partial class CompanyManager
         };
 
         _net.ServerSendMessage(msg, player);
+        SendJobAccess(player); // Forge-Change: company ranks
     }
 
     public void BroadcastCompanyAccess()

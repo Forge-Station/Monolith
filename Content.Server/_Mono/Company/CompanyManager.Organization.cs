@@ -73,6 +73,7 @@ public sealed partial class CompanyManager
             await _db.EnsureCompanyBankAccount(proto.ID);
 
             _roles[proto.ID] = await _db.GetCompanyRoles(proto.ID);
+            await EnsureRankRoles(proto.ID); // Forge-Change: company ranks
             if (_companies.TryGetValue(proto.ID, out var companyMembers))
             {
                 foreach (var member in companyMembers.Where(member => member.Owner).ToList())

@@ -31,7 +31,10 @@ public sealed partial class CompanyManager
             }
         }
 
-        return CompanyOrgLimits.MaxMembersPerCompany + extra;
+        // Forge-Change-Start: large companies take more members
+        var limit = _proto.TryIndex(company, out var prototype) ? prototype.MemberLimit : null;
+        return (limit ?? CompanyOrgLimits.MaxMembersPerCompany) + extra;
+        // Forge-Change-End
     }
 
     public int RelationCooldownSeconds(ProtoId<CompanyPrototype> company)

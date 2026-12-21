@@ -12,6 +12,7 @@
 
 - type: company
   id: TSF
+  memberLimit: 100 # Forge-Change
   form: Protagonist
   name: Транс-Солнечная Федерация # Forge-change: locale
   description: solarfed-company-description # Forge-change
@@ -30,11 +31,13 @@
 
 - type: company
   id: MD
+  memberLimit: 100 # Forge-Change
   form: Protagonist
   name: Trauma Team International # Forge-change
   color: "#00d1a0" # Forge-change
   whitelisted: true
-  hidden: true # Forge-change: hide cauz' i dont have description and im lazy to create it. If u add the desc: please switch to false
+  description: company-tti-description
+  hidden: false # Forge-Change: players join it from the lobby
   companyUplinkCurrency: TTIMedicalCredit # Forge-change
 
 - type: company

@@ -181,20 +181,6 @@ public sealed class ForgeCCVars
         CVarDef.Create("autokick.guest_afk_minutes", 25f, CVar.SERVERONLY);
     #endregion
 
-    #region Barks
-    /// <summary>
-    /// Responsible for turning on and off the bark system.
-    /// </summary>
-    public static readonly CVarDef<bool> BarksEnabled =
-        CVarDef.Create("voice.barks_enabled", true, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
-
-    /// <summary>
-    /// Default volume setting of Barks sound
-    /// </summary>
-    public static readonly CVarDef<float> BarksVolume =
-        CVarDef.Create("voice.barks_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
-    #endregion
-
     /// <summary>
     /// Selected company PDA UI palette prototype id. Colored palettes require sponsor.
     /// </summary>
@@ -549,6 +535,14 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
     #endregion
 
+    #region Company ranks
+    /// <summary>
+    ///     Jobs of companies with ranks are granted by their leaders instead of by playtime.
+    /// </summary>
+    public static readonly CVarDef<bool> CompanyRanks =
+        CVarDef.Create("forge.company.ranks", true, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+    #endregion
+
     #region Rules changes
     /// <summary>
     ///     Highest <c>forgeRulesChange</c> version this player has closed the popup on.
@@ -556,4 +550,23 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<int> RulesChangesSeen =
         CVarDef.Create("forge.rules_changes.seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
+
+    /*
+     * Xenonid ranks: hours played on a caste for each name prefix.
+     */
+
+    public static readonly CVarDef<int> XenoRankTwoHours =
+        CVarDef.Create("forge.xeno_rank.bronze_hours", 10, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankThreeHours =
+        CVarDef.Create("forge.xeno_rank.silver_hours", 25, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankFourHours =
+        CVarDef.Create("forge.xeno_rank.gold_hours", 50, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankFiveHours =
+        CVarDef.Create("forge.xeno_rank.platinum_hours", 70, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankSixHours =
+        CVarDef.Create("forge.xeno_rank.ruby_hours", 100, CVar.SERVERONLY);
 }

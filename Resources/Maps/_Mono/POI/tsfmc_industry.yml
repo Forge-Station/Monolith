@@ -7136,28 +7136,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,-0.5
-- proto: SpawnPointTSFCivilian
-  entities:
-  - uid: 847
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,2.5
-  - uid: 848
-    components:
-    - type: Transform
-      parent: 1
-      pos: 40.5,2.5
-  - uid: 849
-    components:
-    - type: Transform
-      parent: 1
-      pos: 40.5,-7.5
-  - uid: 850
-    components:
-    - type: Transform
-      parent: 1
-      pos: 34.5,-7.5
 - proto: StairStageDark
   entities:
   - uid: 362

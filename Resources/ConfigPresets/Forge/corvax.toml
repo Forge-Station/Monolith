@@ -118,9 +118,6 @@ maxtime = 10800.0
 [tippy]
 entity = "TippyClippy"
 
-[voice]
-barks_enabled = true
-
 # Armour rework: bullets land where aimed, so the time to kill depends on armour and ammo, not a roll.
 [wolfmed]
 aim_scatter = false

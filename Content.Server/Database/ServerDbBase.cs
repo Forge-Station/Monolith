@@ -338,6 +338,7 @@ namespace Content.Server.Database
                 ChatFont = WFChatFontRules.FromStored(profile.ChatFont), // WOLFGATE(ChatFont)
                 TypingIndicator = WFTypingBubbleRules.FromStored(profile.TypingIndicator), // WOLFGATE(TypingBubble)
                 SpeechVoice = SpeechVoiceJson.FromStored(profile.SpeechVoice), // WOLFGATE(Voice)
+                Voice = string.IsNullOrEmpty(profile.Voice) ? SharedHumanoidAppearanceSystem.DefaultVoice : profile.Voice, // Forge-Change: TTS
             };
         }
 
@@ -441,6 +442,7 @@ namespace Content.Server.Database
             profile.ScreamVoice = EmoteVoiceRules.ToStored(humanoid.ScreamVoice); // WOLFGATE(EmoteVoices)
             profile.LaughVoice = EmoteVoiceRules.ToStored(humanoid.LaughVoice); // WOLFGATE(EmoteVoices)
             profile.SpeechVoice = SpeechVoiceJson.ToStored(humanoid.SpeechVoice); // WOLFGATE(Voice)
+            profile.Voice = humanoid.Voice; // Forge-Change: TTS
 
             // Mono start
             profile.Flags = [..humanoid.Flags];

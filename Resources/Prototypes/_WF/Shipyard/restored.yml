@@ -15,7 +15,7 @@
           prefixCreator: '14'
       - type: StationJobs
         availableJobs:
-          Deputy: [ 0, 0 ]
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
           TsfBorg: [ 0, 0 ]
 # Prototypes/_Mono/Shipyard/Civilian/caracara.yml gameMap Caracara
 - type: gameMap
@@ -198,7 +198,7 @@
           prefixCreator: '14'
       - type: StationJobs
         availableJobs:
-          Deputy: [ 0, 0 ]
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
           TsfBorg: [ 0, 0 ]
 # Prototypes/_Mono/Shipyard/TSF/seax.yml gameMap Seax
 - type: gameMap
@@ -217,7 +217,7 @@
           prefixCreator: '14'
       - type: StationJobs
         availableJobs:
-          Deputy: [ 0, 0 ]
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
           TsfBorg: [ 0, 0 ]
 # Prototypes/_Mono/Shipyard/Civilian/shuilian.yml gameMap Shuilian
 - type: gameMap
@@ -310,7 +310,7 @@
           prefixCreator: '14'
       - type: StationJobs
         availableJobs:
-          Deputy: [ 0, 0 ]
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
           TsfBorg: [ 0, 0 ]
 # Prototypes/_Mono/Shipyard/MMC/yukikaze.yml gameMap Yukikaze
 - type: gameMap
@@ -862,7 +862,7 @@
             prefixCreator: '14'
         - type: StationJobs
           availableJobs:
-            Deputy: [ 0, 0 ]
+            TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
             TsfBorg: [ 0, 0 ]
 - type: vessel
   id: Luda

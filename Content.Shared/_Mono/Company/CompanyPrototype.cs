@@ -30,6 +30,12 @@ public sealed partial class CompanyPrototype : IPrototype
     public bool Disabled { get; private set; }
 
 
+    // Forge-Change-Start: large companies take more members
+    /// <summary>Base member limit. Null uses the common one.</summary>
+    [DataField]
+    public int? MemberLimit { get; private set; }
+    // Forge-Change-End
+
     /// <summary>
     /// The name of the company.
     /// </summary>

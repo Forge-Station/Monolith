@@ -55,26 +55,29 @@ public sealed class WFAugmentTheme
         var skin = WolfgateSkins.Get(IoCManager.Resolve<IConfigurationManager>().GetCVar(WolfgateCVars.UiStyle));
         var cache = IoCManager.Resolve<IResourceCache>();
 
-        Accent = skin.Accent;
+        var palette = Content.Client._Forge.UserInterface.ForgePanelPalette.For(skin); // Forge-Change
+
+        Accent = palette.Accent; // Forge-Change
         Price = skin.Caution;
         Good = skin.Good;
         Bad = skin.Danger;
         Text = skin.Text;
-        Muted = skin.TextMuted;
-        Faint = skin.TextMuted.WithAlpha(0.6f);
-        Line = skin.Edge;
+        Muted = palette.Muted; // Forge-Change
+        Faint = palette.Muted.WithAlpha(0.6f); // Forge-Change
+        Line = palette.Border; // Forge-Change
         Plate = skin.Ink.WithAlpha(0.9f);
 
-        var picked = Color.InterpolateBetween(skin.GlassLight, skin.Selection, 0.6f);
-        IconWell = Box(Color.InterpolateBetween(skin.GlassLight, skin.EdgeLight, 0.5f), skin.Edge, new Thickness(1), 3, 3);
-        Card = Box(skin.GlassLight, skin.Edge, new Thickness(1), 8, 6);
-        CardHover = Box(skin.ButtonHovered, skin.EdgeLight, new Thickness(1), 8, 6);
-        CardPicked = Box(picked, skin.Accent, new Thickness(3, 1, 1, 1), 8, 6);
-        CardOff = Box(skin.Glass, skin.EdgeSoft, new Thickness(1), 8, 6);
+        // Forge-Change-Start: cards and rows use the panel colours of the Jobs tab
+        IconWell = Box(palette.Bar, palette.Border, new Thickness(1), 3, 3);
+        Card = Box(palette.Cell, palette.Border, new Thickness(1), 8, 6);
+        CardHover = Box(palette.CellHover, palette.Border, new Thickness(1), 8, 6);
+        CardPicked = Box(palette.AccentFill, palette.Accent, new Thickness(3, 1, 1, 1), 8, 6);
+        CardOff = Box(palette.Panel, palette.Border, new Thickness(1), 8, 6);
         Row = Box(Color.Transparent, Color.Transparent, new Thickness(1), 4, 3);
-        RowHover = Box(skin.ButtonHovered, skin.EdgeLight, new Thickness(1), 4, 3);
-        RowPicked = Box(picked, skin.Accent, new Thickness(1), 4, 3);
-        Popup = Box(skin.Glass, skin.EdgeLight, new Thickness(1), 3, 3);
+        RowHover = Box(palette.CellHover, palette.Border, new Thickness(1), 4, 3);
+        RowPicked = Box(palette.AccentFill, palette.Accent, new Thickness(1), 4, 3);
+        Popup = Box(palette.Panel, palette.Accent, new Thickness(1), 3, 3);
+        // Forge-Change-End
 
         Name = cache.GetFont("/Fonts/NotoSans/NotoSans-Bold.ttf", 12);
         Heading = cache.GetFont(skin.DisplayFonts, 11);

@@ -55,6 +55,9 @@
             Praetorian: [ 3, 3]
             Auxilia: [ -1, -1 ]
             Neophyte: [ -1, -1]
+            EmpireApotek: [ 2, 2 ]
+            EmpireTechnican: [ 2, 2 ]
+            EmpireSmallInquisitor: [ 1, 1 ]
         - type: StationDeadDropReporting
           messageSet: Pirate
         - type: StationDeadDropHintExempt

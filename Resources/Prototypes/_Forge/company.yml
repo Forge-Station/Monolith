@@ -1,11 +1,13 @@
 - type: company
   id: Imperial
+  memberLimit: 100
   form: Antagonist
   name: Священная Империя Вермиллионов
   color: "#ab7a52"
   icon: ForgeImperial # Forge-Change: company icon
   whitelisted: true
-  hidden: true
+  description: company-imperial-description
+  hidden: false # Forge-Change: players join it from the lobby
 
 - type: company
   id: TechnicLogistic
@@ -37,6 +39,7 @@
 
 - type: company
   id: Renegates
+  memberLimit: 100
   form: Antagonist
   name: Восставшие колонии Ренегатов
   description: renegate-resistance-description

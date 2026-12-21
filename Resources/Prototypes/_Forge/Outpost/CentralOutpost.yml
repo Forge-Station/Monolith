@@ -39,6 +39,8 @@
           # MailCarrier: [ 2, 2 ]
             MdMedic: [ -1, -1 ]
             NtMedic: [ -1, -1 ]
+            NtMedicPilot: [ 2, 2 ]
+            NtMedicGunner: [ 2, 2 ]
             DirectorOfCare: [ 1, 1 ]
           tags:
           - HeadOfPersonnel

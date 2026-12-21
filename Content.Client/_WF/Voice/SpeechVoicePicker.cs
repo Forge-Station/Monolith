@@ -9,6 +9,7 @@ public sealed partial class SpeechVoicePicker : PanelContainer
 {
     private const int ModeVoice = 0;
     private const int ModeSound = 1;
+    private const int ModeTts = 2; // Forge-Change
 
     private static readonly SpeechVoiceFilter[] Filters =
     {
@@ -57,10 +58,17 @@ public sealed partial class SpeechVoicePicker : PanelContainer
         _mode = new OptionButton { MinWidth = 220 };
         _mode.AddItem(Loc.GetString("speech-voice-mode-voice"), ModeVoice);
         _mode.AddItem(Loc.GetString("speech-voice-mode-sound"), ModeSound);
+        _mode.AddItem(Loc.GetString("forge-voice-mode-tts"), ModeTts); // Forge-Change
         _mode.OnItemSelected += args =>
         {
             _mode.SelectId(args.Id);
-            Change(v => v.Enabled = args.Id == ModeVoice);
+            // Forge-Change-Start: TTS is a mode of its own
+            Change(v =>
+            {
+                v.Enabled = args.Id == ModeVoice;
+                v.Tts = args.Id == ModeTts;
+            });
+            // Forge-Change-End
             UpdateMode();
         };
         modeRow.AddChild(_mode);
@@ -136,7 +144,7 @@ public sealed partial class SpeechVoicePicker : PanelContainer
     {
         _voice = voice;
 
-        _mode.SelectId(voice.Enabled ? ModeVoice : ModeSound);
+        _mode.SelectId(voice.Enabled ? ModeVoice : voice.Tts ? ModeTts : ModeSound); // Forge-Change
         UpdateMode();
         _filter.SelectId((int) voice.Filter);
 
@@ -151,7 +159,16 @@ public sealed partial class SpeechVoicePicker : PanelContainer
     {
         _settings.Visible = _voice.Enabled;
         _modeHint.Visible = !_voice.Enabled;
+        // Forge-Change
+        _modeHint.Text = Loc.GetString(_voice.Tts ? "forge-voice-mode-tts-hint" : "speech-voice-mode-sound-hint");
     }
+
+    // Forge-Change-Start: TTS can't be picked while the server has it off
+    public void SetTtsAvailable(bool available)
+    {
+        _mode.SetItemDisabled(_mode.GetIdx(ModeTts), !available);
+    }
+    // Forge-Change-End
 
     private void Change(Action<SpeechVoice> change)
     {

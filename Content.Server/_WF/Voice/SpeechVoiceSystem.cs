@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
 using Content.Server.Radio;
+using Content.Server._Forge.Voice; // Forge-Change
+using Content.Shared._Forge.Voice; // Forge-Change
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._Shitmed.Humanoid.Events;
 using Content.Shared._WF.RMCCore.Deafness;
@@ -28,6 +30,7 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private SpeechOutputSystem _output = default!; // Forge-Change
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private EntityQuery<ActorComponent> _actorQuery;
@@ -54,7 +57,7 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
         SubscribeLocalEvent<SpeechVoiceComponent, ProfileLoadFinishedEvent>(OnProfileLoadFinished);
         SubscribeLocalEvent<SpeechVoiceComponent, CloningEvent>(OnCloning);
-        SubscribeLocalEvent<SpeechVoiceComponent, EntitySpokeEvent>(OnSpoke);
+        SubscribeLocalEvent<EntitySpokeEvent>(OnSpoke); // Forge-Change: NPCs bark too
         SubscribeLocalEvent<ActiveRadioComponent, RadioReceiveEvent>(OnRadioReceive);
 
         _actorQuery = GetEntityQuery<ActorComponent>();
@@ -102,13 +105,17 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
         Dirty(args.Target, clone);
     }
 
-    private void OnSpoke(Entity<SpeechVoiceComponent> ent, ref EntitySpokeEvent args)
+    private void OnSpoke(EntitySpokeEvent args)
     {
-        if (!ent.Comp.Voice.Enabled || string.IsNullOrWhiteSpace(args.Message) || !args.Language.SpeechOverride.RequireSpeech)
+        if (string.IsNullOrWhiteSpace(args.Message) || !args.Language.SpeechOverride.RequireSpeech)
             return;
 
+        var ent = args.Source; // Forge-Change
         var line = LineFor((ent, FormattedMessage.EscapeText(args.Message)));
         var voice = VoiceFor(ent, line);
+        // Forge-Change: a speaker without a voice component gets one made from its name
+        if (voice == null && !HasComp<SpeechVoiceComponent>(ent))
+            voice = SpeechVoice.FromName(Name(ent));
         var range = args.IsWhisper ? SpeechVoice.WhisperRange : SpeechVoice.VoiceRange;
         string? scrambled = null;
         string? muffled = null;
@@ -118,6 +125,10 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
         foreach (var session in Filter.Empty().AddInRange(_transform.GetMapCoordinates(ent), range).Recipients)
         {
             if (line.Served.Contains(session) || IsDeaf(session))
+                continue;
+
+            // Forge-Change: only for listeners who hear this speaker as barks
+            if (_output.Resolve(session, ent, args.Message) != SpeechOutput.Barks)
                 continue;
 
             var understands = Understands(session, args.Language);
@@ -151,7 +162,8 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
 
     private void OnRadioReceive(Entity<ActiveRadioComponent> ent, ref RadioReceiveEvent args)
     {
-        if (!TryComp<SpeechVoiceComponent>(args.MessageSource, out var talker) || !talker.Voice.Enabled)
+        // Forge-Change: who hears it as barks is decided per listener when sending
+        if (!HasComp<SpeechVoiceComponent>(args.MessageSource) && !HasComp<SpeechComponent>(args.MessageSource))
             return;
 
         // The same loudspeakers RadioDeviceSystem keeps quiet.
@@ -174,11 +186,14 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
     /// <summary>Plays the voice in each receiving player's ear, and from each loudspeaker to players near it.</summary>
     private void SendRadio((EntityUid Source, string Text) key, RadioLine radio)
     {
-        if (string.IsNullOrWhiteSpace(key.Text) || !TryComp<SpeechVoiceComponent>(key.Source, out var comp))
+        if (string.IsNullOrWhiteSpace(key.Text) || !Exists(key.Source))
             return;
 
         var line = LineFor(key);
-        var voice = VoiceFor(key.Source, line) ?? comp.Voice;
+        // Forge-Change: NPCs have no voice component
+        var voice = VoiceFor(key.Source, line)
+                    ?? CompOrNull<SpeechVoiceComponent>(key.Source)?.Voice
+                    ?? SpeechVoice.FromName(Name(key.Source));
         var listenersFound = false;
         _inEar.Clear();
 
@@ -193,6 +208,8 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
                 if (!listenersFound)
                 {
                     FindListeners(line);
+                    // Forge-Change
+                    _listeners.RemoveAll(l => _output.Resolve(l.Session, key.Source, key.Text) != SpeechOutput.Barks);
                     listenersFound = true;
                 }
 
@@ -203,6 +220,7 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
             if ((_actorQuery.TryComp(receiver, out var actor)
                  || _actorQuery.TryComp(Transform(receiver).ParentUid, out actor))
                 && !IsDeaf(actor.PlayerSession)
+                && _output.Resolve(actor.PlayerSession, key.Source, key.Text) == SpeechOutput.Barks // Forge-Change
                 && line.Served.Add(actor.PlayerSession))
             {
                 AddTo(_inEar, RadioText(actor.PlayerSession, key.Text, radio), actor.PlayerSession);

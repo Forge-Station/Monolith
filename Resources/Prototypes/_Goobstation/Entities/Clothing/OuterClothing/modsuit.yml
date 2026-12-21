@@ -85,11 +85,17 @@
   categories: [ HideSpawnMenu ]
   components:
   # WOLFGATE(ArmorSpecialization): spall liner.
+  # Forge-Change-Start: a trait combination of its own
   - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+    examine: forge-armor-spec-spall-bone-examine
     blocks:
     - WFWolfmedLodgedRoundWound
     - WFWolfmedShrapnelWound
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
+  # Forge-Change-End
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/security.rsi
     layers:
@@ -194,6 +200,9 @@
   description: A white and blue-ish-grey steel plate for keeping out the harsh void of space and the occasional bullet.
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFHaulFrame
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): plasma reserve, steady hands and emergency stasis weave.
   - type: WFSteadyHands
   - type: WFStasisWeave
@@ -283,6 +292,9 @@
   description: A fire-proof armor plate to defend against harsh atmospheric conditions.
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFDeconCoating
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): fire rating and sealed layer.
   - type: WFAblativeCoat
     damageType: Heat

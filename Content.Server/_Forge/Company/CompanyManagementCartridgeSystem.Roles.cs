@@ -78,6 +78,12 @@ public sealed partial class CompanyManagementCartridgeSystem
                     _company.CanAssignRole(session, company.Value, roleId))
                 {
                     var target = new NetUserId(msg.GuidValue);
+                    if (!_company.CanChangeRank(session, company.Value, target, msg.CharacterSlot, roleId))
+                    {
+                        Deny(actor, "company-rank-denied");
+                        break;
+                    }
+
                     if (await _company.AssignRole(company.Value, target, roleId, session.UserId, msg.CharacterSlot))
                     {
                         if (_player.TryGetSessionById(target, out var targetSession) &&

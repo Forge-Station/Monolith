@@ -248,6 +248,7 @@ namespace Content.Client.Lobby.UI
 
             InitializeEmoteVoices(); // WOLFGATE(EmoteVoices)
             InitializeSpeechVoice(); // WOLFGATE(Voice)
+            InitializeTts(); // Forge-Change
             InitializeSizePercent(); // WOLFGATE(Humanoid): typed percentages for height and width
             InitializeBloodColour(); // WOLFGATE(BloodColour)
 
@@ -1290,6 +1291,7 @@ namespace Content.Client.Lobby.UI
             UpdateEyePickers();
             UpdateEmoteVoiceControls(); // WOLFGATE(EmoteVoices)
             UpdateSpeechVoiceControls(); // WOLFGATE(Voice)
+            UpdateTtsControls(); // Forge-Change
             UpdateBloodColour(); // WOLFGATE(BloodColour)
             UpdateSaveButton();
             UpdateMarkings();
@@ -1897,6 +1899,7 @@ namespace Content.Client.Lobby.UI
             CloseCustomJobTitle(); // WOLFGATE(Roles): close the custom job title window
             CloseCustomMarkings(); // WOLFGATE(CustomMarkings)
             _companyManager.CatalogUpdated -= OnCompanyCatalogUpdated;
+            _cfgManager.UnsubValueChanged(Content.Shared._WF.CCVar.WolfgateCVars.UiStyle, OnForgeSkinChanged); // Forge-Change
 
             // Mono start
             foreach (var entity in _savedItemEntities)
@@ -1945,6 +1948,7 @@ namespace Content.Client.Lobby.UI
 
             UpdateGenderControls();
             Markings.SetSex(newSex);
+            UpdateTtsControls(); // Forge-Change: voices are offered per sex
             ReloadPreview();
         }
 

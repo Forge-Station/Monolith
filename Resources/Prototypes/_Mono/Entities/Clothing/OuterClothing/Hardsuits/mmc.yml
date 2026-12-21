@@ -4,6 +4,9 @@
   name: MMC mining suit
   description: A basic EVA suit for MMC employees and non-combat use.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFServoAssist
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): cave-in rating.
   - type: WFWoundWard
     examine: wf-armor-spec-mining-examine
@@ -52,6 +55,9 @@
   name: MMC Kurogane tacsuit # WOLFGATE(ArmorBalance): grammar pass.
   description: A tactical combat suit for MMC asset protection and corporate security. It's very light, but not very defensive. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSuitThrusters
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): tendon guards.
   - type: WFWoundWard
     examine: wf-armor-spec-tendon-ward-examine

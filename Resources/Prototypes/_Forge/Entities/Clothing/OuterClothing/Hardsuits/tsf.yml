@@ -55,6 +55,13 @@
   name: TSFMC M82b hardsuit
   description: Corpsman variant of the M82c outfitted with caustic and radiological shielding. Some of the blunt-absorbent gel layer is sacrificed for the NBC protection.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-sealed-spall-examine
+    blocks:
+    - WFWolfmedChemicalBurnWound
+    - WFWolfmedFrostbiteWound
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: WFSterileWeave
   - type: WFPlasmaReserve
   - type: Sprite
@@ -143,9 +150,16 @@
   name: TSFMC M88 Mk.1(T) lightened Juggernaut hardsuit
   description: A lightened Juggernaut hardsuit issued to the TSF for regular operations. More protection, less mobility.
   components:
-  - type: WFArmorDeflect
-    threshold: 18
   - type: WFLimbLock
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-bone-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_high.rsi
   - type: Clothing
@@ -189,9 +203,12 @@
   name: TSFMC M86-C tacsuit
   description: A heavy, gilded tacsuit, stripped of its shield but now capable of taking a lot of physical damage. Usually assigned to commanding officers of TSF flagships.
   components:
-  - type: WFArmorDeflect
-    threshold: 18
   - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_midas.rsi
   - type: Clothing

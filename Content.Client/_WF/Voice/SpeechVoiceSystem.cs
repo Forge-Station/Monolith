@@ -135,8 +135,11 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
     private void OnSpoke(SpeechVoiceSpokeEvent ev)
     {
         var source = GetEntity(ev.Source);
-        if (!TryComp<SpeechVoiceComponent>(source, out var comp))
+        // Forge-Change-Start: NPCs have no voice component, the server sends theirs with the line
+        SpeechVoiceComponent? comp = null;
+        if (!Exists(source) || !TryComp(source, out comp) && ev.Voice == null)
             return;
+        // Forge-Change-End
 
         if (!_enabled)
         {
@@ -144,7 +147,7 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
             return;
         }
 
-        var voice = ev.Voice ?? comp.Voice.Clone();
+        var voice = ev.Voice ?? comp!.Voice.Clone(); // Forge-Change
         Queue(ev.Message, voice, source, ev.Whisper, false);
     }
 

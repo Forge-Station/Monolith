@@ -4,6 +4,9 @@
   name: U.I. ENFORCER combat tacsuit
   description: Infamously one of the most reliable combat tacsuits the black market has to offer, developed by Ullman Industries. "Heads-up display sold separately!" # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFAblativeCoat
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation.
   - type: WFWoundWard
     examine: wf-armor-spec-insulation-examine
@@ -49,6 +52,9 @@
   name: U.I. ENFORCER MKII combat tacsuit
   description: Based on the infamous MKI design, with versatility in mind. This is Ullman Industries' top-of-the-line combat suit. Whether it be slipping away from the feds, taking out the competition, or serving your corporate overlords, this marvel of engineering will make sure that you get it done. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSuitThrusters
+  # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_enforcermkii.rsi
   - type: Clothing
@@ -111,6 +117,9 @@
   name: U.I. engineering hardsuit
   description: A protective hardsuit worn by black market engineering specialists. Developed by Ullman Industries.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFServoAssist
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation and crush rating.
   - type: WFWoundWard
     examine: wf-armor-spec-insulation-crush-examine
@@ -159,6 +168,9 @@
   name: U.I. pilot voidsuit
   description: A voidsuit made for black-market pilots. Developed by Ullman Industries. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSuitThrusters
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): shock absorbers.
   - type: WFWoundWard
     examine: wf-armor-spec-shock-absorbers-examine

@@ -1,6 +1,5 @@
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
-using Content.Shared._Forge.Barks; // Corvax-Frontier-Barks
 using Content.Shared._Forge.TTS; // Corvax-Frontier-Barks
 using Content.Shared.Inventory;
 using Robust.Shared.Enums;
@@ -58,8 +57,6 @@ public sealed partial class HumanoidAppearanceComponent : Component
     public ProtoId<TTSVoicePrototype> Voice { get; set; } = SharedHumanoidAppearanceSystem.DefaultVoice;
     // Corvax-TTS-End
 
-    [DataField("barkvoice")] // Corvax-Frontier-Barks
-    public ProtoId<BarkPrototype> BarkVoice { get; set; } = SharedHumanoidAppearanceSystem.DefaultBarkVoice; // Corvax-Frontier-Barks
 
     /// <summary>
     /// WOLFGATE - player-supplied name shown instead of the species name. Empty means use the species.

@@ -1,3 +1,5 @@
+using Content.Shared._WF.CCVar;
+using Content.Client._Forge.UserInterface;
 using System.Linq;
 using System.Numerics;
 using Content.Client._Mono.Company;
@@ -46,6 +48,8 @@ public sealed partial class CompanyProfileTab : BoxContainer
     private readonly BoxContainer _detail = new() { Orientation = LayoutOrientation.Vertical, SeparationOverride = 4, Margin = new Thickness(4) };
     private readonly BoxContainer _catalogView = new() { Orientation = LayoutOrientation.Horizontal, SeparationOverride = 8, VerticalExpand = true };
     private readonly PanelContainer _mapView;
+    private readonly PanelContainer _listPanel;
+    private readonly PanelContainer _detailPanel;
     private readonly ScrollContainer _detailScroll = new() { HScrollEnabled = false, HorizontalExpand = true, VerticalExpand = true };
     private readonly LineEdit _search;
 
@@ -82,13 +86,13 @@ public sealed partial class CompanyProfileTab : BoxContainer
         var listScroll = new ScrollContainer { HScrollEnabled = false, VerticalExpand = true };
         listScroll.AddChild(_list);
         listColumn.AddChild(listScroll);
-        var listPanel = _styles.MakeListPanel(listColumn);
+        var listPanel = _listPanel = _styles.MakeListPanel(listColumn);
         listPanel.HorizontalExpand = false;
         listPanel.SetWidth = 360;
         _catalogView.AddChild(listPanel);
 
         _detailScroll.AddChild(_detail);
-        var detailPanel = _styles.MakeListPanel(_detailScroll);
+        var detailPanel = _detailPanel = _styles.MakeListPanel(_detailScroll);
         _catalogView.AddChild(detailPanel);
         AddChild(_catalogView);
 
@@ -97,7 +101,6 @@ public sealed partial class CompanyProfileTab : BoxContainer
             HorizontalExpand = true,
             VerticalExpand = true,
             Visible = false,
-            PanelOverride = _styles.MakePanelBox(_styles.Theme.ListPanelBackground, _styles.Theme.ListPanelBorder, 1, new Thickness(2)),
         };
         _mapView.AddChild(_map);
         AddChild(_mapView);
@@ -105,14 +108,7 @@ public sealed partial class CompanyProfileTab : BoxContainer
         _companyView.AddChild(_companyScroll);
         AddChild(_companyView);
 
-        _map.SetTheme(
-            _styles.Inner.GetRegularFont(12),
-            _styles.Inner.GetRegularFont(10),
-            _styles.Inner.GetBoldFont(12),
-            _styles.Theme.ListPanelBackground,
-            _styles.Theme.Divider,
-            _styles.Theme.Text,
-            _styles.Theme.SubText);
+        ApplyPanelColors();
         _map.SetTexts(new CompanyDiplomacyMapControl.Texts
         {
             War = Loc.GetString("company-ui-map-legend-war"),
@@ -137,15 +133,88 @@ public sealed partial class CompanyProfileTab : BoxContainer
     private CompanyUiPalettePrototype ResolvePalette()
     {
         var id = _cfg.GetCVar(ForgeCCVars.CompanyUiPalette);
-        if (_proto.TryIndex<CompanyUiPalettePrototype>(id, out var palette) && !palette.RequiresSponsor)
+        // A player who kept the default palette gets the colours of the Jobs tab; a picked one is respected.
+        if (id != CompanyManagementStyles.DefaultPaletteId &&
+            _proto.TryIndex<CompanyUiPalettePrototype>(id, out var palette) && !palette.RequiresSponsor)
+        {
             return palette;
+        }
+
+        if (id == CompanyManagementStyles.DefaultPaletteId)
+            return SkinPalette();
 
         return _proto.Index<CompanyUiPalettePrototype>(CompanyManagementStyles.DefaultPaletteId);
+    }
+
+    private static CompanyUiPalettePrototype SkinPalette()
+    {
+        var p = ForgePanelPalette.Current;
+        var text = Color.FromHex("#d8dde0");
+        return new CompanyUiPalettePrototype
+        {
+            ContentBackground = p.Panel,
+            ContentBorder = p.Border,
+            Divider = p.Border,
+            ListPanelBackground = p.Panel,
+            ListPanelBorder = p.Border,
+            CreateSquadPanelBackground = p.Cell,
+            CreateSquadPanelBorder = p.Border,
+            CardBackground = p.Cell,
+            CardBorder = p.Border,
+            EntryBackground = p.Cell,
+            EntryBorder = p.Border,
+            MemberAliveBackground = p.CellHover,
+            MemberAliveBorder = p.Border,
+            TabActive = p.Accent,
+            TabInactive = p.Muted,
+            Heading = p.Accent,
+            Text = text,
+            SubText = p.Muted,
+            Placeholder = p.Muted.WithAlpha(0.7f),
+            ButtonBackground = p.Bar,
+            ButtonBorder = p.Border,
+            LineEditBackground = p.Cell,
+            OptionBackground = p.Cell,
+            TabActiveBackground = p.AccentFill,
+            TabInactiveBackground = p.Cell,
+            PanelBackground = p.Panel,
+        };
+    }
+
+    /// <summary>Recolours the tab after the player switches the UI skin.</summary>
+    private void OnSkinChanged(string skin)
+    {
+        // Deferred: the global stylesheet this one copies is rebuilt by another subscriber of the same setting.
+        UserInterfaceManager.DeferAction(() =>
+        {
+            _styles.SetPalette(ResolvePalette());
+            Stylesheet = _styles.CreateFragmentStylesheet();
+            ApplyPanelColors();
+            Rebuild();
+        });
+    }
+
+    private void ApplyPanelColors()
+    {
+        foreach (var panel in new[] { _listPanel, _detailPanel, _mapView })
+        {
+            panel.PanelOverride = _styles.MakePanelBox(_styles.Theme.ListPanelBackground, _styles.Theme.ListPanelBorder, 1, new Thickness(2));
+        }
+
+        _map.SetTheme(
+            _styles.Inner.GetRegularFont(12),
+            _styles.Inner.GetRegularFont(10),
+            _styles.Inner.GetBoldFont(12),
+            _styles.Theme.ListPanelBackground,
+            _styles.Theme.Divider,
+            _styles.Theme.Text,
+            _styles.Theme.SubText);
     }
 
     protected override void EnteredTree()
     {
         base.EnteredTree();
+        _cfg.OnValueChanged(WolfgateCVars.UiStyle, OnSkinChanged);
         _companies.CatalogUpdated += OnCatalogUpdated;
         _companies.LobbyUpdated += Rebuild;
         _companies.SendLobby(CompanyLobbyAction.Refresh);
@@ -154,6 +223,7 @@ public sealed partial class CompanyProfileTab : BoxContainer
     protected override void ExitedTree()
     {
         base.ExitedTree();
+        _cfg.UnsubValueChanged(WolfgateCVars.UiStyle, OnSkinChanged);
         _companies.CatalogUpdated -= OnCatalogUpdated;
         _companies.LobbyUpdated -= Rebuild;
     }
@@ -447,8 +517,43 @@ public sealed partial class CompanyProfileTab : BoxContainer
         var hint = new Label { HorizontalExpand = true, VerticalAlignment = VAlignment.Center, FontColorOverride = _styles.Theme.SubText, ClipText = true };
         actions.AddChild(hint);
 
+        // A membership is ended for real, and a company with ranks is joined for real too:
+        // a profile pick would be dropped for a faction.
+        var lobby = _companies.LobbyState;
+        var member = company.ID != "None" && lobby?.CompanyId == company.ID;
+        if (member || CompanyRanks.HasRanks(_proto, company.ID))
+        {
+            var elsewhere = !member && !string.IsNullOrEmpty(lobby?.CompanyId);
+            var button = _styles.MakeButton(Loc.GetString(member ? "company-ui-lobby-leave" : "company-ui-lobby-pick"));
+            var leader = member && lobby!.IsOwner;
+            button.Disabled = lobby == null || elsewhere || leader || !member && !_companies.IsRecruitingOpen(company.ID);
+            var id = company.ID;
+            button.OnPressed += _ =>
+            {
+                _companies.SendLobby(new MsgCompanyLobbyRequest
+                {
+                    Action = member ? CompanyLobbyAction.Leave : CompanyLobbyAction.Join,
+                    Text = id,
+                });
+                // The profile must not keep the company and join it again on spawn.
+                if (!member)
+                    return;
+
+                Choose("None");
+                _selected = id;
+                Rebuild();
+            };
+            if (leader)
+                hint.Text = Loc.GetString("company-leave-owner");
+            else if (elsewhere)
+                hint.Text = Loc.GetString("company-lobby-already-member");
+            else if (!member && button.Disabled)
+                hint.Text = Loc.GetString("company-ui-lobby-hint-closed");
+            actions.AddChild(button);
+            card.AddChild(actions);
+        }
         // Picking the company for this profile, the same way the old dropdown did.
-        if (company.ID == _current && company.ID != "None")
+        else if (company.ID == _current && company.ID != "None")
         {
             var leave = _styles.MakeButton(Loc.GetString("company-ui-lobby-leave"));
             leave.ToolTip = Loc.GetString("company-ui-lobby-leave-tip");

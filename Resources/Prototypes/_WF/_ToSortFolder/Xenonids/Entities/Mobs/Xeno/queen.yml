@@ -10,6 +10,16 @@
   name: Queen
   description: A huge, looming alien creature. The biggest and the baddest.
   components:
+  # Forge-Change-Start: rank prefixes agree with the queen's grammatical gender.
+  - type: XenoRankNames
+    rankNames:
+      0: forge-xeno-rank-queen-young
+      2: forge-xeno-rank-queen-mature
+      3: forge-xeno-rank-queen-elder
+      4: forge-xeno-rank-queen-ancient
+      5: forge-xeno-rank-queen-prime
+      6: forge-xeno-rank-queen-apex
+  # Forge-Change-End
   # Queens and kings are huge: pressure neither hurts nor throws them (other castes keep RMC's MovedByPressure).
   - type: PressureImmunity
   - type: MovedByPressure

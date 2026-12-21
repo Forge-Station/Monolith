@@ -167,7 +167,7 @@ public sealed partial class CompanyManagementUiFragment
         };
         actions.AddChild(save);
 
-        if (!role.IsDefault && !CompanyRolePresets.IsPreset(role.Name))
+        if (!role.IsDefault && !CompanyRolePresets.IsPreset(role.Name) && !CompanyRanks.TryGetRank(_proto, roleId, out _))
         {
             var del = ConfirmButton($"delete-role-{roleId}", Loc.GetString("company-pda-delete-role"), () =>
                 Send(new CompanyManagementUiMessageEvent

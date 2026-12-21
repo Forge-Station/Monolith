@@ -1,5 +1,6 @@
 using Content.Shared._Forge.ArmorPlates;
 using Content.Shared._Onyx.Wounds;
+using Content.Shared._WF.Wolfmed.Wounds;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
@@ -38,7 +39,8 @@ public sealed class ForgeArmorAbsorbSystem : EntitySystem
     {
         var ev = args.Args;
         if (ev.Tool is not { } tool || !TryComp(tool, out ProjectileComponent? projectile) ||
-            !IsLightRound(ent.Comp, projectile, ev.Damage))
+            !IsLightRound(ent.Comp, projectile) ||
+            !WolfmedArmorCoverage.Covers(EntityManager, ent.Owner, ev.Part))
             return;
 
         ev.Damage = new DamageSpecifier();
@@ -52,12 +54,13 @@ public sealed class ForgeArmorAbsorbSystem : EntitySystem
 
     /// <summary>
     /// Whether a round is light enough to stop. Armour-piercing rounds never are; soft rounds (hollow points, RIP)
-    /// carry negative armour penetration and count for that much less, as for the ricochet.
+    /// carry negative armour penetration and count for that much less, as for the ricochet. The whole round counts, not
+    /// the share of it that reached one part.
     /// </summary>
-    public static bool IsLightRound(ForgeArmorAbsorbComponent armor, ProjectileComponent projectile, DamageSpecifier hit)
+    public static bool IsLightRound(ForgeArmorAbsorbComponent armor, ProjectileComponent projectile)
     {
         if (projectile.IgnoreResistances || projectile.ArmorPenetration >= armor.PenetratingArmorPenetration ||
-            !hit.DamageDict.TryGetValue(armor.DamageType, out var raw) || raw <= FixedPoint2.Zero)
+            !projectile.Damage.DamageDict.TryGetValue(armor.DamageType, out var raw) || raw <= FixedPoint2.Zero)
             return false;
 
         var effective = raw * (1f + MathF.Min(projectile.ArmorPenetration, 0f));

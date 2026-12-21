@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Forge.UserInterface;
 using Content.Client._WF.Loadouts;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -8,19 +9,19 @@ using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client._Forge.Loadouts;
 
-/// <summary>Colours shared by the Forge loadout controls: dark panels with a teal accent.</summary>
+/// <summary>Colours shared by the Forge loadout controls, taken from the palette of the current UI skin.</summary>
 public static class ForgeLoadoutColors
 {
-    public static readonly Color Panel = Color.FromHex("#0b1417");
-    public static readonly Color Cell = Color.FromHex("#10191c");
-    public static readonly Color CellHover = Color.FromHex("#16262a");
-    public static readonly Color Bar = Color.FromHex("#1b2a2f");
-    public static readonly Color Border = Color.FromHex("#1f3237");
-    public static readonly Color Accent = Color.FromHex("#4fd1c5");
-    public static readonly Color AccentFill = Color.FromHex("#17403f");
-    public static readonly Color Danger = Color.FromHex("#d1495b");
-    public static readonly Color Caution = Color.FromHex("#e0b04a");
-    public static readonly Color Muted = Color.FromHex("#7d9298");
+    public static Color Panel => ForgePanelPalette.Current.Panel;
+    public static Color Cell => ForgePanelPalette.Current.Cell;
+    public static Color CellHover => ForgePanelPalette.Current.CellHover;
+    public static Color Bar => ForgePanelPalette.Current.Bar;
+    public static Color Border => ForgePanelPalette.Current.Border;
+    public static Color Accent => ForgePanelPalette.Current.Accent;
+    public static Color AccentFill => ForgePanelPalette.Current.AccentFill;
+    public static Color Danger => ForgePanelPalette.Current.Danger;
+    public static Color Caution => ForgePanelPalette.Current.Caution;
+    public static Color Muted => ForgePanelPalette.Current.Muted;
 
     public static StyleBoxFlat Box(Color fill, Color border, float thickness = 1)
     {
@@ -62,14 +63,14 @@ public sealed class ForgeGridPanel : PanelContainer
         }
     }
 
-    public ForgeGridPanel()
-    {
-        PanelOverride = ForgeLoadoutColors.Box(ForgeLoadoutColors.Panel, ForgeLoadoutColors.Border);
-    }
-
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
+
+        // Painted here rather than through a style box, so a skin switch recolours it.
+        var area = new UIBox2(0, 0, PixelWidth, PixelHeight);
+        handle.DrawRect(area, ForgeLoadoutColors.Panel);
+        handle.DrawRect(area, ForgeLoadoutColors.Border, false);
 
         // A monitor look instead of a grid: faint scan lines across the glass and a vignette darkening the edges.
         var scan = Color.White.WithAlpha(0.022f);

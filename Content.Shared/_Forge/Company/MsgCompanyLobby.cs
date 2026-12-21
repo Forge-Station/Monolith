@@ -20,6 +20,9 @@ public enum CompanyLobbyAction : byte
     UpdateRole,
     DeleteRole,
     Kick,
+    /// <summary>Join the open company named in <see cref="MsgCompanyLobbyRequest.Text"/>.</summary>
+    Join,
+    Leave,
 }
 
 /// <summary>

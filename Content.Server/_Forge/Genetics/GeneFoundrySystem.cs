@@ -26,14 +26,14 @@ namespace Content.Server._Forge.Genetics;
 /// <summary>
 /// Sample, mutate, amplify, cut, ligate, grow, read, inject. A clean read is what the console journals.
 /// </summary>
-public sealed class GeneFoundrySystem : EntitySystem
+public sealed partial class GeneFoundrySystem : EntitySystem
 {
-    private static readonly (string Reagent, string Site)[] Enzymes =
+    private static readonly (string Reagent, string Site, string Name)[] Enzymes =
     [
-        ("RestrictEnzymeI", "AA"),
-        ("RestrictEnzymeII", "CG"),
-        ("RestrictEnzymeIII", "TT"),
-        ("RestrictEnzymeIV", "GA"),
+        ("RestrictEnzymeI", "AA", "reagent-name-restrict-enzyme-1"),
+        ("RestrictEnzymeII", "CG", "reagent-name-restrict-enzyme-2"),
+        ("RestrictEnzymeIII", "TT", "reagent-name-restrict-enzyme-3"),
+        ("RestrictEnzymeIV", "GA", "reagent-name-restrict-enzyme-4"),
     ];
 
     private static readonly Dictionary<string, GeneBranch> Primers = new()
@@ -208,6 +208,12 @@ public sealed class GeneFoundrySystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
+        if (!ent.Comp.Plasmid && ent.Comp.Fragments.Count == 0)
+        {
+            args.PushMarkup(Loc.GetString("genetics-sequence-empty"));
+            return;
+        }
+
         var kind = ent.Comp.Plasmid
             ? Loc.GetString("genetics-sample-plasmid")
             : Loc.GetString("genetics-sample-fragment");
@@ -263,7 +269,7 @@ public sealed class GeneFoundrySystem : EntitySystem
 
         _solutionBusy = true;
         var sites = new List<string>();
-        foreach (var (reagent, site) in Enzymes)
+        foreach (var (reagent, site, _) in Enzymes)
         {
             var qty = solution.GetTotalPrototypeQuantity(reagent);
             if (qty <= FixedPoint2.Zero)
@@ -290,6 +296,18 @@ public sealed class GeneFoundrySystem : EntitySystem
         if (qty <= FixedPoint2.Zero)
             return;
 
+        // A primer poured in before the mutagen aims the roll at its branch.
+        GeneBranch? aimed = null;
+        var sources = new List<(EntityUid Entity, string Solution)> { (ent.Owner, GeneSampleComponent.SolutionName) };
+        if (TryFindPrimer(sources, out var primerBranch, out var ambiguous))
+            aimed = primerBranch;
+
+        if (ambiguous)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-tube-mutate-primers"), ent);
+            return;
+        }
+
         _solutions.RemoveReagent(soln, "UnstableMutagen", qty);
 
         if (ent.Comp.Plasmid || string.IsNullOrEmpty(ent.Comp.SourcePrototype))
@@ -298,7 +316,7 @@ public sealed class GeneFoundrySystem : EntitySystem
             return;
         }
 
-        if (!_genetics.TryPickTubeMutation(out var geneId))
+        if (!_genetics.TryPickTubeMutation(out var geneId, aimed))
         {
             _popup.PopupEntity(Loc.GetString("genetics-tube-mutate-empty"), ent);
             return;
@@ -311,17 +329,36 @@ public sealed class GeneFoundrySystem : EntitySystem
             return;
         }
 
+        if (aimed != null)
+            ConsumePrimer(soln, solution, aimed.Value);
+
         ent.Comp.Fragments.RemoveAll(fragment => !fragment.GeneId.StartsWith("entity:"));
         ent.Comp.Fragments.Add(new GeneFragment
         {
             GeneId = geneId,
             Branch = _genetics.GetRoundBranch(geneId),
+            Offset = _genetics.GetRecipeOffset(geneId),
             Copies = 1,
             Sequence = new List<string>(recipe),
         });
         ent.Comp.Purity = Math.Max(0.15f, ent.Comp.Purity - 0.22f);
         ent.Comp.StickyEnd = string.Empty;
-        _popup.PopupEntity(Loc.GetString("genetics-tube-mutated"), ent);
+        _popup.PopupEntity(aimed == null
+            ? Loc.GetString("genetics-tube-mutated")
+            : Loc.GetString("genetics-tube-mutated-branch", ("branch", BranchName(aimed.Value))), ent);
+    }
+
+    private void ConsumePrimer(Entity<SolutionComponent> soln, Solution solution, GeneBranch branch)
+    {
+        foreach (var (reagent, primerBranch) in Primers)
+        {
+            if (primerBranch != branch)
+                continue;
+
+            var have = solution.GetTotalPrototypeQuantity(reagent);
+            _solutions.RemoveReagent(soln, reagent, FixedPoint2.Min(have, FixedPoint2.New(1)));
+            return;
+        }
     }
 
     private static bool HasGeneFragment(GeneSampleComponent sample)
@@ -373,13 +410,6 @@ public sealed class GeneFoundrySystem : EntitySystem
         if (TryComp<CulturePlateComponent>(target, out var plate))
         {
             StartCulture((ent, ent.Comp), (target, plate), args.User);
-            args.Handled = true;
-            return;
-        }
-
-        if (HasComp<GeneticsConsoleComponent>(target))
-        {
-            Sequence(ent, target, args.User);
             args.Handled = true;
             return;
         }
@@ -530,7 +560,9 @@ public sealed class GeneFoundrySystem : EntitySystem
 
         if (chosen == null)
         {
-            _popup.PopupEntity(Loc.GetString(dilute != null ? "genetics-ligate-dilute" : "genetics-ligate-none"), used, user);
+            _popup.PopupEntity(dilute != null
+                ? Loc.GetString("genetics-ligate-dilute", ("needed", CopiesNeeded), ("copies", dilute.Copies))
+                : Loc.GetString("genetics-ligate-none"), used, user);
             return;
         }
 
@@ -595,7 +627,7 @@ public sealed class GeneFoundrySystem : EntitySystem
     private void FinishCulture(EntityUid uid, CulturePlateComponent plate)
     {
         plate.IsCulturing = false;
-        var contaminated = plate.Purity < 0.55f || _random.Prob((1f - Math.Clamp(plate.Purity, 0f, 1f)) * 0.65f);
+        var contaminated = plate.Purity < ContaminationFloor || _random.Prob(ContaminationRisk(plate.Purity));
         var fragment = plate.Fragments.Count > 0 ? plate.Fragments[0] : null;
         plate.Fragments.Clear();
 
@@ -631,70 +663,6 @@ public sealed class GeneFoundrySystem : EntitySystem
 
         var left = Math.Max(0, (int)(ent.Comp.FinishAt - _timing.CurTime).TotalSeconds);
         args.PushMarkup(Loc.GetString("genetics-culture-examine", ("time", left)));
-    }
-
-    private void Sequence(Entity<GeneSampleComponent> sample, EntityUid console, EntityUid user)
-    {
-        if (!_power.IsPowered(console))
-        {
-            _popup.PopupEntity(Loc.GetString("genetics-sequence-power"), console, user);
-            return;
-        }
-
-        if (sample.Comp.Fragments.Count == 0)
-        {
-            _popup.PopupEntity(Loc.GetString("genetics-sequence-empty"), console, user);
-            return;
-        }
-
-        var clean = sample.Comp.Purity >= CleanPurity;
-        var catalog = false;
-        var logged = false;
-        var entityRead = false;
-        var lines = new List<string>();
-
-        foreach (var fragment in sample.Comp.Fragments)
-        {
-            if (clean)
-                fragment.Shown = new List<string>(fragment.Sequence);
-            else if (fragment.Shown.Count == 0)
-                fragment.Shown = DirtyRead(fragment.Sequence);
-
-            if (fragment.GeneId.StartsWith("entity:"))
-            {
-                entityRead = true;
-                var entityId = fragment.GeneId["entity:".Length..];
-                lines.Add(Loc.GetString("genetics-sequence-entity",
-                    ("entity", _genetics.EntityName(entityId)),
-                    ("sequence", DnaSequence.Format(fragment.Shown)),
-                    ("copies", fragment.Copies)));
-                continue;
-            }
-
-            lines.Add(Loc.GetString("genetics-sequence-line",
-                ("branch", BranchName(fragment.Branch)),
-                ("sequence", DnaSequence.Format(fragment.Shown)),
-                ("copies", fragment.Copies)));
-
-            if (!clean || !MatchesRecipe(fragment))
-                continue;
-
-            catalog = true;
-            if (_genetics.Discover(console, fragment.GeneId))
-                logged = true;
-        }
-
-        var header = !clean
-            ? Loc.GetString("genetics-sequence-dirty")
-            : catalog
-                ? logged
-                    ? Loc.GetString("genetics-sequence-clean")
-                    : Loc.GetString("genetics-no-server")
-                : entityRead
-                    ? Loc.GetString("genetics-sequence-entity-header")
-                    : Loc.GetString("genetics-sequence-unknown");
-
-        _popup.PopupEntity(header + "\n" + string.Join("\n", lines), console, user);
     }
 
     private List<string> DirtyRead(List<string> sequence)
@@ -885,7 +853,7 @@ public sealed class GeneFoundrySystem : EntitySystem
                 return;
             }
 
-            sample.Purity = Math.Min(1f, sample.Purity + 0.25f);
+            sample.Purity = Math.Min(1f, sample.Purity + CleanStep);
             _popup.PopupEntity(Loc.GetString("genetics-pcr-clean", ("purity", (int)(sample.Purity * 100))), uid);
             return;
         }
@@ -1123,7 +1091,7 @@ public sealed class GeneFoundrySystem : EntitySystem
         if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
-        if (ent.Comp.Used)
+        if (ent.Comp.Empty)
         {
             _popup.PopupEntity(Loc.GetString("genetics-cassette-used"), ent, args.User);
             return;
@@ -1155,7 +1123,7 @@ public sealed class GeneFoundrySystem : EntitySystem
 
     private void OnCassetteDoAfter(Entity<GeneCassetteComponent> ent, ref GeneCassetteDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || args.Target is not { } target || ent.Comp.Used)
+        if (args.Cancelled || args.Handled || args.Target is not { } target || ent.Comp.Empty)
             return;
 
         if (!_genetics.TryImplantCassette(target, ent.Comp.GeneId, ent.Comp.Sequence, ent.Comp.InstabilityBonus))
@@ -1171,7 +1139,7 @@ public sealed class GeneFoundrySystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        if (ent.Comp.Used)
+        if (ent.Comp.Empty)
         {
             args.PushMarkup(Loc.GetString("genetics-cassette-used"));
             return;

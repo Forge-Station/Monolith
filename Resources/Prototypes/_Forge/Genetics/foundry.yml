@@ -179,7 +179,7 @@
     snapCardinals: true
     layers:
     - state: base
-    - state: vial
+    - state: loaded
       map: ["enum.PcrCyclerVisualLayers.Vial"]
       visible: false
     - state: powered

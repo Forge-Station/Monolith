@@ -1,0 +1,100 @@
+# Rounds for the organ-gated T5 ship weapons. The leviathans' own attacks are separate prototypes.
+
+# One pulse of the ZENITH beam: a full beam is ten of these.
+- type: entity
+  parent: BasicHitscan
+  id: ForgeAccumulatorBeam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: _Forge/Effects/accumulator_beam.rsi
+      state: muzzle
+    travelFlash:
+      sprite: _Forge/Effects/accumulator_beam.rsi
+      state: beam
+    impactFlash:
+      sprite: _Forge/Effects/accumulator_beam.rsi
+      state: impact
+  - type: HitscanRadarSignature
+    radarColor: "#8000ff"
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 200
+        Structural: 4000
+  - type: HitscanSpawnEntity
+    spawnedEntity: SunderExplosion
+  - type: HitscanBasicRaycast
+    maxDistance: 1500
+
+- type: entity
+  parent: BaseBulletTrigger
+  id: ForgeRepulsorShell
+  name: repulsor EMP shell
+  description: A shaped gravitic charge wrapped in an EMP coil.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Shock: 70
+        Structural: 3000
+        Radiation: 1800
+  - type: Sprite
+    sprite: _Forge/Mobs/Leviathans/projectiles.rsi
+    scale: 2, 2
+    layers:
+    - state: ion
+      shader: unshaded
+  - type: Ammo
+    muzzleFlash: null
+  - type: ShipWeaponProjectile
+  - type: RadarBlip
+    radarColor: "#0095e9"
+    scale: 3
+    shape: triangle
+  - type: PointLight
+    color: "#0095e9"
+    radius: 3
+    energy: 5
+  - type: EmpOnTrigger
+    range: 6
+    energyConsumption: 2200000
+    disableDuration: 12
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBomb
+    totalIntensity: 1200
+    intensitySlope: 20
+    maxIntensity: 300
+  - type: GridRepulseOnTrigger
+  - type: TimedDespawn
+    lifetime: 5
+
+# 1.2x the damage and blast of ShipRailgunProjectileSubnuclear.
+- type: entity
+  parent: ShipRailgunProjectileSubnuclear
+  id: ForgeStyxProjectile
+  name: M500 STYX 340mm nuclear slug
+  description: A nuclear slug in flight. Best watched from very far away.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 150000
+        Blunt: 6000
+  - type: RadarBlip
+    radarColor: "#f29705"
+    scale: 5
+    shape: triangle
+  - type: PointLight
+    color: "#f29705"
+  - type: Explosive
+    explosionType: HardBomb
+    totalIntensity: 15600
+    intensitySlope: 5
+    maxIntensity: 600
+  - type: TimedDespawn
+    lifetime: 3 # ~2.1 km range at 700 m/s

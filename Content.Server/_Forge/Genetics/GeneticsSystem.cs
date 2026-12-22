@@ -474,13 +474,17 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
 
     /// <summary>
     /// One non-complex gene from this round. Used when mutagen rewrites a blood tube.
+    /// A primer in the tube picks the branch. Without one, Morphology is left out so the roll is not mostly animals.
     /// </summary>
-    public bool TryPickTubeMutation(out string geneId)
+    public bool TryPickTubeMutation(out string geneId, GeneBranch? branch = null)
     {
         return TryPickWeighted(proto =>
                 !proto.Complex
                 && proto.SequenceLength > 0
-                && IsGeneInRound(proto.ID),
+                && IsGeneInRound(proto.ID)
+                && (branch == null
+                    ? GetRoundBranch(proto.ID) != GeneBranch.Morphology
+                    : GetRoundBranch(proto.ID) == branch),
             out geneId);
     }
 

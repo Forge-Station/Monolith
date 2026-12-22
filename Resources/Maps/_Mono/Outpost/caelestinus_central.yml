@@ -62645,7 +62645,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -23.5,26.5
-- proto: SuitStorageTrauma
+- proto: SuitStorageHardsuitTrauma
   entities:
   - uid: 7965
     components:

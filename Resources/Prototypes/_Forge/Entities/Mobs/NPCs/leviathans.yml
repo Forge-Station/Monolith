@@ -133,39 +133,22 @@
   name: void drake
   description: An astral leviathan of horned wings and starfire. Not a carp dragon — a hunger that learned to fly between stars.
   components:
-  - type: GhostRole
-    allowMovement: true
-    allowSpeech: true
-    makeSentient: true
-    name: ghost-role-information-forge-void-drake-name
-    description: ghost-role-information-forge-void-drake-description
-    rules: ghost-role-information-antagonist-rules
-    mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
-    raffle:
-      settings: default
-  - type: GhostTakeoverAvailable
   - type: Sprite
     sprite: _Forge/Mobs/Leviathans/void_drake.rsi
     noRot: true
     drawdepth: OverMobs
-    scale: 1, 1
+    scale: 3, 3 # matches the fixture radius
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: alive
-    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
-      state: alive-unshaded
-      shader: unshaded
   - type: DamageStateVisuals
     states:
       Alive:
         Base: alive
-        BaseUnshaded: alive-unshaded
       Critical:
-        Base: crit
+        Base: dead
       Dead:
         Base: dead
-        BaseUnshaded: dead-unshaded
   - type: Fixtures
     fixtures:
       fix1:
@@ -272,7 +255,7 @@
         amount: 1
       - id: MaterialForgeVoidHide1
         amount: 2
-      - id: TrophyForgeVoidDrake
+      - id: TrophyForgeVoidDrakeItem
         amount: 1
 
 - type: entity
@@ -280,9 +263,6 @@
   id: MobForgeVoidDrakeAI
   suffix: AI, Forge
   components:
-  - type: GhostRole
-    prob: 0
-  - type: GhostTakeoverAvailable
   - type: LeviathanKillAnnounce
     typeLocale: forge-leviathan-drake-round-end
 
@@ -373,7 +353,6 @@
     actions:
     - ActionForgeVoidWormWarpBreach
     - ActionForgeVoidWormCoilSmash
-    - ActionForgeVoidWormBroodBurst
   - type: ActionGun
     action: ActionForgeVoidWormAcid
     gunProto: ForgeVoidWormAcidGun
@@ -403,7 +382,7 @@
         amount: 1
       - id: MaterialForgeVoidHide1
         amount: 4
-      - id: TrophyForgeVoidWorm
+      - id: TrophyForgeVoidWormItem
         amount: 1
 
 - type: entity
@@ -415,82 +394,6 @@
     headPrototype: MobForgeVoidWormAI
   - type: LeviathanKillAnnounce
     typeLocale: forge-leviathan-worm-round-end
-
-- type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
-  id: MobForgeVoidWormling
-  name: void wormling
-  description: A freshly torn brood-spawn of a void worm. Small only by leviathan standards.
-  suffix: Forge
-  components:
-  - type: NpcFactionMember
-    factions:
-    - Leviathan
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-    blackboard:
-      NavSmash: !type:Bool
-        true
-  - type: Sprite
-    sprite: _Forge/Mobs/Leviathans/void_wormling.rsi
-    noRot: true
-    layers:
-    - map: [ "enum.DamageStateVisualLayers.Base" ]
-      state: alive
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: alive
-      Dead:
-        Base: dead
-  - type: Physics
-    bodyType: KinematicController
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.35
-        density: 60
-        mask:
-        - FlyingMobMask
-        layer:
-        - FlyingMobLayer
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 4.2
-    baseSprintSpeed: 5.6
-    baseWeightlessModifier: 2.0
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      80: Dead
-  - type: MeleeWeapon
-    animation: WeaponArcBite
-    soundHit:
-      path: /Audio/Effects/bite.ogg
-    damage:
-      types:
-        Piercing: 10
-        Caustic: 4
-        Structural: 30
-  - type: PointLight
-    radius: 2
-    energy: 1.4
-    color: "#c8a090"
-    castShadows: false
-  - type: Speech
-    speechVerb: LargeMob
-  - type: ReplacementAccent
-    accent: genericAggressive
-  - type: Butcherable
-    butcheringType: Knife
-    butcherDelay: 8
-    spawned:
-    - id: FoodMeatForgeLeviathan
-      amount: 1
-  - type: TimedDespawn
-    lifetime: 180
 
 # Invisible collision proxies for virtual body links (no sprite — client overlay draws the body).
 # Body shows on radar as a continuous trail from RadarBlipSystem.VoidWorm (not per-hitbox dots).
@@ -560,23 +463,18 @@
     sprite: _Forge/Mobs/Leviathans/void_medusa.rsi
     noRot: true
     drawdepth: OverMobs
-    scale: 1, 1
+    scale: 3, 3 # matches the fixture radius
     layers:
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: alive
-    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
-      state: alive-unshaded
-      shader: unshaded
   - type: DamageStateVisuals
     states:
       Alive:
         Base: alive
-        BaseUnshaded: alive-unshaded
       Critical:
-        Base: crit
+        Base: dead
       Dead:
         Base: dead
-        BaseUnshaded: dead-unshaded
   - type: Fixtures
     fixtures:
       fix1:
@@ -628,7 +526,6 @@
     - ActionForgeVoidMedusaLatch
     - ActionForgeVoidMedusaIonBloom
     - ActionForgeVoidMedusaStasisVeil
-    - ActionForgeVoidMedusaPolypRain
   - type: ActionGun
     action: ActionForgeVoidMedusaIonHarpoon
     gunProto: ForgeVoidMedusaIonGun
@@ -658,7 +555,7 @@
         amount: 1
       - id: MaterialForgeVoidHide1
         amount: 2
-      - id: TrophyForgeVoidMedusa
+      - id: TrophyForgeVoidMedusaItem
         amount: 1
 
 - type: entity
@@ -669,85 +566,6 @@
   - type: VoidMedusa
   - type: LeviathanKillAnnounce
     typeLocale: forge-leviathan-medusa-round-end
-
-- type: entity
-  parent: [ SimpleSpaceMobBase, FlyingMobBase ]
-  id: MobForgeVoidMedusaPolyp
-  name: void polyp
-  description: A torn fragment of the medusa's bell. It wants a hull to cling to, then a fuse to die on.
-  suffix: Forge
-  components:
-  - type: NpcFactionMember
-    factions:
-    - Leviathan
-  - type: HTN
-    rootTask:
-      task: SimpleHostileCompound
-    blackboard:
-      NavSmash: !type:Bool
-        true
-  - type: Sprite
-    sprite: _Forge/Mobs/Leviathans/void_medusa_polyp.rsi
-    noRot: true
-    layers:
-    - map: [ "enum.DamageStateVisualLayers.Base" ]
-      state: alive
-    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
-      state: alive-unshaded
-      shader: unshaded
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: alive
-        BaseUnshaded: alive-unshaded
-      Dead:
-        Base: dead
-  - type: Physics
-    bodyType: KinematicController
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape:
-          !type:PhysShapeCircle
-          radius: 0.4
-        density: 40
-        mask:
-        - FlyingMobMask
-        layer:
-        - FlyingMobLayer
-  - type: MovementSpeedModifier
-    baseWalkSpeed: 3.6
-    baseSprintSpeed: 4.8
-    baseWeightlessModifier: 2.0
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      90: Dead
-  - type: MeleeWeapon
-    animation: WeaponArcPunch
-    soundHit:
-      path: /Audio/Effects/Lightning/lightningbolt.ogg
-    damage:
-      types:
-        Shock: 14
-  - type: PointLight
-    radius: 2.4
-    energy: 1.8
-    color: "#88a0ff"
-    castShadows: false
-  - type: VoidMedusaPolyp
-  - type: Speech
-    speechVerb: LargeMob
-  - type: ReplacementAccent
-    accent: genericAggressive
-  - type: Butcherable
-    butcheringType: Knife
-    butcherDelay: 8
-    spawned:
-    - id: FoodMeatForgeLeviathan
-      amount: 1
-  - type: TimedDespawn
-    lifetime: 140
 
 - type: entity
   parent: FoodMeatDragon
@@ -777,7 +595,7 @@
   name: void drake spawner
   id: SpawnMobForgeVoidDrake
   parent: MarkerBase
-  suffix: Ghost Role, Forge
+  suffix: AI, Forge
   components:
   - type: Sprite
     layers:
@@ -880,37 +698,3 @@
   - type: ConditionalSpawner
     prototypes:
     - MobForgeVoidMedusaAI
-
-- type: entity
-  categories: [ HideSpawnMenu, Spawner ]
-  parent: BaseAntagSpawner
-  id: SpawnPointGhostForgeVoidDrake
-  components:
-  - type: GhostRole
-    name: ghost-role-information-forge-void-drake-name
-    description: ghost-role-information-forge-void-drake-description
-    rules: ghost-role-information-antagonist-rules
-    mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: _Forge/Mobs/Leviathans/void_drake.rsi
-      state: alive
-
-- type: entity
-  categories: [ HideSpawnMenu, Spawner ]
-  parent: BaseAntagSpawner
-  id: SpawnPointGhostForgeVoidWorm
-  components:
-  - type: GhostRole
-    name: ghost-role-information-forge-void-worm-name
-    description: ghost-role-information-forge-void-worm-description
-    rules: ghost-role-information-antagonist-rules
-    mindRoles:
-    - MindRoleGhostRoleSoloAntagonist
-  - type: Sprite
-    layers:
-    - state: green
-    - sprite: _Forge/Mobs/Leviathans/space_worm.rsi
-      state: head

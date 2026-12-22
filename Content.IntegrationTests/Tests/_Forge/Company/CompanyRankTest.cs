@@ -44,8 +44,7 @@ public sealed class CompanyRankTest
 
                     Assert.That(rank.Jobs, Does.Contain(rank.Job), $"{rank.ID}: the main job is not among its jobs");
 
-                    if (!rank.Entry)
-                        Assert.That(loc.HasString(rank.Name), $"{rank.ID}: no locale for {rank.Name}");
+                    Assert.That(loc.HasString(rank.Name), $"{rank.ID}: no locale for {rank.Name}");
                 }
             });
         });

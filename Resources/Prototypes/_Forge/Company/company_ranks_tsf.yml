@@ -5,6 +5,7 @@
   id: TsfRankRecruit
   job: TsfRecruit
   company: TSF
+  name: company-rank-tsf-recruit
   order: 0
   entry: true
   jobs: [ TsfRecruit ]

@@ -73,6 +73,20 @@ wf-custom-marking-placement-hair = Поверх волос
 wf-custom-marking-placement-hair-hint = Рисуется поверх волос, под шляпами и масками.
 wf-custom-marking-placement-front = Поверх одежды
 wf-custom-marking-placement-front-hint = Рисуется поверх всего, что надето на персонаже.
+wf-custom-marking-placement-facehappy = Лицо: радость
+wf-custom-marking-placement-facehappy-hint = Показывается на визоре протогена вместо обычного лица во время радости. Не занимает место в лимите.
+wf-custom-marking-placement-facesad = Лицо: грусть
+wf-custom-marking-placement-facesad-hint = Показывается на визоре протогена вместо обычного лица во время грусти. Не занимает место в лимите.
+wf-custom-marking-placement-faceangry = Лицо: злость
+wf-custom-marking-placement-faceangry-hint = Показывается на визоре протогена вместо обычного лица во время злости. Не занимает место в лимите.
+wf-custom-marking-placement-facealert = Лицо: тревога
+wf-custom-marking-placement-facealert-hint = Показывается на визоре протогена вместо обычного лица во время тревоги. Не занимает место в лимите.
+wf-custom-marking-placement-facelove = Лицо: влюблённость
+wf-custom-marking-placement-facelove-hint = Показывается на визоре протогена вместо обычного лица во время влюблённости. Не занимает место в лимите.
+wf-custom-marking-placement-faceglitch = Лицо: глюк
+wf-custom-marking-placement-faceglitch-hint = Показывается на визоре протогена вместо обычного лица во время глюка или перегрева. Не занимает место в лимите.
+wf-custom-marking-placement-facetalk = Лицо: речь
+wf-custom-marking-placement-facetalk-hint = Открытый рот: чередуется с обычным лицом, пока протоген говорит. Не занимает место в лимите.
 
 ## Анимация
 wf-custom-marking-editor-frames = Кадры

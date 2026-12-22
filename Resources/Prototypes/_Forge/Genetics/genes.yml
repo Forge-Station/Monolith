@@ -513,6 +513,7 @@
   quality: Neutral
   instability: 12
   sequenceLength: 4
+  branch: Morphology
   markingPool:
   - LizardTailSmooth
   - LizardTailSpikes
@@ -527,6 +528,7 @@
   quality: Neutral
   instability: 12
   sequenceLength: 4
+  branch: Morphology
   markingPool:
   - LizardHornsCurled
   - LizardHornsRam
@@ -541,6 +543,7 @@
   quality: Neutral
   instability: 18
   sequenceLength: 7
+  branch: Morphology
   markingPool:
   - MothWingsDefault
   - MothWingsFirewatch
@@ -555,4 +558,5 @@
   quality: Neutral
   instability: 22
   sequenceLength: 7
+  branch: Morphology
   replaceLimb: true

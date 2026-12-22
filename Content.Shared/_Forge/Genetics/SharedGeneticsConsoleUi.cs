@@ -19,6 +19,7 @@ public enum GeneticsConsoleAction : byte
     Clean,
     Eject,
     PulseBlock,
+    Print,
 }
 
 [Serializable, NetSerializable]
@@ -35,7 +36,9 @@ public sealed class GeneticsConsoleBoundUserInterfaceState : BoundUserInterfaceS
     public bool Powered;
     public bool ScannerConnected;
     public bool ScannerInRange;
+    public bool ServerConnected;
     public bool OccupantPresent;
+    public NetEntity? Occupant;
     public bool OccupantCritical;
     public string OccupantName = string.Empty;
     public string UniqueDna = string.Empty;
@@ -45,8 +48,65 @@ public sealed class GeneticsConsoleBoundUserInterfaceState : BoundUserInterfaceS
     public float MutagenMax;
     public float IrradiateCost;
     public float PulseCost;
+    public float PrintCost;
+    public string TubeVerdict = string.Empty;
+    public GeneticsConsoleSampleEntry? Sample;
+    public List<GeneticsConsoleBranchProgress> Progress = new();
+    public List<string> HybridHints = new();
     public List<GeneticsConsoleBranchEntry> Branches = new();
     public List<GeneticsConsoleDiscoveryEntry> Discoveries = new();
+}
+
+/// <summary>
+/// Lab stages in the order a gene goes through them.
+/// </summary>
+[Serializable, NetSerializable]
+public enum GeneLabStage : byte
+{
+    None,
+    Gene,
+    Clean,
+    Amplify,
+    Cut,
+    Ligate,
+    Culture,
+}
+
+/// <summary>
+/// The tube in the console slot.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class GeneticsConsoleSampleEntry
+{
+    public string Donor = string.Empty;
+    public bool Plasmid;
+    public int Purity;
+    public bool Clean;
+    public GeneLabStage Stage;
+    public string Step = string.Empty;
+    public List<GeneticsConsoleFragmentEntry> Fragments = new();
+}
+
+[Serializable, NetSerializable]
+public sealed class GeneticsConsoleFragmentEntry
+{
+    /// <summary>
+    /// The breed trace of the donor rather than a gene.
+    /// </summary>
+    public bool Entity;
+    public string Name = string.Empty;
+    public GeneBranch Branch;
+    public int Copies;
+    public List<string> Codons = new();
+    public string Step = string.Empty;
+}
+
+[Serializable, NetSerializable]
+public sealed class GeneticsConsoleBranchProgress
+{
+    public GeneBranch Branch;
+    public int Known;
+    public int Total;
 }
 
 [Serializable, NetSerializable]
@@ -89,7 +149,7 @@ public sealed class GeneticsConsoleDiscoveryEntry
     public string Description = string.Empty;
     public GeneQuality Quality;
     public GeneBranch Branch;
-    public string Sequence = string.Empty;
+    public List<string> Codons = new();
     public bool Complex;
     public string Parents = string.Empty;
 }

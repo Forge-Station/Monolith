@@ -67,6 +67,7 @@ public sealed partial class CompanyCommand : ToolshedCommand
 
         if (IoCManager.Resolve<IPlayerManager>().TryGetSessionById(lookup.UserId, out var session))
             EntitySystem.Get<CompanySystem>().TryApplyMembershipToSession(session);
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
 
         ctx.WriteLine(Loc.GetString("cmd-company-memberadd-added",
             ("player", username),
@@ -177,6 +178,7 @@ public sealed partial class CompanyCommand : ToolshedCommand
             EntitySystem.Get<CompanySystem>().TryApplyMembershipToSession(session);
         }
 
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
         ctx.WriteLine(Loc.GetString("cmd-company-setowner-success", ("player", username), ("status", owner)));
     }
 
@@ -218,6 +220,7 @@ public sealed partial class CompanyCommand : ToolshedCommand
         }
 
         await _company.RemoveMember(lookup.UserId, company);
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
         ctx.WriteLine(Loc.GetString("cmd-company-memberremove-removed",
             ("player", username),
             ("companyId", company.Id),

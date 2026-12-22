@@ -29,13 +29,78 @@ public sealed partial class LeviathanSmashSystem : EntitySystem
     private List<Entity<MapGridComponent>> _grids = new();
     private readonly List<EntityUid> _anchored = new();
 
+    /// <summary>
+    /// Tiles removed per tick, over all grids. Removing a whole hull in one tick stalls the server and
+    /// floods clients with chunk, grid-split and deletion states; the rest waits for the next ticks.
+    /// </summary>
+    public const int MaxTilesPerTick = 128;
+
+    private readonly Queue<(EntityUid Grid, Vector2i Tile)> _pendingTiles = new();
+    private readonly HashSet<(EntityUid Grid, Vector2i Tile)> _pendingSet = new();
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_pendingTiles.Count == 0)
+            return;
+
+        // Take the batch out first: removing tiles raises events that may queue more.
+        var batch = new Dictionary<EntityUid, List<Vector2i>>();
+        for (var i = 0; i < MaxTilesPerTick && _pendingTiles.TryDequeue(out var pending); i++)
+        {
+            _pendingSet.Remove(pending);
+            if (!batch.TryGetValue(pending.Grid, out var tiles))
+                batch[pending.Grid] = tiles = new List<Vector2i>();
+
+            tiles.Add(pending.Tile);
+        }
+
+        foreach (var (grid, tiles) in batch)
+            DestroyTiles(grid, tiles);
+    }
+
+    /// <summary>
+    /// Removes tiles with everything anchored to them in one <see cref="SharedMapSystem.SetTiles"/> call,
+    /// so collision and grid splits are worked out once instead of once per tile.
+    /// </summary>
+    private void DestroyTiles(EntityUid gridUid, List<Vector2i> tiles)
+    {
+        // The grid may have been deleted or become protected while its tiles were waiting.
+        if (TerminatingOrDeleted(gridUid) ||
+            !TryComp<MapGridComponent>(gridUid, out var grid) ||
+            LeviathanSafety.IsForbiddenGrid(EntityManager, gridUid))
+            return;
+
+        var changes = new List<(Vector2i GridIndices, Tile Tile)>(tiles.Count);
+        foreach (var indices in tiles)
+        {
+            // Already gone, or moved to a new grid by a split.
+            if (!_map.TryGetTileRef(gridUid, grid, indices, out var tile) || tile.Tile.IsEmpty)
+                continue;
+
+            _anchored.Clear();
+            _anchored.AddRange(_map.GetAnchoredEntities(gridUid, grid, indices));
+            foreach (var ent in _anchored)
+            {
+                if (CanSmash(EntityUid.Invalid, ent))
+                    QueueDel(ent);
+            }
+
+            changes.Add((indices, Tile.Empty));
+        }
+
+        if (changes.Count > 0)
+            _map.SetTiles(gridUid, grid, changes);
+    }
+
     public void Chew(EntityUid user, MapCoordinates coords, float radius)
     {
         Smash(user, coords, radius, null, destroyTiles: true, wallsOnly: false);
     }
 
     /// <summary>
-    /// Instant singularity-style deletion: tiles, walls, windows, machines — gone.
+    /// Singularity-style deletion: loose entities at once, tiles and what stands on them over the next ticks.
     /// </summary>
     public void Swallow(EntityUid user, MapCoordinates coords, float radius)
     {
@@ -88,6 +153,15 @@ public sealed partial class LeviathanSmashSystem : EntitySystem
 
             foreach (var tile in _map.GetTilesIntersecting(grid.Owner, grid.Comp, circle))
             {
+                if (destroyTiles)
+                {
+                    var pending = (grid.Owner, tile.GridIndices);
+                    if (_pendingSet.Add(pending))
+                        _pendingTiles.Enqueue(pending);
+
+                    continue;
+                }
+
                 _anchored.Clear();
                 foreach (var ent in _map.GetAnchoredEntities(grid.Owner, grid.Comp, tile.GridIndices))
                     _anchored.Add(ent);
@@ -102,18 +176,9 @@ public sealed partial class LeviathanSmashSystem : EntitySystem
                         !_tag.HasTag(ent, WindowTag))
                         continue;
 
-                    if (destroyTiles)
-                    {
-                        QueueDel(ent);
-                        continue;
-                    }
-
                     if (damage != null)
                         _damageable.TryChangeDamage(ent, damage, ignoreResistances: true, origin: user);
                 }
-
-                if (destroyTiles && !tile.Tile.IsEmpty)
-                    _map.SetTile(grid.Owner, grid.Comp, tile.GridIndices, Tile.Empty);
             }
         }
     }

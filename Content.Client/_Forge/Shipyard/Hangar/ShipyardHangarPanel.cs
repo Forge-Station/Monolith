@@ -3,6 +3,7 @@ using Content.Shared._Forge.Shipyard.Hangar;
 using Content.Shared._NF.Bank;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.GameObjects;
 
 namespace Content.Client._Forge.Shipyard.Hangar;
 
@@ -14,11 +15,16 @@ public sealed class ShipyardHangarPanel : BoxContainer
     public event Action? OnStore;
     public event Action<Guid>? OnRetrieve;
     public event Action<Guid>? OnExport;
+    public event Action<NetEntity, string>? OnCompanyStore;
+    public event Action<Guid>? OnCompanyRetrieve;
+    public event Action? OnRefresh;
 
     private readonly Label _slotsLabel;
     private readonly BoxContainer _vessels;
     private readonly ConfirmButton _storeButton;
     private readonly Label _feeLabel;
+    private readonly BoxContainer _company;
+    private string _companyShipName = string.Empty;
 
     private ShipyardHangarStateMessage? _state;
     private bool _deedPresent;
@@ -69,6 +75,14 @@ public sealed class ShipyardHangarPanel : BoxContainer
         };
         _storeButton.OnPressed += _ => OnStore?.Invoke();
         AddChild(_storeButton);
+
+        _company = new BoxContainer
+        {
+            Orientation = LayoutOrientation.Vertical,
+            HorizontalExpand = true,
+            Visible = false,
+        };
+        AddChild(_company);
 
         // Shown until the server says the hangar is off, so a slow reply never hides it.
     }
@@ -145,6 +159,86 @@ public sealed class ShipyardHangarPanel : BoxContainer
         }
 
         UpdateStoreButton();
+        PopulateCompany(state.Company);
+    }
+
+    private void PopulateCompany(CompanyHangarState? company)
+    {
+        _company.RemoveAllChildren();
+        _company.Visible = company != null;
+        if (company == null)
+            return;
+
+        var header = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        header.AddChild(new Label
+        {
+            Text = Loc.GetString("company-hangar-title", ("company", company.CompanyName)),
+            StyleClasses = { "LabelHeading" },
+            HorizontalExpand = true,
+            ClipText = true,
+        });
+        header.AddChild(new Label
+        {
+            Text = Loc.GetString("shipyard-hangar-slots", ("used", company.Vessels.Count), ("max", company.MaxSlots)),
+        });
+        var refresh = new Button { Text = Loc.GetString("company-hangar-refresh") };
+        refresh.OnPressed += _ => OnRefresh?.Invoke();
+        header.AddChild(refresh);
+        _company.AddChild(header);
+
+        foreach (var vessel in company.Vessels)
+        {
+            var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, HorizontalExpand = true };
+            row.AddChild(new Label
+            {
+                Text = Loc.GetString("shipyard-hangar-vessel-entry", ("name", vessel.Name), ("design", vessel.DesignName)),
+                ToolTip = Loc.GetString("shipyard-hangar-vessel-tooltip", ("character", vessel.CharacterName)),
+                HorizontalExpand = true,
+                ClipText = true,
+            });
+            var retrieve = new Button { Text = Loc.GetString("shipyard-hangar-retrieve-button") };
+            var id = vessel.VesselId;
+            retrieve.OnPressed += _ => OnCompanyRetrieve?.Invoke(id);
+            row.AddChild(retrieve);
+            _company.AddChild(row);
+        }
+
+        if (company.Hulls.Count == 0)
+        {
+            _company.AddChild(new Label { Text = Loc.GetString("company-hangar-no-hulls") });
+            return;
+        }
+
+        var name = new LineEdit
+        {
+            PlaceHolder = Loc.GetString("company-hangar-name-placeholder"),
+            Text = _companyShipName,
+            HorizontalExpand = true,
+        };
+        name.OnTextChanged += args => _companyShipName = args.Text;
+        _company.AddChild(name);
+
+        foreach (var hull in company.Hulls)
+        {
+            var price = BankSystemExtensions.ToSpesoString(hull.Fee);
+            var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, HorizontalExpand = true };
+            row.AddChild(new Label
+            {
+                Text = Loc.GetString("company-hangar-hull", ("name", hull.Name), ("cost", price)),
+                HorizontalExpand = true,
+                ClipText = true,
+            });
+            var store = new ConfirmButton
+            {
+                Text = Loc.GetString("shipyard-hangar-store-button"),
+                ConfirmationText = Loc.GetString("company-hangar-store-confirm", ("cost", price)),
+                Disabled = company.Vessels.Count >= company.MaxSlots,
+            };
+            var target = hull.Hull;
+            store.OnPressed += _ => OnCompanyStore?.Invoke(target, _companyShipName);
+            row.AddChild(store);
+            _company.AddChild(row);
+        }
     }
 
     private void UpdateStoreButton()

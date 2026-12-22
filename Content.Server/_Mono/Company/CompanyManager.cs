@@ -280,7 +280,7 @@ public sealed partial class CompanyManager
                     w.PlayerUserId == existing.PlayerUserId && w.CharacterSlot == existing.CharacterSlot);
                 var cleared = existing;
                 cleared.Owner = false;
-                cleared.RoleId = PresetRoleId(company, CompanyRolePresets.Member) ?? cleared.RoleId;
+                cleared.RoleId = BaseRoleId(company) ?? cleared.RoleId; // Forge-Change
                 _companies[company].Add(cleared);
                 if (cleared.RoleId != null)
                     _ = _db.SetCompanyMemberRole(company, cleared.PlayerUserId, cleared.CharacterSlot, cleared.RoleId);
@@ -292,7 +292,7 @@ public sealed partial class CompanyManager
         _companies[company].RemoveWhere(w =>
             w.PlayerUserId == userId && w.CharacterSlot == member.CharacterSlot);
         member.Owner = owner;
-        member.RoleId = PresetRoleId(company, owner ? CompanyRolePresets.Leader : CompanyRolePresets.Member) ?? member.RoleId;
+        member.RoleId = (owner ? PresetRoleId(company, CompanyRolePresets.Leader) : BaseRoleId(company)) ?? member.RoleId; // Forge-Change
         _companies[company].Add(member);
         if (member.RoleId != null)
             _ = _db.SetCompanyMemberRole(company, member.PlayerUserId, member.CharacterSlot, member.RoleId);

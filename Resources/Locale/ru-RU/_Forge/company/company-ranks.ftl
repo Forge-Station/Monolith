@@ -1,3 +1,4 @@
+company-rank-tsf-recruit = Рекрут
 company-rank-tsf-ranger = Морпех
 company-rank-tsf-medic = Фельдшер
 company-rank-tsf-engineer = Техник

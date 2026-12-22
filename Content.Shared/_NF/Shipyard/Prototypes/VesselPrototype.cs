@@ -25,6 +25,12 @@ public sealed partial class VesselPrototype : IPrototype, IInheritingPrototype
     [DataField] public string Name = string.Empty;
 
     /// <summary>
+    /// Forge-Change: a bare hull to build on. Sold on every shipyard console under its own tab, and the only
+    /// kind of bought ship a hangar keeps between rounds.
+    /// </summary>
+    [DataField] public bool SelfBuild;
+
+    /// <summary>
     ///     The amount of this ship that can active at any given time.
     ///     0 for unlimited.
     /// </summary>

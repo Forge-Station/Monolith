@@ -171,7 +171,7 @@ public sealed partial class CustomMarkingLibraryWindow : CustomMarkingWindow
         var library = _system.Library;
         var limit = _cfg.GetCVar(CustomMarkingCVars.LibraryLimit);
         _counts.Text = Loc.GetString("wf-custom-marking-library-counts",
-            ("saved", library?.Count ?? 0), ("limit", limit), ("worn", _worn.Count), ("max", MaxWorn));
+            ("saved", library?.Count ?? 0), ("limit", limit), ("worn", CustomMarkingRules.CountBody(_worn)), ("max", MaxWorn));
         _newButton.Disabled = library == null || library.Count >= limit;
         _importButton.Disabled = _newButton.Disabled;
 
@@ -208,7 +208,7 @@ public sealed partial class CustomMarkingLibraryWindow : CustomMarkingWindow
             Text = Loc.GetString(worn ? "wf-custom-marking-library-take-off" : "wf-custom-marking-library-wear"),
             ToggleMode = true,
             Pressed = worn,
-            Disabled = !worn && _worn.Count >= MaxWorn,
+            Disabled = !worn && !CustomMarkingRules.CanPutOn(_worn, marking.Placement, MaxWorn), // Forge-Change
             MinWidth = 90,
             StyleClasses = { StyleWolfgate.StyleClassCreatorToggle },
         };
@@ -347,11 +347,11 @@ public sealed partial class CustomMarkingLibraryWindow : CustomMarkingWindow
 
     private void SetWorn(CustomMarking marking, bool worn)
     {
-        if (worn == _worn.Contains(marking) || worn && _worn.Count >= MaxWorn)
+        if (worn == _worn.Contains(marking) || worn && !CustomMarkingRules.CanPutOn(_worn, marking.Placement, MaxWorn)) // Forge-Change
             return;
 
         if (worn)
-            _worn.Add(marking);
+            CustomMarkingRules.PutOn(_worn, marking, MaxWorn); // Forge-Change
         else
             _worn.Remove(marking);
 
@@ -376,8 +376,10 @@ public sealed partial class CustomMarkingLibraryWindow : CustomMarkingWindow
 
         // The body under the art wears everything else, but not the marking being changed.
         var body = _profile();
+        // Forge-Change: nor any mood face, which would come and go over the drawing
+        body = body?.WithCustomMarkings(_worn.Where(marking => !CustomMarkingRules.IsFace(marking.Placement)));
         if (body != null && entry is { } editing)
-            body = body.WithCustomMarkings(_worn.Where(marking => marking.Hash != editing.Hash || marking.Placement != editing.Placement));
+            body = body.WithCustomMarkings(body.CustomMarkings.Where(marking => marking.Hash != editing.Hash || marking.Placement != editing.Placement));
 
         var editor = new CustomMarkingEditorWindow(entry, art, name, body);
         editor.OnSaved += OnSaved;

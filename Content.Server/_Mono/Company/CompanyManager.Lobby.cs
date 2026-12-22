@@ -329,6 +329,21 @@ public sealed partial class CompanyManager
         }
     }
 
+    // Forge-Change-Start: admin changes reach an open company tab without a reconnect
+    public async void RefreshLobby(NetUserId player)
+    {
+        try
+        {
+            if (_player.TryGetSessionById(player, out var session))
+                await SendLobbyState(session, string.Empty);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Company lobby refresh failed: {e}");
+        }
+    }
+    // Forge-Change-End
+
     public async Task SendLobbyState(ICommonSession session, string notice)
     {
         var company = LobbyCompany(session);

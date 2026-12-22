@@ -39,6 +39,11 @@ public sealed partial class VoidDrakeSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
 
+    /// <summary>
+    /// What gravity and tempest may throw. Contents of bags, lockers and bodies must stay where they are.
+    /// </summary>
+    private const LookupFlags ThrowFlags = LookupFlags.Dynamic | LookupFlags.Sundries | LookupFlags.Sensors;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -86,13 +91,12 @@ public sealed partial class VoidDrakeSystem : EntitySystem
             if (!drake.Enraged)
                 continue;
 
+            // One ability per check, so they never all land in the same tick.
             if (_timing.CurTime >= drake.NextGravity)
                 TryGravityWell(uid, drake);
-
-            if (_timing.CurTime >= drake.NextTempest)
+            else if (_timing.CurTime >= drake.NextTempest)
                 TryWingTempest(uid, drake);
-
-            if (_timing.CurTime >= drake.NextFlare)
+            else if (_timing.CurTime >= drake.NextFlare)
                 TrySolarFlare(uid, drake);
         }
     }
@@ -164,7 +168,7 @@ public sealed partial class VoidDrakeSystem : EntitySystem
         Spawn("EffectEmpBlast", Transform(uid).Coordinates);
 
         var origin = _transform.GetMapCoordinates(uid);
-        foreach (var target in _lookup.GetEntitiesInRange(uid, drake.GravityRange))
+        foreach (var target in _lookup.GetEntitiesInRange(uid, drake.GravityRange, ThrowFlags))
         {
             if (!CanAffect(uid, target) || !TryComp<PhysicsComponent>(target, out var physics))
                 continue;
@@ -201,7 +205,7 @@ public sealed partial class VoidDrakeSystem : EntitySystem
         _audio.PlayPvs(drake.SoundRoar, uid);
 
         var origin = _transform.GetMapCoordinates(uid);
-        foreach (var target in _lookup.GetEntitiesInRange(uid, drake.TempestRange))
+        foreach (var target in _lookup.GetEntitiesInRange(uid, drake.TempestRange, ThrowFlags))
         {
             if (!CanAffect(uid, target) || !TryComp<PhysicsComponent>(target, out var physics))
                 continue;
@@ -281,7 +285,6 @@ public sealed partial class VoidDrakeSystem : EntitySystem
             HasComp<VoidDrakeComponent>(target) ||
             HasComp<VoidWormComponent>(target) ||
             HasComp<VoidMedusaComponent>(target) ||
-            HasComp<VoidMedusaPolypComponent>(target) ||
             LeviathanSafety.IsLeviathanKin(EntityManager, target))
             return false;
 

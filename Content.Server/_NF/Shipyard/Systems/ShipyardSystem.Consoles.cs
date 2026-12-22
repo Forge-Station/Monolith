@@ -505,6 +505,24 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         bool voucherUsed = deed.PurchasedWithVoucher;
 
+        // Forge-Change-Start: a company hangar hull is not the card holder's to sell
+        if (HasComp<Content.Server._Forge.Shipyard.Hangar.CompanyHangarShipComponent>(shuttleUid))
+        {
+            ConsolePopup(player, Loc.GetString("company-hangar-company-property"));
+            PlayDenySound(player, uid, component);
+            return;
+        }
+        // Forge-Change-End
+
+        // Forge-Change-Start: workshop hulls are built from materials; selling them would pay out more than they cost
+        if (HasComp<Content.Server._Forge.ShipWorkshop.ForgeSelfBuiltShipComponent>(shuttleUid))
+        {
+            ConsolePopup(player, Loc.GetString("ship-workshop-cannot-sell"));
+            PlayDenySound(player, uid, component);
+            return;
+        }
+        // Forge-Change-End
+
         if (!TryComp<BankAccountComponent>(player, out var bank))
         {
             ConsolePopup(player, Loc.GetString("shipyard-console-no-bank"));
@@ -941,6 +959,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             accesses.Groups = new HashSet<ProtoId<AccessGroupPrototype>>();
         }
 
+        // Forge-Change: bare hulls are on every console; a voucher or an NPC dealer offers only its own list.
+        var offerSelfBuild = voucher == null && !HasComp<Content.Shared._WF.Traders.TraderComponent>(uid);
+
         foreach (var vessel in _prototypeManager.EnumeratePrototypes<VesselPrototype>())
         {
             bool hasAccess = initialHasAccess;
@@ -968,9 +989,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
 
             // Check that the listing contains the shuttle or that the shuttle is in the group that the console is looking for
-            if (listing?.Shuttles.Contains(vessel.ID) ?? false ||
-                key != null && key != ShipyardConsoleUiKey.Custom &&
-                vessel.Group == key)
+            if (offerSelfBuild && vessel.SelfBuild || // Forge-Change
+                (listing?.Shuttles.Contains(vessel.ID) ?? false ||
+                 key != null && key != ShipyardConsoleUiKey.Custom &&
+                 vessel.Group == key))
             {
                 // if not purchasable, only allow it if voucher says so
                 if (vessel.Purchasable && hasAccess || voucherAllowed.Contains(vessel.ID))

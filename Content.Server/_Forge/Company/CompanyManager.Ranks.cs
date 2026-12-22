@@ -20,14 +20,17 @@ public sealed partial class CompanyManager
     {
         foreach (var rank in _proto.EnumeratePrototypes<CompanyRankPrototype>().OrderBy(r => r.Order))
         {
-            if (rank.Entry || rank.Company.Id != companyId)
+            if (rank.Company.Id != companyId)
                 continue;
 
             var id = CompanyRanks.RoleId(rank.ID);
             if (_roles[companyId].Any(role => role.Id == id))
                 continue;
 
-            var permissions = CompanyPermission.None;
+            // The entry rank takes the place of the stock "Member" role, rights included.
+            var permissions = rank.Entry
+                ? CompanyPermission.MemberDefault | CompanyPermission.Warehouse
+                : CompanyPermission.None;
             foreach (var permission in rank.Permissions)
                 permissions |= permission;
 
@@ -38,10 +41,46 @@ public sealed partial class CompanyManager
                 Name = rank.Name,
                 Permissions = (long) permissions,
                 AccessTier = (int) rank.Tier,
+                IsDefault = rank.Entry,
             };
             await _db.UpsertCompanyRole(role);
             _roles[companyId].Add(role);
         }
+    }
+
+    /// <summary>
+    /// The stock roles a company with ranks does without. It keeps "Member" only if it has no entry rank
+    /// to put newcomers in.
+    /// </summary>
+    private HashSet<string> RedundantPresets(string companyId)
+    {
+        var result = new HashSet<string>();
+        if (!CompanyRanks.HasRanks(_proto, companyId))
+            return result;
+
+        result.Add(CompanyRolePresets.Officer);
+        result.Add(CompanyRolePresets.Treasurer);
+        if (_proto.EnumeratePrototypes<CompanyRankPrototype>().Any(r => r.Entry && r.Company.Id == companyId))
+            result.Add(CompanyRolePresets.Member);
+
+        return result;
+    }
+
+    /// <summary>Drops those roles from an older database. Their holders fall back to the default role.</summary>
+    private async Task RemoveRedundantPresets(string companyId)
+    {
+        var redundant = RedundantPresets(companyId);
+        foreach (var role in _roles[companyId].Where(r => redundant.Contains(r.Name)).ToList())
+        {
+            await _db.DeleteCompanyRole(role.Id);
+            _roles[companyId].Remove(role);
+        }
+    }
+
+    /// <summary>The role of an ordinary member: "Member", or the entry rank where there is none.</summary>
+    private Guid? BaseRoleId(ProtoId<CompanyPrototype> company)
+    {
+        return PresetRoleId(company, CompanyRolePresets.Member) ?? ResolveRole(company, null)?.Id;
     }
 
     private async void OnCharacterDeleted(NetUserId userId, int slot)

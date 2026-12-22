@@ -49,7 +49,7 @@ public static class LeviathanSafety
     }
 
     /// <summary>
-    /// True for anything in the Leviathan faction (wormlings, polyps, other leviathans) — they never hurt their own.
+    /// True for anything in the Leviathan faction (other leviathans) — they never hurt their own.
     /// </summary>
     public static bool IsLeviathanKin(EntityManager ent, EntityUid uid)
     {

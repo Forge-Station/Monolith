@@ -1,0 +1,42 @@
+<Document>
+# Реактивы генетики
+Все реактивы есть в [color=#e8d27a]ящике генетики[/color]. Когда закончатся, смешайте сами. Основа каждого рецепта — нестабильный мутаген.
+
+<GuideReagentEmbed Reagent="UnstableMutagen"/>
+
+## Затравки
+Затравка выбирает ветвь нового гена. Она же нужна термоблоку, по 1 ед. на проход. Что лежит на каждой ветви, смотрите в разделе [textlink="Гены" link="GeneticsGenes"].
+
+<GuideReagentEmbed Reagent="GenePrimerPhysical"/>
+<GuideReagentEmbed Reagent="GenePrimerVision"/>
+<GuideReagentEmbed Reagent="GenePrimerMetabolism"/>
+<GuideReagentEmbed Reagent="GenePrimerNeural"/>
+<GuideReagentEmbed Reagent="GenePrimerAdaptation"/>
+<GuideReagentEmbed Reagent="GenePrimerMorphology"/>
+
+## Термоблок
+На проход уходит по 1 ед. затравки, репликазы и звена. Звено подойдёт любое, вот самые простые.
+
+<GuideReagentEmbed Reagent="GenePolymerase"/>
+<GuideReagentEmbed Reagent="NucleotideCC"/>
+<GuideReagentEmbed Reagent="NucleotideGG"/>
+
+## Ферменты
+Каждый режет по своей метке. На консоли такие метки в рецепте подсвечены, и в каждом рецепте есть хотя бы одна.
+
+- Витреаза — AA.
+- Умбраза — CG.
+- Охраза — TT.
+- Аураза — GA.
+
+<GuideReagentEmbed Reagent="RestrictEnzymeI"/>
+<GuideReagentEmbed Reagent="RestrictEnzymeII"/>
+<GuideReagentEmbed Reagent="RestrictEnzymeIII"/>
+<GuideReagentEmbed Reagent="RestrictEnzymeIV"/>
+
+## Сшивание и снятие
+Сшиваза соединяет пробу с носителем, 1 ед. на шов. Вытрава снимает гены прямо в теле.
+
+<GuideReagentEmbed Reagent="GeneLigase"/>
+<GuideReagentEmbed Reagent="GeneNuclease"/>
+</Document>

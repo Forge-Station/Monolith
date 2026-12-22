@@ -239,6 +239,9 @@ public sealed partial class CompanyProfileTab : BoxContainer
     {
         _current = string.IsNullOrEmpty(companyId) ? "None" : companyId;
         _selected ??= _current;
+        // Another character may have been picked, and the membership is per character.
+        if (IsInsideTree)
+            _companies.SendLobby(CompanyLobbyAction.Refresh);
         Rebuild();
     }
 
@@ -323,7 +326,9 @@ public sealed partial class CompanyProfileTab : BoxContainer
         }
         _toolbar.AddChild(new Control { HorizontalExpand = true });
 
-        var current = _proto.TryIndex<CompanyPrototype>(_current, out var proto) && _current != "None"
+        // A membership outranks the profile's pick: a faction is never stored in the profile.
+        var shown = _companies.LobbyState is { CompanyId.Length: > 0 } state ? state.CompanyId : _current;
+        var current = _proto.TryIndex<CompanyPrototype>(shown, out var proto) && shown != "None"
             ? Loc.GetString("company-ui-lobby-profile-company", ("company", proto.Name))
             : Loc.GetString("company-ui-lobby-profile-none");
         _toolbar.AddChild(new Label { Text = current, FontColorOverride = _styles.Theme.SubText, VerticalAlignment = VAlignment.Center });

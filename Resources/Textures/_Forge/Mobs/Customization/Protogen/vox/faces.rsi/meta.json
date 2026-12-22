@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Made for Corvax Forge, fitted to the visors by Killer Tamashi",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "happy",
+      "directions": 4
+    },
+    {
+      "name": "sad",
+      "directions": 4
+    },
+    {
+      "name": "angry",
+      "directions": 4
+    },
+    {
+      "name": "alert",
+      "directions": 4
+    },
+    {
+      "name": "love",
+      "directions": 4
+    },
+    {
+      "name": "glitch",
+      "directions": 4
+    },
+    {
+      "name": "talk",
+      "directions": 4
+    },
+    {
+      "name": "crash",
+      "directions": 4
+    }
+  ]
+}

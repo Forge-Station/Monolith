@@ -1,0 +1,15 @@
+company-hangar-title = Hangar: { $company }
+company-hangar-design = self-built
+company-hangar-refresh = Refresh
+company-hangar-no-hulls = No suitable self-built hull is docked.
+company-hangar-name-placeholder = Ship name
+company-hangar-hull = { $name } — { $cost }
+company-hangar-store-confirm = Charge { $cost } to the treasury?
+company-hangar-stored = The ship is in the company hangar. The treasury paid { $cost }.
+company-hangar-no-funds = The treasury cannot cover { $cost }.
+company-hangar-wrong-hull = The company hangar will not take this hull: it must be a docked self-built ship, and yours if it has a deed.
+company-hangar-company-property = This ship belongs to a company: it can only go back into the company hangar.
+company-project-hangar-berth = Second berth
+company-project-hangar-berth-purpose = The company hangar holds { $amount } more ship.
+company-project-hangar-fee = Own dockhands
+company-project-hangar-fee-purpose = Storing a ship costs { $amount }% of its appraisal.

@@ -45,8 +45,8 @@ public sealed partial class GenePrototype : IPrototype
     public HashSet<ProtoId<GenePrototype>> Conflicts { get; private set; } = new();
 
     /// <summary>
-    /// Fallback branch if the round shuffle has not assigned one yet.
-    /// Each shift reassigns genes to random branches so recipes cannot be templated.
+    /// The branch this gene is always found on. Its primer aims mutagen at it.
+    /// Only the recipe changes from round to round.
     /// </summary>
     [DataField]
     public GeneBranch Branch { get; private set; } = GeneBranch.Physical;
@@ -64,7 +64,7 @@ public sealed partial class GenePrototype : IPrototype
     public List<ProtoId<MarkingPrototype>> MarkingPool { get; private set; } = new();
 
     /// <summary>
-    /// If set, this gene always lives on <see cref="Branch"/> instead of the round shuffle.
+    /// Has no effect any more: every gene lives on <see cref="Branch"/>. Kept so existing prototypes still load.
     /// </summary>
     [DataField]
     public bool LockBranch { get; private set; }

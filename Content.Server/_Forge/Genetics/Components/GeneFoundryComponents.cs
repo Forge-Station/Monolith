@@ -33,28 +33,30 @@ public sealed partial class GeneFragment
 
 /// <summary>
 /// A tube of DNA. An empty plasmid is the same tube with <see cref="Plasmid"/> set and no fragments yet.
+/// Its contents are not data fields on purpose: recipes last one round,
+/// so whatever is saved with a ship comes back empty.
 /// </summary>
 [RegisterComponent]
 public sealed partial class GeneSampleComponent : Component
 {
     public const string SolutionName = "sample";
 
-    [DataField]
+    [ViewVariables]
     public string Donor = string.Empty;
 
     /// <summary>
     /// Entity prototype this tube was drawn from. Crossing matches this, not the character's name.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public string SourcePrototype = string.Empty;
 
     /// <summary>
     /// The entity's own three-codon line, copied at sampling. PCR can dirty the fragment without changing this.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public List<string> EntityCode = new();
 
-    [DataField]
+    [ViewVariables]
     public float Purity = 1f;
 
     [DataField]
@@ -63,16 +65,16 @@ public sealed partial class GeneSampleComponent : Component
     /// <summary>
     /// Codon the last restriction enzyme left hanging. Empty until a cut lands.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public string StickyEnd = string.Empty;
 
     /// <summary>
     /// Extra instability applied when a cassette grown from this construct actually expresses.
     /// </summary>
-    [DataField]
+    [ViewVariables]
     public int PromoterBonus;
 
-    [DataField]
+    [ViewVariables]
     public List<GeneFragment> Fragments = new();
 }
 
@@ -101,48 +103,60 @@ public sealed partial class PcrCyclerComponent : Component
     public ContainerSlot? Slot;
 }
 
+/// <summary>
+/// Its contents are not data fields on purpose: recipes last one round,
+/// so whatever is saved with a ship comes back empty.
+/// </summary>
 [RegisterComponent]
 public sealed partial class CulturePlateComponent : Component
 {
-    [DataField]
+    [ViewVariables]
     public bool IsCulturing;
 
-    [DataField]
+    [ViewVariables]
     public TimeSpan FinishAt;
 
     [DataField]
     public float Duration = 90f;
 
-    [DataField]
+    [ViewVariables]
     public float Purity = 1f;
 
-    [DataField]
+    [ViewVariables]
     public string Donor = string.Empty;
 
-    [DataField]
+    [ViewVariables]
     public int PromoterBonus;
 
-    [DataField]
+    [ViewVariables]
     public List<GeneFragment> Fragments = new();
 }
 
 /// <summary>
 /// A finished dose. Injecting writes this sequence, not the round's canonical recipe.
+/// Its contents are not data fields on purpose: recipes last one round,
+/// so whatever is saved with a ship comes back empty.
 /// </summary>
 [RegisterComponent]
 public sealed partial class GeneCassetteComponent : Component
 {
-    [DataField]
+    [ViewVariables]
     public string GeneId = string.Empty;
 
-    [DataField]
+    [ViewVariables]
     public List<string> Sequence = new();
 
-    [DataField]
+    [ViewVariables]
     public int InstabilityBonus;
 
     [DataField]
     public bool Used;
+
+    /// <summary>
+    /// Spent, or loaded from a save without its contents.
+    /// </summary>
+    [ViewVariables]
+    public bool Empty => Used || Sequence.Count == 0;
 
     [DataField]
     public float Delay = 2.5f;

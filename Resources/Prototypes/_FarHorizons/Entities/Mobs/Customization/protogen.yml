@@ -21,7 +21,7 @@
   markingCategory: Special
   speciesRestriction: [Protogen, ProtoHumie, ProtoDawi]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/protogen/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/round/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/protogen/visor_shapes.rsi
       state: rounded
 
 - type: marking
@@ -86,7 +86,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoVulp, ProtoReptile, ProtoHumie]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-vulp/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/vulp/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-vulp/visor_shapes.rsi
       state: vulpvisor
 
 - type: marking
@@ -254,7 +254,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoThaven]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-thaven/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/thaven/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-thaven/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -301,7 +301,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoSlimePerson]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-slime/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/slime/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-slime/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -310,7 +310,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoSlimePerson]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-slime/led_shapes_face.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/slime/led_shapes_face.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-slime/led_shapes_face.rsi
       state: face
 
 - type: marking
@@ -339,7 +339,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoKin]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-kin/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/kin/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-kin/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -348,7 +348,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoKin]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-kin/led_shapes_face.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/kin/led_shapes_face.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-kin/led_shapes_face.rsi
       state: face
 
 - type: marking
@@ -377,7 +377,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoResomi]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-resomi/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/resomi/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-resomi/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -386,7 +386,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoResomi]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-resomi/led_shapes_face.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/resomi/led_shapes_face.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-resomi/led_shapes_face.rsi
       state: face
 
 - type: marking
@@ -435,7 +435,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoMoth]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-moth/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/moth/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-moth/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -484,7 +484,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoFeline]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-feline/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/feline/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-feline/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -493,7 +493,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoFeline]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-feline/led_shapes_face.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/feline/led_shapes_face.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-feline/led_shapes_face.rsi
       state: face
 
 - type: marking
@@ -533,7 +533,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoDionae]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-dionae/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/dionae/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-dionae/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -542,7 +542,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoDionae]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-dionae/led_shapes_face.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/dionae/led_shapes_face.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-dionae/led_shapes_face.rsi
       state: face
 
 - type: marking
@@ -580,7 +580,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoAvali]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-avali/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/avali/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-avali/visor_shapes.rsi
       state: visor
 
 - type: marking
@@ -624,7 +624,7 @@
   markingCategory: Special
   speciesRestriction: [ProtoArachnid]
   sprites:
-    - sprite: _FarHorizons/Mobs/Customization/proto-arachnid/visor_shapes.rsi
+    - sprite: _Forge/Mobs/Customization/Protogen/arachnid/visor_shapes.rsi # Forge-Change: fitted to the screen, was _FarHorizons/Mobs/Customization/proto-arachnid/visor_shapes.rsi
       state: visor
 
 - type: marking

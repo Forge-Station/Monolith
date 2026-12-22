@@ -44,6 +44,20 @@
                     Text="{Loc 'shipyard-console-shipwiki-button'}"
                     MinHeight="32" />
         </BoxContainer>
+        <!-- Forge-Change-Start: ready ships and bare hulls to build on -->
+        <BoxContainer Orientation="Horizontal" Margin="0 6 0 0" Name="TabsContainer" Visible="False">
+            <Button Name="ReadyTabButton"
+                    Text="{Loc 'shipyard-console-tab-ready'}"
+                    StyleClasses="ButtonSquare"
+                    HorizontalExpand="True"
+                    MinHeight="32" />
+            <Button Name="SelfBuildTabButton"
+                    Text="{Loc 'shipyard-console-tab-self-build'}"
+                    StyleClasses="ButtonSquare"
+                    HorizontalExpand="True"
+                    MinHeight="32" />
+        </BoxContainer>
+        <!-- Forge-Change-End -->
         <BoxContainer Orientation="Horizontal">
             <PanelContainer VerticalExpand="False" HorizontalExpand="True" Margin="0 8 0 2">
                 <PanelContainer.PanelOverride>

@@ -57,21 +57,6 @@ public sealed partial class VoidWormComponent : Component
     public EntProtoId HitboxPrototype = "MobForgeVoidWormHitbox";
 
     [DataField]
-    public EntProtoId BroodPrototype = "MobForgeVoidWormling";
-
-    [DataField]
-    public int BroodCount = 3;
-
-    [DataField]
-    public int MaxBrood = 6;
-
-    [DataField]
-    public float BroodSpread = 2.2f;
-
-    [DataField]
-    public TimeSpan BroodCooldown = TimeSpan.FromSeconds(45);
-
-    [DataField]
     public float WarpRange = 28f;
 
     [DataField]
@@ -226,15 +211,12 @@ public sealed partial class VoidWormComponent : Component
 
     public TimeSpan NextWarp;
     public TimeSpan NextCoil;
-    public TimeSpan NextBrood;
     public TimeSpan NextNpcCheck;
     public TimeSpan NextRam;
     public TimeSpan NextCrush;
     public TimeSpan NextCrushPopup;
     public TimeSpan NextShot;
     public TimeSpan NextPathSync;
-
-    public readonly List<EntityUid> Brood = new();
 
     [DataField]
     public SoundSpecifier? SoundRoar = new SoundPathSpecifier("/Audio/Effects/demon_consume.ogg")

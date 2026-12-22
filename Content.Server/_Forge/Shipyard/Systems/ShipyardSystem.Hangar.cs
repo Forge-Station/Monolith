@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Text;
 using Content.Server._Forge.Shipyard.Hangar;
+using Content.Server._Forge.ShipWorkshop;
 using Content.Server._Forge.Sponsor;
 using Content.Server._Mono.Shipyard;
 using Content.Server._NF.Shipyard.Components;
@@ -55,6 +56,8 @@ public sealed partial class ShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardHangarStoreMessage>(OnHangarStore);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardHangarRetrieveMessage>(OnHangarRetrieve);
         SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardHangarExportMessage>(OnHangarExport);
+        InitializeCompanyHangar();
+        InitializeWorkshop();
     }
 
     #region Slot policy
@@ -110,6 +113,18 @@ public sealed partial class ShipyardSystem
         if (!TryComp<ShipOwnershipComponent>(shuttle, out var ownership) || ownership.OwnerUserId != session.UserId)
         {
             HangarDeny(player, uid, component, "shipyard-hangar-not-owner");
+            return;
+        }
+
+        if (HasComp<CompanyHangarShipComponent>(shuttle))
+        {
+            HangarDeny(player, uid, component, "company-hangar-company-property");
+            return;
+        }
+
+        if (!IsSelfBuildVessel(shuttle))
+        {
+            HangarDeny(player, uid, component, "shipyard-hangar-not-self-built");
             return;
         }
 
@@ -325,6 +340,15 @@ public sealed partial class ShipyardSystem
 
     #region Helpers
 
+    /// <summary>A workshop hull, or one bought bare: whatever it is now, its owner built it.</summary>
+    private bool IsSelfBuildVessel(EntityUid shuttle)
+    {
+        return HasComp<ForgeSelfBuiltShipComponent>(shuttle) ||
+               TryComp<VesselComponent>(shuttle, out var vessel) &&
+               _prototypeManager.TryIndex<VesselPrototype>(vessel.VesselId, out var design) &&
+               design.SelfBuild;
+    }
+
     private bool TryGetHangarSession(EntityUid actor, [NotNullWhen(true)] out ICommonSession? session)
     {
         session = null;
@@ -398,7 +422,9 @@ public sealed partial class ShipyardSystem
             component.TargetIdSlot.ContainerSlot?.ContainedEntity is not { Valid: true } targetId ||
             !TryComp<ShuttleDeedComponent>(targetId, out var deed) ||
             deed.ShuttleUid is not { Valid: true } shuttle ||
-            TerminatingOrDeleted(shuttle))
+            TerminatingOrDeleted(shuttle) ||
+            !IsSelfBuildVessel(shuttle) ||
+            HasComp<CompanyHangarShipComponent>(shuttle))
         {
             return null;
         }
@@ -417,7 +443,8 @@ public sealed partial class ShipyardSystem
                 GetHangarMaxSlots(session.UserId),
                 CanExportHangarVessels(session.UserId),
                 _configManager.GetCVar(ForgeCCVars.HangarEnabled),
-                GetHangarStoreFeeForConsole(console)),
+                GetHangarStoreFeeForConsole(console),
+                GetCompanyHangarState(console, session)),
             actor);
     }
 

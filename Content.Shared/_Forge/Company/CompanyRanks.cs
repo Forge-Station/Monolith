@@ -29,7 +29,7 @@ public static class CompanyRanks
         rank = roleId == null
             ? null
             : prototypes.EnumeratePrototypes<CompanyRankPrototype>()
-                .FirstOrDefault(r => !r.Entry && RoleId(r.ID) == roleId);
+                .FirstOrDefault(r => RoleId(r.ID) == roleId);
         return rank != null;
     }
 

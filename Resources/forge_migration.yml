@@ -163,3 +163,12 @@ TsfRankComputerCircuitboard: null
 TtiRankComputerCircuitboard: null
 RngRankComputerCircuitboard: null
 EmpRankComputerCircuitboard: null
+
+# 2026-12-22: leviathans no longer spawn minions
+MobForgeVoidWormling: null
+MobForgeVoidMedusaPolyp: null
+ActionForgeVoidWormBroodBurst: null
+ActionForgeVoidMedusaPolypRain: null
+
+# 2026-12-22: TTI suit storage renamed
+SuitStorageTrauma: SuitStorageHardsuitTrauma

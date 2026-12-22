@@ -1,0 +1,8 @@
+- type: entity
+  id: ActionForgeProtogenFace
+  name: Visor face
+  description: Pick the face your visor shows.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Forge/Interface/Actions/protogen_face.rsi, state: happy }
+    event: !type:ProtogenFaceMenuEvent {}

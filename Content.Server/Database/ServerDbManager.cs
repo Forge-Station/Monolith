@@ -380,7 +380,7 @@ namespace Content.Server.Database
         Task<CompanyRole?> GetCompanyRole(Guid roleId, CancellationToken cancel = default);
         Task<CompanyRole> UpsertCompanyRole(CompanyRole role);
         Task<bool> DeleteCompanyRole(Guid roleId);
-        Task EnsureDefaultCompanyRole(string companyId);
+        Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null); // Forge-Change: skip
         Task<int> GetCompanyBankBalance(string companyId, CancellationToken cancel = default);
         Task<Dictionary<string, int>> GetAllCompanyBankBalances(CancellationToken cancel = default);
         Task SetCompanyBankBalance(string companyId, int balance);
@@ -1267,10 +1267,10 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.DeleteCompanyRole(roleId));
         }
 
-        public Task EnsureDefaultCompanyRole(string companyId)
+        public Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null) // Forge-Change: skip
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.EnsureDefaultCompanyRole(companyId));
+            return RunDbCommand(() => _db.EnsureDefaultCompanyRole(companyId, skip));
         }
 
         public Task<int> GetCompanyBankBalance(string companyId, CancellationToken cancel = default)

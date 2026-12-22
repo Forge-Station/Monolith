@@ -53,6 +53,9 @@
   - CharonApheSlugUniversal
   - CharonEmpSlugUniversal
   - CharonSubnuclearSlugUniversal
+  # Forge-Change-Start: STYX slug
+  - ForgeStyxSlugUniversal
+  # Forge-Change-End
 
 - type: latheRecipePack
   id: UniversalShellAmmo

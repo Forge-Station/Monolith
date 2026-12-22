@@ -105,6 +105,9 @@ public sealed partial class CompanyManagementCartridgeSystem
 
         foreach (var project in _proto.EnumeratePrototypes<CompanyProjectPrototype>().OrderBy(p => p.Cost))
         {
+            if (project.FactionOnly && !CompanyRanks.HasRanks(_proto, company))
+                continue;
+
             var owned = _company.HasProject(company, project.ID);
             var next = project.Effect == CompanyProjectEffect.MemberSlots
                 ? _company.MaxMembers(company) + (owned ? 0 : project.Amount)

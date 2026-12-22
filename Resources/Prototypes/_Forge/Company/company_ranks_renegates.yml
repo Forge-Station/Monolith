@@ -5,6 +5,7 @@
   id: RenegateRankFlunky
   job: Flunky
   company: Renegates
+  name: forge-job-name-flunky
   order: 0
   entry: true
   jobs: [ Flunky ]

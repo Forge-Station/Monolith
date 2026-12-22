@@ -20,6 +20,19 @@ public enum CustomMarkingPlacement : byte
 
     /// <summary>Over clothing.</summary>
     Front,
+
+    // Forge-Change-Start: the mood faces of a Protogen. Each shows only while the visor is in that mood, in place of
+    // the normal face. Saved by number, so new ones go at the end.
+    FaceHappy = 32,
+    FaceSad,
+    FaceAngry,
+    FaceAlert,
+    FaceLove,
+    FaceGlitch,
+
+    /// <summary>The open mouth, shown by turns with the normal face while the Protogen speaks.</summary>
+    FaceTalk,
+    // Forge-Change-End
 }
 
 /// <summary>A custom marking a character wears: which art, and where it is drawn.</summary>

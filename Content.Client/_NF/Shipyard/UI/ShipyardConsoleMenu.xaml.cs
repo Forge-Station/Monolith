@@ -53,6 +53,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         UnassignDeedButton.OnPressed += (args) => { OnUnassignDeed?.Invoke(args); };
         RenameButton.OnPressed += OnRenameButtonPressed;
         ShipWikiButton.OnPressed += OnShipWikiButtonPressed; //Forge-Change: wiki redirect button
+        ReadyTabButton.OnPressed += _ => SelectTab(false); // Forge-Change: self-build tab
+        SelfBuildTabButton.OnPressed += _ => SelectTab(true); // Forge-Change: self-build tab
     }
 
     // WOLFGATE - an NPC dealer only sells ships; the server refuses these two anyway.
@@ -125,6 +127,16 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         _engine = id == 0 ? null : _engineStrings[id];
         Engines.SelectId(id);
     }
+    // Forge-Change-Start: self-build tab
+    private bool _selfBuildTab;
+
+    private void SelectTab(bool selfBuild)
+    {
+        _selfBuildTab = selfBuild;
+        PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);
+    }
+    // Forge-Change-End
+
     /// <summary>
     ///     Populates the list of products that will actually be shown, using the current filters.
     /// </summary>
@@ -134,7 +146,20 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
         var search = SearchBar.Text.Trim().ToLowerInvariant();
 
+        // Forge-Change-Start: the tabs only matter where both kinds are on sale
         var newVessels = GetVesselPrototypesFromIds(availablePrototypes);
+        var all = newVessels.Concat(GetVesselPrototypesFromIds(unavailablePrototypes)).ToList();
+        var hasSelfBuild = all.Any(v => v!.SelfBuild);
+        var hasReady = all.Any(v => !v!.SelfBuild);
+        TabsContainer.Visible = hasSelfBuild && hasReady;
+        if (!hasSelfBuild)
+            _selfBuildTab = false;
+        else if (!hasReady)
+            _selfBuildTab = true;
+        ReadyTabButton.Disabled = !_selfBuildTab;
+        SelfBuildTabButton.Disabled = _selfBuildTab;
+        // Forge-Change-End
+
         AddVesselsToControls(newVessels, search, free, canPurchase);
 
         var newUnavailableVessels = GetVesselPrototypesFromIds(unavailablePrototypes);
@@ -165,6 +190,9 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     {
         foreach (var prototype in vessels)
         {
+            // Forge-Change: ready ships and bare hulls live on separate tabs
+            if (prototype!.SelfBuild != _selfBuildTab)
+                continue;
             // Filter any ships
             if (_category != null && !prototype!.Category.Equals(_category))
                 continue;

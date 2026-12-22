@@ -17,8 +17,8 @@ public sealed partial class CompanyRankPrototype : IPrototype
     [DataField(required: true)]
     public ProtoId<CompanyPrototype> Company { get; private set; }
 
-    /// <summary>Locale id of the role name. The entry rank has no role, so it needs none.</summary>
-    [DataField]
+    /// <summary>Locale id of the role name.</summary>
+    [DataField(required: true)]
     public string Name { get; private set; } = string.Empty;
 
     /// <summary>Seniority. A member only promotes people below them, to ranks below their own.</summary>

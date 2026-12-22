@@ -1,0 +1,15 @@
+company-hangar-title = Ангар: { $company }
+company-hangar-design = самострой
+company-hangar-refresh = Обновить
+company-hangar-no-hulls = У причала нет подходящего самостроя.
+company-hangar-name-placeholder = Название корабля
+company-hangar-hull = { $name } — { $cost }
+company-hangar-store-confirm = Списать { $cost } из казны?
+company-hangar-stored = Корабль в ангаре компании. Из казны списано { $cost }.
+company-hangar-no-funds = В казне не хватает средств: нужно { $cost }.
+company-hangar-wrong-hull = Этот корпус ангар компании не примет: нужен пристыкованный самострой, и если на него есть документ, то ваш.
+company-hangar-company-property = Это корабль компании: его можно вернуть только в ангар компании.
+company-project-hangar-berth = Второй эллинг
+company-project-hangar-berth-purpose = Ангар компании вмещает на { $amount } корабль больше.
+company-project-hangar-fee = Свои докеры
+company-project-hangar-fee-purpose = Постановка в ангар стоит { $amount }% оценки корабля.

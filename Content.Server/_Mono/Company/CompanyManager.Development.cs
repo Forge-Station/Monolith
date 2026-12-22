@@ -133,6 +133,8 @@ public sealed partial class CompanyManager
             return false;
         if (HasProject(company, projectId))
             return false;
+        if (project.FactionOnly && !CompanyRanks.HasRanks(_proto, company)) // Forge-Change
+            return false;
         if (!await TryWithdrawBank(company, project.Cost, actor))
             return false;
 

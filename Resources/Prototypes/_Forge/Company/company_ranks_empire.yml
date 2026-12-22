@@ -5,6 +5,7 @@
   id: EmpireRankNeophyte
   job: Neophyte
   company: Imperial
+  name: forge-job-name-neophyte
   order: 0
   entry: true
   jobs: [ Neophyte ]

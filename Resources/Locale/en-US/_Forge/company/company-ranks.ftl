@@ -1,3 +1,4 @@
+company-rank-tsf-recruit = Recruit
 company-rank-tsf-ranger = Marine
 company-rank-tsf-medic = Field Medic
 company-rank-tsf-engineer = Combat Technician

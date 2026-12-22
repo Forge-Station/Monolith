@@ -2426,7 +2426,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return true;
         }
 
-        public async Task EnsureDefaultCompanyRole(string companyId)
+        public async Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null) // Forge-Change: skip
         {
             await using var db = await GetDb();
             var roles = await db.DbContext.CompanyRoles
@@ -2436,6 +2436,10 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             foreach (var preset in Content.Shared._Forge.Company.CompanyRolePresets.All)
             {
+                // Forge-Change: companies with ranks do without some stock roles
+                if (skip?.Contains(preset.Name) == true)
+                    continue;
+
                 var role = roles.FirstOrDefault(r => r.Name == preset.Name);
                 if (role == null && preset.Leader)
                     role = roles.FirstOrDefault(r => r.Name is "Лидер" or "Leader");

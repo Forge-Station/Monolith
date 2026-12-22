@@ -524,6 +524,14 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> HangarStoreFeeMultiplier =
         CVarDef.Create("forge.hangar.store_fee_multiplier", 2.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>Hangar slots of a large company before its hangar project.</summary>
+    public static readonly CVarDef<int> HangarCompanySlots =
+        CVarDef.Create("forge.hangar.company_slots", 1, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>What the treasury pays to store a hull, in times its appraisal. A project lowers it.</summary>
+    public static readonly CVarDef<float> HangarCompanyStoreFeeMultiplier =
+        CVarDef.Create("forge.hangar.company_store_fee_multiplier", 2.0f, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
     #region Shuttle FTL
@@ -569,4 +577,26 @@ public sealed class ForgeCCVars
 
     public static readonly CVarDef<int> XenoRankSixHours =
         CVarDef.Create("forge.xeno_rank.ruby_hours", 100, CVar.SERVERONLY);
+
+    /*
+     * Ship workshop: players draw or pick a hull and build it with repair tools.
+     */
+
+    public static readonly CVarDef<bool> WorkshopEnabled =
+        CVarDef.Create("forge.workshop.enabled", true, CVar.SERVERONLY);
+
+    /// <summary>Side of the square a design is drawn in, in tiles. At most 64.</summary>
+    public static readonly CVarDef<int> WorkshopMaxSize =
+        CVarDef.Create("forge.workshop.max_size", 40, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> WorkshopMaxDesigns =
+        CVarDef.Create("forge.workshop.max_designs", 10, CVar.SERVERONLY);
+
+    /// <summary>Share of the layout that must stand before the hull can be commissioned.</summary>
+    public static readonly CVarDef<float> WorkshopCommissionFraction =
+        CVarDef.Create("forge.workshop.commission_fraction", 0.9f, CVar.SERVERONLY);
+
+    /// <summary>Money for a ready ship's blueprint, as a share of the ship's price.</summary>
+    public static readonly CVarDef<float> WorkshopBlueprintFee =
+        CVarDef.Create("forge.workshop.blueprint_fee", 0.3f, CVar.SERVERONLY);
 }

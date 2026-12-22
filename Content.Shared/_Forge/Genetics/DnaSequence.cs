@@ -13,6 +13,11 @@ public static class DnaSequence
         "AA", "CC", "GG", "TT", "FF", "ET", "HE", "CG", "AT", "TA", "GA", "TC", "BD",
     ];
 
+    /// <summary>
+    /// Codons the restriction enzymes recognise. Every recipe holds at least one, or the gene could never be cut out.
+    /// </summary>
+    public static readonly string[] CutSites = ["AA", "CG", "TT", "GA"];
+
     public const int BranchLength = 7;
 
     public static string Format(IReadOnlyList<string> sequence)

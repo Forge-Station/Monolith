@@ -11,6 +11,8 @@ public enum CompanyProjectEffect : byte
     SupplyDiscount = 3,
     ShipDiscount = 4,
     DiplomacyDiscount = 5,
+    HangarSlots = 6,
+    HangarFee = 7,
 }
 
 /// <summary>
@@ -34,7 +36,12 @@ public sealed partial class CompanyProjectPrototype : IPrototype
     [DataField(required: true)]
     public CompanyProjectEffect Effect;
 
+    /// <summary>Only large companies, those with ranks, can buy it.</summary>
+    [DataField]
+    public bool FactionOnly;
+
     /// <summary>
+    /// HangarSlots: extra hulls. HangarFee: percent of the appraisal paid to store a hull.
     /// MemberSlots: extra members. RelationCooldown: seconds. Discounts: percent off.
     /// </summary>
     [DataField(required: true)]

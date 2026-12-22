@@ -10,9 +10,6 @@ ent-MobForgeVoidWorm = пустотный червь
 ent-MobForgeVoidWormAI = пустотный червь
     .suffix = ИИ, Forge
     .desc = { ent-MobForgeVoidWorm.desc }
-ent-MobForgeVoidWormling = пустотный червячок
-    .desc = Свежий выводок пустотного червя. Маленький только по меркам левиафана.
-    .suffix = Forge
 ent-MobForgeVoidWormSegment = сегмент пустотного червя
     .desc = Живое кольцо брони и зубов.
 ent-MobForgeVoidWormSegmentAlt = сегмент пустотного червя
@@ -36,10 +33,6 @@ ent-SpawnMobForgeVoidDrakeAI = спавнер пустотного дрейка
 ent-SpawnMobForgeVoidWormAI = спавнер пустотного червя
     .suffix = ИИ, Forge
     .desc = { ent-MarkerBase.desc }
-ent-SpawnPointGhostForgeVoidDrake = спавнер роли призрака
-    .desc = { ent-BaseAntagSpawner.desc }
-ent-SpawnPointGhostForgeVoidWorm = спавнер роли призрака
-    .desc = { ent-BaseAntagSpawner.desc }
 ent-ForgeVoidDrakeStarfireGun = звёздное лёгкое дрейка
     .desc = Чтобы дышать умирающими звёздами.
 ent-ProjectileForgeVoidDrakeStarfire = звёздный огонь
@@ -62,16 +55,11 @@ ent-ActionForgeVoidWormWarpBreach = [color=#7dffcc]Варп-прорыв[/color]
     .desc = Разорвите дыру в пространстве и появитесь в цели, взорвав туннель за собой.
 ent-ActionForgeVoidWormCoilSmash = [color=#c8f5e0]Удар кольцом[/color]
     .desc = Сожмите всю массу тела и раздавите всё, что попало в кольцо.
-ent-ActionForgeVoidWormBroodBurst = [color=#9bffc8]Выброс выводка[/color]
-    .desc = Оторвите живые сегменты, которые охотятся как червячки.
 ent-MobForgeVoidMedusa = пустотная медуза
     .desc = Живой вакуумный фонарь. Щупальца пьют тягу с кораблей, колокол цветёт ионным огнём. Корпус она не грызёт — она крадёт корабли.
 ent-MobForgeVoidMedusaAI = пустотная медуза
     .suffix = ИИ, Forge
     .desc = { ent-MobForgeVoidMedusa.desc }
-ent-MobForgeVoidMedusaPolyp = пустотный полип
-    .desc = Оторванный кусок колокола медузы. Хочет прилипнуть к обшивке и сдохнуть вспышкой.
-    .suffix = Forge
 ent-SpawnMobForgeVoidMedusa = спавнер пустотной медузы
     .suffix = ИИ, Forge
     .desc = { ent-MarkerBase.desc }
@@ -90,5 +78,3 @@ ent-ActionForgeVoidMedusaIonBloom = [color=#7a5cff]Ионный цвет[/color]
     .desc = Колокол взрывается цветком ЭМИ. Консоли, пушки, двигатели — всё гаснет.
 ent-ActionForgeVoidMedusaStasisVeil = [color=#a8e4ff]Пелена стазиса[/color]
     .desc = Заморозьте экипаж рядом и погасите тягу захваченного шаттла.
-ent-ActionForgeVoidMedusaPolypRain = [color=#6ec8ff]Дождь полипов[/color]
-    .desc = Сбросьте ударных медузок, которые охотятся на корпуса и взрываются ЭМИ.

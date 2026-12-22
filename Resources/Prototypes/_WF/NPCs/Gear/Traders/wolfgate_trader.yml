@@ -1,0 +1,7 @@
+- type: startingGear
+  id: WFTraderWolfgateGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitQMFormal
+    outerClothing: ClothingOuterCoatTrench
+    shoes: ClothingShoesColorBlack
+    neck: ClothingNeckTieRed

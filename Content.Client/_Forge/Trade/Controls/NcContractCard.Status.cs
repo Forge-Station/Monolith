@@ -49,6 +49,9 @@ public sealed partial class NcContractCard
         if (data.ExecutionKind == ContractExecutionKind.DroneHuntObjective)
             return Loc.GetString("nc-store-contract-drone-hunt-mode");
 
+        if (data.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+            return Loc.GetString("nc-store-contract-leviathan-hunt-mode");
+
         return data.HuntCompletionMode switch
         {
             NcHuntCompletionMode.BodyTurnIn => Loc.GetString("nc-store-contract-hunt-mode-body"),
@@ -61,6 +64,9 @@ public sealed partial class NcContractCard
     {
         if (data.ExecutionKind == ContractExecutionKind.DroneHuntObjective)
             return Loc.GetString("nc-store-contract-drone-hunt-mode-tooltip");
+
+        if (data.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+            return Loc.GetString("nc-store-contract-leviathan-hunt-mode-tooltip");
 
         return data.HuntCompletionMode switch
         {
@@ -158,6 +164,19 @@ public sealed partial class NcContractCard
             };
         }
 
+        if (data.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+        {
+            return data.FlowStatus switch
+            {
+                ContractFlowStatus.Available => Loc.GetString("nc-store-contract-leviathan-hunt-status-available"),
+                ContractFlowStatus.InProgress when !string.IsNullOrWhiteSpace(data.Runtime.StatusHint) =>
+                    data.Runtime.StatusHint,
+                ContractFlowStatus.InProgress => Loc.GetString("nc-store-contract-leviathan-hunt-action-progress"),
+                ContractFlowStatus.ReadyToTurnIn => Loc.GetString("nc-store-contract-leviathan-hunt-status-ready"),
+                _ => string.Empty
+            };
+        }
+
         return data.HuntCompletionMode switch
         {
             NcHuntCompletionMode.BodyTurnIn => data.FlowStatus switch
@@ -249,6 +268,17 @@ public sealed partial class NcContractCard
                     ("progress", progress),
                     ("required", max)),
                 ContractFlowStatus.ReadyToTurnIn => Loc.GetString("nc-store-contract-drone-hunt-action-ready"),
+                _ => string.Empty
+            };
+        }
+
+        if (data.ExecutionKind == ContractExecutionKind.LeviathanHuntObjective)
+        {
+            return data.FlowStatus switch
+            {
+                ContractFlowStatus.Available => Loc.GetString("nc-store-contract-leviathan-hunt-action-available"),
+                ContractFlowStatus.InProgress => Loc.GetString("nc-store-contract-leviathan-hunt-action-progress"),
+                ContractFlowStatus.ReadyToTurnIn => Loc.GetString("nc-store-contract-leviathan-hunt-action-ready"),
                 _ => string.Empty
             };
         }

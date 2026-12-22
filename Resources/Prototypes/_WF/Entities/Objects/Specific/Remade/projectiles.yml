@@ -1,0 +1,43 @@
+- type: entity
+  parent: WFRemadeSpitSnap
+  id: WFRemadeSpitLong
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Caustic: 10
+  - type: TimedDespawn
+    lifetime: 1.2
+
+- type: entity
+  parent: BaseBullet
+  id: WFRemadeSpitSnap
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Caustic: 6
+  - type: Tracer
+    color: "#7CA03CFF"
+    length: 1.5
+  - type: TimedDespawn
+    lifetime: 1.5
+  - type: WFRemadeProjectile
+
+- type: entity
+  parent: BaseBullet
+  id: WFRemadeSpine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 10
+  - type: Tracer
+    color: "#C8B89AFF"
+    length: 1
+  - type: TimedDespawn
+    lifetime: 1.2
+  - type: WFRemadeProjectile

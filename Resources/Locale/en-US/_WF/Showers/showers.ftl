@@ -1,0 +1,22 @@
+wf-shower-turned-on = Turned on.
+wf-shower-turned-off = Turned off.
+wf-shower-dry = {CAPITALIZE(THE($shower))} is dry!
+wf-shower-adjust-start = You start adjusting the temperature valve...
+wf-shower-adjusted = You set the water to {$temperature}.
+wf-shower-mode-set = Auto shut-off set to {$mode}.
+wf-shower-reclaimer-on = You reconnect the water recycler.
+wf-shower-reclaimer-off = You disconnect the water recycler. It will only spray what you fill it with.
+wf-shower-temperature-normal = warm
+wf-shower-temperature-freezing = freezing
+wf-shower-temperature-boiling = scalding
+wf-shower-mode-until-empty = run until empty
+wf-shower-mode-timed = run for 15 seconds or until empty
+wf-shower-mode-forever = keep running and restart once refilled
+wf-shower-examine-temperature = The thermostat is set to [color=lightblue]{$temperature}[/color]. A screwdriver adjusts it.
+wf-shower-examine-mode = The auto shut-off is programmed to {$mode}. A multitool changes it.
+wf-shower-examine-reclaimer = A water recycler is connected. A crowbar disconnects it.
+wf-shower-examine-volume = {$volume}/{$max}u of liquid in the tank.
+wf-shower-feel-normal = The water is pleasantly warm.
+wf-shower-feel-freezing = The water is freezing!
+wf-shower-feel-boiling = The water is scalding!
+wf-shower-feel-dirty = This water doesn't feel clean.

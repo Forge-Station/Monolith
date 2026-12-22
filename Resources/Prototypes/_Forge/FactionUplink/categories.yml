@@ -1,0 +1,29 @@
+- type: storeCategory
+  id: UplinkFactionSuits
+  name: store-category-faction-suits
+  priority: 0
+
+- type: storeCategory
+  id: UplinkFactionWeapons
+  name: store-category-faction-weapons
+  priority: 1
+
+- type: storeCategory
+  id: UplinkFactionAmmo
+  name: store-category-faction-ammo
+  priority: 2
+
+- type: storeCategory
+  id: UplinkFactionUtility
+  name: store-category-faction-utility
+  priority: 3
+
+- type: storeCategory
+  id: UplinkFactionExplosives
+  name: store-category-faction-explosives
+  priority: 4
+
+- type: storeCategory
+  id: UplinkFactionMedical
+  name: store-category-faction-medical
+  priority: 5

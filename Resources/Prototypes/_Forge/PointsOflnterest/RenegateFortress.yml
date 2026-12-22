@@ -51,6 +51,8 @@
             Foreman: [ 2, 2 ]
             Overseer: [ 1, 1]
             Quack: [ 2, 2 ]
+            Militia: [ 4, 4 ]
+            Watchman: [ 2, 2 ]
         - type: StationDeadDropReporting
           messageSet: Pirate
         - type: StationDeadDropHintExempt

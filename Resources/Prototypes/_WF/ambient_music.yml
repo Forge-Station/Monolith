@@ -1,0 +1,39 @@
+# restored
+# WOLFGATE(Restore): prototypes the linter could not resolve, restored from Wolfgate.
+
+# Prototypes/_Mono/Entities/Markers/crocus_regions.yml ambientSpaceBiome CrocusBiomeUnderground
+- type: ambientSpaceBiome
+  id: CrocusBiomeUnderground
+  name: Jianghui Underground
+# Prototypes/_Mono/Entities/Markers/crocus_regions.yml ambientSpaceBiome CrocusBiomeJianghuiIndustrial
+- type: ambientSpaceBiome
+  id: CrocusBiomeJianghuiIndustrial
+  name: Jianghui Industrial Zone
+  description: "An industrial zone in the upper latitudes of Crocus."
+# Prototypes/_Mono/Entities/Markers/crocus_regions.yml ambientSpaceBiome CrocusBiomeJianghuiCity
+- type: ambientSpaceBiome
+  id: CrocusBiomeJianghuiCity
+  name: Jianghui Outskirts
+  description: "Freshly-built infrastructure already evacuated and ruined."
+# Prototypes/_Mono/Entities/Markers/crocus_regions.yml ambientSpaceBiome CrocusBiomeJianghuiPort
+- type: ambientSpaceBiome
+  id: CrocusBiomeJianghuiPort
+  name: Jianghui Industrial Port
+  description: "One of the most important stops in regional supply chains."
+# Prototypes/_Crescent/Music/ambient_music.yml ambientMusic/soundCollection Crocus*
+- type: ambientMusic
+  id: CrocusBiomeUnderground
+  sound:
+    collection: CrocusBiomeUnderground
+- type: ambientMusic
+  id: CrocusBiomeJianghuiIndustrial
+  sound:
+    collection: CrocusBiomeJianghuiIndustrial
+- type: ambientMusic
+  id: CrocusBiomeJianghuiCity
+  sound:
+    collection: CrocusBiomeJianghuiCity
+- type: ambientMusic
+  id: CrocusBiomeJianghuiPort
+  sound:
+    collection: CrocusBiomeJianghuiPort

@@ -1,0 +1,38 @@
+- type: entity
+  parent: ClothingMaskPullableBase
+  id: WFClothingMaskClownNose
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Mask/clownnose.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Mask/clownnose.rsi
+  - type: BreathMask
+  - type: IngestionBlocker
+  - type: Tag
+    tags:
+    - ClownMask
+
+- type: entity
+  parent: ClothingMaskMime
+  id: WFClothingMaskSusMime
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Mask/mime_sus.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Mask/mime_sus.rsi
+
+- type: entity
+  parent: ClothingMaskMime
+  id: WFClothingMaskMimeSecurity
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Mask/mime_security.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Mask/mime_security.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95

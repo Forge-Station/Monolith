@@ -17,3 +17,9 @@ public readonly record struct GeneDeactivatedEvent(string GeneId);
 
 [Serializable, NetSerializable]
 public sealed partial class DnaInjectDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
+public sealed partial class GeneSampleDoAfterEvent : SimpleDoAfterEvent;
+
+[Serializable, NetSerializable]
+public sealed partial class GeneCassetteDoAfterEvent : SimpleDoAfterEvent;

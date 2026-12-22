@@ -1,0 +1,6 @@
+- type: wfAugment
+  id: WFAugmentInternalAirSystem
+  slot: Lungs
+  kind: Organ
+  organ: OrganInternalAirSystem
+  price: 150000

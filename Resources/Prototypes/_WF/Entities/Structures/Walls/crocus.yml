@@ -1,0 +1,5 @@
+- type: entity
+  id: WallRockCrocus
+  parent: WallRock
+  name: rock
+  suffix: planetmap, Crocus

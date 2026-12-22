@@ -54,6 +54,14 @@ public sealed partial class SandevistanUserComponent : Component
     [DataField]
     public float AttackSpeedModifier = 2f;
 
+    // Forge-Change-Start: the description promises an endurance cost
+    /// <summary>
+    /// Stamina damage dealt to the user when the Sandevistan winds down.
+    /// </summary>
+    [DataField]
+    public float StaminaCost = 50f;
+    // Forge-Change-End
+
     [DataField]
     public SoundSpecifier? StartSound = new SoundPathSpecifier("/Audio/_Goobstation/Misc/sande_start.ogg");
 

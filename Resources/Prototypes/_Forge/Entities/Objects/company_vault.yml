@@ -1,0 +1,21 @@
+- type: entity
+  id: CompanyVault
+  name: company-vault-name
+  description: company-vault-desc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CompanyVault
+  - type: SlotStorage
+    slots: 3
+    clickInsert: false
+    blacklist:
+      components:
+      - CompanyVault
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.SlotStorageUiKey.Key:
+        type: SlotStorageBoundUserInterface

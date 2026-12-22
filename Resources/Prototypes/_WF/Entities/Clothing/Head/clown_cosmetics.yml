@@ -1,0 +1,42 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: WFClothingHeadHatCircusClown
+  components:
+  - type: Icon
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/circusclownhat.rsi
+    state: "icon"
+  - type: Sprite
+    state: "icon"
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/circusclownhat.rsi
+  - type: Clothing
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: "0, 0.15"
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/circusclownhat.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: WFClothingHeadJesterEvilHat
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/jesterevilhat.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/jesterevilhat.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingHeadBase
+  id: WFClothingHeadHatMimeBowler
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/mimebowler.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Head/Hats/mimebowler.rsi
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon

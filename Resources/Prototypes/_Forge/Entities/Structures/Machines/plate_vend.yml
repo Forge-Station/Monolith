@@ -1,0 +1,30 @@
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineForgePlates
+  name: PlateVend
+  description: Sells armour plates and plate kits for any suit.
+  components:
+  - type: VendingMachine
+    pack: ForgePlateVendInventory
+    requiresCash: true
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+    denyState: deny-unshaded
+    ejectState: eject-unshaded
+  - type: MarketModifier
+    mod: 8
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#d6802a8f"
+  - type: Sprite
+    sprite: Structures/Machines/VendingMachines/sec.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]

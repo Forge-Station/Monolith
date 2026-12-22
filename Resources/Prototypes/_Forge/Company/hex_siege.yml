@@ -1,0 +1,25 @@
+# Forge: the drones that besiege a far hex held by a beacon. The siege system loads each stage's drone maps a few km from
+# the beacon's grid; the drones have their own ship AI and go for what they find. Each wave beaten moves the hex one stage on.
+- type: companyHexWave
+  id: ForgeBeaconDrones
+  stages:
+  - drones:
+    - /SharedMaps/_Mono/Shuttles/World/mote.yml
+    - /SharedMaps/_Mono/Shuttles/World/dander.yml
+  - drones:
+    - /SharedMaps/_Mono/Shuttles/World/ramdronesmall.yml
+    - /SharedMaps/_Mono/Shuttles/World/mpulsar.yml
+    - /SharedMaps/_Mono/Shuttles/World/lance.yml
+  - drones:
+    - /SharedMaps/_Mono/Shuttles/World/ramdronemedium.yml
+    - /SharedMaps/_Mono/Shuttles/World/wasp.yml
+    - /SharedMaps/_Mono/Shuttles/World/crown.yml
+  - drones:
+    - /SharedMaps/_Mono/Shuttles/World/wasp.yml
+    - /SharedMaps/_Mono/Shuttles/World/crown.yml
+    - /SharedMaps/_Mono/Shuttles/World/gust.yml
+  - drones:
+    - /SharedMaps/_Mono/Shuttles/World/piercer.yml
+    - /SharedMaps/_Mono/Shuttles/World/gust.yml
+    - /SharedMaps/_Mono/Shuttles/World/crown.yml
+    - /SharedMaps/_Mono/Shuttles/World/ramdronemedium.yml

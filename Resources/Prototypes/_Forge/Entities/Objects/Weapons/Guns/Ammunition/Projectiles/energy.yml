@@ -9,7 +9,7 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 13.5 # Corvax-Forge: Weaponary update
+        Heat: 20 # Forge-Change: armour rework - lasers on par with 9x19 FMJ (13.5)
     armorPenetration: 0.1 # Forge-Change
 
 - type: entity
@@ -21,7 +21,7 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 16.5 # Corvax-Forge: Weaponary update
+        Heat: 24 # Forge-Change: armour rework - between 9x19 and 5.56 FMJ (16.5)
     armorPenetration: 0.15 # Forge-Change
 
 # Assault Rifles / Carbines
@@ -51,7 +51,7 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 18 # Corvax-Forge: Weaponary update
+        Heat: 27 # Forge-Change: armour rework - lasers on par with 5.56 FMJ (18)
     armorPenetration: 0.2 # Forge-Change
 
 # Rifles
@@ -64,7 +64,7 @@
     impactEffect: BulletImpactEffectOrangeDisabler
     damage:
       types:
-        Heat: 21 # Corvax-Forge: Weaponary update
+        Heat: 32 # Forge-Change: armour rework - lasers on par with 7.62x51 FMJ (21)
     armorPenetration: 0.25 # Forge-Change
 
 - type: entity

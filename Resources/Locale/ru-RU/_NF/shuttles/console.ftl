@@ -1,6 +1,6 @@
 shuttle-console-designation = Назначение:
 shuttle-console-designation-unknown = Неизвестно
-shuttle-console-maximum-iff-distance = Максимальная дистанция
+shuttle-console-maximum-iff-distance = Дальность опознавания
 shuttle-console-iff-search = Поиск на карте
 shuttle-console-map-search-placeholder = Фильтр по имени или сектору; Enter — к ближайшему
 shuttle-console-shield-label = Состояние щита
@@ -36,3 +36,27 @@ shuttle-console-marker-full = Лимит меток: максимум 5.
 shuttle-console-marker-invalid = Некорректные координаты.
 shuttle-console-marker-coord-name = Метка {$id}
 shuttle-console-marker-entity-name = Трекинг: {$name}
+
+shuttle-console-device-button-1 = Порт 1
+
+shuttle-console-device-button-2 = Порт 2
+
+shuttle-console-device-button-3 = Порт 3
+
+shuttle-console-device-button-4 = Порт 4
+
+shuttle-console-device-button-5 = Порт 5
+
+shuttle-console-device-button-6 = Порт 6
+
+shuttle-console-device-button-7 = Порт 7
+
+shuttle-console-device-button-8 = Порт 8
+
+shuttle-console-network-ports = Сетевые порты
+
+shuttle-console-network-connect-tooltip =
+    Кнопки консоли посылают сигнал при нажатии. Используйте мультитул на
+    консоли, чтобы связать её с устройством.
+
+shuttle-console-maximum-speed = Максимальная скорость

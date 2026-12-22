@@ -66,13 +66,13 @@
   components:
   - type: StorageFill
     contents:
-      - id: ForgeMagazineSubMachineGun35Overpressure
+      - id: Magazine57x28mmSubMachineGunHP
         amount: 4
-      - id: ForgeMagazineRifle30Overpressure
+      - id: Magazine762x51mmHP
         amount: 4
-      - id: ForgeMagazineShotgunDrumSlug
+      - id: Magazine12_gaugeSlug
         amount: 4
-      - id: ForgeMagazineRifle20Overpressure
+      - id: Magazine556x45mmHP
         amount: 4
 
 - type: entity

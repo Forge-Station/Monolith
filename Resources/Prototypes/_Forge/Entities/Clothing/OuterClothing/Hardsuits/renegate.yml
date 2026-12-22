@@ -1,11 +1,16 @@
 # BSII-20 "Requiem" hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegatebsii20
   name: BSII-20 "Requiem" hardsuit
   suffix: Renegates
   description: A second-generation hardsuit. The first variation for mass production, and your model has already seen several battles and owners, which doesn't make it any worse.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatelight.rsi
   - type: Item
@@ -46,12 +51,19 @@
 
 # lightweight jauggernaut hardsuit BSII-300 "Locksmith"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateLightweightJuggernaut
   name: lightweight jauggernaut hardsuit BSII-300 "Locksmith"
   suffix: Renegates
   description: Modified version of BSII-20. Modified helmet from the skin of a large insect, and a chest from linked military locks. Heavy, but not unmanageable. You like heavy, right?
   components:
+  - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-bone-plating-examine
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatearmed.rsi
   - type: Clothing
@@ -64,10 +76,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.425
-        Heat: 0.5
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Radiation: 0.275
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -90,12 +102,18 @@
 
 # CRIII-200 "Bug" hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegatecriii200
   name: CRIII-200 "Bug" hardsuit
   suffix: Renegates
   description: An improved version of the second-generation hardsuits, with increased power, mobility, and protection made of polymer tungsten plates and threads. It bears the inscription "For authorized only."
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-bone-plating-examine
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatecommand.rsi
   - type: Clothing
@@ -108,10 +126,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.4
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.5
         Radiation: 0.3
         Shock: 0.8
         Caustic: 0.5
@@ -135,12 +153,13 @@
 
 # OIII-18 "Omega" hardsuit
 - type: entity
-  parent: [ ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, ClothingFlightProfileMedium ] # добавить биолок если такой появится
+  parent: [ ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, MonoEnergyShieldClothing, ClothingFlightProfileMedium ] # добавить биолок если такой появится
   id: ClothingOuterHardsuitRenegateEnergyShield
   name: OIII-18 "Omega" hardsuit
   suffix: Renegates
   description: An advanced third-generation combat suit. Polymer plates and advanced electronics—all of this made this suit possible. You've just received a model, almost factory-fresh, manufactured on Ensis.
   components:
+  - type: WFSoftShield
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegateadvanced.rsi
   - type: Clothing
@@ -203,12 +222,15 @@
 
 # YIV3020 "Svyatogor" juggernaut suit
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, ClothingFlightProfileHard]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileHard]
   id: ClothingOuterHardsuitRenegateHeavyJuggernaut
   name: YIV3020 "Svyatogor" juggernaut suit
   suffix: Renegates
   description: A heavy jauggernaut hardsuit of resistance. A literal walking coffin. Huge piece of armor that can protect you from most of the firearms shots.
   components:
+  - type: ForgeArmorAbsorb
+    threshold: 24
+  - type: WFLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatejuggernaut.rsi
   - type: Clothing
@@ -226,10 +248,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.25
-        Heat: 0.325
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.525
         Radiation: 0.15
         Shock: 0.6
         Caustic: 0.6
@@ -253,12 +275,18 @@
 
 # SYS-549 "Cloak"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateStealth
   name: hardsuit SYS-549 "Cloak"
   suffix: Renegates
   description: A secret prototype of the renegate hardsuit with a stealth generator. Intended for secret operations and sabotage.
   components:
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi
   - type: Clothing
@@ -298,12 +326,15 @@
 
 # RMP-240 "Cicada"
 - type: entity
-  parent: [ForgeClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearRenegateT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegateAdvancedLight
   name: hardsuit RMP-240 "Cicada"
   suffix: Renegates
   description: The latest development of resistance! The hardsuit is not restricting movement and has good protective properties.
   components:
+  - type: WFAutoTourniquet
+  - type: WFPlasmaReserve
+  - type: WFSuitThrusters
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
   - type: Clothing
@@ -318,10 +349,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.425
-        Slash: 0.425
-        Piercing: 0.4
-        Heat: 0.425
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.5
+        Heat: 0.525
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance
@@ -343,12 +374,13 @@
 
 # LRC-4034 "Prism"
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearRenegateT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRenegateReflectElite
   name: hardsuit LRC-4034 "Prism"
   suffix: Renegates
   description: Based on stolen Imperial blueprints, a copy of the "Prism" hardsuit was developed. The hardsuit is capable of partially reflecting laser weapons and can withstand explosions and radiation.
   components:
+  - type: WFAblativeCoat
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/pdv_medic.rsi
   - type: Clothing
@@ -363,11 +395,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
+        Blunt: 0.575
+        Slash: 0.575
+        Piercing: 0.5
         Shock: 0.75
-        Heat: 0.4
+        Heat: 0.45
         Radiation: 0.05
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -377,7 +409,7 @@
     sprintModifier: 1
   - type: HeldSpeedModifier
   - type: Reflect
-    reflectProb: 0.3
+    reflectProb: 0.25 # the ablative coat takes over part of the laser defence
     damageOnReflectModifier: 0
     reflects:
       - Energy
@@ -395,12 +427,18 @@
 
 # CRIII-278 "Sequent"
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearRenegateT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRenegateCommander
   name: hardsuit CRIII-278 "Sequent"
   suffix: Renegates
   description: An improved version of the CRIII-200 "Beetle" hardsuit, developed specifically for resistance commanders.
   components:
+  - type: WFEmpHardened
+  - type: WFWoundWard
+    examine: wf-armor-spec-commander-examine
+    blocks:
+    - WFWolfmedConcussionWound
+    - WFWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
   - type: Clothing
@@ -410,10 +448,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.375
-        Heat: 0.35
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.475
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.5

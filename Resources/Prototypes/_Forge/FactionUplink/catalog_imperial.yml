@@ -1,0 +1,737 @@
+# Draft catalog: own gear, plus what is borrowed from the retired PDV uplink. Rebalance freely.
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitRI14
+  name: ent-ClothingOuterHardsuitRI14
+  description: ent-ClothingOuterHardsuitRI14.desc
+  productEntity: ClothingOuterHardsuitRI14
+  icon: { entity: ClothingOuterHardsuitRI14 }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitRI22
+  name: ent-ClothingOuterHardsuitRI22
+  description: ent-ClothingOuterHardsuitRI22.desc
+  productEntity: ClothingOuterHardsuitRI22
+  icon: { entity: ClothingOuterHardsuitRI22 }
+  cost:
+    ImperialMark: 20
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitHV2
+  name: ent-ClothingOuterHardsuitHV2
+  description: ent-ClothingOuterHardsuitHV2.desc
+  productEntity: ClothingOuterHardsuitHV2
+  icon: { entity: ClothingOuterHardsuitHV2 }
+  cost:
+    ImperialMark: 25
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitHV7
+  name: ent-ClothingOuterHardsuitHV7
+  description: ent-ClothingOuterHardsuitHV7.desc
+  productEntity: ClothingOuterHardsuitHV7
+  icon: { entity: ClothingOuterHardsuitHV7 }
+  cost:
+    ImperialMark: 30
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitRI32m
+  name: ent-ClothingOuterHardsuitRI32m
+  description: ent-ClothingOuterHardsuitRI32m.desc
+  productEntity: ClothingOuterHardsuitRI32m
+  icon: { entity: ClothingOuterHardsuitRI32m }
+  cost:
+    ImperialMark: 40
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitHVMilitant
+  name: ent-ClothingOuterHardsuitHVMilitant
+  description: ent-ClothingOuterHardsuitHVMilitant.desc
+  productEntity: ClothingOuterHardsuitHVMilitant
+  icon: { entity: ClothingOuterHardsuitHVMilitant }
+  cost:
+    ImperialMark: 40
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitHVStealth
+  name: ent-ClothingOuterHardsuitHVStealth
+  description: ent-ClothingOuterHardsuitHVStealth.desc
+  productEntity: ClothingOuterHardsuitHVStealth
+  icon: { entity: ClothingOuterHardsuitHVStealth }
+  cost:
+    ImperialMark: 50
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterHardsuitHVReflectElite
+  name: ent-ClothingOuterHardsuitHVReflectElite
+  description: ent-ClothingOuterHardsuitHVReflectElite.desc
+  productEntity: ClothingOuterHardsuitHVReflectElite
+  icon: { entity: ClothingOuterHardsuitHVReflectElite }
+  cost:
+    ImperialMark: 60
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingOuterVestWebElite
+  name: ent-ClothingOuterVestWebElite
+  description: ent-ClothingOuterVestWebElite.desc
+  productEntity: ClothingOuterVestWebElite
+  icon: { entity: ClothingOuterVestWebElite }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialClothingMaskGasSyndicate
+  name: ent-ClothingMaskGasSyndicate
+  description: ent-ClothingMaskGasSyndicate.desc
+  productEntity: ClothingMaskGasSyndicate
+  icon: { entity: ClothingMaskGasSyndicate }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponEnergyGun
+  name: ent-WeaponEnergyGun
+  description: ent-WeaponEnergyGun.desc
+  productEntity: WeaponEnergyGun
+  icon: { entity: WeaponEnergyGun }
+  cost:
+    ImperialMark: 35
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponSubMachineGunC20r
+  name: ent-WeaponSubMachineGunC20r
+  description: ent-WeaponSubMachineGunC20r.desc
+  productEntity: WeaponSubMachineGunC20r
+  icon: { entity: WeaponSubMachineGunC20r }
+  cost:
+    ImperialMark: 55
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponEnergyShotgunKiller
+  name: ent-WeaponEnergyShotgunKiller
+  description: ent-WeaponEnergyShotgunKiller.desc
+  productEntity: WeaponEnergyShotgunKiller
+  icon: { entity: WeaponEnergyShotgunKiller }
+  cost:
+    ImperialMark: 75
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponEnergyRifleUnion
+  name: ent-WeaponEnergyRifleUnion
+  description: ent-WeaponEnergyRifleUnion.desc
+  productEntity: WeaponEnergyRifleUnion
+  icon: { entity: WeaponEnergyRifleUnion }
+  cost:
+    ImperialMark: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponPistolTiran
+  name: ent-WeaponPistolTiran
+  description: ent-WeaponPistolTiran.desc
+  productEntity: WeaponPistolTiran
+  icon: { entity: WeaponPistolTiran }
+  cost:
+    ImperialMark: 40
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponSubMachineGunAS103
+  name: ent-WeaponSubMachineGunAS103
+  description: ent-WeaponSubMachineGunAS103.desc
+  productEntity: WeaponSubMachineGunAS103
+  icon: { entity: WeaponSubMachineGunAS103 }
+  cost:
+    ImperialMark: 55
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponRifleSeraphim
+  name: ent-WeaponRifleSeraphim
+  description: ent-WeaponRifleSeraphim.desc
+  productEntity: WeaponRifleSeraphim
+  icon: { entity: WeaponRifleSeraphim }
+  cost:
+    ImperialMark: 60
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponRifleSong
+  name: ent-WeaponRifleSong
+  description: ent-WeaponRifleSong.desc
+  productEntity: WeaponRifleSong
+  icon: { entity: WeaponRifleSong }
+  cost:
+    ImperialMark: 60
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponEnergyLMGHeavion
+  name: ent-WeaponEnergyLMGHeavion
+  description: ent-WeaponEnergyLMGHeavion.desc
+  productEntity: WeaponEnergyLMGHeavion
+  icon: { entity: WeaponEnergyLMGHeavion }
+  cost:
+    ImperialMark: 100
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialADTWeaponMeleePrasatChainsword
+  name: ent-ADTWeaponMeleePrasatChainsword
+  description: ent-ADTWeaponMeleePrasatChainsword.desc
+  productEntity: ADTWeaponMeleePrasatChainsword
+  icon: { entity: ADTWeaponMeleePrasatChainsword }
+  cost:
+    ImperialMark: 50
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialEnergySword
+  name: ent-EnergySword
+  description: ent-EnergySword.desc
+  productEntity: EnergySword
+  icon: { entity: EnergySword }
+  cost:
+    ImperialMark: 30
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponRifleM90
+  name: ent-WeaponRifleM90
+  description: ent-WeaponRifleM90.desc
+  productEntity: WeaponRifleM90
+  icon: { entity: WeaponRifleM90 }
+  cost:
+    ImperialMark: 45
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponRifleVympel
+  name: ent-WeaponRifleVympel
+  description: ent-WeaponRifleVympel.desc
+  productEntity: WeaponRifleVympel
+  icon: { entity: WeaponRifleVympel }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponTurretEmpirePacked
+  name: ent-WeaponTurretEmpirePacked
+  description: ent-WeaponTurretEmpirePacked.desc
+  productEntity: WeaponTurretEmpirePacked
+  icon: { entity: WeaponTurretEmpirePacked }
+  cost:
+    ImperialMark: 60
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponTurretEmpireShotgunPacked
+  name: ent-WeaponTurretEmpireShotgunPacked
+  description: ent-WeaponTurretEmpireShotgunPacked.desc
+  productEntity: WeaponTurretEmpireShotgunPacked
+  icon: { entity: WeaponTurretEmpireShotgunPacked }
+  cost:
+    ImperialMark: 70
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponTurretEmpireSniperPacked
+  name: ent-WeaponTurretEmpireSniperPacked
+  description: ent-WeaponTurretEmpireSniperPacked.desc
+  productEntity: WeaponTurretEmpireSniperPacked
+  icon: { entity: WeaponTurretEmpireSniperPacked }
+  cost:
+    ImperialMark: 80
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponTurretEmpireMachinegunPacked
+  name: ent-WeaponTurretEmpireMachinegunPacked
+  description: ent-WeaponTurretEmpireMachinegunPacked.desc
+  productEntity: WeaponTurretEmpireMachinegunPacked
+  icon: { entity: WeaponTurretEmpireMachinegunPacked }
+  cost:
+    ImperialMark: 100
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialBoxMagazine9x19mmSubMachineGunFMJ
+  name: ent-BoxMagazine9x19mmSubMachineGunFMJ
+  description: ent-BoxMagazine9x19mmSubMachineGunFMJ.desc
+  productEntity: BoxMagazine9x19mmSubMachineGunFMJ
+  icon: { entity: BoxMagazine9x19mmSubMachineGunFMJ }
+  cost:
+    ImperialMark: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialBoxMagazine8x65mmFMJ
+  name: ent-BoxMagazine8x65mmFMJ
+  description: ent-BoxMagazine8x65mmFMJ.desc
+  productEntity: BoxMagazine8x65mmFMJ
+  icon: { entity: BoxMagazine8x65mmFMJ }
+  cost:
+    ImperialMark: 8
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialAmmoBoxHEVRifle
+  name: ent-AmmoBoxHEVRifle
+  description: ent-AmmoBoxHEVRifle.desc
+  productEntity: AmmoBoxHEVRifle
+  icon: { entity: AmmoBoxHEVRifle }
+  cost:
+    ImperialMark: 8
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialAmmoBoxHEVShotgun
+  name: ent-AmmoBoxHEVShotgun
+  description: ent-AmmoBoxHEVShotgun.desc
+  productEntity: AmmoBoxHEVShotgun
+  icon: { entity: AmmoBoxHEVShotgun }
+  cost:
+    ImperialMark: 8
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialAmmoBoxHEVLMG
+  name: ent-AmmoBoxHEVLMG
+  description: ent-AmmoBoxHEVLMG.desc
+  productEntity: AmmoBoxHEVLMG
+  icon: { entity: AmmoBoxHEVLMG }
+  cost:
+    ImperialMark: 10
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialWeaponCapacitorRechargerFlatpack
+  name: ent-WeaponCapacitorRechargerFlatpack
+  description: ent-WeaponCapacitorRechargerFlatpack.desc
+  productEntity: WeaponCapacitorRechargerFlatpack
+  icon: { entity: WeaponCapacitorRechargerFlatpack }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialTelescopicShield
+  name: ent-TelescopicShield
+  description: ent-TelescopicShield.desc
+  productEntity: TelescopicShield
+  icon: { entity: TelescopicShield }
+  cost:
+    ImperialMark: 10
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialJetpackBlackFilled
+  name: ent-JetpackBlackFilled
+  description: ent-JetpackBlackFilled.desc
+  productEntity: JetpackBlackFilled
+  icon: { entity: JetpackBlackFilled }
+  cost:
+    ImperialMark: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialRadioJammer
+  name: ent-RadioJammer
+  description: ent-RadioJammer.desc
+  productEntity: RadioJammer
+  icon: { entity: RadioJammer }
+  cost:
+    ImperialMark: 10
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialEmpireTechFabFlatpack
+  name: ent-EmpireTechFabFlatpack
+  description: ent-EmpireTechFabFlatpack.desc
+  productEntity: EmpireTechFabFlatpack
+  icon: { entity: EmpireTechFabFlatpack }
+  cost:
+    ImperialMark: 50
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialEmpireRnDServerFlatpack
+  name: ent-EmpireRnDServerFlatpack
+  description: ent-EmpireRnDServerFlatpack.desc
+  productEntity: EmpireRnDServerFlatpack
+  icon: { entity: EmpireRnDServerFlatpack }
+  cost:
+    ImperialMark: 100
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialGrenadeFlashBang
+  name: ent-GrenadeFlashBang
+  description: ent-GrenadeFlashBang.desc
+  productEntity: GrenadeFlashBang
+  icon: { entity: GrenadeFlashBang }
+  cost:
+    ImperialMark: 2
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialSmokeGrenade
+  name: ent-SmokeGrenade
+  description: ent-SmokeGrenade.desc
+  productEntity: SmokeGrenade
+  icon: { entity: SmokeGrenade }
+  cost:
+    ImperialMark: 2
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialC4
+  name: ent-C4
+  description: ent-C4.desc
+  productEntity: C4
+  icon: { entity: C4 }
+  cost:
+    ImperialMark: 5
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialExGrenadeNfsd
+  name: ent-ExGrenadeNfsd
+  description: ent-ExGrenadeNfsd.desc
+  productEntity: ExGrenadeNfsd
+  icon: { entity: ExGrenadeNfsd }
+  cost:
+    ImperialMark: 5
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialEmpGrenadeNfsd
+  name: ent-EmpGrenadeNfsd
+  description: ent-EmpGrenadeNfsd.desc
+  productEntity: EmpGrenadeNfsd
+  icon: { entity: EmpGrenadeNfsd }
+  cost:
+    ImperialMark: 3
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialMedkitCombatFilled
+  name: ent-MedkitCombatFilled
+  description: ent-MedkitCombatFilled.desc
+  productEntity: MedkitCombatFilled
+  icon: { entity: MedkitCombatFilled }
+  cost:
+    ImperialMark: 30
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialDefibrillatorSyndicate
+  name: ent-DefibrillatorSyndicate
+  description: ent-DefibrillatorSyndicate.desc
+  productEntity: DefibrillatorSyndicate
+  icon: { entity: DefibrillatorSyndicate }
+  cost:
+    ImperialMark: 50
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial
+
+- type: listing
+  id: UplinkImperialChemicalSynthesisKit
+  name: ent-ChemicalSynthesisKit
+  description: ent-ChemicalSynthesisKit.desc
+  productEntity: ChemicalSynthesisKit
+  icon: { entity: ChemicalSynthesisKit }
+  cost:
+    ImperialMark: 15
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkImperial

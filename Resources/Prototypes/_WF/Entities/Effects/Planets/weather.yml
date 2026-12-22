@@ -1,0 +1,41 @@
+# A thunderbolt: one flash, one crack, gone.
+- type: entity
+  id: WFThunderbolt
+  categories: [ HideSpawnMenu ]
+  name: thunderbolt
+  components:
+  - type: Sprite
+    sprite: /Textures/_WF/Planets/Effects/thunderbolt.rsi
+    offset: 0, 1
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: thunderbolt
+      shader: unshaded
+  - type: PointLight
+    radius: 14
+    energy: 10
+    color: "#cfe4ff"
+    netsync: false
+  - type: TimedDespawn
+    lifetime: 0.6
+# A far flash's bolt, drawn by the client somewhere in view; the server never spawns it.
+- type: entity
+  parent: WFThunderbolt
+  id: WFThunderboltFar
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: /Textures/_WF/Planets/Effects/thunderbolt.rsi
+    offset: 0, 1
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: thunderbolt
+      shader: unshaded
+      color: "#dfe8ffcc"
+  - type: PointLight
+    radius: 10
+    energy: 6
+    color: "#cfe4ff"
+    netsync: false

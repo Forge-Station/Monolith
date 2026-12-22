@@ -1,10 +1,16 @@
 # lightweight jagernaut hardsuit HV-2
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT2, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHV2
   name: HV-2 light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight.rsi
   - type: Clothing
@@ -17,10 +23,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.375
-        Heat: 0.525
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.425
+        Heat: 0.575
         Radiation: 0.3
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -48,6 +54,12 @@
   name: HV-2c light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-overseer-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_commander.rsi
   - type: Clothing
@@ -65,10 +77,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.375
-        Heat: 0.475
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.525
         Radiation: 0.25
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -87,6 +99,7 @@
   name: HV-2i light jagernaut hardsuit
   description: A hardsuit issued to Imperial Inquisitor operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_violet.rsi
   - type: Clothing
@@ -105,12 +118,17 @@
 
 # RI-14 light hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT2, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI14
   name: RI-14 light hardsuit
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light.rsi
   - type: Item
@@ -127,7 +145,7 @@
       coefficients:
         Blunt: 0.55
         Slash: 0.55
-        Piercing: 0.4
+        Piercing: 0.425
         Heat: 0.55
         Radiation: 0.5
         Caustic: 0.5
@@ -151,12 +169,19 @@
 
 # RI-14m light medical hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI14m
   name: RI-14m light medical hardsuit
   suffix: Empire
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFWoundWard
+    examine: wf-armor-spec-sealed-examine
+    blocks:
+    - WFWolfmedChemicalBurnWound
+    - WFWolfmedFrostbiteWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing
@@ -199,6 +224,7 @@
   name: RI-14i light inquisitor hardsuit
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_inq.rsi
   - type: Clothing
@@ -209,12 +235,17 @@
 
 # RI-22 battle hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBase, BaseFactionGearOtherFactionT2, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitRI22
   name: RI-22 battle hardsuit
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-shock-absorbers-examine
+    hardens:
+      WFWolfmedConcussionWound: 2
+      WFWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium.rsi
   - type: Clothing
@@ -227,10 +258,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.3
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Shock: 0.8
         Radiation: 0.4
         Caustic: 0.5
@@ -260,6 +291,7 @@
   suffix: Empire
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_inquisitor.rsi
   - type: Clothing
@@ -284,6 +316,12 @@
   suffix: Empire
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-commander-examine
+    blocks:
+    - WFWolfmedConcussionWound
+    - WFWolfmedArterialBleedWound
+    hardens: {} # the parent's ward is replaced, not extended
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium_lord.rsi
   - type: Clothing
@@ -293,10 +331,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.3
-        Heat: 0.4
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.55
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.7
@@ -319,12 +357,14 @@
 
 # HV-7 heavy battle hardsuit
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileHard]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileHard]
   id: ClothingOuterHardsuitHV7
   name: HV-7 heavy battle hardsuit
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFArmorDeflect
+  - type: WFLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy.rsi
   - type: Clothing
@@ -339,10 +379,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.225
-        Heat: 0.375
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Shock: 0.6
         Radiation: 0.15
         Caustic: 0.6
@@ -371,6 +411,10 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-concussion-ward-examine
+    blocks:
+    - WFWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_lord.rsi
   - type: Clothing
@@ -378,10 +422,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.375
-        Slash: 0.375
-        Piercing: 0.225
-        Heat: 0.35
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Shock: 0.6
         Radiation: 0.1
         Caustic: 0.6
@@ -404,6 +448,7 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_inq.rsi
   - type: Clothing
@@ -419,12 +464,13 @@
 
 # HV MP 9 «Vigilance»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileEasy]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitHVReflectElite
   name: HV MP 9 «Vigilance»
   suffix: Empire
   description: Higaris Victories' military prototype 9, codenamed «Vigilance». A high-tech reflect suit developed by Higaris Victories for special operations. Partial reflect capabilities against laser weapons.
   components:
+  - type: WFAblativeCoat
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_vigilance.rsi
   - type: Clothing
@@ -439,11 +485,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.4
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.45
         Shock: 0.75
-        Heat: 0.4
+        Heat: 0.45
         Radiation: 0.1
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -453,7 +499,7 @@
     sprintModifier: 0.985
   - type: HeldSpeedModifier
   - type: Reflect
-    reflectProb: 0.3
+    reflectProb: 0.25 # the ablative coat takes over part of the laser defence
     damageOnReflectModifier: 0
     reflects:
       - Energy
@@ -471,12 +517,13 @@
 
 # HV MP 0-4 «Militant»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, MonoEnergyShieldClothing, BaseFactionGearImperialT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHVMilitant
   name: HV MP 0-4 «Militant»
   suffix: Empire
   description: Higaris Victories' military prototype 0-4, codenamed «Militant».
   components:
+  - type: WFSoftShield
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_militant.rsi
   - type: Clothing
@@ -542,12 +589,18 @@
 
 # HV MP-33R «Imperceptible»
 - type: entity
-  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearOtherFactionT3, ClothingFlightProfileMedium]
+  parent: [ClothingOuterHardsuitBaseWithoutArmorPlates, BaseFactionGearImperialT3, ClothingFlightProfileMedium]
   id: ClothingOuterHardsuitHVStealth
   name: HV MP-33R «Imperceptible»
   suffix: Empire
   description: Higaris Victories' military prototype 33R, codenamed «Imperceptible».
   components:
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_stealh.rsi
   - type: Clothing
@@ -587,12 +640,15 @@
 
 # advanced light hardsuit RI-32m
 - type: entity
-  parent: [ForgeClothingOuterHardsuitBase, ClothingFlightProfileEasy]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearImperialT2, ClothingFlightProfileEasy]
   id: ClothingOuterHardsuitRI32m
   name: RI-32m advanced light hardsuit
   suffix: Empire
   description: A light hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments.
   components:
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFStasisWeave
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing
@@ -607,10 +663,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
-        Piercing: 0.35
-        Heat: 0.475
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
+        Heat: 0.55
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance

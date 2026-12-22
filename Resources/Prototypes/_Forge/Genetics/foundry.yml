@@ -1,0 +1,241 @@
+- type: entity
+  parent: BaseItem
+  id: GeneSampler
+  name: ent-GeneSampler
+  description: ent-GeneSampler.desc
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    state: hypo
+    color: "#d4c4ff"
+  - type: Item
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    size: Small
+  - type: GeneSampler
+
+- type: entity
+  parent: BaseItem
+  id: GeneSampleVial
+  name: ent-GeneSampleVial
+  description: ent-GeneSampleVial.desc
+  components:
+  - type: GeneSample
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/vial.rsi
+    layers:
+    - state: vial-1
+    - state: vial-1-1
+      map: ["enum.SolutionContainerLayers.Fill"]
+      visible: false
+  - type: Appearance
+  - type: SolutionContainerVisuals
+    maxFillLevels: 6
+    fillBaseName: vial-1-
+    inHandsMaxFillLevels: 4
+    inHandsFillBaseName: -fill-
+    solutionName: sample
+  - type: Tag
+    tags:
+    - GeneSampleVial
+  - type: Item
+    size: Tiny
+    sprite: Objects/Specific/Chemistry/vial.rsi
+  - type: SolutionContainerManager
+    solutions:
+      sample:
+        maxVol: 30
+  - type: MixableSolution
+    solution: sample
+  - type: RefillableSolution
+    solution: sample
+  - type: DrainableSolution
+    solution: sample
+  - type: ExaminableSolution
+    solution: sample
+  - type: InjectableSolution
+    solution: sample
+  - type: DrawableSolution
+    solution: sample
+
+- type: entity
+  parent: GeneSampleVial
+  id: EmptyPlasmid
+  name: ent-EmptyPlasmid
+  description: ent-EmptyPlasmid.desc
+  components:
+  - type: GeneSample
+    plasmid: true
+
+- type: entity
+  parent: BaseStorageItem
+  id: GeneSampleRack
+  name: ent-GeneSampleRack
+  description: ent-GeneSampleRack.desc
+  components:
+  - type: Sprite
+    sprite: _Forge/Genetics/rack.rsi
+    layers:
+    - state: rack
+    - state: glass-1
+      map: ["glass-1"]
+      visible: false
+    - state: liquid-1
+      map: ["liquid-1"]
+      visible: false
+    - state: glass-2
+      map: ["glass-2"]
+      visible: false
+    - state: liquid-2
+      map: ["liquid-2"]
+      visible: false
+    - state: glass-3
+      map: ["glass-3"]
+      visible: false
+    - state: liquid-3
+      map: ["liquid-3"]
+      visible: false
+    - state: glass-4
+      map: ["glass-4"]
+      visible: false
+    - state: liquid-4
+      map: ["liquid-4"]
+      visible: false
+    - state: glass-5
+      map: ["glass-5"]
+      visible: false
+    - state: liquid-5
+      map: ["liquid-5"]
+      visible: false
+    - state: glass-6
+      map: ["glass-6"]
+      visible: false
+    - state: liquid-6
+      map: ["liquid-6"]
+      visible: false
+    - state: glass-7
+      map: ["glass-7"]
+      visible: false
+    - state: liquid-7
+      map: ["liquid-7"]
+      visible: false
+    - state: glass-8
+      map: ["glass-8"]
+      visible: false
+    - state: liquid-8
+      map: ["liquid-8"]
+      visible: false
+  - type: Item
+    size: Normal
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,3,1
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      tags:
+      - GeneSampleVial
+  - type: GeneSampleRackVisuals
+
+- type: entity
+  parent: BaseItem
+  id: CulturePlate
+  name: ent-CulturePlate
+  description: ent-CulturePlate.desc
+  components:
+  - type: CulturePlate
+  - type: Sprite
+    sprite: Objects/Consumable/Food/plates.rsi
+    state: plate
+    color: "#d7ffd4"
+  - type: Item
+    size: Small
+
+- type: entity
+  parent: BaseItem
+  id: GeneCassetteInjector
+  name: ent-GeneCassetteInjector
+  description: ent-GeneCassetteInjector.desc
+  components:
+  - type: GeneCassette
+  - type: Sprite
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    state: hypo
+    color: "#9dffb0"
+  - type: Item
+    sprite: Objects/Specific/Medical/hypospray.rsi
+    size: Small
+
+- type: entity
+  parent: [ BaseMachinePowered, SmallConstructibleMachine ]
+  id: PcrCycler
+  name: ent-PcrCycler
+  description: ent-PcrCycler.desc
+  components:
+  - type: PcrCycler
+  - type: Sprite
+    sprite: _Forge/Genetics/pcr.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: vial
+      map: ["enum.PcrCyclerVisualLayers.Vial"]
+      visible: false
+    - state: powered
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.PcrCyclerVisuals.Loaded:
+        enum.PcrCyclerVisualLayers.Vial:
+          True: { visible: true }
+          False: { visible: false }
+      enum.PowerDeviceVisuals.Powered:
+        enum.PowerDeviceVisualLayers.Powered:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Machine
+    board: PcrCyclerMachineCircuitboard
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.25,0.25,0.25"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: SolutionContainerManager
+    solutions:
+      pcr:
+        maxVol: 100
+  - type: MixableSolution
+    solution: pcr
+  - type: RefillableSolution
+    solution: pcr
+  - type: DrainableSolution
+    solution: pcr
+  - type: ExaminableSolution
+    solution: pcr
+  - type: InjectableSolution
+    solution: pcr
+  - type: DrawableSolution
+    solution: pcr
+  - type: ContainerContainer
+    containers:
+      pcr_vial: !type:ContainerSlot
+      machine_board: !type:Container
+      machine_parts: !type:Container
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - pcr_vial
+  - type: GuideHelp
+    guides:
+    - Genetics

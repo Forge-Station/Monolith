@@ -1,0 +1,28 @@
+# Example weather:
+#
+# - type: wolfWeather
+#   id: WFMyRain
+#   wind: 0.6, 0
+#   sounds: # All of these play at once.
+#   - files: # One is picked at random.
+#     - /Audio/_WF/WolfWeather/Rain/rain_moderate_helton_1.ogg
+#     - /Audio/_WF/WolfWeather/Rain/rain_moderate_helton_2.ogg
+#     volume: 0.5 # 1 is normal.
+#   ambientTint: "#d3d8e0"
+#   layers:
+#   - kind: Rain
+#     spacing: 0.45
+#     density: 0.5
+#     fallSpeed: 13
+#     color: "#9fb4d066"
+#
+# A sound can name a soundCollection instead of files; the loops shared by several weathers are collections below.
+
+- type: shader
+  id: WFWolfWeather
+  kind: source
+  path: "/Textures/_WF/WolfWeather/Shaders/wolf_weather.swsl"
+- type: shader
+  id: WFWolfWeatherBlur
+  kind: source
+  path: "/Textures/_WF/WolfWeather/Shaders/wolf_weather_blur.swsl"

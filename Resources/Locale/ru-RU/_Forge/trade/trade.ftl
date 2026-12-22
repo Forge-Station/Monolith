@@ -184,6 +184,18 @@ nc-store-contract-drone-hunt-action-progress = Ядро-доказательст
 nc-store-contract-drone-hunt-action-ready = Сдайте ядро-доказательство торговцу.
 nc-store-contract-drone-hunt-target-lost = Контрактный боевой дрон и ядро-доказательство потеряны. Контракт сорван.
 
+nc-store-contract-leviathan-hunt-mode = Охота на левиафана
+nc-store-contract-leviathan-hunt-mode-tooltip = При принятии привязывается к живому левиафану в глубоком космосе. Убейте его; трофей сдавать не нужно.
+nc-store-contract-leviathan-hunt-description-bound = Цель: { $name }. Позывной сектора { $callsign }. Уничтожьте её и заберите награду.
+nc-store-contract-leviathan-hunt-status-available = Живой левиафан будет назначен при принятии. Ищите клетки habitat на карте сектора.
+nc-store-contract-leviathan-hunt-status-progress = Уничтожьте левиафана в клетке сектора { $callsign }.
+nc-store-contract-leviathan-hunt-status-ready = Левиафан уничтожен. Вернитесь к торговцу и заберите награду.
+nc-store-contract-leviathan-hunt-action-available = Примите охоту на левиафана.
+nc-store-contract-leviathan-hunt-action-progress = Убейте отмеченного левиафана.
+nc-store-contract-leviathan-hunt-action-ready = Заберите награду у торговца.
+nc-store-contract-leviathan-hunt-target-lost = Левиафан утрачен до подтверждённого убийства. Контракт сорван.
+nc-store-contract-leviathan-hunt-callsign-unknown = ???
+
 nc-store-contract-artifact-study-status-available = После принятия появится контрактный артефакт.
 nc-store-contract-artifact-study-status-active = Изучите контрактный артефакт полностью.
 nc-store-contract-artifact-study-status-progress = Раскрыто узлов: { $triggered }/{ $total }. Продолжайте изучать артефакт.

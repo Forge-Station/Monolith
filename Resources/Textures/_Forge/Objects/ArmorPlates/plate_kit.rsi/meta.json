@@ -1,0 +1,37 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Icons drawn for Corvax Forge by Tools/_Forge/gen_plate_kits.py; in-hands repainted from briefcase_brown.rsi made by ps3moira (github)",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "steel"
+        },
+        {
+            "name": "ceramic"
+        },
+        {
+            "name": "ablative"
+        },
+        {
+            "name": "polymer"
+        },
+        {
+            "name": "tier1"
+        },
+        {
+            "name": "tier2"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        }
+    ]
+}

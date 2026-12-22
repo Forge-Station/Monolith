@@ -85,6 +85,7 @@
     - NFEngineeringTechfabDeprecated
     - AtmosTools
     - RCD # Mono
+    - WFSectorBeaconPack # WOLFGATE(SectorControl): company claim beacons
   - type: PirateBountyItem # Mono
     id: Techfab
 
@@ -201,6 +202,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - ForgeArmorPlatesStatic # Forge-Change: armour plates T1-T2 are open
     - NFMercenaryTechfabDeprecatedStatic
     - StaticAmmoRecipePack
     - MonoRestraintsStatic # Mono
@@ -208,6 +210,7 @@
     - StaticGrenades
     - MonoAttachmentsStatic # Mono
     dynamicPacks:
+    - ForgeArmorPlatesT3 # Forge-Change: armour plates T3 come with research
     - NFMercenaryTechfabDeprecated
     - DynamicAmmoRecipePack
     # Mono start

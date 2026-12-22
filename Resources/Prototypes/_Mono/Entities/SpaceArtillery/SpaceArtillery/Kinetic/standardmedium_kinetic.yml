@@ -10,7 +10,7 @@
   description: A dual-barrel, heavy 57mm autocannon firing general-purpose APHE rounds, effective for sustained fire against medium targets. Can be remotely activated or linked up to a GCS.
   components:
   - type: StaticPrice
-    price: 650
+    price: 4000 # Forge-Change: ship rebalance B
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/artillery.rsi
     layers:
@@ -28,7 +28,7 @@
     projectileSpeed: 170
     minAngle: 0
     maxAngle: 3
-    burstCooldown: 0.4
+    burstCooldown: 1.08 # Forge-Change: ship rebalance B
     burstFireRate: 10
     shotsPerBurst: 2
     selectedMode: Burst
@@ -157,7 +157,7 @@
   description: A single-barrel autocannon made by Aetherion Dynamics. Medium artillery piece with high impact but relatively low fire rate, firing HEAT shells to damage ship armor and systems. Can be remotely activated or linked up to a GCS.
   components:
   - type: StaticPrice
-    price: 900
+    price: 4000 # Forge-Change: ship rebalance B
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/dravon.rsi
     layers:
@@ -170,7 +170,7 @@
   - type: WirelessNetwork
     range: 500
   - type: Gun
-    fireRate: 1.5
+    fireRate: 0.738 # Forge-Change: ship rebalance B
     recoil: 10 # 2/5x
     projectileSpeed: 250
     minAngle: 0

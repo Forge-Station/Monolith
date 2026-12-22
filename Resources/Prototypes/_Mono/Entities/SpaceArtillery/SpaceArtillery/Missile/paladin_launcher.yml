@@ -23,7 +23,7 @@
     damageModifier: 0.8
     selectedMode: Burst
     availableModes: Burst
-    burstCooldown: 5
+    burstCooldown: 16.8 # Forge-Change: ship rebalance B
     burstFireRate: 3
     shotsPerBurst: 4
     fireRate: 0.8

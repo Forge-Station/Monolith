@@ -1,0 +1,13 @@
+# An alien artifact, a handful of old coins and sometimes a fragment of another.
+- type: entityTable
+  id: WFTempleRelics
+  table: !type:AllSelector
+    children:
+    # The xenoarch rework (#394) leaves only the complex artifact; the simple and medium ones are migrated to it.
+    - id: ComplexXenoArtifactItem
+    - !type:NestedSelector
+      tableId: TreasureCoinPileRare
+      rolls: !type:RangeNumberSelector
+        range: 2, 4
+    - id: ArtifactFragment1
+      prob: 0.5

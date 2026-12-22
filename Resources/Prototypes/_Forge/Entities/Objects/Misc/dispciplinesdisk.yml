@@ -28,6 +28,10 @@
   - type: DisciplinesDisk
     disciplines:
     - Tsfmc
+    - TsfmcEquipment # Forge-Change
+    - TsfmcGear # Forge-Change
+    - TsfmcShipyard # Forge-Change
+    - TsfmcWeaponry # Forge-Change
   - type: Item
     size: Small
   - type: Sprite
@@ -49,6 +53,9 @@
   - type: DisciplinesDisk
     disciplines:
     - Pdv
+    - RogueEquipment # Forge-Change
+    - RogueGear # Forge-Change
+    - RogueShipyard # Forge-Change
   - type: Item
     size: Small
   - type: Sprite

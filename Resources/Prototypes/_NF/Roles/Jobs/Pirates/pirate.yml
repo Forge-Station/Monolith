@@ -14,7 +14,7 @@
   supervisors: job-supervisors-pirate
   weight: 20
   displayWeight: 20
-  setPreference: true
+  setPreference: false # Forge-Change: job disabled
   guides: [ BasicLore, RenegadesForge ] # Mono #Forge-change PhaetonDynasty to RenegadesForge
   access:
   - Pirate

@@ -1,0 +1,405 @@
+# Prototypes/_Mono/Roles/Jobs/departments.yml department Underground
+- type: department
+  id: Underground
+  name: department-Underground
+  description: department-Underground-description
+  color: "#803434"
+  weight: 100
+  roles: 
+  - Godfather
+  - Fugitive
+# Prototypes/_NF/Roles/Jobs/Pirates/pdv_denasvar.yml job PDVDenasvar
+- type: job
+  id: PDVDenasvar
+  name: job-name-pdv-denasvar
+  description: job-description-pdv-denasvar
+  playTimeTracker: JobPDVDenasvar
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 72000 # 20 hours # mono
+    - !type:RoleTimeRequirement
+      role: JobPirate
+      time: 36000 # 10 hours
+    - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
+      inverted: true
+      traits:
+      - Heretic
+  startingGear: PDVDenasvarGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  canBeAntag: true
+  icon: "JobIconPDVDenasvar"
+  supervisors: job-supervisors-pdv-denasvar
+  weight: 30
+  displayWeight: 30
+  assignedCompany: PDV
+  setPreference: true
+  access:
+  - Pirate
+  - PDVCommand
+  - Mercenary
+  accessGroups:
+  - GeneralAccess
+  guides:
+  - PDV_Entry
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: MailDisabled
+    - type: SpecialSectorStationRecord
+      recordGeneration: FalseRecord
+    - type: NpcFactionMember
+      factions:
+      - PirateNF
+    - type: RadioOnCryosleep
+      radioChannel: Freelance # freelance = Vanguard
+  - !type:AddImplantSpecial
+    implants: [ FreelanceTrackingImplant ]
+  - !type:AddLanguageSpecial # Monolith - Languages
+    languagesSpoken:
+    - Freespeak
+    languagesUnderstood:
+    - Freespeak
+  - !type:GiveItemOnHolidaySpecial # Even pirates get a piece of cake.
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+# Prototypes/_NF/Roles/Jobs/Pirates/pirate_first_mate.yml job PirateFirstMate
+- type: job
+  id: PirateFirstMate
+  name: job-name-pirate-first-mate
+  description: job-description-pirate-first-mate
+  playTimeTracker: JobPirateFirstMate
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 180000 # 50 hours # mono
+    - !type:RoleTimeRequirement
+      role: JobPDVDenasvar
+      time: 28800 # 8 hours
+    - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
+      inverted: true
+      traits:
+      - Heretic
+  #whitelisted: true # mono - comment out
+  startingGear: PirateFirstMateNFGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  canBeAntag: true
+  icon: "JobIconPirateFirstMate"
+  supervisors: job-supervisors-captain
+  weight: 40
+  displayWeight: 40
+  assignedCompany: PDV
+  setPreference: true
+  access:
+  - Pirate
+  - PDVCommand
+  - Mercenary
+  accessGroups:
+  - GeneralAccess
+  guides:
+  - PDV_Entry
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: MailDisabled
+    - type: SpecialSectorStationRecord
+      recordGeneration: FalseRecord
+    - type: NpcFactionMember
+      factions:
+      - PirateNF
+    - type: RadioOnCryosleep
+      radioChannel: Freelance # freelance = Vanguard
+  - !type:AddImplantSpecial
+    implants: [ FreelanceTrackingImplant, RadioImplant ]
+  - !type:AddLanguageSpecial # Monolith - Languages
+    languagesSpoken:
+    - Freespeak
+    languagesUnderstood:
+    - Freespeak
+  - !type:GiveItemOnHolidaySpecial # Even pirates get a piece of cake.
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+# Prototypes/_Mono/Roles/Jobs/TSFMC/civilian.yml job TsfCivilian
+- type: job
+  id: TsfCivilian
+  name: job-name-tsf-civilian
+  description: job-description-tsf-civilian
+  playTimeTracker: JobTsfCivilian
+  startingGear: TsfCivilianGear
+  icon: JobIconTSFCiv
+  supervisors: job-supervisors-prisoner
+  weight: 0
+  displayWeight: 0
+  alwaysUseSpawner: true
+  assignedCompany: TSFCivilian
+  canBeAntag: false
+  setPreference: true
+  accessGroups:
+  - GeneralAccess
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - TSFMC
+    - type: RadioOnCryosleep
+      radioChannel: Nfsd # NFSD = TSF Comms
+# - !type:AddLanguageSpecial # UNCOMMENT WHEN THIS DOESN'T MAKE IMPERSONATING TSF CIVS IMPOSSIBLE FOR PDV
+#   languagesSpoken:
+#   - SolCommon
+#   languagesUnderstood:
+#   - SolCommon
+  # WOLFGATE START: TSF contractors speak and understand Sol Common
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - SolCommon
+    languagesUnderstood:
+    - SolCommon
+  # WOLFGATE END
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+# Prototypes/_Mono/Roles/Jobs/play_time_trackers.yml playTimeTracker JobFugitive
+- type: playTimeTracker
+  id: JobFugitive
+# Prototypes/_Mono/Loadouts/Underground/role_loadouts.yml roleLoadout JobFugitive
+- type: roleLoadout
+  id: JobFugitive
+  groups:
+  - MercenaryHead
+  - ContractorNeck
+  - MercenaryJumpsuit
+  - MercenaryGloves
+  - MercenaryBackpack
+  - FugitiveOuterClothing
+  - MercenaryShoes
+  - MercenaryFace
+  - MercenaryGlasses
+  - MercenaryBelt
+  - FugitiveEars
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - FugitivePDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - MercenaryBalaclava # Mono
+  - FugitiveFirearm # Mono
+  - MercenaryMag # Mono
+  - CivGunCaseSpecial # Mono
+- type: startingGear
+  id: TsfCivilianGear
+  #  equipment:
+  #    pocket1: WeaponPistolMk58 #WeaponPistolMk58Nonlethal
+  #    pocket2: Magazine45_ACPPistolFMJ
+  storage:
+    back:
+    - NFPouchUtility
+    - ClothingHeadsetTsfCivilian
+- type: startingGear
+  id: PirateFirstMateNFGear
+  equipment:
+    ears: ClothingHeadsetAltVanguardCommand
+    #belt: ClothingBeltUtility
+    pocket1: BasePirateUplinkAsvaran
+    #pocket2: AppraisalTool
+  storage:
+    back:
+    - RadioHandheldNF
+    - RubberStampPDVAsvaran # mono
+- type: startingGear
+  id: PDVDenasvarGear
+  equipment:
+    ears: ClothingHeadsetAltVanguardCommand
+    #belt: ClothingBeltUtility
+    pocket1: BasePirateUplinkPirateCrew
+    #pocket2: AppraisalTool
+  storage:
+    back:
+    - RadioHandheldNF
+- type: job
+  id: MMCEmployee
+  name: job-name-mmc-employee
+  description: job-description-mmc-employee
+  playTimeTracker: JobMMCEmployee
+  # No requirements. Anyone can be my slave.
+  startingGear: MMCEmployeeGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: "JobIconMMCEmployee"
+  supervisors: job-supervisors-mmc-liason
+  assignedCompany: MMC
+  canBeAntag: false
+  weight: 10
+  displayWeight: 10
+  accessGroups:
+  - GeneralAccess
+  access:
+  - Mieyo
+  guides:
+  - MMC
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MieyoTrackingImplant ]
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - MMC
+    - type: ChatRank
+      rank: mmc-employee
+    - type: RadioOnCryosleep
+      radioChannel: Mieyo
+# WOLFGATE(Roles): reports arrivals on the MMC radio, since the job spawner skips the station announcement
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - Nekomimetic
+    languagesUnderstood:
+    - Nekomimetic
+- type: startingGear
+  id: MMCEmployeeGear
+  storage:
+    back:
+    - RadioHandheldNF
+- type: playTimeTracker
+  id: JobCrocusDockworker
+- type: playTimeTracker
+  id: JobPDVInfantry
+- type: playTimeTracker
+  id: JobTSFInfantry
+- type: startingGear
+  id: JianghuiDockworkerGear
+  storage:
+    belt:
+    - RadioHandheldNF
+    - FlashlightLantern
+- type: job
+  id: CrocusDockworker
+  name: job-name-crocus-dockworker
+  description: job-description-crocus-dockworker
+  playTimeTracker: JobCrocusDockworker
+  startingGear: JianghuiDockworkerGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: "JobIconStationEngineer"
+  supervisors: job-supervisors-nobody
+  canBeAntag: false
+  setPreference: true
+  weight: 10
+  displayWeight: 10
+  accessGroups:
+  - GeneralAccess
+  special:
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - NovuNederic
+    languagesUnderstood:
+    - NovuNederic
+- type: startingGear
+  id: PDVInfantryGear
+  equipment:
+    ears: ClothingHeadsetAltFreelancer
+    neck: ClothingNeckIFFOrange
+  storage:
+    belt:
+    - RadioHandheldNF
+- type: job
+  id: PdvInfantry
+  name: job-name-pdv-infantry
+  description: job-description-pdv-infantry
+  playTimeTracker: JobPDVInfantry
+  requirements:
+  - !type:TraitsRequirement
+    inverted: true
+    traits:
+    - PrybarProsthetics
+    - BionicLegs
+    - Ironman
+  startingGear: PDVInfantryGear
+  alwaysUseSpawner: true
+  icon: JobIconPirate
+  supervisors: job-supervisors-pirate
+  weight: 150
+  displayWeight: 5
+  assignedCompany: PDV
+  canBeAntag: false
+  setPreference: true
+  accessGroups:
+  - GeneralAccess
+  access:
+  - Pirate
+  - Mercenary
+  guides:
+  - PDV_Entry
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PirateNF
+    - type: FakeMindShield
+      isEnabled: true
+      mindShieldStatusIcon: MindShieldIconPDV
+    - type: CMVendorUser
+      id: PdvInfantry
+      points: 4
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - Freespeak
+    languagesUnderstood:
+    - Freespeak
+- type: startingGear
+  id: TSFInfantryGear
+  equipment:
+    neck: ClothingNeckIFFCyan
+  storage:
+    belt:
+    - RadioHandheldNF
+- type: job
+  id: TsfInfantry
+  name: job-name-tsf-infantry
+  description: job-description-tsf-infantry
+  playTimeTracker: JobTSFInfantry
+  requirements:
+  - !type:TraitsRequirement
+    inverted: true
+    traits:
+    - PrybarProsthetics
+    - BionicLegs
+    - Ironman
+  startingGear: TSFInfantryGear
+  alwaysUseSpawner: true
+  icon: JobIconDeputy
+  supervisors: job-supervisors-sergeant
+  weight: 150
+  displayWeight: 5
+  assignedCompany: TSF
+  canBeAntag: false
+  setPreference: true
+  accessGroups:
+  - AllAccess
+  access:
+  - TsfmcEngineering
+  guides:
+  - TSFMC_Entry
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - TSFMC
+    - type: MindShield
+      mindShieldStatusIcon: MindShieldIcon
+    - type: CMVendorUser
+      id: TsfInfantry
+      points: 4
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - SolCommon
+    languagesUnderstood:
+    - SolCommon

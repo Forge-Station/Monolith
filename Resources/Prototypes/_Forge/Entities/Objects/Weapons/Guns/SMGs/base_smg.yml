@@ -96,21 +96,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineSubMachineGun35
+        startingItem: Magazine57x28mmSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist: &mag25Whitelist
           tags:
-            - ForgeMagazineSubMachineGunPistol35
+            - Magazine57x28mmSubMachineGunFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber25Standard
         name: Chamber
-        startingItem: ForgeCartridgeRifle25
+        startingItem: Cartridge57x28mmFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgeRifle25
+            - Cartridge57x28mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponSubMachineGunChamber35Rubber
@@ -121,7 +121,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineSubMachineGun35Rubber
+        startingItem: Magazine57x28mmSubMachineGunRubber
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
@@ -129,11 +129,11 @@
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber25Rubber
         name: Chamber
-        startingItem: ForgeCartridgeRifle25Rubber
+        startingItem: Cartridge57x28mmRubber
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgeRifle25
+            - Cartridge57x28mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponSubMachineGunChamber35TopMounted
@@ -144,13 +144,13 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineSubMachineGunTopMounted35
+        startingItem: Magazine57x28mmSubMachineGunTopMountedFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist: &mag25TopMountedWhitelist
           tags:
-            - ForgeMagazineSubMachineGunTopMountedPistol35
+            - Magazine57x28mmSubMachineGunTopMountedFMJ
       gun_chamber: *chamber25Standard
 
 - type: entity
@@ -162,7 +162,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineSubMachineGunTopMounted35Rubber
+        startingItem: Magazine57x28mmSubMachineGunTopMountedFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2

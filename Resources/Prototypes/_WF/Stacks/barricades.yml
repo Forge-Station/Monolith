@@ -1,0 +1,24 @@
+- type: stack
+  id: CMFoldingBarricade
+  name: MB-6 folding barricade
+  icon: { sprite: _WF/Barricades/Objects/folding_barricade.rsi, state: folding-1 }
+  spawn: CMFoldingBarricade
+  maxCount: 3
+- type: stack
+  id: CMSandbagEmpty
+  name: empty sandbags
+  icon: { sprite: _WF/Barricades/Objects/sandbags.rsi, state: sandbag_stack }
+  spawn: CMSandbagEmpty
+  maxCount: 50
+- type: stack
+  id: CMSandbagFull
+  name: sandbags
+  icon: { sprite: _WF/Barricades/Objects/sandbags.rsi, state: sandbag_pile }
+  spawn: CMSandbagFull
+  maxCount: 50
+- type: stack
+  id: BarbedWire
+  name: barbed wire
+  icon: { sprite: _WF/Barricades/Objects/barbed_wire.rsi, state: barbed_wire }
+  spawn: BarbedWire1
+  maxCount: 20

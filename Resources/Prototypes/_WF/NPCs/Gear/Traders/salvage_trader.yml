@@ -1,0 +1,8 @@
+- type: startingGear
+  id: WFTraderSalvageGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    shoes: ClothingShoesBootsSalvage
+    head: ClothingHeadHatFedoraBrown
+    gloves: ClothingHandsGlovesColorBrown
+    belt: ClothingBeltUtility

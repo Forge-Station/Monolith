@@ -1,0 +1,14 @@
+# Ported from Goobstation via Trauma Station (shaders.yml, tags.yml, mob_actions.yml).
+
+- type: shader
+  id: XenoMetallic
+  kind: source
+  path: /Textures/_WF/Xenobiology/Shaders/xeno_metallic.swsl
+- type: shader
+  id: XenoSepia
+  kind: source
+  path: /Textures/_WF/Xenobiology/Shaders/xeno_sepia.swsl
+- type: shader
+  id: XenoBluespace
+  kind: source
+  path: /Textures/_WF/Xenobiology/Shaders/xeno_bluespace.swsl

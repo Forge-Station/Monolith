@@ -1,0 +1,1797 @@
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitApronOveralls
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/apron_overalls.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#313C6E"
+  - type: WFGags
+    colors:
+    - "#313C6E"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitApronOverallsLoneskirt
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/apron_overalls_loneskirt.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#252525"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#CCCED1"
+  - type: WFGags
+    colors:
+    - "#252525"
+    - "#CCCED1"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitApronWaders
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/apron_waders.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitAshwalkermantle
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitAshwalkermantleCape
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle_cape.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitAutumn
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/autumn.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitBigJacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/big_jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#666633"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#333300"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#666633"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#666633"
+    - "#333300"
+    - "#666633"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBlackfurrich
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/blackfurrich.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBlastwave
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/blastwave.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBluetag
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/bluetag.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBritishOfficer
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/british_officer.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitBrownbattlecoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/brownbattlecoat.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBrownfurrich
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBrownfurrichCream
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_cream.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitBrownfurrichWhite
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_white.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitCorgisuitEn
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/corgisuit_en.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitCossack
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/cossack.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#292929"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+    - "#292929"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacketLong
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_long.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#292929"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+    - "#292929"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacketShortsleeve
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#292929"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+    - "#292929"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacketShortsleeveLong
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve_long.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#292929"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+    - "#292929"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacketSleeveless
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitCropJacketSleevelessLong
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless_long.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EBEBEB"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A52F29"
+  - type: WFGags
+    colors:
+    - "#EBEBEB"
+    - "#A52F29"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitDaggerMantle
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/dagger_mantle.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#D6F7FF"
+  - type: WFGags
+    colors:
+    - "#D6F7FF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitDuster
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/duster.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#8F6349"
+  - type: WFGags
+    colors:
+    - "#8F6349"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitDutchjacketsr
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/dutchjacketsr.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitFallsparka
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/fallsparka.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitFlakjack
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/flakjack.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitFrenchtrench
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/frenchtrench.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitHazardvest
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hazardvest.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitHazardvestPress
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hazardvest_press.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHeartSweater
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/heart_sweater.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#867361"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#8F3A3A"
+  - type: WFGags
+    colors:
+    - "#867361"
+    - "#8F3A3A"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedBeeCostume
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_bee_costume.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitHoodedEtherealRaincoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_ethereal_raincoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1
+      - state: equipped-OUTERCLOTHING-2-c1
+        color: "#4E7CC7"
+  - type: WFGags
+    colors:
+    - "#4E7CC7"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedFlashsuit
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_flashsuit.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedIanCostume
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_ian_costume.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedLeather
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_leather.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedSharkCostume
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_shark_costume.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitHoodedShorkCostume
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_shork_costume.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatCustom
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_custom.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#808080"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#808080"
+      - state: equipped-OUTERCLOTHING-5-c5
+        color: "#808080"
+      - state: equipped-OUTERCLOTHING-6-c6
+        color: "#808080"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+      right:
+      - state: inhand-right-1
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+    - "#FFFFFF"
+    - "#808080"
+    - "#808080"
+    - "#808080"
+    - "#808080"
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatEva
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_eva.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 1.0
+        Heat: 0.9
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatNova
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_nova.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatNovaChristmas
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_nova_christmas.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatNovaChristmasGreen
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_nova_christmas_green.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatNovaNarsie
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_nova_narsie.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatNovaRatvar
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_nova_ratvar.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatPullover
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_pullover.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#5F5F5F"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+      right:
+      - state: inhand-right-1
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#5F5F5F"
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFMeridianClothingSuitHoodedWintercoatZipup
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_wintercoat_zipup.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#5F5F5F"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+      right:
+      - state: inhand-right-1
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#5F5F5F"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketBlazer
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_blazer.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#414344"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#414344"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketBomber
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_bomber.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#806253"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#D6C8B4"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+      right:
+      - state: inhand-right-1
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#806253"
+    - "#D6C8B4"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketCapjacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_capjacket.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketCroptop
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_croptop.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#1D1B1B"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#1D1B1B"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketFancy
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_fancy.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EDE3DC"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#414344"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#EDE3DC"
+    - "#414344"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketFrontierColonist
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 1.0
+        Slash: 1.0
+        Piercing: 1.0
+        Heat: 0.9
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketFrontierColonistShort
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist_short.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 1.0
+        Slash: 1.0
+        Piercing: 1.0
+        Heat: 0.9
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketHaori
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_haori.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#3B3B3B"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+    - "#3B3B3B"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketHenchmenCoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_henchmen_coat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#201B1A"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#201B1A"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketLeatherColourable
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_leather_colourable.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left-1
+      right:
+      - state: inhand-right-1
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketLettermanSyndie
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_letterman_syndie.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketLongRobe
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_long_robe.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#B0C5FF"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+    - "#B0C5FF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketMiljacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_miljacket.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketOversized
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_oversized.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#414344"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#414344"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketPrimitiveCatgirlCoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_primitive_catgirl_coat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#594032"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#CEC8BF"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#594032"
+    - "#CEC8BF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketPuffer
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketPufferVest
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer_vest.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketStraightJacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_straight_jacket.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#39393F"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#39393F"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoatBritish
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_british.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoatCommunist
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_communist.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoatMagician
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_magician.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoatPlasmaman
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_plasmaman.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitJacketTailcoatUsa
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_usa.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitKimjacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/kimjacket.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitKoreacoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/koreacoat.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitModernwintercoatthing
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/modernwintercoatthing.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitMothcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/mothcoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EAEAEA"
+      - state: equipped-OUTERCLOTHING-2
+  - type: WFGags
+    colors:
+    - "#EAEAEA"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitMothcoatWinter
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/mothcoat_winter.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#557979"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#795E55"
+      - state: equipped-OUTERCLOTHING-3
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#557979"
+    - "#795E55"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitMush
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/mush.rsi
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitNovaFurredTrenchcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/nova_furred_trenchcoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#EAEAEA"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#969696"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#4D4D4D"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#CCFFFF"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#EAEAEA"
+    - "#969696"
+    - "#4D4D4D"
+    - "#CCFFFF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitNovaOvercoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/nova_overcoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#2D3A46"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#FFCC66"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#EAEAEA"
+  - type: WFGags
+    colors:
+    - "#2D3A46"
+    - "#FFCC66"
+    - "#EAEAEA"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitNovaSweater
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/nova_sweater.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#2D3A46"
+  - type: WFGags
+    colors:
+    - "#2D3A46"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitNovaSweaterBow
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/nova_sweater_bow.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#2D3A46"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#FFCC66"
+  - type: WFGags
+    colors:
+    - "#2D3A46"
+    - "#FFCC66"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitPillowSuit
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/pillow_suit.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitPizzaleader
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/pizzaleader.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitRedtag
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/redtag.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitTailoredJacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#BF9F78"
+      - state: equipped-OUTERCLOTHING-5-c5
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-6-c6
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-7-c7
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-8-c8
+        color: "#BF9F78"
+      - state: equipped-OUTERCLOTHING-9-c9
+        color: "#8C8C8C"
+  - type: WFGags
+    colors:
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#BF9F78"
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#BF9F78"
+    - "#8C8C8C"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitTailoredJacketShort
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket_short.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#BF9F78"
+      - state: equipped-OUTERCLOTHING-5-c5
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-6-c6
+        color: "#8C8C8C"
+      - state: equipped-OUTERCLOTHING-7-c7
+        color: "#BF9F78"
+      - state: equipped-OUTERCLOTHING-8-c8
+        color: "#8C8C8C"
+  - type: WFGags
+    colors:
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#BF9F78"
+    - "#8C8C8C"
+    - "#8C8C8C"
+    - "#BF9F78"
+    - "#8C8C8C"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitTexas
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/texas.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketCroptopBomberJacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#227EFE"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#E5F0EA"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#B8BB59"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#FF0000"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#227EFE"
+    - "#E5F0EA"
+    - "#B8BB59"
+    - "#FF0000"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketBadge
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_badge.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#227EFE"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#E5F0EA"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#B8BB59"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#227EFE"
+    - "#E5F0EA"
+    - "#B8BB59"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketPlain
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_plain.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#227EFE"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#E5F0EA"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#227EFE"
+    - "#E5F0EA"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketStripe
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_stripe.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#227EFE"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#E5F0EA"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#B8BB59"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#227EFE"
+    - "#E5F0EA"
+    - "#B8BB59"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaCardigan
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_cardigan.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaColorableBomber
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#39393F"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#EAE3CE"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#17161F"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#39393F"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#39393F"
+    - "#EAE3CE"
+    - "#17161F"
+    - "#39393F"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaColorableBomberTcomm
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber_tcomm.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#F8D860"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#EAE3CE"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#5C97E6"
+      - state: equipped-OUTERCLOTHING-4-c4
+        color: "#5C97E6"
+      - state: equipped-OUTERCLOTHING-5-c3
+        color: "#5C97E6"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#F8D860"
+    - "#EAE3CE"
+    - "#5C97E6"
+    - "#5C97E6"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaCorrectionsOfficer
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_corrections_officer.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 1.0
+        Heat: 1.0
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaFlannel
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaFlannelAqua
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_aqua.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaFlannelBrown
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_brown.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaFlannelGags
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_gags.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#A61E1F"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#A61E1F"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodie
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieBranded
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#02519A"
+      - state: equipped-OUTERCLOTHING-2
+  - type: WFGags
+    colors:
+    - "#02519A"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedCti
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_cti.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#313131"
+      - state: equipped-OUTERCLOTHING-2
+  - type: WFGags
+    colors:
+    - "#313131"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedMu
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_mu.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#747474"
+      - state: equipped-OUTERCLOTHING-2
+  - type: WFGags
+    colors:
+    - "#747474"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedNrti
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_nrti.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#747474"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A83232"
+      - state: equipped-OUTERCLOTHING-3
+  - type: WFGags
+    colors:
+    - "#747474"
+    - "#A83232"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedSmw
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_smw.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#313131"
+      - state: equipped-OUTERCLOTHING-2
+  - type: WFGags
+    colors:
+    - "#313131"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieTrim
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#313131"
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+    - "#313131"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketNovaHoodieTrimAlt
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim_alt.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#FFFFFF"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#313131"
+  - type: WFGags
+    colors:
+    - "#FFFFFF"
+    - "#313131"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketSweater
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_sweater.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#414344"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#414344"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleJacketTrenchcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_trenchcoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#414344"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#414344"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleOwlwings
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleOwlwingsGriffinwings
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings_griffinwings.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitTogglePeacoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_peacoat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#61618A"
+  - type: WFGags
+    colors:
+    - "#61618A"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleSuspenders
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_suspenders.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#972A2A"
+  - type: WFGags
+    colors:
+    - "#972A2A"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleTrackjacket
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_trackjacket.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitTrenchblack
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/trenchblack.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitTrenchbrown
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/trenchbrown.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitUrban
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/urban.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#252E5A"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#938060"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#66562B"
+  - type: WFGags
+    colors:
+    - "#252E5A"
+    - "#938060"
+    - "#66562B"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitUtilityBeekeeperSuit
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/utility_beekeeper_suit.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitUtilityFireCeTailcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/utility_fire_ce_tailcoat.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.95
+        Heat: 0.9
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitVarsity
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/varsity.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#553022"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#A67A5B"
+      - state: equipped-OUTERCLOTHING-3-c3
+        color: "#2D2D33"
+  - type: WFGags
+    colors:
+    - "#553022"
+    - "#A67A5B"
+    - "#2D2D33"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitVictoriantailcoatbutler
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/victoriantailcoatbutler.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitWarmCoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/warm_coat.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#7A5F4F"
+      - state: equipped-OUTERCLOTHING-2-c2
+        color: "#D9CEC7"
+  - type: TemperatureProtection
+    heatingCoefficient: 1
+    coolingCoefficient: 0.1
+  - type: WFGags
+    colors:
+    - "#7A5F4F"
+    - "#D9CEC7"
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitWarmSweater
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/warm_sweater.rsi
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-1-c1
+        color: "#867361"
+  - type: WFGags
+    colors:
+    - "#867361"
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitWoolcoat
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/woolcoat.rsi
+
+- type: entity
+  parent: ClothingOuterBase
+  id: WFMeridianClothingSuitWornshirt
+  components:
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/wornshirt.rsi

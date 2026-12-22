@@ -1,0 +1,27 @@
+# The planetary vault's PDV guards. Mono's expedition PDV keep their kit on them and carry an empty pack, which leaves
+# a fight on foot with nothing to show for it; these carry a field pack worth the ammo and medicine spent on them.
+
+- type: entityTable
+  id: WFPlanetPdvPackLoot
+  table: !type:AllSelector
+    children:
+    - id: Brutepack
+    - id: Ointment
+    - !type:GroupSelector
+      children:
+      - id: Magazine9x19mmSubMachineGunFMJ
+        amount: !type:ConstantNumberSelector
+          value: 2
+      - id: Magazine45_ACPPistolFMJ
+        amount: !type:ConstantNumberSelector
+          value: 2
+    - !type:GroupSelector
+      children:
+      - id: SpaceCash250
+        weight: 2
+      - id: SpaceCash500
+        weight: 2
+      - id: SpaceCash1000
+        weight: 1
+    - id: CombatMedipen
+      prob: 0.25

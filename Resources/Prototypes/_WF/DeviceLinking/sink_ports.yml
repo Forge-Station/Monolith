@@ -1,0 +1,25 @@
+- type: sinkPort
+  id: WFDrydockCraneReceiver
+  name: drydock-port-name-crane-receiver
+  description: drydock-port-description-crane-receiver
+
+- type: sinkPort
+  id: Rewind
+  name: tape-recorder-menu-rewinding-button
+  description: signal-port-description-rewind
+
+- type: sinkPort
+  id: Playback
+  name: tape-recorder-menu-playing-button
+  description: signal-port-description-playback
+
+- type: sinkPort
+  id: Record
+  name: tape-recorder-menu-recording-button
+  description: signal-port-description-record
+
+- type: sinkPort
+  id: TapePause # Mono - Renamed to TapePause due to conflicting IDs with lathes.
+  name: tape-recorder-menu-stopped-button
+  description: signal-port-description-pause
+

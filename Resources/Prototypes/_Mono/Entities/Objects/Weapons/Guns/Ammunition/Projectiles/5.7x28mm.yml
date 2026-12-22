@@ -100,6 +100,9 @@
         Slash: 5
         Piercing: 27 # Forge-change 32->27
     armorPenetration: -0.95 # Forge-change -0.9->-0.95
+  # Forge-Change-Start: plate model - RIP spreads half its damage over the neighbouring parts
+  - type: ForgeSplitHit
+  # Forge-Change-End
 
 #armor-piercing:
 

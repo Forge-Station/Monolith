@@ -1,0 +1,42 @@
+- type: entity
+  id: WFCavernFaunaAsclepiu
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaAsclepiu
+- type: entity
+  id: WFCavernFaunaFervidus
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaFervidus
+- type: entity
+  id: WFCavernFaunaMerak
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaMerak
+- type: entity
+  id: WFCavernFaunaAerumna
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaAerumna
+- type: entity
+  id: WFCavernFaunaThrascias
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaThrascias
+- type: entity
+  id: WFCavernFaunaCarcinoma
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaCarcinoma

@@ -1,0 +1,35 @@
+# The Automated Defense System's units: positronic automatons that need no air and shrug off vacuum and its cold. Every crew is at
+# the top of the ladder, and its hulls come plated in durasteel: the system fires on nobody first, so what it does fight
+# it must be able to outlast. They name themselves from its designations and serial numbers.
+- type: wfCrewProfile
+  id: WFCrewProfileAds
+  firstNames: WFNamesAdsDesignation
+  lastNames: WFNamesAdsSerial
+  components:
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  - type: TemperatureImmunity
+  bodies:
+  - WFMobCrewBodyIpc
+  skills: [ Veteran ]
+  # One system: its ships never count one another as attackers, however much fire passes between them.
+  forgivesOwn: true
+  hullSwaps:
+    WallPlastitanium: WFWallDurasteel
+    WallPlastitaniumDiagonal: WFWallDurasteelDiagonal
+  titles:
+    WFCrewCaptain: wf-ads-title-captain
+    WFCrewPilot: wf-ads-title-pilot
+    WFCrewRadioOperator: wf-ads-title-radio-operator
+    WFCrewGunner: wf-ads-title-gunner
+    WFCrewEngineer: wf-ads-title-engineer
+    WFCrewDeckhand: wf-ads-title-deckhand
+    WFCrewMarine: wf-ads-title-marine
+  loadouts:
+    WFCrewDeckhand: [ WFCrewAdsUnit ]
+    WFCrewEngineer: [ WFCrewAdsUnit ]
+    WFCrewMarine: [ WFCrewAdsSentry ]
+    WFCrewPilot: [ WFCrewAdsOfficer ]
+    WFCrewRadioOperator: [ WFCrewAdsOfficer ]
+    WFCrewCaptain: [ WFCrewAdsOfficer ]
+    WFCrewGunner: [ WFCrewAdsOfficer ]

@@ -1,0 +1,886 @@
+# Prototypes/_Mono/Shipyard/TSF/banshee.yml gameMap Banshee
+- type: gameMap
+  id: Banshee
+  mapName: 'Banshee'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/banshee.yml
+  minPlayers: 0
+  stations:
+    Banshee:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Banshee TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
+          TsfBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/Civilian/caracara.yml gameMap Caracara
+- type: gameMap
+  id: Caracara
+  mapName: 'MI Caracara'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/caracara.yml
+  minPlayers: 0
+  stations:
+    Caracara:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Caracara CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/PDV/gadfly.yml gameMap Gadfly
+- type: gameMap
+  id: Gadfly
+  mapName: 'PDV Gadfly'
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/gadfly.yml
+  minPlayers: 0
+  stations:
+    Gadfly:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Gadfly PDV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
+            PdvBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/CSec/hornet.yml gameMap Hornet
+- type: gameMap
+  id: Hornet
+  mapName: 'Hornet'
+  mapPath: /SharedMaps/_Mono/Shuttles/CSec/hornet.yml
+  minPlayers: 0
+  stations:
+    Hornet:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Hornet CSEC{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+# Prototypes/_Mono/Shipyard/MMC/kite.yml gameMap Kite
+- type: gameMap
+  id: Kite
+  mapName: 'MMC-CSC Kite'
+  mapPath: /SharedMaps/_Mono/Shuttles/MMC/kite.yml
+  minPlayers: 0
+  stations:
+    Kite:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Kite MCSC{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            MMCEmployee: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/PDV/kresta.yml gameMap Kresta
+- type: gameMap
+  id: Kresta
+  mapName: 'PDV Kresta'
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/kresta.yml
+  minPlayers: 0
+  stations:
+    Kresta:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Kresta PDV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
+            PdvBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/PDV/kynda.yml gameMap Kynda
+- type: gameMap
+  id: Kynda
+  mapName: 'PDV Kynda'
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/kynda.yml
+  minPlayers: 0
+  stations:
+    Kynda:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Kynda PDV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
+            PdvBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/PDV/ontos.yml gameMap Ontos
+- type: gameMap
+  id: Ontos
+  mapName: 'PDV Ontos'
+  mapPath: /SharedMaps/_Mono/Shuttles/PDV/ontos.yml
+  minPlayers: 0
+  stations:
+    Ontos:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Ontos PDV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            # Pirate: [ 0, 0 ] # Forge-Change: job disabled
+            PdvBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/CivilianExp/pelican.yml gameMap Pelican
+- type: gameMap
+  id: Pelican
+  mapName: 'SKR Pelican'
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml
+  minPlayers: 0
+  stations:
+    Pelican:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Pelican EXP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/CSec/petra.yml gameMap Petra
+- type: gameMap
+  id: Petra
+  mapName: 'Petra'
+  mapPath: /SharedMaps/_Mono/Shuttles/CSec/petra.yml
+  minPlayers: 0
+  stations:
+    Petra:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Petra CSEC{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+# Prototypes/_Mono/Shipyard/TSF/qj271.yml gameMap QJ271
+- type: gameMap
+  id: QJ271
+  mapName: 'QJ271'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/qj271.yml
+  minPlayers: 0
+  stations:
+    QJ271:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'QJ-271 TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
+          TsfBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/TSF/seax.yml gameMap Seax
+- type: gameMap
+  id: Seax
+  mapName: 'Seax'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/seax.yml
+  minPlayers: 0
+  stations:
+    Seax:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Seax TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
+          TsfBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/Civilian/shuilian.yml gameMap Shuilian
+- type: gameMap
+  id: Shuilian
+  mapName: 'MSH Shuilian'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/shuilian.yml
+  minPlayers: 0
+  stations:
+    Shuilian:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Shuilian CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]
+# Prototypes/_WF/Shipyard/brute.yml gameMap WFBrute
+- type: gameMap
+  id: WFBrute
+  mapName: 'DIS Brute'
+  mapPath: /SharedMaps/_WF/Shipyard/Shuttles/brute.yml
+  minPlayers: 0
+  stations:
+    WFBrute:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'CIV Brute {1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
+# Prototypes/_WF/Shipyard/reach.yml gameMap WFReach
+- type: gameMap
+  id: WFReach
+  mapName: 'SY Reach'
+  mapPath: /SharedMaps/_WF/Shipyard/Shuttles/reach.yml
+  minPlayers: 0
+  stations:
+    WFReach:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Reach CIV{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/CivilianMil/xinhua.yml gameMap Xinhua
+- type: gameMap
+  id: Xinhua
+  mapName: 'MSH Xinhua'
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/xinhua.yml
+  minPlayers: 0
+  stations:
+    Xinhua:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Xinhua MIL{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/TSF/xophos.yml gameMap Xiphos
+- type: gameMap
+  id: Xiphos
+  mapName: 'Xiphos'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/xiphos.yml
+  minPlayers: 0
+  stations:
+    Xiphos:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Xiphos TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
+          TsfBorg: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/MMC/yukikaze.yml gameMap Yukikaze
+- type: gameMap
+  id: Yukikaze
+  mapName: 'MMC-CSC Yukikaze'
+  mapPath: /SharedMaps/_Mono/Shuttles/MMC/yukikaze.yml
+  minPlayers: 0
+  stations:
+    Yukikaze:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Yukikaze MCSC{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            MMCEmployee: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/Civilian/zhuangzi.yml gameMap Zhuangzi
+- type: gameMap
+  id: Zhuangzi
+  mapName: 'MSH Zhuangzi'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/zhuangzi.yml
+  minPlayers: 0
+  stations:
+    Zhuangzi:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Zhuangzi CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+# Prototypes/_Mono/Shipyard/TSF/banshee.yml vessel Banshee
+- type: vessel
+  id: Banshee
+  parent: BaseVesselIFFDisabled
+  name: TSF-SKR Banshee
+  description: A close-up brawler capable of eviscerating anything that dares to get in range with a large central impulse driver and 4 plasma cannons. Heavily lacking in the area of long-range weaponry though.
+  limit: 3
+  hyperwarLimit: 6
+  hyperwarTimelock: 1800
+  price: 150000
+  purchasable: false # voucher only - T2
+  category: Medium
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/banshee.yml
+  guidebookPage: Null
+  class:
+  - Pursuit
+  - Brawler
+  - Corvette
+  engine:
+  - Plasma
+# Prototypes/_Mono/Shipyard/Civilian/caracara.yml vessel Caracara
+- type: vessel
+  id: Caracara
+  parent: BaseVessel
+  name: MI-COR Caracara
+  # WOLFGATE(AsteroidMining): fitted with the M40 mining laser in place of the Apollo
+  # description: A Militia Ironworks salvage frigate fitted with an Apollo super‑mining laser. Its forward cockpit offers a clear view of the dig site. Includes an  ultra‑efficient pinch reactor, basic FTL, and a compact galley for long shifts in the belt. When paired with the Apollo, its three 20 mm mounts provide adequate defensive fire.
+  description: A Militia Ironworks salvage frigate fitted with an M40 Prospector mining laser for cracking asteroids. Its forward cockpit offers a clear view of the dig site. Includes an ultra-efficient pinch reactor, basic FTL, and a compact galley for long shifts in the belt. Its three 20 mm mounts provide light defensive fire.
+  price: 89609
+  category: Medium
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/caracara.yml
+  guidebookPage: null
+  class:
+  - Salvage
+  - Frigate
+  engine:
+  - Plasma
+# Prototypes/_Mono/Shipyard/PDV/gadfly.yml vessel Gadfly
+- type: vessel
+  id: Gadfly
+  parent: BaseVesselIFFDisabled
+  name: PDV Gadfly
+  description: A short-range light support craft armed with 2 40x360mm AK570 autocannons and 2 90x630mm TARNYXs.
+  price: 68000
+  category: Small
+  group: BlackMarket
+  access: Pirate
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/gadfly.yml
+  guidebookPage: Null
+  class:
+  - Brawler
+  - Pursuit
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/CSec/hornet.yml vessel Hornet
+- type: vessel
+  id: Hornet
+  parent: BaseVessel
+  name: CASC Hornet
+  description: Short-ranged patrol corvette with limited capabilities. Outfitted with both non-lethal TARNYXs, and lethal missile racks plus plasma cannons.
+  price: 120000
+  category: Medium
+  group: Sr
+  access: Brig
+  mapchecker_group_override: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CSec/hornet.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Escort
+  - Detainment
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/MMC/kite.yml vessel Kite
+- type: vessel
+  id: Kite
+  parent: BaseVessel
+  name: MMC-CSC Kite
+  description: A lightly armored escort craft. Armed with 4 autopulsers and 2 TOVEKs for pursuiting fast-movers.
+  price: 120055
+  category: Small
+  group: Mieyo
+  access: MieyoSecurity
+  shuttlePath: /SharedMaps/_Mono/Shuttles/MMC/kite.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Escort
+  engine:
+  - AME
+# Prototypes/_Mono/Shipyard/PDV/kresta.yml vessel Kresta
+- type: vessel
+  id: Kresta
+  parent: BaseVesselIFFDisabled
+  name: PDV Kresta
+  description: Krestas are thin-hulled but heavily equipped for their size, with 2 FANG 57x460mm autocannons supported by 2 AK570 40x360mm autocannons.
+  price: 72000
+  category: Small
+  group: BlackMarket
+  access: Pirate
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/kresta.yml
+  guidebookPage: Null
+  class:
+  - Brawler
+  - Pursuit
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/PDV/kynda.yml vessel Kynda
+- type: vessel
+  id: Kynda
+  parent: BaseVesselIFFDisabled
+  name: PDV Kynda
+  description: Kyndas are equipped with 2 heavy torpedo racks and 4 AK570 racks, but lack any way to reload torpedos from the inside, requiring a EVA to do so and limiting the possible time-on-target.
+  price: 95000
+  category: Small
+  group: BlackMarket
+  access: Pirate
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/kynda.yml
+  guidebookPage: Null
+  class:
+  - Brawler
+  - AntiShipMissileCarrier
+  - Pursuit
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/PDV/ontos.yml vessel Ontos
+- type: vessel
+  id: Ontos
+  parent: BaseVesselIFFDisabled
+  name: PDV Ontos
+  description: Carries a large howitzer for fire-support and heavy anti-ship duties with 2 scattercannons for escort duty, but struggles against anything moving faster than a snail.
+  price: 49500
+  category: Small
+  group: BlackMarket
+  access: Pirate
+  shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/ontos.yml
+  guidebookPage: Null
+  class:
+  - Escort
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/CivilianExp/pelican.yml vessel Pelican
+- type: vessel
+  id: Pelican
+  parent: BaseVessel
+  name: SKR Pelican
+  description: A long-range expeditionary brick of a ship with a wide variety of capabilities such as salvage, mining, cargo, science, chemistry, and medical duties. Has very poor defensive armaments compared to other ships of the size and cost though.
+  price: 282000 # Giant markup for the capabilities.
+  category: Large
+  group: Expedition
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml
+  guidebookPage: null
+  class:
+  - Science
+  - Salvage
+  - Cargo
+  - Chemistry
+  - Medical
+  - Civilian
+  - Kitchen
+  - Expedition
+  engine:
+  - AME
+# Prototypes/_Mono/Shipyard/CSec/petra.yml vessel Petra
+- type: vessel
+  id: Petra
+  parent: BaseVessel
+  name: CASC Petra
+  description: Petra-class corvettes are bulky area-defense corvettes and carry heavy main battery armaments, but have poor manuvering and 0 missile defense except for a shield. Long-range usage without an escort is not recommended; they are built purely for standing up to larger ships until support can arrive.
+  price: 212000
+  purchasable: false # T1 - voucher only
+  category: Medium
+  group: Sr
+  access: Brig
+  mapchecker_group_override: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CSec/petra.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Corvette
+  - Brawler
+  - Detainment
+  engine:
+  - Uranium
+# Prototypes/_Mono/Shipyard/TSF/qj271.yml vessel QJ271
+- type: vessel
+  id: QJ271
+  parent: BaseVesselIFFDisabled
+  name: TSF-GS QJ-271 Heavy Fighter
+  description: The successor to the mothballed QJ-270. Up armored and sized to serve as an interceptor of sorts, rather than a carrier parasite. Comes with two chainguns, a Prometheus laser cannon and an ammo loader.
+  price: 94000 # Appraised at 75000~
+  category: Small
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/qj271.yml
+  guidebookPage: Null
+  class:
+  - Pursuit
+  engine:
+  - Uranium
+  company:
+  - TSF
+# Prototypes/_Mono/Shipyard/TSF/seax.yml vessel Seax
+- type: vessel
+  id: Seax
+  parent: BaseVesselIFFDisabled
+  name: TSF-ELF Seax
+  description: Fast moving, low profile medical ship. Equipped with twin TOVEKs for deterrence.
+  price: 120000
+  category: Small
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/seax.yml
+  guidebookPage: Null
+  class:
+  - Medical
+  engine:
+  - Bananium
+  company:
+  - TSF
+# Prototypes/_Mono/Shipyard/Civilian/shuilian.yml vessel Shuilian
+- type: vessel
+  id: Shuilian
+  parent: BaseVessel
+  name: MSH Shuilian
+  description: A large botany-focused ship. Comes with 4 separate climate-controlled "biodomes", each with their own separate atmosphere, plus equipment to filter multiple specific gases out into a gaslock for exporting.
+  price: 195000
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/shuilian.yml
+  guidebookPage: null
+  class:
+  - Civilian
+  - Botany
+  - Chemistry
+  engine:
+  - AME
+# Prototypes/_WF/Shipyard/brute.yml vessel WFBrute
+- type: vessel
+  id: WFBrute
+  parent: BaseVessel
+  name: 'DIS Brute'
+  description: 'A modernized refit of the venerable Brute hull, the hallways, cargo bays and bridge have been streamlined significantly. To specialize it against its larger or faster competitors, the cargo bays have been separated and radiation-shielded shutters have been installed for bulk shipment of hazardous materials.  The significant thickness of the outer hull protects fragile or explosive cargo from significant impacts or weapons fire; being a budget civilian design, however, the Brute lacks shields, and the engines are subpar for its weight class. Note that while the radiation shielding will protect the crew from harmful radiation, it will not prevent criticality events.'
+  price: 84782 # appraised at 84001
+  category: Medium # 419 tiles
+  group: Shipyard
+  shuttlePath: /SharedMaps/_WF/Shipyard/Shuttles/brute.yml
+  guidebookPage: null
+  class:
+  - Cargo
+  - Civilian
+  engine:
+  - Uranium
+# Prototypes/_WF/Encounters/vessels.yml vessel WFChengdu
+- type: vessel
+  id: WFChengdu
+  parent: BaseVesselIFFDisabled
+  name: TSFN Chengdu
+  description: The Federation's heaviest hull, with enough main batteries to crack a planet. Not for sale; admins and encounters only.
+  price: 3000000
+  purchasable: false
+  category: Large
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_WF/Encounters/chengdu.yml
+  guidebookPage: null
+  class:
+  - Capital
+  - Brawler
+  engine:
+  - AME
+# Prototypes/_WF/Encounters/vessels.yml vessel WFJupiter
+- type: vessel
+  id: WFJupiter
+  parent: BaseVesselIFFDisabled
+  name: PDV Jupiter
+  description: The Dynasty's crewed Hyperwar carrier-flagship, the largest hull the Vanguard fields. Not for sale; admins and encounters only.
+  price: 3500000
+  purchasable: false
+  category: Large
+  group: BlackMarket
+  shuttlePath: /SharedMaps/_WF/Encounters/jupiter.yml
+  guidebookPage: null
+  class:
+  - Capital
+  - Carrier
+  engine:
+  - AME
+# Prototypes/_WF/Shipyard/reach.yml vessel WFReach
+- type: vessel
+  id: WFReach
+  parent: BaseVessel
+  name: SY Reach
+  description: "A civilian capital ship with a full crew's worth of departments: bridge, medbay and chemistry, research, botany, kitchen and bar, salvage bay, brig and dorms. Twin pinch reactors, a shield generator and sixteen L85 autocannons. Needs a crew to fly."
+  price: 400000
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_WF/Shipyard/Shuttles/reach.yml
+  guidebookPage: null
+  class:
+  - Capital
+  - Civilian
+  - Medical
+  - Chemistry
+  - Science
+  - Botany
+  - Kitchen
+  - Salvage
+  - Expedition
+  engine:
+  - Plasma
+  - APU
+# Prototypes/_Mono/Shipyard/CivilianMil/xinhua.yml vessel Xinhua
+- type: vessel
+  id: Xinhua
+  parent: BaseVessel
+  name: MSH Xinhua
+  description: A light corvette that failed to attract the attention of any defense suppliers. Well-armed, with the hardpoints and gunnery power to supplement it even more, but lacking heavily in free internal space.
+  price: 196000
+  category: Large
+  group: Shipyard
+  access: Mercenary
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/xinhua.yml
+  guidebookPage: Null
+  class:
+  - Corvette
+  - Brawler
+  - Patrol
+  - Mercenary
+  engine:
+  - AME
+# Prototypes/_Mono/Shipyard/TSF/xophos.yml vessel Xiphos
+- type: vessel
+  id: Xiphos
+  parent: BaseVesselIFFDisabled
+  name: TSF-ELF Xiphos
+  description: A rapid-response patrol craft with EMP capabilities. Equipped with a holding cell to transport prisoners.
+  price: 120000
+  category: Small
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/xiphos.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  engine:
+  - Plasma
+  company:
+  - TSF
+# Prototypes/_Mono/Shipyard/MMC/yukikaze.yml vessel Yukikaze
+- type: vessel
+  id: Yukikaze
+  parent: BaseVessel
+  name: MMC-CSC Yukikaze
+  description: A craft with slightly-more armor than the Kite, with a layer of plasteel and plastitanium, plus a shield! Only comes with 2 AK-820s + 2 14x97mm PD guns and very cramped interior however. These are reportedly very capable and distinguished vessels for their cost, and shouldn't have their potential underestimated.
+  price: 123288
+  purchasable: false # Voucher only
+  category: Medium
+  group: Mieyo
+  access: MieyoSecurity
+  shuttlePath: /SharedMaps/_Mono/Shuttles/MMC/yukikaze.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Brawler
+  engine:
+  - AME
+# Prototypes/_Mono/Shipyard/Civilian/zhuangzi.yml vessel Zhuangzi
+- type: vessel
+  id: Zhuangzi
+  parent: BaseVessel
+  name: MSH Zhuangzi
+  description: A cheap long-range medium-sized freighter with a large singular cargo bay. Very modular, owing to a NFR able to supply power for any modifications and a large amount of empty hardpoints (for a cargo ship).
+  price: 92450
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zhuangzi.yml
+  guidebookPage: ShipyardNFROperation
+  class:
+  - Cargo
+  engine:
+  - NFR
+- type: gameMap
+  id: Leviathan
+  mapName: 'VG Leviathan'
+  mapPath: /SharedMaps/_Mono/Shuttles/VG/leviathan.yml
+  minPlayers: 0
+  stations:
+    Leviathan:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Leviathan VG{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            VGInfanteer: [ 0, 0 ]
+            VGLieutenant: [ 0, 0 ]
+            VGCommander: [ 0, 0 ]
+- type: vessel
+  id: Leviathan
+  parent: BaseVessel
+  name: VG Leviathan
+  description: The Viper group's capital-sized brawler with thick armor. Made by the GS from an old cargo freighter.
+  limit: 1
+  price: 540000
+  purchasable: false # Voucher only
+  category: Large
+  group: Viper
+  access: Viper
+  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/leviathan.yml
+  guidebookPage: ShipyardNFROperation
+  class:
+  - Frigate
+  engine:
+  - NFR
+- type: gameMap
+  id: Keelback
+  mapName: 'VG Keelback'
+  mapPath: /SharedMaps/_Mono/Shuttles/VG/keelback.yml
+  minPlayers: 0
+  stations:
+    Keelback:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Keelback VG{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            VGInfanteer: [ 0, 0 ]
+            VGLieutenant: [ 0, 0 ]
+            VGCommander: [ 0, 0 ]
+- type: vessel
+  id: Keelback
+  parent: BaseVessel
+  name: VG Keelback
+  description: A medium sized corvette designed for privateering. Equipped with 3 "Paladin" missile launchers and 2 TOVEK's.
+  limit: 1
+  price: 270000
+  purchasable: false # Voucher only
+  category: Medium
+  group: Viper
+  access: Viper
+  shuttlePath: /SharedMaps/_Mono/Shuttles/VG/keelback.yml
+  guidebookPage: Null
+  class:
+  - Corvette
+  - Patrol
+  - Pursuit
+  engine:
+  - AME
+- type: gameMap
+  id: Senkusha
+  mapName: 'MMC-CSC Senku-sha'
+  mapPath: /SharedMaps/_Mono/Shuttles/MMC/senkusha.yml
+  minPlayers: 0
+  stations:
+    Senkusha:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Senku-sha MCSC{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            MMCEmployee: [ 0, 0 ]
+- type: vessel
+  id: Senkusha
+  parent: BaseVessel
+  name: MMC-CSC Senku-sha
+  description: Heavier than a Yukikaze, but still barely a corvette. Senku-sha corvettes are specialized in volume of fire, with 4x L85 autocannons and 4x T54c autopulsers, but only carry slow-moving plasma cannons for primary anti-ship purposes.
+  price: 153000
+  purchasable: false # Voucher only
+  category: Medium
+  group: Mieyo
+  access: MieyoSecurity
+  shuttlePath: /SharedMaps/_Mono/Shuttles/MMC/senkusha.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Escort
+  - Corvette
+  engine:
+  - AME
+- type: gameMap
+  id: Luda
+  mapName: 'TSFN Luda'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/luda.yml
+  minPlayers: 0
+  stations:
+    Luda:
+      stationProto: StandardFrontierSecurityVessel
+      gridComponents:
+      - type: VesselInfo
+        description: "Revelations, 0-1: “Look to the sky!” the unknowing ones chanted, looking at the skies.
+                      A brilliant streak of white light and plasma lit up the night and dark sky like a false star." # This is what we have a lore advisor for.
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Luda TSFN{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            TsfRanger: [ 0, 0 ] # Forge-Change: was Deputy
+            TsfBorg: [ 0, 0 ]
+- type: vessel
+  id: Luda
+  parent: BaseVesselIFFDisabled
+  name: TSFN Luda
+  description: Type-96 Luda-class destroyers are heavy backline strategic vessels. They carry multiple SS-N-40 launchers capable of firing long-range nuclear-capable cruise missiles, but they lack in any other anti-ship armaments compared to other capitals. If the war ever goes all-out, these are the ships that will end it in a week.
+  limit: 1
+  hyperwarLimit: 2
+  hyperwarTimelock: 3600
+  price: 750000
+  category: Large
+  purchasable: false # voucher only - T4
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/luda.yml
+  guidebookPage: Null
+  class:
+  - AntiShipMissileCarrier
+  - Destroyer
+  engine:
+  - AME

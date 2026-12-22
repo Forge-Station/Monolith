@@ -20,7 +20,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
-    fireRate: 0.8
+    fireRate: 0.548 # Forge-Change: ship rebalance B
     recoil: 5
     minAngle: 0
     maxAngle: 0

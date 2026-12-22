@@ -1,0 +1,42 @@
+# Sector auction terminal. Every terminal shows the same lots; a terminal lists objects from the cargo pallets
+# near it on its own grid and puts bought or returned lots onto a free pallet near it.
+- type: entity
+  parent: BaseComputer
+  id: ComputerForgeAuction
+  name: auction terminal
+  description: Puts goods from nearby cargo pallets up for sale to the whole sector at your own price, and buys what others have listed.
+  components:
+  - type: Sprite
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: request
+    - map: ["computerLayerKeys"]
+      state: tech_key
+  - type: AuctionConsole
+    palletDistance: 8
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.AuctionConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.AuctionConsoleUiKey.Key:
+        type: AuctionConsoleBoundUserInterface
+  - type: Computer
+    board: ForgeAuctionComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#e8c547"
+
+# Mapped on stations and outposts: cannot be taken apart or destroyed.
+- type: entity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerForgeAuction]
+  id: ComputerForgeAuctionStation
+  suffix: Station, Indestructible
+  components:
+  - type: Computer
+    board: Null

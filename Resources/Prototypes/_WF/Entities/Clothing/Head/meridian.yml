@@ -1,0 +1,15 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: WFMeridianClothingHeadCostumeTvHead
+  components:
+  - type: Sprite
+    sprite: _WF/MeridianClothing/Head/costume_tv_head.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/MeridianClothing/Head/costume_tv_head.rsi
+  - type: HideLayerClothing
+    layers:
+      Hair: Head
+      FacialHair: Head
+      Snout: Head
+  - type: IdentityBlocker

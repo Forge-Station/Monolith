@@ -1,0 +1,37 @@
+# ---- Spawner tables, one per hall -------------------------------------------------------------------------------
+
+- type: entityTable
+  id: WFCavernFaunaAerumnaGrove
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCavernDeepBat
+      weight: 4
+    - id: WFMobShadowCat
+      weight: 3
+    - id: WFMobGlowSlug
+      weight: 2
+    - id: WFMobCavernUmbralSpider
+      weight: 1
+- type: entityTable
+  id: WFCavernFaunaAerumnaGeode
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCavernGeodeCrab
+      weight: 5
+    - id: MobLuminousObject
+      weight: 1
+    - id: MobArgocyteSlurva
+      weight: 2
+# The nest's own: nothing but xenos.
+- type: entityTable
+  id: WFCavernFaunaAerumnaNest
+  table: !type:GroupSelector
+    children:
+    - id: MobXenoRunner
+      weight: 5
+    - id: MobXenoDrone
+      weight: 4
+    - id: MobXenoSpitter
+      weight: 2
+    - id: MobXenoPraetorian
+      weight: 0.5

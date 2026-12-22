@@ -6,6 +6,13 @@
   description: A standard issue Ullman medical hardsuit.
   suffix: UI
   components:
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFWoundWard
+    examine: wf-armor-spec-insulation-examine
+    blocks:
+    - WFWolfmedInternalBurnWound
+    - WFWolfmedShortCircuitWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/ui_med_hardsuit.rsi
   - type: Clothing
@@ -58,6 +65,15 @@
   name: ullman light juggernaut hardsuit
   description: Dark combat hardsuit U.I with reinforced armor plates. It seems this is a simple MK1 hardsuit with a heavy armor suit on top of it.
   components:
+  - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-insulation-crush-examine
+    blocks:
+    - WFWolfmedInternalBurnWound
+    - WFWolfmedShortCircuitWound
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/ui_light_juggernaut_outer.rsi
   - type: Clothing

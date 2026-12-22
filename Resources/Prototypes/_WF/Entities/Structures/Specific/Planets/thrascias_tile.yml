@@ -1,0 +1,10 @@
+# A lake of real water that freezes by the air, like every world's. Thrascias air is far below freezing, so it reads
+# as ice; its iceFriction and iceAcceleration are the old lake tile's.
+- type: entity
+  id: WFThrasciasLakeWater
+  parent: MonoFloorWaterEntity
+  name: lake water
+  components:
+  - type: WFFreezableWater
+    iceFriction: 0.05
+    iceAcceleration: 0.1

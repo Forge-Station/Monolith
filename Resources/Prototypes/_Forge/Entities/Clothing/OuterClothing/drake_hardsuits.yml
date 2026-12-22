@@ -35,6 +35,11 @@
   id: ClothingOuterHardsuitDrakeMk4
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk4.rsi
   - type: Clothing
@@ -79,6 +84,12 @@
   id: ClothingOuterHardsuitDrakeMk8
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
+  - type: WFWildlifePadding
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk8.rsi
   - type: Clothing
@@ -134,6 +145,12 @@
   id: ClothingOuterHardsuitDrakeMk16
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
+  - type: WFHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk16.rsi
   - type: Clothing
@@ -143,10 +160,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.45
-        Slash: 0.45
+        Blunt: 0.475
+        Slash: 0.475
         Piercing: 0.7
-        Heat: 0.45
+        Heat: 0.475
         Radiation: 1
         Caustic: 0.7
   - type: ClothingSpeedModifier

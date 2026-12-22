@@ -35,5 +35,5 @@
         - type: StationJobs
           availableJobs:
            Contractor: [ 0, 0 ] # Forge-change: Ussp Rolesto Contractor
-           Pilot: [ 0, 0 ] # Forge-change: Ussp Roles to Pilot
-           Mercenary: [ 0, 0 ] # Forge-change: Ussp Roles to Mercenary
+           # Pilot: [ 0, 0 ] # Forge-change: Ussp Roles to Pilot # Forge-Change: job disabled
+           # Mercenary: [ 0, 0 ] # Forge-change: Ussp Roles to Mercenary # Forge-Change: job disabled

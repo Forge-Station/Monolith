@@ -11,12 +11,24 @@
   recipeUnlocks:
   - Magazine762x51mmPlasteelAP
   - AmmoBox762x51mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox762x51mmAP
+  # Forge-Change-End
   - Magazine762x54mmRPlasteelAP
   - AmmoBox762x54mmRPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox762x54mmRAP
+  # Forge-Change-End
   - Magazine556x45mmPlasteelAP
   - AmmoBox556x45mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox556x45mmAP
+  # Forge-Change-End
   - Magazine762x39mmPlasteelAP
   - AmmoBox762x39mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox762x39mmAP
+  # Forge-Change-End
   - AmmoBox357_magnumPlasteelAP
   - SpeedLoader357_magnumPlasteelAP
   - Magazine68x52mmPlasteelAP
@@ -24,15 +36,27 @@
   - Magazine46x30mmPistolPlasteelAP
   - Magazine46x30mmSubMachineGunPlasteelAP
   - AmmoBox46x30mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox46x30mmAP
+  # Forge-Change-End
   - Magazine57x28mmPistolPlasteelAP
   - Magazine57x28mmSubMachineGunPlasteelAP
   - AmmoBox57x28mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox57x28mmAP
+  # Forge-Change-End
   - Magazine9x19mmPistolPlasteelAP
   - Magazine9x19mmSubMachineGunPlasteelAP
   - AmmoBox9x19mmPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox9x19mmAP
+  # Forge-Change-End
   - Magazine45_ACPPistolPlasteelAP
   - Magazine45_ACPSubMachineGunPlasteelAP
   - AmmoBox45_ACPPlasteelAP
+  # Forge-Change-Start: armour rework - steel-core AP rounds for every caliber
+  - AmmoBox45_ACPAP
+  # Forge-Change-End
   - AmmoBox23x75mmSlugAP
   - Magazine12_gaugeSlugAP
   - AmmoBox12_gaugeSlugAP

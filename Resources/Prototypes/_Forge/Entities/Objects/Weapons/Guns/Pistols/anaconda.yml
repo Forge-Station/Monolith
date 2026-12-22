@@ -31,7 +31,7 @@
     soundGunshot:
       path: /Audio/Weapons/Guns/Gunshots/hpistol.ogg
   - type: BasicEntityAmmoProvider
-    proto: ForgeCartridgePistol45Overpressure
+    proto: Cartridge45_ACPHP
     capacity: 7
     count: 7
   - type: RechargeBasicEntityAmmo

@@ -11,7 +11,7 @@
         # Shock: 10 # Forge-change
         Radiation: 20 # Forge-change 65->20
         Structural: 400 # Forge-change 700->400
-    ignoreResistances: true # Forge-change
+    armorPenetration: 1.0 # Forge-Change: plate model, wears plates x2 instead of ignoring armour
   - type: HitscanBasicRaycast
     maxDistance: 120.0
   - type: HitscanBasicVisuals
@@ -88,7 +88,7 @@
       types:
         Piercing: 65 # Forge-change 120->65
         Structural: 400 # Forge-change 500->400
-    ignoreResistances: true # Forge-change
+    armorPenetration: 1.0 # Forge-Change: plate model, wears plates x2 instead of ignoring armour
   - type: HitscanBasicRaycast
     maxDistance: 100 # Forge-change 200->100
     collisionMask:

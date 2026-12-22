@@ -189,7 +189,11 @@
     damage:
       types:
         Piercing: 11 # 20% decrease
-    ignoreResistances: true
+    # Forge-Change-Start: plate model - armour-piercing drives a share through the plate instead of ignoring armour
+    armorPenetration: 0.3
+  - type: ForgePlateBypass
+    fraction: 0.25
+    # Forge-Change-End
   - type: Tracer # Mono
     color: "#71C978FF"
     length: 3
@@ -208,6 +212,10 @@
     damage:
       types:
         Radiation: 11
+  # Forge-Change-Start: plate model - uranium rounds leave radiation in the plate they hit
+  - type: ForgePlateContaminating
+    amount: 1
+  # Forge-Change-End
   - type: Tracer # Mono
     color: "#71C978FF"
     length: 3
@@ -1240,6 +1248,10 @@
       path: /Audio/Weapons/Guns/Hits/snap.ogg
   - type: StaminaDamageOnCollide
     damage: 22 # 5 hits to stun sounds reasonable
+  # Forge-Change-Start: plate model - a plate passes a rubber round's blow on to stamina twice as hard
+  - type: ForgePlateStamina
+    multiplier: 2
+  # Forge-Change-End
 
 - type: entity
   id: BaseBulletEmp

@@ -1,0 +1,24 @@
+# Forge-Change: Russian translation of the Wolfgate story and campaign strings.
+ent-WFRemadeTwitcher = дёргун
+    .desc = Дёргается из стороны в сторону, и пули будто проходят мимо. Когда он бросается, движения не уследить.
+wf-remade-elite-swing-hit = {CAPITALIZE($mob)} наносит удар! Жертва: {$target}.
+wf-remade-elite-ram-hit = {CAPITALIZE($mob)} сносит всё на пути! Жертва: {$target}.
+wf-remade-elite-blink = {CAPITALIZE($mob)} резко отдёргивается.
+wf-remade-elite-taunt = {CAPITALIZE($mob)} ревёт, и остальные вокруг крепчают!
+wf-remade-elite-taunt-hear = {CAPITALIZE($mob)} ревёт прямо на вас.
+wf-remade-elite-tongue-hit = {CAPITALIZE($mob)} обвивает языком и тащит к себе! Жертва: {$target}.
+wf-remade-elite-impale = {CAPITALIZE($mob)} пронзает насквозь! Жертва: {$target}.
+wf-remade-elite-pounce-land = {CAPITALIZE($mob)} с грохотом приземляется!
+wf-remade-elite-pounce-hit = {CAPITALIZE($mob)} обрушивается сверху! Жертва: {$target}.
+wf-remade-elite-latch = {CAPITALIZE($mob)} вцепляется мёртвой хваткой! Жертва: {$target}.
+wf-remade-elite-twitch = {CAPITALIZE($mob)} дёргается и уходит из-под удара!
+wf-remade-elite-lies-still = {CAPITALIZE($mob)} падает и затихает.
+wf-remade-elite-down-for-good = {CAPITALIZE($mob)} лежит неподвижно и больше не шевелится.
+wf-remade-elite-collapses = {CAPITALIZE($mob)} складывается внутрь себя.
+wf-remade-elite-rises = {CAPITALIZE($mob)} снова поднимается!
+wf-remade-mender-reaches = Из тела выползают тонкие щупальца и шарят по палубе в поисках конечностей ({$mob}).
+wf-remade-mender-reattaches = Щупальце втаскивает конечность обратно ({$mob}). Она прирастает с влажным хрустом.
+wf-remade-mender-gives-up = Щупальца шарят впустую и обмякают ({$mob}).
+wf-remade-elite-regrows = {CAPITALIZE($mob)} отращивает конечность!
+wf-remade-elite-divides = {CAPITALIZE($mob)} распадается на части!
+wf-remade-elite-undying-arrives = В сознание вползает ледяной холод. На борт проникло нечто, что не может умереть.

@@ -1,0 +1,16 @@
+ui-options-wf-interface = Interface
+ui-options-wf-window-popout = Show the pop-out button on windows
+ui-options-wf-effects = Effects
+ui-options-wf-heat-haze = Heat haze over hot air
+ui-options-wf-heat-haze-strength = Heat haze strength
+ui-options-wf-shockwave = Explosion shockwave distortion
+ui-options-wf-shockwave-strength = Shockwave strength
+ui-options-wf-medical = Medical
+ui-options-wf-crit-heartbeat = Heartbeat sound while critical
+ui-options-wf-dying-effects = Dying screen effects
+ui-options-wf-synthetic-hud = Diagnostics readout for synthetic bodies
+ui-options-wf-synthetic-hud-scale = Diagnostics readout text size
+ui-options-wf-audio = Audio
+ui-options-wf-internet-sound-volume = Admin radio volume
+ui-options-wf-jukebox-volume = Jukebox volume
+ui-options-wf-soundtrack-mute = Silence background music near a jukebox or instrument

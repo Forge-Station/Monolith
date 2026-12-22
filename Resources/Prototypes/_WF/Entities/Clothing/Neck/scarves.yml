@@ -1,0 +1,149 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfAlpha
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/alpha.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/alpha.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfBlack
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/black.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfBravo
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/bravo.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/bravo.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfCharlie
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/charlie.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/charlie.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfDelta
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/delta.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/delta.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfEcho
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/echo.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/echo.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfGray
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/gray.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/gray.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfGreen
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/green.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/green.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckScarfTan
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/tan.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/scarf/tan.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfBlack
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/black.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfDesert
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/desert.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfGreen
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/green.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/green.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfGrey
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/grey.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/grey.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfSnow
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/snow.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCNeckTornScarfUrban
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Mask/torn_scarf/urban.rsi

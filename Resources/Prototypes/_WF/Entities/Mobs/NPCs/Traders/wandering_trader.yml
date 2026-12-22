@@ -1,0 +1,247 @@
+- type: entity
+  id: WFTraderWanderer
+  parent: WFBaseTrader
+  name: wandering trader
+  description: Sells tools, air and spare gear out of the hold, cheap, until it runs out.
+  suffix: Trader, Wandering
+  components:
+  - type: RandomHumanoidAppearance
+  - type: Loadout
+    prototypes: [ WFTraderWandererGear ]
+  # No weapon and no fighting: the brain only stands about, and runs when TraderFleeSystem names somewhere to run to.
+  - type: HTN
+    rootTask:
+      task: WFTraderCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: Trader
+    dialogue: WFTraderWandererDialogue
+    killable: true
+  - type: WFCowardice
+  - type: TraderShop
+    vendors:
+    - WFTraderStockGeneral
+    priceMultiplier: 0.6
+    randomStock: 14
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+- type: entity
+  id: WFTraderStockGeneral
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderGeneralInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+- type: entity
+  id: WFTraderStockSurplus
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderSurplusInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+# Half the station's markup: the antiques are priced to sell, and still above what a pallet pays for them.
+- type: entity
+  id: WFTraderStockCurios
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderCuriosInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 5
+- type: entity
+  id: WFTraderStockMedic
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderMedicInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 3
+- type: entity
+  id: WFTraderStockMedicEquipment
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderMedicEquipmentInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+- type: entity
+  id: WFTraderStockShipwright
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderShipwrightInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 15
+- type: entity
+  id: WFTraderStockFence
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderFenceInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+- type: entity
+  id: WFTraderSurplus
+  parent: WFTraderWanderer
+  name: surplus dealer
+  description: Sells what armies no longer want, to anyone who does.
+  suffix: Trader, Military Surplus
+  components:
+  - type: Trader
+    dialogue: WFTraderSurplusDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockSurplus
+    priceMultiplier: 0.85
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+- type: entity
+  id: WFTraderCurios
+  parent: WFTraderWanderer
+  name: curio dealer
+  description: Antiques, heirlooms and oddities, each with a story attached.
+  suffix: Trader, Curios
+  components:
+  - type: Trader
+    dialogue: WFTraderCuriosDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockCurios
+    priceMultiplier: 1
+    randomStock: 16
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3
+- type: entity
+  id: WFTraderMedic
+  parent: WFTraderWanderer
+  name: medical supplier
+  description: Clinic overstock, sold out of a hold.
+  suffix: Trader, Medical
+  components:
+  - type: Trader
+    dialogue: WFTraderMedicDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockMedic
+    - WFTraderStockMedicEquipment
+    priceMultiplier: 0.9
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+- type: entity
+  id: WFTraderShipwright
+  parent: WFTraderWanderer
+  name: shipwright
+  description: Thrusters, drives and hull fittings, hauled out to wherever the ships are.
+  suffix: Trader, Shipwright
+  components:
+  - type: Trader
+    dialogue: WFTraderShipwrightDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockShipwright
+    priceMultiplier: 0.8
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 4
+- type: entity
+  id: WFTraderFence
+  parent: WFTraderWanderer
+  name: pirate fence
+  description: Moves goods nobody asks about, at prices nobody argues with.
+  suffix: Trader, Fence
+  components:
+  - type: Trader
+    dialogue: WFTraderFenceDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockFence
+    priceMultiplier: 0.55
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+- type: entity
+  id: WFTraderStockArmourer
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderArmourerInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 1.5
+- type: entity
+  id: WFTraderStockSystemsBroker
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderSystemsBrokerInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 1.5
+- type: entity
+  id: WFTraderArmourer
+  parent: WFTraderWanderer
+  name: armourer
+  description: Ship guns that never reach a shipyard catalogue, the hardpoints to mount them on and the rounds to feed them.
+  suffix: Trader, Armourer
+  components:
+  - type: Trader
+    dialogue: WFTraderArmourerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockArmourer
+    priceMultiplier: 1.0
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 3
+- type: entity
+  id: WFTraderSystemsBroker
+  parent: WFTraderWanderer
+  name: systems broker
+  description: Shield generators, drives and fittings from yards that don't sell to the public.
+  suffix: Trader, Systems broker
+  components:
+  - type: Trader
+    dialogue: WFTraderSystemsBrokerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WFTraderStockSystemsBroker
+    priceMultiplier: 1.0
+    randomStock: 10
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3

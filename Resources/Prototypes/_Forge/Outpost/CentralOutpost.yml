@@ -1,7 +1,7 @@
 - type: gameMap
   id: Icarus
   mapName: 'Система "Икар"'
-  mapPath: /Maps/_Forge/Outpost/CentralStation.yml # Forge
+  mapPath: /Maps/_Forge/Outpost/CentralOutpost.yml # Forge
   minPlayers: 0
   maxPlayers: 100
   randomRotation: false

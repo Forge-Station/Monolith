@@ -322,3 +322,7 @@ CLAUDE.md
 graphify-out/*
 !graphify-out/README.md
 .agents
+
+# Forge-Change-Start: private content cloned next to the public repo, never commit it here
+/MonolithSecrets/
+# Forge-Change-End

@@ -203,6 +203,10 @@ public sealed partial class WolfmedDyingEffectsSystem : EntitySystem
                 return MathF.Max(consciousness.Depth,
                     CritLevel + (1f - CritLevel) * (1f - Math.Clamp(consciousness.Oxygenation, 0f, 1f)));
 
+            // Forge-Change: standing characters use the pain vignette, not the dying effect.
+            if (consciousness.State == WolfmedConsciousness.Up)
+                return 0f;
+
             return consciousness.Depth;
         }
 

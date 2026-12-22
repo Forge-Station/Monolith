@@ -536,9 +536,9 @@
     tags:
     - Wall
   - type: Sprite
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi # Forge-Change
   - type: IconSmooth
     key: walls-exo
     states:

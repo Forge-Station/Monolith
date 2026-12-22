@@ -1,7 +1,7 @@
 - type: gameMap
   id: Icarus
   mapName: 'Система "Икар"'
-  mapPath: /Maps/_Forge/Outpost/CentralOutpost.yml # Forge
+  mapPath: /Maps/_Forge/Outpost/CentralStation.yml # Forge
   minPlayers: 0
   maxPlayers: 100
   randomRotation: false
@@ -37,11 +37,6 @@
             CCServiceWorker: [ 4, 4 ]
           # NFJanitor: [ 2, 2 ]
           # MailCarrier: [ 2, 2 ]
-            MdMedic: [ -1, -1 ]
-            NtMedic: [ -1, -1 ]
-            NtMedicPilot: [ 2, 2 ]
-            NtMedicGunner: [ 2, 2 ]
-            DirectorOfCare: [ 1, 1 ]
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity

@@ -45,6 +45,7 @@
   result: LargePowerCellEmpire
   categories:
   - Ammo
+  - MiscAmmo
   completetime: 10
   materials:
     Steel: 5000
@@ -58,6 +59,7 @@
   result: LargePowerCellEmpireHevion
   categories:
   - Ammo
+  - MiscAmmo
   completetime: 10
   materials:
     Steel: 5000
@@ -71,6 +73,7 @@
   result: LargePowerCellEmpireHecs
   categories:
   - Ammo
+  - MiscAmmo
   completetime: 10
   materials:
     Steel: 5000

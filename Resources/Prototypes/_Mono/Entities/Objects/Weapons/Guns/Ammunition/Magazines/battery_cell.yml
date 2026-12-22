@@ -121,8 +121,8 @@
   - type: Item
     size: Normal
   - type: Battery
-    maxCharge: 10000
-    startingCharge: 10000
+    maxCharge: 5000
+    startingCharge: 5000
   - type: EmpResistance
     coefficient: 0.002
   - type: HitscanBatteryAmmoProvider
@@ -150,8 +150,8 @@
   - type: Item
     size: Normal
   - type: Battery
-    maxCharge: 10000
-    startingCharge: 10000
+    maxCharge: 5000
+    startingCharge: 5000
   - type: EmpResistance
     coefficient: 0.002
   - type: HitscanBatteryAmmoProvider
@@ -179,8 +179,8 @@
   - type: Item
     size: Normal
   - type: Battery
-    maxCharge: 10000
-    startingCharge: 10000
+    maxCharge: 5000
+    startingCharge: 5000
   - type: EmpResistance
     coefficient: 0.002
   - type: HitscanBatteryAmmoProvider

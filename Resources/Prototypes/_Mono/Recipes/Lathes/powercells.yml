@@ -39,3 +39,43 @@
     Glass: 500
     Plastic: 500
     Gold: 500
+# Forge-change start
+- type: latheRecipe
+  id: LargePowerCellEmpire
+  result: LargePowerCellEmpire
+  categories:
+  - Ammo
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plasteel: 2000
+    Glass: 500
+    Plastic: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: LargePowerCellEmpireHevion
+  result: LargePowerCellEmpireHevion
+  categories:
+  - Ammo
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plasteel: 2000
+    Glass: 500
+    Plastic: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: LargePowerCellEmpireHecs
+  result: LargePowerCellEmpireHecs
+  categories:
+  - Ammo
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plasteel: 2000
+    Glass: 500
+    Plastic: 500
+    Gold: 500
+# Forge change end

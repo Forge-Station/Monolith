@@ -103,11 +103,18 @@
   - type: Armor
     coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
     modifiers:
-      coefficients:
-        Blunt: 0.9
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.9
+      # Forge-change-start
+      flatReductions:
+        Blunt: 7.5
+        Slash: 7.5
+        Piercing: 7.5
+        Heat: 7.5
+      #coefficients:
+      #  Blunt: 0.9
+      #  Slash: 0.9
+      #  Piercing: 0.9
+      #  Heat: 0.9
+      # Forge-change-end
   - type: HideLayerClothing
     slots:
     - Hair

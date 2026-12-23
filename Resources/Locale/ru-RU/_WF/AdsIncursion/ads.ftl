@@ -38,38 +38,38 @@ wf-ads-tier-2 = Активна
 wf-ads-tier-3 = Тревога
 wf-ads-tier-4 = Укрепилась
 wf-ads-tier-5 = Захватила сектор
-wf-ads-tier-rising = Угроза Автоматической системы обороны растёт: {$tier}. Узлов: {$nodes}, занятых квадратов: {$cells}. Награда за узел, талеров: {$bounty}.
-wf-ads-tier-falling = Угроза Автоматической системы обороны спадает: {$tier}. Узлов: {$nodes}, занятых квадратов: {$cells}. Награда за узел, талеров: {$bounty}.
-wf-ads-node-founded = Узел Автоматической системы обороны запущен: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, талеров: {$bounty}.
-wf-ads-node-regrouped = Автоматическая система обороны снова пробудилась: новый узел в квадрате {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, талеров: {$bounty}.
+wf-ads-tier-rising = Угроза Автоматической системы обороны растёт: {$tier}. Узлов: {$nodes}, занятых квадратов: {$cells}. Награда за узел, кредитов: {$bounty}.
+wf-ads-tier-falling = Угроза Автоматической системы обороны спадает: {$tier}. Узлов: {$nodes}, занятых квадратов: {$cells}. Награда за узел, кредитов: {$bounty}.
+wf-ads-node-founded = Узел Автоматической системы обороны запущен: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, кредитов: {$bounty}.
+wf-ads-node-regrouped = Автоматическая система обороны снова пробудилась: новый узел в квадрате {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, кредитов: {$bounty}.
 wf-ads-node-broken = Узел ADS уничтожен: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Освобождено квадратов: {$cells}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-dormant = Автоматическая система обороны впала в спячку. Её узлов больше нет, сектор чист.
 wf-ads-dreadnought-activated = ОБНОВЛЕНИЕ ДИРЕКТИВЫ. Боевая единица класса «дредноут» активирована в квадрате {$callsign}. Вражеские крепости будут нейтрализованы.
 wf-ads-dreadnought-destroyed = Дредноут ADS уничтожен в квадрате {$callsign}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     } Автоматическая система обороны уснула навсегда.
 wf-ads-deployment-launched = Развёртывание ADS идёт в квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Остановите его, пока узел не запущен.
-wf-ads-deployment-arrived = Развёртывание ADS прибыло в квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Узел запущен. Награда, талеров: {$bounty}.
+wf-ads-deployment-arrived = Развёртывание ADS прибыло в квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Узел запущен. Награда, кредитов: {$bounty}.
 wf-ads-deployment-stopped = Развёртывание ADS, шедшее в квадрат {$callsign}, остановлено. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-sentinel-joined = Страж ADS прибыл к узлу в квадрате {$callsign}. Стражей на охране: {$count}.
 wf-ads-sentinel-lost = Страж ADS уничтожен в квадрате {$callsign}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-sweep-destroyed = Отряд зачистки ADS уничтожен в квадрате {$callsign}. Квадрат чист. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-sweep-destroyed-held = Отряд зачистки ADS уничтожен в квадрате {$callsign}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-interdict-warning = ДИРЕКТИВА РАЗОРУЖЕНИЯ. Перехватчик ADS приближается для опроса. Цель: {$ship}, пеленг {$bearing}, {$range} км.
 wf-ads-challenge-launched = Перехватчик ADS идёт в квадрат {$callsign}, чтобы оспорить территорию. Нынешний владелец: {$holder}. {$range} км, пеленг {$bearing}. Ориентир: {$station}.
@@ -78,16 +78,16 @@ wf-ads-challenge-lost = Перехватчик ADS уходит из квадр�
 wf-ads-challenge-withdrawn = Перехватчик ADS, шедший в квадрат {$callsign}, повернул назад.
 wf-ads-challenge-destroyed = Перехватчик ADS уничтожен в квадрате {$callsign}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-picket-destroyed = Заслон ADS, удерживавший квадрат {$callsign}, уничтожен. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-clearing = Пространство ADS очищается. Квадраты: {$cells}. Активность дронов возобновится через {$minutes} мин. Покиньте район.
 wf-ads-retaken = Квадрат {$callsign} отбит у Автоматической системы обороны. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено талеров: {$bounty}.
+       *[other] Выплачено кредитов: {$bounty}.
     }
 wf-ads-retake-name = возвращение квадрата {$callsign}
 wf-ads-legend = {$faction}: {$tier}, узлов: {$nodes}, квадратов: {$cells}, награда {$bounty}

@@ -18,7 +18,7 @@
 #    maxDuration: 1800 # 30 minutes
 #  - type: BluespaceErrorRule
 #    groups:
-#      grid: !type:GridSpawnGroup
+#      grid: !type:BluespaceGridSpawnGroup
 #        nameDataset: NamesScrap
 #        nameDatasetType: Nanotrasen # they're shuttles
 #        minCount: 2
@@ -74,7 +74,7 @@
       Sheriff: 1
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
         minimumDistance: 2500
@@ -116,7 +116,7 @@
     reoccurrenceDelay: 240 # once per 4 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-BrokenMcDelivery
         minCount: 2
@@ -154,7 +154,7 @@
       Sheriff: 1
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
         minimumDistance: 1500
@@ -196,7 +196,7 @@
     reoccurrenceDelay: 340
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 2500
@@ -238,7 +238,7 @@
     reoccurrenceDelay: 360 # 6 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
         minimumDistance: 1500
@@ -281,7 +281,7 @@
     reoccurrenceDelay: 360 # 6 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
         minimumDistance: 1500
@@ -324,7 +324,7 @@
     reoccurrenceDelay: 360 # 6 hours
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 1500

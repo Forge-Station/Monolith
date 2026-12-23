@@ -1,0 +1,415 @@
+# Weapons for autonomous drones. They recharge from ship power, need no ammo or crew,
+# and only fire on the grid they were mapped on (ShipWeaponHomeGrid).
+
+- type: entity
+  id: WeaponTurretDroneBase
+  parent: BallisticArtilleryMapped
+  abstract: true
+  components:
+  - type: Appearance
+  - type: FireControlRotate
+  - type: AmmoCounter
+  - type: ExaminableBattery
+  - type: WirelessNetwork
+    range: 500
+  - type: ExtensionCableReceiver
+  - type: Actions
+
+- type: entity
+  id: WeaponTurretDroneStatic
+  name: '"Static" ion emitter'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier1HP
+  description: Compact ion emitter of unknown origin. Its weak pulses briefly knock out whatever electronics they land on, but leave the hull intact.
+  suffix: Drone T1, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 10000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_static.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.15
+    recoil: 5
+    projectileSpeed: 240
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 600000
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1000
+    powerUsePassive: 1000
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 10000
+    startingCharge: 10000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneStaticProjectile
+    fireCost: 4000
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 1.5
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Light
+
+- type: entity
+  id: WeaponTurretDroneBlackout
+  name: '"Blackout" ion cannon'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier3HP
+  description: Heavy ion cannon of unknown origin. Charges slowly, then blacks out an entire ship section with a single electromagnetic pulse.
+  suffix: Drone T3, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 30000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_blackout.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.08
+    recoil: 25
+    projectileSpeed: 220
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 4000000
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/railgun.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1500
+    powerUsePassive: 1500
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 20000
+    startingCharge: 20000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1500
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneBlackoutProjectile
+    fireCost: 12000
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 3
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretDroneSliver
+  name: '"Sliver" micromissile rack'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier1HP
+  description: Self-replenishing micromissile rack found only on autonomous drones. Fires salvos of light seeking missiles that are easily stopped by point defense.
+  suffix: Drone T1, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 15000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_sliver.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 1
+    recoil: 5
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 2000000
+    burstCooldown: 8
+    burstFireRate: 4
+    shotsPerBurst: 6
+    selectedMode: Burst
+    availableModes: Burst
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1000
+    powerUsePassive: 1000
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 8000
+    startingCharge: 8000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneMissileSliver
+    fireCost: 1000
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 1.5
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Medium
+
+- type: entity
+  id: WeaponTurretDroneStalactite
+  name: '"Stalactite" torpedo cradle'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier3HP
+  description: Heavy torpedo cradle found only on large autonomous drones. Launches slow, armored seeking torpedoes that tear through hull plating.
+  suffix: Drone T3, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 30000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_stalactite.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.1
+    recoil: 25
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 16000000
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rocket_launcher.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1500
+    powerUsePassive: 1500
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 20000
+    startingCharge: 20000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1500
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneMissileStalactite
+    fireCost: 12000
+  - type: RadarBlip
+    radarColor: "#FCBA03"
+    scale: 3
+  - type: ShipGunType
+    shipType: Missile
+  - type: ShipGunClass
+    shipClass: Heavy
+
+- type: entity
+  id: WeaponTurretDroneEmber
+  name: '"Ember" plasma projector'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier2HP
+  description: Plasma projector of unknown origin. Lobs slow bolts of contained plasma that burn through hull plating.
+  suffix: Drone T2, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 20000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_ember.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.25
+    recoil: 5
+    projectileSpeed: 200
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 3000000
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1500
+    powerUsePassive: 1500
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 20000
+    startingCharge: 20000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1500
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneEmberProjectile
+    fireCost: 5000
+  - type: RadarBlip
+    radarColor: "#C92BCC"
+    scale: 2.5
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Medium
+
+- type: entity
+  id: WeaponTurretDroneGlint
+  name: '"Glint" beam emitter'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier2HP
+  description: Precise beam emitter of unknown origin. Hits instantly and steadily cuts through hull plating.
+  suffix: Drone T2, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 20000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_glint.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 2.5
+    recoil: 0
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 1000000
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/ship_perforator.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1000
+    powerUsePassive: 1000
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 10000
+    startingCharge: 10000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1000
+  - type: ApcPowerReceiver
+    powerLoad: 1000
+  - type: HitscanBatteryAmmoProvider
+    proto: DroneGlintLaser
+    fireCost: 400
+  - type: RadarBlip
+    radarColor: "#E43B44"
+    scale: 2
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Medium
+
+- type: entity
+  id: WeaponTurretDroneGrit
+  name: '"Grit" rotary autocannon'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier1HP
+  description: Light rotary autocannon of unknown origin. Fires long bursts of small slugs at short range.
+  suffix: Drone T1, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 10000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_grit.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 1
+    recoil: 3
+    projectileSpeed: 220
+    minAngle: 0
+    maxAngle: 6
+    shootThermalSignature: 50000
+    burstCooldown: 3.5
+    burstFireRate: 10
+    shotsPerBurst: 20
+    selectedMode: Burst
+    availableModes: Burst
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/slammer.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1500
+    powerUsePassive: 1500
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 10000
+    startingCharge: 10000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1500
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneGritProjectile
+    fireCost: 250
+  - type: RadarBlip
+    radarColor: "#0080FF"
+    scale: 1.5
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Light
+
+- type: entity
+  id: WeaponTurretDroneGravel
+  name: '"Gravel" scattercannon'
+  parent:
+  - WeaponTurretDroneBase
+  - BallisticArtilleryTier2HP
+  description: Twin-barrelled scattercannon of unknown origin. Devastating up close, nearly useless at range.
+  suffix: Drone T2, Для маппинга
+  components:
+  - type: StaticPrice
+    price: 20000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/drone_gravel.rsi
+    layers:
+    - state: space_artillery
+  - type: Gun
+    fireRate: 0.5
+    recoil: 20
+    projectileSpeed: 230
+    minAngle: 0
+    maxAngle: 3
+    shootThermalSignature: 300000
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/flak_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/click.ogg
+  - type: SpaceArtillery
+    powerChargeRate: 1500
+    powerUsePassive: 1500
+    powerUseActive: 0
+  - type: Battery
+    maxCharge: 12000
+    startingCharge: 12000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 1500
+  - type: ApcPowerReceiver
+    powerLoad: 1500
+  - type: ProjectileBatteryAmmoProvider
+    proto: ShipDroneGravelSpread
+    fireCost: 2500
+  - type: RadarBlip
+    radarColor: "#4080FF"
+    scale: 2
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Medium

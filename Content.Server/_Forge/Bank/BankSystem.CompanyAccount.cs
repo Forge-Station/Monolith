@@ -13,7 +13,6 @@ namespace Content.Server._NF.Bank;
 public sealed partial class BankSystem
 {
     [Dependency] private CompanyManager _forgeCompanies = default!;
-    [Dependency] private IPrototypeManager _forgeProto = default!;
 
     private bool TryGetAccountCompany(SectorBankComponent bank, SectorBankAccount account, [NotNullWhen(true)] out ProtoId<CompanyPrototype>? company)
     {
@@ -21,7 +20,7 @@ public sealed partial class BankSystem
         if (!bank.Accounts.TryGetValue(account, out var info) || info.Company is not { } linked)
             return false;
 
-        if (!_forgeProto.HasIndex(linked))
+        if (!_prototypeManager.HasIndex(linked))
             return false;
 
         company = linked;

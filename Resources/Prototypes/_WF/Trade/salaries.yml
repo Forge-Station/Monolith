@@ -20,7 +20,7 @@
   id: NFJanitor
   wage: 4500
   account: Frontier
-# Caelestinus medical, Medical account: 65K an hour.
+# Caelestinus medical, Medical account (TTI treasury): 200K an hour. # Forge-Change
 - type: wfStationSalary
   id: DirectorOfCare
   wage: 8000
@@ -29,7 +29,7 @@
   id: MdMedic
   wage: 6000
   account: Medical
-# TSF, Nfsd account: 234K an hour.
+# TSF, Nfsd account (TSF treasury): 200K an hour. # Forge-Change
 - type: wfStationSalary
   id: Sheriff
   wage: 10000

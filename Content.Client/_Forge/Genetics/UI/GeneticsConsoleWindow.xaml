@@ -98,6 +98,13 @@
             <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False" Margin="8">
                 <BoxContainer Name="HybridList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
             </ScrollContainer>
+
+            <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
+                <Label Text="{Loc 'genetics-order-guide'}" StyleClasses="LabelSubText" />
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="OrderList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
+                </ScrollContainer>
+            </BoxContainer>
         </TabContainer>
     </BoxContainer>
 </DefaultWindow>

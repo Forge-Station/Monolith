@@ -1,27 +1,27 @@
 <Document>
-  # The Automated Defense System
+  # Автоматическая система обороны
 
-  Before the Corporate War, someone built a fleet to guard the Colossus sector without crews. Nobody alive agrees on who. The hulls carry no corporate marks, only unit designations, and their logs sit behind encryption nobody has broken.
+  До Корпоративной войны кто-то построил флот, который должен был охранять сектор Колосс без экипажей. Кто именно — ныне живущие так и не сошлись во мнении. На корпусах нет корпоративных знаков, только обозначения юнитов, а их журналы скрыты шифром, который никто не взломал.
 
-  When the Fracture came the [color=#9B4DFF]Automated Defense System[/color] (ADS) went dark. For decades its ships drifted as derelicts, stripped by salvagers who thought them dead.
+  Когда случился Раскол, [color=#9B4DFF]Автоматическая система обороны[/color] (ADS) погасла. Десятилетиями её корабли дрейфовали как брошенные остовы, и сборщики лома разбирали их, считая мёртвыми.
 
-  Some of them were only sleeping.
+  Некоторые из них просто спали.
 
-  ## What it wants
+  ## Чего она хочет
 
-  The ADS follows three directives, and nothing has ever been seen to change them:
+  ADS следует трём директивам, и никто никогда не видел, чтобы они менялись:
 
-  - [bold]Disarmament.[/bold] Disable threats. Do not kill what can be stopped.
-  - [bold]Asset preservation.[/bold] Stations are never claimed, contested or blockaded.
-  - [bold]Resource protection.[/bold] The asteroids in its space are not to be taken.
+  - [bold]Разоружение.[/bold] Обезвреживать угрозы. Не убивать то, что можно остановить.
+  - [bold]Сохранение активов.[/bold] Станции никогда не занимают, не оспаривают и не блокируют.
+  - [bold]Защита ресурсов.[/bold] Астероиды в её пространстве трогать нельзя.
 
-  Its crews are bare automatons that speak in a flat synthetic voice. They ask every ship in their space one question: [italic]are you a threat?[/italic] Answer honestly and they let you go.
+  Её экипажи — голые автоматоны, говорящие ровным синтетическим голосом. Каждому кораблю в своём пространстве они задают один вопрос: [italic]вы угроза?[/italic] Ответьте честно, и вас отпустят.
 
-  ## Who it fights
+  ## С кем она воюет
 
-  The ADS treats the [color=cyan]TSF[/color], the [color=orange]Vanguard[/color] and the [textlink="Ashfall Reavers" link="WFLoreReavers"] as hostile. The Reavers, who mine and raid where the machines stand guard, are its oldest enemy.
+  ADS считает врагами [color=cyan]ТСФ[/color], [color=orange]Авангард[/color] и [textlink="Пепельных риверов" link="WFLoreReavers"]. Риверы, которые добывают руду и грабят там, где стоят на страже машины, — её старейший враг.
 
-  When the sector falls apart the ADS wakes a Wyvern dreadnought from its deepest anchorage. Nobody knows how many more are down there.
+  Когда сектор разваливается на части, ADS будит дредноут «Виверн» на самой глубокой своей стоянке. Сколько их там ещё, не знает никто.
 
-  How to deal with it in practice: see the [textlink="ADS guide" link="WFAds"].
+  Как иметь с ней дело на практике, читайте в [textlink="руководстве по ADS" link="WFAds"].
 </Document>

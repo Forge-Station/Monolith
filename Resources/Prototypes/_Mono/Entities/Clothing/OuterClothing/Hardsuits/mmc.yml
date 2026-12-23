@@ -33,8 +33,8 @@
         Caustic: 0.4
         Poison: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing

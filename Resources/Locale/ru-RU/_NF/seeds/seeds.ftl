@@ -1,8 +1,10 @@
 seeds-noun-nothing = {""}
 
 # Seeds
-seeds-spesos-name = кредиты
-seeds-spesos-display-name = кредиты
+# Forge-Change-Start: credits are called thalers
+seeds-spesos-name = талеры
+seeds-spesos-display-name = талеры
+# Forge-Change-End
 seeds-pear-name = груша
 seeds-pear-display-name = груша
 seeds-coffee-name = кофе

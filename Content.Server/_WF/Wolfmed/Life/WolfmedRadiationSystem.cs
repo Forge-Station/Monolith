@@ -18,6 +18,7 @@ namespace Content.Server._WF.Wolfmed.Life;
 public sealed class WolfmedRadiationSystem : EntitySystem
 {
     public static readonly ProtoId<DamageTypePrototype> Radiation = "Radiation";
+    public static readonly ProtoId<DamageTypePrototype> Cellular = "Cellular"; // Forge-Change
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -28,25 +29,38 @@ public sealed class WolfmedRadiationSystem : EntitySystem
     public float GetRadiation(EntityUid body) =>
         CompOrNull<SystemicDamageComponent>(body)?.Damage.DamageDict.GetValueOrDefault(Radiation).Float() ?? 0f;
 
+    // Forge-Change-Start: cellular damage had no route to hurt a wound host, now it sickens like radiation
+    /// <summary>Radiation plus Cellular times forge.wolfmed.cellular_dose. Every line below reads this.</summary>
+    public float GetDose(EntityUid body)
+    {
+        var radiation = GetRadiation(body);
+        if (_shutdown.IsMechanical(body))
+            return radiation;
+
+        var cellular = CompOrNull<SystemicDamageComponent>(body)?.Damage.DamageDict.GetValueOrDefault(Cellular).Float() ?? 0f;
+        return radiation + cellular * MathF.Max(0f, _cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.CellularDose));
+    }
+    // Forge-Change-End
+
     /// <summary>The marrow has stopped: 0 from wolfmed.rad_marrow_stop, else 1. The bloodstream's regeneration reads it.</summary>
     public float RegenFactor(EntityUid body)
     {
         var line = _cfg.GetCVar(WolfmedCVars.RadiationMarrowStop);
-        return line > 0f && GetRadiation(body) >= line && !_shutdown.IsMechanical(body) ? 0f : 1f;
+        return line > 0f && GetDose(body) >= line && !_shutdown.IsMechanical(body) ? 0f : 1f; // Forge-Change: dose
     }
 
     /// <summary>Units of blood a second the failing marrow costs, 0 under wolfmed.rad_marrow_bleed.</summary>
     public float GetMarrowLossRate(EntityUid body)
     {
         var line = _cfg.GetCVar(WolfmedCVars.RadiationMarrowBleed);
-        if (line <= 0f || GetRadiation(body) < line || _mobState.IsDead(body) || _shutdown.IsMechanical(body) ||
+        if (line <= 0f || GetDose(body) < line || _mobState.IsDead(body) || _shutdown.IsMechanical(body) ||
             !HasComp<BloodstreamComponent>(body))
             return 0f;
 
         // Forge-Change-Start: the loss grows with the dose, so a lethal dose kills
         var rate = MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.RadiationMarrowRate));
         if (_cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.RadiationLossScales))
-            rate *= GetRadiation(body) / line;
+            rate *= GetDose(body) / line;
 
         return rate;
         // Forge-Change-End
@@ -57,7 +71,7 @@ public sealed class WolfmedRadiationSystem : EntitySystem
     public float GetOutLevel(EntityUid body)
     {
         var line = _cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.RadiationOut);
-        var radiation = GetRadiation(body);
+        var radiation = GetDose(body);
         return line > 0f && radiation > 0f && !_shutdown.IsMechanical(body) ? radiation / line : 0f;
     }
     // Forge-Change-End
@@ -66,7 +80,7 @@ public sealed class WolfmedRadiationSystem : EntitySystem
     public float GetDownLevel(EntityUid body)
     {
         var line = _cfg.GetCVar(WolfmedCVars.ConsciousnessRadiationDown);
-        var radiation = GetRadiation(body);
+        var radiation = GetDose(body);
         return line > 0f && radiation > 0f ? radiation / line : 0f;
     }
 

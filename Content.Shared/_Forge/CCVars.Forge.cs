@@ -133,6 +133,13 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.wolfmed.rad_out", 300f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     How much a unit of Cellular damage counts towards radiation sickness. It had no effect on a wounded body
+    ///     otherwise. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> CellularDose =
+        CVarDef.Create("forge.wolfmed.cellular_dose", 1f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Poison past the toxic-coma line (wolfmed.consc_toxin_out) that adds one more wolfmed.toxin_clearance to the
     ///     liver's rate: a heavy dose clears in minutes, not an hour. 0 keeps the flat rate.
     /// </summary>
@@ -292,6 +299,25 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> PoiCaptureSalesTaxRate =
         CVarDef.Create("forge.poi_capture.sales_tax_rate", 0.1f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Cash a POI earns (reward ticks and sales tax) goes to the owning company's bank instead of the
+    ///     physical treasury. Item loot still lands in the treasury.
+    /// </summary>
+    public static readonly CVarDef<bool> PoiCaptureCashToCompanyBank =
+        CVarDef.Create("forge.poi_capture.cash_to_company_bank", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Spesos a company earns per held sector hex every <see cref="SectorHoldIncomeIntervalMinutes"/>. 0 disables it.
+    /// </summary>
+    public static readonly CVarDef<int> SectorHoldIncomePerHex =
+        CVarDef.Create("forge.sector.hold_income_per_hex", 500, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Minutes between sector holding payouts.
+    /// </summary>
+    public static readonly CVarDef<float> SectorHoldIncomeIntervalMinutes =
+        CVarDef.Create("forge.sector.hold_income_interval_minutes", 15f, CVar.SERVERONLY);
     #endregion
 
     #region Pricing
@@ -599,4 +625,8 @@ public sealed class ForgeCCVars
     /// <summary>Money for a ready ship's blueprint, as a share of the ship's price.</summary>
     public static readonly CVarDef<float> WorkshopBlueprintFee =
         CVarDef.Create("forge.workshop.blueprint_fee", 0.3f, CVar.SERVERONLY);
+
+    /// <summary>Multiplies the money genetics consoles pay for ordered cassettes. 0 turns the orders off.</summary>
+    public static readonly CVarDef<float> GeneOrderRewardScale =
+        CVarDef.Create("forge.genetics.order_reward_scale", 1f, CVar.SERVERONLY);
 }

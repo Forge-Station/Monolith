@@ -34,8 +34,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.25
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -83,8 +83,8 @@
         Radiation: 0.2
         Caustic: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
 
 - type: entity
   parent: [ClothingOuterHardsuitBase, BaseFactionGearTSFT3]
@@ -124,8 +124,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.2
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.87 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.87 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -177,8 +177,8 @@
         Radiation: 0.4
         Caustic: 0.5
   - type: ClothingSpeedModifier # Mono - Armor Value Changes
-    walkModifier: 0.95
-    sprintModifier: 1
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.35
   - type: PirateBountyItem # Mono

@@ -90,8 +90,8 @@
         Radiation: 0.2
         Caustic: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

@@ -161,6 +161,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
         ent.Comp.ResetAt = again && ent.Comp.ResetAt > until ? ent.Comp.ResetAt : until;
         ent.Comp.State = ProtogenFaceState.Crash;
         Dirty(ent);
+        _movement.RefreshMovementSpeedModifiers(ent);
 
         if (again)
             return;
@@ -183,10 +184,14 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
     private void SetResting(Entity<ProtogenFaceComponent> ent, ProtogenFaceState state)
     {
+        var crashed = ent.Comp.State == ProtogenFaceState.Crash;
         ent.Comp.Resting = state;
         ent.Comp.State = state;
         ent.Comp.ResetAt = null;
         Dirty(ent);
+
+        if (crashed)
+            _movement.RefreshMovementSpeedModifiers(ent);
     }
 
     private void OnEmote(Entity<ProtogenFaceComponent> ent, ref EmoteEvent args)
@@ -284,6 +289,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
                 if (crashed)
                 {
+                    _movement.RefreshMovementSpeedModifiers(uid);
                     _audio.PlayPvs(RebootSound, uid);
                     _popup.PopupEntity(Loc.GetString("forge-protogen-crash-end"), uid, uid);
                 }

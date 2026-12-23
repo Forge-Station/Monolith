@@ -90,6 +90,7 @@
   name: SCAF “Bounty Hunter” Hardsuit
   description: A battle-worn green and brown combat suit with reinforced plating, ready for any situation.
   components:
+  - type: WFPainDampener
   - type: WFWoundWard
     examine: forge-armor-spec-spall-tendon-examine
     blocks:
@@ -134,6 +135,7 @@
   name: salvager maxim hardsuit
   description: Fire. Heat. These things forge great weapons, they also forge great salvagers.
   components:
+  - type: WFPainDampener
   - type: WFBlastLiner
   - type: WFAblativeCoat
     damageType: Heat
@@ -178,6 +180,7 @@
   name: кроваво-чёрный скафандр
   description: Тяжелобронированный скафандр со встроенным экзоскелетом, предназначенный для элитных операций. Собственность Ударного подразделения Горлекса.
   components:
+  - type: WFPainDampener
   - type: WFLimbLock
     breakthrough: 60
   - type: WFWoundWard
@@ -277,6 +280,7 @@
   name: стелс-экзокостюм DCN™
   description: Костюм, оснащенный экзоскелетом вместе со стелс-технологией фазового покрова при полной активации. Спасёт от разгерметизации.
   components:
+  - type: WFSuitThrusters
   - type: WFWoundWard
     examine: forge-armor-spec-spall-tendon-examine
     blocks:

@@ -126,28 +126,37 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (carrier.Comp.Class is { } set)
             return set;
 
-        var walk = CompOrNull<ClothingSpeedModifierComponent>(carrier)?.WalkModifier ?? 1f;
-        return ClassForSpeed(walk);
+        return ClassForSpeed(SuitSpeed(carrier));
     }
 
+    /// <summary>The worse of the suit's walk and sprint modifiers: some suits walk freely but can barely run.</summary>
+    private float SuitSpeed(EntityUid suit) =>
+        TryComp(suit, out ClothingSpeedModifierComponent? speed)
+            ? MathF.Min(speed.WalkModifier, speed.SprintModifier)
+            : 1f;
+
     /// <summary>Light without a slowdown, medium down to -20%, heavy past that.</summary>
-    public static ForgeSuitClass ClassForSpeed(float walkModifier) => walkModifier switch
+    public static ForgeSuitClass ClassForSpeed(float speedModifier) => speedModifier switch
     {
         >= 0.995f => ForgeSuitClass.Light,
         >= 0.795f => ForgeSuitClass.Medium,
         _ => ForgeSuitClass.Heavy,
     };
 
-    public static float ClassPercent(ForgeSuitClass suitClass) => suitClass switch
+    /// <summary>
+    /// The class's share of a hit, growing with the slowdown so a slower suit always protects more: light 25%, medium
+    /// 35% at -8% speed to 45% at -20%, heavy 50% at -20% to 65% at -35%.
+    /// </summary>
+    public static float ClassPercent(ForgeSuitClass suitClass, float speedModifier) => suitClass switch
     {
         ForgeSuitClass.Light => 0.25f,
-        ForgeSuitClass.Medium => 0.40f,
-        _ => 0.65f,
+        ForgeSuitClass.Medium => MathHelper.Lerp(0.35f, 0.45f, Math.Clamp((0.92f - speedModifier) / 0.12f, 0f, 1f)),
+        _ => MathHelper.Lerp(0.50f, 0.65f, Math.Clamp((0.80f - speedModifier) / 0.15f, 0f, 1f)),
     };
 
     /// <summary>The share of a hit the suit takes off before the plate.</summary>
     public float GetPercent(Entity<ForgePlateCarrierComponent> carrier) =>
-        Math.Clamp(carrier.Comp.Percent ?? ClassPercent(GetClass(carrier)), 0f, 0.95f);
+        Math.Clamp(carrier.Comp.Percent ?? ClassPercent(GetClass(carrier), SuitSpeed(carrier)), 0f, 0.95f);
 
     public IReadOnlyList<ForgePlateZone> GetZones(Entity<ForgePlateCarrierComponent> carrier)
     {
@@ -519,6 +528,14 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     public const float CombatCoefficient = 0.95f;
 
     /// <summary>
+    /// A helmet that cuts a plate damage type takes a head plate. Light suits' helmets cut bullets by exactly 5%, so
+    /// that much counts here; hats that only cut one other type that little don't.
+    /// </summary>
+    public static bool HelmetTakesPlate(IReadOnlyDictionary<string, float> coefficients) =>
+        coefficients.GetValueOrDefault("Piercing", 1f) <= CombatCoefficient ||
+        PlateDamageTypes.Any(type => coefficients.GetValueOrDefault(type, 1f) < CombatCoefficient);
+
+    /// <summary>
     /// Every combat suit takes plates: outer armour that cuts Piercing or Heat gets a carrier even when its prototype
     /// never asked for one, so no suit is left that only had percentages. Helmets that cut any plate type get a head
     /// slot the same way.
@@ -569,7 +586,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if ((clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
         {
             if ((clothing.Slots & SlotFlags.HEAD) == 0 ||
-                PlateDamageTypes.All(type => coefficients.GetValueOrDefault(type, 1f) >= CombatCoefficient))
+                !HelmetTakesPlate(coefficients))
                 return;
 
             // Zones set before the add, so its init makes only the head container.

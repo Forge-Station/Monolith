@@ -174,7 +174,9 @@ wf-minigame-sage-prompt-ore = Рудные отвалы, высокие став
 wf-minigame-sage-response-ore = Никто не побеждает меня в этой игре. Вы можете попробовать.
 wf-minigame-sage-response-rules = Деньги на стол или ваш ID. Выиграйте, и я хорошо заплачу. Проиграете — останетесь без ничего.
 
-wf-minigame-gambler-greeting = Эй, приятель. У тебя есть несколько кредитов? Повысим интерес.
+# Forge-Change-Start: credits are called thalers
+wf-minigame-gambler-greeting = Эй, приятель. У тебя есть несколько талеров? Повысим интерес.
+# Forge-Change-End
 wf-minigame-gambler-farewell = Увидимся по пути.
 wf-minigame-gambler-prompt-ore = Рудные отвалы.
 wf-minigame-gambler-response-ore = Последний проигрывает. Легко, правда?

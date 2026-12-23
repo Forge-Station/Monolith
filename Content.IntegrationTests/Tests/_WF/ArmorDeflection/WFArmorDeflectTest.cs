@@ -15,7 +15,8 @@ public sealed class WFArmorDeflectTest
     private const string Suit = "ClothingOuterHardsuitJuggernaut";
 
     private static readonly string[] Bounces = ["Bullet9x19mmFMJ", "Bullet9x19mmHP", "Bullet9x19mmRIP", "Bullet45_ACPFMJ"];
-    private static readonly string[] Penetrates = ["Bullet9x19mmPlasteelAP", "Bullet762x39mmFMJ", "Bullet762x51mmFMJ", "Bullet127x99mm"];
+    // Forge-Change: steel-core pistol rounds get through too.
+    private static readonly string[] Penetrates = ["Bullet9x19mmAP", "Bullet45_ACPAP", "Bullet57x28mmAP", "Bullet9x19mmPlasteelAP", "Bullet762x39mmFMJ", "Bullet762x51mmFMJ", "Bullet127x99mm"];
 
     [Test]
     public async Task LightRoundsBounceAndHeavyOnesDoNot()

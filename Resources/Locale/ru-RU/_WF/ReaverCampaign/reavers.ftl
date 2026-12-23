@@ -13,25 +13,25 @@ wf-reaver-tier-2 = Организованные
 wf-reaver-tier-3 = Закрепившиеся
 wf-reaver-tier-4 = Господствующие
 wf-reaver-tier-5 = Всепоглощающие
-wf-reaver-tier-rising = Угроза риверов растёт: {$tier}. Крепостей: {$strongholds}, занятых квадратов: {$cells}. Награда за крепость, спесо: {$bounty}.
-wf-reaver-tier-falling = Угроза риверов спадает: {$tier}. Крепостей: {$strongholds}, занятых квадратов: {$cells}. Награда за крепость, спесо: {$bounty}.
-wf-reaver-founded = Риверы построили крепость: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, спесо: {$bounty}.
-wf-reaver-regrouped = Риверы перегруппировались и построили новую крепость: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, спесо: {$bounty}.
+wf-reaver-tier-rising = Угроза риверов растёт: {$tier}. Крепостей: {$strongholds}, занятых квадратов: {$cells}. Награда за крепость, талеров: {$bounty}.
+wf-reaver-tier-falling = Угроза риверов спадает: {$tier}. Крепостей: {$strongholds}, занятых квадратов: {$cells}. Награда за крепость, талеров: {$bounty}.
+wf-reaver-founded = Риверы построили крепость: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, талеров: {$bounty}.
+wf-reaver-regrouped = Риверы перегруппировались и построили новую крепость: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Награда, талеров: {$bounty}.
 wf-reaver-broken = Крепость риверов разгромлена: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Освобождено квадратов: {$cells}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-patrol-destroyed = Патруль риверов уничтожен: квадрат {$callsign}. Квадрат чист. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-patrol-destroyed-held = Патруль риверов уничтожен: квадрат {$callsign}. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-retaken = Квадрат {$callsign} отбит у риверов. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-clearing = Пространство риверов очищается. Квадраты: {$cells}. Активность дронов возобновится через {$minutes} мин. Покиньте район.
 wf-reaver-defeated = Пепельные риверы разгромлены. Их крепостей больше нет, сектор чист.
@@ -40,7 +40,7 @@ wf-reaver-blockade = Риверы идут блокировать подходы
 wf-reaver-convoy-launched = Конвой риверов идёт в квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Остановите его, пока он не окопался.
 wf-reaver-convoy-destroyed = Конвой риверов, шедший в квадрат {$callsign}, уничтожен. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-citadel-launched = Риверы возводят цитадель: квадрат {$callsign}, {$range} км, пеленг {$bearing}. Ориентир: {$station}. Остановите их, пока они не окопались.
 wf-reaver-citadel-convoy-destroyed = Конвой цитадели, шедший в квадрат {$callsign}, уничтожен. { $paid ->
@@ -56,7 +56,7 @@ wf-reaver-reinforcement-launched = Подкрепление риверов ид�
 wf-reaver-grown = Крепость риверов в квадрате {$callsign} выросла до уровня {$level}.
 wf-reaver-reinforcement-destroyed = Подкрепление риверов, шедшее в квадрат {$callsign}, уничтожено. { $paid ->
         [0] Награду никто не забрал.
-       *[other] Выплачено спесо: {$bounty}.
+       *[other] Выплачено талеров: {$bounty}.
     }
 wf-reaver-raid-warning-pa = Налётчики риверов идут к кораблю {$ship}: пеленг {$bearing}, {$range} км.
 wf-reaver-raid-warning-radio = Налётчики риверов идут к кораблю {$ship}: пеленг {$bearing}, {$range} км.

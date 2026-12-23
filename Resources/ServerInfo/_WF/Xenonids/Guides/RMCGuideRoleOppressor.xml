@@ -1,22 +1,22 @@
 <Document>
-  #Oppressor, Tier 3
+  #Угнетатель, 3 уровень
   <GuideEntityEmbed Entity="RMCXenoPraetorianOppressor"/>
-  ##Playing as an Oppressor
-  You are now specialized in being the Queen of Fishing. Firstly let's see what's changed from your Base form. You trade a portion of your speed, a bit of slash damage, slight loss in armor, and acid abilities to become a bulwark of the Queen that gains stun resistance from grenades. Your slashes deal increased damage to prone targets, and you gain a lash that knocks over and flings opponents in front of you as well as two abilities that can pull in hosts.
+  ##Как играть за угнетателя
+  Теперь вы королева рыбалки. Сначала о том, чем вы отличаетесь от базовой формы. Вы жертвуете частью скорости, небольшой долей урона когтями и брони и кислотными способностями, чтобы стать оплотом королевы, устойчивым к оглушению гранатами. Ваши удары сильнее бьют лежачих. Вы получаете хлёсткий удар, который сбивает с ног и отбрасывает врагов перед вами, и две способности, притягивающие жертв.
 
-  Oppressor is unique in its playstyle, specializing in capturing hosts from afar and keeping them there to them to be captured.
+  Стиль угнетателя особенный: он ловит жертв издалека и удерживает их, пока их не захватят.
 
-  Your dislocation abilities can become very lethal when used in the right way. The usual combo is to first abduct, dislocate them, then walking behind them to tail lash them towards the hive, and tackling if it's safe to do so.
+  При верном применении ваши способности смертельны. Обычная связка: сначала похищение, затем смещение, потом зайдите жертве за спину, хлестните хвостом в сторону улья и прижмите её к земле, если это безопасно.
 
-  Remember to use your hive to your advantage by hooking hosts into your weeds and structures, by either standing behind them and abducting or tail seizing.
+  Используйте улей: затягивайте жертв на свои сорняки и постройки, стоя за ними и применяя похищение или захват хвостом.
 
-  ##Abilities:
-  - [bold][color=green]PASSIVE[/color][/bold]: Your slashes deal additional damage to prone/knock targets.
-  - [bold]Abduct[/bold]: Landing this long ranged ability on:
-  - 1 person will drag them in front of you and slow them.
-  - 2 people will drag them in front of you, slow them, daze them and briefly root them.
-  - 3 or more people will drag them in front of you, slow them and briefly stun them.
-  - [bold]Dislocate[/bold]: A powerful punch, similar to the warrior's punch. Deals armor piercing damage, more if your enemy is slowed. Will also root slowed targets. Reduces other ability cooldowns.
-  - [bold]Tail Lash[/bold]: Knock hosts back in a 2x3 area in front of you and slow them. Take note that this ability has a wind up.
-  - [bold]Tail Seize[/bold]: The Oppressor has a unique tail stab, instead called Tail Seize. It has a range of 3 tiles - dealing 40 damage, pulling the target in towards you and slowing them upon their arrival.
+  ##Способности:
+  - [bold][color=green]ПАССИВНО[/color][/bold]: удары когтями наносят дополнительный урон лежачим и сбитым с ног целям.
+  - [bold]Похищение[/bold]: действие этой дальней способности зависит от числа попавших под неё:
+  - 1 цель: притягивает её к вам и замедляет.
+  - 2 цели: притягивает их к вам, замедляет, ошеломляет и ненадолго обездвиживает.
+  - 3 и более: притягивает их к вам, замедляет и ненадолго оглушает.
+  - [bold]Смещение[/bold]: мощный удар, похожий на удар воина. Пробивает броню и наносит больше урона замедленным врагам, а также обездвиживает их. Сокращает перезарядку других способностей.
+  - [bold]Хлест хвостом[/bold]: отбрасывает жертв в области 2x3 перед вами и замедляет их. Учтите, что способности нужно время на замах.
+  - [bold]Захват хвостом[/bold]: особый вариант удара хвостом. Достаёт на 3 клетки, наносит 40 урона, притягивает цель к вам и замедляет её.
 </Document>

@@ -120,7 +120,8 @@ wolfmed-vitals-aid-tissueloss = oxygen, now
 wolfmed-vitals-aid-coreheat = put the fire out, cool the chassis
 wolfmed-vitals-aid-toxin = antitoxin
 wolfmed-vitals-aid-heatstroke = cool them, now
-wolfmed-vitals-aid-marrow = anti-radiation drugs and blood
+# Forge-Change: cellular damage counts as radiation sickness
+wolfmed-vitals-aid-marrow = anti-radiation drugs, doxarubixadone for cellular damage, and blood
 wolfmed-vitals-aid-hypothermia = warm them
 
 ## Playtest 4, SEPSIS: sepsis past the organ-damage line. Replaces the plain sepsis aid while it runs.

@@ -209,8 +209,7 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
 
     private void DeactivateMorphConflicts(EntityUid uid, GenomeComponent genome, string geneId, GenePrototype proto)
     {
-        var isForm = proto.SpeciesTarget != null || proto.PolymorphPool.Count > 0;
-        if (!isForm)
+        if (!IsWholeForm(proto))
             return;
 
         foreach (var (id, state) in genome.Genes.ToList())
@@ -221,9 +220,14 @@ public sealed partial class GeneticsSystem : SharedGeneticsSystem
             if (!Prototypes.TryIndex<GenePrototype>(id, out var other))
                 continue;
 
-            if (other.SpeciesTarget != null || other.PolymorphPool.Count > 0)
+            if (IsWholeForm(other))
                 TryDeactivateGene(uid, id, genome);
         }
+    }
+
+    private static bool IsWholeForm(GenePrototype proto)
+    {
+        return proto.SpeciesTarget != null || proto.PolymorphPool.Count > 0 || proto.BodySprites.Count > 0;
     }
 
     public bool TryInjectGene(EntityUid uid, string geneId, GenomeComponent? genome = null)

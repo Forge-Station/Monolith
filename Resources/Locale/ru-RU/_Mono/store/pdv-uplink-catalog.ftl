@@ -78,11 +78,15 @@ uplink-pirate-security-cyborg-module-name = { ent-BorgModuleSecurity }
 
 uplink-pirate-security-cyborg-module-desc = Мачете, энергетическое ружьё и электрошоковая дубинка специально для киборгов. Погодите, разве у ТСФ нет такого же?
 
-uplink-pirate-cash10000-name = 10 000 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-pirate-cash10000-name = 10 000 талеров
+# Forge-Change-End
 
 uplink-pirate-cash10000-desc = Вот это по-нашему, ты сделал мой день.
 
-uplink-pirate-cash100000-name = 100 000 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-pirate-cash100000-name = 100 000 талеров
+# Forge-Change-End
 
 uplink-pirate-cash100000-desc = Вот это по-нашему, ты действительно сделал мой день.
 

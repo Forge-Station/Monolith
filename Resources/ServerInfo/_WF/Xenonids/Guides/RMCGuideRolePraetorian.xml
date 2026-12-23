@@ -1,22 +1,22 @@
 <Document>
-  #Praetorian, Tier 3
+  #Преторианец, 3 уровень
 
   <GuideEntityEmbed Entity="CMXenoPraetorian"/>
 
-  ##Playing as a Praetorian
+  ##Как играть за преторианца
 
-  Base Praetorian is similar to an upgraded Spitter, specializing in consistent ranged attacks and having a dash ability. They can sync up multiple abilities to deal bursts of damage from around corners such as Acid Spit and Acid Ball.
+  Базовый преторианец похож на улучшенного плевателя: он стабильно атакует издалека и умеет делать рывок. Он может сочетать несколько способностей, например плевок и кислотный шар, чтобы разом нанести много урона из-за угла.
 
-  Its passive grants acid-based attacks a stack of acid to targets. Once they reach 5 stacks they will take additional burn damage and sizzle. These stacks can be easily reached by stacking multiple abilities on the same target.
+  Его пассивная способность добавляет цели заряд кислоты при каждой кислотной атаке. На 5 зарядах цель получает дополнительный урон от ожога и начинает шипеть. Заряды легко накопить, применяя несколько способностей к одной цели.
 
-  Recommended to play around corners and quickly disperse burst attacks. Use your range to your advantage to pressure the hosts.
+  Играйте из-за углов и быстро выдавайте серии атак. Пользуйтесь дальностью, чтобы давить на жертв.
 
-  ##Abilities:
-  - [bold][color=green]PASSIVE[/color][/bold]: Acid attacks apply a stack of acid to target. If 5 stacks are reached on a single target then they will take additional burn damage.
-  - [bold][color=green]PASSIVE[/color][/bold]: Acid spits grant shield upon hit.
-  - [bold]Acid Spit[/bold]: Glob acid to deal damage to any targets and grants shield upon hit.
-  - [bold]Dash[/bold]: Dash a short distance.
-  - [bold]Spray Acid[/bold]: Sprays acid along the ground in a line, covering any barricades and dealing damage to hosts, additionally applying a stack of acid to them.
-  - Will also extinguish any sisters if they are on fire.
-  - [bold]Corrosive Acid[/bold]: Secretes a glob of acid on items to be dissolved.
+  ##Способности:
+  - [bold][color=green]ПАССИВНО[/color][/bold]: кислотные атаки накладывают на цель заряд кислоты. На 5 зарядах цель получает дополнительный урон от ожога.
+  - [bold][color=green]ПАССИВНО[/color][/bold]: попадание кислотным плевком даёт щит.
+  - [bold]Плевок ксено[/bold]: сгусток кислоты, который наносит урон целям и при попадании даёт щит.
+  - [bold]Рывок[/bold]: рывок на короткое расстояние.
+  - [bold]Разбрызгивание кислоты[/bold]: разливает кислоту по земле линией, покрывая баррикады, раня жертв и добавляя им заряд кислоты.
+  - Также тушит горящих сестёр.
+  - [bold]Едкая кислота[/bold]: выделяет сгусток кислоты, который растворяет предметы.
 </Document>

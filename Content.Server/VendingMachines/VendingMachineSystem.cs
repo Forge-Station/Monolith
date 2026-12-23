@@ -432,8 +432,9 @@ namespace Content.Server.VendingMachines
                             if (!float.IsFinite(taxCoeff) || taxCoeff <= 0.0f)
                                 continue;
                             var tax = (int)Math.Floor(totalPrice * taxCoeff);
-                            _bankSystem.TrySectorDeposit(account, tax, LedgerEntryType.VendorTax);
+                            _bankSystem.TrySectorDeposit(_bankSystem.ResolveTaxAccount(uid, account), tax, LedgerEntryType.VendorTax); // Forge-Change: local station taxes
                         }
+                        _bankSystem.PayLocalTax(uid, Content.Server._Forge.Bank.LocalTaxKind.Vendor, totalPrice); // Forge-Change
 
                         // Forge-Change: route POI sales tax to the local treasury, on top of sector tax.
                         var poiTaxRate = _cfgManager.GetCVar(ForgeCCVars.PoiCaptureSalesTaxRate);

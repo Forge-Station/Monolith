@@ -192,8 +192,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -241,8 +241,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3 # Forge-change 0.45 -> 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

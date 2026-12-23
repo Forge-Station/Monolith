@@ -10,6 +10,7 @@ using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
@@ -39,7 +40,10 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     private readonly LineEdit _name = new();
     private readonly RichTextLabel _bill = new();
     private readonly BoxContainer _designs = new() { Orientation = LayoutOrientation.Vertical };
-    private readonly Button _buildDesign;
+    private readonly ConfirmButton _buildDesign;
+    private readonly ITileDefinitionManager _tiles;
+    private readonly RichTextLabel _check = new();
+    private readonly Dictionary<string, ContainerButton> _paletteButtons = new();
     private readonly List<(Collapsible Section, CollapsibleHeading Heading, CollapsibleBody Body, List<(Control Button, string Name)> Parts)> _sections = new();
 
     // Ready ships tab.
@@ -73,16 +77,18 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     public event Action? Withdraw;
     public event Action? Refresh;
 
-    public ShipWorkshopWindow(IPrototypeManager prototype, IResourceCache resources, ShipPartVisuals visuals)
+    public ShipWorkshopWindow(IPrototypeManager prototype, ITileDefinitionManager tiles, IResourceCache resources,
+        ShipPartVisuals visuals)
     {
         _prototype = prototype;
+        _tiles = tiles;
         _visuals = visuals;
         Title = Loc.GetString("ship-workshop-title");
         MinSize = new Vector2(940, 600);
         SetSize = new Vector2(1200, 740);
 
         _canvas = new ShipDesignCanvas(prototype, resources, visuals) { Margin = new Thickness(0, 4) };
-        _buildDesign = new Button { Text = Loc.GetString("ship-workshop-build") };
+        _buildDesign = new ConfirmButton { Text = Loc.GetString("ship-workshop-build") };
         _commission = new Button { Text = Loc.GetString("ship-workshop-commission"), Disabled = true };
         _store = new ConfirmButton { Text = Loc.GetString("ship-workshop-store"), Disabled = true };
         _retrieve = new Button { Visible = false };
@@ -95,9 +101,17 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         ContentsContainer.AddChild(tabs);
 
         _canvas.Changed += UpdateBill;
+        _canvas.Changed += UpdateCheck;
         _canvas.Rotated += UpdateBrush;
+        _canvas.Picked += part =>
+        {
+            if (_paletteButtons.TryGetValue(part.ID, out var button))
+                button.Pressed = true;
+            UpdateBrush();
+        };
         UpdateBrush();
         UpdateBill();
+        UpdateCheck();
     }
 
     private static void AddTab(TabContainer tabs, Control tab, string title)
@@ -172,6 +186,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
                 };
                 grid.AddChild(button);
                 buttons.Add((button, name));
+                _paletteButtons[part.ID] = button;
             }
 
             var body = new CollapsibleBody();
@@ -207,6 +222,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         tools.AddChild(_brushIcon);
         tools.AddChild(_brushLabel);
         board.AddChild(tools);
+        board.AddChild(CreateToolRow());
         board.AddChild(_canvas);
         var help = new RichTextLabel();
         help.SetMessage(Loc.GetString("ship-workshop-help"));
@@ -229,6 +245,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         right.AddChild(_buildDesign);
         right.AddChild(_bill);
 
+        right.AddChild(Header("ship-workshop-check"));
+        var checkScroll = new ScrollContainer { MinHeight = 150, VerticalExpand = true, HScrollEnabled = false };
+        checkScroll.AddChild(_check);
+        right.AddChild(checkScroll);
+
         right.AddChild(Header("ship-workshop-designs"));
         var designScroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         designScroll.AddChild(_designs);
@@ -236,6 +257,49 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         root.AddChild(Panel(right, PanelColor));
 
         return root;
+    }
+
+    private Control CreateToolRow()
+    {
+        var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
+        var group = new ButtonGroup();
+        foreach (var tool in Enum.GetValues<ShipDesignTool>())
+        {
+            var button = new Button
+            {
+                Text = Loc.GetString($"ship-workshop-tool-{tool.ToString().ToLowerInvariant()}"),
+                ToggleMode = true,
+                Group = group,
+                Pressed = tool == ShipDesignTool.Brush,
+            };
+            button.OnPressed += _ => _canvas.Tool = tool;
+            row.AddChild(button);
+        }
+
+        var undo = new Button { Text = Loc.GetString("ship-workshop-undo"), Margin = new Thickness(12, 0, 0, 0) };
+        undo.OnPressed += _ => _canvas.Undo();
+        var redo = new Button { Text = Loc.GetString("ship-workshop-redo") };
+        redo.OnPressed += _ => _canvas.Redo();
+        row.AddChild(undo);
+        row.AddChild(redo);
+        return row;
+    }
+
+    private void UpdateCheck()
+    {
+        var report = ShipDesignCheck.Check(_canvas.Cells, _canvas.GridSize, _prototype, _tiles);
+        _canvas.Marked = report.Marked;
+
+        if (_canvas.Cells.Count == 0)
+        {
+            _check.SetMessage(Loc.GetString("ship-workshop-bill-empty"));
+            return;
+        }
+
+        var lines = report.Errors.Select(line => $"✖ {line}")
+            .Concat(report.Warnings.Select(line => $"• {line}"))
+            .ToList();
+        _check.SetMessage(lines.Count == 0 ? Loc.GetString("ship-workshop-check-ok") : string.Join('\n', lines));
     }
 
     private void FilterPalette(string text)
@@ -430,6 +494,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     public void SetState(ShipWorkshopStateMessage state)
     {
         _canvas.GridSize = state.MaxSize;
+        UpdateCheck();
         _materials = state.Materials;
         _building = state.Site != null;
         UpdateBill();

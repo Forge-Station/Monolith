@@ -41,4 +41,10 @@ public sealed partial class ForgeXenoOrganHostComponent : Component
 
     [DataField(required: true)]
     public List<EntProtoId> Organs = new();
+
+    /// <summary>
+    /// If false, no gland is ever spawned: the body gets the glands' actions directly and butchering drops none.
+    /// </summary>
+    [DataField]
+    public bool Harvestable = true;
 }

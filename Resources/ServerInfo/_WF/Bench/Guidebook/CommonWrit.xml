@@ -1,63 +1,63 @@
 <Document>
-  # The Common Writ
-  The sector's law, upheld by the Bench: the judges of Caelestinus Central. It binds everyone within the anchors and beyond them, and not knowing it is no defence.
+  # Общий свод
+  Закон сектора, который хранит Скамья: судьи Целестина-Центрального. Он обязателен для всех в пределах якорей и за ними, и его незнание не служит оправданием.
 
-  ## Penalties
-  - [bold]Citation[/bold]: a fine.
-  - [bold]Impound[/bold]: a fine, and the vessel is held at Central until the Bench releases it.
-  - [bold]Banishment[/bold]: a fine, and the offender is barred from Caelestinus Central.
-  - [bold]Outlawry[/bold]: no fine. The offender is Wanted, with a bounty on the board, and anyone may bring them before the Bench.
+  ## Наказания
+  - [bold]Взыскание[/bold]: штраф.
+  - [bold]Арест судна[/bold]: штраф, а судно удерживают на Центральном, пока Скамья его не отпустит.
+  - [bold]Изгнание[/bold]: штраф, а нарушителю закрывают доступ на Целестин-Центральный.
+  - [bold]Объявление вне закона[/bold]: без штрафа. Нарушитель в розыске, за него назначена награда, и любой может доставить его к Скамье.
 
-  ## Article I: Crimes against Reality
-  - [bold]Breach of the Anchors[/bold] (Outlawry): Raising a hand, weapon or tool against an anchor, its shield or its wardens, or cutting the power to a sanctioned relay.
-  - [bold]Trespass beyond the Anchors[/bold] (Citation, 10,000; a judge may set 5,000 to 20,000): Entering Dissonance or Feedback space without a Coda Writ.
-  - [bold]Trespass in the Coda[/bold] (Impound, 60,000; a judge may set 50,000 to 100,000): Entering the Coda without a Bench-sanctioned expedition.
-  - [bold]Unsanctioned Landing[/bold] (Impound, 50,000; a judge may set 30,000 to 80,000): Entering orbit around, or landing on, a world the Bench has not sanctioned.
-  - [bold]Quarantine Breach[/bold] (Banishment, 100,000; a judge may set 75,000 to 150,000): Landing on a quarantine world, or carrying anything off one.
-  - [bold]Possession of Unlawful Material[/bold] (Citation, 15,000; a judge may set 10,000 to 25,000): Holding unlawful material for personal use: a shard, a charm, a token.
-  - [bold]Trafficking in Unlawful Material[/bold] (Impound, 75,000; a judge may set 50,000 to 120,000): Mining, refining, selling, carrying in bulk or fitting unlawful material to a vessel.
-  - [bold]Harbouring an Artifact[/bold] (Outlawry): Keeping, powering or wiring into a vessel any unregistered object recovered beyond the anchors.
-  - [bold]Sedition against the Anchors[/bold] (Outlawry): Preaching the unmooring of the sector, or belonging to any congregation that does.
+  ## Статья I: Преступления против реальности
+  - [bold]Посягательство на якоря[/bold] (объявление вне закона): поднять руку, оружие или инструмент на якорь, его щит или его хранителей либо обесточить разрешённый ретранслятор.
+  - [bold]Выход за якоря[/bold] (взыскание, 10 000; судья может назначить от 5000 до 20 000): войти в пространство Диссонанса или Фидбэка без Грамоты Коды.
+  - [bold]Проникновение в Коду[/bold] (арест судна, 60 000; судья может назначить от 50 000 до 100 000): войти в Коду вне экспедиции, одобренной Скамьёй.
+  - [bold]Неразрешённая посадка[/bold] (арест судна, 50 000; судья может назначить от 30 000 до 80 000): выйти на орбиту мира, не открытого Скамьёй, или сесть на него.
+  - [bold]Нарушение карантина[/bold] (изгнание, 100 000; судья может назначить от 75 000 до 150 000): сесть на карантинный мир или вывезти с него что-либо.
+  - [bold]Хранение незаконных материалов[/bold] (взыскание, 15 000; судья может назначить от 10 000 до 25 000): держать незаконный материал для личного пользования: осколок, оберег, жетон.
+  - [bold]Оборот незаконных материалов[/bold] (арест судна, 75 000; судья может назначить от 50 000 до 120 000): добывать, очищать, продавать, перевозить крупными партиями незаконный материал или ставить его на судно.
+  - [bold]Укрывательство артефакта[/bold] (объявление вне закона): хранить, запитывать или подключать к судну любой незарегистрированный предмет, найденный за якорями.
+  - [bold]Подстрекательство против якорей[/bold] (объявление вне закона): проповедовать срыв сектора с якорей или состоять в общине, которая это делает.
 
-  [bold]Unlawful material[/bold] is exotic matter, raw or refined, and anything built from it; any object recovered beyond the anchors that bears no registry mark, or that is warm, hums or gives power without a source; and remains recovered beyond the anchors that were not returned through the Bench. Surrendering it to the Bench is never a crime.
+  [bold]Незаконный материал[/bold] — это экзотическая материя, сырая или очищенная, и всё, что из неё сделано; любой найденный за якорями предмет, на котором нет регистрационной метки либо который тёплый, гудит или даёт энергию без источника; а также найденные за якорями останки, не переданные через Скамью. Сдать его Скамье — никогда не преступление.
 
-  ## Schedule of Unlawful Material
-  What the Bench seizes under Article I. Each is marked as unlawful when examined.
-  - [bold]Exotic matter[/bold]: exotic matter in any form; the Drift stabiliser and its flatpack; the anchor charm; the relay anchor and its flatpack, unless built under a Bench licence.
-  - [bold]Black stones[/bold]: a monolith scion, a monolith shard, a monolith splinter, and any monolith tap or other console wired to one.
-  - [bold]Remains[/bold]: the bodies and severed parts of the Remade, and anything taken off a quarantine world.
+  ## Перечень незаконных материалов
+  То, что Скамья изымает по статье I. При осмотре каждый такой предмет помечен как незаконный.
+  - [bold]Экзотическая материя[/bold]: экзотическая материя в любом виде; стабилизатор Дрейфа и его упаковка; якорный оберег; якорь-ретранслятор и его упаковка, если они построены без лицензии Скамьи.
+  - [bold]Чёрные камни[/bold]: отпрыск монолита, осколок монолита, заноза монолита, а также любой отвод монолита или другая подключённая к нему консоль.
+  - [bold]Останки[/bold]: тела и отделённые части Переделанных и всё, что вывезено с карантинного мира.
 
-  ## Article II: Crimes against persons and vessels
-  - [bold]Murder[/bold] (Banishment, 100,000; a judge may set 75,000 to 150,000): Unlawfully killing a person.
-  - [bold]Assault[/bold] (Citation, 10,000; a judge may set 5,000 to 25,000): Unlawfully harming a person.
-  - [bold]Piracy[/bold] (Impound, 75,000; a judge may set 50,000 to 120,000): Harpooning, pinning, boarding or stripping a vessel without its crew's consent.
-  - [bold]Hull Theft[/bold] (Impound, 75,000; a judge may set 50,000 to 120,000): Flying, selling or breaking a vessel without its deed, or dealing in its parts.
+  ## Статья II: Преступления против лиц и судов
+  - [bold]Убийство[/bold] (изгнание, 100 000; судья может назначить от 75 000 до 150 000): незаконно убить человека.
+  - [bold]Нападение[/bold] (взыскание, 10 000; судья может назначить от 5000 до 25 000): незаконно причинить вред человеку.
+  - [bold]Пиратство[/bold] (арест судна, 75 000; судья может назначить от 50 000 до 120 000): загарпунить, обездвижить, взять на абордаж или разобрать судно без согласия экипажа.
+  - [bold]Кража корпуса[/bold] (арест судна, 75 000; судья может назначить от 50 000 до 120 000): управлять судном, продавать или разбирать его без документа о владении либо торговать его частями.
 
-  ## Article III: Crimes against the Bench
-  - [bold]Failing to Heave To[/bold] (Impound, 50,000; a judge may set 30,000 to 80,000): Ignoring or fleeing a judge's hail.
-  - [bold]Contempt of the Bench[/bold] (Outlawry): Attacking or impersonating a judge, or escaping their custody.
-  - [bold]False Distress[/bold] (Citation, 20,000; a judge may set 10,000 to 30,000): Sending a distress call where there is none.
-  - [bold]Unsanctioned Warheads[/bold] (Outlawry): Arming a warhead without the authority of a faction's command in time of declared war.
+  ## Статья III: Преступления против Скамьи
+  - [bold]Отказ лечь в дрейф[/bold] (арест судна, 50 000; судья может назначить от 30 000 до 80 000): не ответить на вызов судьи или бежать от него.
+  - [bold]Неуважение к Скамье[/bold] (объявление вне закона): напасть на судью, выдать себя за судью или сбежать из-под его стражи.
+  - [bold]Ложный сигнал бедствия[/bold] (взыскание, 20 000; судья может назначить от 10 000 до 30 000): подать сигнал бедствия, когда бедствия нет.
+  - [bold]Неразрешённые боеголовки[/bold] (объявление вне закона): взвести боеголовку без санкции командования фракции во время объявленной войны.
 
-  ## Article IV: Ordinances of Caelestinus Central
-  - [bold]Brandishing[/bold] (Citation, 5,000; a judge may set 2,000 to 10,000): Carrying a weapon drawn, unholstered or unbagged aboard Central.
-  - [bold]Discharge[/bold] (Banishment, 100,000; a judge may set 75,000 to 150,000): Firing a weapon aboard Central.
-  - [bold]Breach of Neutral Ground[/bold] (Banishment, 100,000; a judge may set 75,000 to 150,000): Waging faction war aboard Central, or within its sanctuary.
-  - [bold]Docking Order[/bold] (Citation, 10,000; a judge may set 5,000 to 20,000): Docking against the dockmaster's word, or keeping ship weapons hot within the sanctuary.
-  - [bold]Undeclared Material[/bold] (Citation, 25,000; a judge may set 15,000 to 40,000): Failing to declare unlawful material on docking. Charged together with Article I.
-  - [bold]Concealment[/bold] (Citation, 5,000; a judge may set 2,000 to 10,000): Refusing to show identification to a judge.
+  ## Статья IV: Правила Целестина-Центрального
+  - [bold]Демонстрация оружия[/bold] (взыскание, 5000; судья может назначить от 2000 до 10 000): носить на Центральном оружие в руках, вне кобуры или сумки.
+  - [bold]Стрельба[/bold] (изгнание, 100 000; судья может назначить от 75 000 до 150 000): стрелять на Центральном.
+  - [bold]Нарушение нейтралитета[/bold] (изгнание, 100 000; судья может назначить от 75 000 до 150 000): вести войну фракций на Центральном или в его зоне убежища.
+  - [bold]Порядок стыковки[/bold] (взыскание, 10 000; судья может назначить от 5000 до 20 000): стыковаться вопреки слову начальника дока или держать корабельные орудия наготове в зоне убежища.
+  - [bold]Незадекларированный материал[/bold] (взыскание, 25 000; судья может назначить от 15 000 до 40 000): не заявить о незаконном материале при стыковке. Вменяется вместе со статьёй I.
+  - [bold]Сокрытие личности[/bold] (взыскание, 5000; судья может назначить от 2000 до 10 000): отказаться показать судье удостоверение.
 
-  ## General clauses
-  - [bold]Drift is no defence.[/bold] A judge may weigh it in setting the penalty, never in deciding guilt.
-  - [bold]Declared war.[/bold] While war is declared, Murder, Assault and Piracy do not apply between combatants of the warring factions. Never for neutrals or Vagrants, and never aboard Central.
-  - [bold]Salvage right.[/bold] A vessel is derelict only when no holder of its deed is aboard or nearby and it has gone unclaimed for twenty minutes.
-  - [bold]Custom charges.[/bold] The Bench may post ordinances for the round, or bring a charge not written here.
-  - [bold]Pardon.[/bold] Only the Bench may pardon a ticket. A pardon returns everything that was taken.
+  ## Общие положения
+  - [bold]Дрейф — не оправдание.[/bold] Судья может учесть его, назначая наказание, но не решая вопрос о вине.
+  - [bold]Объявленная война.[/bold] Пока объявлена война, убийство, нападение и пиратство не вменяются бойцам воюющих фракций друг против друга. На нейтральных лиц и бродяг это не распространяется никогда, как и на территорию Центрального.
+  - [bold]Право спасателя.[/bold] Судно считается брошенным, только если рядом и на борту нет никого с документом о владении и если на него никто не заявлял прав двадцать минут.
+  - [bold]Особые обвинения.[/bold] Скамья может издавать правила на раунд и предъявлять обвинения, не записанные здесь.
+  - [bold]Помилование.[/bold] Отменить квитанцию может только Скамья. Помилование возвращает всё, что было взято.
 
-  ## Tickets
-  Judges ticket from the Bench app on their PDA, or a Bench terminal. The offender must be standing close by. The fine comes out of their account straight away and the judge hands them the stamped ticket.
-  - Whatever they can't pay is Bench debt. Half of everything they earn goes to it until it is cleared.
-  - Debt still owed after 30 minutes, or over 50,000, marks them Wanted until it is paid.
-  - An Outlawry ticket marks them Wanted at once and puts a bounty on them.
-  - The Bench's limits: a law counts once per ticket, one ticket fines at most 200,000, and nobody is fined more than 400,000 in a round. Past that, the ticket still stands but the fine stops.
+  ## Квитанции
+  Судьи выписывают квитанции в приложении Скамьи на КПК или на терминале Скамьи. Нарушитель должен стоять рядом. Штраф сразу списывается с его счёта, а судья вручает ему квитанцию с печатью.
+  - То, что он не может заплатить, становится долгом перед Скамьёй. Пока долг не погашен, на него уходит половина любого заработка.
+  - Если долг не погашен через 30 минут или превышает 50 000, должника объявляют в розыск, пока он не заплатит.
+  - Квитанция об объявлении вне закона сразу отправляет в розыск и назначает награду.
+  - Ограничения Скамьи: один закон учитывается в квитанции один раз, одна квитанция штрафует не более чем на 200 000, и никого не штрафуют более чем на 400 000 за раунд. Сверх этого квитанция остаётся в силе, но штраф больше не растёт.
 </Document>

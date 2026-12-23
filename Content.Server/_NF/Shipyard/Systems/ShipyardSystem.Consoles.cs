@@ -602,9 +602,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             foreach (var (account, taxCoeff) in component.TaxAccounts)
             {
                 var tax = CalculateSalesTax(originalBill, taxCoeff);
-                _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax); // BlackMarketShipyardTax->ShipyardTAx
+                _bank.TrySectorDeposit(_bank.ResolveTaxAccount(uid, account), tax, LedgerEntryType.ShipyardTax); // BlackMarketShipyardTax->ShipyardTAx // Forge-Change: local station taxes
                 bill -= tax;
             }
+            bill -= _bank.PayLocalTax(uid, Content.Server._Forge.Bank.LocalTaxKind.Shipyard, originalBill); // Forge-Change
             bill = int.Max(0, bill);
 
             PayShipSale(player, bill, treasuryCompany, treasuryRefund);

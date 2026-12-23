@@ -111,6 +111,20 @@ public sealed partial class GeneticsSystem
     }
 
     /// <summary>
+    /// Whether this breed takes part in any hybrid at all.
+    /// </summary>
+    public bool IsCrossParent(string prototypeId)
+    {
+        foreach (var proto in Prototypes.EnumeratePrototypes<GenePrototype>())
+        {
+            if (proto.Complex && proto.Parents.Any(parent => parent.Id == prototypeId))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
     /// A species by its own name. Its mob prototype is called after a placeholder character.
     /// </summary>
     public string EntityName(string prototypeId)
@@ -161,7 +175,7 @@ public sealed partial class GeneticsSystem
 
     private static bool IsBodyForm(GenePrototype proto)
     {
-        return proto.PolymorphPool.Count > 0 || proto.SpeciesTarget != null || proto.SpeciesForm;
+        return IsWholeForm(proto) || proto.SpeciesForm;
     }
 
     private GeneRoundPayload BuildPayload(GenePrototype proto, GeneBranch branch, List<string> recipe, int offset)
@@ -461,7 +475,7 @@ public sealed partial class GeneticsSystem
         return hints;
     }
 
-    private string CrossParents(GenePrototype proto)
+    public string CrossParents(GenePrototype proto)
     {
         if (!proto.Complex || proto.Parents.Count < 2)
             return string.Empty;

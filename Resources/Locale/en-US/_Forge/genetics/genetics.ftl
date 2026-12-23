@@ -337,19 +337,19 @@ gene-strong-stomach-name = Strong stomach
 gene-strong-stomach-desc = Rotten and spoiled meat no longer sickens you. Naturally toxic or acidic flesh (xeno and the like) still burns.
 
 gene-unstable-dna-name = Unstable DNA chain
-gene-unstable-dna-desc = Rewrite the body into living slime. Shift between a flesh blob and a slimeperson — each change tears 5 slash of tissue.
+gene-unstable-dna-desc = The skin slips off and the body turns into living meat with a maw in its chest. It can collapse into a clot and stand up again, each change tears 5 slash.
 
 gene-stabilized-dna-name = Stabilized DNA
 gene-stabilized-dna-desc = Strip every other beneficial and harmful mutation. In return, cellular damage heals at an extraordinary rate.
 
 gene-bone-weapon-name = Combat skeleton
-gene-bone-weapon-desc = Grow a bone blade straight into your hand. Forcing it out costs 15 slash. Press again to retract it.
+gene-bone-weapon-desc = Pull a bone out of yourself and fight with it like a spear, or throw it. A second action grows bone armor and a helmet. The bone costs 15 slash, the armor 20.
 
 gene-atomic-metabolism-name = Atomic metabolism
 gene-atomic-metabolism-desc = Convert radiation into healing and nutrition — about three hit points and some satiety per rad. You glow green and leak a little radiation yourself.
 
 gene-organ-adapt-name = Organ adaptation
-gene-organ-adapt-desc = Skin hardens against vacuum and internal pressure drops (half blood volume). A biological air reserve (~2 min) appears inside your backpack without taking the back slot.
+gene-organ-adapt-desc = Skin holds against vacuum, but there is half the blood. A sac with two minutes of oxygen grows inside: it opens by itself without air and fills up when there is some.
 
 gene-telekinesis-blocked = You cannot reach that through the obstruction.
 gene-telekinesis-pull = The object lifts — steer it with your cursor.
@@ -367,18 +367,18 @@ gene-telepathy-heard = A voice speaks inside your head
 gene-telepathy-sent = The thought is gone.
 gene-telepathy-admin = TELEPATHY: {$user} → {$target}: {$message}
 
-gene-slime-form-activate = Your flesh softens into living slime.
-gene-slime-form-humanoid = You pull yourself into a humanoid slime body.
-gene-slime-form-blob = You collapse into an amorphous blob.
-gene-slime-form-fail = The slime refuses to reshape.
+gene-slime-form-activate = Your skin slips off and the meat below stirs.
+gene-slime-form-humanoid = You pull the meat back onto your bones.
+gene-slime-form-blob = You collapse into a clot of flesh.
+gene-slime-form-fail = The flesh refuses to change shape.
 
 gene-stabilized-stripped = The genome sheds {$count} conflicting mutations.
 
-gene-bone-weapon-retracted = The bone blade sinks back into your arm.
-gene-bone-weapon-grown = Bone splits the skin and hardens into a blade.
-gene-bone-weapon-drop = The blade tears free but your hands are full.
+gene-bone-weapon-retracted = The bone sinks back into your body.
+gene-bone-weapon-grown = You pull a bone out of yourself with a crunch.
+gene-bone-weapon-drop = Your hands are full, nothing to pull the bone with.
 
-gene-organ-adapt-activate = A biological air reserve forms in your body. Your blood thins.
+gene-organ-adapt-activate = A sac of air grows in your chest. Your blood thins.
 gene-organ-adapt-sac-fail = The biological air reserve fails to form.
 
 metabolizer-type-strong-stomach = strong stomach
@@ -393,17 +393,15 @@ ent-ActionGeneticTelekinesisFling = Telekinetic fling
     .desc = Hurl your telekinetic hold toward a point.
 ent-ActionGeneticTelepathy = Telepathy
     .desc = Send a silent mental message to a visible mind.
-ent-ActionGeneticSlimeTransform = Slime transformation
-    .desc = Toggle between blob and slimeperson. Costs 5 slash.
-ent-ActionGeneticBoneWeapon = Grow bone blade
-    .desc = Grow or retract a bone blade. Growing costs 15 slash.
+ent-ActionGeneticSlimeTransform = Flesh collapse
+    .desc = Collapse into a clot of flesh or stand up again. Costs 5 slash.
+ent-ActionGeneticBoneWeapon = Pull out a bone
+    .desc = Pull a bone spear out of the body or put it back. Costs 15 slash.
 
-ent-GeneBoneBlade = bone blade
-    .desc = A jagged blade of living bone forced out through flesh. It still feels warm.
-ent-ClothingBackGeneticAirSac = biological air sac
-    .desc = A living bladder of respiratory mix fused into the back. Roughly two minutes of breathable gas.
-ent-MobGeneSlimeBlob = flesh slime blob
-    .desc = An unstable clot of living slime. It can reshape into a slimeperson body.
+ent-ClothingBackGeneticAirSac = air sac
+    .desc = A living sac of oxygen grown inside a body.
+ent-MobGeneSlimeBlob = clot of flesh
+    .desc = A heaving lump of meat and bone. It used to walk on two legs.
 
 # Research / ports / guidebook
 
@@ -466,7 +464,7 @@ genetics-cross-pair = {$a} × {$b}
 genetics-cross-same = Both samples are the same breed.
 genetics-cross-dirty = Both samples must be cleaned to 80%.
 genetics-cross-damaged = The breed trace is damaged. Take a new sample.
-genetics-cross-none = These two breeds do not meet.
+genetics-cross-none = These two breeds do not match. Neither takes part in any hybrid.
 genetics-cross-done = Spliced breed. End {$codon}.
 genetics-sequence-entity = {$entity}  {$sequence}  x{$copies}
 genetics-sequence-entity-header = Breed trace.
@@ -496,13 +494,13 @@ genetics-pcr-eject = Eject tube
 genetics-pcr-loaded = A tube is in the block.
 genetics-pcr-empty-slot = The block is empty.
 genetics-pcr-examine = Bath: {$setting}. {$loaded}
-genetics-pcr-cold = Too cold. Switch the block to warm.
-genetics-pcr-reagents = Reagents missing. Each pass takes 1u of a seed, replicase and any link.
+genetics-pcr-cold = The block is cool, the sample rests.
+genetics-pcr-reagents = Not enough reagents. A pass takes 1u of seed and 1u of replicase.
 genetics-pcr-primers = Two different seeds in the block or tube. Leave one.
-genetics-pcr-wrong = The seed is for another branch. Purity dropped.
+genetics-pcr-wrong = The wrong seed warped the gene. The recipe is ruined.
 genetics-pcr-clean = A proofreading pass. Purity {$purity}%.
 genetics-pcr-double = Fragment doubled, {$copies} copies.
-genetics-pcr-hot = The hot pass doubled the copies but damaged one mark.
+genetics-pcr-hot = Hot pass: {$copies} copies. The recipe held, purity dropped.
 genetics-pcr-capped = Copies are already at the maximum.
 
 genetics-cut-open = Carrier opened. End {$codon}.
@@ -559,11 +557,11 @@ genetics-tube-mutate-primers = Two different seeds in the tube. Only one can set
 
 genetics-step-enzyme = {$name} ({$codon})
 genetics-step-empty = The sample is spent and no longer needed.
-genetics-step-blood = For a new gene, pour in 1u of the seed for the branch you want, then mutagen. For a hybrid, clean the sample to 80%: heat block on warm, passes: {$passes}.
+genetics-step-blood = For a new gene pour in 1u of the seed for the branch you want, then mutagen. For a hybrid heat the sample in the thermal block on warm, no reagents needed. Passes: {$passes}.
 genetics-step-blood-clean = For a hybrid, touch the sample to a clean sample of another breed. For a new gene, pour in 1u of the seed for the branch you want, then mutagen.
-genetics-step-clean = Clean the sample to 80%. Heat block on warm, {$branch} seed, replicase and any link. Passes: {$passes}.
-genetics-step-broken = The recipe is damaged beyond repair. Take a new sample and keep the block off hot.
-genetics-step-amplify = Amplify to {$needed} copies, {$copies} now. Heat block on warm, {$branch} seed, replicase and any link. Passes: {$passes}.
+genetics-step-clean = Clean the sample to 80%. Thermal block on warm, {$branch} seed and replicase, 1u each per pass. Passes: {$passes}. The wrong seed ruins the gene.
+genetics-step-broken = The recipe is damaged beyond repair. Pour in seed and mutagen again, or take a new sample.
+genetics-step-amplify = Grow it to {$needed} copies, now {$copies}. {$branch} seed, replicase and a link from the recipe: {$links}. Passes on warm: {$passes}. One is enough on hot, but the recipe breaks with a {$risk}% chance.
 genetics-step-cut = Cut the sample and an empty carrier with the same enzyme. Works: {$enzymes}.
 genetics-step-ligate = The sample is cut: {$enzyme}. Open a carrier with the same enzyme, add 1u of splicease and touch the sample to the carrier.
 genetics-step-carrier-closed = Open the carrier with the same enzyme as the sample.
@@ -589,3 +587,88 @@ genetics-stage-amplify = 3. Copies
 genetics-stage-cut = 4. Cut
 genetics-stage-ligate = 5. Splice
 genetics-stage-culture = 6. Plate
+
+genetics-cross-none-one = These two breeds do not match. {$entity} can make a hybrid, but with another breed.
+genetics-cross-none-both = These two breeds do not match. Both can make hybrids, but with other breeds.
+genetics-pcr-nothing = Nothing to process in this tube.
+genetics-pcr-links = No links. Copying takes 1u of a link from the recipe per pass.
+genetics-pcr-links-wrong = The block or the tube holds a link that is not in the recipe. The pass did not start.
+genetics-pcr-hot-broken = Hot pass: {$copies} copies, but the recipe is ruined.
+genetics-pcr-blood-hot = The blood curdled and the breed trace is damaged.
+genetics-pcr-blood-ready = The blood is already clean.
+
+ent-ActionGeneticBoneArmor = Bone armor
+    .desc = Grow bone armor or draw it back in. Costs 20 slash. The head and outer clothing slots must be free.
+ent-GeneBoneSpear = bone spear
+    .desc = A long bone pulled out of a living body. It stabs and flies like a spear.
+ent-ClothingOuterGeneBoneArmor = living bone armor
+    .desc = Ribs and plates of bone that have grown over the skin.
+ent-ClothingHeadGeneBoneHelmet = living bone helmet
+    .desc = A second skull grown over the first.
+ent-GeneBonePlateBase = bone plate
+    .desc = A slab of living bone. It crumbles as soon as it leaves the armor.
+ent-GeneBonePlateChest = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+ent-GeneBonePlateLimb = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+ent-GeneBonePlateHead = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+
+gene-bone-armor-grown = Bones push through your skin and lock into armor.
+gene-bone-armor-retracted = The armor sinks back under your skin.
+gene-bone-armor-blocked = Clothing is in the way. Free your head or take off your outer clothing.
+
+gene-cross-ancestor-name = ancestral strength
+gene-cross-ancestor-desc = Muscles that remember the trees. A tougher body that tires later.
+gene-cross-prowl-name = fox step
+gene-cross-prowl-desc = Paws that grip any floor. Slightly faster and never slips.
+gene-cross-ninelives-name = nine lives
+gene-cross-ninelives-desc = A body that clings to life and shrugs off a tenth of the damage.
+gene-cross-coldblood-name = even blood
+gene-cross-coldblood-desc = Blood that keeps its own heat. The body warms and cools slowly.
+gene-cross-echo-name = dark hearing
+gene-cross-echo-desc = Senses blend into a picture: living heat shows through the dark.
+gene-cross-bulwark-name = bull build
+gene-cross-bulwark-desc = Heavy bone and a thick neck. Takes a hit better and hits harder.
+gene-cross-hoarder-name = hoarder stomach
+gene-cross-hoarder-desc = Spoiled meat does no harm and drink barely reaches the head.
+gene-cross-hollowbone-name = hollow bones
+gene-cross-hollowbone-desc = Bones light as down. Runs much faster but takes more damage.
+gene-cross-pilferer-name = raccoon fingers
+gene-cross-pilferer-desc = Other people's pockets open fast and in silence.
+gene-cross-marsh-name = marsh skin
+gene-cross-marsh-desc = Slime on the skin washes off acid, poison and radiation.
+
+# Tuning
+genetics-step-tune = It can be tuned: 1u of leach on cool cuts the gene's load to -{$next} (now -{$cut}). Chance to ruin the recipe {$risk}%.
+genetics-step-tuned = The gene is tuned to the limit, load -{$cut}.
+genetics-tune-raw = Only a clean sample with an intact gene and at least {$needed} copies can be tuned.
+genetics-tune-capped = The gene is already tuned to the limit.
+genetics-tune-broken = The leach ate through the recipe. The gene is ruined.
+genetics-tune-done = The excess is gone. Gene load -{$cut}.
+genetics-cassette-tuned = Tuned gene: load -{$cut}.
+
+# Orders
+genetics-console-tab-orders = Orders
+genetics-order-guide = Touch a finished cassette to the console and it pays out. A new order comes in 10 minutes.
+genetics-order-gene = Gene: {$gene}
+genetics-order-gene-desc = Branch: {$source}. The order changes in {$minutes} min.
+genetics-order-load = Tuned gene: {$gene}, load up to {$load}
+genetics-order-load-desc = Branch: {$source}. Cut the load by tuning, the promoter does not count. The order changes in {$minutes} min.
+genetics-order-hybrid = Hybrid: {$gene}
+genetics-order-hybrid-desc = Pair: {$source}. The order changes in {$minutes} min.
+genetics-order-reward = {$reward} credits
+genetics-order-sold = This gene has already been sold this shift.
+genetics-order-broken = The recipe in this cassette is damaged, nobody will buy it.
+genetics-order-none = This cassette fits none of the orders.
+genetics-order-heavy = The gene is too heavy: load {$load}, the order takes up to {$max}. Tuning helps.
+genetics-order-done = Order filled: {$reward} credits.
+
+# Contracts
+wf-contractor-gene-bank = Gene Bank
+wf-contractor-gene-bank-desc = Collects cassettes of rare genes. It pays for an exact recipe, not for bulk.
+wf-contractor-gene-bank-employer = the sector's medical centers
+wf-contract-gene-bank-title = {$gene}
+wf-contract-gene-bank-gene-brief = The bank needs a cassette of this gene. Branch: {$source}. Put it in the contract crate and close the crate on {$destination}.
+wf-contract-gene-bank-tuned-brief = A cassette of a tuned gene is wanted. Branch: {$source}. The promoter does not count. Put it in the contract crate and close the crate on {$destination}.
+wf-contract-gene-bank-hybrid-brief = A cassette of a hybrid is wanted. Pair: {$source}. Put it in the contract crate and close the crate on {$destination}.

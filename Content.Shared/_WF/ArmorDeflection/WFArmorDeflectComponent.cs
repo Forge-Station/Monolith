@@ -21,9 +21,11 @@ public sealed partial class WFArmorDeflectComponent : Component
     [DataField]
     public FixedPoint2 Threshold = 24;
 
+    /// Forge-Change-Start: steel-core pistol rounds (0.235 and up) get through
     /// <summary>A round with at least this much armour penetration always gets through.</summary>
     [DataField]
-    public float PenetratingArmorPenetration = 0.3f;
+    public float PenetratingArmorPenetration = 0.23f;
+    /// Forge-Change-End
 
     /// <summary>Spread of the ricochet around the direction the round came from.</summary>
     [DataField]

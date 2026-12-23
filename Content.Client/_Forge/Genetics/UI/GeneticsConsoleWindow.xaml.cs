@@ -35,6 +35,7 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
         MainTabs.SetTabTitle(0, Loc.GetString("genetics-console-tab-sample"));
         MainTabs.SetTabTitle(1, Loc.GetString("genetics-console-tab-journal"));
         MainTabs.SetTabTitle(2, Loc.GetString("genetics-console-tab-hybrids"));
+        MainTabs.SetTabTitle(3, Loc.GetString("genetics-console-tab-orders"));
         JournalSearch.OnTextChanged += _ => RefreshJournal();
     }
 
@@ -46,6 +47,7 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
         PopulateSample(state);
         PopulateJournal(state);
         PopulateHybrids(state);
+        PopulateOrders(state);
     }
 
     #region Left column
@@ -263,6 +265,23 @@ public sealed partial class GeneticsConsoleWindow : DefaultWindow
                 Loc.GetString("genetics-cross-pair", ("a", parent), ("b", "?")),
                 NeutralColor,
                 Loc.GetString("genetics-console-hybrid-unknown")));
+        }
+    }
+
+    private void PopulateOrders(GeneticsConsoleBoundUserInterfaceState state)
+    {
+        OrderList.RemoveAllChildren();
+        foreach (var order in state.Orders)
+        {
+            var box = AddCard(OrderList, AccentColor);
+            box.AddChild(TitleRow(
+                order.Title,
+                TextColor,
+                Loc.GetString("genetics-order-reward", ("reward", order.Reward))));
+            box.AddChild(Text(Loc.GetString(
+                $"genetics-order-{order.Kind.ToString().ToLowerInvariant()}-desc",
+                ("source", order.Source),
+                ("minutes", order.MinutesLeft))));
         }
     }
 

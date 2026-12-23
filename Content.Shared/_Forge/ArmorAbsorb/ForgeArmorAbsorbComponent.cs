@@ -22,9 +22,11 @@ public sealed partial class ForgeArmorAbsorbComponent : Component
     [DataField]
     public FixedPoint2 Threshold = 18;
 
-    /// <summary>A round with at least this much armour penetration always gets through.</summary>
+    /// <summary>
+    /// A round with at least this much armour penetration always gets through. Steel-core pistol rounds start at 0.235.
+    /// </summary>
     [DataField]
-    public float PenetratingArmorPenetration = 0.3f;
+    public float PenetratingArmorPenetration = 0.23f;
 
     [DataField]
     public SoundSpecifier? Sound = new SoundPathSpecifier("/Audio/Weapons/Guns/Hits/bullet_hit.ogg");

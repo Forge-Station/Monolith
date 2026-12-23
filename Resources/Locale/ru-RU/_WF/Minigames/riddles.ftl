@@ -4,7 +4,9 @@
 wf-minigame-riddle-1-question = Чем дальше идёшь, тем больше нас оставляешь. Что мы?
 wf-minigame-riddle-1-answer = Следы
 wf-minigame-riddle-1-wrong-1 = Вдохи
-wf-minigame-riddle-1-wrong-2 = Кредиты
+# Forge-Change-Start: credits are called thalers
+wf-minigame-riddle-1-wrong-2 = Талеры
+# Forge-Change-End
 wf-minigame-riddle-1-wrong-3 = Воспоминания
 
 wf-minigame-riddle-2-question = У меня есть ядро и оболочка, но я не небесное тело; во мне скрыта кость, но я никогда не был жив. Что я?

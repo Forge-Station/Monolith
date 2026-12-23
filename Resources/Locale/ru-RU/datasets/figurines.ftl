@@ -89,7 +89,9 @@ figurines-lawyer-5 = Сначала подпишите контракт.
 figurines-cargotech-1 = ДРАКОН НА ТОРГОВОМ ПОСТУ!
 figurines-cargotech-2 = Я продал станцию!
 figurines-cargotech-3 = Запрос на мозги? У меня нет мозгов.
-figurines-cargotech-4 = Ты стоишь 3000 кредитов. Мои поздравления.
+# Forge-Change-Start: credits are called thalers
+figurines-cargotech-4 = Ты стоишь 3000 талеров. Мои поздравления.
+# Forge-Change-End
 figurines-cargotech-5 = Запрос на овощи? Их всё равно никто не ест.
 figurines-cargotech-6 = МЫ ОТДЕЛЯЕМСЯ!! СЛАВЬСЯ КАРГОНИЯ!!
 figurines-salvage-1 = Мегафауна? Это было мега легко.
@@ -183,7 +185,9 @@ figurines-chaplain-6 = Вампиров не существует.
 figurines-chef-1 = Клянусь, это не человеческое мясо.
 figurines-chef-2 = Больше кремово-банановых пирогов?
 figurines-chef-3 = Как вам суши-карусель?
-figurines-chef-4 = С вас 1000 кредитов.
+# Forge-Change-Start: credits are called thalers
+figurines-chef-4 = С вас 1000 талеров.
+# Forge-Change-End
 figurines-chef-5 = На месте или с собой?
 figurines-chef-6 = Куда пропал Пун Пун? Понятия не имею.
 figurines-bartender-1 = Где моя обезьянка?

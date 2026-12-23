@@ -33,8 +33,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -90,8 +90,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.92
+    sprintModifier: 0.92
   
 # TSFMC M86 Mk.3(R) hardsuit
 - type: entity
@@ -236,8 +236,8 @@
         Shock: 0.8
         Caustic: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.88
+    sprintModifier: 0.88
   - type: StaminaDamageResistance
     coefficient: 0.2
   - type: PirateBountyItem
@@ -400,8 +400,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.1
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: HeldSpeedModifier
   - type: Reflect
     reflectProb: 0.25 # Forge: the ablative coat takes over part of the laser defence
@@ -457,8 +457,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.2
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false

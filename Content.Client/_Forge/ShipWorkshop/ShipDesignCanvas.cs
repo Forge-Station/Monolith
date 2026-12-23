@@ -10,6 +10,16 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._Forge.ShipWorkshop;
 
+public enum ShipDesignTool : byte
+{
+    Brush,
+    Line,
+    Rectangle,
+    Frame,
+    Fill,
+    Pipette,
+}
+
 /// <summary>
 /// The drawing board: a top-down grid of tiles, north up. Left button paints, right erases, the wheel zooms and the
 /// middle button drags the sheet.
@@ -17,6 +27,17 @@ namespace Content.Client._Forge.ShipWorkshop;
 public sealed class ShipDesignCanvas : Control
 {
     private const float MaxZoom = 8f;
+    private const int MaxHistory = 60;
+
+    /// <summary>Drawings before each change, newest last.</summary>
+    private readonly List<ShipDesignCell[]> _undo = new();
+    private readonly List<ShipDesignCell[]> _redo = new();
+
+    private ShipDesignTool _tool;
+
+    /// <summary>The corner a line or rectangle is being dragged from.</summary>
+    private (int X, int Y)? _from;
+    private (int X, int Y)? _to;
 
     private readonly IPrototypeManager _prototype;
     private readonly Font _font;
@@ -41,8 +62,24 @@ public sealed class ShipDesignCanvas : Control
     public byte Rotation;
     public bool Mirror;
 
+    /// <summary>Cells the design check complains about.</summary>
+    public HashSet<(int X, int Y)> Marked = new();
+
     public event Action? Changed;
     public event Action? Rotated;
+
+    /// <summary>The pipette took a brush off the board.</summary>
+    public event Action<ShipPartPrototype>? Picked;
+
+    public ShipDesignTool Tool
+    {
+        get => _tool;
+        set
+        {
+            _tool = value;
+            _from = null;
+        }
+    }
 
     public ShipDesignCanvas(IPrototypeManager prototype, IResourceCache resources, ShipPartVisuals visuals)
     {
@@ -64,7 +101,43 @@ public sealed class ShipDesignCanvas : Control
 
     public List<ShipDesignCell> Cells => _cells.Values.ToList();
 
+    public void Undo()
+    {
+        Restore(_undo, _redo);
+    }
+
+    public void Redo()
+    {
+        Restore(_redo, _undo);
+    }
+
+    private void Restore(List<ShipDesignCell[]> from, List<ShipDesignCell[]> to)
+    {
+        if (from.Count == 0)
+            return;
+
+        to.Add(_cells.Values.ToArray());
+        var cells = from[^1];
+        from.RemoveAt(from.Count - 1);
+        Set(cells);
+    }
+
+    private void Remember()
+    {
+        _undo.Add(_cells.Values.ToArray());
+        if (_undo.Count > MaxHistory)
+            _undo.RemoveAt(0);
+
+        _redo.Clear();
+    }
+
     public void Load(IEnumerable<ShipDesignCell> cells)
+    {
+        Remember();
+        Set(cells);
+    }
+
+    private void Set(IEnumerable<ShipDesignCell> cells)
     {
         _cells.Clear();
         foreach (var cell in cells)
@@ -111,16 +184,40 @@ public sealed class ShipDesignCanvas : Control
             return;
         }
 
-        if (args.Function == EngineKeyFunctions.UIClick)
-            _painting = true;
-        else if (args.Function == EngineKeyFunctions.UIRightClick)
-            _erasing = true;
-        else
+        var left = args.Function == EngineKeyFunctions.UIClick;
+        if (!left && args.Function != EngineKeyFunctions.UIRightClick)
             return;
 
-        _last = null;
-        Apply(args.RelativePosition);
         args.Handle();
+        if (CellAt(args.RelativePosition) is not { } at)
+            return;
+
+        if (Tool == ShipDesignTool.Pipette)
+        {
+            if (left)
+                Pick(at);
+            return;
+        }
+
+        _painting = left;
+        _erasing = !left;
+
+        // One press is one step of undo, however far it is dragged.
+        Remember();
+        switch (Tool)
+        {
+            case ShipDesignTool.Brush:
+                _last = null;
+                Stroke(at);
+                break;
+            case ShipDesignTool.Fill:
+                PlaceAll(FillArea(at));
+                break;
+            default:
+                _from = at;
+                _to = at;
+                break;
+        }
     }
 
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
@@ -128,11 +225,21 @@ public sealed class ShipDesignCanvas : Control
         base.KeyBindUp(args);
 
         if (args.Function == ContentKeyFunctions.MouseMiddle)
+        {
             _panning = false;
-        else if (args.Function == EngineKeyFunctions.UIClick)
-            _painting = false;
-        else if (args.Function == EngineKeyFunctions.UIRightClick)
-            _erasing = false;
+            return;
+        }
+
+        var left = args.Function == EngineKeyFunctions.UIClick;
+        if (left ? !_painting : args.Function != EngineKeyFunctions.UIRightClick || !_erasing)
+            return;
+
+        if (_from != null)
+            PlaceAll(Shape());
+
+        _from = null;
+        _painting = false;
+        _erasing = false;
     }
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
@@ -143,11 +250,16 @@ public sealed class ShipDesignCanvas : Control
         {
             _pan += (args.RelativePosition - _panFrom) * UIScale;
             _panFrom = args.RelativePosition;
+            return;
         }
-        else if (_painting || _erasing)
-        {
-            Apply(args.RelativePosition);
-        }
+
+        if (!_painting && !_erasing || CellAt(args.RelativePosition) is not { } at)
+            return;
+
+        if (Tool == ShipDesignTool.Brush)
+            Stroke(at);
+        else if (_from != null)
+            _to = at;
     }
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -163,23 +275,120 @@ public sealed class ShipDesignCanvas : Control
         args.Handle();
     }
 
-    private void Apply(Vector2 position)
+    private (int X, int Y)? CellAt(Vector2 position)
     {
         var at = (position * UIScale - Origin) / CellSide;
         var x = (int) MathF.Floor(at.X);
         var y = _size - 1 - (int) MathF.Floor(at.Y);
-        if (x < 0 || y < 0 || x >= _size || y >= _size || _last == (x, y))
+        return x < 0 || y < 0 || x >= _size || y >= _size ? null : (x, y);
+    }
+
+    private void Stroke((int X, int Y) at)
+    {
+        if (_last == at)
             return;
 
-        _last = (x, y);
-        Place(x, y, Rotation);
+        _last = at;
+        PlaceAll(new[] { at });
+    }
 
-        // Mirrored across the vertical middle line, with east and west swapped.
-        var mirrored = _size - 1 - x;
-        if (Mirror && mirrored != x)
-            Place(mirrored, y, Rotation is 1 or 3 ? (byte) (4 - Rotation) : Rotation);
+    /// <summary>Paints or erases the cells, and their mirror images when mirroring.</summary>
+    private void PlaceAll(IEnumerable<(int X, int Y)> cells)
+    {
+        var done = new HashSet<(int, int)>();
+        foreach (var (x, y) in cells)
+        {
+            if (done.Add((x, y)))
+                Place(x, y, Rotation);
+
+            // Mirrored across the vertical middle line, with east and west swapped.
+            var mirrored = _size - 1 - x;
+            if (Mirror && done.Add((mirrored, y)))
+                Place(mirrored, y, Rotation is 1 or 3 ? (byte) (4 - Rotation) : Rotation);
+        }
 
         Changed?.Invoke();
+    }
+
+    /// <summary>The cells of the line or rectangle being dragged.</summary>
+    private IEnumerable<(int X, int Y)> Shape()
+    {
+        if (_from is not { } from || _to is not { } to)
+            yield break;
+
+        if (Tool == ShipDesignTool.Line)
+        {
+            var steps = Math.Max(Math.Abs(to.X - from.X), Math.Abs(to.Y - from.Y));
+            for (var i = 0; i <= steps; i++)
+            {
+                var t = steps == 0 ? 0f : (float) i / steps;
+                yield return ((int) MathF.Round(from.X + (to.X - from.X) * t),
+                    (int) MathF.Round(from.Y + (to.Y - from.Y) * t));
+            }
+
+            yield break;
+        }
+
+        int minX = Math.Min(from.X, to.X), maxX = Math.Max(from.X, to.X);
+        int minY = Math.Min(from.Y, to.Y), maxY = Math.Max(from.Y, to.Y);
+        for (var x = minX; x <= maxX; x++)
+        {
+            for (var y = minY; y <= maxY; y++)
+            {
+                if (Tool == ShipDesignTool.Rectangle || x == minX || x == maxX || y == minY || y == maxY)
+                    yield return (x, y);
+            }
+        }
+    }
+
+    /// <summary>The area around a cell that holds the same as it on the layer being worked on.</summary>
+    private List<(int X, int Y)> FillArea((int X, int Y) start)
+    {
+        var layer = Brush?.Layer ?? ShipPartLayer.Floor;
+
+        string Content((int X, int Y) at)
+        {
+            var found = _cells.Keys
+                .Where(k => k.X == at.X && k.Y == at.Y && k.Layer == layer)
+                .Select(k => _cells[k].Part)
+                .OrderBy(part => part);
+            return string.Join(',', found);
+        }
+
+        var wanted = Content(start);
+        var seen = new HashSet<(int, int)>();
+        var area = new List<(int X, int Y)>();
+        var open = new Stack<(int X, int Y)>();
+        open.Push(start);
+        while (open.TryPop(out var at))
+        {
+            if (at.X < 0 || at.Y < 0 || at.X >= _size || at.Y >= _size || !seen.Add(at) || Content(at) != wanted)
+                continue;
+
+            area.Add(at);
+            open.Push((at.X + 1, at.Y));
+            open.Push((at.X - 1, at.Y));
+            open.Push((at.X, at.Y + 1));
+            open.Push((at.X, at.Y - 1));
+        }
+
+        return area;
+    }
+
+    private void Pick((int X, int Y) at)
+    {
+        var top = _cells
+            .Where(pair => pair.Key.X == at.X && pair.Key.Y == at.Y)
+            .OrderByDescending(pair => pair.Key.Layer)
+            .Select(pair => pair.Value)
+            .FirstOrDefault();
+
+        if (top.Part == null || !_prototype.TryIndex<ShipPartPrototype>(top.Part, out var part))
+            return;
+
+        Brush = part;
+        Rotation = top.Rotation;
+        Picked?.Invoke(part);
     }
 
     private void Place(int x, int y, byte rotation)
@@ -257,7 +466,14 @@ public sealed class ShipDesignCanvas : Control
                     handle.DrawString(_font, new Vector2(left + cell * 0.25f, top + cell * 0.1f), part.Glyph, Color.Black);
             }
 
-            if (part.Rotatable)
+            if (part.Entity is { Id: "Thruster" or "SmallThruster" })
+            {
+                var nozzle = ShipDesignCheck.Nozzle(placed.Rotation);
+                var middle = new Vector2(left + cell / 2, top + cell / 2);
+                var side2 = new Vector2(nozzle.X, -nozzle.Y);
+                handle.DrawLine(middle + side2 * cell * 0.2f, middle + side2 * cell * 0.6f, Color.Orange);
+            }
+            else if (part.Rotatable)
             {
                 var direction = placed.Rotation switch
                 {
@@ -271,11 +487,32 @@ public sealed class ShipDesignCanvas : Control
             }
         }
 
+        foreach (var (x, y) in Marked)
+        {
+            handle.DrawRect(CellBox(x, y), Color.Red, false);
+        }
+
+        if (_from != null)
+        {
+            var preview = _erasing ? Color.FromHex("#ff505060") : Color.FromHex("#60ff8060");
+            foreach (var (x, y) in Shape())
+            {
+                handle.DrawRect(CellBox(x, y), preview);
+            }
+        }
+
         if (Mirror)
         {
             handle.DrawLine(origin + new Vector2(side / 2, 0), origin + new Vector2(side / 2, side),
                 Color.FromHex("#40a0ff80"));
         }
+    }
+
+    private UIBox2 CellBox(int x, int y)
+    {
+        var cell = CellSide;
+        var corner = Origin + new Vector2(x * cell, (_size - 1 - y) * cell);
+        return new UIBox2(corner.X, corner.Y, corner.X + cell, corner.Y + cell);
     }
 
     private ShipPartLayer Order(ShipDesignCell cell)

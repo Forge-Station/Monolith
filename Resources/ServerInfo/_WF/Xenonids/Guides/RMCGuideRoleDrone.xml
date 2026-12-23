@@ -1,21 +1,21 @@
 <Document>
 
-  #So you've just been born into the hive!
-  #Now what?
+  #Итак, вы только что родились в улье!
+  #Что теперь?
 
-  - How do we join? Ghosts can use the Join as Xeno action whenever the hive has burrowed larva waiting. Larva are born when a parasite infects a host, or from the hive core.
-  - Rejoice! We've just joined our hive as a larva. We can't do very much right now, but our potential is limitless!
+  - Как вступить? Призраки могут использовать действие «Присоединиться как ксеноморф», если улья ждут закопанные личинки. Личинки рождаются, когда лицехват заражает жертву, или из ядра улья.
+  - Радуйтесь! Мы вступили в улей личинкой. Сейчас мы мало что можем, но наш потенциал безграничен!
   <Box>
     <GuideEntityEmbed Entity="CMXenoLarva"/>
   </Box>\n
-  - It's time to get to work! As soon as we can, we should try to evolve. This will require us to gain some age by waiting however.
-  - For beginners, becoming a drone is recommended. Drones are responsible for building the hive defenses.
+  - Пора за работу! При первой возможности нужно эволюционировать. Но сначала придётся подождать и подрасти.
+  - Новичкам советуем стать дроном. Дроны отвечают за оборонительные постройки улья.
 
   <Box>
     <GuideEntityEmbed Entity="CMXenoDrone"/>
   </Box>\n
 
-  - Here are a few of the things we can construct!
+  - Вот кое-что из того, что мы можем построить!
 
   <Box>
     <GuideEntityEmbed Entity="WallXenoResin"/>
@@ -23,18 +23,18 @@
     <GuideEntityEmbed Entity="DoorXenoResin"/>
   </Box>\n
 
-  - Another important job of the Drone is to plant weeds.
-  - Weeds allow us to rest to regain our health and energy!
-  - We can also only construct the hive on weeds.
+  - Ещё одна важная работа дрона — сажать сорняки.
+  - На сорняках мы отдыхаем и восстанавливаем здоровье и энергию!
+  - Строить улей тоже можно только на сорняках.
   <Box>
     <GuideEntityEmbed Entity="XenoWeeds"/>
     <GuideEntityEmbed Entity="XenoWeedsSource"/>
     <GuideEntityEmbed Entity="XenoWeeds"/>
   </Box>\n
 
-  - Our final goal is to protect the Queen and plant her eggs so our hive may grow!
-  - Eggs can be placed on hive weeds, and contain parasites. Humans can also plant eggs anywhere, so watch out for eggs in unexpected places.
-  - Parasites can be extracted from the eggs, but be wary that parasites have short lifespans away from the weeds!
+  - Наша главная цель — защищать королеву и сажать её яйца, чтобы улей рос!
+  - Яйца можно ставить на сорняки улья, внутри них лицехваты. Люди тоже могут сажать яйца где угодно, так что ждите их в неожиданных местах.
+  - Лицехватов можно доставать из яиц, но вдали от сорняков они живут недолго!
 
   <Box>
     <GuideEntityEmbed Entity="CMXenoQueen"/>
@@ -43,13 +43,13 @@
     <GuideEntityEmbed Entity="CMXenoParasite"/>
   </Box>\n
 
-  - We can also devour captures and transport them to the hive for nesting!
-  - Find a tall and tackle them by right clicking on them with harm mode enabled.
-  - Once they are restrained, click and drag their sprite into yours to start devouring them, remember to keep tackling after!
-  - After devouring, walk to the closest hive to infect them on a egg, then to nest them do the same motion onto a wall.
+  - Ещё мы можем проглатывать пленников и уносить их в улей, чтобы посадить в гнездо!
+  - Найдите человека и прижмите его к земле: нажимайте по нему правой кнопкой с включённым режимом боя.
+  - Когда он обездвижен, перетащите его спрайт на свой, чтобы начать глотать. После этого не забывайте прижимать его дальше!
+  - Проглотив жертву, идите в ближайший улей и заразите её у яйца, а затем тем же движением перетащите её на стену, чтобы закрепить в гнезде.
 
-  - When a parasite is placed on a living host, a new larva will be born! Rejoice!
-  - Hosts that hold the growing larva are very precious, and should be secured to a resin wall supported by hive weeds as soon as possible. A surgeon can remove a larva from a host, so keep them guarded.
+  - Когда лицехват садится на живую жертву, рождается новая личинка! Радуйтесь!
+  - Заражённые, в которых растёт личинка, очень ценны. Как можно скорее закрепите их на смоляной стене с сорняками улья. Хирург может извлечь личинку, так что охраняйте их.
   <Box>
     <GuideEntityEmbed Entity="CMXenoLarva"/>
   </Box>\n

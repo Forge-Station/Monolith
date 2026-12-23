@@ -5,7 +5,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Shared._Forge.Genetics.Mutations;
 
 /// <summary>
-/// Slimeperson form with a toggle between humanoid slime and amorphous blob.
+/// Lets a body of raw flesh collapse into a clot and stand up again.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class GeneticSlimeFormComponent : Component

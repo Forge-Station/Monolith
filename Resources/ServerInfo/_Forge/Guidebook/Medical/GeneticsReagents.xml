@@ -14,12 +14,10 @@
 <GuideReagentEmbed Reagent="GenePrimerAdaptation"/>
 <GuideReagentEmbed Reagent="GenePrimerMorphology"/>
 
-## Термоблок
-На проход уходит по 1 ед. затравки, репликазы и звена. Звено подойдёт любое, вот самые простые.
+## Репликаза
+Нужна термоблоку на каждый проход с геном, по 1 ед.
 
 <GuideReagentEmbed Reagent="GenePolymerase"/>
-<GuideReagentEmbed Reagent="NucleotideCC"/>
-<GuideReagentEmbed Reagent="NucleotideGG"/>
 
 ## Ферменты
 Каждый режет по своей метке. На консоли такие метки в рецепте подсвечены, и в каждом рецепте есть хотя бы одна.
@@ -33,6 +31,23 @@
 <GuideReagentEmbed Reagent="RestrictEnzymeII"/>
 <GuideReagentEmbed Reagent="RestrictEnzymeIII"/>
 <GuideReagentEmbed Reagent="RestrictEnzymeIV"/>
+
+## Звенья
+Из звеньев термоблок собирает копии гена. Подходит только звено, буквы которого есть в рецепте, 1 ед. на проход. Рецепт виден на консоли после очистки, поэтому заранее звенья не лейте.
+
+<GuideReagentEmbed Reagent="NucleotideAA"/>
+<GuideReagentEmbed Reagent="NucleotideCC"/>
+<GuideReagentEmbed Reagent="NucleotideGG"/>
+<GuideReagentEmbed Reagent="NucleotideTT"/>
+<GuideReagentEmbed Reagent="NucleotideFF"/>
+<GuideReagentEmbed Reagent="NucleotideET"/>
+<GuideReagentEmbed Reagent="NucleotideHE"/>
+<GuideReagentEmbed Reagent="NucleotideCG"/>
+<GuideReagentEmbed Reagent="NucleotideAT"/>
+<GuideReagentEmbed Reagent="NucleotideTA"/>
+<GuideReagentEmbed Reagent="NucleotideGA"/>
+<GuideReagentEmbed Reagent="NucleotideTC"/>
+<GuideReagentEmbed Reagent="NucleotideBD"/>
 
 ## Сшивание и снятие
 Сшиваза соединяет пробу с носителем, 1 ед. на шов. Вытрава снимает гены прямо в теле.

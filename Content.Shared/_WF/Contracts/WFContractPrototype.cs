@@ -1,3 +1,4 @@
+using Content.Shared._Forge.Genetics; // Forge-Change: genetics contracts
 using Content.Shared._Mono.Company;
 using Content.Shared._WF.Encounters;
 using Content.Shared.Stacks;
@@ -293,6 +294,12 @@ public sealed partial class WFContractGoods
     /// <summary>Market value of one, for a tag line or to override the estimate.</summary>
     [DataField]
     public int? Value;
+
+    /// Forge-Change-Start: genetics contracts
+    /// <summary>Only a cassette with one gene fits, picked at random when the offer is posted. One such line per contract.</summary>
+    [DataField]
+    public GeneOrderKind? Gene;
+    /// Forge-Change-End
 }
 
 /// <summary>Destroy an encounter's ships.</summary>

@@ -106,8 +106,8 @@
         Radiation: 0.9
         Caustic: 0.75
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: SubdermalImplant
     pullingAssistSlowdownPenaltyModifier: 0.25
     pullingAssistMassPenaltyModifier: 0.25
@@ -167,8 +167,8 @@
         Radiation: 1
         Caustic: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: SubdermalImplant
     pullingAssistSlowdownPenaltyModifier: 0.1
     pullingAssistMassPenaltyModifier: 0.1

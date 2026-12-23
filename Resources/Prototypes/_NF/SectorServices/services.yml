@@ -27,21 +27,25 @@
       Nfsd:
         !type:SectorBankAccountInfo
         balance: 8000
-        increasePerSecond: 65 # ~234K per hour, about enough for minimum wage for the default TSFMC size
+        increasePerSecond: 56 # Forge-Change: 65 to 56, ~200K per hour into the TSF treasury
+        company: TSF # Forge-Change: the account is the TSF company treasury
 # Forge-change-add-start
       Imperial:
         !type:SectorBankAccountInfo
         balance: 8000
-        increasePerSecond: 65 # ~234K per hour, about enough for minimum wage for the default Imperial size
+        increasePerSecond: 56 # ~200K per hour into the Empire treasury
+        company: Imperial # the account is the Empire company treasury
       Renegates:
         !type:SectorBankAccountInfo
         balance: 4000
-        increasePerSecond: 33 # ~118K per hour, about enough for minimum wage for the default Renegates size
+        increasePerSecond: 56 # ~200K per hour into the Renegades treasury
+        company: Renegates # the account is the Renegades company treasury
 # Forge-change-add-end
       Medical:
         !type:SectorBankAccountInfo
         balance: 20000 # Forge-change: 8000 to 20k
-        increasePerSecond: 7 # Forge-change: ~25K per hour
+        increasePerSecond: 56 # Forge-change: ~200K per hour into the TTI treasury
+        company: MD # Forge-Change: the account is the Trauma Team International company treasury
 #      Mieyo: # Forge-Change: disabled MMC
 #        !type:SectorBankAccountInfo
 #        balance: 150000

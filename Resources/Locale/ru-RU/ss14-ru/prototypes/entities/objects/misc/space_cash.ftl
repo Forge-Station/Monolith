@@ -1,5 +1,7 @@
-ent-SpaceCash = кредиты
+# Forge-Change-Start: credits are called thalers
+ent-SpaceCash = талеры
     .desc = Нужно иметь деньги.
+# Forge-Change-End
 ent-SpaceCash10 = { ent-SpaceCash }
     .suffix = 10
     .desc = { ent-SpaceCash.desc }

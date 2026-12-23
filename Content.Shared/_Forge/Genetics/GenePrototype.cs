@@ -1,3 +1,4 @@
+using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Polymorph;
@@ -86,6 +87,18 @@ public sealed partial class GenePrototype : IPrototype
     /// </summary>
     [DataField]
     public bool ReplaceLimb { get; private set; }
+
+    /// <summary>
+    /// Redraws the whole body with these layers. Every other layer of the species, hair included, is hidden.
+    /// </summary>
+    [DataField]
+    public Dictionary<HumanoidVisualLayers, ProtoId<HumanoidSpeciesSpriteLayer>> BodySprites { get; private set; } = new();
+
+    /// <summary>
+    /// What <see cref="BodySprites"/> puts on the layers it hides.
+    /// </summary>
+    [DataField]
+    public ProtoId<HumanoidSpeciesSpriteLayer> HiddenSprite { get; private set; } = "GeneFleshEmpty";
 
     /// <summary>
     /// How many leading branch blocks must match the round recipe to assemble this gene.

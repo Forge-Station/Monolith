@@ -143,7 +143,9 @@ chatsan-replacement-71 = гуль
 chatsan-word-72 = зомбарь
 chatsan-replacement-72 = гуль
 chatsan-word-75 = спесосы
-chatsan-replacement-75 = кредиты
+# Forge-Change-Start: credits are called thalers
+chatsan-replacement-75 = талеры
+# Forge-Change-End
 chatsan-word-76 = дизарм
 chatsan-replacement-76 = толчок
 chatsan-word-77 = хз
@@ -165,11 +167,17 @@ chatsan-replacement-84 = я долбоёб
 chatsan-word-85 = зиг хайль
 chatsan-replacement-85 = я долбоёб
 chatsan-word-86 = спесосов
-chatsan-replacement-86 = кредитов
+# Forge-Change-Start: credits are called thalers
+chatsan-replacement-86 = талеров
+# Forge-Change-End
 chatsan-word-87 = спесос
-chatsan-replacement-87 = кредит
+# Forge-Change-Start: credits are called thalers
+chatsan-replacement-87 = талер
+# Forge-Change-End
 chatsan-word-88 = спесоса
-chatsan-replacement-88 = кредита
+# Forge-Change-Start: credits are called thalers
+chatsan-replacement-88 = талера
+# Forge-Change-End
 chatsan-word-89 = гоооооойда
 chatsan-replacement-89 = я долбоёб
 chatsan-word-90 = гооооооойда

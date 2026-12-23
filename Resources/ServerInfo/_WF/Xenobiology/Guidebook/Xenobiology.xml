@@ -1,32 +1,32 @@
 <Document>
-  # Xenobiology
-  Xenobiology is breeding slimes and harvesting their extracts. It is more dangerous than it looks.
+  # Ксенобиология
+  Ксенобиология — это разведение слаймов и сбор их экстрактов. Она опаснее, чем кажется.
 
-  ## Getting started
-  Research [color=#a4885c]Xenobiology[/color] in the Experimental tree to print a slime grinder board, a xenobiological bounty console board, a slime scanner and a xenovac. Cargo sells a starter crate with two grey slimes, a scanner and a xenovac.
+  ## С чего начать
+  Исследуйте [color=#a4885c]ксенобиологию[/color] в экспериментальной ветке, чтобы печатать плату измельчителя слаймов, плату консоли ксенобиологических заказов, сканер слаймов и ксенопылесос. В отделе снабжения продаётся стартовый ящик с двумя серыми слаймами, сканером и ксенопылесосом.
 
-  ## Feeding
-  Slimes eat anything: food, monkeys, and you. They latch onto other creatures and slowly digest them. One monkey is enough for a baby slime to grow into an adult.
+  ## Кормление
+  Слаймы едят всё: еду, обезьян и вас. Они присасываются к другим существам и медленно их переваривают. Чтобы детёныш вырос во взрослого слайма, хватает одной обезьяны.
 
-  Pet a slime to tame it. A tamed slime only goes for you when it is grown and very hungry, and its offspring stay tame.
+  Погладьте слайма, чтобы приручить его. Приручённый слайм нападёт на вас, только если он взрослый и очень голоден, а его потомство остаётся ручным.
 
-  Once an adult is well fed it shakes, then splits into one to four babies. Each baby may mutate into a new colour. Scan a slime to see its mutation chance and what it can become.
+  Сытый взрослый слайм начинает трястись, а затем делится на одного–четырёх детёнышей. Каждый из них может мутировать и сменить цвет. Просканируйте слайма, чтобы узнать шанс мутации и возможные варианты.
 
-  ## Help, a slime is on my face!
-  Pull it off, have someone xenovac you, or kill it.
+  ## Помогите, у меня слайм на лице!
+  Стяните его, попросите кого-нибудь засосать его ксенопылесосом или убейте.
 
-  ## Moving slimes
-  The xenovac sucks slimes into its backpack tank. Click the floor with the nozzle to blow them all back out.
+  ## Перевозка слаймов
+  Ксенопылесос засасывает слаймов в заплечный баллон. Нажмите насадкой на пол, чтобы выдуть их всех обратно.
 
-  ## Culling
-  Water hurts slimes; a fire extinguisher or a shower kills them quickly. A dead slime goes flat.
+  ## Забой
+  Вода вредит слаймам: огнетушитель или душ быстро их убивает. Мёртвый слайм становится плоским.
 
-  ## Grinding
-  Drag a dead slime onto a powered slime grinder. It spits out the slime's extracts after a moment.
+  ## Измельчение
+  Перетащите мёртвого слайма на запитанный измельчитель слаймов. Через мгновение он выдаст экстракты.
 
-  ## Extracts
-  Inject an extract with a reagent to set it off. Most react to plasma, water or blood; the scanner tells you which. Some make a reagent inside the extract, some make items, some do something nasty. Experiment!
+  ## Экстракты
+  Введите в экстракт реагент, чтобы запустить реакцию. Большинство реагирует на плазму, воду или кровь; сканер подскажет, на что именно. Одни создают реагент внутри экстракта, другие — предметы, третьи делают что-нибудь мерзкое. Экспериментируйте!
 
-  ## Bounties
-  The xenobiological bounty console asks for extracts and pays research points to its research server.
+  ## Заказы
+  Консоль ксенобиологических заказов запрашивает экстракты и начисляет очки исследований на свой сервер.
 </Document>

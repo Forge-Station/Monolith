@@ -37,8 +37,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -94,8 +94,8 @@
         Radiation: 0.7
         Caustic: 0.9
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Tag
@@ -245,8 +245,8 @@
   - type: Item
     size: Huge
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: Tag
     tags:
     - RogueHardsuit

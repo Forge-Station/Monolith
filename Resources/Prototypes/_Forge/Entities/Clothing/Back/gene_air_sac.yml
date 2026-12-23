@@ -1,4 +1,4 @@
-# Biological air reserve. Not worn on the back — inserted into the backpack (or a hidden body container).
+# Biological air reserve. Never worn: it sits in a hidden container of the body.
 - type: entity
   parent: BaseItem
   id: ClothingBackGeneticAirSac
@@ -6,11 +6,10 @@
   description: A living bladder of respiratory mix grown into the body. Roughly two minutes of breathable gas.
   components:
   - type: Sprite
-    sprite: Objects/Tanks/emergency.rsi
+    sprite: _Forge/Genetics/air_sac.rsi
     state: icon
   - type: Item
     size: Small
-    sprite: Objects/Tanks/emergency.rsi
   - type: Tag
     tags:
     - GasTank

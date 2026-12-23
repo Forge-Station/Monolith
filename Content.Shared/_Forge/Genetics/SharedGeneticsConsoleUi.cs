@@ -55,6 +55,7 @@ public sealed class GeneticsConsoleBoundUserInterfaceState : BoundUserInterfaceS
     public List<string> HybridHints = new();
     public List<GeneticsConsoleBranchEntry> Branches = new();
     public List<GeneticsConsoleDiscoveryEntry> Discoveries = new();
+    public List<GeneticsConsoleOrderEntry> Orders = new();
 }
 
 /// <summary>
@@ -152,6 +153,28 @@ public sealed class GeneticsConsoleDiscoveryEntry
     public List<string> Codons = new();
     public bool Complex;
     public string Parents = string.Empty;
+}
+
+[Serializable, NetSerializable]
+public enum GeneOrderKind : byte
+{
+    Gene,
+    Load,
+    Hybrid,
+}
+
+[Serializable, NetSerializable]
+public sealed class GeneticsConsoleOrderEntry
+{
+    public GeneOrderKind Kind;
+    public string Title = string.Empty;
+
+    /// <summary>
+    /// Where to look for the gene: its branch, or the pair a hybrid is crossed from.
+    /// </summary>
+    public string Source = string.Empty;
+    public int Reward;
+    public int MinutesLeft;
 }
 
 [Serializable, NetSerializable]

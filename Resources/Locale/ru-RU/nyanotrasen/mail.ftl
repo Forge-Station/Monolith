@@ -9,10 +9,12 @@ mail-desc-priority = На антивандальном замке активир
 mail-desc-priority-inactive = На антивандальном замке [color=#886600]жёлтая лента приоритета[/color] не активна.
 mail-unlocked = Антивандальная система разблокирована.
 mail-unlocked-by-emag = Антивандальная система *БЗЗТ*.
-mail-unlocked-reward = Антивандальная система разблокирована. На ваш счет зачислено { $bounty } кредитов.
-mail-penalty-lock = АНТИВАНДАЛЬНЫЙ ЗАМОК ПОВРЕЖДЕН. С банковского счета станции списано { $credits } кредитов.
-mail-penalty-fragile = ЦЕЛОСТНОСТЬ НАРУШЕНА. С банковского счета станции списано { $credits } кредитов.
-mail-penalty-expired = СРОК ДОСТАВКИ ИСТЕК. С банковского счета станции списано { $credits } кредитов.
+# Forge-Change-Start: credits are called thalers
+mail-unlocked-reward = Антивандальная система разблокирована. На ваш счет зачислено { $bounty } талеров.
+mail-penalty-lock = АНТИВАНДАЛЬНЫЙ ЗАМОК ПОВРЕЖДЕН. С банковского счета станции списано { $credits } талеров.
+mail-penalty-fragile = ЦЕЛОСТНОСТЬ НАРУШЕНА. С банковского счета станции списано { $credits } талеров.
+mail-penalty-expired = СРОК ДОСТАВКИ ИСТЕК. С банковского счета станции списано { $credits } талеров.
+# Forge-Change-End
 mail-item-name-unaddressed = посылка
 mail-item-name-addressed = посылка ({ $recipient })
 command-mailto-description = Поставить в очередь отправку посылки получателю. Пример использования: `mailto 1234 5678 false false`. Содержимое целевого контейнера будет перенесено в почтовую посылку.

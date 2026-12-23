@@ -1,16 +1,16 @@
 <Document>
-  #Runner, Tier 1
+  #Бегун, 1 уровень
   <GuideEntityEmbed Entity="CMXenoRunner"/>
-  ##Playing as a Runner
-  You are the fastest and weakest. Use your speed to transport hosts from the frontline and scout the backlines, you can run over window frames and under tables. Use your pounce to slash or begin tackling hosts, however beware of shotguns as they will kill you instantly at close range.
+  ##Как играть за бегуна
+  Вы самый быстрый и самый слабый. Пользуйтесь скоростью, чтобы уносить жертв с фронта и разведывать тылы врага. Вы пробегаете по оконным рамам и под столами. Наскок помогает начать резать жертву или прижимать её к земле, но берегитесь дробовиков: вблизи они убивают вас мгновенно.
 
-  If you are new, the easiest way to contribute is focusing on dragging captures from the frontline to backline, remember that if they stab you from the inside you can regurgitate and tackle them down again to devour.
+  Если вы новичок, проще всего помочь, оттаскивая пленников с фронта в тыл. Если проглоченный начнёт бить вас ножом изнутри, отрыгните его, снова прижмите к земле и проглотите.
 
-  ##Abilities:
-  - [bold]Hide[/bold]: Hide under objects such as tables.
+  ##Способности:
+  - [bold]Спрятаться[/bold]: прячет вас под предметами, например под столами.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoHide"/>
-  - [bold]Leap[/bold]: Leap at a target, knocking them down for a brief moment and locking your movement a bit. This can also be used for mobility.
+  - [bold]Наскок[/bold]: прыжок на цель, который ненадолго сбивает её с ног, а вас чуть задерживает на месте. Годится и просто для перемещения.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoPounce"/>
-  - [bold]Bone Chips[/bold]: Shred some bone chips at your target which will slow them down.
-  - [bold]Toggle Long-Range Sight[/bold]: Increases your vision.
+  - [bold]Костные осколки[/bold]: осколки кости, которые замедляют цель.
+  - [bold]Переключить дальнее зрение[/bold]: увеличивает обзор.
 </Document>

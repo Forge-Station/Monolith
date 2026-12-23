@@ -29,8 +29,8 @@
         Radiation: 0.45
         Caustic: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000

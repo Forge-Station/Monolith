@@ -1,17 +1,17 @@
 <Document>
-  #Eggsac, Tier 2
+  #Яйцевой мешок, 2 уровень
   <GuideEntityEmbed Entity="RMCXenoCarrierEggsac"/>
-  ##Playing as a Eggsac
-  You have given up your ability to store parasites. You can store 12 eggs, produce eggs with your eggsac, place 4 eggs off hive weeds that decay slower if you are near, and your pheromones have been strengthened.
+  ##Как играть за яйцевой мешок
+  Вы больше не можете хранить лицехватов. Зато вы храните 12 яиц, производите их своим яйцевым мешком, можете ставить 4 яйца вне сорняков улья (рядом с вами они разрушаются медленнее), а ваши феромоны стали сильнее.
 
-  Eggsac Carriers are specialised for egg production and can keep the hive supplied when queen isn't making eggs
+  Этот штамм носителя создан для производства яиц и снабжает ими улей, когда королева их не откладывает.
 
-  Your planted eggs are also unique as they can now be placed on regular weeds, however, they will decay if you move away from them. You can use these to make egg traps that hosts may walk into or help Oppressors by placing eggs near where they are going to hook.
+  Ваши яйца особенные: их можно ставить и на обычные сорняки, но без вас поблизости они разрушатся. Делайте из них ловушки, в которые забредут жертвы, или помогайте угнетателям, ставя яйца там, куда они притянут добычу.
 
-  ##Abilities:
-  - [bold]Emit Pheromones[/bold]: Emits one of the three pheromones, strength of said pheromone is dependent on caste and does not stack with pheromones of the same type.
-  - [bold]Plant Weeds[/bold]: Places a resin node which spreads weeds across a large area.
+  ##Способности:
+  - [bold]Выделять феромоны[/bold]: выделяет один из трёх феромонов. Сила зависит от касты и не складывается с феромонами того же типа.
+  - [bold]Посадить сорняки[/bold]: ставит смоляной узел, который распространяет сорняки по большой области.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoPlantWeeds"/>
-  - [bold]Retrieve Egg[/bold]: Retrieves a egg once the ability is used
-  - [bold]Generate Eggs[/bold]: Produces eggs over time with a passive plasma consumption
+  - [bold]Извлечь яйцо[/bold]: достаёт яйцо из запаса.
+  - [bold]Высиживать яйца[/bold]: со временем производит яйца, постоянно расходуя плазму.
 </Document>

@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._Forge.Genetics.Components;
 using Content.Server.DoAfter;
 using Content.Server.Power.Components;
@@ -51,6 +52,9 @@ public sealed partial class GeneFoundrySystem : EntitySystem
     private const float CleanPurity = 0.8f;
     private const int CopiesNeeded = 4;
     private const int CopyCap = 16;
+    private const int HotFactor = 4;
+    private const float HotPurityLoss = 0.15f;
+    private const string LinkPrefix = "Nucleotide";
 
     [Dependency] private ContainerSystem _containers = default!;
     [Dependency] private DoAfterSystem _doAfter = default!;
@@ -452,7 +456,16 @@ public sealed partial class GeneFoundrySystem : EntitySystem
 
         if (!_genetics.TryMatchCross(used.Comp.SourcePrototype, target.Comp.SourcePrototype, out var geneId))
         {
-            _popup.PopupEntity(Loc.GetString("genetics-cross-none"), used, user);
+            var usedFits = _genetics.IsCrossParent(used.Comp.SourcePrototype);
+            var targetFits = _genetics.IsCrossParent(target.Comp.SourcePrototype);
+            var hint = (usedFits, targetFits) switch
+            {
+                (true, true) => "genetics-cross-none-both",
+                (false, false) => "genetics-cross-none",
+                _ => "genetics-cross-none-one",
+            };
+            _popup.PopupEntity(Loc.GetString(hint,
+                ("entity", _genetics.EntityName(usedFits ? used.Comp.SourcePrototype : target.Comp.SourcePrototype))), used, user);
             return;
         }
 
@@ -645,6 +658,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             cassette.GeneId = fragment.GeneId;
             cassette.Sequence = new List<string>(fragment.Sequence);
             cassette.InstabilityBonus = plate.PromoterBonus;
+            cassette.LoadCut = LoadCut(fragment.GeneId, fragment.Tuning);
         }
 
         _popup.PopupEntity(Loc.GetString("genetics-culture-done"), uid);
@@ -791,7 +805,11 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         _appearance.SetData(ent, PcrCyclerVisuals.Loaded, ent.Comp.Slot?.ContainedEntity != null);
     }
 
-    private void RunCycle(EntityUid uid, PcrCyclerComponent cycler)
+    /// <summary>
+    /// One pass of the block. Warm proofreads a dirty gene, then doubles it. Hot quadruples it but may break the recipe.
+    /// Copies are built from links, so only links written in the recipe will do.
+    /// </summary>
+    public void RunCycle(EntityUid uid, PcrCyclerComponent cycler)
     {
         if (!_power.IsPowered(uid))
             return;
@@ -801,9 +819,23 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         if (cycler.Slot?.ContainedEntity is not { } vial || !TryComp<GeneSampleComponent>(vial, out var sample))
             return;
 
+        if (sample.Fragments.Count == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-nothing"), uid);
+            return;
+        }
+
         if (cycler.TemperatureSetting == 0)
         {
-            _popup.PopupEntity(Loc.GetString("genetics-pcr-cold"), uid);
+            if (!TryTune(uid, vial, sample))
+                _popup.PopupEntity(Loc.GetString("genetics-pcr-cold"), uid);
+            return;
+        }
+
+        var hot = cycler.TemperatureSetting == 2;
+        if (!HasGeneFragment(sample))
+        {
+            HeatBlood(uid, sample, hot);
             return;
         }
 
@@ -819,76 +851,103 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             return;
         }
 
-        if (Quantity(sources, "GenePolymerase") < FixedPoint2.New(1) || NucleotideQuantity(sources) < FixedPoint2.New(1))
-        {
-            _popup.PopupEntity(Loc.GetString("genetics-pcr-reagents"), uid);
-            return;
-        }
-
+        var genes = new List<GeneFragment>();
         var matched = new List<GeneFragment>();
         foreach (var fragment in sample.Fragments)
         {
-            if (fragment.Branch == branch || fragment.GeneId.StartsWith("entity:"))
+            if (IsEntityLine(fragment))
+                continue;
+
+            genes.Add(fragment);
+            if (fragment.Branch == branch)
                 matched.Add(fragment);
         }
 
         if (matched.Count == 0)
         {
-            if (!ConsumeCycle(sources))
-            {
-                _popup.PopupEntity(Loc.GetString("genetics-pcr-reagents"), uid);
+            if (!TryConsumeCycle(uid, sources, branch, false))
                 return;
-            }
+
+            foreach (var gene in genes)
+                Corrupt(gene);
 
             sample.Purity = Math.Max(0f, sample.Purity - 0.12f);
             _popup.PopupEntity(Loc.GetString("genetics-pcr-wrong"), uid);
             return;
         }
 
-        if (cycler.TemperatureSetting == 1 && sample.Purity < CleanPurity)
+        if (!hot && sample.Purity < CleanPurity)
         {
-            if (!ConsumeCycle(sources))
-            {
-                _popup.PopupEntity(Loc.GetString("genetics-pcr-reagents"), uid);
+            if (!TryConsumeCycle(uid, sources, branch, false))
                 return;
-            }
 
             sample.Purity = Math.Min(1f, sample.Purity + CleanStep);
             _popup.PopupEntity(Loc.GetString("genetics-pcr-clean", ("purity", (int)(sample.Purity * 100))), uid);
             return;
         }
 
-        var capped = true;
-        foreach (var fragment in matched)
+        var links = GetLinks(sources);
+        if (links.Count == 0)
         {
-            if (fragment.Copies < CopyCap)
-                capped = false;
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-links"), uid);
+            return;
         }
 
-        if (capped)
+        matched.RemoveAll(fragment => !links.TrueForAll(fragment.Sequence.Contains));
+        if (matched.Count == 0)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-links-wrong"), uid);
+            return;
+        }
+
+        if (matched.TrueForAll(fragment => fragment.Copies >= CopyCap))
         {
             _popup.PopupEntity(Loc.GetString("genetics-pcr-capped"), uid);
             return;
         }
 
-        if (!ConsumeCycle(sources))
-        {
-            _popup.PopupEntity(Loc.GetString("genetics-pcr-reagents"), uid);
+        if (!TryConsumeCycle(uid, sources, branch, true))
             return;
-        }
 
+        var factor = hot ? HotFactor : 2;
         foreach (var fragment in matched)
-            fragment.Copies = Math.Min(CopyCap, Math.Max(1, fragment.Copies) * 2);
+            fragment.Copies = Math.Min(CopyCap, Math.Max(1, fragment.Copies) * factor);
 
-        if (cycler.TemperatureSetting == 2)
+        if (!hot)
         {
-            sample.Purity = Math.Max(0f, sample.Purity - 0.15f);
-            Corrupt(matched[_random.Next(matched.Count)]);
-            _popup.PopupEntity(Loc.GetString("genetics-pcr-hot"), uid);
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-double", ("copies", matched[0].Copies)), uid);
             return;
         }
 
-        _popup.PopupEntity(Loc.GetString("genetics-pcr-double", ("copies", matched[0].Copies)), uid);
+        var broken = _random.Prob(HotRisk(sample.Purity));
+        sample.Purity = Math.Max(0f, sample.Purity - HotPurityLoss);
+        if (broken)
+            Corrupt(_random.Pick(matched));
+
+        _popup.PopupEntity(Loc.GetString(broken ? "genetics-pcr-hot-broken" : "genetics-pcr-hot",
+            ("copies", matched[0].Copies)), uid);
+    }
+
+    /// <summary>
+    /// Blood without a gene has nothing to copy, so plain warmth cleans it and no reagent is spent.
+    /// </summary>
+    private void HeatBlood(EntityUid uid, GeneSampleComponent sample, bool hot)
+    {
+        if (hot)
+        {
+            Corrupt(sample.Fragments[0]);
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-blood-hot"), uid);
+            return;
+        }
+
+        if (sample.Purity >= CleanPurity)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-blood-ready"), uid);
+            return;
+        }
+
+        sample.Purity = Math.Min(1f, sample.Purity + CleanStep);
+        _popup.PopupEntity(Loc.GetString("genetics-pcr-clean", ("purity", (int)(sample.Purity * 100))), uid);
     }
 
     private void ApplyTemperature(EntityUid uid, PcrCyclerComponent cycler)
@@ -949,54 +1008,61 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         return total;
     }
 
-    private FixedPoint2 NucleotideQuantity(List<(EntityUid Entity, string Solution)> sources)
+    /// <summary>
+    /// Letters of every link poured in.
+    /// </summary>
+    private List<string> GetLinks(List<(EntityUid Entity, string Solution)> sources)
     {
-        var total = FixedPoint2.Zero;
-        foreach (var (entity, solutionName) in sources)
+        var links = new List<string>();
+        foreach (var codon in DnaSequence.Codons)
         {
-            if (!_solutions.TryGetSolution(entity, solutionName, out _, out var solution))
-                continue;
-
-            foreach (var (reagent, quantity) in solution.Contents)
-            {
-                string id = reagent.Prototype;
-                if (id.StartsWith("Nucleotide"))
-                    total += quantity;
-            }
+            if (Quantity(sources, LinkPrefix + codon) > FixedPoint2.Zero)
+                links.Add(codon);
         }
 
-        return total;
+        return links;
     }
 
-    private bool ConsumeCycle(List<(EntityUid Entity, string Solution)> sources)
+    /// <summary>
+    /// Takes one unit of primer and replicase, and of links when copies are built. Takes nothing if any is short.
+    /// </summary>
+    private bool TryConsumeCycle(
+        EntityUid uid,
+        List<(EntityUid Entity, string Solution)> sources,
+        GeneBranch branch,
+        bool links)
     {
-        if (!ConsumeAmount(sources, "GenePolymerase", FixedPoint2.New(1)))
-            return false;
-
-        string? primer = null;
-        foreach (var (entity, solutionName) in sources)
+        var one = FixedPoint2.New(1);
+        var primer = Primers.First(pair => pair.Value == branch).Key;
+        if (Quantity(sources, "GenePolymerase") < one || Quantity(sources, primer) < one)
         {
-            if (!_solutions.TryGetSolution(entity, solutionName, out _, out var solution))
-                continue;
-
-            foreach (var (reagent, quantity) in solution.Contents)
-            {
-                string id = reagent.Prototype;
-                if (quantity > FixedPoint2.Zero && Primers.ContainsKey(id))
-                {
-                    primer = id;
-                    break;
-                }
-            }
-
-            if (primer != null)
-                break;
+            _popup.PopupEntity(Loc.GetString("genetics-pcr-reagents"), uid);
+            return false;
         }
 
-        if (primer == null || !ConsumeAmount(sources, primer, FixedPoint2.New(1)))
-            return false;
+        if (links)
+        {
+            var present = GetLinks(sources);
+            var total = FixedPoint2.Zero;
+            foreach (var codon in present)
+                total += Quantity(sources, LinkPrefix + codon);
 
-        return ConsumeNucleotides(sources, FixedPoint2.New(1));
+            if (total < one)
+            {
+                _popup.PopupEntity(Loc.GetString("genetics-pcr-links"), uid);
+                return false;
+            }
+
+            var left = one;
+            foreach (var codon in present)
+            {
+                var take = FixedPoint2.Min(left, Quantity(sources, LinkPrefix + codon));
+                if (take > FixedPoint2.Zero && ConsumeAmount(sources, LinkPrefix + codon, take))
+                    left -= take;
+            }
+        }
+
+        return ConsumeAmount(sources, "GenePolymerase", one) && ConsumeAmount(sources, primer, one);
     }
 
     private bool ConsumeAmount(List<(EntityUid Entity, string Solution)> sources, string reagent, FixedPoint2 amount)
@@ -1020,46 +1086,6 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             var take = have < left ? have : left;
             _solutions.RemoveReagent(soln.Value, reagent, take);
             left -= take;
-        }
-
-        return left <= FixedPoint2.Zero;
-    }
-
-    private bool ConsumeNucleotides(List<(EntityUid Entity, string Solution)> sources, FixedPoint2 amount)
-    {
-        if (NucleotideQuantity(sources) < amount)
-            return false;
-
-        var left = amount;
-        foreach (var (entity, solutionName) in sources)
-        {
-            if (left <= FixedPoint2.Zero)
-                break;
-
-            if (!_solutions.TryGetSolution(entity, solutionName, out var soln, out var solution))
-                continue;
-
-            var ids = new List<string>();
-            foreach (var (reagent, quantity) in solution.Contents)
-            {
-                string id = reagent.Prototype;
-                if (quantity > FixedPoint2.Zero && id.StartsWith("Nucleotide"))
-                    ids.Add(id);
-            }
-
-            foreach (var id in ids)
-            {
-                if (left <= FixedPoint2.Zero)
-                    break;
-
-                var have = solution.GetTotalPrototypeQuantity(id);
-                if (have <= FixedPoint2.Zero)
-                    continue;
-
-                var take = have < left ? have : left;
-                _solutions.RemoveReagent(soln.Value, id, take);
-                left -= take;
-            }
         }
 
         return left <= FixedPoint2.Zero;
@@ -1126,7 +1152,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         if (args.Cancelled || args.Handled || args.Target is not { } target || ent.Comp.Empty)
             return;
 
-        if (!_genetics.TryImplantCassette(target, ent.Comp.GeneId, ent.Comp.Sequence, ent.Comp.InstabilityBonus))
+        if (!_genetics.TryImplantCassette(target, ent.Comp.GeneId, ent.Comp.Sequence, ent.Comp.InstabilityBonus - ent.Comp.LoadCut))
             return;
 
         ent.Comp.Used = true;
@@ -1148,6 +1174,9 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         args.PushMarkup(Loc.GetString("genetics-cassette-examine",
             ("sequence", DnaSequence.Format(ent.Comp.Sequence)),
             ("promoter", PromoterName(ent.Comp.InstabilityBonus))));
+
+        if (ent.Comp.LoadCut > 0)
+            args.PushMarkup(Loc.GetString("genetics-cassette-tuned", ("cut", ent.Comp.LoadCut)));
     }
 
     private static GeneFragment CloneFragment(GeneFragment src)
@@ -1160,6 +1189,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             Copies = src.Copies,
             Sequence = new List<string>(src.Sequence),
             Shown = new List<string>(src.Shown),
+            Tuning = src.Tuning,
         };
     }
 

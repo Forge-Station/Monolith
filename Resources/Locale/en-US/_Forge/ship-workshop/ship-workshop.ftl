@@ -62,7 +62,7 @@ ship-workshop-zoom-reset = Fit
 ship-workshop-ready-hint = The layout of a shipyard vessel. You pay for the blueprint now and load the materials into the console. Weapons are not included.
 ship-workshop-search = Search...
 ship-workshop-build-short = Build
-ship-workshop-help = Left: place, right: remove. Wheel: zoom, middle drag: move, rotate button turns the part. North is up.
+ship-workshop-help = Left: place, right: remove. Wheel: zoom, middle drag: move, rotate button turns the part. North is up. The orange line on a thruster is its nozzle: no floor may be behind it.
 
 ship-workshop-storage-added = Added to your materials: {$count}.
 ship-workshop-storage-added-for = Added for {$name}: {$count}.
@@ -71,6 +71,26 @@ ship-workshop-storage-empty = Nothing loaded yet. Put sheets into a workshop mat
 ship-workshop-help-label = My sheets go to:
 ship-workshop-help-self = my own project
 ship-workshop-withdraw = Take my sheets back
+
+ship-workshop-tool-brush = Brush
+ship-workshop-tool-line = Line
+ship-workshop-tool-rectangle = Box
+ship-workshop-tool-frame = Frame
+ship-workshop-tool-fill = Fill
+ship-workshop-tool-pipette = Pick
+ship-workshop-undo = Undo
+ship-workshop-redo = Redo
+ship-workshop-check = Design check
+ship-workshop-check-ok = No remarks.
+ship-workshop-check-no-console = No shuttle console: the ship cannot be flown.
+ship-workshop-check-no-gyroscope = No gyroscope: it will barely turn.
+ship-workshop-check-no-generator = No generator: nothing will have power.
+ship-workshop-check-no-apc = No APC: devices will not be powered.
+ship-workshop-check-no-dock = No docking airlock: the ship cannot dock or go into the hangar.
+ship-workshop-check-nozzle = Thrusters with the nozzle against a floor: {$count} (outlined red).
+ship-workshop-check-thrust = No working thruster with the nozzle to: {$sides}
+ship-workshop-check-no-room = No airtight room at all.
+ship-workshop-check-bridge = The shuttle console is open to space.
 
 ent-ComputerShipWorkshop = ship workshop console
     .desc = Draw a hull, order its construction, and build it with ship repair tools.

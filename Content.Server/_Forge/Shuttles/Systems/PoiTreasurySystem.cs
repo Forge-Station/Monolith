@@ -1,9 +1,13 @@
 using System.Linq;
+using Content.Server._Forge.Company;
 using Content.Server.Administration.Logs;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Stack;
 using Content.Shared._Forge.CCVars;
+using Content.Shared._Mono.Company;
+using Content.Shared.Interaction;
+using Content.Shared.Interaction.Components;
 using Content.Shared.Database;
 using Content.Shared.Item;
 using Content.Shared.Movement.Pulling.Events;
@@ -28,7 +32,8 @@ namespace Content.Server._Forge.Shuttles.Systems;
 /// <summary>
 /// Drives <see cref="PoiTreasuryComponent"/>: random rewards from a YAML pool,
 /// fixed-position enforcement (snap-back, anti-pull), and access control —
-/// anyone may open and view, but only the current capture leader can withdraw,
+/// only members of the owning company (and the capture leader) may open it,
+/// only the current capture leader can withdraw,
 /// and players never insert directly (deposits come from the system only).
 /// </summary>
 public sealed partial class PoiTreasurySystem : EntitySystem
@@ -43,7 +48,9 @@ public sealed partial class PoiTreasurySystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private EntityTableSystem _entityTable = default!;
+    [Dependency] private CompanyHoldingIncomeSystem _income = default!;
 
     public override void Initialize()
     {
@@ -54,6 +61,8 @@ public sealed partial class PoiTreasurySystem : EntitySystem
         SubscribeLocalEvent<PoiTreasuryComponent, ContainerIsInsertingAttemptEvent>(OnContainerInsertAttempt);
         SubscribeLocalEvent<PoiTreasuryComponent, StartPullAttemptEvent>(OnStartPull);
         SubscribeLocalEvent<PoiTreasuryComponent, PullAttemptEvent>(OnPullAttempt);
+        SubscribeLocalEvent<PoiTreasuryComponent, ActivateInWorldEvent>(OnActivate, before: new[] { typeof(SharedStorageSystem) });
+        SubscribeLocalEvent<PoiTreasuryComponent, BoundUIOpenedEvent>(OnUiOpened);
         SubscribeLocalEvent<GettingPickedUpAttemptEvent>(OnItemPickup);
     }
 
@@ -150,6 +159,46 @@ public sealed partial class PoiTreasurySystem : EntitySystem
         args.Cancelled = true;
     }
 
+    private void OnActivate(EntityUid uid, PoiTreasuryComponent comp, ActivateInWorldEvent args)
+    {
+        if (args.Handled || CanOpen(uid, args.User))
+            return;
+
+        args.Handled = true;
+        _popup.PopupEntity(Loc.GetString("poi-treasury-open-denied"), uid, args.User, PopupType.SmallCaution);
+    }
+
+    /// <summary>Catches every other way in (the open verb, nested storage): an outsider's window is shut at once.</summary>
+    private void OnUiOpened(EntityUid uid, PoiTreasuryComponent comp, BoundUIOpenedEvent args)
+    {
+        if (!args.UiKey.Equals(StorageComponent.StorageUiKey.Key) || CanOpen(uid, args.Actor))
+            return;
+
+        _ui.CloseUi(uid, StorageComponent.StorageUiKey.Key, args.Actor);
+        _popup.PopupEntity(Loc.GetString("poi-treasury-open-denied"), uid, args.Actor, PopupType.SmallCaution);
+    }
+
+    /// <summary>
+    /// The capture leader and members of the company that owns the POI may look inside; nobody else.
+    /// An unowned POI's treasury stays shut to everyone but its leader.
+    /// </summary>
+    public bool CanOpen(EntityUid treasury, EntityUid user)
+    {
+        if (HasComp<BypassInteractionChecksComponent>(user))
+            return true;
+
+        if (IsLeaderOnGrid(treasury, user))
+            return true;
+
+        if (Transform(treasury).GridUid is not { Valid: true } gridUid
+            || !TryComp<PoiCaptureComponent>(gridUid, out var capture)
+            || capture.CurrentOwnerCompanyId == "None")
+            return false;
+
+        return TryComp<CompanyComponent>(user, out var member)
+               && member.CompanyName == capture.CurrentOwnerCompanyId;
+    }
+
     private void OnItemPickup(GettingPickedUpAttemptEvent args)
     {
         if (!_containers.TryGetContainingContainer(args.Item, out var container))
@@ -232,12 +281,20 @@ public sealed partial class PoiTreasurySystem : EntitySystem
 
     private void DepositSpawnBatch(EntityUid treasuryUid, EntProtoId protoId, int count)
     {
-        TrySpawnReward(treasuryUid, protoId, count);
-
         var ownerCompany = "None";
         if (Transform(treasuryUid).GridUid is { Valid: true } gridUid
             && TryComp<PoiCaptureComponent>(gridUid, out var capture))
             ownerCompany = capture.CurrentOwnerCompanyId;
+
+        // Cash goes straight to the owning company's bank; item loot stays in the treasury.
+        if (IsCredits(protoId) && TryPayCompany(ownerCompany, count))
+        {
+            _adminLogger.Add(LogType.Action, LogImpact.Low,
+                $"POI treasury {ToPrettyString(treasuryUid)} paid {count} spesos to company {ownerCompany} bank.");
+            return;
+        }
+
+        TrySpawnReward(treasuryUid, protoId, count);
 
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"POI treasury {ToPrettyString(treasuryUid)} (owner {ownerCompany}) rolled reward: {count}x {protoId}");
@@ -328,6 +385,15 @@ public sealed partial class PoiTreasurySystem : EntitySystem
 
         var stackProto = cashType ?? "Credit";
 
+        if (stackProto == CreditStack
+            && TryComp<PoiCaptureComponent>(gridUid, out var capture)
+            && TryPayCompany(capture.CurrentOwnerCompanyId, amount))
+        {
+            _adminLogger.Add(LogType.Action, LogImpact.Low,
+                $"POI {ToPrettyString(gridUid)} paid {amount} spesos sales tax from {ToPrettyString(sellerEntity)} to company {capture.CurrentOwnerCompanyId} bank.");
+            return true;
+        }
+
         if (!_proto.TryIndex<StackPrototype>(stackProto, out var stackPrototype))
             return false;
 
@@ -339,6 +405,22 @@ public sealed partial class PoiTreasurySystem : EntitySystem
         _adminLogger.Add(LogType.Action, LogImpact.Low,
             $"POI treasury {ToPrettyString(treasuryUid)} received {amount} {stackProto} sales tax from {ToPrettyString(sellerEntity)}.");
         return true;
+    }
+
+    private const string CreditStack = "Credit";
+
+    /// <summary>Whether <paramref name="protoId"/> is a stack of spesos.</summary>
+    private bool IsCredits(EntProtoId protoId)
+    {
+        return _proto.TryIndex<EntityPrototype>(protoId, out var entProto)
+               && entProto.TryGetComponent<StackComponent>(out var stack, EntityManager.ComponentFactory)
+               && stack.StackTypeId == CreditStack;
+    }
+
+    /// <summary>Queues <paramref name="amount"/> spesos for the company's bank, if routing to the bank is on.</summary>
+    private bool TryPayCompany(string companyId, int amount)
+    {
+        return _cfg.GetCVar(ForgeCCVars.PoiCaptureCashToCompanyBank) && _income.AddIncome(companyId, amount);
     }
 
     /// <summary>

@@ -135,8 +135,8 @@
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/tsfmc-volta.rsi
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -207,5 +207,5 @@
   - type: StaminaDamageResistance
     coefficient: 0.4 # Forge-change 0.7 -> 0.4
   - type: ClothingSpeedModifier # Forge-change
-    walkModifier: 0.95 # Forge-change
-    sprintModifier: 0.95 # Forge-change
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown

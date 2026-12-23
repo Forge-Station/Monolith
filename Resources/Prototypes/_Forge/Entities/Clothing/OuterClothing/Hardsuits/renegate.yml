@@ -6,6 +6,7 @@
   suffix: Renegates
   description: A second-generation hardsuit. The first variation for mass production, and your model has already seen several battles and owners, which doesn't make it any worse.
   components:
+  - type: WFDeconCoating
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine
     blocks:
@@ -34,8 +35,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -85,8 +86,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
+    walkModifier: 0.78
+    sprintModifier: 0.78
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -108,6 +109,7 @@
   suffix: Renegates
   description: An improved version of the second-generation hardsuits, with increased power, mobility, and protection made of polymer tungsten plates and threads. It bears the inscription "For authorized only."
   components:
+  - type: WFPainDampener
   - type: WFWoundWard
     examine: wf-armor-spec-bone-plating-examine
     hardens:
@@ -136,8 +138,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.88
+    sprintModifier: 0.88
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -159,6 +161,7 @@
   suffix: Renegates
   description: An advanced third-generation combat suit. Polymer plates and advanced electronics—all of this made this suit possible. You've just received a model, almost factory-fresh, manufactured on Ensis.
   components:
+  - type: WFEmpHardened
   - type: WFSoftShield
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegateadvanced.rsi
@@ -181,8 +184,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.88
+    sprintModifier: 0.88
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -281,6 +284,7 @@
   suffix: Renegates
   description: A secret prototype of the renegate hardsuit with a stealth generator. Intended for secret operations and sabotage.
   components:
+  - type: WFEmpHardened
   - type: WFWoundWard
     examine: forge-armor-spec-spall-tendon-examine
     blocks:
@@ -309,8 +313,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -380,6 +384,7 @@
   suffix: Renegates
   description: Based on stolen Imperial blueprints, a copy of the "Prism" hardsuit was developed. The hardsuit is capable of partially reflecting laser weapons and can withstand explosions and radiation.
   components:
+  - type: WFSteadyHands
   - type: WFAblativeCoat
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/pdv_medic.rsi
@@ -458,8 +463,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false

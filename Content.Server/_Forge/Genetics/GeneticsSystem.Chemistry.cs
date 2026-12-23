@@ -288,13 +288,14 @@ public sealed partial class GeneticsSystem
         if (!TryActivateGene(uid, geneId, genome))
             return true;
 
-        if (instabilityBonus <= 0 || !genome.Genes.TryGetValue(geneId, out var state) || !state.Active)
+        if (instabilityBonus == 0 || !genome.Genes.TryGetValue(geneId, out var state) || !state.Active)
             return true;
 
         state.InstabilityBonus = instabilityBonus;
         RecalculateInstability(genome);
         Dirty(uid, genome);
-        _popup.PopupEntity(Loc.GetString("genetics-cassette-promoter", ("bonus", instabilityBonus)), uid);
+        if (instabilityBonus > 0)
+            _popup.PopupEntity(Loc.GetString("genetics-cassette-promoter", ("bonus", instabilityBonus)), uid);
         return true;
     }
 
@@ -327,13 +328,14 @@ public sealed partial class GeneticsSystem
         if (!TryActivateGene(uid, geneId, genome, requireComplete: false))
             return true;
 
-        if (instabilityBonus <= 0 || !genome.Genes.TryGetValue(geneId, out var state) || !state.Active)
+        if (instabilityBonus == 0 || !genome.Genes.TryGetValue(geneId, out var state) || !state.Active)
             return true;
 
         state.InstabilityBonus = instabilityBonus;
         RecalculateInstability(genome);
         Dirty(uid, genome);
-        _popup.PopupEntity(Loc.GetString("genetics-cassette-promoter", ("bonus", instabilityBonus)), uid);
+        if (instabilityBonus > 0)
+            _popup.PopupEntity(Loc.GetString("genetics-cassette-promoter", ("bonus", instabilityBonus)), uid);
         return true;
     }
 }

@@ -62,7 +62,7 @@ ship-workshop-zoom-reset = Весь лист
 ship-workshop-ready-hint = Планировка корабля с верфи. Чертёж оплачивается сразу, материалы загружаются в консоль. Оружие не входит.
 ship-workshop-search = Поиск...
 ship-workshop-build-short = Строить
-ship-workshop-help = ЛКМ ставит, ПКМ убирает. Колесо приближает, средняя кнопка двигает лист. «Повернуть» крутит деталь. Север сверху.
+ship-workshop-help = ЛКМ ставит, ПКМ убирает. Колесо приближает, средняя кнопка двигает лист. «Повернуть» крутит деталь. Север сверху. Оранжевая черта у двигателя показывает сопло: за ним не должно быть пола.
 
 ship-workshop-storage-added = Добавлено в ваши материалы: {$count}.
 ship-workshop-storage-added-for = Добавлено для {$name}: {$count}.
@@ -71,6 +71,26 @@ ship-workshop-storage-empty = Пока ничего нет. Кладите ли�
 ship-workshop-help-label = Мои листы идут:
 ship-workshop-help-self = на мою стройку
 ship-workshop-withdraw = Забрать мои листы
+
+ship-workshop-tool-brush = Кисть
+ship-workshop-tool-line = Линия
+ship-workshop-tool-rectangle = Прямоугольник
+ship-workshop-tool-frame = Рамка
+ship-workshop-tool-fill = Заливка
+ship-workshop-tool-pipette = Пипетка
+ship-workshop-undo = Отменить
+ship-workshop-redo = Вернуть
+ship-workshop-check = Проверка
+ship-workshop-check-ok = Замечаний нет.
+ship-workshop-check-no-console = Нет консоли шаттла: кораблём нельзя управлять.
+ship-workshop-check-no-gyroscope = Нет гироскопа: корабль почти не будет поворачивать.
+ship-workshop-check-no-generator = Нет генератора: не будет питания.
+ship-workshop-check-no-apc = Нет ЛКП: приборы не получат питание.
+ship-workshop-check-no-dock = Нет стыковочного шлюза: не пристыковаться и не убрать в ангар.
+ship-workshop-check-nozzle = Двигатели соплом в пол: {$count} (обведены красным).
+ship-workshop-check-thrust = Нет работающих двигателей соплом на: {$sides}
+ship-workshop-check-no-room = Нет ни одного герметичного помещения.
+ship-workshop-check-bridge = Консоль шаттла в негерметичном месте.
 
 ent-ComputerShipWorkshop = консоль корабельного цеха
     .desc = Нарисуйте корпус, закажите стройку и соберите его ремонтными устройствами.

@@ -1,18 +1,18 @@
 <Document>
-  #Vampire, Tier 2
+  #Вампир, 2 уровень
   <GuideEntityEmbed Entity="RMCXenoLurkerVampire"/>
-  ##Playing as a Vampire
-  You lose all of your abilities, and you forfeit a chunk of your health and damage in exchange for a large amount of armor, a little bit of movement speed, increased attack and brand new abilities that make you an assassin in the backlines, or a frontline demon if you are good enough.
+  ##Как играть за вампира
+  Вы теряете все прежние способности и часть здоровья и урона. Взамен вы получаете много брони, немного скорости, более частые атаки и совершенно новые способности. С ними вы убийца в тылу врага, а если хватит мастерства — демон на фронте.
 
-  Rush on your opponent to disorient them and Flurry to unleash a forward cleave that can hit and slow three hosts and heal you for every host you hit. Use your special Tail Jab to knock hosts away. You also deal more damage and a stun if they impact a wall. Finally, execute unconscious hosts with a headbite that bypasses armor and heals you for a grand amount of health.
+  Бросайтесь на противника, чтобы сбить его с толку, и применяйте шквал — рассекающий удар вперёд, который задевает и замедляет трёх жертв и лечит вас за каждую. Особым тычком хвоста отталкивайте жертв. При ударе о стену они получат больше урона и будут оглушены. Наконец, добивайте потерявших сознание укусом в голову: он игнорирует броню и сильно вас лечит.
 
-  ##Abilities:
-  - [bold]Rush[/bold]: A four-tile pounce that causes your targets screen to shake. This ability does not stun them.
+  ##Способности:
+  - [bold]Бросок[/bold]: наскок на четыре клетки, от которого у цели трясётся экран. Не оглушает.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoPounce"/>
-  - [bold]Flurry[/bold]: An attack that has a range of 1x3 tiles, dealing moderate damage per target and healing you. A short slow is also applied to you upon landing it.
+  - [bold]Шквал[/bold]: атака по области 1x3 клетки, которая наносит умеренный урон каждой цели и лечит вас. После попадания вы ненадолго замедляетесь.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoFlurry"/>
-  - [bold]Tail Jab[/bold]: An attack dealing high damage to the target, alongside pushing the target back. If they impact an obstacle such as a wall, window, door or barricade, they will take more damage and will temporarily be stunned.
-  - For utility, this can instantly break windows.
-  - [bold]Headbite[/bold]: A high-damage attack that bypasses all armor, instantly killing your target and healing you greatly. Requires your target to be unconscious and adjacent to you, and has a windup before it will hit them.
+  - [bold]Тычок хвостом[/bold]: наносит цели большой урон и отталкивает её. При ударе о препятствие, например стену, окно, дверь или баррикаду, она получит больше урона и будет ненадолго оглушена.
+  - Кроме того, мгновенно разбивает окна.
+  - [bold]Укус в голову[/bold]: атака с огромным уроном, которая игнорирует броню, мгновенно убивает цель и сильно вас лечит. Цель должна быть без сознания и рядом с вами, а перед укусом есть замах.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoHeadbite"/>
 </Document>

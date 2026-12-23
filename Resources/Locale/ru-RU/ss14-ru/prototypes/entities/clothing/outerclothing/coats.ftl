@@ -2,8 +2,10 @@ ent-ClothingOuterCoatBomber = куртка-бомбер
     .desc = Толстая, поношенная кожаная куртка-бомбер периода Второй мировой войны.
 ent-ClothingOuterCoatDetective = тренч детектива
     .desc = Мультифункциональный тренчкот XVIII века. Носящий его - серьёзный тип.
+# Forge-Change-Start: credits are called thalers
 ent-ClothingOuterCoatDetectiveLoadoutGrey = нуарный тренчкот
-    .desc = Ах, ваш верный тренчкот. Пара прорех тут и там придают ему более соответствующий детективу вид. По крайней мере, так вы сказали себе, когда узнали, что починка обойдется вам в 200 кредитов.
+    .desc = Ах, ваш верный тренчкот. Пара прорех тут и там придают ему более соответствующий детективу вид. По крайней мере, так вы сказали себе, когда узнали, что починка обойдется вам в 200 талеров.
+# Forge-Change-End
 ent-ClothingOuterCoatDetectiveLoadout = { ent-ClothingOuterCoatDetective }
     .desc = { ent-ClothingOuterCoatDetective.desc }
 ent-ClothingOuterCoatGentle = аккуратное пальто

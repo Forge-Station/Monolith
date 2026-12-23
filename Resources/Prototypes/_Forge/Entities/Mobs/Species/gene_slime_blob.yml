@@ -1,9 +1,20 @@
 - type: entity
-  name: flesh slime blob
+  name: clot of flesh
   id: MobGeneSlimeBlob
   parent: MobAdultSlimesBlue
-  description: An unstable clot of living slime. It can reshape into a slimeperson body.
+  description: A heaving lump of meat and bone. It used to walk on two legs.
   components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      sprite: _Forge/Genetics/flesh.rsi
+      state: blob
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: blob
+      Dead:
+        Base: blob
   - type: NpcFactionMember
     factions:
     - NanoTrasen

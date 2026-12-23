@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._Forge.Genetics.Components;
 using Content.Shared._Forge.Genetics;
 using Robust.Shared.Prototypes;
@@ -182,15 +183,19 @@ public sealed partial class GeneFoundrySystem
             for (var copies = Math.Max(1, fragment.Copies); copies < CopiesNeeded; copies *= 2)
                 passes++;
 
+            var links = string.Join(", ", fragment.Sequence.Distinct());
+
             return Loc.GetString("genetics-step-amplify",
                 ("branch", branch),
                 ("copies", fragment.Copies),
                 ("needed", CopiesNeeded),
+                ("links", links),
+                ("risk", (int) MathF.Round(HotRisk(sample.Purity) * 100)),
                 ("passes", passes));
         }
 
         if (!string.IsNullOrEmpty(sample.StickyEnd) && fragment.Sequence.Contains(sample.StickyEnd))
-            return Loc.GetString("genetics-step-ligate", ("enzyme", EnzymeName(sample.StickyEnd)));
+            return Loc.GetString("genetics-step-ligate", ("enzyme", EnzymeName(sample.StickyEnd))) + TuningStep(fragment);
 
         var enzymes = new List<string>();
         foreach (var (_, site, _) in Enzymes)
@@ -199,7 +204,7 @@ public sealed partial class GeneFoundrySystem
                 enzymes.Add(EnzymeName(site));
         }
 
-        return Loc.GetString("genetics-step-cut", ("enzymes", string.Join(", ", enzymes)));
+        return Loc.GetString("genetics-step-cut", ("enzymes", string.Join(", ", enzymes))) + TuningStep(fragment);
     }
 
     /// <summary>
@@ -230,6 +235,14 @@ public sealed partial class GeneFoundrySystem
     private static int CleanPasses(float purity)
     {
         return Math.Max(1, (int) MathF.Ceiling((CleanPurity - purity) / CleanStep));
+    }
+
+    /// <summary>
+    /// Chance that a hot pass breaks the recipe. The cleaner the sample, the safer the shortcut.
+    /// </summary>
+    private static float HotRisk(float purity)
+    {
+        return 1f - Math.Clamp(purity, 0f, 1f);
     }
 
     private static float ContaminationRisk(float purity)

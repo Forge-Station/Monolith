@@ -45,6 +45,7 @@ public sealed partial class WFShipAccessServerSystem : EntitySystem
         InitializeDoors();
         InitializeCodes();
         InitializeStations();
+        InitializePoi(); // Forge-Change: the POI capture console's Access tab
     }
 
     private void OnShipPurchased(ShipyardShuttlePurchaseEvent args)

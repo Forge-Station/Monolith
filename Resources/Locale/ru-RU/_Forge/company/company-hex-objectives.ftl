@@ -1,6 +1,6 @@
 # Forge: цели компаний по гексам
 company-hex-objective-sender = Сектор-вахта
-company-hex-objective-complete = {$company} удерживает гексы {$cells} достаточно долго: «{$objective}». В казну начислено {$reward} кредитов.
+company-hex-objective-complete = {$company} удерживает гексы {$cells} достаточно долго: «{$objective}». В казну начислено {$reward} талеров.
 
 company-hex-objective-outpost = Плацдарм
 company-hex-objective-outpost-purpose = Удерживайте один дальний гекс маяком (от 20 км от центра) и отбейте волну, что его осаждает.
@@ -13,7 +13,7 @@ cmd-companyobjectives-desc = Показывает цели вашей компа
 cmd-companyobjectives-help = Использование: {$command}
 cmd-companyobjectives-no-company = Вы не состоите в компании.
 cmd-companyobjectives-none = У вашей компании нет целей по гексам.
-cmd-companyobjectives-line = {$name}: {$purpose} Удержано {$have}/{$cells} гексов по {$minutes} мин, от {$km} км, по {$waves} волн. Награда: {$reward} кредитов.
+cmd-companyobjectives-line = {$name}: {$purpose} Удержано {$have}/{$cells} гексов по {$minutes} мин, от {$km} км, по {$waves} волн. Награда: {$reward} талеров.
 
 company-hex-siege-wave = На гекс {$callsign} идёт волна из {$drones} дронов. Отбейте её за {$minutes} мин, иначе гекс будет захвачен.
 company-hex-siege-repelled = Волна у {$callsign} отбита. Отбито волн на этом гексе: {$count}.

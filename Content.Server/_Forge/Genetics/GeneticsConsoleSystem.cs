@@ -9,6 +9,7 @@ using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.UserInterface;
@@ -22,6 +23,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private DnaModifierScannerSystem _scanner = default!;
     [Dependency] private GeneFoundrySystem _foundry = default!;
+    [Dependency] private GeneOrderSystem _orders = default!;
     [Dependency] private GeneticsSystem _genetics = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -42,6 +44,24 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         SubscribeLocalEvent<GeneticsConsoleComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<GeneticsConsoleComponent, EntInsertedIntoContainerMessage>(OnTubeInserted);
         SubscribeLocalEvent<GeneticsConsoleComponent, EntRemovedFromContainerMessage>(OnTubeRemoved);
+        SubscribeLocalEvent<GeneticsConsoleComponent, InteractUsingEvent>(OnInteractUsing);
+    }
+
+    private void OnInteractUsing(Entity<GeneticsConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<GeneCassetteComponent>(args.Used, out var cassette))
+            return;
+
+        args.Handled = true;
+        if (!_power.IsPowered(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-sequence-power"), ent, args.User);
+            return;
+        }
+
+        _orders.TrySell(ent, (args.Used, cassette), out var message);
+        _popup.PopupEntity(message, ent, args.User);
+        UpdateUserInterface(ent);
     }
 
     private void OnInit(Entity<GeneticsConsoleComponent> ent, ref ComponentInit args)
@@ -295,6 +315,7 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         state.Progress = _genetics.GetBranchProgress(uid);
         state.HybridHints = _genetics.GetHybridHints(uid);
         state.Discoveries = _genetics.GetDiscoveryJournal(uid);
+        state.Orders = _orders.DescribeOrders();
 
         _ui.SetUiState(uid, GeneticsConsoleUiKey.Key, state);
     }

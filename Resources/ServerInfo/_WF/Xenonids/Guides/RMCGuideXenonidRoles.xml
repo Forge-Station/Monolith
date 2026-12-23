@@ -1,24 +1,24 @@
 <Document>
-  ### Xenonid Castes
+  ### Касты ксеноморфов
 
-  Strain guides can be found attached to their parent caste.
+  Руководства по штаммам прикреплены к своим основным кастам.
 
-  Ghosts join the hive with the Join as Xeno action when burrowed larva are waiting. Humans can plant eggs anywhere, and a surgeon can remove a larva from an infected host.
+  Призраки вступают в улей действием «Присоединиться как ксеноморф», когда есть закопанные личинки. Люди могут сажать яйца где угодно, а хирург может извлечь личинку из заражённого.
 
-  - [textlink="Larva/Drone" link="RMCGuideRoleDrone"]
-  - [textlink="Defender" link="RMCGuideRoleDefender"]
-  - [textlink="Sentinel" link="RMCGuideRoleSentinel"]
-  - [textlink="Runner" link="RMCGuideRoleRunner"]
-  - [textlink="Lurker" link="RMCGuideRoleLurker"]
-  - [textlink="Warrior" link="RMCGuideRoleWarrior"]
-  - [textlink="Hivelord" link="RMCGuideRoleHivelord"]
-  - [textlink="Carrier" link="RMCGuideRoleCarrier"]
-  - [textlink="Burrower" link="RMCGuideRoleBurrower"]
-  - [textlink="Ravager" link="RMCGuideRoleRavager"]
-  - [textlink="Praetorian" link="RMCGuideRolePraetorian"]
-  - [textlink="Boiler" link="RMCGuideRoleBoiler"]
-  - [textlink="Crusher" link="RMCGuideRoleCrusher"]
-  - [textlink="Queen" link="RMCGuideRoleQueen"]
-  - [textlink="Parasite" link="RMCGuideRoleParasite"]
+  - [textlink="Личинка и дрон" link="RMCGuideRoleDrone"]
+  - [textlink="Защитник" link="RMCGuideRoleDefender"]
+  - [textlink="Страж" link="RMCGuideRoleSentinel"]
+  - [textlink="Бегун" link="RMCGuideRoleRunner"]
+  - [textlink="Охотник" link="RMCGuideRoleLurker"]
+  - [textlink="Воин" link="RMCGuideRoleWarrior"]
+  - [textlink="Лорд улья" link="RMCGuideRoleHivelord"]
+  - [textlink="Носитель" link="RMCGuideRoleCarrier"]
+  - [textlink="Бурильщик" link="RMCGuideRoleBurrower"]
+  - [textlink="Разрушитель" link="RMCGuideRoleRavager"]
+  - [textlink="Преторианец" link="RMCGuideRolePraetorian"]
+  - [textlink="Бойлер" link="RMCGuideRoleBoiler"]
+  - [textlink="Крушитель" link="RMCGuideRoleCrusher"]
+  - [textlink="Королева" link="RMCGuideRoleQueen"]
+  - [textlink="Паразит (лицехват)" link="RMCGuideRoleParasite"]
 
 </Document>

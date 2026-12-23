@@ -60,6 +60,10 @@ public sealed partial class ProtogenFaceComponent : Component
     [DataField]
     public TimeSpan MaxCrash = TimeSpan.FromSeconds(12);
 
+    /// <summary>How fast the body moves while the systems restart after an EMP.</summary>
+    [DataField]
+    public float CrashSpeedModifier = 0.6f;
+
     /// <summary>When a temporary mood ends. Server only.</summary>
     public TimeSpan? ResetAt;
 

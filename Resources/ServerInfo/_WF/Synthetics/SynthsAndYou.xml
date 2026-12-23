@@ -1,10 +1,10 @@
 <Document>
 
-# Synths and You
+# Синтетики и вы
 
-A synthetic walks in with a dent in its arm and a battery light blinking. You have never repaired one. This page is for you.
+К вам входит синтетик с вмятиной на руке и мигающим индикатором батареи. Вы никогда таких не чинили. Эта страница для вас.
 
-You do not need surgery for most of it. You need a few tools, a free pair of hands and the patience to read what the analyzer says.
+В большинстве случаев хирургия не понадобится. Нужны несколько инструментов, свободные руки и терпение, чтобы прочитать показания анализатора.
   <Box>
     <GuideEntityEmbed Entity="HandheldHealthAnalyzer"/>
     <GuideEntityEmbed Entity="Welder"/>
@@ -13,45 +13,45 @@ You do not need surgery for most of it. You need a few tools, a free pair of han
     <GuideEntityEmbed Entity="Multitool"/>
   </Box>
 
-## What a synthetic is
+## Что такое синтетик
 
-A synthetic is anyone with the [bold]Synthetic[/bold] biotype, which a player picks in the character creator for any species, plus every IPC and Synth. It looks like whatever species it is. Underneath it is a chassis: hydraulic fluid instead of blood, a power cell, a coolant pump, and a positronic core or CCU where the brain would be.
+Синтетик — это любой персонаж с биотипом [bold]«Синтетический»[/bold], который игрок выбирает в редакторе персонажа для любого вида, а также все КПБ и синты. Внешне он похож на представителя своего вида. Внутри у него шасси: гидрожидкость вместо крови, ячейка питания, насос охлаждения и позитронное ядро или ЦПУ там, где должен быть мозг.
 
-No medicine, topical, reagent or injection does anything to a chassis. A synth never bleeds out, never suffocates and never gets infected. It leaks, overheats, shorts and runs flat instead.
+Лекарства, мази, реагенты и уколы на шасси не действуют. Синтетик не истекает кровью, не задыхается и не подхватывает инфекции. Вместо этого он протекает, перегревается, коротит и разряжается.
 
-Painkillers do nothing either. A synth's "pain" is sensor load: damage readings piling up in its diagnostics, which a reboot clears (see the end of this page). It is not a reason to reach for a pen.
+Обезболивающие тоже бесполезны. «Боль» синтетика — это нагрузка на сенсоры: показания о повреждениях копятся в диагностике, а перезагрузка их сбрасывает (см. конец страницы). Это не повод тянуться к шприц-ручке.
 
-## Reading one
+## Как читать показания
 
-A [bold]health analyzer[/bold] works on a synth and reports mechanical findings instead of wounds. The state line at the top says what is going on: [bold]ONLINE[/bold], [bold]LOW POWER: cell empty[/bold], or [bold]SHUTDOWN[/bold] with the reason. A medical HUD shows its health bar like anyone else's.
+[bold]Анализатор здоровья[/bold] работает и на синтетиках, но вместо ран показывает механические неисправности. Строка состояния вверху сообщает, что происходит: [bold]В СЕТИ[/bold], [bold]РАЗРЯД: батарея пуста[/bold] или [bold]ОТКЛЮЧЕНИЕ[/bold] с указанием причины. Медицинский визор показывает полоску здоровья, как и у всех.
 
-The synth sees its own readout: a list of faults on its screen. You can see the same list. Put a [bold]multitool[/bold] on the body (two seconds, hold still) and you link into its [bold]chassis panel[/bold], the window it opens for itself, showing every part, every component and every control. It knows you are there.
+Сам синтетик видит на экране свои показания: список неисправностей. Вы можете увидеть тот же список. Примените к телу [bold]мультитул[/bold] (две секунды, не двигайтесь), и вы подключитесь к [bold]панели шасси[/bold] — окну, которое он открывает для себя, со всеми узлами, компонентами и элементами управления. Он знает, что вы там.
   <Box>
     <GuideEntityEmbed Entity="HandheldHealthAnalyzer"/>
     <GuideEntityEmbed Entity="Multitool"/>
   </Box>
 
-## Repairs by hand
+## Ремонт вручную
 
-None of this needs an incision. Scan, match the finding to the tool, and work.
+Здесь не нужны разрезы. Просканируйте, подберите инструмент к неисправности и работайте.
 
-[bold]Dent:[/bold] a welder or a wrench. The wrench needs no fuel.
+[bold]Вмятина:[/bold] сварочный аппарат или гаечный ключ. Ключу не нужно топливо.
 
-[bold]Breach:[/bold] the leak. Hydraulic fluid is running out of a hole in the casing. If a round or a fragment is lodged in it, pull that out first with a [bold]hemostat[/bold]; nothing closes the hole while it is there. Then seal it with a welder.
+[bold]Пробоина:[/bold] это и есть утечка. Гидрожидкость вытекает через дыру в корпусе. Если в ней застряла пуля или осколок, сначала вытащите их [bold]гемостатом[/bold]: пока они там, дыру ничем не закрыть. Затем заварите её сварочным аппаратом.
 
-[bold]Cold and acid damage:[/bold] a welder, like a dent.
+[bold]Повреждения холодом и кислотой:[/bold] сварочный аппарат, как для вмятины.
 
-[bold]Short circuit, electrical damage:[/bold] a cable coil.
+[bold]Короткое замыкание, повреждения током:[/bold] моток кабеля.
 
-[bold]Servo damage:[/bold] a cut actuator, and a slow or lame limb. Welding does nothing for it. Lay the synth down and run [bold]Replace Damaged Servo[/bold] with a cable coil in hand. Nothing is opened, so a synth can do it to itself.
+[bold]Повреждение сервопривода:[/bold] перебитый привод, из-за которого конечность медленная или не слушается. Сварка тут не поможет. Уложите синтетика и проведите операцию [bold]«Заменить повреждённый сервопривод»[/bold] с мотком кабеля в руке. Вскрывать ничего не нужно, поэтому синтетик может сделать это и сам себе.
 
-[bold]Overheating:[/bold] nothing reaches it but time. A cold room helps, anything cold helps more, and an extinguisher helps most.
+[bold]Перегрев:[/bold] его лечит только время. Холодная комната помогает, любой холод помогает сильнее, а огнетушитель — сильнее всего.
 
-[bold]Optics:[/bold] bright flashes and welding without eye protection blur the view. A [bold]sheet of glass[/bold] used on the chassis replaces the lenses. The Heal Eyes surgery does it too.
+[bold]Оптика:[/bold] от ярких вспышек и сварки без защиты глаз зрение мутнеет. Примените к шасси [bold]лист стекла[/bold], чтобы заменить линзы. Операция по лечению глаз тоже подойдёт.
 
-[bold]Fluid:[/bold] a [bold]hydraulic fluid pack[/bold] used on the chassis refills it. So does an IV, and so does the autodoc. Never oil; a chassis refuses it. A standard chassis also regenerates fluid slowly by itself. Below half its fluid a synth is down; below about a third its pump has nothing to move and it shuts down ([bold]hydraulic pressure lost[/bold]) until refilled.
+[bold]Жидкость:[/bold] [bold]пакет гидрожидкости[/bold], применённый к шасси, восполняет её. Капельница и автодок тоже. Масло не подойдёт никогда: шасси его не примет. Стандартное шасси и само медленно восстанавливает жидкость. Если жидкости меньше половины, синтетик падает. Если меньше примерно трети, насосу нечего качать, и синтетик отключается ([bold]потеря давления гидросистемы[/bold]), пока его не заправят.
 
-A [bold]nanite applicator[/bold] does the welder's job on a chassis and runs on its own fuel. The [bold]autodoc[/bold] handles all of it, surgery included.
+[bold]Нанитный аппликатор[/bold] заменяет для шасси сварочный аппарат и работает на собственном топливе. [bold]Автодок[/bold] справляется со всем этим, включая хирургию.
   <Box>
     <GuideEntityEmbed Entity="Welder"/>
     <GuideEntityEmbed Entity="Wrench"/>
@@ -63,81 +63,81 @@ A [bold]nanite applicator[/bold] does the welder's job on a chassis and runs on 
     <GuideEntityEmbed Entity="NaniteApplicator"/>
   </Box>
 
-## The chassis bay
+## Отсек шасси
 
-The torso plating opens. Alt-click the synth and choose [bold]Open chassis bay[/bold]: three seconds, hold still. A synth can open its own from its chassis panel, which takes it six.
+Обшивка торса открывается. Нажмите на синтетика с Alt и выберите [bold]«Открыть отсек шасси»[/bold]: три секунды, не двигайтесь. Синтетик может открыть собственный отсек через панель шасси, у него это занимает шесть секунд.
 
-While it is open, alt-click the synth again and every component shows up as a [bold]Pull[/bold] verb. Use one with an empty hand: two seconds, and the part comes out into your hand. The core, the pump, the optics, the cooling loop, the power cell and the rest all come out this way. To put one back, click it on the body: two seconds, and it seats in its own slot. Working on your own chassis takes twice as long.
+Пока отсек открыт, снова нажмите на синтетика с Alt: для каждого компонента появится действие [bold]«Извлечь»[/bold]. Выполните его пустой рукой: через две секунды деталь окажется у вас в руке. Так вынимаются ядро, насос, оптика, контур охлаждения, ячейка питания и всё остальное. Чтобы вернуть деталь, нажмите ею по телу: через две секунды она встанет в свой разъём. Работа над собственным шасси занимает вдвое больше времени.
 
-Know what you are pulling. Pull the [bold]pump[/bold] and the chassis shuts down. Pull the [bold]core[/bold] and the mind ends with it; put it back and it returns.
+Понимайте, что вынимаете. Извлеките [bold]насос[/bold], и шасси отключится. Извлеките [bold]ядро[/bold], и вместе с ним исчезнет разум; верните ядро, и он вернётся.
 
-While the bay is open the synth is slower, and every hit on its torso reaches the components inside instead of stopping at the plating. Close it when you are done: alt-click, [bold]Close chassis bay[/bold].
+Пока отсек открыт, синтетик медленнее, а каждое попадание в торс достаёт до компонентов внутри, а не останавливается на обшивке. Закончив, закройте отсек: нажмите с Alt и выберите [bold]«Закрыть отсек шасси»[/bold].
   <Box>
     <GuideEntityEmbed Entity="PowerCellMedium"/>
   </Box>
 
-## Limbs
+## Конечности
 
-Chassis limbs come off more readily than flesh does, and they keep: a limb that is off is just a part until somebody puts it back.
+Конечности шасси отрываются легче, чем живые, зато не портятся: снятая конечность — просто деталь, пока её не поставят обратно.
 
-To reattach one, click it on the body. Four seconds, or eight on yourself. It clicks in [bold]loose[/bold]: the limb works, but slowly and clumsily, and the analyzer reads [bold]loose coupling[/bold]. Use a [bold]cable coil[/bold] on it, aimed at that limb, to recouple it: it takes about fourteen passes of cable, and each pass says how many are left. Then it is as good as new.
+Чтобы присоединить её, нажмите ею по телу. Это займёт четыре секунды или восемь, если вы делаете это себе. Она встанет [bold]непрочно[/bold]: конечность работает, но медленно и неуклюже, а анализатор показывает [bold]ослабленное крепление[/bold]. Выберите эту конечность и примените к ней [bold]моток кабеля[/bold], чтобы закрепить соединение. Понадобится около четырнадцати витков, и после каждого видно, сколько осталось. Затем конечность будет как новая.
 
-A hand comes off with its arm and goes back on the arm separately, so put the arm on first. A missing foot or leg slows the synth just as a disabled one would.
+Кисть отрывается вместе с рукой, а ставится на руку отдельно, так что начинайте с руки. Без стопы или ноги синтетик замедляется так же, как с неработающей.
   <Box>
     <GuideEntityEmbed Entity="CableApcStack"/>
   </Box>
 
-## Power
+## Питание
 
-An empty or missing cell is [bold]low power[/bold], not death. The synth stays up and conscious, but it crawls, and only one arm is powered. Its HUD says LOW POWER. The synth chooses which arm stays live from its own right-click menu (a few seconds to settle after each switch).
+Пустая или отсутствующая ячейка — это [bold]низкий заряд[/bold], а не смерть. Синтетик остаётся в сознании, но может только ползти, и питание получает лишь одна рука. На его экране написано НИЗКИЙ ЗАРЯД. Какая рука будет работать, он выбирает в собственном контекстном меню (после каждого переключения нужно несколько секунд).
 
-Seat a charged cell through the bay and it is back to normal.
+Вставьте через отсек заряженную ячейку, и всё вернётся в норму.
 
-Only a missing [bold]pump[/bold] shuts a synth down. A shut-down synth is unconscious, with nothing running out, until the pump is back.
+Отключает синтетика только отсутствие [bold]насоса[/bold]. Отключённый синтетик без сознания, но ничего не теряет, пока насос не вернут.
   <Box>
     <GuideEntityEmbed Entity="PowerCellMedium"/>
   </Box>
 
-## Radiation
+## Радиация
 
-Radiation does not build up on a chassis. A [bold]radiation collector[/bold] in the torso soaks it up instead, and the synth notices nothing until it is full (about 300 rads). Its HUD then says RAD COLLECTOR FULL: more radiation strains the collector and leaks slowly into the positronic core.
+Радиация не накапливается в шасси. Её впитывает [bold]коллектор радиации[/bold] в торсе, и синтетик ничего не замечает, пока тот не заполнится (около 300 рад). Тогда на экране появляется КОЛЛЕКТОР РАДИАЦИИ ЗАПОЛНЕН: дальнейшее облучение изнашивает его и понемногу просачивается в позитронное ядро.
 
-To empty it, pull it through the bay; out of the body it vents in about a minute. Examine it to see its charge and integrity. A [bold]welder[/bold] on a pulled collector restores its integrity. Run it at full for too long (around a thousand rads more) and it [bold]burns out[/bold] and is gone; print a new one at the exosuit fabricator and seat it.
+Чтобы опустошить коллектор, извлеките его через отсек: вне тела он очищается примерно за минуту. Осмотрите его, чтобы узнать заполнение и целостность. [bold]Сварочный аппарат[/bold] восстанавливает целостность извлечённого коллектора. Если слишком долго держать его заполненным (примерно ещё тысяча рад), он [bold]сгорит[/bold] безвозвратно; напечатайте новый на фабрикаторе экзокостюмов и установите его.
 
-With no working collector every rad goes into the core, and a core corrupted to nothing is death.
+Без рабочего коллектора каждый рад уходит в ядро, а полностью повреждённое ядро — это смерть.
   <Box>
     <GuideEntityEmbed Entity="WFOrganRadCollector"/>
     <GuideEntityEmbed Entity="Welder"/>
   </Box>
 
-## Death and revival
+## Смерть и возвращение
 
-A destroyed core is death, but not the end. A core that is only damaged (by hits, heat or radiation) is fixed the same way, before it gets there. Lay the synth down and run [bold]Repair Positronic Core[/bold] on the torso; a Synth's core, the [bold]CCU[/bold], sits in the head, and its surgery is [bold]Repair Synth Core[/bold] on the head. Unbolt the housing with a wrench, re-flash the core with a multitool, weld the housing shut. A destroyed core then needs a [bold]Reboot[/bold] (alt-click the body).
+Уничтоженное ядро — это смерть, но не конец. Ядро, которое лишь повреждено (ударами, жаром или радиацией), чинят так же, не дожидаясь худшего. Уложите синтетика и проведите [bold]«Ремонт позитронного ядра»[/bold] на торсе. У синта ядро, [bold]ЦПУ[/bold], находится в голове, и его операция — [bold]«Ремонт ядра синтетика»[/bold] на голове. Открутите кожух гаечным ключом, перепрошейте ядро мультитулом, заварите кожух. После уничтожения ядра понадобится ещё и [bold]перезагрузка[/bold] (нажмите на тело с Alt).
 
-The Reboot checks what the chassis needs to run and names whatever is still missing: a head, a core, a pump, a charged cell. Fix what it names and press it again.
+Перезагрузка проверяет, есть ли у шасси всё нужное для работы, и называет, чего не хватает: головы, ядра, насоса, заряженной ячейки. Исправьте названное и нажмите ещё раз.
 
-A repaired core is the same person. A replacement core is a new one. A chassis has no heartbeat to restart, so a defibrillator is not how you bring a dead one back.
+Отремонтированное ядро — тот же человек. Новое ядро — новый. У шасси нет сердцебиения, которое можно запустить, так что дефибриллятор мёртвого синтетика не вернёт.
   <Box>
     <GuideEntityEmbed Entity="Wrench"/>
     <GuideEntityEmbed Entity="Multitool"/>
     <GuideEntityEmbed Entity="Welder"/>
   </Box>
 
-## What the synth does for itself
+## Что синтетик делает сам
 
-So you know what you are looking at. Every synthetic has a [bold]chassis panel[/bold] action, and it works even while the synth is downed.
+Чтобы вы понимали, что видите. У каждого синтетика есть действие [bold]«Панель шасси»[/bold], и оно работает, даже когда он лежит.
 
-[bold]Isolate a limb.[/bold] The synth cuts the servos and sensors to an arm, hand, leg or foot. The limb goes dead and stops hurting; the panel says ISOLATED. It is not damage and nobody should repair it. The synth restores it from the panel.
+[bold]Изолировать конечность.[/bold] Синтетик отключает приводы и сенсоры руки, кисти, ноги или стопы. Конечность перестаёт двигаться и болеть, а на панели написано ИЗОЛИРОВАН. Это не повреждение, и чинить его не нужно. Синтетик вернёт её через панель.
 
-[bold]Detach a limb.[/bold] The limb comes off whole, with no stump, and can be put back the same way you would any other.
+[bold]Отсоединить конечность.[/bold] Конечность снимается целиком, без культи, и ставится обратно как любая другая.
 
-[bold]Disconnect a component.[/bold] Once the bay is open, the synth can pull its own parts from the panel.
+[bold]Отключить компонент.[/bold] Когда отсек открыт, синтетик может вынимать собственные детали через панель.
 
-[bold]Reboot.[/bold] The chassis goes down for four seconds and spends a tenth of its charge. It comes back with its sensor load cleared and any lockup gone. A synth that is aching from a stack of old readings will use this. A reboot also kills any [bold]neuroware[/bold] running on the core, the synthetic's drugs; the Narcotics and Neuroware page covers them.
+[bold]Перезагрузка.[/bold] Шасси отключается на четыре секунды и тратит десятую часть заряда. После этого нагрузка на сенсоры сброшена, а блокировки сняты. Этим пользуются, когда болит от накопившихся старых показаний. Перезагрузка также убивает любой [bold]нейрософт[/bold], запущенный на ядре, — наркотики для синтетиков; о них рассказано на странице о наркотиках и нейрософте.
 
-[bold]Overclock.[/bold] The servos run 25% faster and burn about three times their normal draw on top. They heat up as they go, and as they heat they throw sparks, then short out limbs, then cook the torso. It cuts out on its own at 15% charge or when the torso overheats, and it will not start on low power. Expect a synth that has overclocked for a while to need a welder, a cable coil and a cold room.
+[bold]Разгон.[/bold] Приводы работают на 25% быстрее и тратят сверх обычного примерно тройную норму энергии. При этом они греются: сначала искрят, потом коротят конечности, потом поджаривают торс. Разгон сам отключается при 15% заряда или перегреве торса и не запускается при низком заряде. Синтетику после долгого разгона понадобятся сварочный аппарат, моток кабеля и холодная комната.
 
-[bold]Open its own bay.[/bold] See above.
+[bold]Открыть свой отсек.[/bold] См. выше.
 
-The synth's HUD beeps quietly when its chassis is close to going down.
+Когда шасси близко к отключению, интерфейс синтетика тихо пищит.
 </Document>

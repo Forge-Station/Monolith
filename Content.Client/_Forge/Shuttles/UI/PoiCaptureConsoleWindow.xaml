@@ -1,22 +1,70 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
-                           xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                           Title="{Loc 'poi-capture-console-window-title'}"
-                           MinSize="280 220">
-    <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4 4 4 4">
-        <Label Name="CaptureSectionTitle" Text="{Loc 'iff-console-capture-section-title'}" StyleClasses="LabelSubText" />
-        <PanelContainer MinHeight="2" />
-        <RichTextLabel Name="CaptureOwnerLabel" />
-        <RichTextLabel Name="CaptureAttackerLabel" />
-        <Label Name="CaptureByLabel" Text="{Loc 'iff-console-capture-by-label'}" />
-        <Label Name="CaptureTimerLabel" Text="{Loc 'iff-console-capture-timer-idle'}" />
-        <BoxContainer Orientation="Horizontal">
-            <Button Name="CaptureStartButton" Text="{Loc 'iff-console-capture-start'}" />
-            <Button Name="CaptureInterruptButton" Text="{Loc 'iff-console-capture-interrupt'}" />
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:wf="clr-namespace:Content.Client._WF.Shuttles.UI"
+                      xmlns:access="clr-namespace:Content.Client._WF.ShipAccess"
+                      Title="{Loc 'poi-capture-console-window-title'}"
+                      MinSize="960 620"
+                      SetSize="1100 700">
+    <!-- Forge: two tabs. Capture holds the status cards and a view of the POI's grid; Access is the shuttle console's
+         airlock tab, run against the POI grid for the company that holds it. -->
+    <TabContainer Name="Tabs" HorizontalExpand="True" VerticalExpand="True" Margin="4 4 4 4">
+        <BoxContainer Name="CaptureTab" Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True">
+            <!-- Left column: status, timer, actions, transfer. -->
+            <BoxContainer Orientation="Vertical" MinWidth="340" MaxWidth="380" VerticalExpand="True" Margin="4 4 4 4">
+                <controls:StripeBack MinSize="48 40">
+                    <Label Name="CaptureSectionTitle" Text="{Loc 'iff-console-capture-section-title'}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </controls:StripeBack>
+                <PanelContainer Margin="0 6 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#2a2f36" BackgroundColor="#0f1216" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 8 8 8" SeparationOverride="4">
+                        <Label Text="{Loc 'poi-capture-status-header'}" StyleClasses="LabelSubText" />
+                        <RichTextLabel Name="CaptureOwnerLabel" />
+                        <RichTextLabel Name="CaptureAttackerLabel" />
+                        <Label Name="CaptureByLabel" Text="{Loc 'iff-console-capture-by-label'}" FontColorOverride="#9aa4b1" />
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer Margin="0 6 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#2a2f36" BackgroundColor="#0f1216" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 8 8 8" SeparationOverride="6">
+                        <Label Text="{Loc 'poi-capture-timer-header'}" StyleClasses="LabelSubText" />
+                        <Label Name="CaptureTimerLabel" Text="{Loc 'iff-console-capture-timer-idle'}" FontColorOverride="#d6aa34" HorizontalAlignment="Center" />
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                            <Button Name="CaptureStartButton" Text="{Loc 'iff-console-capture-start'}" HorizontalExpand="True" StyleClasses="OpenRight" />
+                            <Button Name="CaptureInterruptButton" Text="{Loc 'iff-console-capture-interrupt'}" HorizontalExpand="True" StyleClasses="OpenLeft" />
+                        </BoxContainer>
+                    </BoxContainer>
+                </PanelContainer>
+                <PanelContainer Name="TransferSection" Margin="0 6 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#2a2f36" BackgroundColor="#0f1216" />
+                    </PanelContainer.PanelOverride>
+                    <BoxContainer Orientation="Vertical" Margin="8 8 8 8" SeparationOverride="6">
+                        <Label Name="TransferCompanyLabel" Text="{Loc 'iff-console-transfer-company-label'}" StyleClasses="LabelSubText" />
+                        <OptionButton Name="TransferCompanyOption" HorizontalExpand="True" />
+                        <Button Name="TransferOwnershipButton" Text="{Loc 'iff-console-transfer-submit'}" HorizontalExpand="True" />
+                    </BoxContainer>
+                </PanelContainer>
+                <Control VerticalExpand="True" />
+                <Label Name="AccessHintLabel" Text="{Loc 'poi-capture-access-hint'}" FontColorOverride="#7a8593" />
+            </BoxContainer>
+            <!-- Right: the POI grid itself. -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="4 4 4 4">
+                <controls:StripeBack MinSize="48 40">
+                    <Label Text="{Loc 'poi-capture-grid-header'}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </controls:StripeBack>
+                <PanelContainer HorizontalExpand="True" VerticalExpand="True" Margin="0 6 0 0">
+                    <PanelContainer.PanelOverride>
+                        <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#333333" BackgroundColor="#0a0a0a" />
+                    </PanelContainer.PanelOverride>
+                    <wf:ShipViewControl Name="GridView" MouseFilter="Stop" HorizontalExpand="True" VerticalExpand="True" />
+                </PanelContainer>
+            </BoxContainer>
         </BoxContainer>
-        <BoxContainer Name="TransferSection" Orientation="Vertical">
-            <Label Name="TransferCompanyLabel" Text="{Loc 'iff-console-transfer-company-label'}" />
-            <OptionButton Name="TransferCompanyOption" MinWidth="220" />
-            <Button Name="TransferOwnershipButton" Text="{Loc 'iff-console-transfer-submit'}" />
-        </BoxContainer>
-    </BoxContainer>
+        <access:ShipAccessScreen Name="AccessScreen" HorizontalExpand="True" VerticalExpand="True" />
+    </TabContainer>
 </controls:FancyWindow>

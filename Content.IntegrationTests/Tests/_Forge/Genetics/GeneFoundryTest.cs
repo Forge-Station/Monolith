@@ -9,9 +9,14 @@ using Content.Server._NF.Shipyard.Systems;
 using Content.Server.GameTicking;
 using Content.Server.Power.Components;
 using Content.Shared._Forge.Genetics;
+using Content.Shared._Forge.Genetics.Mutations;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Humanoid;
+using Content.Shared.Inventory;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
 using Robust.Shared.Map;
@@ -117,7 +122,9 @@ public sealed class GeneFoundryTest
             Assert.That(genetics.IsDiscovered(console, gene));
 
             var branch = loc.GetString("genetics-branch-vision");
-            var amplify = loc.GetString("genetics-step-amplify", ("branch", branch), ("copies", 1), ("needed", 4), ("passes", 2));
+            var links = string.Join(", ", sample.Fragments[0].Sequence.Distinct());
+            var amplify = loc.GetString("genetics-step-amplify", ("branch", branch), ("copies", 1), ("needed", 4),
+                ("links", links), ("risk", 0), ("passes", 2));
             Assert.That(foundry.DescribeSample(console, sample).Fragments.Single().Step, Is.EqualTo(amplify));
 
             sample.Fragments[0].Copies = 4;
@@ -136,6 +143,200 @@ public sealed class GeneFoundryTest
             entMan.EventBus.RaiseLocalEvent(console, message);
             Assert.That(entMan.Count<GeneSampleComponent>(), Is.EqualTo(before + 1));
             Assert.That(solution!.Volume, Is.EqualTo(FixedPoint2.New(15) - consoleComp.PrintCost));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// The block cleans plain blood for free, builds copies only from links of the recipe,
+    /// and ruins a gene fed with the wrong primer.
+    /// </summary>
+    [Test]
+    public async Task ThermalBlockTest()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var foundry = server.System<GeneFoundrySystem>();
+            var recipe = server.System<GeneticsSystem>().GetRecipe("GeneNightVision").ToList();
+            var right = $"Nucleotide{recipe[0]}";
+            var wrong = $"Nucleotide{DnaSequence.Codons.First(codon => !recipe.Contains(codon))}";
+
+            var blood = Load(null, out var block, out var cycler);
+            blood.SourcePrototype = "MobHuman";
+            blood.Purity = 0.5f;
+            blood.Fragments.Add(new GeneFragment { GeneId = "entity:MobHuman", Sequence = new List<string> { "AA", "CC", "GG" } });
+            foundry.RunCycle(block, cycler);
+            Assert.That(blood.Purity, Is.EqualTo(0.75f).Within(0.001f));
+
+            var good = Load(recipe, out block, out cycler, "GenePrimerVision", "GenePolymerase", right);
+            foundry.RunCycle(block, cycler);
+            Assert.That(good.Fragments[0].Copies, Is.EqualTo(2));
+            foundry.RunCycle(block, cycler);
+            foundry.RunCycle(block, cycler);
+            Assert.That(good.Fragments[0].Copies, Is.EqualTo(4), "two units feed two passes");
+
+            var foreign = Load(recipe, out block, out cycler, "GenePrimerVision", "GenePolymerase", right, wrong);
+            foundry.RunCycle(block, cycler);
+            Assert.That(foreign.Fragments[0].Copies, Is.EqualTo(1));
+            Assert.That(foreign.Fragments[0].Sequence, Is.EqualTo(recipe));
+
+            var hot = Load(recipe, out block, out cycler, "GenePrimerVision", "GenePolymerase", right);
+            cycler.TemperatureSetting = 2;
+            foundry.RunCycle(block, cycler);
+            Assert.That(hot.Fragments[0].Copies, Is.EqualTo(4));
+            Assert.That(hot.Fragments[0].Sequence, Is.EqualTo(recipe), "a pure sample never breaks");
+
+            var ruined = Load(recipe, out block, out cycler, "GenePrimerNeural", "GenePolymerase");
+            foundry.RunCycle(block, cycler);
+            Assert.That(ruined.Fragments[0].Sequence, Is.Not.EqualTo(recipe));
+
+            var raw = Load(recipe, out block, out cycler, "GeneNuclease");
+            cycler.TemperatureSetting = 0;
+            foundry.RunCycle(block, cycler);
+            Assert.That(raw.Fragments[0].Tuning, Is.Zero, "one copy is not a finished gene");
+            Assert.That(raw.Fragments[0].Sequence, Is.EqualTo(recipe));
+
+            var resting = Load(recipe, out block, out cycler);
+            resting.Fragments[0].Copies = 4;
+            cycler.TemperatureSetting = 0;
+            foundry.RunCycle(block, cycler);
+            Assert.That(resting.Fragments[0].Tuning, Is.Zero, "the cold block only rests without leach");
+
+            var tuned = Load(recipe, out block, out cycler, "GeneNuclease");
+            tuned.Fragments[0].Copies = 4;
+            cycler.TemperatureSetting = 0;
+            foundry.RunCycle(block, cycler);
+            var kept = tuned.Fragments[0].Sequence.SequenceEqual(recipe);
+            Assert.That(tuned.Fragments[0].Tuning, Is.EqualTo(kept ? 1 : 0), "a pass either cuts the load or breaks the gene");
+
+            GeneSampleComponent Load(List<string>? gene, out EntityUid uid, out PcrCyclerComponent comp, params string[] reagents)
+            {
+                uid = entMan.SpawnEntity("PcrCycler", map.GridCoords);
+                comp = entMan.GetComponent<PcrCyclerComponent>(uid);
+                entMan.GetComponent<ApcPowerReceiverComponent>(uid).Powered = true;
+                var solutions = server.System<SharedSolutionContainerSystem>();
+                Assert.That(solutions.TryGetSolution(uid, PcrCyclerComponent.SolutionName, out var soln, out _));
+                foreach (var reagent in reagents)
+                    solutions.TryAddReagent(soln!.Value, reagent, FixedPoint2.New(2));
+
+                var vial = entMan.SpawnEntity("GeneSampleVial", map.GridCoords);
+                var sample = entMan.GetComponent<GeneSampleComponent>(vial);
+                if (gene != null)
+                {
+                    sample.Fragments.Add(new GeneFragment
+                    {
+                        GeneId = "GeneNightVision",
+                        Branch = GeneBranch.Vision,
+                        Sequence = new List<string>(gene),
+                    });
+                }
+
+                Assert.That(server.System<SharedContainerSystem>().Insert(vial, comp.Slot!));
+                return sample;
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// A console buys a whole ordered cassette once. A broken one stays with its owner.
+    /// </summary>
+    [Test]
+    public async Task OrdersTest()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var orders = server.System<GeneOrderSystem>();
+            var genetics = server.System<GeneticsSystem>();
+            var console = entMan.SpawnEntity(null, map.GridCoords);
+
+            Assert.That(orders.GetOrders(), Has.Count.EqualTo(3));
+            Assert.That(orders.GetOrders().Select(entry => entry.GeneId).Distinct().Count(), Is.EqualTo(3));
+            Assert.That(orders.DescribeOrders(), Has.Count.EqualTo(3));
+
+            var tuned = orders.GetOrders().First(entry => entry.Kind == GeneOrderKind.Load);
+            Assert.That(orders.TrySell(console, Cassette(tuned.GeneId), out _), Is.False, "an untuned gene is too heavy");
+
+            var order = orders.GetOrders().First(entry => entry.Kind == GeneOrderKind.Gene);
+
+            foreach (var kind in Enum.GetValues<GeneOrderKind>())
+            {
+                var wanted = orders.RollOrder(kind)!;
+                var brought = Cassette(wanted.GeneId);
+                brought.Comp.LoadCut = 100;
+                Assert.That(orders.Fits(wanted, brought), Is.True, "a contract takes the gene it names");
+                Assert.That(orders.Fits(order, brought), Is.False, "and no other");
+            }
+
+            var broken = Cassette(order.GeneId);
+            broken.Comp.Sequence.RemoveAt(0);
+            Assert.That(orders.TrySell(console, broken, out _), Is.False);
+
+            Assert.That(orders.TrySell(console, Cassette(order.GeneId), out _), Is.True);
+            Assert.That(orders.GetOrders(), Has.Count.EqualTo(2));
+            Assert.That(orders.TrySell(console, Cassette(order.GeneId), out _), Is.False, "a gene sells once a round");
+
+            Entity<GeneCassetteComponent> Cassette(string geneId)
+            {
+                var uid = entMan.SpawnEntity("GeneCassetteInjector", map.GridCoords);
+                var comp = entMan.GetComponent<GeneCassetteComponent>(uid);
+                comp.GeneId = geneId;
+                comp.Sequence = genetics.GetRecipe(geneId).ToList();
+                return (uid, comp);
+            }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// The spear and the armor of the combat skeleton come and go, and unstable DNA gives the body its looks back.
+    /// </summary>
+    [Test]
+    public async Task BodyGenesTest()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var entMan = server.EntMan;
+            var genetics = server.System<GeneticsSystem>();
+            var inventory = server.System<InventorySystem>();
+            var human = entMan.SpawnEntity("MobHuman", map.GridCoords);
+
+            var bones = entMan.AddComponent<GeneticBoneWeaponComponent>(human);
+            entMan.EventBus.RaiseLocalEvent(human, new GeneticBoneWeaponActionEvent());
+            Assert.That(bones.SpawnedWeapon, Is.Not.Null);
+            Assert.That(server.System<SharedHandsSystem>().IsHolding((human, null), bones.SpawnedWeapon), Is.True);
+            entMan.EventBus.RaiseLocalEvent(human, new GeneticBoneWeaponActionEvent());
+            Assert.That(bones.SpawnedWeapon, Is.Null);
+
+            entMan.EventBus.RaiseLocalEvent(human, new GeneticBoneArmorActionEvent());
+            Assert.That(bones.SpawnedArmor, Has.Count.EqualTo(2));
+            Assert.That(inventory.TryGetSlotEntity(human, "head", out _), Is.True);
+            entMan.EventBus.RaiseLocalEvent(human, new GeneticBoneArmorActionEvent());
+            Assert.That(bones.SpawnedArmor, Is.Empty);
+
+            var looks = entMan.GetComponent<HumanoidAppearanceComponent>(human);
+            var before = looks.CustomBaseLayers.Count;
+            Assert.That(genetics.TryActivateGene(human, "GeneUnstableDna", requireComplete: false), Is.True);
+            Assert.That(looks.CustomBaseLayers[HumanoidVisualLayers.Chest].Id?.Id, Is.EqualTo("GeneFleshChest"));
+            Assert.That(genetics.TryDeactivateGene(human, "GeneUnstableDna"), Is.True);
+            Assert.That(looks.CustomBaseLayers, Has.Count.EqualTo(before));
         });
 
         await pair.CleanReturnAsync();

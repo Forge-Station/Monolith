@@ -29,6 +29,12 @@ public sealed partial class GeneFragment
     /// </summary>
     [DataField]
     public List<string> Shown = new();
+
+    /// <summary>
+    /// Cold passes with leach that worked. Each one cuts the load of the finished gene.
+    /// </summary>
+    [DataField]
+    public int Tuning;
 }
 
 /// <summary>
@@ -148,6 +154,12 @@ public sealed partial class GeneCassetteComponent : Component
 
     [ViewVariables]
     public int InstabilityBonus;
+
+    /// <summary>
+    /// Load the tuning took off the gene itself.
+    /// </summary>
+    [ViewVariables]
+    public int LoadCut;
 
     [DataField]
     public bool Used;

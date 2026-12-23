@@ -4,7 +4,11 @@ wf-stranger-hail-title = { $name } хочет поговорить
 wf-stranger-hail-talk = Поговорить
 wf-stranger-hail-ignore = Не обращать внимания
 wf-stranger-dialogue-close = Уйти
-wf-stranger-option-cost = { $text } ({ $cost } спесо)
+wf-stranger-option-cost = { $text } ({ $cost } { $cost ->
+        [one] талер
+        [few] талера
+       *[other] талеров
+    })
 
 wf-stranger-dealer-hail = Пс-с. Эй. Ты. Сюда иди.
 wf-stranger-dealer-pitch = Видок у тебя, будто денёк выдался длинный. Могу сделать покороче. Или подлиннее. Что нужно, то и будет.
@@ -56,7 +60,7 @@ wf-stranger-conspiracist-accuse = А может, я один из них.
 wf-stranger-conspiracist-snapped = Я ТАК И ЗНАЛ! Ты один из НИХ!
 
 wf-stranger-beggar-hail = Найдётся минутка, дружище?
-wf-stranger-beggar-plea = Не найдётся пары кредитов на еду? Любая мелочь сгодится. А я отдам тебе кое-что, что нашёл в тех краях.
+wf-stranger-beggar-plea = Не найдётся пары талеров на еду? Любая мелочь сгодится. А я отдам тебе кое-что, что нашёл в тех краях.
 wf-stranger-beggar-give = Вот тебе двадцатка.
 wf-stranger-beggar-refuse = Извини, не могу.
 wf-stranger-beggar-thanks = Храни тебя судьба, дружище. На, держи. В грязи нашёл.

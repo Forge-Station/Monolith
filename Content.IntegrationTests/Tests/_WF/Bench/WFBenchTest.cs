@@ -88,7 +88,7 @@ public sealed class WFBenchTest : InteractionTest
             Assert.That(Balance(), Is.EqualTo(0));
 
             var papers = SEntMan.EntityQuery<PaperComponent>().ToList();
-            Assert.That(papers.Any(p => p.Content.Contains("Ticket #") && p.StampedBy.Count > 0),
+            Assert.That(papers.Any(p => p.Content.Contains(Robust.Shared.Localization.Loc.GetString("wf-bench-ticket-head"))/* Forge-Change: localized */ && p.StampedBy.Count > 0),
                 $"No stamped ticket was handed over. Papers: {string.Join(" | ", papers.Select(p => $"{p.StampedBy.Count} stamps: {p.Content}"))}");
         });
 

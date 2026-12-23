@@ -1,9 +1,9 @@
 # Forge-Change: Russian translation of the Wolfgate NPC dialogue and encounter strings.
 wf-encounter-bounty-author = Бюро ордеров сектора
 wf-encounter-bounty-paid = Ордер закрыт: {$name} ({$title}). На ваш счёт зачислено: {$amount} { $amount ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредита
+       *[other] кредитов
     }.
 wf-clamps-sender = Служба стыковки
 wf-clamps-engaged = Корабль захвачен стыковочными зажимами судна {$ship}. Отстыковка и прыжок невозможны, пока их не отпустят со штурвала того корабля или пока он не лишится энергии.

@@ -21,7 +21,7 @@ wf-defcon-desc-1 = Сектор захвачен. Всем экипажам — 
 
 wf-defcon-reason-ads = Вторжение ADS, ступень {$tier}
 wf-defcon-reason-reaver = Кампания Жнецов, ступень {$tier}
-wf-defcon-reason-war = Открытая война TSF и PDV
+wf-defcon-reason-war = Открытая война ТСФ и СИВ
 wf-defcon-reason-threats = {$count ->
     [one] Один враждебный контакт в секторе
     [few] {$count} враждебных контакта в секторе

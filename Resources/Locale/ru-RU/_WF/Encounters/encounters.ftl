@@ -42,14 +42,14 @@ wf-encounter-name-trader = Странствующий торговец {$designa
 wf-encounter-name-backup = Атакованный патруль TSF {$designation}
 wf-encounter-announce-backup = Всем, кто слышит, говорит {$name}. Ведём бой с пиратами, они превосходят нас в огневой мощи. Требуется немедленная поддержка. Федерация платит по долгам.
 wf-encounter-reward-paid = За помощь ({$name}) на ваш счёт зачислено: {$amount} { $amount ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредита
+       *[other] кредитов
     }.
 wf-encounter-reward-paid-credits = За помощь ({$name}) на ваш счёт зачислено: {$amount} { $amount ->
-        [one] талер
-        [few] талера
-       *[other] талеров
+        [one] кредит
+        [few] кредита
+       *[other] кредитов
     }. Выдано военных кредитов: {$credits}.
 wf-encounter-reward-thanks-tsf = Всем судам, откликнувшимся на наш вызов: Федерация благодарит вас. Оплата произведена.
 wf-encounter-reward-thanks-hauler = Кто бы вы ни были — спасибо. Отправили всё, чем смогли поделиться.

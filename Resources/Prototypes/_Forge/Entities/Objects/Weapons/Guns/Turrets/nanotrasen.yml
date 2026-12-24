@@ -1,0 +1,41 @@
+- type: entity
+  abstract: true
+  id: WeaponTurretNTBase
+  name: NanoTrasen turret
+  suffix: NanoTrasen
+  components:
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: TurretCommandLink
+    faction: NT
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretNTBase]
+  id: WeaponTurretNTShotgun
+  name: NanoTrasen shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretNTShotgunPackingGraph
+    node: WeaponTurretNTShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretNTBase]
+  id: WeaponTurretNTSniper
+  name: NanoTrasen sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretNTSniperPackingGraph
+    node: WeaponTurretNTSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretNTBase]
+  id: WeaponTurretNTMachinegun
+  name: NanoTrasen machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretNTMachinegunPackingGraph
+    node: WeaponTurretNTMachinegunPacked

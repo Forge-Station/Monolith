@@ -215,7 +215,6 @@
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
   - ContractorClothingBeltSheathFilled
-  - SpecialSabreTsf
   # WOLFGATE(RMCClothing) START: RMC-14 military clothing, written by Tools/_WF/RMCClothing/port.py
   - WFRMCLoadoutBeltMarine
   - WFRMCLoadoutBeltSparePouch

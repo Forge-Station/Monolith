@@ -415,4 +415,6 @@
         ejectSound: /Audio/Weapons/Guns/MagOut/batrifle_magout.ogg
         whitelist:
           tags:
-          - MagazineHEVShotgun
+          - MagazineHEVShotgun 
+          - LargeMilitaryPowerCellHec
+          

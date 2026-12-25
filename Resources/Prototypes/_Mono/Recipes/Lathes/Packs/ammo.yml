@@ -1035,6 +1035,9 @@
   - AmmoBox10Phz
   - LargePowerCell400Thz
   - LargePowerCell700Thz
+  - LargePowerCellEmpireHecs
+  - LargePowerCellEmpireHevion
+  - LargePowerCellEmpire
 
 #Big Ammo Boxes
   - AmmoBox762x39mmBigFMJ

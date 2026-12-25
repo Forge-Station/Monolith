@@ -30,7 +30,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 0.15
+    fireRate: 2
     recoil: 5
     projectileSpeed: 240
     minAngle: 0
@@ -49,7 +49,7 @@
     startingCharge: 10000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1000
+    autoRechargeRate: 8000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneStaticProjectile
     fireCost: 4000
@@ -67,7 +67,7 @@
   parent:
   - WeaponTurretDroneBase
   - BallisticArtilleryTier3HP
-  description: Heavy ion cannon of unknown origin. Charges slowly, then blacks out an entire ship section with a single electromagnetic pulse.
+  description: Heavy ion cannon of unknown origin. Blacks out an entire ship section with a single electromagnetic pulse.
   suffix: Drone T3, Для маппинга
   components:
   - type: StaticPrice
@@ -77,7 +77,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 0.08
+    fireRate: 1
     recoil: 25
     projectileSpeed: 220
     minAngle: 0
@@ -96,7 +96,7 @@
     startingCharge: 20000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1500
+    autoRechargeRate: 12000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneBlackoutProjectile
     fireCost: 12000
@@ -129,8 +129,8 @@
     minAngle: 0
     maxAngle: 0
     shootThermalSignature: 2000000
-    burstCooldown: 8
-    burstFireRate: 4
+    burstCooldown: 0.25
+    burstFireRate: 8
     shotsPerBurst: 6
     selectedMode: Burst
     availableModes: Burst
@@ -147,7 +147,7 @@
     startingCharge: 8000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1000
+    autoRechargeRate: 8000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneMissileSliver
     fireCost: 1000
@@ -175,7 +175,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 0.1
+    fireRate: 1
     recoil: 25
     minAngle: 0
     maxAngle: 0
@@ -193,7 +193,7 @@
     startingCharge: 20000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1500
+    autoRechargeRate: 12000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneMissileStalactite
     fireCost: 12000
@@ -221,7 +221,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 0.25
+    fireRate: 2
     recoil: 5
     projectileSpeed: 200
     minAngle: 0
@@ -240,7 +240,7 @@
     startingCharge: 20000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1500
+    autoRechargeRate: 10000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneEmberProjectile
     fireCost: 5000
@@ -268,7 +268,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 2.5
+    fireRate: 5
     recoil: 0
     minAngle: 0
     maxAngle: 0
@@ -286,7 +286,7 @@
     startingCharge: 10000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1000
+    autoRechargeRate: 2000
   - type: HitscanBatteryAmmoProvider
     proto: DroneGlintLaser
     fireCost: 400
@@ -320,8 +320,8 @@
     minAngle: 0
     maxAngle: 6
     shootThermalSignature: 50000
-    burstCooldown: 3.5
-    burstFireRate: 10
+    burstCooldown: 0.15
+    burstFireRate: 20
     shotsPerBurst: 20
     selectedMode: Burst
     availableModes: Burst
@@ -338,7 +338,7 @@
     startingCharge: 10000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1500
+    autoRechargeRate: 5000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneGritProjectile
     fireCost: 250
@@ -366,7 +366,7 @@
     layers:
     - state: space_artillery
   - type: Gun
-    fireRate: 0.5
+    fireRate: 3
     recoil: 20
     projectileSpeed: 230
     minAngle: 0
@@ -385,7 +385,7 @@
     startingCharge: 12000
   - type: BatterySelfRecharger
     autoRecharge: true
-    autoRechargeRate: 1500
+    autoRechargeRate: 7500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneGravelSpread
     fireCost: 2500

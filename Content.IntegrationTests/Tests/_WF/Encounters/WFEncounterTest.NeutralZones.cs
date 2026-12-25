@@ -15,6 +15,19 @@ namespace Content.IntegrationTests.Tests._WF.Encounters;
 /// <summary>A ship's neutral companies are left alone by its zones.</summary>
 public sealed partial class WFEncounterTest
 {
+    [TestPrototypes]
+    private const string NeutralZonePrototypes = @"
+- type: wfEncounter
+  id: WFTestAuditZoneGuarded
+  name: wf-encounter-name-convoy
+  start: Manual
+  ships:
+  - key: guarded
+    vessel: WFDredger
+    warnRange: 500
+    attackRange: 150
+";
+
     /// <summary>A ship of a company the guard leaves alone is neither warned nor fired on inside its zones; the same ship without the flag is.</summary>
     [Test]
     public async Task ZonesLeaveNeutralCompaniesAlone()

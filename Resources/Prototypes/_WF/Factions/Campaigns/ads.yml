@@ -5,7 +5,7 @@
   id: WFAdsCampaignQuiet
   preset: WFEncounterPresetQuiet
   faction: WFSectorFactionAds
-  firstNodeDelay: 70m
+  firstNodeDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 45m
   spreadInterval: 25m
   quietMinutes: 15
@@ -54,7 +54,7 @@
   id: WFAdsCampaignStandard
   preset: WFEncounterPresetStandard
   faction: WFSectorFactionAds
-  firstNodeDelay: 35m
+  firstNodeDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 30m
   spreadInterval: 15m
   quietMinutes: 10
@@ -103,7 +103,7 @@
   id: WFAdsCampaignDangerous
   preset: WFEncounterPresetDangerous
   faction: WFSectorFactionAds
-  firstNodeDelay: 25m
+  firstNodeDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 20m
   spreadInterval: 9m
   quietMinutes: 6

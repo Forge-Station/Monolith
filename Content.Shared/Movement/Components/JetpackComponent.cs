@@ -31,4 +31,24 @@ public sealed partial class JetpackComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public float DetectionRange = 256f;
+
+    /// Forge-Change-Start: vertical jetpack flight between z-levels, from Wolfgate
+    /// <summary>
+    /// CEZ: Maximum heave velocity.
+    /// </summary>
+    [DataField]
+    public float FlightMaxSpeed = 1f;
+
+    /// <summary>
+    /// CEZ: Acceleration. Controls how fast upwards/downwards movement is.
+    /// </summary>
+    [DataField]
+    public float FlightResponsiveness = 2f;
+
+    /// <summary>
+    /// CEZ: How quickly the user settles towards a normal layer when jetpacking.
+    /// </summary>
+    [DataField]
+    public float FlightSettleGain = 2f;
+    /// Forge-Change-End
 }

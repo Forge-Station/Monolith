@@ -1,6 +1,7 @@
 - type: latheRecipePack
   id: MonoRogueGearDynamic
   recipes:
+  - ClothingOuterVestWebEliteRogue # Forge-Change: unlocked by research
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterHardsuitPDVMedic
@@ -49,6 +50,9 @@
 - type: latheRecipePack
   id: MonoRogueVouchersDynamic
   recipes:
+  - ShipVoucherKortikT3Recipe # Forge-Change: unlocked by research
+  - ShipVoucherEuropaT3Recipe # Forge-Change: unlocked by research
+  - ShipVoucherSaturnRecipe # Forge-Change: unlocked by research
   - ShipVoucherPdvT0Recipe
   - ShipVoucherPdvT1Recipe
   - ShipVoucherPdvT2Recipe

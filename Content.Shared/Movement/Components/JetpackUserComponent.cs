@@ -60,4 +60,8 @@ public sealed partial class JetpackUserComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool DescendHeld;
+
+    /// <summary>Whether the wearer's z-physics raised velocity events before the jetpack lit.</summary>
+    [ViewVariables]
+    public bool PriorVelocityRaiseEvent; // Forge-Change: vertical jetpack flight
 }

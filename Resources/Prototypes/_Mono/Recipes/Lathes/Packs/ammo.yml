@@ -837,6 +837,10 @@
 - type: latheRecipePack
   id: DynamicAmmoRecipePack
   recipes:
+  - Magazine35mmGrenadeStinger # Forge-Change: unlocked by research
+  - LargePowerCellPlasma68x52mm # Forge-Change: unlocked by research
+  - Magazine68x52mmCaselessPlasma # Forge-Change: unlocked by research
+  - AmmoBox68x52mmCaselessPlasma # Forge-Change: unlocked by research
 #Uranium recipes
 
   - AmmoBox23x75mmUranium
@@ -1059,6 +1063,9 @@
 - type: latheRecipePack
   id: EnergyAmmo # All energy ammo (which isn't a lot.)
   recipes:
+  - LargePowerCellPlasma68x52mm # Forge-Change: unlocked by research
+  - Magazine68x52mmCaselessPlasma # Forge-Change: unlocked by research
+  - AmmoBox68x52mmCaselessPlasma # Forge-Change: unlocked by research
 # Energy
   - Magazine700Thz
   - AmmoBox700Thz

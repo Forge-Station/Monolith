@@ -435,7 +435,8 @@ public sealed class PodAtmosphereTest : GameTest
             Assert.That(Autodoc.TryStart(pod, null), Is.True);
         });
 
-        await RunTicksSync(240);
+        // How many passes a repeated step takes varies with the wounds, so wait for the run instead of a fixed time.
+        await SecondsUntil(120, () => pod.Comp!.State == AutodocState.Complete);
 
         await Server.WaitAssertion(() =>
         {

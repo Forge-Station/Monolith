@@ -25,6 +25,12 @@ public sealed partial class DroneVaultSpawnerComponent : Component
     public int DroneCount = 1;
 
     /// <summary>
+    /// How far out drones without a vault are placed, spread evenly around the spawner, in metres.
+    /// </summary>
+    [DataField]
+    public float Distance;
+
+    /// <summary>
     /// The guards and the vault's own guns only attack targets this close to the vault, in metres.
     /// </summary>
     [DataField]

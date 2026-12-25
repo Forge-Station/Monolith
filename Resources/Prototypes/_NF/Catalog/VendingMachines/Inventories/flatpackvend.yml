@@ -36,3 +36,4 @@
     JukeboxFlatpack: 4294967295 # Infinite - Mono
     AtmosDeviceFanDirectionalFlatpack: 4294967295 # Infinite - Mono
     MaterialSiloFlatpack: 4294967295 # Infinite - Mono
+    AmmoLoaderSmallFlatpack: 4294967295 # Forge-Change: infinite, ship ammo loader

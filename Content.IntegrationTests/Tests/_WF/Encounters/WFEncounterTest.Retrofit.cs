@@ -56,9 +56,9 @@ public sealed partial class WFEncounterTest
             Assert.That(guns.Count, Is.InRange(2, 3), "Two or three guns go on.");
             foreach (var gun in guns)
             {
-                Assert.That(SEntMan.GetComponent<HardpointAnchorableOnlyComponent>(gun).CompatibleSizes, Is.LessThanOrEqualTo(weaponSizes.Light),
-                    $"{SEntMan.ToPrettyString(gun)} is no bigger than light.");
-                Assert.That(SEntMan.GetComponent<HardpointAnchorableOnlyComponent>(gun).anchoredTo, Is.Not.Null, "Each sits on a hardpoint.");
+                // Forge-Change: Forge guns stand on the deck and carry no hardpoint component
+                Assert.That(LightPool(), Does.Contain(SEntMan.GetComponent<MetaDataComponent>(gun).EntityPrototype!.ID),
+                    $"{SEntMan.ToPrettyString(gun)} is a gun of the light pool.");
                 Assert.That(SEntMan.GetComponent<FireControllableComponent>(gun).ControllingServer, Is.Not.Null, "And fire control takes it.");
             }
 
@@ -97,7 +97,7 @@ public sealed partial class WFEncounterTest
             Assert.That(VesselOf(lead.Grid, band.Vessels), Is.Not.Null, "The hub is a hull of the pool.");
             var guns = Guns(lead.Grid);
             Assert.That(guns.Count, Is.EqualTo(4), "Every hub carries the same four guns.");
-            Assert.That(guns.All(gun => SEntMan.GetComponent<HardpointAnchorableOnlyComponent>(gun).CompatibleSizes <= weaponSizes.Light), Is.True);
+            Assert.That(guns.All(gun => LightPool().Contains(SEntMan.GetComponent<MetaDataComponent>(gun).EntityPrototype!.ID)), Is.True);
             Server.System<WFEncounterSystem>().End(hub);
         });
         await RunTicks(10);
@@ -115,14 +115,21 @@ public sealed partial class WFEncounterTest
     private List<EntityUid> Guns(EntityUid grid)
     {
         var guns = new List<EntityUid>();
-        var query = SEntMan.EntityQueryEnumerator<HardpointAnchorableOnlyComponent, ShipGunClassComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out _, out var xform))
+        var query = SEntMan.EntityQueryEnumerator<ShipGunClassComponent, TransformComponent>(); // Forge-Change
+        while (query.MoveNext(out var uid, out _, out var xform))
         {
             if (xform.GridUid == grid && xform.Anchored)
                 guns.Add(uid);
         }
 
         return guns;
+    }
+
+    /// Forge-Change: what the low tiers may carry
+    private HashSet<string> LightPool()
+    {
+        var retrofit = Server.ResolveDependency<IPrototypeManager>().Index<WFPirateRetrofitPrototype>("WFPirateRetrofitLight");
+        return retrofit.Guns.Select(gun => gun.Id).ToHashSet();
     }
 
     private int WornTileCount(EntityUid grid)

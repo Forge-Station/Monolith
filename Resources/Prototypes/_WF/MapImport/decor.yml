@@ -1,0 +1,1103 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  abstract: true
+  id: DecorAnimatedFloorBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: SyncSprite
+  - type: Sprite
+    drawdepth: BelowFloor
+
+- type: entity
+  parent: DecorAnimatedFloorBase
+  id: AuroraFloorWaterShallowMoghesAnimated
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Tiles/aurora/animated.rsi
+    state: shallow_moghes
+
+- type: entity
+  parent: Dresser
+  id: AuroraTableRackCafeTable
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/small_tables.rsi
+    state: cafe
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: Dresser
+  id: AuroraTableRackRetailShelf
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/racks.rsi
+    state: shelf_aurora
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: BayChairComfyTeal
+  suffix: teal
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/armchairs.rsi
+    state: comfychair_preview_teal
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: OfficeChairBase
+  id: BayChairOfficeDark
+  suffix: dark
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs.rsi
+    state: officechair_preview_dark
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: BayChairShuttleBlack
+  suffix: black
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/shuttle_seats.rsi
+    state: shuttle_chair_preview_black
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: Dresser
+  id: BayTableRack
+  suffix: table
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/racks.rsi
+    state: rack_table
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: Dresser
+  id: BayTableRackDark
+  suffix: dark
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/racks.rsi
+    state: rack_table_dark
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: BaseMaterialDoorNavMap
+  id: CMDoorAncientTempleDoor
+  components:
+  - type: IconSmooth
+    key: walls
+    mode: NoSprite
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Doors/MaterialDoors/ancient_temple_door.rsi
+  - type: Door
+    openingAnimationTime: 1.7
+    closingAnimationTime: 1.7
+    openTimeOne: 1.13
+    openTimeTwo: 0.57
+    closeTimeOne: 0.57
+    closeTimeTwo: 1.13
+    openSound:
+      path: /Audio/_WF/DecorImport/cmss13/runedsanddoor.ogg
+    closeSound:
+      path: /Audio/_WF/DecorImport/cmss13/runedsanddoor.ogg
+
+- type: entity
+  parent: Dresser
+  id: CMFilingcabinetChestdrawerDouble
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/filing_cabinets.rsi
+    state: chestdrawer_double
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: Dresser
+  id: CMFilingcabinetDouble
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/filing_cabinets.rsi
+    state: filingcabinet_double
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: BaseWallTierOne
+  id: CMRockIce
+  components:
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+      components:
+      - MiningGatheringHard
+      - MiningGatheringSoft
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Walls/cave_ice_cmss13.rsi
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Walls/cave_ice_cmss13.rsi
+  - type: IconSmooth
+    key: walls
+    base: cavewall
+
+- type: entity
+  parent: BaseWallTierOne
+  id: CMRockOrange
+  components:
+  - type: Gatherable
+    toolWhitelist:
+      tags:
+      - Pickaxe
+      components:
+      - MiningGatheringHard
+      - MiningGatheringSoft
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Walls/cave_orange_cmss13.rsi
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Walls/cave_orange_cmss13.rsi
+  - type: IconSmooth
+    key: walls
+    base: cavewall
+
+- type: entity
+  parent: ChairBase
+  id: CoyoteChairComfyThrone
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/special_chairs.rsi
+    noRot: false
+    state: throne
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteChompBonesLbone
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones_64x64.rsi
+    state: lbone
+    offset: "0.500,0.500"
+    layers:
+    - state: lbone
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteChompBonesLribs
+  suffix: lribs
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones_64x64.rsi
+    state: lribs
+    offset: "0.500,0.500"
+    layers:
+    - state: lribs
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteChompBonesLribs1
+  suffix: lribs1
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones_64x64.rsi
+    state: lribs1
+    offset: "0.500,0.500"
+    layers:
+    - state: lribs1
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteChompBonesLskullW
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones_64x64.rsi
+    state: lskull_wood
+    offset: "0.500,0.500"
+    layers:
+    - state: lskull_wood
+
+- type: entity
+  parent: TableBase
+  id: CoyoteTableBooth
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/table_booth.rsi
+    snapCardinals: false
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/table_booth.rsi
+    state: full
+  - type: IconSmooth
+    key: CoyoteTableBooth
+    base: state_
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: TableBase
+  id: CoyoteTableWoodJunk
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/wood_junk.rsi
+    snapCardinals: false
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/wood_junk.rsi
+    state: full
+  - type: IconSmooth
+    key: CoyoteTableWoodJunk
+    base: state_
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 10
+
+- type: entity
+  parent: TableBase
+  id: CoyoteTableWoodSettler
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/wood_settler.rsi
+    snapCardinals: false
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/wood_settler.rsi
+    state: full
+  - type: IconSmooth
+    key: CoyoteTableWoodSettler
+    base: state_
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 10
+
+- type: entity
+  parent: TableBase
+  id: DarkPackTableCountertopTeal
+  suffix: teal
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/countertop_teal.rsi
+    snapCardinals: false
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/countertop_teal.rsi
+    state: full
+  - type: IconSmooth
+    key: DarkPackTableCountertopTeal
+    base: state_
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: StoolBase
+  id: GoonChairOfficeYellow
+  suffix: yellow
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs_goonstation.rsi
+    state: office_chair_yellow
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: BaseLamp
+  id: GoonLantern
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Lighting/lamps_goonstation.rsi
+    layers:
+    - state: lantern
+      map: [ base ]
+    - state: lantern
+      shader: unshaded
+      visible: false
+      map: [ light ]
+    snapCardinals: false
+  - type: Item
+    sprite: Objects/Misc/Lights/lamp.rsi
+
+- type: entity
+  parent: BaseStructure
+  id: GoonTombstone
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Memorials/gravestones_goonstation.rsi
+    state: tombstone
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: South
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Rock
+
+- type: entity
+  parent: GoonTombstone
+  id: GoonTombstone2
+  components:
+  - type: Sprite
+    overrideDir: North
+
+- type: entity
+  parent: Bed
+  id: NebulaBedSimple
+  suffix: simple
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/beds.rsi
+    noRot: false
+    state: world_padded_preview_bed
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: ChairBase
+  id: NebulaChairArmchair
+  suffix: chair
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/armchairs.rsi
+    state: armchair
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: Poweredlight
+  id: NebulaLightFlamp
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Lighting/light_flamp_nebula.rsi
+    offset: "0,0"
+
+- type: entity
+  parent: Bed
+  id: ParaBedPsych
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/beds.rsi
+    noRot: false
+    state: psychbed
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30
+
+- type: entity
+  parent: OfficeChairBase
+  id: ParaChairOffice
+  suffix: office
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs.rsi
+    state: officechair_white_paradise
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: Dresser
+  id: ParaDresserWardrobe
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/dresser.rsi
+    state: wardrobe
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: TableBase
+  id: ParaTableTray
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/operating_tables.rsi
+    state: tray
+    noRot: true
+    snapCardinals: false
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/operating_tables.rsi
+    state: tray
+  - type: IconSmooth
+    key: ParaTableTray
+    base: state
+    mode: NoSprite
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: ChairBase
+  id: PolarisComfyRoundedBlack
+  suffix: black
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/armchairs.rsi
+    state: roundedchair_black
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: Dresser
+  id: PolarisTableRackShelf
+  suffix: shelf
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/racks.rsi
+    state: shelf_table
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: ChairBase
+  id: ShiptestChair
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/chairs.rsi
+    state: chair_shiptest
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: ShiptestChairBenchBeige
+  suffix: beige
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Bench/bench_shiptest.rsi
+    state: bench_beige
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: ShiptestChairBenchBlue
+  suffix: blue
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Bench/bench_shiptest.rsi
+    state: bench_blue
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: ShiptestChairBenchWhite
+  suffix: white
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Bench/bench_shiptest.rsi
+    state: bench_white
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: OfficeChairBase
+  id: ShiptestChairOfficeLight
+  suffix: light
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs.rsi
+    state: officechair_white_shiptest
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: BaseFlora
+  id: ShiptestFloraGlowshroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/glowshroom_shiptest.rsi
+    state: glowshroom
+  - type: PointLight
+    radius: 3
+    energy: 0.5
+    color: "#11fa25"
+
+- type: entity
+  id: TGMCTinyRocks
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/rocks_tgmc.rsi
+    noRot: true
+    drawdepth: FloorObjects
+    layers:
+    - state: tinyrock_1
+      map: [ "base" ]
+  - type: RandomSprite
+    available:
+    - base:
+        tinyrock_1: ""
+        tinyrock_2: ""
+        tinyrock_3: ""
+        tinyrock_4: ""
+        tinyrock_5: ""
+        tinyrock_6: ""
+        tinyrock_7: ""
+        tinyrock_8: ""
+
+- type: entity
+  parent: TGMCTinyRocks
+  id: TGMCRockPile
+  components:
+  - type: Clickable
+  - type: Sprite
+    layers:
+    - state: lavarocks
+      map: [ "base" ]
+  - type: RandomSprite
+    available:
+    - base:
+        lavarocks: ""
+        lavarocks1: ""
+        lavarocks2: ""
+
+- type: entity
+  parent: TGMCRockPile
+  id: TGMCObsidian
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/obsidian_tgmc.rsi
+    layers:
+    - state: obsidian_1
+      map: [ "base" ]
+  - type: RandomSprite
+    available:
+    - base:
+        obsidian_1: ""
+        obsidian_2: ""
+        obsidian_3: ""
+
+- type: entity
+  parent: BaseWall
+  id: TauCetiMeatlandWall
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/meatland_taucetistation.rsi
+    layers:
+    - state: bloodwall_1
+      map: [ "base" ]
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Decoration/meatland_taucetistation.rsi
+    state: bloodwall_2
+  - type: RandomSprite
+    available:
+    - base:
+        bloodwall_1: ""
+        bloodwall_2: ""
+        bloodwall_3: ""
+        bloodwall_4: ""
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/_WF/DecorImport/taucetistation/attackblob.ogg
+  - type: InteractionPopup
+    interactSuccessSound:
+      path: /Audio/_WF/DecorImport/taucetistation/attackblob.ogg
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: gib
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: BaseStructure
+  id: TgBoneSkullHalf
+  suffix: half
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones.rsi
+    state: skull-half
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: South
+    drawdepth: Mobs
+    offset: "0.0,0.500"
+    snapCardinals: false
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Metallic
+
+- type: entity
+  parent: BaseLamp
+  id: TgFlashlightLampGreen
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Lighting/lamp_green.rsi
+    layers:
+    - state: lampgreen
+      map: [ base ]
+    - state: lampgreen-on
+      shader: unshaded
+      visible: false
+      map: [ light ]
+  - type: Item
+    sprite: Objects/Misc/Lights/lamp.rsi
+
+- type: entity
+  parent: BaseStructure
+  id: TgStatueBoneRib
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones.rsi
+    state: rib
+    noRot: true
+    enableOverrideDir: true
+    overrideDir: South
+    drawdepth: Mobs
+    offset: "0.0,0.500"
+    snapCardinals: false
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Metallic
+
+- type: entity
+  parent: BaseStructure
+  id: TgStatueBoneSkull
+  suffix: bone
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Decoration/bones.rsi
+    state: skull
+    noRot: true
+    drawdepth: Mobs
+    offset: "0.0,0.500"
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Metallic
+
+- type: entity
+  parent: TableBase
+  id: TgTableOptable
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/operating_tables.rsi
+    state: surgery_table
+  - type: Icon
+    sprite: _WF/DecorImport/Structures/Furniture/Tables/operating_tables.rsi
+    state: surgery_table
+  - type: IconSmooth
+    key: TgTableOptable
+    base: state
+    mode: NoSprite
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 15
+
+- type: entity
+  parent: ChairBase
+  id: VoreBayComfyCaptain
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/office_chairs.rsi
+    state: capchair_preview
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: VoreBayComfyRed
+  suffix: red
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/armchairs.rsi
+    state: bay_comfychair_preview_red
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: VoreBayComfyYellow
+  suffix: yellow
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/armchairs.rsi
+    state: bay_comfychair_preview_yellow
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0
+
+- type: entity
+  parent: ChairBase
+  id: VoreBedChairBackedGrey
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/chairs.rsi
+    state: onestar_chair_grey
+    snapCardinals: false
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+
+- type: entity
+  parent: Dresser
+  id: VoreRackShelfWood
+  suffix: wood
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Structures/Furniture/racks.rsi
+    state: shelf_wood
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: StaticPrice
+    price: 30.0

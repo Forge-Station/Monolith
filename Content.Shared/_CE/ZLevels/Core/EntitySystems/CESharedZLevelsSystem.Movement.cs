@@ -572,10 +572,15 @@ public struct CEZLevelHitEvent(float impactPower)
 /// Is called every frame to calculate the current vertical velocity of the active zphysics entities.
 /// </summary>
 [ByRefEvent]
-public struct CEGetZVelocityEvent(Entity<CEZPhysicsComponent> target)
+public struct CEGetZVelocityEvent(Entity<CEZPhysicsComponent> target, float frameTime) // Forge-Change: substep length
 {
     public Entity<CEZPhysicsComponent> Target = target;
     public float VelocityDelta = 0;
+
+    /// Forge-Change-Start: jetpack flight predicts where this step lands
+    /// <summary>The substep length the returned <see cref="VelocityDelta"/> is integrated over.</summary>
+    public float FrameTime = frameTime;
+    /// Forge-Change-End
 }
 
 /// <summary>

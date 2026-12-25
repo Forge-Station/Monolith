@@ -1,3 +1,10 @@
+# Its own pack, so the loaders stay printable apart from the ship guns.
+- type: latheRecipePack
+  id: ForgeAmmoLoaderBoards
+  recipes:
+  - AmmoLoaderSmallMachineCircuitboard
+  - AmmoLoaderMachineCircuitboard
+
 - type: latheRecipePack
   id: ForgeShipWeaponsDynamic
   recipes:
@@ -24,8 +31,6 @@
   - WeaponTurretCyrexaCircuitboard
   - WeaponTurretCharonReloadCircuitboard
   - WeaponLaserTurretApolloCircuitboard
-  - AmmoLoaderSmallMachineCircuitboard # Forge-change
-  - AmmoLoaderMachineCircuitboard # Forge-change
   - WeaponTurretForgeStarfireCircuitboard
   - WeaponTurretForgeVoidMawCircuitboard
   - WeaponTurretForgeIonHarpoonCircuitboard

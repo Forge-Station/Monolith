@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Pair;
+using Content.Server._Forge.Drones.Components;
 using Content.Server._Forge.DroneVaults;
 using Content.Server._Mono.NPC.HTN;
 using Content.Server.NPC.HTN;
@@ -302,6 +303,46 @@ public sealed class DroneVaultTest
                 var speed = entMan.GetComponent<PhysicsComponent>(guard).LinearVelocity.Length();
                 Assert.That(distance, Is.LessThan(450f), $"{entMan.ToPrettyString(guard)} is {distance} m out at {speed} m/s.");
             }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// An ambush near the sector's centre surrounds its target and stays, though other drones are driven off there.
+    /// </summary>
+    [Test]
+    public async Task AmbushStaysNearCentre()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var xforms = server.System<SharedTransformSystem>();
+        var at = new Vector2(5000f, 0f);
+        List<EntityUid> cores = default!;
+
+        await server.WaitAssertion(() =>
+        {
+            server.System<SharedMapSystem>().CreateMap(out var map);
+            var target = entMan.SpawnEntity("DroneVaultTestTarget", new MapCoordinates(at, map));
+            server.PlayerMan.SetAttachedEntity(pair.Player!, target);
+
+            cores = server.System<DroneVaultSystem>().SpawnAmbush("ForgeDroneSpawnerAmbush", new MapCoordinates(at, map));
+            var grids = cores.Select(core => entMan.GetComponent<TransformComponent>(core).GridUid!.Value).Distinct().ToList();
+            Assert.That(grids, Has.Count.EqualTo(3));
+            foreach (var grid in grids)
+            {
+                Assert.That(Vector2.Distance(xforms.GetWorldPosition(grid), at), Is.InRange(700f, 1200f));
+            }
+        });
+
+        // Longer than the drive-off check and its delay together.
+        await pair.RunSeconds(35);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.Count<DroneInnerZoneFleeGridComponent>(), Is.Zero, "The ambush was driven off.");
+            Assert.That(cores.Where(core => entMan.EntityExists(core)), Is.Not.Empty, "The ambush is gone.");
         });
 
         await pair.CleanReturnAsync();

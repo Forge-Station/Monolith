@@ -103,11 +103,44 @@ public sealed partial class DroneVaultSystem : EntitySystem
             return;
         }
 
+        SpawnDrones(comp, at, true);
+    }
+
+    /// <summary>
+    /// Surrounds a point with the drones of a spawner prototype. Unlike other drones, they may fight close to the
+    /// sector's centre and stations. Returns their AI cores.
+    /// </summary>
+    public List<EntityUid> SpawnAmbush(EntProtoId spawner, MapCoordinates at)
+    {
+        var cores = new List<EntityUid>();
+        if (!_proto.Index(spawner).TryComp<DroneVaultSpawnerComponent>(out var comp, EntityManager.ComponentFactory))
+            return cores;
+
+        foreach (var grid in SpawnDrones(comp, at, false))
+        {
+            foreach (var core in GetCores(grid))
+            {
+                cores.Add(core);
+            }
+        }
+
+        return cores;
+    }
+
+    private List<EntityUid> SpawnDrones(DroneVaultSpawnerComponent comp, MapCoordinates at, bool keepOut)
+    {
+        var grids = new List<EntityUid>();
+        var bearing = _random.NextAngle();
         for (var i = 0; i < comp.DroneCount; i++)
         {
-            if (TryFindClear(at, 0f, _random.NextAngle(), out var point))
-                TrySpawnDrone(_random.Pick(comp.Drones), point, out _);
+            if (TryFindClear(at, comp.Distance, bearing, out var point) &&
+                TrySpawnDrone(_random.Pick(comp.Drones), point, out var grid, keepOut))
+                grids.Add(grid);
+
+            bearing += new Angle(Math.Tau / comp.DroneCount);
         }
+
+        return grids;
     }
 
     private void SpawnVault(DroneVaultSpawnerComponent spawner, MapCoordinates at)
@@ -197,15 +230,27 @@ public sealed partial class DroneVaultSystem : EntitySystem
     {
         EnsureComp<DroneVaultGuardComponent>(grid).Vault = vault;
 
+        foreach (var core in GetCores(grid))
+        {
+            core.Comp.RootTask = new HTNCompoundTask { Task = GuardTasks[core.Comp.RootTask.Task] };
+            _npc.SetBlackboard(core, HomeKey, new EntityCoordinates(vault, Vector2.Zero), core.Comp);
+        }
+    }
+
+    /// <summary>
+    /// The ship AI cores of a freshly loaded drone.
+    /// </summary>
+    private List<Entity<HTNComponent>> GetCores(EntityUid grid)
+    {
+        var cores = new List<Entity<HTNComponent>>();
         var children = Transform(grid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (!TryComp<HTNComponent>(child, out var htn) || !GuardTasks.TryGetValue(htn.RootTask.Task, out var task))
-                continue;
-
-            htn.RootTask = new HTNCompoundTask { Task = task };
-            _npc.SetBlackboard(child, HomeKey, new EntityCoordinates(vault, Vector2.Zero), htn);
+            if (TryComp<HTNComponent>(child, out var htn) && GuardTasks.ContainsKey(htn.RootTask.Task))
+                cores.Add((child, htn));
         }
+
+        return cores;
     }
 
     /// <summary>
@@ -226,18 +271,19 @@ public sealed partial class DroneVaultSystem : EntitySystem
         return _transform.InRange(Transform(own).Coordinates, Transform(target).Coordinates, vault.GuardRadius);
     }
 
-    private bool TrySpawnDrone(ProtoId<ForgeDronePrototype> id, MapCoordinates at, out EntityUid grid)
+    private bool TrySpawnDrone(ProtoId<ForgeDronePrototype> id, MapCoordinates at, out EntityUid grid, bool keepOut = true)
     {
         var drone = _proto.Index(id);
         // The same kind of name for every drone, so a scanner doesn't give away its type.
         var name = $"{_random.Pick(_proto.Index(NameDataset))} 0x{_random.Next(0x1000000):X6}";
-        return TryLoad(drone.Path, at, name, out grid);
+        return TryLoad(drone.Path, at, name, out grid, keepOut);
     }
 
     /// <summary>
-    /// Loads a grid centred on a point, marked as a drone on radars and for cleanup.
+    /// Loads a grid centred on a point, marked as a drone on radars and for cleanup. With <paramref name="keepOut"/>
+    /// it is driven off near stations and the sector's centre.
     /// </summary>
-    private bool TryLoad(ResPath path, MapCoordinates at, string name, out EntityUid uid)
+    private bool TryLoad(ResPath path, MapCoordinates at, string name, out EntityUid uid, bool keepOut = true)
     {
         uid = default;
         if (!_loader.TryLoadGrid(at.MapId, path, out var grid, offset: at.Position))
@@ -258,7 +304,7 @@ public sealed partial class DroneVaultSystem : EntitySystem
         // DroneInnerZoneFleeSystem also knows worldgen drones by these two flags.
         var cleanup = EnsureComp<GridCleanupGridComponent>(uid);
         cleanup.IgnorePowered = true;
-        cleanup.IgnoreIFF = true;
+        cleanup.IgnoreIFF = keepOut;
         cleanup.IgnorePrice = true;
         cleanup.CleanupAcceleration = 3f;
         cleanup.DistanceOverride = 3000f; // so it doesn't despawn mid-fight or in view

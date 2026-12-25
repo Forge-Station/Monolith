@@ -29,6 +29,9 @@
   recipes:
   - OreProcessorIndustrialMachineCircuitboard
   - OreMagnetMachineCircuitboard # Mono
+  - OrePipeStorageMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
+  - OreHoldModuleMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
+  - ShipDrillDiamondMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
   - MaterialSiloMachineCircuitboard
   # WOLFGATE(Lathe) START: fabrication silos
   - WFPartsSiloMachineCircuitboard

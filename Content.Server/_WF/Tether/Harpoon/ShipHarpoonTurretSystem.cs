@@ -1,4 +1,5 @@
 ﻿using System.Numerics;
+using Content.Shared._Mono.Weapons.Ranged.Components;
 using Content.Shared._WF.Tether;
 using Content.Shared._WF.Tether.Harpoon;
 using Content.Shared.Actions;
@@ -20,6 +21,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Spawners;
 
 namespace Content.Server._WF.Tether.Harpoon;
 
@@ -34,6 +36,7 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private RopeSystem _rope = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -176,6 +179,12 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
 
             ClearHarpoon(turret);
             Launch(harpoon);
+            if (!turret.Comp.Manned)
+                EnsureComp<ProjectileGridPhaseComponent>(harpoon).SourceGrid = Transform(turret).GridUid;
+
+            if (comp.Expendable)
+                EnsureComp<TimedDespawnComponent>(harpoon).Lifetime = (float) comp.FlightTime.TotalSeconds;
+
             comp.Turret = GetNetEntity(turret);
             Dirty(harpoon, comp);
             turret.Comp.Harpoon = GetNetEntity(harpoon);
@@ -337,6 +346,9 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
         if (TryGetEntity(harpoon.Comp.Turret, out var turret) &&
             TryComp<ShipHarpoonTurretComponent>(turret, out var comp))
             ClearHarpoon((turret.Value, comp));
+
+        if (harpoon.Comp.Expendable)
+            QueueDel(harpoon);
     }
 
     /// <summary>A harpoon that bit becomes the far end of a real tow cable.</summary>
@@ -344,6 +356,8 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
     {
         harpoon.Comp.Embedded = true;
         Dirty(harpoon);
+        _appearance.SetData(harpoon, ShipHarpoonVisuals.Embedded, true);
+        RemComp<TimedDespawnComponent>(harpoon);
         EnsureComp<RopeAttachPointComponent>(harpoon);
 
         if (!TryGetEntity(harpoon.Comp.Turret, out var turret) ||
@@ -410,6 +424,7 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
         args.Handled = true;
         component.Embedded = false;
         Dirty(uid, component);
+        _appearance.SetData(uid, ShipHarpoonVisuals.Embedded, false);
         _projectiles.EmbedDetach(uid, null, args.User);
     }
 
@@ -447,6 +462,9 @@ public sealed class ShipHarpoonTurretSystem : SharedShipHarpoonTurretSystem
         if (max > 0f && distance > max)
         {
             ClearHarpoon(turret);
+            if (TryComp<ShipHarpoonComponent>(harpoon, out var flying) && flying.Expendable)
+                QueueDel(harpoon.Value);
+
             return;
         }
 

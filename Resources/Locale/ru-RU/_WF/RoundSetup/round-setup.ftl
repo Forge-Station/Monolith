@@ -80,9 +80,10 @@ wf-round-setup-faction-unavailable = Для вас нет доступных д�
 
 wf-round-setup-scenario-doomed = Вместе с кораблём
 
+# Forge-Change: drones instead of Reaver warships
 wf-round-setup-doomed-description =
     Начните на борту SY «Рич» в пространстве дронов,
-    в окружении трёх боевых кораблей налётчиков.
+    в окружении трёх боевых дронов.
 
 wf-round-setup-doomed-unavailable = Этот сценарий сейчас недоступен.
 

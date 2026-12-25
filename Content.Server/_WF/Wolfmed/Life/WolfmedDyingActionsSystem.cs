@@ -67,7 +67,7 @@ public sealed class WolfmedDyingActionsSystem : EntitySystem
     [Dependency] private WolfmedExecutionSystem _execution = default!;
     [Dependency] private WolfmedLifeSystem _life = default!;
     [Dependency] private WolfmedOverheatSystem _overheat = default!; // M4
-    [Dependency] private Content.Server._Forge.Wolfmed.ForgeToxinComaSystem _forgeToxinComa = default!; // Forge-Change: a long toxic coma counts as dying
+    [Dependency] private Content.Server._Forge.Wolfmed.ForgeToxinComaSystem _forgeToxinComa = default!; // Forge-Change: a long toxic coma counts as dying
     [Dependency] private Content.Shared.Popups.SharedPopupSystem _popup = default!; // Forge-Change: say that Succumb is there
 
     /// <summary>The open dialog per body. WordsMax is set when Last Words asked: the whisper comes after a yes.</summary>

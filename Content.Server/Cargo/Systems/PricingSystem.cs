@@ -626,6 +626,12 @@ public sealed partial class PricingSystem : EntitySystem
             }
         }
 
+        /// Forge-Change-Start: a claimed hulk is worth a fraction of its parts
+        var wfAppraised = new Content.Server._WF.Encounters.Systems.WFGridAppraisedEvent(grid, price);
+        RaiseLocalEvent(grid, ref wfAppraised);
+        price = wfAppraised.Price;
+        /// Forge-Change-End
+
         return price;
     }
 }

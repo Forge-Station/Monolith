@@ -2,8 +2,7 @@ using System.Linq;
 using Content.Shared.Shuttles.Components;
 using System.Numerics;
 using Content.Server._Mono.ShipRepair;
-using Content.Server._WF.Encounters.Components;
-using Content.Server._WF.Encounters.Systems;
+using Content.Server._Forge.DroneVaults; // Forge-Change
 using Content.Server._WF.NpcCrew.Components;
 using Content.Server._WF.ShipAccess;
 using Content.Server.Chat.Managers;
@@ -13,8 +12,6 @@ using Content.Server.Shuttles.Events;
 using Content.Server.Station.Systems;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared._WF.DroneRings;
-using Content.Shared._WF.Encounters;
-using Content.Shared._WF.NpcCrew;
 using Content.Shared._WF.ShipAccess;
 using Content.Shared.GameTicking;
 using Content.Shared.Station;
@@ -25,10 +22,11 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Robust.Shared.Timing; // Forge-Change
 
 namespace Content.Server._WF.RoundSetup;
 
-/// <summary>Down With Ye' Ship!: the SY Reach in drone space, ringed by three Reaver warships.</summary>
+/// <summary>Down With Ye' Ship!: the SY Reach in drone space, ringed by three drones.</summary> // Forge-Change
 public sealed partial class WFDoomedScenarioSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -42,17 +40,23 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     [Dependency] private ShipRepairSystem _repair = default!;
     [Dependency] private WFShipScenarioSystem _ships = default!;
     [Dependency] private WFShipAccessServerSystem _access = default!;
-    [Dependency] private WFEncounterSystem _encounters = default!;
+    [Dependency] private DroneVaultSystem _drones = default!; // Forge-Change
+    [Dependency] private IGameTiming _timing = default!; // Forge-Change
     [Dependency] private WFSafeSpawnSystem _safeSpawn = default!;
 
     /// <summary>The hull every doomed crew starts aboard.</summary>
     public static readonly ProtoId<VesselPrototype> Vessel = "WFReach";
 
-    /// <summary>The three Reaver warships waiting for it.</summary>
-    public static readonly ProtoId<WFEncounterPrototype> Ambush = "WFDoomedReaverAmbush";
+    /// Forge-Change-Start: drones wait for the crew instead of Reaver warships
+    /// <summary>The drones waiting for it.</summary>
+    public static readonly EntProtoId Ambush = "ForgeDroneSpawnerAmbush";
 
-    /// <summary>The ambush's threat tier is drawn from this range, inclusive.</summary>
-    public const int MinTier = 4, MaxTier = 5;
+    /// <summary>How close a working drone must be to jam the hull's drive, in metres.</summary>
+    private const float JamRange = 4000f;
+
+    /// <summary>The longest the drones jam the drive for, as one may be left adrift out of the crew's reach.</summary>
+    private static readonly TimeSpan JamDuration = TimeSpan.FromHours(1);
+    /// Forge-Change-End
 
     /// <summary>Drone zone 1-2 bounds when the sector has fewer than two drone rings.</summary>
     private const float FallbackInner = 4000f, FallbackOuter = 8000f;
@@ -66,7 +70,8 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     {
         public readonly EntityUid Station = station;
         public readonly HashSet<EntityUid> Grids = new();
-        public EntityUid? Encounter;
+        public List<EntityUid> Drones = new(); // Forge-Change: AI cores of the ambush
+        public TimeSpan JamEnds; // Forge-Change
         public bool Used;
     }
 
@@ -81,7 +86,7 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     }
 
     /// <summary>Whether the hull and the ambush both exist on this server.</summary>
-    public bool IsAvailable => _prototypes.HasIndex(Vessel) && _prototypes.HasIndex(Ambush);
+    public bool IsAvailable => _prototypes.HasIndex(Vessel) && _prototypes.HasIndex<EntityPrototype>(Ambush); // Forge-Change
 
     /// <summary>The station used for this lobby's normal job and mind setup.</summary>
     public bool TryGetStation(int lobbyId, out EntityUid station)
@@ -181,24 +186,13 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
                 _access.SetMode((grid, access), WFShipAccessMode.Crew);
         }
 
-        if (scenario.Encounter == null && scenario.Grids.FirstOrDefault(grid => !TerminatingOrDeleted(grid)) is { Valid: true } hull &&
-            _encounters.TrySpawn(_prototypes.Index(Ambush), _transform.GetMapCoordinates(hull), out var encounter,
-                offBudget: true, tier: _random.Next(MinTier, MaxTier + 1)))
+        /// Forge-Change-Start: drones wait for the crew instead of Reaver warships
+        if (scenario.Drones.Count == 0 && scenario.Grids.FirstOrDefault(grid => !TerminatingOrDeleted(grid)) is { Valid: true } hull)
         {
-            scenario.Encounter = encounter;
-            if (TryComp<WFEncounterComponent>(encounter, out var comp))
-            {
-                // @player skips station ships without a deed, so the Reach is named outright.
-                foreach (var (key, ship) in comp.Ships)
-                {
-                    EnsureComp<WFCrewOnSightComponent>(ship.Grid);
-                    _encounters.SetOrders((encounter, comp), key, new List<WFCrewObjective>
-                    {
-                        new() { Kind = WFCrewObjectiveKind.Attack, Target = GetNetEntity(hull) },
-                    });
-                }
-            }
+            scenario.Drones = _drones.SpawnAmbush(Ambush, _transform.GetMapCoordinates(hull));
+            scenario.JamEnds = _timing.CurTime + JamDuration;
         }
+        /// Forge-Change-End
 
         _chat.DispatchServerMessage(session, Loc.GetString("wf-round-setup-doomed-warning"));
     }
@@ -272,23 +266,31 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     private bool TryFindFloor(EntityUid hull, out EntityCoordinates coordinates) =>
         _safeSpawn.TryFindSafeFloor(hull, out coordinates);
 
-    /// <summary>The Reavers hold the ship until their ambush is over, so it can't climb to orbit either.</summary>
+    /// Forge-Change-Start: drones wait for the crew instead of Reaver warships
+    /// <summary>Whether a drone of the ambush still has its core and is near the hull.</summary>
+    private bool IsJammed(Scenario scenario, EntityUid hull)
+    {
+        return _timing.CurTime < scenario.JamEnds &&
+               scenario.Drones.Any(core => !TerminatingOrDeleted(core) &&
+                   _transform.InRange(Transform(core).Coordinates, Transform(hull).Coordinates, JamRange));
+    }
+    /// Forge-Change-End
+
+    /// <summary>The drones hold the ship while they last, so it can't climb to orbit either.</summary>
     private void OnHopAttempt(ref Content.Server._WF.Planets.Hop.WFPlanetHopAttemptEvent args)
     {
         if (!TryComp<WFDoomedScenarioComponent>(args.Uid, out var doomed) ||
-            !_scenarios.TryGetValue(doomed.LobbyId, out var scenario) || scenario.Encounter is not { } encounter ||
-            !TryComp<WFEncounterComponent>(encounter, out var comp) || comp.Resolution != null)
+            !_scenarios.TryGetValue(doomed.LobbyId, out var scenario) || !IsJammed(scenario, args.Uid)) // Forge-Change: drones
             return;
         args.Cancelled = true;
         args.Reason = Loc.GetString("wf-round-setup-doomed-jammed");
     }
 
-    /// <summary>The Reavers jam the drive until their ambush is over.</summary>
+    /// <summary>The drones jam the drive while they last.</summary>
     private void OnFTLAttempt(ref ConsoleFTLAttemptEvent args)
     {
         if (!TryComp<WFDoomedScenarioComponent>(args.Uid, out var doomed) ||
-            !_scenarios.TryGetValue(doomed.LobbyId, out var scenario) || scenario.Encounter is not { } encounter ||
-            !TryComp<WFEncounterComponent>(encounter, out var comp) || comp.Resolution != null)
+            !_scenarios.TryGetValue(doomed.LobbyId, out var scenario) || !IsJammed(scenario, args.Uid)) // Forge-Change: drones
             return;
         args.Cancelled = true;
         args.Reason = Loc.GetString("wf-round-setup-doomed-jammed");

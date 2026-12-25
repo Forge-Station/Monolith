@@ -12,7 +12,7 @@ public sealed class PlanetCVars
     /// Master switch for Wolfgate planet networks: orbit layers, surfaces and the orbit FTL jumps.
     /// </summary>
     public static readonly CVarDef<bool> PlanetNetworks =
-        CVarDef.Create("wf.planet_networks", false, CVar.SERVERONLY);
+        CVarDef.Create("wf.planet_networks", true, CVar.SERVERONLY);
 
     /// <summary>
     /// Whether planets run their weather and storms. Off keeps every world clear; the day cycle runs either way.

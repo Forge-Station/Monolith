@@ -280,11 +280,14 @@ public sealed class AsteroidMiningTest
         var server = pair.Server;
         var map = await pair.CreateTestMap();
 
+        // Forge-Change: in the outer belt, since most fields inside it are skipped at random
+        var at = new MapCoordinates(new Vector2(31000f, -31000f), map.MapId);
+
         await server.WaitAssertion(() =>
         {
-            var basalt = new WFDebrisPlacingEvent("NFAsteroidBasaltDebrisMassive", new MapCoordinates(ShipPos, map.MapId));
+            var basalt = new WFDebrisPlacingEvent("NFAsteroidBasaltDebrisMassive", at);
             server.EntMan.EventBus.RaiseEvent(EventSource.Local, ref basalt);
-            var scrap = new WFDebrisPlacingEvent("NFAsteroidScrapDebrisMassive", new MapCoordinates(ShipPos, map.MapId));
+            var scrap = new WFDebrisPlacingEvent("NFAsteroidScrapDebrisMassive", at);
             server.EntMan.EventBus.RaiseEvent(EventSource.Local, ref scrap);
             Assert.Multiple(() =>
             {
@@ -303,7 +306,8 @@ public sealed class AsteroidMiningTest
         var server = pair.Server;
         var map = await pair.CreateTestMap();
         // Away from ShipPos, so the budgets these swaps leave behind can't feed another test's cluster.
-        var at = new MapCoordinates(new Vector2(-4000f, -4000f), map.MapId);
+        // Forge-Change: in the outer belt, since most fields inside it are skipped at random
+        var at = new MapCoordinates(new Vector2(-31000f, -31000f), map.MapId);
 
         await server.WaitAssertion(() =>
         {

@@ -199,6 +199,10 @@ public sealed partial class SpeechVoiceSystem : EntitySystem
 
         foreach (var receiver in radio.Receivers)
         {
+            // Forge-Change: a receiver can be deleted between hearing the line and this tick
+            if (TerminatingOrDeleted(receiver))
+                continue;
+
             // Ghosts hear every channel, which would fill their voice cap. They still get the text.
             if (_ghostQuery.HasComp(receiver))
                 continue;

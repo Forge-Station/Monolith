@@ -41,6 +41,7 @@
 - type: latheRecipePack
   id: UniversalMissileAmmo
   recipes:
+  - SandboxHEMissileUniversal # Forge-Change: unlocked by research
   - ASM220TorpedoHEUniversal
   - ASM220TorpedoHESACLOSUniversal
   - ASM220TorpedoECMUniversal

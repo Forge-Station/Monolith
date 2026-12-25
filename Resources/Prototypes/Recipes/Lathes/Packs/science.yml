@@ -125,6 +125,8 @@
 - type: latheRecipePack
   id: ShuttleBoards
   recipes:
+  - WFComputerMobileDrydockCircuitboard # Forge-Change: unlocked by research
+  - WFMobileDrydockCraneMachineCircuitboard # Forge-Change: unlocked by research
   - ShuttleConsoleCircuitboard
   - ShuttleConsoleCircuitboardTSFN # Mono
   - ShuttleConsoleCircuitboardKPV63RWR # Mono

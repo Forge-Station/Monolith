@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using System.Reflection;
 using Content.Client._WF.Caverns;
 using Content.IntegrationTests.Pair;
 using Content.IntegrationTests.Tests._WF.Planets;
@@ -14,11 +15,13 @@ using Content.Shared.Damage;
 using Content.Shared.Maps;
 using Content.Shared.Parallax.Biomes;
 using Robust.Client.GameObjects;
+using Robust.Client.ResourceManagement;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using static Content.IntegrationTests.Tests._WF.Caverns.CavernFixture;
 
 namespace Content.IntegrationTests.Tests._WF.Caverns;
@@ -220,6 +223,8 @@ public sealed class CavernMouthTest
         var client = pair.Client;
         var protoMan = client.ResolveDependency<IPrototypeManager>();
         var factory = client.ResolveDependency<IComponentFactory>();
+        var cache = client.ResolveDependency<IResourceCache>();
+        var rsiField = typeof(SpriteComponent).GetField("rsi", BindingFlags.Instance | BindingFlags.NonPublic)!;
         var states = WFCavernShadeVisualsSystem.AllStates().ToHashSet();
 
         await client.WaitAssertion(() =>
@@ -232,9 +237,13 @@ public sealed class CavernMouthTest
                     Assert.That(shade.TryGetComponent<SpriteComponent>(out var sprite, factory), Is.True,
                         $"{shade.ID} has no sprite.");
 
-                    Assert.That(sprite?.BaseRSI, Is.Not.Null, $"{shade.ID} has no RSI.");
-                    if (sprite?.BaseRSI is not { } rsi)
+                    // BaseRSI is only resolved on live components, so load it from the sprite path.
+                    var rsiPath = sprite == null ? null : rsiField.GetValue(sprite) as string;
+                    Assert.That(rsiPath, Is.Not.Null.And.Not.Empty, $"{shade.ID} has no RSI.");
+                    if (string.IsNullOrEmpty(rsiPath))
                         continue;
+
+                    var rsi = cache.GetResource<RSIResource>(SpriteSpecifierSerializer.TextureRoot / rsiPath).RSI;
 
                     var missing = states.Where(state => !rsi.TryGetState(state, out _)).ToList();
                     var stray = rsi.Select(state => state.StateId.Name ?? string.Empty).Where(name => !states.Contains(name)).ToList();

@@ -82,7 +82,7 @@ public abstract partial class CESharedZLevelsSystem
 
         if (zPhysicsComponent.VelocityRaiseEvent)
         {
-            var velocityEvent = new CEGetZVelocityEvent((entity, zPhysicsComponent));
+            var velocityEvent = new CEGetZVelocityEvent((entity, zPhysicsComponent), frameTime); // Forge-Change: substep length
             RaiseLocalEvent(entity, ref velocityEvent);
 
             zPhysicsComponent.Velocity += velocityEvent.VelocityDelta * frameTime;

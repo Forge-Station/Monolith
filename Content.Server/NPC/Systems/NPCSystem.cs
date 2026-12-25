@@ -189,7 +189,13 @@ namespace Content.Server.NPC.Systems
                     continue;
 
                 var npcCoords = npcTransform.Coordinates;
-                var hasNearbyPlayer = false;
+                /// Forge-Change-Start: hooks lost when the vehicles were cut. Without them distant crews never reach their helm.
+                // WOLFGATE(NpcCrew): ship crews with something to do must work even without nearby player bodies.
+                // var hasNearbyPlayer = false;
+                var hasNearbyPlayer = EntityManager.System<Content.Server._WF.NpcCrew.Systems.WFCrewSleepSystem>().StaysAwake(npcUid);
+                // WOLFGATE(Waypoints): a helm on autopilot flies on with nobody living near, such as an admin ghost at it.
+                hasNearbyPlayer |= EntityManager.System<Content.Server._WF.Waypoints.WFWaypointSystem>().AutopilotEngaged(npcUid, htn);
+                /// Forge-Change-End
 
                 var minDistance = htn.SleepPlayerCheckRangeOverride ?? _playerPauseDistance; // Mono
                 // Mono

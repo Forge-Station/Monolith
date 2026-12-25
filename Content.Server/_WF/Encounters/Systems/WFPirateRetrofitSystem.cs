@@ -52,33 +52,90 @@ public sealed partial class WFPirateRetrofitSystem : EntitySystem
         return armed;
     }
 
+    /// Forge-Change-Start: Forge hulls mount guns straight on the deck and Forge guns carry no hardpoint component,
+    /// so a mapped gun's place is a mount as well, as big as the gun that stood there.
+    /// <summary>A place a gun can stand: a hardpoint, or where the hull was mapped with a gun.</summary>
+    private sealed class GunMount
+    {
+        public EntityUid Order;
+        public EntityCoordinates At;
+        public Angle Rotation;
+        public weaponSizes Size;
+        public weaponTypes Types = weaponTypes.Universal;
+        public EntityUid? Gun;
+    }
+
+    /// <summary>Every place on a hull a gun can stand, with the gun there now, in a fixed order.</summary>
+    private List<GunMount> Mounts(Entity<MapGridComponent> grid)
+    {
+        var mounts = new Dictionary<Vector2i, GunMount>();
+        var guns = new List<(EntityUid Uid, ShipGunClass Class)>();
+        var children = Transform(grid).ChildEnumerator;
+        while (children.MoveNext(out var uid))
+        {
+            var xform = Transform(uid);
+            if (!xform.Anchored)
+                continue;
+
+            if (TryComp<HardpointComponent>(uid, out var hardpoint))
+            {
+                mounts[_map.TileIndicesFor(grid, xform.Coordinates)] = new GunMount
+                {
+                    Order = uid,
+                    At = xform.Coordinates,
+                    Rotation = xform.LocalRotation,
+                    Size = hardpoint.CompatibleSizes,
+                    Types = hardpoint.CompatibleTypes,
+                };
+            }
+            else if (TryComp<ShipGunClassComponent>(uid, out var gunClass))
+            {
+                guns.Add((uid, gunClass.Class));
+            }
+        }
+
+        foreach (var (uid, gunClass) in guns)
+        {
+            var xform = Transform(uid);
+            var tile = _map.TileIndicesFor(grid, xform.Coordinates);
+            if (!mounts.TryGetValue(tile, out var mount))
+            {
+                mounts[tile] = mount = new GunMount
+                {
+                    Order = uid,
+                    At = xform.Coordinates,
+                    Size = Size(gunClass),
+                };
+            }
+
+            mount.Gun = uid;
+            mount.Rotation = xform.LocalRotation;
+        }
+
+        var list = mounts.Values.ToList();
+        list.Sort((a, b) => Order(a.Order, b.Order));
+        return list;
+    }
+
     /// <summary>
-    /// Pulls the mapped guns its pool doesn't list, then fills the hardpoints at random from the pool up to a count it
+    /// Pulls the mapped guns its pool doesn't list, then fills the mounts at random from the pool up to a count it
     /// picks, each gun only where it fits and only while the ship's fire control has the processing power for it.
     /// </summary>
     private bool Arm(Entity<MapGridComponent> grid, WFPirateRetrofitPrototype retrofit)
     {
-        var hardpoints = new List<(EntityUid Uid, HardpointComponent Comp)>();
-        var query = EntityQueryEnumerator<HardpointComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var hardpoint, out var xform))
-        {
-            if (xform.GridUid == grid.Owner && xform.Anchored)
-                hardpoints.Add((uid, hardpoint));
-        }
-
         // In a fixed order before the shuffle, so the seed decides it and not the order entities came in.
-        hardpoints.Sort((a, b) => Order(a.Uid, b.Uid));
-        Shuffle(hardpoints);
-        var target = Math.Min(_rng.Next(retrofit.MinGuns, Math.Max(retrofit.MinGuns, retrofit.MaxGuns) + 1), hardpoints.Count);
+        var mounts = Mounts(grid);
+        Shuffle(mounts);
+        var target = Math.Min(_rng.Next(retrofit.MinGuns, Math.Max(retrofit.MinGuns, retrofit.MaxGuns) + 1), mounts.Count);
         var power = ProcessingPower(grid.Owner);
         var used = 0;
         var mounted = 0;
-        var free = new List<(EntityUid Uid, HardpointComponent Comp)>();
-        foreach (var hardpoint in hardpoints)
+        var free = new List<GunMount>();
+        foreach (var mount in mounts)
         {
-            if (hardpoint.Comp.anchoring is not { } gun || TerminatingOrDeleted(gun))
+            if (mount.Gun is not { } gun)
             {
-                free.Add(hardpoint);
+                free.Add(mount);
                 continue;
             }
 
@@ -93,22 +150,21 @@ public sealed partial class WFPirateRetrofitSystem : EntitySystem
             }
 
             Del(gun);
-            free.Add(hardpoint);
+            free.Add(mount);
         }
 
-        foreach (var hardpoint in free)
+        foreach (var mount in free)
         {
             if (mounted >= target)
                 break;
 
-            var fits = retrofit.Guns.Where(gun => Fits(gun, hardpoint.Comp) && used + Cost(gun) <= power).ToList();
+            var fits = retrofit.Guns.Where(gun => Fits(gun, mount) && used + Cost(gun) <= power).ToList();
             if (fits.Count == 0)
                 continue;
 
             var pick = Pick(fits);
-            var xform = Transform(hardpoint.Uid);
-            var spawned = Spawn(pick, xform.Coordinates);
-            _transform.SetLocalRotation(spawned, xform.LocalRotation);
+            var spawned = Spawn(pick, mount.At);
+            _transform.SetLocalRotation(spawned, mount.Rotation);
             mounted++;
             used += Cost(pick);
         }
@@ -119,14 +175,40 @@ public sealed partial class WFPirateRetrofitSystem : EntitySystem
         return true;
     }
 
-    /// <summary>Whether a gun's class and size suit a hardpoint.</summary>
-    private bool Fits(EntProtoId gun, HardpointComponent hardpoint)
+    /// <summary>Whether a gun's class and size suit a mount.</summary>
+    private bool Fits(EntProtoId gun, GunMount mount)
     {
-        return _prototypes.TryIndex(gun, out var proto)
-            && proto.TryComp<HardpointAnchorableOnlyComponent>(out var mount, EntityManager.ComponentFactory)
-            && (hardpoint.CompatibleTypes & mount.CompatibleTypes) != 0
-            && hardpoint.CompatibleSizes >= mount.CompatibleSizes;
+        if (!_prototypes.TryIndex(gun, out var proto)
+            || !proto.TryComp<ShipGunClassComponent>(out var gunClass, EntityManager.ComponentFactory))
+            return false;
+
+        var types = weaponTypes.Universal;
+        if (proto.TryComp<ShipGunTypeComponent>(out var gunType, EntityManager.ComponentFactory))
+        {
+            types = gunType.Type switch
+            {
+                ShipGunType.Ballistic => weaponTypes.Ballistic,
+                ShipGunType.Energy => weaponTypes.Energy,
+                ShipGunType.Missile => weaponTypes.Missile,
+                _ => weaponTypes.Universal,
+            };
+        }
+
+        return (mount.Types & types) != 0 && mount.Size >= Size(gunClass.Class);
     }
+
+    private static weaponSizes Size(ShipGunClass gunClass)
+    {
+        return gunClass switch
+        {
+            ShipGunClass.Superlight => weaponSizes.Superlight,
+            ShipGunClass.Light => weaponSizes.Light,
+            ShipGunClass.Medium => weaponSizes.Medium,
+            ShipGunClass.Heavy => weaponSizes.Heavy,
+            _ => weaponSizes.Superheavy,
+        };
+    }
+    /// Forge-Change-End
 
     /// <summary>The processing power a gun takes on fire control, as the fire control system counts it.</summary>
     private int Cost(string? gun)

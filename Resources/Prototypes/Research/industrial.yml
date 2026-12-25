@@ -13,6 +13,8 @@
   - MineralScannerEmpty
   - OreProcessorIndustrialMachineCircuitboard
   - OreMagnetMachineCircuitboard
+  - OrePipeStorageMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
+  - OreHoldModuleMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
   - ClothingMaskWeldingGas
   - ClothingShoesBootsJump
   - MechEquipmentDrill # Goobstation
@@ -226,6 +228,10 @@
   - RCD
   - RPD
   - RCDAmmo
+  - HandheldForgeAtmosMonitoring # Forge-Change: lost in the Wolfgate merge
+  - HandheldForgePowerMonitoring # Forge-Change: lost in the Wolfgate merge
+  - ForgeBlueprintAdvancedTools # Forge-Change: lost in the Wolfgate merge
+  - ForgeBlueprintAdvancedShipRepairTools # Forge-Change: lost in the Wolfgate merge
   - ShipRepairDevice
   - ShipRepairDeviceAmmo
   - NFBlueprintRCDAmmo
@@ -245,6 +251,7 @@
   - OreBagOfHolding
   - MiningDrillDiamond
   - ShipDrillMachineCircuitboard
+  - ShipDrillDiamondMachineCircuitboard # Forge-Change: lost in the Wolfgate merge
   - WFWeaponTurretMiningBeamCircuitboard # WOLFGATE(AsteroidMining): mining laser board
   - AdvancedMineralScannerEmpty
   - NFBlueprintOreBagOfHolding # Frontier

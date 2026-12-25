@@ -444,6 +444,9 @@ namespace Content.Server.Shuttles.Systems
 
             var dock = (dockEnt.Value, dockComp);
 
+            if (WfClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
+                return;
+
             if (!CanUndock(dock))
             {
                 _popup.PopupCursor(Loc.GetString("shuttle-console-undock-fail"));
@@ -565,6 +568,9 @@ namespace Content.Server.Shuttles.Systems
                 }
 
                 var dock = (dockEnt.Value, dockComp);
+
+                if (WfClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
+                    continue;
 
                 if (!CanUndock(dock))
                 {

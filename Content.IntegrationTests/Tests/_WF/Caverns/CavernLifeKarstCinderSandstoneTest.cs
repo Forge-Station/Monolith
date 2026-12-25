@@ -297,12 +297,16 @@ public sealed class CavernLifeKarstCinderSandstoneTest
     [TestCase("WFCaveDustPod")]
     public async Task CloudsPuffOnlyForSomeoneClose(string plant)
     {
-        await using var near = await PoolManager.GetServerClient();
-        await Rig(near, plant, 1f);
-        await near.RunSeconds(1.5f);
-        await near.Server.WaitAssertion(() =>
-            Assert.That(near.Server.EntMan.EntityQuery<SmokeComponent>().Any(), Is.True, "The plant should release a cloud."));
-        await near.CleanReturnAsync();
+        // Forge-Change-Start: the pool can hand the returned pair straight back, so it must be disposed before the next one is taken
+        await using (var near = await PoolManager.GetServerClient())
+        {
+            await Rig(near, plant, 1f);
+            await near.RunSeconds(1.5f);
+            await near.Server.WaitAssertion(() =>
+                Assert.That(near.Server.EntMan.EntityQuery<SmokeComponent>().Any(), Is.True, "The plant should release a cloud."));
+            await near.CleanReturnAsync();
+        }
+        // Forge-Change-End
 
         await using var far = await PoolManager.GetServerClient();
         await Rig(far, plant, 6f);

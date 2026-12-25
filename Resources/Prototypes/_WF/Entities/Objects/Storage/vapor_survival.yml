@@ -33,6 +33,25 @@
     - id: MonoMRE # Mono - replace PSB and water bottle w/ MRE
     - id: CrowbarPocket
     - id: HandHeldMassScanner
+  # Forge-Change-Start: the parent box has no room for signal flares and their launcher
+  - type: Storage
+    maxItemSize: Small
+    grid:
+    - 0,0,4,2
+    whitelist:
+      components:
+      - GasTank
+      - Tool
+      - ToggleCellDraw
+      - RadarConsole
+      - BreathMask
+      - LightBehaviour
+      tags:
+      - MREFood
+      - SurvivalBox
+      - SignalFlareLaunchable
+      - SignalFlareLauncher
+  # Forge-Change-End
 
 - type: entity
   parent: EmergencyOxygenTank

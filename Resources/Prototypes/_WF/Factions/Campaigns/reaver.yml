@@ -4,7 +4,7 @@
   id: WFReaverCampaignQuiet
   preset: WFEncounterPresetQuiet
   faction: WFSectorFactionReavers
-  firstStrongholdDelay: 60m
+  firstStrongholdDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 45m
   spreadInterval: 20m
   quietMinutes: 15
@@ -61,7 +61,7 @@
   id: WFReaverCampaignStandard
   preset: WFEncounterPresetStandard
   faction: WFSectorFactionReavers
-  firstStrongholdDelay: 25m
+  firstStrongholdDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 30m
   spreadInterval: 12m
   quietMinutes: 10
@@ -118,7 +118,7 @@
   id: WFReaverCampaignDangerous
   preset: WFEncounterPresetDangerous
   faction: WFSectorFactionReavers
-  firstStrongholdDelay: 20m
+  firstStrongholdDelay: 1m # Forge-Change: threats start moving at round start
   regroupDelay: 20m
   spreadInterval: 7m
   quietMinutes: 6

@@ -1,0 +1,478 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: tile
+  id: AuroraFloorSidewalkAssunzioneFlat
+  name: tiles-wf-aurora-floor-sidewalk-assunzione-flat
+  sprite: /Textures/_WF/DecorImport/Tiles/aurora/assunzione_flat.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemAuroraFloorSidewalkAssunzioneFlat
+  heatCapacity: 10000
+
+- type: tile
+  abstract: true
+  id: CMFloorStripedBase
+  name: tiles-cm-striped
+  baseTurf: ""
+  deconstructTools: [ ]
+  footstepSounds:
+    collection: FootstepFloor
+  heatCapacity: 10000
+  isSubfloor: true
+  friction: 1
+
+- type: tile
+  parent: CMFloorStripedBase
+  id: CMFloorPlating
+  name: tiles-cm-plating
+  sprite: /Textures/_RMC14/Tiles/floors/plating.png
+  friction: 1
+
+- type: tile
+  id: FloorConcreteCrocus
+  name: tiles-concrete-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete.png
+  footstepSounds:
+    collection: FootstepTile
+  heatCapacity: 10000
+  isSubfloor: false
+  indestructible: true
+  # ES START
+  flammability: 0.2
+  # ES END
+
+- type: tile
+  id: FloorPlanetGrassCrocusNoEdge
+  parent: BaseFloorPlanet
+  name: tiles-grass-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Grass/grass.png
+  variants: 6
+  placementVariants:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  baseTurf: FloorPlanetDirtCrocus
+  isSubfloor: true
+  weather: true
+  footstepSounds:
+    collection: FootstepGrass
+  barestepSounds:
+    collection: FootstepGrass
+
+- type: tile
+  id: FloorWoodChess
+  name: tiles-wood-chess
+  sprite: /Textures/Corvax/Tiles/wood_chess.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWood
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWoodLight
+  name: tiles-wood-light
+  sprite: /Textures/Corvax/Tiles/wood_light.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodLight
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWoodChessLight
+  name: tiles-wood-chess-light
+  sprite: /Textures/Corvax/Tiles/wood_chess_light.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodLight
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWoodDark
+  name: tiles-wood-dark
+  sprite: /Textures/Corvax/Tiles/wood_dark.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodDark
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWoodParquetDark
+  name: tiles-wood-parquet-dark
+  sprite: /Textures/Corvax/Tiles/wood_parquet_dark.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodDark
+  heatCapacity: 10000
+
+- type: tile
+  id: FloorWoodParquetLight
+  name: tiles-wood-parquet-light
+  sprite: /Textures/Corvax/Tiles/wood_parquet_light.png
+  variants: 4
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemWoodLight
+  heatCapacity: 10000
+
+- type: tile
+  id: FrontierFloorPlasmaMarble
+  name: tiles-wf-frontier-floor-plasma-marble
+  sprite: /Textures/_WF/DecorImport/Tiles/frontier_floor_plasma_marble.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepTile
+  friction: 0.8
+  itemDrop: FloorTileItemFrontierFloorPlasmaMarble
+  heatCapacity: 10000
+
+- type: tile
+  id: FrontierFloorWhiteMarble
+  name: tiles-wf-frontier-floor-white-marble
+  sprite: /Textures/_WF/DecorImport/Tiles/frontier_floor_white_marble.png
+  variants: 8
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepTile
+  friction: 0.8
+  itemDrop: FloorTileItemFrontierFloorWhiteMarble
+  heatCapacity: 10000
+
+- type: tile
+  id: FulpFloorWoodDark
+  name: tiles-wf-fulp-floor-wood-dark
+  sprite: /Textures/_WF/DecorImport/Tiles/fulp/wood_dark.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemFulpFloorWoodDark
+  heatCapacity: 10000
+
+- type: tile
+  id: GoonFloorGrasstodirtEast
+  name: tiles-wf-goon-floor-grasstodirt-east
+  sprite: /Textures/_WF/DecorImport/Tiles/goonstation/floor_grasstodirt_east.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemGoonFloorGrasstodirtEast
+  heatCapacity: 10000
+
+- type: tile
+  id: GoonFloorGrasstodirtNorth
+  name: tiles-wf-goon-floor-grasstodirt-north
+  sprite: /Textures/_WF/DecorImport/Tiles/goonstation/floor_grasstodirt_north.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemGoonFloorGrasstodirtNorth
+  heatCapacity: 10000
+
+- type: tile
+  id: GoonFloorGrasstodirtWest
+  name: tiles-wf-goon-floor-grasstodirt-west
+  sprite: /Textures/_WF/DecorImport/Tiles/goonstation/floor_grasstodirt_west.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepGrass
+  itemDrop: FloorTileItemGoonFloorGrasstodirtWest
+  heatCapacity: 10000
+
+- type: tile
+  id: GoonFloorSand
+  name: tiles-wf-goon-floor-sand
+  sprite: /Textures/_WF/DecorImport/Tiles/goonstation/floor_sand.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepAsteroid
+  itemDrop: FloorTileItemGoonFloorSand
+  heatCapacity: 10000
+
+- type: tile
+  id: N14FloorConcrete
+  name: tiles-concrete
+  sprite: /Textures/_Nuclear14/Tiles/concrete.png
+  variants: 6
+  placementVariants: [0, 1, 2, 3, 4, 5]
+  baseTurf: Plating
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+
+- type: tile
+  id: N14FloorConcreteGreyBay
+  name: tiles-concrete-grey
+  sprite: /Textures/_Nuclear14/Tiles/concrete-bay.png
+  variants: 1
+  baseTurf: Plating
+  isSubfloor: true
+  footstepSounds:
+    collection: N14FootstepConcrete
+  friction: 0.30
+  thermalConductivity: 0.04
+  heatCapacity: 10000
+
+- type: tile
+  id: NebulaFloorPathHerringbone
+  name: tiles-wf-nebula-floor-path-herringbone
+  sprite: /Textures/_WF/DecorImport/Tiles/nebula/path_herringbone.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemNebulaFloorPathHerringbone
+  heatCapacity: 10000
+
+- type: tile
+  id: NebulaFloorPathRunningBond
+  name: tiles-wf-nebula-floor-path-running-bond
+  sprite: /Textures/_WF/DecorImport/Tiles/nebula/path_running_bond.png
+  variants: 4
+  placementVariants:
+  - 1.0
+  - 1.0
+  - 1.0
+  - 1.0
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemNebulaFloorPathRunningBond
+  heatCapacity: 10000
+
+- type: tile
+  id: NovaFloorConcreteTiles
+  name: tiles-wf-nova-floor-concrete-tiles
+  sprite: /Textures/_WF/DecorImport/Tiles/nova/concrete_tiles.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemNovaFloorConcreteTiles
+  heatCapacity: 10000
+
+- type: tile
+  abstract: true
+  id: CMTileBase
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSteel
+  heatCapacity: 10000
+  friction: 1
+
+- type: tile
+  abstract: true
+  parent: CMTileBase
+  id: CMTileBaseUnpryable
+  deconstructTools: [ ]
+
+- type: tile
+  parent: CMTileBaseUnpryable
+  id: RMCFloorAsphalt
+  name: tiles-rmc-asphalt
+  allowRotationMirror: true
+  sprite: /Textures/_RMC14/Tiles/asphalt/asphalt.png
+
+- type: tile
+  parent: RMCFloorAsphalt
+  id: RMCFloorAsphalt10
+  sprite: /Textures/_RMC14/Tiles/asphalt/asphalt10.png
+
+- type: tile
+  parent: CMTileBaseUnpryable
+  id: RMCFloorAsphaltTile
+  name: tiles-rmc-asphalt
+  sprite: /Textures/_RMC14/Tiles/asphalt/tile.png
+
+- type: tile
+  abstract: true
+  parent: CMTileBase
+  id: RMCFloorHybrisaBeigeBase
+  name: tiles-cm-default-beige
+
+- type: tile
+  parent: RMCFloorHybrisaBeigeBase
+  id: RMCFloorHybrisaBeigeCarpet
+  name: tiles-wf-rmc-beige-carpet
+  sprite: /Textures/_RMC14/Tiles/hybrisa/carpetbeige.png
+
+- type: tile
+  abstract: true
+  parent: CMTileBase
+  id: RMCFloorHybrisaBlueBase
+  name: tiles-cm-default-blue
+
+- type: tile
+  parent: RMCFloorHybrisaBlueBase
+  id: RMCFloorHybrisaBlueFull
+  name: tiles-wf-rmc-blue-metal-tile
+  sprite: /Textures/_RMC14/Tiles/hybrisa/bluemetalfull.png
+
+- type: tile
+  parent: RMCFloorHybrisaBlueFull
+  id: RMCFloorHybrisaBlueSupermart
+  sprite: /Textures/_RMC14/Tiles/hybrisa/supermartfloor1.png
+
+- type: tile
+  parent: RMCFloorHybrisaBlueFull
+  id: RMCFloorHybrisaBlueTile
+  sprite: /Textures/_RMC14/Tiles/hybrisa/tileblue.png
+
+- type: tile
+  parent: RMCFloorHybrisaBlueFull
+  id: RMCFloorHybrisaBlueTileCheck
+  sprite: /Textures/_RMC14/Tiles/hybrisa/tilebluecheck.png
+
+- type: tile
+  abstract: true
+  id: CMPlanetBase
+  isSubfloor: true
+  deconstructTools: [ ]
+  footstepSounds:
+    collection: FootstepGrass
+  heatCapacity: 10000
+  indestructible: true
+
+- type: tile
+  parent: CMPlanetBase
+  id: RMCPlanetHybrisaAsphalt
+  name: tiles-wf-rmc-asphalt
+  sprite: /Textures/_RMC14/Tiles/hybrisa/asphalt_old.png
+  isSubfloor: false
+
+- type: tile
+  parent: CMPlanetBase
+  id: RMCPlanetHybrisaCement
+  name: tiles-wf-rmc-cement
+  sprite: /Textures/_RMC14/Tiles/hybrisa/cement1.png
+  isSubfloor: false
+
+- type: tile
+  id: SkyratFloorIronKitchenSmall
+  name: tiles-wf-skyrat-floor-iron-kitchen-small
+  sprite: /Textures/_WF/DecorImport/Tiles/skyrat/kitchen_small.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemSkyratFloorIronKitchenSmall
+  heatCapacity: 10000
+
+- type: tile
+  id: TgFloorConcreteSlab1
+  name: tiles-wf-tg-floor-concrete-slab1
+  sprite: /Textures/_WF/DecorImport/Tiles/tgstation/concrete_slab_1.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepFloor
+  itemDrop: FloorTileItemTgFloorConcreteSlab1
+  heatCapacity: 10000
+
+- type: tile
+  id: VoreFloorWoodHardwood
+  name: tiles-wf-vore-floor-wood-hardwood
+  sprite: /Textures/_WF/DecorImport/Tiles/vore/wood_hardwood.png
+  baseTurf: Plating
+  isSubfloor: false
+  deconstructTools: [ Prying ]
+  footstepSounds:
+    collection: FootstepWood
+  barestepSounds:
+    collection: BarestepWood
+  itemDrop: FloorTileItemVoreFloorWoodHardwood
+  heatCapacity: 10000

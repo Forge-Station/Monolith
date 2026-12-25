@@ -14,7 +14,6 @@
   form: Protagonist
   name: TechnicLogistic
   description: company-techniclogistic-description
-  note: techniclogistic-company-note
   color: "#83489d"
   icon: TL
   whitelisted: true
@@ -28,7 +27,6 @@
   form: Protagonist
   name: Nexus Star Consortium
   description: company-nexus-description
-  note: company-nexus-note
   color: "#0f3b62"
   icon: Nexus
   whitelisted: true

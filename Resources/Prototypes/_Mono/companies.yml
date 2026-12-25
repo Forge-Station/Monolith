@@ -68,7 +68,6 @@
   image: /Textures/_Mono/Companies/drake_industries.png
   # Forge-change: add icon & note
   icon: Drake
-  note: drake-industries-company-note
   # Forge-Change: company spawn encryption key
   special:
   - !type:GiveItemSpecial
@@ -82,7 +81,6 @@
   color: "#92a2a1"
   image: /Textures/_Mono/Companies/steel_hammer.png
   # Forge-change: add icon & note
-  note: steel-hammer-company-note
   icon: SteelHammerManufacturing
 
 - type: company
@@ -93,7 +91,6 @@
   image: /Textures/_Mono/Companies/HME.png
   # Forge-change: add icon, note & special's
   icon: HarmonyMedicalEnterprises
-  note: harmony-medical-enterprises-note
   special:
   - !type:GiveItemSpecial
     prototype:
@@ -159,7 +156,6 @@
   description: aetherion-dynamics-description
   color: "#7E72B2"
   icon: AetherionDynamics # Forge-change
-  note: aetherion-dynamics-note # Forge-change
 
 - type: company
   id: HorizonEnergy
@@ -179,7 +175,6 @@
   color: "#0A3161"
   image: /Textures/_Mono/Companies/UNSA.png
   # Forge-change: add icon & special's
-  note: universal-states-of-america-note
   icon: UniversalStatesOfAmerica
   special:
   - !type:GiveItemSpecial
@@ -221,7 +216,6 @@
   color: "#9573AF"
   image: /Textures/_Mono/Companies/ne_rd.png
   icon: Nosske # Forge-change
-  note: nosske-eien-rnd-note # Forge-change
 
 - type: company
   id: blackhawkpmc
@@ -299,7 +293,6 @@
   image: /Textures/_Mono/Companies/thevipergroup.png # Example
   whitelisted: true
   # Forge-change: delete logins, add icon, note & special's
-  note: viper-group-company-note
   icon: ViperGroup
   special:
   - !type:GiveItemSpecial

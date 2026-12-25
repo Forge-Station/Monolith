@@ -27,6 +27,26 @@ namespace Content.IntegrationTests.Tests._WF.NpcCrew;
 
 public sealed partial class WFCrewTest
 {
+    [TestPrototypes]
+    private const string CannonPrototypes = @"
+- type: entity
+  parent: WeaponPistolMk58
+  id: WFTestCrewCannon
+  components:
+  - type: Gun
+    projectileSpeed: 10
+  - type: ChamberMagazineAmmoProvider
+    boltClosed: true
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: FireControllable
+    ignoreLos: true
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+";
+
     private int Ticks(double seconds) => (int) Math.Ceiling(seconds * STiming.TickRate);
 
     /// <summary>A friendly-faction mob that attacks crew loses protection from their hand weapons and cannons.</summary>

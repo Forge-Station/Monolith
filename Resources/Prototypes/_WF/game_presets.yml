@@ -10,6 +10,7 @@
   showInVote: true
   rules:
   - NFAdventure
+  - MaxTimeRestart # Forge-Change: 8 hour shift, as in MonoStandard
   - BasicStationEventScheduler
   - BluespaceEventScheduler
   - BluespaceDungeonEventScheduler

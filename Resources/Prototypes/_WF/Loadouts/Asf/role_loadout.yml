@@ -42,6 +42,27 @@
   - ContractorArmorPlates
 
 - type: roleLoadout
+  id: JobWFAsfFieldResearcher
+  groups:
+  - WFAsfJumpsuitResearcher
+  - WFAsfHead
+  - WFAsfNeck
+  - WFAsfGloves
+  - WFAsfBackpack
+  - MercenaryGlasses
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+
+- type: roleLoadout
   id: JobWFAsfColonist
   groups:
   - WFAsfJumpsuitColonist

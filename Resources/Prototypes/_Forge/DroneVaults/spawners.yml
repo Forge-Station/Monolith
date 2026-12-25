@@ -103,6 +103,26 @@
       ForgeDroneRamT1A: 1
       ForgeDroneRamT1B: 1
 
+# The drones waiting for the crew of the round start scenario in which they go down with their ship.
+- type: entity
+  parent: MarkerBase
+  id: ForgeDroneSpawnerAmbush
+  name: drone ambush spawner
+  suffix: T2
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: DroneVaultSpawner
+    droneCount: 3
+    distance: 800
+    drones:
+      ForgeDroneAttackT2: 3
+      ForgeDroneDefenseT2: 3
+      ForgeDroneRamT2: 3
+      ForgeDroneEmpT2: 2
+
 # No vaults in space a faction holds.
 - type: wfDroneSources
   id: ForgeDroneVaults

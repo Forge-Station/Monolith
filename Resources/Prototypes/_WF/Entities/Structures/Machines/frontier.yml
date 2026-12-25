@@ -23,6 +23,10 @@
     drawdepth: SmallObjects
     snapCardinals: true
     state: base
+  # Forge-Change-Start: the machine and its board name each other
+  - type: Machine
+    board: ThermobathMachineCircuitboard
+  # Forge-Change-End
 
 - type: entity
   parent: SecurityTechFab

@@ -251,6 +251,29 @@ public sealed partial class WFCrewTest : InteractionTest
             300, () => $"A dead pilot should let go of the helm and stop steering. {DescribePilot(pilot, helm)}");
     }
 
+    /// Forge-Change-Start
+    /// <summary>
+    /// A pilot walks to his helm with no player anywhere near, even if he was put to sleep on the way.
+    /// </summary>
+    [Test]
+    public async Task DistantPilotWakesToTakeHelm()
+    {
+        var deck = await CreateDeck(new Vector2(1000f, 1000f), 9, gravity: true);
+        EntityUid helm = default;
+        EntityUid pilot = default;
+        await Server.WaitPost(() =>
+        {
+            SEntMan.EnsureComponent<ShuttleComponent>(deck);
+            helm = SEntMan.SpawnAtPosition(TestHelm, new EntityCoordinates(deck, new Vector2(7.5f, 7.5f)));
+            pilot = Server.System<WFCrewSystem>().SpawnCrewman(WFCrewRoles.Pilot, new EntityCoordinates(deck, new Vector2(1.5f, 1.5f)), "test")!.Value;
+            Server.System<NPCSystem>().SleepNPC(pilot);
+        });
+
+        await WaitUntil(() => SEntMan.GetComponent<WFPilotDutyComponent>(pilot).AtHelm,
+            600, () => $"A pilot far from players should take the helm. {DescribePilot(pilot, helm)}");
+    }
+    /// Forge-Change-End
+
     /// <summary>
     /// A nearby hostile leaves the pilot working; a hit makes him release the helm and draw.
     /// </summary>

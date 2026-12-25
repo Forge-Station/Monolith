@@ -25,14 +25,14 @@ jobs:
       matrix:
         # Pinned: on ubuntu-26.04 the cockpit and console label-width tests fail with the same code.
         os: [ubuntu-24.04]
-        shard: [ wf-heavy, wf-planets, wf-rest, core ]
+        shard: [ forge-heavy, forge-planets, forge-rest, core ] # Forge-Change: shard names
         include:
-        - shard: wf-heavy
+        - shard: forge-heavy
           where: "test =~ 'Tests[.]_WF[.](Wolfmed|Encounters|NpcCrew|Vehicles)[.]'"
         # Whole worlds built per test: on one runner with the rest they ran it out of memory.
-        - shard: wf-planets
+        - shard: forge-planets
           where: "test =~ 'Tests[.]_WF[.](Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]'"
-        - shard: wf-rest
+        - shard: forge-rest
           where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.](Wolfmed|Encounters|NpcCrew|Vehicles|RoundSetup|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]' && test !~ ShipyardTest"
         # Upstream and other forks, plus RoundSetup; Content.Tests runs here too.
         - shard: core

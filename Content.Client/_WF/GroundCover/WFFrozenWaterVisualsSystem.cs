@@ -81,6 +81,11 @@ public sealed partial class WFFrozenWaterVisualsSystem : EntitySystem
         var rsi = ent.Comp1.Frozen ? ice : sprite.BaseRSI;
         for (var i = 0; _sprite.TryGetLayer((ent, sprite), i, out var layer, false); i++)
         {
+            // Forge-Change-Start: the unsmoothed base layer has no ice counterpart
+            if (rsi == null || !rsi.TryGetState(layer.State, out _))
+                continue;
+            // Forge-Change-End
+
             if (layer.ActualRsi != rsi)
                 _sprite.LayerSetRsi((ent, sprite), i, rsi, layer.State);
         }

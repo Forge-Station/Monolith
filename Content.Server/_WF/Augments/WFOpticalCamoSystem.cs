@@ -1,4 +1,5 @@
 using Content.Shared._WF.Augments;
+using Content.Shared._WF.Wolfmed.Wounds;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
 using Content.Shared.Emp;
@@ -34,6 +35,7 @@ public sealed class WFOpticalCamoSystem : EntitySystem
         SubscribeLocalEvent<WFOpticalCamoComponent, MeleeAttackEvent>(OnMeleeAttack);
         SubscribeLocalEvent<WFOpticalCamoComponent, ShotAttemptedEvent>(OnShotAttempted);
         SubscribeLocalEvent<WFOpticalCamoComponent, DamageChangedEvent>(OnDamaged);
+        SubscribeLocalEvent<WolfmedPartDamageEvent>(OnPartDamaged);
         SubscribeLocalEvent<WFOpticalCamoComponent, EmpPulseEvent>(OnEmp);
     }
 
@@ -106,6 +108,14 @@ public sealed class WFOpticalCamoSystem : EntitySystem
     {
         if (args.DamageIncreased && args.Origin is { } origin && origin != ent.Owner)
             Reveal((ent, ent.Comp));
+    }
+
+    /// Forge-Change: hits on a wound host
+    /// <summary>A body with wounds takes its hits on its parts, and the damage it totals up afterwards names nobody.</summary>
+    private void OnPartDamaged(ref WolfmedPartDamageEvent args)
+    {
+        if (args.Amount > 0 && args.Origin is { } origin && origin != args.Body)
+            Reveal(args.Body);
     }
 
     private void OnEmp(Entity<WFOpticalCamoComponent> ent, ref EmpPulseEvent args)

@@ -3,12 +3,16 @@
  * https://github.com/space-wizards/space-station-14/blob/master/LICENSE.TXT
  */
 
+using System.Diagnostics.CodeAnalysis; // Forge-Change
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
+using Content.Shared.Maps; // Forge-Change
 using Content.Shared.Stunnable;
 using Robust.Shared.Configuration;
+using Robust.Shared.Map; // Forge-Change
+using Robust.Shared.Map.Components; // Forge-Change
 using Robust.Shared.Network;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
@@ -24,6 +28,11 @@ public sealed partial class CEZLevelDamageSystem : EntitySystem
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
+    /// Forge-Change-Start: the tile landed on softens the fall
+    [Dependency] private ITileDefinitionManager _tileDefManager = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    /// Forge-Change-End
 
     public float BaseFallingDamage { get; private set; }
     public float BaseFallingOtherDamage { get; private set; }
@@ -60,6 +69,14 @@ public sealed partial class CEZLevelDamageSystem : EntitySystem
         RaiseLocalEvent(ent, damageToSelfEv);
         damageModifier *= damageToSelfEv.DamageMultiplier;
         stunModifier *= damageToSelfEv.StunMultiplier;
+
+        /// Forge-Change-Start: water is a tile, so without this a lake would hurt as much as bedrock
+        if (TryGetLandingTile(ent, out var landingTile))
+        {
+            damageModifier *= landingTile.FallDamageMultiplier;
+            stunModifier *= landingTile.FallStunMultiplier;
+        }
+        /// Forge-Change-End
 
         var entitiesAround = _lookup.GetEntitiesInRange(ent, 0.25f, LookupFlags.Uncontained);
         entitiesAround.Remove(ent); //Don't count self
@@ -114,6 +131,29 @@ public sealed partial class CEZLevelDamageSystem : EntitySystem
         if (_net.IsClient && _timing.IsFirstTimePredicted) //Only visuals so client only
             SpawnAtPosition(FallVFX, Transform(ent).Coordinates);
     }
+
+    /// Forge-Change-Start: the tile landed on softens the fall
+    /// <summary>The tile an entity has just landed on, if it is over one at all.</summary>
+    private bool TryGetLandingTile(EntityUid uid, [NotNullWhen(true)] out ContentTileDefinition? tileDef)
+    {
+        tileDef = null;
+        var xform = Transform(uid);
+
+        // Prefer the grid it stands on, then whatever grid is under it: on a planet, the z-level map's own.
+        if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
+        {
+            if (!_maps.TryFindGridAt(_transform.GetMapCoordinates(uid, xform), out gridUid, out grid))
+                return false;
+        }
+
+        var tile = _maps.GetTileRef(gridUid, grid, xform.Coordinates).Tile;
+        if (tile.IsEmpty)
+            return false;
+
+        tileDef = (ContentTileDefinition) _tileDefManager[tile.TypeId];
+        return true;
+    }
+    /// Forge-Change-End
 }
 
 /// <summary>

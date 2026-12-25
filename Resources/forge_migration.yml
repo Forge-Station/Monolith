@@ -172,3 +172,12 @@ ActionForgeVoidMedusaPolypRain: null
 
 # 2026-12-22: TTI suit storage renamed
 SuitStorageTrauma: SuitStorageHardsuitTrauma
+
+# 2026-12-25: spawners, a turret and a ventilator Wolfgate maps still place
+SpawnPointPirate: null
+SpawnPointPirateFirstMate: null
+SpawnPointPirateCaptain: null
+SpawnPointPDVDenasvar: null
+SpawnPointPDVInfiltrator: null
+WeaponTurretSandbox: null
+WFWolfmedVentilator: null

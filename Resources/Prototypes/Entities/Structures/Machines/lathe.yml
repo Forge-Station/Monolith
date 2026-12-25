@@ -247,7 +247,13 @@
     - ChemistryStatic
     - SurgeryStatic
     - PartsStatic
+    - ForgeLeviathanMaterials # Forge-Change: process void hide into plating, no research unlocks it
     dynamicPacks:
+    - BSparts # Forge-Change: lost in the Wolfgate merge
+    - ForgeEngineeringTools # Forge-Change: lost in the Wolfgate merge
+    - ForgePublicWeapons # Forge-Change: lost in the Wolfgate merge
+    - ForgeTurretAdventurer # Forge-Change: lost in the Wolfgate merge
+    - ForgeTurretKits # Forge-Change: lost in the Wolfgate merge
     - AdvancedTools
     - ScienceEquipment
     - ScienceExplosives
@@ -283,7 +289,6 @@
     - RCD # Mono!
     - WFXenobiologyTools # WOLFGATE(Xenobiology): slime scanner and xenovac
     - WFSectorBeaconPack # WOLFGATE(SectorControl): company claim beacons
-    - ForgeLeviathanMaterials # Forge — process void hide into plating
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - DynamicAmmoRecipePack
@@ -341,6 +346,13 @@
     - ForgeAuctionBoardsStatic # Forge-Change: auction terminal board
     - NFSalvageBoardsStatic # Frontier
     dynamicPacks:
+    - BsEnergyCircuitsPack # Forge-Change: lost in the Wolfgate merge
+    - CloakingShuttleCircuitsPack # Forge-Change: lost in the Wolfgate merge
+    - DrakeIndustriesCircuitBoards # Forge-Change: lost in the Wolfgate merge
+    - ForgeAdvancedShuttleComponents # Forge-Change: lost in the Wolfgate merge
+    - ForgeBoardingTeleportRecipes # Forge-Change: lost in the Wolfgate merge
+    - ForgeShipWeaponsDynamic # Forge-Change: lost in the Wolfgate merge
+    - NanotrasenCircuitBoard # Forge-Change: lost in the Wolfgate merge
     - MonoEconomyLatheBoards # Mono
     - EngineeringBoards
     - CargoBoards
@@ -362,6 +374,7 @@
     - ReactorCircuitboards # FH edit\
     - ServiceBoardsGoob #Forge-Change
     - WFXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
+    - ForgeAmmoLoaderBoards # Forge-Change: ship ammo loader boards
   - type: MaterialStorage
     whitelist:
       tags:
@@ -385,6 +398,11 @@
   # Inherits CircuitImprinter Lathe fields except dynamicPacks: child replaces the whole list, so duplicate parent packs + T4/T5.
   - type: Lathe
     dynamicPacks:
+    - CloakingShuttleCircuitsADSPack # Forge-Change: lost in the Wolfgate merge
+    - DrakeIndustriesCircuitBoards # Forge-Change: lost in the Wolfgate merge
+    - ForgeAdvancedShuttleComponents # Forge-Change: lost in the Wolfgate merge
+    - ForgeBoardingTeleportRecipes # Forge-Change: lost in the Wolfgate merge
+    - NanotrasenCircuitBoard # Forge-Change: lost in the Wolfgate merge
     - MonoEconomyLatheBoards # Mono
     - EngineeringBoards
     - CargoBoards
@@ -406,6 +424,7 @@
     - ReactorCircuitboards # FH edit
     - ServiceBoardsGoob #Forge-Change
     - WFXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
+    - ForgeAmmoLoaderBoards # Forge-Change: ship ammo loader boards
     - ForgeHyperConvectionFSGTier4Boards # Forge — FSG T4 boards (disk-unlocked), hyper imprinter only
     - ForgeHyperConvectionLeviathanT5 # Forge — leviathan organ-gated T5 weapons/shields
 
@@ -438,6 +457,7 @@
     - IPCPartsStatic
     - WFSynthOrgansStatic # WOLFGATE(Wolfmed): replacement synth organs
     dynamicPacks:
+    - NanotrasenMechWeapon # Forge-Change: lost in the Wolfgate merge
     - Robotics
     - BorgModules
     - MechParts
@@ -541,6 +561,11 @@
     - SecurityWeaponsStatic
     - WFRavagerDroneVouchersStatic # WOLFGATE(OldVessels): Ravager drone LPCs
     dynamicPacks:
+    - ForgePublicWeapons # Forge-Change: lost in the Wolfgate merge
+    - ForgeTurretKits # Forge-Change: lost in the Wolfgate merge
+    - ForgeTurretNT # Forge-Change: lost in the Wolfgate merge
+    - NanotrasenEquipment # Forge-Change: lost in the Wolfgate merge
+    - NanotrasenWeapon # Forge-Change: lost in the Wolfgate merge
     - SecurityEquipment
     - SecurityExplosives
     - DynamicAmmoRecipePack
@@ -653,6 +678,7 @@
     - GeneticsLabStatic
     - NFMedicalStatic # Frontier
     dynamicPacks:
+    - HMERecipes # Forge-Change: lost in the Wolfgate merge
     - Chemistry
     - SyringeGuns # DeltaV
     - NFMedical # Frontier
@@ -691,6 +717,7 @@
     idleState: icon
     runningState: building
     staticPacks:
+    - NanotrasenClothing # Forge-Change: lost in the Wolfgate merge
     - ClothingCivilian
     - ClothingCargo
     - ClothingCommand
@@ -708,6 +735,8 @@
     - NFFloorTilesCarpet # Frontier
     - NFWallets # Frontier
     dynamicPacks: # Frontier
+    - ClothingEmpirePack # Forge-Change: lost in the Wolfgate merge
+    - NanotrasenClothing # Forge-Change: lost in the Wolfgate merge
     - NFPouches # Frontier
   - type: EmagLatheRecipes
     emagStaticPacks:
@@ -760,6 +789,7 @@
     idleState: icon
     runningState: building
     staticPacks:
+    - BioGenSwabsStatic # Forge-Change: lost in the Wolfgate merge
     - BioGenIngredientsStatic
     - BioGenMaterialsStatic
     - FriendlyCubesStatic # Frontier

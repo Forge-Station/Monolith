@@ -252,7 +252,7 @@ namespace Content.Shared.VendingMachines
         /// Mono: Makes all positions in vending machines free if set false
         /// </summary>
         [DataField, AutoNetworkedField]
-        public bool RequiresCash = false;
+        public bool RequiresCash = true; /// Forge-Change
     }
 
     // WOLFGATE: a data definition, so a live machine's stock can be written out with its grid.

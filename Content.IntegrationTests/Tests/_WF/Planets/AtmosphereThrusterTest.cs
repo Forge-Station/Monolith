@@ -581,6 +581,10 @@ public sealed class AtmosphereThrusterTest
             var position = new Vector2(
                 MathF.Abs(nozzle.X) > 0.5f ? (nozzle.X > 0f ? 14.5f : 0.5f) : 7.5f,
                 MathF.Abs(nozzle.Y) > 0.5f ? (nozzle.Y > 0f ? 14.5f : 0.5f) : 7.5f);
+            // Forge-Change: thrusters sharing a tile give no thrust here, so take the next free one along the edge
+            while (Children(em, hull).Any(other => em.HasComponent<ThrusterComponent>(other)
+                       && em.GetComponent<TransformComponent>(other).LocalPosition == position))
+                position.X += 1f;
             engine = em.SpawnEntity("Thruster", new EntityCoordinates(hull, position));
             server.System<SharedPowerReceiverSystem>().SetNeedsPower(engine, false);
             server.System<ThrusterSystem>().WfSetRatedThrust(engine, force);

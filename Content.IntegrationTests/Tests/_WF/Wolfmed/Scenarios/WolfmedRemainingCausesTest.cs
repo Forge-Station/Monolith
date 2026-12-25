@@ -34,7 +34,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedToxinSystem))]
-public sealed class WolfmedRemainingCausesTest : GameTest
+public sealed class WolfmedRemainingCausesTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
 
@@ -93,6 +93,15 @@ public sealed class WolfmedRemainingCausesTest : GameTest
         Assert.That(solutions.TryAddReagent(chemicals!.Value, reagent, FixedPoint2.New(units)), Is.True);
     }
 
+    private float Chemical(EntityUid body, string reagent)
+    {
+        var solutions = SEntMan.System<SharedSolutionContainerSystem>();
+        var bloodstream = SEntMan.GetComponent<BloodstreamComponent>(body);
+        return solutions.TryGetSolution(body, bloodstream.ChemicalSolutionName, out _, out var chemicals)
+            ? chemicals.GetTotalPrototypeQuantity(reagent).Float()
+            : 0f;
+    }
+
     private static void InBand(float actual, float derived, string what) =>
         Assert.That(actual, Is.InRange(derived * (1f - Band), derived * (1f + Band)),
             $"{what}: {actual} against {derived} derived.");
@@ -112,7 +121,7 @@ public sealed class WolfmedRemainingCausesTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.ConditionEmoteChance, 0f);
 
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid downed = default, liverless = default, cleared = default, impaired = default, coma = default, treated = default;
 
@@ -267,7 +276,7 @@ public sealed class WolfmedRemainingCausesTest : GameTest
     public async Task RadiationScenarioTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid control = default, stopped = default, failing = default, sick = default, ipc = default;
 
@@ -350,6 +359,9 @@ public sealed class WolfmedRemainingCausesTest : GameTest
             {
                 if (Radiation.GetRadiation(failing) < 40f)
                     under = now;
+                // Hyronalin's own ChemVomit roll can empty the chem stream; put the dose back so the roll can't fail the test.
+                else if (Chemical(failing, "Hyronalin") < 1f)
+                    Inject(failing, "Hyronalin", 15);
             });
         }
 
@@ -373,7 +385,7 @@ public sealed class WolfmedRemainingCausesTest : GameTest
     public async Task SepsisNotToxinTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid wounded = default, septic = default;
 
         await Server.WaitPost(() =>
@@ -410,7 +422,7 @@ public sealed class WolfmedRemainingCausesTest : GameTest
     public async Task AcidResidueTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid scalded = default, splashed = default;
 
         await Server.WaitPost(() =>

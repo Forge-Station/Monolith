@@ -32,3 +32,18 @@ wf-remade-writhing-3 = {CAPITALIZE($corpse)} бьётся в конвульси�
 wf-remade-writhing-4 = Под кожей что-то шевелится ({$corpse}).
 wf-remade-writhing-5 = Кости трещат и смещаются ({$corpse}).
 wf-remade-writhing-6 = {CAPITALIZE($corpse)} жутко выгибается.
+
+
+wf-monolith-tap-title = Отвод Монолита
+wf-monolith-tap-draw = Отбор
+wf-monolith-tap-draw-step = {$percent}%
+wf-monolith-tap-resonance = РЕЗОНАНС {$resonance}%
+wf-monolith-tap-output = Выработка: {$megawatts} МВт
+wf-monolith-tap-barred = Слишком близко к аванпосту «Фронтир». В пределах 500 м от него камень молчит.
+wf-monolith-tap-feed-hint = Затащите труп на отвод, чтобы сбить резонанс.
+wf-monolith-stage-quiet = Тишина
+wf-monolith-stage-hymn = Гимн
+wf-monolith-stage-growth = Рост
+wf-monolith-stage-harvest = Жатва
+wf-monolith-stage-rapture = Экстаз
+wf-monolith-stage-crescendo = Крещендо

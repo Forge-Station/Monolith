@@ -12,3 +12,5 @@ forge-expedition-route-off-course = the ship left the course after the jump.
 
 forge-planet-zone = { $world }: orbit zone
 forge-planet-zone-target = Expedition: { $world } — orbit zone
+forge-planet-zone-away = Expedition: { $world } — { $km } km
+forge-planet-autopilot = Autopilot: { $km } km

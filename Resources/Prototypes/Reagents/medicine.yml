@@ -1166,6 +1166,7 @@
     Medicine:
       effects:
       - !type:ChemHealEyeDamage
+      - !type:WolfmedMendEyes # WOLFGATE(Wolfmed): mends eyes hurt by trauma, not only by flashes
 
 - type: reagent
   id: Cognizine
@@ -1656,6 +1657,7 @@
         visualType: Medium
         messages: [ "mannitol-effect-enlightened" ]
         probability: 0.2
+      - !type:WolfmedMendBrain # WOLFGATE(Wolfmed): restores a damaged brain that still works, as its description says
 
 - type: reagent
   id: Psicodine

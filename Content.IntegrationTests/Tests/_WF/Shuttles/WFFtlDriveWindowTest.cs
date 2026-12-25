@@ -124,7 +124,9 @@ internal static class WFFtlDriveTestPages
 {
     /// <summary>A map state for an idle or jumping ship with the given drive.</summary>
     public static ShuttleMapInterfaceState State(FTLState ftl, WFFtlDriveStatus drive) =>
-        new(ftl, default, new List<ShuttleBeaconObject>(), new List<ShuttleExclusionObject>(), drive);
+        new(ftl, default, new List<ShuttleBeaconObject>(), new List<ShuttleExclusionObject>(), drive,
+            default, ShuttleBioScanStatus.None, false, // Forge-Change - BioScan
+            default, default, ShuttleCloakingStatus.None, ShuttleConsoleMapScreenMode.BioScan); // Forge-Change - Cloaking
 
     /// <summary>Lays a control tree out at a size, as the engine does each frame.</summary>
     public static void Layout(Control root, Vector2 size)

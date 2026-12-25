@@ -32,6 +32,7 @@
     Bonesetter: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
     BoneGel: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
     WFWolfmedIvDripFlatpack: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
+    WFWolfmedVentilatorFlatpack: 4294967295 # WOLFGATE(Wolfmed): Infinite, the ventilator.
     WFMedkitSyntheticFilled: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite, a first aid kit for synthetic crew.
     PillCanisterTricordrazine: 4294967295 # Infinite - Mono
     HypoMini: 4294967295 # Infinite - Mono

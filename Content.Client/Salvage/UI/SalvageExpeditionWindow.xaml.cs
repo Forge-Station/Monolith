@@ -43,6 +43,14 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         _timing = IoCManager.Resolve<IGameTiming>();
         _prototype = IoCManager.Resolve<IPrototypeManager>();
         _salvage = IoCManager.Resolve<IEntityManager>().EntitySysManager.GetEntitySystem<SharedSalvageSystem>();
+
+        // Forge-Change-Start: subscribe once; per state update it piled up one finish message each time
+        Finish.OnPressed += _ =>
+        {
+            Finish.Disabled = true;
+            FinishMission?.Invoke();
+        };
+        // Forge-Change-End
     }
 
     public void UpdateState(SalvageExpeditionConsoleState state)
@@ -366,12 +374,6 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         }
 
         // Frontier
-        Finish.OnPressed += _ =>
-        {
-            Finish.Disabled = true;
-            FinishMission?.Invoke();
-        };
-
         Finish.Disabled = !state.CanFinish;
         // Frontier
     }

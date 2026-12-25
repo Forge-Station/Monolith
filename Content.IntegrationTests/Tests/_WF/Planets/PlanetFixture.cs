@@ -318,6 +318,8 @@ public static class PlanetFixture
         var entMan = pair.Server.EntMan;
 
         entMan.EnsureComponent<ShuttleComponent>(hull);
+        // Forge-Change: only a grid with an FTL lock joins a docked group here
+        entMan.EnsureComponent<FTLLockComponent>(hull);
         pair.Server.System<ShuttleSystem>().Enable(hull, force: true);
 
         // Code-built grids aren't map-initialised, so later components (the ForceAnchor lock) get no MapInit.
@@ -463,7 +465,8 @@ public static class PlanetFixture
         {
             for (var i = 0; i < count; i++)
             {
-                var uid = entMan.SpawnEntity("WFThrusterLanding", new EntityCoordinates(hull, new Vector2(1.5f + i, 1.5f)));
+                // Forge-Change: thrusters sharing a tile give no thrust here, so start clear of the one at (1, 1)
+                var uid = entMan.SpawnEntity("WFThrusterLanding", new EntityCoordinates(hull, new Vector2(3.5f + i, 1.5f)));
 
                 // No cabling on a code-built hull.
                 receiver.SetNeedsPower(uid, false);

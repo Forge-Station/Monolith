@@ -557,7 +557,7 @@ public sealed partial class WFContractSystem
                     Void(contract, "wf-contract-reason-target-gone");
                 else if (EscortedShip(contract, escort) is not { } ship || TerminatingOrDeleted(ship.Grid))
                     Fail(contract, "wf-contract-reason-escort-lost");
-                else if (ship.Flown)
+                else if (_encounters.HasFlownOrders(ship)) // Forge-Change: was ship.Flown, never set once raiders were beaten
                     Complete(contract);
                 break;
         }

@@ -19,7 +19,7 @@ namespace Content.Server._WF.Wolfmed.Life;
 // breathing and drains the brain on its own clock; the heart stops through the oxygen trigger, named "toxin". A
 // working liver clears wolfmed.toxin_clearance a second, the one passive healing a wound host gets. Machines take
 // no Poison.
-public sealed class WolfmedToxinSystem : EntitySystem
+public sealed partial class WolfmedToxinSystem : EntitySystem
 {
     public static readonly ProtoId<DamageTypePrototype> Poison = "Poison";
 
@@ -28,6 +28,21 @@ public sealed class WolfmedToxinSystem : EntitySystem
     [Dependency] private SharedBodySystem _body = default!;
     [Dependency] private WolfmedDamageableSystem _damageable = default!;
     [Dependency] private WolfmedShutdownSystem _shutdown = default!;
+
+    // Cached cvars, kept current by Subs.CVar.
+    private float _brainToxinSeconds;
+    private float _consciousnessToxinDown;
+    private float _consciousnessToxinOut;
+    private float _toxinClearance;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        Subs.CVar(_cfg, WolfmedCVars.BrainToxinSeconds, value => _brainToxinSeconds = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.ConsciousnessToxinDown, value => _consciousnessToxinDown = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.ConsciousnessToxinOut, value => _consciousnessToxinOut = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.ToxinClearance, value => _toxinClearance = value, true);
+    }
 
     /// <summary>Systemic Poison: the toxin load.</summary>
     public float GetLoad(EntityUid body) =>
@@ -40,22 +55,22 @@ public sealed class WolfmedToxinSystem : EntitySystem
         if (load <= 0f)
             return (0f, 0f);
 
-        var down = _cfg.GetCVar(WolfmedCVars.ConsciousnessToxinDown);
-        var outLine = _cfg.GetCVar(WolfmedCVars.ConsciousnessToxinOut);
+        var down = _consciousnessToxinDown;
+        var outLine = _consciousnessToxinOut;
         return (down > 0f ? load / down : 0f, outLine > 0f ? load / outLine : 0f);
     }
 
     /// <summary>A toxic coma: the load at or past the coma line, where the brain drains.</summary>
     public bool InComa(EntityUid body)
     {
-        var line = _cfg.GetCVar(WolfmedCVars.ConsciousnessToxinOut);
+        var line = _consciousnessToxinOut;
         return line > 0f && GetLoad(body) >= line && !_mobState.IsDead(body);
     }
 
     /// <summary>The toxic coma's brain drain, oxygenation a second.</summary>
     public float DrainRate(EntityUid body)
     {
-        var seconds = _cfg.GetCVar(WolfmedCVars.BrainToxinSeconds);
+        var seconds = _brainToxinSeconds;
         return seconds > 0f && InComa(body) ? 1f / seconds : 0f;
     }
 
@@ -93,7 +108,7 @@ public sealed class WolfmedToxinSystem : EntitySystem
         if (_mobState.IsDead(body) || _shutdown.IsMechanical(body))
             return 0f;
 
-        var rate = MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.ToxinClearance));
+        var rate = MathF.Max(0f, _toxinClearance);
         // Forge-Change-Start: a heavy dose clears faster, so a toxic coma does not last an hour
         var excess = _cfg.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.ToxinClearanceExcess);
         if (excess > 0f)

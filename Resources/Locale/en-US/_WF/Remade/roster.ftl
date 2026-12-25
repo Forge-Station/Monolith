@@ -14,3 +14,14 @@ wf-remade-vomit-start = {CAPITALIZE(THE($mob))} heaves.
 wf-remade-vomit-hit = Acid from {THE($mob)} burns your skin and your legs feel heavy!
 wf-remade-shell-open = {CAPITALIZE(THE($mob))} peels its shell open.
 wf-remade-shell-shut = {CAPITALIZE(THE($mob))} curls up behind its shell.
+
+
+ent-WFRemadeLeaperEnhanced = black leaper
+    .desc = A leaper grown hard and heavy. Its tail goes through plating.
+ent-WFRemadeExploder = exploder
+    .desc = One arm is a swollen pustule full of something that goes off. Shoot the pustule when it is far from you, not near.
+ent-WFRemadeExploderEnhanced = black exploder
+    .desc = An exploder with a bigger pustule. The blast covers the whole room.
+ent-WFRemadePuker = puker
+    .desc = It vomits acid in a wide cone and walks through it. Don't stand in the puddles.
+wf-remade-limb-pustule = pustule

@@ -31,3 +31,18 @@ wf-remade-writhing-3 = {CAPITALIZE(THE($corpse))} convulses.
 wf-remade-writhing-4 = Something moves under the skin of {THE($corpse)}.
 wf-remade-writhing-5 = The bones of {THE($corpse)} crack and shift.
 wf-remade-writhing-6 = {CAPITALIZE(THE($corpse))} contorts horribly.
+
+
+wf-monolith-tap-title = Monolith Tap
+wf-monolith-tap-draw = Draw
+wf-monolith-tap-draw-step = {$percent}%
+wf-monolith-tap-resonance = RESONANCE {$resonance}%
+wf-monolith-tap-output = Power output: {$megawatts} MW
+wf-monolith-tap-barred = Too close to Frontier Outpost. The stone stays silent within 500 m of it.
+wf-monolith-tap-feed-hint = Drag a corpse onto the Tap to bring resonance down.
+wf-monolith-stage-quiet = Quiet
+wf-monolith-stage-hymn = Hymn
+wf-monolith-stage-growth = Growth
+wf-monolith-stage-harvest = Harvest
+wf-monolith-stage-rapture = Rapture
+wf-monolith-stage-crescendo = Crescendo

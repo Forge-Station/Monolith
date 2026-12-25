@@ -72,6 +72,7 @@ public sealed partial class SalvageSystem
                 || TerminatingOrDeleted(route.Hull)
                 || !TryComp<ShuttleComponent>(route.Hull, out var shuttle))
             {
+                ForgeSetAutopilotMark(route.Hull, null);
                 RemCompDeferred<ForgeExpeditionRouteComponent>(station);
                 continue;
             }
@@ -82,6 +83,7 @@ public sealed partial class SalvageSystem
 
             if (!ForgeTryGetRouteTarget(active, out var orbitMap, out var orbitRange, out var siteMiddle, out var siteName))
             {
+                ForgeSetAutopilotMark(route.Hull, null);
                 RemCompDeferred<ForgeExpeditionRouteComponent>(station);
                 continue;
             }
@@ -170,6 +172,7 @@ public sealed partial class SalvageSystem
             route.Helm = helm.Owner;
             route.Stage = ForgeExpeditionRouteStage.Cruising;
             route.LastRefusal = null;
+            ForgeSetAutopilotMark(hull, target);
             WfAnnounce(station, active, Loc.GetString("forge-expedition-route-cruise",
                 ("world", Name(active.Body)),
                 ("km", MathF.Round(jump / 1000f, 1))));
@@ -219,12 +222,16 @@ public sealed partial class SalvageSystem
             || Transform(route.Helm).GridUid != hull.Owner)
         {
             // The helm is gone: plot again, which falls back to FTL if nothing else can fly.
+            ForgeSetAutopilotMark(hull, null);
             route.Stage = ForgeExpeditionRouteStage.Plotting;
             return;
         }
 
         if (htn.Blackboard.ContainsKey(helm.AutopilotTargetKey))
             return;
+
+        // The autopilot has let go, whether it arrived or not.
+        ForgeSetAutopilotMark(hull, null);
 
         var hullPos = _transform.GetWorldPosition(hull);
         var bodyPos = _transform.GetWorldPosition(active.Body);
@@ -272,6 +279,17 @@ public sealed partial class SalvageSystem
         target.Body = GetNetEntity(active.Body);
         target.World = Name(active.Body);
         target.Site = null;
+        target.Autopilot = null;
+        Dirty(hull, target);
+    }
+
+    /// <summary>Shows the helm where its autopilot is heading.</summary>
+    private void ForgeSetAutopilotMark(EntityUid hull, Vector2? destination)
+    {
+        if (!TryComp<ForgeExpeditionTargetComponent>(hull, out var target) || target.Autopilot == destination)
+            return;
+
+        target.Autopilot = destination;
         Dirty(hull, target);
     }
 

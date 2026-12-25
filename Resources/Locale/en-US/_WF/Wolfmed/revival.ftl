@@ -25,7 +25,7 @@ health-analyzer-wound-brain-dead-core = [color=#d63c2c]CORE FAILURE[/color] - co
 alerts-wolfmed-cant-breathe-air-name = Can't breathe: no air
 alerts-wolfmed-cant-breathe-air-desc = Nothing breathable reaches your lungs. Find air, or put on internals.
 alerts-wolfmed-cant-breathe-lungs-name = Can't breathe: no lungs
-alerts-wolfmed-cant-breathe-lungs-desc = You have no working lungs. You need new ones; CPR buys time.
+alerts-wolfmed-cant-breathe-lungs-desc = You have no working lungs. You need new ones; a ventilator, an autodoc or CPR buys time.
 
 # The explanation card on the unconscious screen (plan §5.2, §2.3). No numbers.
 wolfmed-card-blockers = Also holding you down: { $blockers }.
@@ -65,6 +65,11 @@ wolfmed-dormant-route-circulation = too little blood for your brain
 wolfmed-dormant-route-sepsis = sepsis
 wolfmed-dormant-route-sedation = an overdose is slowing your breathing
 wolfmed-dormant-route-tissueloss = your brain is starving of oxygen
+wolfmed-dormant-route-vacuum = you are out in vacuum with no suit
+
+## Space exposure
+
+wolfmed-vacuum-exposed = Vacuum! Without a pressure suit you will black out in seconds.
 
 ## Playtest 4, SEPSIS
 

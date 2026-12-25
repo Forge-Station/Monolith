@@ -26,6 +26,10 @@ public sealed partial class ForgeExpeditionTargetComponent : Component
     [DataField, AutoNetworkedField]
     public Vector2 SitePosition;
 
+    /// <summary>Sector map position the autopilot is flying the hull to; null when it is not flying.</summary>
+    [DataField, AutoNetworkedField]
+    public Vector2? Autopilot;
+
     /// <summary>The station that claimed the mission; server-side bookkeeping.</summary>
     [ViewVariables]
     public EntityUid Station;

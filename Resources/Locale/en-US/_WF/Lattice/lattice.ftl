@@ -222,3 +222,45 @@ wf-reagent-effect-guidebook-ground = { $chance ->
         [1] Keeps
         *[other] keep
     } half the Drift felt off while it lasts and clears some from the head
+
+
+wf-coda-fail-flutter = The power stutters. The lights won't stay on.
+wf-coda-fail-doors = Somewhere aboard, the doors are moving on their own.
+wf-coda-leviathan-approach = Something enormous is out there. It is circling the ship.
+wf-coda-leviathan-pass = Something vast moves beneath the ship. The lights die. The hull groans.
+wf-coda-leviathan-touch = It touches the hull. The whole ship lurches.
+wf-coda-leviathan-leave = It sinks away into the dark. You can still feel it.
+wf-coda-mutate = Your arm twists, splits and hardens. It isn't yours any more.
+wf-coda-mutate-others = {CAPITALIZE(THE($name))}'s arm twists and splits into a blade of bone.
+wf-coda-mutate-wither = The thing your arm became withers and falls away.
+wf-lattice-mirror = You look down at yourself. That isn't you.
+wf-lattice-feedback-wrap = [color=#2cdb2c]\[Common\] [bold]{$name}[/bold] says, "{$message}"[/color]
+wf-lattice-knowing = [italic]You know, without knowing how, that something waits out there. Near {$x}, {$y}.[/italic]
+wf-coda-mutate-removed = The twisted arm is gone. You feel lighter.
+wf-drift-logger-examine = It has logged [color=#c0a0ff]{$readings}[/color] readings.
+reagent-name-wf-lodestar = lodestar
+reagent-desc-wf-lodestar = A heavy, faintly glowing sedative that holds a mind to where it is. Keeps half the Drift off while it lasts.
+wf-lattice-mimic-wrap = [bold]{$name}[/bold] says, "{$message}"
+wf-lattice-mimic-1 = {$name}. Look at me. Look at what you are.
+wf-lattice-mimic-2 = We should open the airlock. Just to see.
+wf-lattice-mimic-3 = I've been dead for an hour. Nobody noticed.
+wf-lattice-mimic-4 = Can you hear it singing? It knows your name, {$name}.
+wf-lattice-mimic-5 = Your face is wrong. Your face is wrong. Your face is wrong.
+wf-lattice-mimic-6 = Don't turn around.
+wf-lattice-mimic-7 = It's in the vents. It's been in the vents the whole time.
+wf-lattice-mimic-8 = I'm so hungry, {$name}.
+wf-lattice-mimic-9 = We were never crew. We were cargo.
+wf-lattice-mimic-10 = You're bleeding. Why aren't you bleeding?
+wf-lattice-mimic-11 = Let it in. It's cold out there.
+wf-lattice-mimic-12 = {$name}, we already turned. You're the last one.
+surgery-popup-step-WFLatticeStepCutTwistedArm = {$user} is cutting the twisted blade free of {$target}'s arm.
+ent-WFCodaArmBlade = twisted arm
+    .desc = Bone and flesh where an arm used to be, split and hardened into a blade. It still twitches.
+ent-WFSurgeryCutTwistedArm = Cut Away the Twisted Arm
+ent-WFLatticeStepCutTwistedArm = Cut the blade free
+ent-WFRemadeTissue = Remade tissue
+    .desc = Bone and flesh grown wrong, cut from someone the Coda got its hands on. It is still warm.
+ent-WFDriftLogger = drift logger
+    .desc = Counts the Unmooring wherever it is carried. Station science buys its readings; the further out, the more they pay.
+ent-WFCodaFleshNode = flesh knot
+    .desc = A swollen knot of grey-red flesh grown into the deck. It pulses slowly. Something in it is listening.

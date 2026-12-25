@@ -1,4 +1,5 @@
 #nullable enable
+using Content.IntegrationTests.Fixtures.Attributes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,8 +43,12 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedInfectionSystem))]
-public sealed class WolfmedInfectionTest : GameTest
+public sealed class WolfmedInfectionTest : WolfmedGameTest
 {
+    private static readonly ProtoId<ReagentPrototype> SpaceacillinProto = "Spaceacillin";
+    private static readonly ProtoId<ReactionPrototype> SpaceacillinReactionProto = "Spaceacillin";
+    private static readonly ProtoId<WoundPrototype> WFWolfmedNecrosisWoundProto = "WFWolfmedNecrosisWound";
+
     /// <summary>
     /// These walk the infection's own course on a 20-point cut, a minor wound. Playtest 5 spares minor wounds the air;
     /// InfectionNeedsAReasonTest pins that rule, so here it is off.
@@ -61,7 +66,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -126,7 +131,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -199,7 +204,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -242,7 +247,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -276,7 +281,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -332,7 +337,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -392,7 +397,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -432,7 +437,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -490,7 +495,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -546,7 +551,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -591,7 +596,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -648,11 +653,13 @@ public sealed class WolfmedInfectionTest : GameTest
     [Test]
     public async Task CVarsDisableTheModelTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var config = server.ResolveDependency<IConfigurationManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -703,7 +710,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var entities = server.ResolveDependency<IEntityManager>();
         var locale = server.ResolveDependency<ILocalizationManager>();
         var prototypes = server.ResolveDependency<IPrototypeManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -726,9 +733,9 @@ public sealed class WolfmedInfectionTest : GameTest
                 Assert.That(diagnostics.Sepsis, Is.GreaterThanOrEqualTo(0f));
 
                 Assert.That(prototypes.HasIndex<AlertPrototype>(WolfmedInfectionSystem.SepsisAlert));
-                Assert.That(prototypes.HasIndex<ReagentPrototype>("Spaceacillin"));
-                Assert.That(prototypes.HasIndex<ReactionPrototype>("Spaceacillin"));
-                Assert.That(prototypes.HasIndex<WoundPrototype>("WFWolfmedNecrosisWound"));
+                Assert.That(prototypes.HasIndex<ReagentPrototype>(SpaceacillinProto));
+                Assert.That(prototypes.HasIndex<ReactionPrototype>(SpaceacillinReactionProto));
+                Assert.That(prototypes.HasIndex<WoundPrototype>(WFWolfmedNecrosisWoundProto));
                 Assert.That(prototypes.HasIndex<WolfmedInfectionProfilePrototype>(WolfmedInfectionSystem.DefaultProfile));
 
                 Assert.That(locale.HasString("wolfmed-wound-name-necrosis"));
@@ -764,7 +771,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -823,7 +830,7 @@ public sealed class WolfmedInfectionTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

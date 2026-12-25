@@ -15,3 +15,14 @@ wf-remade-vomit-start = {CAPITALIZE($mob)} корчится в позывах.
 wf-remade-vomit-hit = Кислота жжёт кожу, ноги тяжелеют! Источник: {$mob}.
 wf-remade-shell-open = {CAPITALIZE($mob)} раскрывает панцирь.
 wf-remade-shell-shut = {CAPITALIZE($mob)} сворачивается за панцирем.
+
+
+ent-WFRemadeLeaperEnhanced = чёрный скакун
+    .desc = Скакун, ставший твёрдым и тяжёлым. Его хвост пробивает обшивку.
+ent-WFRemadeExploder = подрывник
+    .desc = Вместо одной руки раздутый гнойник, начинённый чем-то взрывчатым. Стреляйте по гнойнику, пока он далеко, а не рядом.
+ent-WFRemadeExploderEnhanced = чёрный подрывник
+    .desc = Подрывник с гнойником побольше. Взрыв накрывает всю комнату.
+ent-WFRemadePuker = блевун
+    .desc = Изрыгает кислоту широким конусом и шагает прямо по ней. Не стойте в лужах.
+wf-remade-limb-pustule = гнойник

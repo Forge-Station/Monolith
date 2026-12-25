@@ -1226,6 +1226,16 @@ public sealed partial class WFEncounterSystem : EntitySystem
         return ship.Flown;
     }
 
+    // Forge-Change-Start: an encounter decided by beating one side is no longer judged, so arrival went unnoticed
+    /// <summary>Whether a ship with a living crew has flown its orders, asked even after its encounter resolved.</summary>
+    public bool HasFlownOrders(WFEncounterShipState ship)
+    {
+        // Only the crew's own "complete" counts: a queue not issued yet reads as no status at all.
+        return ship.Flown || ship.HasOrders && !TerminatingOrDeleted(ship.Grid) && HasLivingCrew(ship, anywhere: true)
+            && _objectives.QueueStatus(ship.Grid, ship.Group) == "complete";
+    }
+    // Forge-Change-End
+
     /// <summary>
     /// How the encounter has ended, if it has. Its orders are done once every ship with orders that can finish has
     /// flown them or is gone; a ship left on an endless task, such as an escort, doesn't hold the rest up. Its time

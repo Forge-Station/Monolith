@@ -33,7 +33,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(SuppressPain))]
-public sealed class WolfmedReagentTreatmentTest : GameTest
+public sealed class WolfmedReagentTreatmentTest : WolfmedGameTest
 {
     // WOLFGATE: a Shitmed body graph like every other Wolfmed fixture. The pain fixture needs `- type: MobState`
     // and an explicit `- type: StatusEffects` allow-list (P2-D24); the stamina fixture needs `- type: Stamina`,
@@ -96,7 +96,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -128,7 +128,8 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
             {
                 // WOLFGATE (W0): BluntWound now sets `healingMultiplier: 0.15`, so WoundSystem.HealWounds
                 // takes 0.75 of severity off for -5 Blunt while the part's own damage drops the full 5.
-                Assert.That(wound.Comp.Severity, Is.EqualTo(FixedPoint2.New(19.25)));
+                // WolfmedReagentWoundMendSystem then closes wolfmed.reagent_wound_mend (1) per unit healed: 5 more.
+                Assert.That(wound.Comp.Severity, Is.EqualTo(FixedPoint2.New(14.25)));
                 Assert.That(damage.GetAllDamage(head).GetTotal(), Is.EqualTo(FixedPoint2.New(15)));
             });
         });
@@ -145,7 +146,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -185,7 +186,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -220,7 +221,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -297,7 +298,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -349,7 +350,7 @@ public sealed class WolfmedReagentTreatmentTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

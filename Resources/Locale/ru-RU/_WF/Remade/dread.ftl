@@ -85,3 +85,11 @@ wf-remade-torment-end-name = Прекратить мучение
 wf-remade-torment-end-description = Снимает мучение.
 wf-remade-lockdown-smite-name = Биологическая изоляция
 wf-remade-lockdown-smite-description = На минуту запирает на болты запитанные двери в радиусе 9 м и включает тревогу биологической угрозы. Для другой длительности используйте wf_remade lockdown.
+
+
+ent-WFRemadeGlimpse = что-то
+    .desc = Исчезло.
+ent-WFRemadeSmear = размазанная кровь
+    .desc = Здесь что-то протащили. Кровь ещё не высохла.
+ent-WFRemadeSplatter = брызги крови
+    .desc = Свежая кровь. Никто не ранен, и никого здесь нет.

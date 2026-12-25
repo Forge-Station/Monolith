@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._WF.Wolfmed.Stasis;
 using Content.Server.Atmos.Components;
 using Content.Server.Body.Components;
@@ -29,18 +30,24 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// it becomes a wound, it closes wounds at topical strength and thins the parts' stored damage, and it never touches a
 /// fracture (owner's rule). The stock system did none of this on a wound host: its bleed stop was refused, its healing
 /// took 15% off a wound, and its "resistance" healed back a total nothing reads. The left cut carries a lodged round,
-/// which refuses every closing, so its bleed is stopped by the hold alone and returns when stasis ends.
+/// which refuses every closing, so its bleed is stopped by the hold alone and returns when stasis ends. As shipped the
+/// factor is 1 and stasis ends by itself (wolfmed.stasis_max_seconds).
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedStasisSystem))]
-public sealed class WolfmedStasisTest : GameTest
+public sealed class WolfmedStasisTest : WolfmedGameTest
 {
+    private static readonly ProtoId<DamageTypePrototype> SlashProto = "Slash";
+    private static readonly ProtoId<DamageTypePrototype> BluntProto = "Blunt";
+
     [Test]
-    public async Task StasisHoldsBleedsClosesWoundsHalvesHitsAndLeavesBonesTest()
+    public async Task StasisHoldsBleedsClosesWoundsScalesHitsAndLeavesBonesTest()
     {
-        var map = await Pair.CreateTestMap();
+        // The factor ships at 1; half pins the knob.
+        await OverrideCVar(Side.Server, WolfmedCVars.StasisDamageFactor, 0.5f);
+        var map = await CreateTestMap();
         EntityUid body = default, leftArm = default, rightArm = default, fracture = default;
-        FixedPoint2 controlCut = default, leftCut = default, fractureSeverity = default;
+        FixedPoint2 controlCut = default, leftCut = default, rightCut = default, fractureSeverity = default;
         FractureGrade grade = default;
         var armSlashBefore = 0f;
 
@@ -50,8 +57,8 @@ public sealed class WolfmedStasisTest : GameTest
             var control = Avali(map.GridCoords);
             var routing = SEntMan.System<WoundDamageRoutingSystem>();
             var fractures = SEntMan.System<WoundFractureSystem>();
-            var slash = SProtoMan.Index<DamageTypePrototype>("Slash");
-            var blunt = SProtoMan.Index<DamageTypePrototype>("Blunt");
+            var slash = SProtoMan.Index<DamageTypePrototype>(SlashProto);
+            var blunt = SProtoMan.Index<DamageTypePrototype>(BluntProto);
             leftArm = Arm(body, BodyPartSymmetry.Left);
             rightArm = Arm(body, BodyPartSymmetry.Right);
 
@@ -89,12 +96,13 @@ public sealed class WolfmedStasisTest : GameTest
 
             // The same hit in stasis makes the factor's share of the control's wound.
             var factor = Server.CfgMan.GetCVar(WolfmedCVars.StasisDamageFactor);
-            var slash = SProtoMan.Index<DamageTypePrototype>("Slash");
+            var slash = SProtoMan.Index<DamageTypePrototype>(SlashProto);
             Assert.That(SEntMan.System<WoundDamageRoutingSystem>()
                 .TryApplyPartDamage(body, rightArm, new DamageSpecifier(slash, 15), ignoreResistances: true), Is.True);
             Assert.That(SlashSeverity(rightArm).Float(), Is.EqualTo(controlCut.Float() * factor).Within(0.6f),
                 "a hit in stasis was not cut down before it became a wound.");
 
+            rightCut = SlashSeverity(rightArm);
             armSlashBefore = StoredSlash(leftArm);
         });
 
@@ -105,8 +113,8 @@ public sealed class WolfmedStasisTest : GameTest
             var broken = SEntMan.System<WoundFractureSystem>().GetFracture(leftArm);
             Assert.Multiple(() =>
             {
-                // 7.5 of cut at 2 a second is gone inside five seconds; the cut with the round in it is refused.
-                Assert.That(SlashSeverity(rightArm), Is.EqualTo(FixedPoint2.Zero), "stasis did not close the cut at topical strength.");
+                // Half a point a second off the cut; the cut with the round in it is refused.
+                Assert.That(SlashSeverity(rightArm), Is.LessThan(rightCut), "stasis did not close the cut at topical strength.");
                 Assert.That(SlashSeverity(leftArm), Is.EqualTo(leftCut), "stasis closed a cut with a round still in it.");
                 Assert.That(StoredSlash(leftArm), Is.LessThan(armSlashBefore), "stasis left the arm's stored damage alone.");
                 Assert.That(Bleed(body), Is.Zero, "the hold slipped.");
@@ -124,6 +132,69 @@ public sealed class WolfmedStasisTest : GameTest
 
         await Server.WaitAssertion(() =>
             Assert.That(Bleed(body), Is.GreaterThan(0f), "the bleed did not come back after stasis."));
+    }
+
+    /// <summary>
+    /// As shipped a hit in stasis lands whole, and stasis ends by itself when its time is up. The held cut carries a
+    /// lodged round: a closing stabilises a cut, which would stop its bleed for good.
+    /// </summary>
+    [Test]
+    public async Task StasisTakesTheWholeHitAndEndsByItselfTest()
+    {
+        await OverrideCVar(Side.Server, WolfmedCVars.StasisMaxSeconds, 3f);
+        var map = await CreateTestMap();
+        EntityUid body = default, arm = default;
+        FixedPoint2 controlCut = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            body = Avali(map.GridCoords);
+            var control = Avali(map.GridCoords);
+            var slash = SProtoMan.Index<DamageTypePrototype>(SlashProto);
+            var controlArm = Arm(control, BodyPartSymmetry.Right);
+            Assert.That(SEntMan.System<WoundDamageRoutingSystem>()
+                .TryApplyPartDamage(control, controlArm, new DamageSpecifier(slash, 15), ignoreResistances: true), Is.True);
+            controlCut = SlashSeverity(controlArm);
+
+            var leftArm = Arm(body, BodyPartSymmetry.Left);
+            Assert.That(SEntMan.System<WoundDamageRoutingSystem>()
+                .TryApplyPartDamage(body, leftArm, new DamageSpecifier(slash, 15), ignoreResistances: true), Is.True);
+            foreach (var wound in SEntMan.System<WoundSystem>().GetWounds(leftArm).ToArray())
+                Assert.That(SEntMan.System<WolfmedEmbeddedObjectSystem>().Add(wound.Owner, "WFWolfmedSpentRound", 1, 1), Is.EqualTo(1));
+            Assert.That(Bleed(body), Is.GreaterThan(0f), "the cut does not bleed.");
+
+            SEntMan.EventBus.RaiseLocalEvent(body, new EnterStasisActionEvent());
+            Assert.That(SEntMan.GetComponent<StasisComponent>(body).IsInStasis, Is.True, "the Avali did not enter stasis.");
+        });
+
+        await RunSeconds(1);
+
+        await Server.WaitAssertion(() =>
+        {
+            var slash = SProtoMan.Index<DamageTypePrototype>(SlashProto);
+            arm = Arm(body, BodyPartSymmetry.Right);
+            Assert.That(SEntMan.System<WoundDamageRoutingSystem>()
+                .TryApplyPartDamage(body, arm, new DamageSpecifier(slash, 15), ignoreResistances: true), Is.True);
+            Assert.Multiple(() =>
+            {
+                Assert.That(SlashSeverity(arm).Float(), Is.EqualTo(controlCut.Float()).Within(0.6f), "stasis softened a hit.");
+                Assert.That(SEntMan.HasComponent<WolfmedStasisHoldComponent>(body), Is.True, "the hold is not on.");
+                Assert.That(Bleed(body), Is.Zero, "stasis did not hold the bleed.");
+            });
+        });
+
+        await RunSeconds(3);
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                Assert.That(SEntMan.GetComponent<StasisComponent>(body).IsInStasis, Is.False, "stasis outlasted its limit.");
+                Assert.That(SEntMan.HasComponent<StasisFrozenComponent>(body), Is.False, "the Avali is still frozen.");
+                Assert.That(SEntMan.HasComponent<WolfmedStasisHoldComponent>(body), Is.False, "the hold outlasted stasis.");
+                Assert.That(Bleed(body), Is.GreaterThan(0f), "the bleed did not come back after stasis.");
+            });
+        });
     }
 
     private EntityUid Avali(EntityCoordinates coordinates)
@@ -154,5 +225,39 @@ public sealed class WolfmedStasisTest : GameTest
         }
 
         return total;
+    }
+
+    /// <summary>
+    /// Bug report: an Avali that died during the wind-up still entered stasis, so the body lay invisible inside a shell.
+    /// Dying cancels it the way going critical does.
+    /// </summary>
+    [Test]
+    public async Task DyingDuringWindUpCancelsStasisTest()
+    {
+        var map = await CreateTestMap();
+        EntityUid body = default;
+
+        await Server.WaitAssertion(() =>
+        {
+            body = Avali(map.GridCoords);
+            SEntMan.EventBus.RaiseLocalEvent(body, new PrepareStasisActionEvent());
+            var mobs = SEntMan.System<Content.Shared.Mobs.Systems.MobStateSystem>();
+            mobs.ChangeMobState(body, Content.Shared.Mobs.MobState.Dead);
+            // Revived before the wind-up ends: the cancelled wind-up must not still put the body in stasis.
+            mobs.ChangeMobState(body, Content.Shared.Mobs.MobState.Alive);
+        });
+
+        await RunSeconds(3);
+
+        await Server.WaitAssertion(() =>
+        {
+            var stasis = SEntMan.GetComponent<StasisComponent>(body);
+            Assert.Multiple(() =>
+            {
+                Assert.That(stasis.IsInStasis, Is.False, "a dead Avali entered stasis.");
+                Assert.That(stasis.IsVisible, Is.True, "a dead Avali was left invisible.");
+                Assert.That(SEntMan.HasComponent<StasisFrozenComponent>(body), Is.False, "a dead Avali stayed frozen.");
+            });
+        });
     }
 }

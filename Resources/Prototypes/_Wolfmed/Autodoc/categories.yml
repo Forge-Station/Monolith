@@ -22,6 +22,7 @@
   - WFSurgeryTendWoundsBruteDeep
   - WFSurgeryTendWoundsBurnDeep
   - WFSurgeryGraftSkin
+  - WFSurgeryRemoveNecroticFlesh
   - WFSurgeryRepairTendon
   - WFSurgeryCloseEvisceration
 
@@ -53,6 +54,8 @@
   - SurgeryInsertLiver
   - SurgeryRemoveStomach
   - SurgeryInsertStomach
+  - WFSurgeryRemoveKidneys
+  - WFSurgeryInsertKidneys
   - SurgeryInsertPump
   - WFSurgeryAlienEmbryoRemoval
 
@@ -71,6 +74,8 @@
   - SurgeryInsertEyes
   - WFSurgeryHealBrain
   - WFSurgeryRepairBrain
+  - WFSurgeryHealSlimeCore
+  - WFSurgeryRepairSlimeCore
   - WFSurgeryHealEyes
   - WFSurgeryRepairCore
   - WFSurgeryRepairSynthCore

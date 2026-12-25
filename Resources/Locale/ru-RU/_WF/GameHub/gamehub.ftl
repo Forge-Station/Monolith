@@ -1,0 +1,11 @@
+wf-gamehub-download = Скачать ({ $size } МБ)
+wf-gamehub-downloading = Загрузка: { $received } из { $total } МБ
+wf-gamehub-checking = Проверка данных игры...
+wf-gamehub-play = Играть
+wf-gamehub-retry = Повторить
+wf-gamehub-download-failed = Загрузка не удалась.
+wf-gamehub-leaderboard = Таблица лидеров
+wf-gamehub-leaderboard-title = Таблица лидеров: { $game }
+wf-gamehub-leaderboard-empty = Результатов пока нет.
+wf-gamehub-leaderboard-entry = { $rank }. { $name }: очки — { $score }, уровни — { $levels }
+wf-gamehub-prize = Автомат выдаёт приз!

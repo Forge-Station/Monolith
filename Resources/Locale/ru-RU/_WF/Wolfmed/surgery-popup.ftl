@@ -44,3 +44,9 @@ wolfmed-surgery-tool-multitool = мультитул
 wolfmed-surgery-tool-welding-tool = сварочный аппарат
 wolfmed-surgery-tool-cable-coil = моток кабеля
 wolfmed-surgery-tool-skin-graft = кожный трансплантат
+
+surgery-popup-step-WFSurgeryStepRemoveNecroticFlesh = {$user} срезает отмершую плоть: пациент {$target}, {$part}.
+surgery-popup-step-WFSurgeryStepGraftNecroticFlesh = {$user} пересаживает кожу на место срезанной плоти: пациент {$target}, {$part}.
+surgery-popup-step-WFSurgeryStepHealSlimeCore = {$user} лечит ядро пациента {$target}.
+surgery-popup-step-WFSurgeryStepRepairSlimeCore = {$user} восстанавливает ядро пациента {$target}.
+surgery-popup-step-WFSurgeryStepInsertKidneys = {$user} вставляет почки: пациент {$target}, {$part}!

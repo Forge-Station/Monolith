@@ -142,7 +142,7 @@ public sealed partial class WolfmedSyntheticHudOverlaySystem : EntitySystem
         {
             _wasStandby = standby;
             if (standby)
-                _audio.PlayGlobal(StandbySound, Filter.Local(), false, AudioParams.Default.WithVolume(-12f));
+                _audio.PlayGlobal(new ResolvedPathSpecifier(StandbySound), Filter.Local(), false, AudioParams.Default.WithVolume(-12f));
         }
 
         UpdateAlarm(strain, dead || standby);
@@ -184,7 +184,7 @@ public sealed partial class WolfmedSyntheticHudOverlaySystem : EntitySystem
         if (fresh && _time >= _nextBlip)
         {
             _nextBlip = _time + 0.2f;
-            _audio.PlayGlobal(FaultSound, Filter.Local(), false, AudioParams.Default.WithVolume(-14f));
+            _audio.PlayGlobal(new ResolvedPathSpecifier(FaultSound), Filter.Local(), false, AudioParams.Default.WithVolume(-14f));
         }
     }
 
@@ -205,7 +205,7 @@ public sealed partial class WolfmedSyntheticHudOverlaySystem : EntitySystem
 
         var urgency = Math.Clamp((strain - WolfmedSyntheticHudLineSystem.HeavyAt) / (1f - WolfmedSyntheticHudLineSystem.HeavyAt), 0f, 1f);
         _nextAlarm = _time + MathHelper.Lerp(2.5f, 0.8f, urgency);
-        _audio.PlayGlobal(AlarmSound, Filter.Local(), false, AudioParams.Default.WithVolume(-16f));
+        _audio.PlayGlobal(new ResolvedPathSpecifier(AlarmSound), Filter.Local(), false, AudioParams.Default.WithVolume(-16f));
     }
 
     private void BuildSystem(WolfmedSyntheticHudComponent hud, WolfmedSyntheticTier tier)

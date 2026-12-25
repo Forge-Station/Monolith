@@ -123,5 +123,8 @@ namespace Content.Server.Shuttles.Components
 
         [DataField]
         public float MaxPilotSetSpeed = 100f;
+
+        [ViewVariables]
+        public ShuttleConsoleMapScreenMode MapScreenMode = ShuttleConsoleMapScreenMode.BioScan; // Forge-Change - Cloaking
     }
 }

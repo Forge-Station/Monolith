@@ -11,15 +11,18 @@ using Content.Server._WF.Wolfmed.Life;
 using Content.Shared._HL.Silicons.Synths.Battery;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Body.Organ;
+using Content.Shared._WF.Biotype;
 using Content.Shared._WF.Wolfmed.Body;
 using Content.Shared._WF.Wolfmed.CCVar;
 using Content.Shared._WF.Wolfmed.Life;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Preferences;
 using NUnit.Framework;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -28,27 +31,30 @@ using Robust.Shared.Prototypes;
 namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 
 /// <summary>
-/// M4 (plan §9.1), strict: every round-start species answers what disables it, what kills it and what restores it.
-/// Every check runs on every species; a failure is named with the species and fails the test unless its
+/// M4 (plan §9.1), strict: every round-start species answers what disables it, what kills it and what restores it, in
+/// both biotypes. Each species is spawned and given a profile through the real LoadProfile, once Organic and once
+/// Synthetic, and must run that biotype's ladder (organic or machine). Every check runs on every run; a failure is
+/// named with the species and biotype and fails the test unless it is the species' own biotype and its
 /// <see cref="WolfmedSpeciesExceptionPrototype"/> excuses it with the plan's reason. An excuse that is no longer needed
-/// fails too, and so does a species on a ladder (organic or machine) its exception does not name.
+/// fails too.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedLifeSystem))]
-public sealed class WolfmedSpeciesConformanceTest : GameTest
+public sealed class WolfmedSpeciesConformanceTest : WolfmedGameTest
 {
     [Test]
     public async Task EverySpeciesConformsOrIsExcusedTest()
     {
         await OverrideCVar(Side.Server, WolfmedCVars.Consciousness, true);
         await OverrideCVar(Side.Server, WolfmedCVars.ArrestBlood, 0.30f);
-        var map = await Pair.CreateTestMap();
-        var failed = new Dictionary<string, HashSet<WolfmedSpeciesCheck>>();
-        var ladders = new Dictionary<string, bool>();
-        var machines = new List<(string Species, EntityUid Body)>();
+        var map = await CreateTestMap();
+        var failed = new Dictionary<(string Species, WFBiotype Biotype), HashSet<WolfmedSpeciesCheck>>();
+        var ladders = new Dictionary<(string Species, WFBiotype Biotype), bool>();
+        var native = new Dictionary<string, WFBiotype>();
+        var machines = new List<((string Species, WFBiotype Biotype) Species, EntityUid Body)>();
         var protoManager = Server.ResolveDependency<IPrototypeManager>();
 
-        void Fail(string species, WolfmedSpeciesCheck check)
+        void Fail((string Species, WFBiotype Biotype) species, WolfmedSpeciesCheck check)
         {
             if (!failed.TryGetValue(species, out var set))
                 failed[species] = set = new HashSet<WolfmedSpeciesCheck>();
@@ -61,14 +67,25 @@ public sealed class WolfmedSpeciesConformanceTest : GameTest
             var s = new WolfmedScenario(SEntMan);
             var shutdown = SEntMan.System<WolfmedShutdownSystem>();
             var mobState = SEntMan.System<MobStateSystem>();
+            var humanoids = SEntMan.System<SharedHumanoidAppearanceSystem>();
+
+            // The species' mob with a profile of that biotype loaded on it, as a station spawn or a clone gets one.
+            EntityUid SpawnAs(SpeciesPrototype species, WFBiotype biotype)
+            {
+                var spawned = SEntMan.SpawnEntity(species.Prototype, map.GridCoords);
+                humanoids.LoadProfile(spawned, HumanoidCharacterProfile.RandomWithSpecies(species.ID).WithBiotype(biotype));
+                return spawned;
+            }
 
             foreach (var species in protoManager.EnumeratePrototypes<SpeciesPrototype>()
                          .Where(species => species.RoundStart)
                          .OrderBy(species => species.ID))
+            foreach (var biotype in new[] { WFBiotype.Organic, WFBiotype.Synthetic })
             {
-                var id = species.ID;
+                var id = (species.ID, biotype);
+                native[species.ID] = species.Biotype;
                 failed[id] = new HashSet<WolfmedSpeciesCheck>();
-                var body = SEntMan.SpawnEntity(species.Prototype, map.GridCoords);
+                var body = SpawnAs(species, biotype);
 
                 if (!SEntMan.HasComponent<WoundHostComponent>(body))
                 {
@@ -128,7 +145,7 @@ public sealed class WolfmedSpeciesConformanceTest : GameTest
                 }
 
                 // Taking the brain out kills.
-                var second = SEntMan.SpawnEntity(species.Prototype, map.GridCoords);
+                var second = SpawnAs(species, biotype);
                 var brainOut = graph.GetBodyOrgans(second)
                     .FirstOrDefault(organ => SEntMan.HasComponent<BrainComponent>(organ.Id)).Id;
                 if (brainOut == default || !graph.RemoveOrgan(brainOut) || !mobState.IsDead(second))
@@ -174,26 +191,31 @@ public sealed class WolfmedSpeciesConformanceTest : GameTest
 
         var problems = new List<string>();
         var exceptions = protoManager.EnumeratePrototypes<WolfmedSpeciesExceptionPrototype>().ToDictionary(e => e.ID);
-        foreach (var (species, checks) in failed.OrderBy(pair => pair.Key, System.StringComparer.Ordinal))
+        foreach (var ((species, biotype), checks) in failed
+                     .OrderBy(pair => pair.Key.Species, System.StringComparer.Ordinal)
+                     .ThenBy(pair => pair.Key.Biotype))
         {
-            exceptions.TryGetValue(species, out var exception);
-            var mechanical = ladders.GetValueOrDefault(species);
-            if ((exception?.Mechanical ?? false) != mechanical)
-                problems.Add($"{species}: runs the {(mechanical ? "machine" : "organic")} ladder, its exception says otherwise");
+            var run = $"{species} ({biotype})";
+            var own = native[species] == biotype;
+            var exception = own ? exceptions.GetValueOrDefault(species) : null;
+            var mechanical = ladders.GetValueOrDefault((species, biotype));
+            if (mechanical != (biotype == WFBiotype.Synthetic))
+                problems.Add($"{run}: runs the {(mechanical ? "machine" : "organic")} ladder");
 
             var excused = exception?.Excuses.ToHashSet() ?? new HashSet<WolfmedSpeciesCheck>();
             foreach (var check in checks.Where(check => !excused.Contains(check)).OrderBy(check => check))
-                problems.Add($"{species}: fails {check}");
+                problems.Add($"{run}: fails {check}");
 
             foreach (var check in excused.Where(check => !checks.Contains(check)).OrderBy(check => check))
-                problems.Add($"{species}: excused from {check}, which it now passes");
+                problems.Add($"{run}: excused from {check}, which it now passes");
 
-            TestContext.Out.WriteLine($"{species}: {(mechanical ? "machine" : "organic")}" +
+            TestContext.Out.WriteLine($"{run}{(own ? ", own biotype" : string.Empty)}: " +
+                                      (mechanical ? "machine" : "organic") +
                                       (checks.Count == 0 ? ", conforms" : $", fails {string.Join(", ", checks)}") +
                                       (exception != null ? $" (exception: {exception.Reason})" : string.Empty));
         }
 
-        foreach (var stale in exceptions.Keys.Where(id => !failed.ContainsKey(id)))
+        foreach (var stale in exceptions.Keys.Where(id => !native.ContainsKey(id)))
             problems.Add($"{stale}: an exception for a species that is not round-start");
 
         Assert.That(problems, Is.Empty, "species conformance (plan §9.1): " + string.Join("; ", problems));

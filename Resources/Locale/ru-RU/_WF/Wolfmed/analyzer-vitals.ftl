@@ -95,7 +95,7 @@ wolfmed-vitals-aid-internalbleeding = операция при внутренне
 wolfmed-vitals-aid-burnfluid = обработать ожоги и восполнить жидкость
 wolfmed-vitals-aid-arrest = СЛР, затем дефибриллятор
 wolfmed-vitals-aid-airway = подать воздух или кислород
-wolfmed-vitals-aid-lungs = операция на лёгких
+wolfmed-vitals-aid-lungs = аппарат ИВЛ, автодок или СЛР, затем операция на лёгких
 wolfmed-vitals-aid-circulation = переливание крови
 wolfmed-vitals-aid-sepsis = антибиотики
 wolfmed-vitals-aid-sedation = налоксон
@@ -109,3 +109,6 @@ wolfmed-vitals-aid-hypothermia = согреть пациента
 wolfmed-vitals-aid-sepsisorgans = срочно антибиотики, сепсис поражает органы
 wolfmed-vitals-aid-sepsis-shock = срочно антибиотики, септический шок
 wolfmed-vitals-aid-sepsisorgans-shock = срочно антибиотики, септический шок поражает органы
+
+wolfmed-vitals-source-vacuum = воздействие вакуума
+wolfmed-vitals-aid-vacuum = немедленно под давление или в скафандр

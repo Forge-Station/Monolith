@@ -1339,9 +1339,9 @@
     chatsan-word-18: chatsan-replacement-18
     chatsan-word-19: chatsan-replacement-19
     chatsan-word-20: chatsan-replacement-20
-    chatsan-word-21: chatsan-replacement-please
-    chatsan-word-22: chatsan-replacement-please
-    chatsan-word-23: chatsan-replacement-please
+    chatsan-word-21: chatsan-replacement-21 # Forge-Change: was -please, each word needs its own translation
+    chatsan-word-22: chatsan-replacement-22 # Forge-Change: was -please, each word needs its own translation
+    chatsan-word-23: chatsan-replacement-23 # Forge-Change: was -please, each word needs its own translation
     chatsan-word-24: chatsan-replacement-24
     chatsan-word-25: chatsan-replacement-25
     chatsan-word-26: chatsan-replacement-26
@@ -1357,8 +1357,8 @@
     chatsan-word-36: chatsan-replacement-36
     chatsan-word-37: chatsan-replacement-37
     chatsan-word-38: chatsan-replacement-38
-    chatsan-word-39: chatsan-replacement-etcetera
-    chatsan-word-40: chatsan-replacement-etcetera
+    chatsan-word-39: chatsan-replacement-39 # Forge-Change: was -etcetera
+    chatsan-word-40: chatsan-replacement-40 # Forge-Change: was -etcetera
     chatsan-word-41: chatsan-replacement-41
     chatsan-word-42: chatsan-replacement-42
     chatsan-word-43: chatsan-replacement-43

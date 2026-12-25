@@ -12,3 +12,5 @@ forge-expedition-route-off-course = после прыжка корабль уш�
 
 forge-planet-zone = { $world }: зона орбиты
 forge-planet-zone-target = Экспедиция: { $world } — зона орбиты
+forge-planet-zone-away = Экспедиция: { $world } — { $km } км
+forge-planet-autopilot = Автопилот: { $km } км

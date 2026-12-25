@@ -181,6 +181,8 @@
   - type: Rotatable
     rotateWhileAnchored: false
   # 26 tiles of berth after a 3-tile gap; 4 sections of 4 reach 13 tiles across.
+  # Forge-Change: dragged into place while unbolted, like a 2x2 frame
+  - type: Pullable
   - type: WFDrydockCrane
     maxArm: 29
     berthGap: 3
@@ -242,6 +244,8 @@
     parts:
       components:
       - MachinePart
+      - MachineBoard
+      - ComputerBoard
       tags:
       - WFSalvagedHardware
   # Medium-voltage draw, for a ship's MV network.

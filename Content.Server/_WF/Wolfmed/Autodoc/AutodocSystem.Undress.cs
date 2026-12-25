@@ -3,6 +3,7 @@ using Content.Shared.Body.Part;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Robust.Shared.Containers;
 using Robust.Shared.Audio;
 using System.Linq;
 
@@ -120,7 +121,12 @@ public sealed partial class AutodocSystem
 
         // Pre-merge review: deleting a coat deleted its pockets' contents with it.
         var coordinates = Transform(ent).Coordinates;
-        foreach (var container in _containers.GetAllContainers(garment.Value).ToArray())
+        // Forge-Change: most garments hold nothing and have no container manager at all
+        var containers = TryComp<ContainerManagerComponent>(garment.Value, out var manager)
+            ? _containers.GetAllContainers(garment.Value, manager).ToArray()
+            : [];
+
+        foreach (var container in containers)
             _containers.EmptyContainer(container, true, coordinates);
 
         QueueDel(garment);

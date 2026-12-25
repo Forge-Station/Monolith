@@ -823,7 +823,7 @@ public sealed partial class WolfmedDiagnosticPanel
                 mech));
         }
 
-        // W5: dead tissue outranks everything else on the part; nothing but amputation clears it.
+        // W5: dead tissue outranks everything else on the part; only amputation or surgery clears it.
         if (diagnostic.Necrotic)
         {
             chips.Add(CreateChip(part, "necrosis", WolfmedWoundStyle.Necrosis, null,
@@ -1061,10 +1061,10 @@ public sealed partial class WolfmedDiagnosticPanel
     private static string Advice(string key, bool mechanical)
     {
         if (mechanical &&
-            Loc.TryGetString(key + WolfmedTreatmentAdvice.MechanicalSuffix, out var chassis))
+            IoCManager.Resolve<ILocalizationManager>().TryGetString(key + WolfmedTreatmentAdvice.MechanicalSuffix, out var chassis))
             return chassis;
 
-        return Loc.TryGetString(key, out var advice) ? advice : string.Empty;
+        return IoCManager.Resolve<ILocalizationManager>().TryGetString(key, out var advice) ? advice : string.Empty;
     }
 
     private static string Tooltip(string headline, string advice) =>

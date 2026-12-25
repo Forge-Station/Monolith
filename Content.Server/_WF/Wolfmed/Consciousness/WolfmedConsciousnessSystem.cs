@@ -35,7 +35,7 @@ namespace Content.Server._WF.Wolfmed.Consciousness;
 /// destroyed brain, a gib, an admin).
 /// </para>
 /// </remarks>
-public sealed class WolfmedConsciousnessSystem : SharedWolfmedConsciousnessSystem
+public sealed partial class WolfmedConsciousnessSystem : SharedWolfmedConsciousnessSystem
 {
     [Dependency] private IConfigurationManager _configuration = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -353,6 +353,7 @@ public sealed class WolfmedConsciousnessSystem : SharedWolfmedConsciousnessSyste
         WolfmedLifeSystem.InjuryPressure => mechanical ? WolfmedCause.Core : WolfmedCause.Brain, // M3
         WolfmedOverheatSystem.CoreHeatPressure => WolfmedCause.CoreHeat, // M4
         Wounds.WolfmedInfectionSystem.ShockPressure => WolfmedCause.SepticShock, // Playtest 5
+        _WF.Synthetics.WFChassisColdSystem.FreezePressure => WolfmedCause.Cold,
         _ => WolfmedCause.Other,
     };
 

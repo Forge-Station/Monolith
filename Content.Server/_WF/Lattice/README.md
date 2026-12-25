@@ -3,8 +3,11 @@
 The sector's boundary. Reality anchors round Caelestinus Central hold off Kyphrus's Unmooring; the further from their
 hold, the worse it gets. The field is banded Unison, Detune, Dissonance, Feedback and the Coda, whose name comes out garbled.
 Crossing into another band shows a popup and a notification chip, and radars draw the band edges in place of the
-drone rings, which they line up with: the band edges are the map's drone rings (18, 24, 31 and 40 km on the default
-worldgen), or the profile's edges if the rings don't line up. The full design and build order are in `Docs/_WF/Lattice/DESIGN.md`.
+drone rings: the band edges are the profile's (20, 34, 50 and 66 km), and the default worldgen's biomes change at the same
+distances (`droneRingEdges: false`, so a map's drone rings never move them). Only the six primary anchors set the bands,
+so the edges are near-circles that pull in only on the side of a lost primary. Secondary anchors (relays, a station's own)
+carry their strength negated and hold only a local well of anchored space (`WFLatticeMath.LocalHold`, about 2 km for a
+relay), so they never bend the far bands. The full design and build order are in `Docs/_WF/Lattice/DESIGN.md`.
 
 **How it works.** `WFLatticeSystem` puts `WFLatticeFieldComponent` on every map with world generation and spawns the
 profile's six primary anchors on a 3 km hexagon if the map has none. Each is a station loaded from the profile's
@@ -20,7 +23,7 @@ stops holding, the delta alarm sounds, and a global announcement and chip say re
 (`WFLatticeAnchorComponent`) adds a hold that halves at the profile's `reach`; the bands' thresholds are the summed hold
 at each band edge for the intact hexagon, so a lost anchor pulls the edges in, most on its side. Every second each
 player's carrier gets a band and builds Drift (`WFDriftComponent`): the grid they are on, themselves in open space, or
-on a planet, their ground or grid at the world's place in the sector. Ghosts are skipped, and Drift only changes while
+on a planet, their ground or grid at the world's place in the sector. Each band has a ceiling (`maxDrift`: 20, 40, 65, then 100 only in the Coda) that Drift climbs to over about ten minutes and eases back down to from above. Ghosts are skipped, and Drift only changes while
 someone is aboard. The field component carries the anchors and thresholds to clients. `WFLatticeMath` holds the field,
 band, depth and garble sums.
 
@@ -30,13 +33,22 @@ vicinity, falling off over its `range`, more when carried, and a lump on touch o
 It fades at 0.4 a second once nothing feeds it. The Unmooring's hallucinations play off the greater of the two, and off
 a map with no Lattice they play off the head alone with the `WFDefault` profile. The Choir and the Remade hold none.
 
+**What a person feels.** The Lattice works out what each person aboard feels (`WFDriftComponent.Felt`, `FeltLevel`,
+`WFLatticeSystem.Felt.cs`), which drives their hallucinations, gauge, screen warp and mutations: their ship's Drift, less
+their anchor charm, less half while grounded by lodestar (`WFLodestar`: haloperidol, silver and iron; `WFGround`), less a
+fifth asleep or half asleep on a sheltered ship, less a tenth for each sane crewmate within 8 m (at most 30%), and 15%
+worse with nobody near. Sleep also clears Drift from the head three times faster. A ship in the Coda soaks Drift into
+its hull (`residueRate` a minute up to `residueMax`), and its Drift never falls below that until a drydock's Clean Drift
+(`cleanDriftPrice` a point, credit consoles only) scrubs it.
+
 **Gauge.** `WFDriftMindSystem` shows the `WFDrift` alert, a dial among the status icons with a step per Drift level, filled to the greater of the two and red when a Monolith's
 Drift is the greater;
 it shows only while out of anchored space or holding Drift, and in a garbling band it shows an unreadable dial.
 
 **Walls and spires.** A raised anchor shield is a wall like a rooted Monolith's Ward (`WFLatticeSystem.Barrier`, using
 `WFWardSystem.HoldOut`): no ship but the station's docked ones, and nobody loose in space, gets inside it, so it has to be
-brought down first. Inside, the old alien spires are `WFLatticeSpireTurret`s that fire flechette volleys at anyone aboard.
+brought down first. Inside, the old alien spires are `WFLatticeSpireTurret`s that snap round and fire flechette volleys at anyone aboard almost at once.
+The station's hardpoints and lances lose their `Anchorable` and can't be unwrenched.
 A core knocked loose (its deck blown out) is a breach like one destroyed or deleted. The shield generators can't be
 unbolted or taken apart, only destroyed.
 
@@ -52,12 +64,36 @@ starting at the shield edge (`beamOffset`). A lost anchor breaks the two beams t
 can't jump (`ConsoleFTLAttemptEvent`, and the helm's drive status reads `Unmoored` off the ship's networked
 `WFDriftComponent.NoFtl`), and the helm refuses a jump whose destination is in one. Ships have to fly in and out.
 
-**The Coda's hazards.** For crewed ships in `hazardBand` (`WFCodaHazardSystem`): after `hunterGrace` (3 min) a roll
-each minute, climbing over `hunterRamp` to `hunterMaxChance`, puts a pack of 2-4 `hunterMobs` aboard on open floor at
+**The Coda's hazards.** For crewed ships in `hazardBand` (`WFCodaHazardSystem`): after `hunterGrace` (90 s) a roll
+each minute, climbing over `hunterRamp` (8 min) to `hunterMaxChance`, puts a pack of 2-4 `hunterMobs` aboard on open floor at
 least 6 m from the crew (5 min cooldown, at most 8 alive per ship); every 20 s 2-6 bolted-down structures take
-`rotDamage` structural damage unless a stabiliser runs; every 40 s a `failureChance` roll cuts out half the thrusters,
-half the gyroscopes or every APC breaker for 8-20 s. On the client the radar goes blind in two wandering wedges
-(`ShuttleNavControl.Lattice.cs`). Relays and stabilisers don't stop hunters or failures.
+`rotDamage` structural damage unless a stabiliser runs; and a `failureChance` roll every `failureInterval` (30 s at the
+edge, down to about 10 s deep in and after five minutes) makes something give out for 8-20 s: power flickering on and
+off ship-wide (`WFCodaFlutterComponent` on each APC), doors slamming, opening or bolting, half the thrusters, half the
+gyroscopes, or every APC breaker. Flickers and doors are the commonest. On the client every scope, helm and mass scanner alike, goes blind in two
+wandering wedges and fills with static (`ShuttleNavControl.Lattice.cs`): crawling specks and a rolling interference band,
+denser deeper in, and bursts of snow that white the scope out for a moment, more often far out. Reduced motion slows the
+static and drops the bursts. Relays and stabilisers don't stop hunters or failures.
+
+**Twisted flesh.** In `mutationBand` at `mutationMinDrift` (80) or more and unsheltered, a person's arm can twist
+into a Remade blade (`WFCodaMutationSystem`, `mutationChance` a minute, doubling at full Drift): `WFCodaArmBlade` in
+one hand, unremovable. It withers away after `mutationWither` (10 min) out of the Coda.
+
+**The leviathan** (`WFCodaHazardSystem.Leviathan.cs`, client `WFLeviathanSystem`). About once in 40 minutes (`leviathanChance`,
+more often deeper; 20 min `leviathanCooldown` per ship) something vast finds a crewed ship in the Coda. It circles as
+garbled contacts at the edge of the radar for 25 s, slides past beneath the hull (a dark shape drawn under the world,
+violet-rimmed, two pale eyes) while the power flickers and screens shake, and half the time brushes the hull: a shove,
+6 s of dead engines and up to `leviathanTear` (3) outer tiles torn away, dead-end spurs first, never under anyone or a helm
+and never splitting the ship. Then it sinks away and leaves 8 Drift in every head aboard. It can't be fought.
+
+**Flesh** (`WFCodaFleshSystem`). On an unsheltered crewed ship in the Coda, a flesh knot (`WFCodaFleshNode`) takes root
+now and then on open floor away from the crew (`fleshChance`, at most `fleshMaxNodes` per ship). Every 6 s it grows a
+tile or two of Remade corruption (`WFCorruptionSystem.GrowLoose`: the Monolith's floor and wall growth, but spreading
+only from its knot) within 6 tiles, up to 40. The knot feeds Drift to anyone near. Kill it and its flesh dies over a
+minute; out of the Coda it withers within 5-10 minutes; Clean Drift at a drydock strips it at once.
+
+**Drones.** Only the low tiers spawn: T0 in the inner Wilds, T1 from Detune out, rarest in the Coda. The T2 spawners are
+gone from every biome.
 
 **The dead rise.** In the Coda (`riseBand`) a body that lies dead for `riseDelay` seconds (60) starts to turn Remade
 (`WFDeepRisingSystem`, through `WFRemadeConversionSystem`), unless its ship or the body itself is sheltered. If it was
@@ -80,7 +116,25 @@ the radar's cursor and scanner readouts by the viewer, and the Scion hint whispe
 their Drift, from the profile's `effects` list: whispers (popups), voices and false hails on the common channel, radar
 contacts that aren't there, footsteps and knocks, glimpses, and from 70 Drift a Remade standing in the dark that goes
 when approached. Each goes to that one player only: chat and sound by a single-player filter, figures and contacts as a
-`WFLatticeHallucinationEvent` that `WFLatticeHallucinationSystem` shows client-side. Rarely, from 40 Drift, a pulse hits:
+`WFLatticeHallucinationEvent` that `WFLatticeHallucinationSystem` shows client-side. The rolls close from every
+`effectInterval` (20 s) towards `effectIntervalAtMax` (4 s) as Drift climbs, and from 80 Drift two come at once,
+three from 95. Higher up: blood round them (40), a crewmate saying something they never said (50), a crewmate seen as a
+Remade for a few seconds (60), a ring of Remade that vanish when approached (80), and themselves seen as a Remade (90).
+Past 90 the screen warp climbs steeply. Some lie about the game itself (`WFDriftEffectsSystem.Lies.cs`): their own
+ship twice on radar (45), echoes, where sounds round them play again from the other side (50), a door or person that isn't
+there for a few seconds (55), a false oxygen, pressure or heat warning (`WFFalse*` alerts, 60), and a silence where every
+sound stops and then everything missed plays at once (85; `WFDriftSoundSystem` on the client). Some tell the truth: a
+third of radar blips are a real lost ship or Monolith within 4 km, and a knowing (50) names a place out there that is real
+60% of the time. Blood, glimpses, phantoms and swarms are shared with anyone else aboard also past 70.
+
+**Band signatures** (`WFBandSignatureSystem`, client `WFDriftSoundSystem`): in Detune sound goes dull, in Dissonance a
+door a player opens waits a beat first, and in Feedback a player's words sometimes come back to them on the radio, a
+little wrong.
+
+**Loggers, tissue and couriers.** The drift logger (autolathe) counts readings while carried, 1, 3, 8 and 20 a minute from
+Detune to the Coda, up to 1,500, and sells for 4 cr a reading. A twisted arm can be cut away in surgery
+(`WFSurgeryCutTwistedArm`), leaving Remade tissue (2,500 cr). A ship moving a Monolith faster than 1 m/s puts Drift in
+every head aboard and can't hide its name on radar (`WFDriftLoggerSystem`). Rarely, from 40 Drift, a pulse hits:
 vision closes to a throbbing tunnel ringed with red glyphs for about three seconds over a sub-bass heartbeat
 (`WFDriftPulseOverlay`, `drift_pulse.ogg`); it holds still with reduced motion. Admins can show any of them with
 `wfhallucinate <kind> [username]`. From 30 Drift the screen warps
@@ -88,8 +142,11 @@ vision closes to a throbbing tunnel ringed with red glyphs for about three secon
 can lose a small animal (under 30 kg) about once in 25 minutes: it dies and turns, through the Remade conversion. A
 `WFLatticeShelterComponent` on the ship (or a person) keeps a share of the Drift off and stops the taking.
 
-**Rewards and shelter.** Asteroid rocks broken out in the bands drop more ore (each band's `yield`, up to 1.6 in the
-Deep, through `WFLatticeSystem.YieldAt` in `WFAsteroidSystem`) and from the Dissonance band on, exotic matter
+**Rocks.** Each band out has fewer rocks than the last (`WFDensityDetune` to `WFDensityCoda` in `worldgen.yml`), and
+the inner zone's are thinned too, so the rich rocks are a long trip out.
+
+**Rewards and shelter.** Asteroid rocks broken out in the bands drop more ore (each band's `yield`, up to 1.8 in the
+Coda, through `WFLatticeSystem.YieldAt` in `WFAsteroidSystem`) and, in the Coda only, exotic matter
 (`WFMaterialExoticMatter`, 3,000 a shard, `exotic` shards per vein). The autolathe makes two things from it: the Drift
 stabiliser flatpack (5 shards; 15 kW while running), which shelters the ship it is anchored on from 80% of Drift gain
 and stops the taking, and the anchor charm (1 shard), worn round the neck, which keeps half the Drift off its wearer.
@@ -103,7 +160,10 @@ station can't be moved. Its eight hardpoints carry `WFLatticeWardenLance`s, whic
 (`strikeLimit`) from one ship put out a global "under fire" alert, and nothing more while the shield holds. Once the
 station's shield is down it alerts again, calls its drones, and turns every lance on the nearest ship that has fired on
 it in the last 90 s and still has a living player or NPC aboard, within 3 km; it stops when the shield comes back or the
-ship is dead. Other anchor stations never count as attackers. The station also hums: `WFLatticeHumSystem` plays the
+ship is dead. Shield hits are slow to anger, but damage to anything on the station itself (`WFLatticeStationPartComponent`,
+marked every 30 s) or to the core is answered at once (`Provoke`): the alert goes out, the drones come, and the lances
+fire on the attacker for 90 s whether the shield holds or not. The attacker is the ship it was hit from, or the person
+if they are on foot. Other anchor stations never count as attackers. The station also hums: `WFLatticeHumSystem` plays the
 Goonstation flock reactor loop to a player within 450 m of an anchor, louder the closer they are.
 
 **Relay anchors.** The autolathe makes a relay anchor flatpack (20 shards of exotic matter). Bolted down with 30 kW,
@@ -135,7 +195,7 @@ least 4, four is 1).
 
 **Coda-only encounters.** An encounter with `latticeBand` above zero is placed at its distances from the sector's centre
 and only where the band is at least that; with no Lattice it falls back to distances from a player. The Monolith hulk,
-the guarded hulk and the adrift freighter use band 4 at 82-94 km.
+the guarded hulk and the adrift freighter use band 4 at 68-76 km.
 
 **Lore and guide.** The lore book keeps The Unmooring, The Lattice and The Choir in its Forbidden chapter
 (`Resources/ServerInfo/_WF/LoreBook`); The Sector Today, The Collapse and The Monolith link to them. The guidebook page
@@ -157,17 +217,25 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 ### Server
 
 - [`Content.Server/_WF/Lattice/ShuttleConsoleSystem.Lattice.cs`](ShuttleConsoleSystem.Lattice.cs)
+- [`Content.Server/_WF/Lattice/WFBandSignatureSystem.cs`](WFBandSignatureSystem.cs)
 - [`Content.Server/_WF/Lattice/WFChoirRoleComponent.cs`](WFChoirRoleComponent.cs)
 - [`Content.Server/_WF/Lattice/WFChoirSystem.cs`](WFChoirSystem.cs)
+- [`Content.Server/_WF/Lattice/WFCodaFleshSystem.cs`](WFCodaFleshSystem.cs)
+- [`Content.Server/_WF/Lattice/WFCodaFlutterComponent.cs`](WFCodaFlutterComponent.cs)
 - [`Content.Server/_WF/Lattice/WFCodaHazardSystem.cs`](WFCodaHazardSystem.cs)
+- [`Content.Server/_WF/Lattice/WFCodaHazardSystem.Leviathan.cs`](WFCodaHazardSystem.Leviathan.cs)
+- [`Content.Server/_WF/Lattice/WFCodaMutationSystem.cs`](WFCodaMutationSystem.cs)
 - [`Content.Server/_WF/Lattice/WFDeepRisingSystem.cs`](WFDeepRisingSystem.cs)
 - [`Content.Server/_WF/Lattice/WFDriftEffectsSystem.cs`](WFDriftEffectsSystem.cs)
+- [`Content.Server/_WF/Lattice/WFDriftEffectsSystem.Lies.cs`](WFDriftEffectsSystem.Lies.cs)
+- [`Content.Server/_WF/Lattice/WFDriftLoggerSystem.cs`](WFDriftLoggerSystem.cs)
 - [`Content.Server/_WF/Lattice/WFDriftMindSystem.cs`](WFDriftMindSystem.cs)
 - [`Content.Server/_WF/Lattice/WFHallucinateCommand.cs`](WFHallucinateCommand.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeShelterSystem.cs`](WFLatticeShelterSystem.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.Barrier.cs`](WFLatticeSystem.Barrier.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.cs`](WFLatticeSystem.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.Defence.cs`](WFLatticeSystem.Defence.cs)
+- [`Content.Server/_WF/Lattice/WFLatticeSystem.Felt.cs`](WFLatticeSystem.Felt.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.Ftl.cs`](WFLatticeSystem.Ftl.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.LostShips.cs`](WFLatticeSystem.LostShips.cs)
 - [`Content.Server/_WF/Lattice/WFLatticeSystem.RelayFuel.cs`](WFLatticeSystem.RelayFuel.cs)
@@ -177,8 +245,11 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 ### Shared
 
 - [`Content.Shared/_WF/Lattice/WFChoir.cs`](../../../Content.Shared/_WF/Lattice/WFChoir.cs)
+- [`Content.Shared/_WF/Lattice/WFCodaMutation.cs`](../../../Content.Shared/_WF/Lattice/WFCodaMutation.cs)
 - [`Content.Shared/_WF/Lattice/WFDriftComponent.cs`](../../../Content.Shared/_WF/Lattice/WFDriftComponent.cs)
+- [`Content.Shared/_WF/Lattice/WFDriftLoggerComponent.cs`](../../../Content.Shared/_WF/Lattice/WFDriftLoggerComponent.cs)
 - [`Content.Shared/_WF/Lattice/WFDriftSourceComponent.cs`](../../../Content.Shared/_WF/Lattice/WFDriftSourceComponent.cs)
+- [`Content.Shared/_WF/Lattice/WFGround.cs`](../../../Content.Shared/_WF/Lattice/WFGround.cs)
 - [`Content.Shared/_WF/Lattice/WFLatticeAnchorComponent.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeAnchorComponent.cs)
 - [`Content.Shared/_WF/Lattice/WFLatticeFieldComponent.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeFieldComponent.cs)
 - [`Content.Shared/_WF/Lattice/WFLatticeHallucination.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeHallucination.cs)
@@ -186,6 +257,7 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 - [`Content.Shared/_WF/Lattice/WFLatticeProfilePrototype.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeProfilePrototype.cs)
 - [`Content.Shared/_WF/Lattice/WFLatticeShelterComponent.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeShelterComponent.cs)
 - [`Content.Shared/_WF/Lattice/WFLatticeShelterSources.cs`](../../../Content.Shared/_WF/Lattice/WFLatticeShelterSources.cs)
+- [`Content.Shared/_WF/Lattice/WFLeviathan.cs`](../../../Content.Shared/_WF/Lattice/WFLeviathan.cs)
 - [`Content.Shared/_WF/Lattice/WFSongExcision.cs`](../../../Content.Shared/_WF/Lattice/WFSongExcision.cs)
 
 ### Client
@@ -194,18 +266,21 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 - [`Content.Client/_WF/Lattice/WFChoirIconSystem.cs`](../../../Content.Client/_WF/Lattice/WFChoirIconSystem.cs)
 - [`Content.Client/_WF/Lattice/WFDriftOverlay.cs`](../../../Content.Client/_WF/Lattice/WFDriftOverlay.cs)
 - [`Content.Client/_WF/Lattice/WFDriftPulseOverlay.cs`](../../../Content.Client/_WF/Lattice/WFDriftPulseOverlay.cs)
+- [`Content.Client/_WF/Lattice/WFDriftSoundSystem.cs`](../../../Content.Client/_WF/Lattice/WFDriftSoundSystem.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeBeamOverlay.cs`](../../../Content.Client/_WF/Lattice/WFLatticeBeamOverlay.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeHallucinationSystem.cs`](../../../Content.Client/_WF/Lattice/WFLatticeHallucinationSystem.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeHumSystem.cs`](../../../Content.Client/_WF/Lattice/WFLatticeHumSystem.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeRings.cs`](../../../Content.Client/_WF/Lattice/WFLatticeRings.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeSkyOverlay.cs`](../../../Content.Client/_WF/Lattice/WFLatticeSkyOverlay.cs)
 - [`Content.Client/_WF/Lattice/WFLatticeViewSystem.cs`](../../../Content.Client/_WF/Lattice/WFLatticeViewSystem.cs)
+- [`Content.Client/_WF/Lattice/WFLeviathanSystem.cs`](../../../Content.Client/_WF/Lattice/WFLeviathanSystem.cs)
 
 ### Integration tests
 
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFChoirTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFChoirTest.cs)
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFCodaHazardTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFCodaHazardTest.cs)
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFDeepRisingTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFDeepRisingTest.cs)
+- [`Content.IntegrationTests/Tests/_WF/Lattice/WFDriftDepthTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFDriftDepthTest.cs)
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFDriftEffectsTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFDriftEffectsTest.cs)
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFDriftMindTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFDriftMindTest.cs)
 - [`Content.IntegrationTests/Tests/_WF/Lattice/WFLatticeFtlTest.cs`](../../../Content.IntegrationTests/Tests/_WF/Lattice/WFLatticeFtlTest.cs)
@@ -223,11 +298,14 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 - [`Resources/Prototypes/_WF/Lattice/alerts.yml`](../../../Resources/Prototypes/_WF/Lattice/alerts.yml)
 - [`Resources/Prototypes/_WF/Lattice/anchors.yml`](../../../Resources/Prototypes/_WF/Lattice/anchors.yml)
 - [`Resources/Prototypes/_WF/Lattice/choir.yml`](../../../Resources/Prototypes/_WF/Lattice/choir.yml)
+- [`Resources/Prototypes/_WF/Lattice/drift.yml`](../../../Resources/Prototypes/_WF/Lattice/drift.yml)
 - [`Resources/Prototypes/_WF/Lattice/exotic.yml`](../../../Resources/Prototypes/_WF/Lattice/exotic.yml)
 - [`Resources/Prototypes/_WF/Lattice/guidebook.yml`](../../../Resources/Prototypes/_WF/Lattice/guidebook.yml)
 - [`Resources/Prototypes/_WF/Lattice/lattice.yml`](../../../Resources/Prototypes/_WF/Lattice/lattice.yml)
+- [`Resources/Prototypes/_WF/Lattice/reagents.yml`](../../../Resources/Prototypes/_WF/Lattice/reagents.yml)
 - [`Resources/Prototypes/_WF/Lattice/shaders.yml`](../../../Resources/Prototypes/_WF/Lattice/shaders.yml)
 - [`Resources/Prototypes/_WF/Lattice/weapons.yml`](../../../Resources/Prototypes/_WF/Lattice/weapons.yml)
+- [`Resources/Prototypes/_WF/Lattice/worldgen.yml`](../../../Resources/Prototypes/_WF/Lattice/worldgen.yml)
 
 ### Localization
 
@@ -267,7 +345,7 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 - [`Content.Client/Shuttles/UI/NavScreen.xaml.cs`](../../../Content.Client/Shuttles/UI/NavScreen.xaml.cs): the ship's own position garbles too.
 - [`Content.Client/Shuttles/UI/ShuttleNavControl.xaml.cs`](../../../Content.Client/Shuttles/UI/ShuttleNavControl.xaml.cs)
   - radar contacts only this player sees.
-  - in the Coda the radar goes blind in wandering wedges.
+  - the Coda shows only as static on every scanner.
   - contact names garble out past the Lattice's hold.
 - [`Content.Server/Shuttles/Systems/ShuttleConsoleSystem.FTL.cs`](../../Shuttles/Systems/ShuttleConsoleSystem.FTL.cs)
   - drives don't work past the Lattice's hold
@@ -275,9 +353,16 @@ open a breach. A carrier's band and Drift are on its `WFDriftComponent` in VV.
 - [`Resources/Maps/_Mono/POI/pdvhelios.yml`](../../../Resources/Maps/_Mono/POI/pdvhelios.yml): Mapped a station anchor beside an APC so Helios stays anchored space past the Lattice's hold.
 - [`Resources/Maps/_Mono/POI/underground.yml`](../../../Resources/Maps/_Mono/POI/underground.yml): Mapped a station anchor beside an APC so the Syndicate FOB stays anchored space past the Lattice's hold.
 - [`Resources/Prototypes/_Mono/Entities/World/Biome/basic.yml`](../../../Resources/Prototypes/_Mono/Entities/World/Biome/basic.yml)
-  - wider Lattice bands, Detune 18-24 km
-  - wider Lattice bands, Dissonance 24-31 km
-  - wider Lattice bands, Feedback 31-40 km
+  - fewer rocks near home, so the good ones are a trip out
+  - no high-tier drones anywhere
+  - anchored space reaches 20 km
+  - wider Lattice bands, Detune 20-34 km
+  - each band thins its own rocks
+  - wider Lattice bands, Dissonance 34-50 km
+  - only the low-tier drones out past the hold
+  - wider Lattice bands, Feedback 50-66 km
+  - the Coda has the fewest rocks of all
+  - only the low-tier drones out past the hold, rarest in the Coda
 - [`Resources/Prototypes/_NF/Guidebook/nf14.yml`](../../../Resources/Prototypes/_NF/Guidebook/nf14.yml): the bands, Drift, exotic matter and the anchors
 - [`Resources/Prototypes/Entities/Structures/Machines/lathe.yml`](../../../Resources/Prototypes/Entities/Structures/Machines/lathe.yml): Drift stabiliser, anchor charm and relay anchor recipes
 

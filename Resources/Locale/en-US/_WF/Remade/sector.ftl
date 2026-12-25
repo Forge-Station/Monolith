@@ -49,3 +49,9 @@ cmd-wf_remade-state-none = untracked
 cmd-wf_remade-state-wild = wild
 cmd-wf_remade-state-disturbed = disturbed
 cmd-wf_remade-state-quiet = quiet
+
+
+wf-remade-choir-zone-warn-1 = {$intruder}, you are {$distance} metres off a quiet hull. Turn away. It is not for you.
+wf-remade-choir-zone-warn-2 = {$intruder}, this is the Choir's. Open the range or you will be sung out.
+wf-remade-choir-zone-warn-3 = Last warning, {$intruder}. Leave it be.
+wf-remade-choir-zone-attack = {$intruder}, you came for it anyway. Join the song.

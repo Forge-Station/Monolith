@@ -35,10 +35,10 @@ public sealed partial class WoundBleedingSystem
     /// <summary>
     /// A reagent's bleed change on a wound host (the <c>ModifyBleedAmount</c> effect), where the bloodstream's own
     /// figure is only the wounds' projection. Negative is a coagulant: it takes that much off the body's bleed rate,
-    /// scaled by <see cref="WolfmedCVars.BleedRate"/> like every wound's rate, worst bleed first, and never touches a
-    /// dressing, clamp or tourniquet. An arterial bleed only clots down to its
-    /// <see cref="WolfmedArterialBleedBehavior.CoagulantFloor"/>, so it slows and keeps pumping. Positive opens or
-    /// deepens a systemic bleed, as Onyx's <c>ModifyBleed</c> did.
+    /// worst bleed first, and never touches a dressing, clamp or tourniquet. It is not scaled by
+    /// <see cref="WolfmedCVars.BleedRate"/>: that knob slows bleeds, not the drugs that stop them.
+    /// An arterial bleed only clots down to its <see cref="WolfmedArterialBleedBehavior.CoagulantFloor"/>, so it slows
+    /// and keeps pumping. Positive opens or deepens a systemic bleed, as Onyx's <c>ModifyBleed</c> did.
     /// </summary>
     public bool ApplyReagentBleeding(EntityUid body, float amount)
     {
@@ -48,7 +48,7 @@ public sealed partial class WoundBleedingSystem
         if (amount > 0f)
             return _wfBleedGate.Bypass(() => ModifyBodyBleeding(body, amount)); // a reagent bleed is no hit; the gate doesn't apply
 
-        var remaining = -amount * _configuration.GetCVar(WolfmedCVars.BleedRate);
+        var remaining = -amount;
         var modified = false;
         var wounds = GetAttachedBleedingWounds(body)
             .Where(wound => wound.Comp2.CurrentRate > 0f)
@@ -74,8 +74,12 @@ public sealed partial class WoundBleedingSystem
             bleeding.BleedingSeverity = FixedPoint2.Max(FixedPoint2.Zero, bleeding.BleedingSeverity - wanted);
             modified = true;
 
+            if (WFRemoveStoppedSystemicBleed((uid, core), bleeding))
+            {
+                remaining -= before;
+            }
             // Stopped with nothing on it, the bleed goes, as clotting leaves it; a dressed one keeps its dressing.
-            if (bleeding.BleedingSeverity == FixedPoint2.Zero && bleeding.Treatment == BleedingTreatment.None)
+            else if (bleeding.BleedingSeverity == FixedPoint2.Zero && bleeding.Treatment == BleedingTreatment.None)
             {
                 RemComp<WoundBleedingComponent>(uid);
                 RefreshBodyForPart(core.HoldingPart);
@@ -93,6 +97,19 @@ public sealed partial class WoundBleedingSystem
 
         return modified;
     }
+
+    /// <summary>
+    /// A systemic bleed is nothing but its bleeding: it has no damage to heal and no rate for the surgery to find,
+    /// so once the blood stops the wound goes with it.
+    /// </summary>
+    private bool WFRemoveStoppedSystemicBleed(Entity<WoundComponent> wound, WoundBleedingComponent bleeding) =>
+        wound.Comp.Prototype == SystemicBleedingWound && bleeding.BleedingSeverity == FixedPoint2.Zero &&
+        _wounds.RemoveWound((wound.Owner, wound.Comp));
+
+    /// <summary>The same for a systemic bleed that automatic clotting has stopped.</summary>
+    private bool WFRemoveClottedSystemicBleed(EntityUid uid, WoundBleedingComponent bleeding, WoundComponent wound) =>
+        wound.Prototype == SystemicBleedingWound && bleeding.NaturalClotting > 0f &&
+        bleeding.NaturalClotting >= bleeding.BaseRate && _wounds.RemoveWound((uid, wound));
 
     /// <summary>Whether a topical's bloodloss modifier is allowed to eat this wound's bleeding severity.</summary>
     private bool AllowsTopicalBleedReduction(Entity<WoundComponent> wound) =>

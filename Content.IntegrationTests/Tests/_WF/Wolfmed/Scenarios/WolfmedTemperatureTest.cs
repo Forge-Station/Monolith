@@ -14,19 +14,19 @@ using Content.Shared._WF.Wolfmed.Consciousness;
 using Content.Shared._WF.Wolfmed.Life;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
+using Content.Shared.Inventory;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 
 /// <summary>
-/// M5 (plan §3.10): cold and heat. The measurement comes first: where an unprotected human's surface settles in cold
-/// air and in space, and how fast it cools after a fire. Then the hypothermia and heat stroke courses on the core
-/// temperature, the fire grace, and a real-time smoke test in space.
+/// M5 (plan §3.10): cold and heat. The hypothermia and heat stroke courses on the core temperature, the fire grace,
+/// and a real-time smoke test in space.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedBodyTemperatureSystem))]
-public sealed class WolfmedTemperatureTest : GameTest
+public sealed class WolfmedTemperatureTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
 
@@ -118,104 +118,6 @@ public sealed class WolfmedTemperatureTest : GameTest
             $"{what}: {actual} against {derived} derived.");
 
     /// <summary>
-    /// The opening task (plan §12 M5): a naked human's surface and core temperature over five minutes in the default
-    /// test map, in space, and in station air at 293, 273, 253, 233, 213 and 173 K; and a 10-stack fire in station air,
-    /// how hot the surface gets and how long it takes to cool once the fire is out. Records only.
-    /// </summary>
-    [Test]
-    public async Task ColdRoomMeasurementTest()
-    {
-        await Pin();
-        var s = new WolfmedScenario(SEntMan);
-        var atmos = SEntMan.System<AtmosphereSystem>();
-        var rooms = new List<(string Name, EntityUid Body)>();
-        EntityUid burning = default;
-
-        var names = new[] { "default map", "space", "293 K", "273 K", "253 K", "233 K", "213 K", "173 K" };
-        var airs = new float?[] { null, null, 293.15f, 273.15f, 253.15f, 233.15f, 213.15f, 173.15f };
-        for (var i = 0; i < names.Length; i++)
-        {
-            var map = await Pair.CreateTestMap();
-            var index = i;
-            await Server.WaitPost(() =>
-            {
-                if (index == 1)
-                    atmos.SetMapAtmosphere(map.MapUid, true, GasMixture.SpaceGas);
-                else if (airs[index] is { } kelvin)
-                    atmos.SetMapAtmosphere(map.MapUid, false, AirAt(kelvin));
-                s.KeepGrid(map.Grid);
-                rooms.Add((names[index], SEntMan.SpawnEntity("MobHuman", map.GridCoords)));
-            });
-        }
-
-        // Two fires: one left to burn out, one put out at its hottest (30 s), the case the fire grace has to cover.
-        var fireMap = await Pair.CreateTestMap();
-        var doused = default(EntityUid);
-        await Server.WaitPost(() =>
-        {
-            s.SetAir(fireMap.MapUid, true);
-            s.KeepGrid(fireMap.Grid);
-            burning = SEntMan.SpawnEntity("MobHuman", fireMap.GridCoords);
-            doused = SEntMan.SpawnEntity("MobHuman", new Robust.Shared.Map.MapCoordinates(new System.Numerics.Vector2(40f, 40f), fireMap.MapId));
-        });
-        await RunSeconds(2);
-        await Server.WaitPost(() =>
-        {
-            SEntMan.System<FlammableSystem>().SetFireStacks(burning, 10, ignite: true);
-            SEntMan.System<FlammableSystem>().SetFireStacks(doused, 10, ignite: true);
-        });
-
-        var lines = new Dictionary<string, List<string>>();
-        foreach (var (name, _) in rooms)
-            lines[name] = new List<string>();
-        var fire = new List<string>();
-        var douse = new List<string>();
-        var fireOut = -1;
-        var peak = 0f;
-        int? burnedUnder = null, dousedUnder = null;
-
-        for (var second = 0; second <= 300; second += 5)
-        {
-            var now = second;
-            await Server.WaitPost(() =>
-            {
-                if (now % 10 == 0)
-                {
-                    foreach (var (name, body) in rooms)
-                    {
-                        var core = BodyTemperature.GetCore(body) is { } k ? $"{k:0}" : "-";
-                        var arrest = s.Life.InArrest(body) ? "/arrest" : "";
-                        lines[name].Add($"{now}:{Surface(body):0}/{core}/{s.State(body)}{arrest}");
-                    }
-                }
-
-                var flammable = SEntMan.GetComponent<FlammableComponent>(burning);
-                if (!flammable.OnFire && fireOut < 0)
-                    fireOut = now;
-                if (fireOut >= 0 && burnedUnder == null && Surface(burning) < 318f)
-                    burnedUnder = now - fireOut;
-                peak = MathF.Max(peak, Surface(burning));
-                fire.Add($"{now}:{Surface(burning):0}{(flammable.OnFire ? "*" : "")}/{s.State(burning)}");
-
-                if (now == 30)
-                    SEntMan.System<FlammableSystem>().Extinguish(doused);
-                if (now >= 30 && dousedUnder == null && Surface(doused) < 318f)
-                    dousedUnder = now - 30;
-                if (now <= 120)
-                    douse.Add($"{now}:{Surface(doused):0}/{s.State(doused)}");
-            });
-            await RunSeconds(5);
-        }
-
-        foreach (var (name, _) in rooms)
-            Note($"ColdRoomMeasurement {name} (surface/core/state): {string.Join(" ", lines[name])}");
-        Note($"ColdRoomMeasurement fire (out at {fireOut} s, peak {peak:0} K, under 318 K {burnedUnder} s later; * burning): " +
-             string.Join(" ", fire));
-        Note($"ColdRoomMeasurement fire put out at 30 s (under 318 K {dousedUnder} s later): {string.Join(" ", douse)}");
-        Assert.That(rooms.Count, Is.EqualTo(names.Length));
-    }
-
-    /// <summary>
     /// <c>HypothermiaScenarioTest</c> (plan §3.10), with the lines from the M5 measurement: a human held at the 256 K
     /// surface of a 235 K freezer is Downed at the hypothermia line (290 K), Unconscious and breathing at 275 K, and
     /// the heart stops at 262 K with cause "cold", each at the time the core's cooling derives, ±20%. In the cold arrest
@@ -226,7 +128,7 @@ public sealed class WolfmedTemperatureTest : GameTest
     public async Task HypothermiaScenarioTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid frozen = default, rewarmed = default;
 
@@ -329,7 +231,7 @@ public sealed class WolfmedTemperatureTest : GameTest
     public async Task HeatStrokeScenarioTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid hot = default, cooled = default, graced = default, stroke = default, relit = default, renewed = default;
 
@@ -439,7 +341,7 @@ public sealed class WolfmedTemperatureTest : GameTest
 
     /// <summary>
     /// The lines come from each species' own thresholds, scaled so none sits closer to the normal temperature than
-    /// wolfmed.temperature_line_max_share of the gap allows: a reptilian (cold threshold 285 K, normal 310 K) is not
+    /// wolfmed.temperature_line_max_share of the gap allows: an asakim (cold threshold 285 K, normal 310 K) is not
     /// hypothermic at its own normal temperature, and an avali (normal 261 K, heat threshold 310 K) is not pushed into
     /// heat stroke by a fever. Both stand in station air.
     /// </summary>
@@ -447,39 +349,98 @@ public sealed class WolfmedTemperatureTest : GameTest
     public async Task SpeciesLinesTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
-        EntityUid human = default, reptilian = default, avali = default;
+        EntityUid human = default, asakim = default, avali = default;
 
         await Server.WaitPost(() =>
         {
             s.SetAir(map.MapUid, true);
             human = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
-            reptilian = SEntMan.SpawnEntity("MobReptilian", map.GridCoords);
+            asakim = SEntMan.SpawnEntity("MobAsakim", map.GridCoords);
             avali = SEntMan.SpawnEntity("MobAvali", map.GridCoords);
         });
         await RunSeconds(10);
 
         await Server.WaitAssertion(() =>
         {
-            var lizard = BodyTemperature.GetLines(reptilian)!.Value;
+            var lizard = BodyTemperature.GetLines(asakim)!.Value;
             var bird = BodyTemperature.GetLines(avali)!.Value;
-            Note($"SpeciesLinesTest: reptilian cold lines {lizard.ColdDown:0.0}/{lizard.ColdOut:0.0}/{lizard.ColdArrest:0.0} K " +
+            Note($"SpeciesLinesTest: asakim cold lines {lizard.ColdDown:0.0}/{lizard.ColdOut:0.0}/{lizard.ColdArrest:0.0} K " +
                  $"(normal {lizard.Normal:0.0}); avali heat lines {bird.HeatDown:0.0}/{bird.HeatOut:0.0} K (normal {bird.Normal:0.0}), " +
                  $"fever ceiling {BodyTemperature.FeverCeiling(avali, 313f):0.0} K.");
             Assert.Multiple(() =>
             {
-                Assert.That(lizard.ColdDown, Is.LessThan(lizard.Normal - 5f), "a reptilian is hypothermic at its own normal temperature.");
+                Assert.That(lizard.ColdDown, Is.LessThan(lizard.Normal - 5f), "an asakim is hypothermic at its own normal temperature.");
                 Assert.That(lizard.ColdOut, Is.LessThan(lizard.ColdDown).And.GreaterThan(lizard.ColdArrest));
                 Assert.That(lizard.ColdArrest, Is.GreaterThan(285f));
                 Assert.That(BodyTemperature.FeverCeiling(human, 313f), Is.EqualTo(313f), "the human fever moved.");
                 Assert.That(BodyTemperature.FeverCeiling(avali, 313f), Is.LessThan(bird.HeatDown), "a fever can put an avali down.");
-                foreach (var body in new[] { human, reptilian, avali })
+                foreach (var body in new[] { human, asakim, avali })
                 {
                     Assert.That(s.State(body), Is.EqualTo(WolfmedConsciousness.Up), $"{SEntMan.ToPrettyString(body)} is down in station air.");
                     Assert.That(Holds(s, body, WolfmedCause.Cold) || Holds(s, body, WolfmedCause.Heat), Is.False);
                 }
             });
+        });
+    }
+
+    /// <summary>
+    /// A reptilian barely warms itself, so its surface settles a few kelvin over the air. Naked in 293 K station air
+    /// and in a 283 K unheated hull it is chilled, but takes no cold damage, stays on its feet and keeps its heart
+    /// however long it stays. A scarf is enough to keep it from being chilled in station air.
+    /// </summary>
+    [Test]
+    public async Task ReptilianAmbientAirTest()
+    {
+        await Pin();
+        var s = new WolfmedScenario(SEntMan);
+        var atmos = SEntMan.System<AtmosphereSystem>();
+        var airs = new[] { 293.15f, 283.15f };
+        var bodies = new List<EntityUid>();
+        EntityUid scarfed = default;
+
+        foreach (var kelvin in airs)
+        {
+            var map = await CreateTestMap();
+            await Server.WaitPost(() =>
+            {
+                atmos.SetMapAtmosphere(map.MapUid, false, AirAt(kelvin));
+                s.KeepGrid(map.Grid);
+                bodies.Add(SEntMan.SpawnEntity("MobReptilian", map.GridCoords));
+                if (scarfed.IsValid())
+                    return;
+
+                scarfed = SEntMan.SpawnEntity("MobReptilian", map.GridCoords);
+                var scarf = SEntMan.SpawnEntity("ClothingNeckScarfStripedRed", map.GridCoords);
+                Assert.That(SEntMan.System<InventorySystem>().TryEquip(scarfed, scarf, "neck", force: true), Is.True);
+            });
+        }
+
+        await RunSeconds(120);
+
+        await Server.WaitAssertion(() =>
+        {
+            for (var i = 0; i < airs.Length; i++)
+            {
+                var body = bodies[i];
+                var surface = Surface(body);
+                var lines = BodyTemperature.GetLines(body)!.Value;
+                Hold(s, body, surface, 3600);
+                Note($"ReptilianAmbientAirTest: {airs[i]:0} K air holds a {surface:0.0} K surface; after an hour core " +
+                     $"{BodyTemperature.GetCore(body):0.0} K, {s.State(body)}, lines {lines.ColdDown:0.0}/{lines.ColdOut:0.0}/{lines.ColdArrest:0.0} K.");
+                Assert.Multiple(() =>
+                {
+                    Assert.That(surface, Is.LessThan(298f), $"a reptilian is not chilled in {airs[i]:0} K air.");
+                    Assert.That(surface, Is.GreaterThan(SEntMan.GetComponent<TemperatureComponent>(body).ColdDamageThreshold),
+                        $"a reptilian takes cold damage in {airs[i]:0} K air.");
+                    Assert.That(s.State(body), Is.EqualTo(WolfmedConsciousness.Up), $"{airs[i]:0} K air put a reptilian down.");
+                    Assert.That(s.Life.InArrest(body), Is.False, $"{airs[i]:0} K air stopped a reptilian's heart.");
+                });
+            }
+
+            Note($"ReptilianAmbientAirTest: with a scarf, {airs[0]:0} K air holds a {Surface(scarfed):0.0} K surface.");
+            Assert.That(Surface(scarfed), Is.GreaterThan(298f), "a scarf does not keep a reptilian warm in station air.");
         });
     }
 
@@ -492,7 +453,12 @@ public sealed class WolfmedTemperatureTest : GameTest
     public async Task SpaceColdSmokeTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        // The cold alone: hard vacuum starves a naked brain well before the cold takes it (WolfmedSpaceExposureTest),
+        // and the faster no-air clock would colour the first minute.
+        await OverrideCVar(Side.Server, WolfmedCVars.BrainVacuumSeconds, 0f);
+        await OverrideCVar(Side.Server, WolfmedCVars.BrainAirlossSeconds, 180f);
+        await OverrideCVar(Side.Server, WolfmedCVars.AirlossFull, 100f);
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid body = default;
 
@@ -507,7 +473,7 @@ public sealed class WolfmedTemperatureTest : GameTest
         var normal = 0f;
         int? downed = null, unconscious = null, arrest = null;
         float? derivedDowned = null, derivedOut = null, derivedArrest = null;
-        for (var second = 1; second <= 180 && arrest == null; second++)
+        for (var second = 1; second <= 180 && (arrest == null || derivedArrest == null); second++)
         {
             await RunSeconds(1);
             var now = second;
@@ -573,7 +539,7 @@ public sealed class WolfmedTemperatureTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.CoreRecoverySeconds, 60f);
         try
         {
-            var map = await Pair.CreateTestMap();
+            var map = await CreateTestMap();
             var s = new WolfmedScenario(SEntMan);
             EntityUid body = default;
             await Server.WaitPost(() =>

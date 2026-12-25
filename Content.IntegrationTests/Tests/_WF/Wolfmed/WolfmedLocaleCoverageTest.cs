@@ -23,7 +23,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// that keeps a chassis from reading as flesh.
 /// </remarks>
 [TestFixture]
-public sealed class WolfmedLocaleCoverageTest : GameTest
+public sealed class WolfmedLocaleCoverageTest : WolfmedGameTest
 {
     /// <summary>
     /// Enum-keyed families the panel builds: prefix, the enum type, and the members it never renders.
@@ -123,6 +123,41 @@ public sealed class WolfmedLocaleCoverageTest : GameTest
                     {
                         Assert.That(locale.HasString(stage.Name.Id), Is.True,
                             $"{wound.ID} stage {key} has no name string ({stage.Name.Id}).");
+                    }
+                }
+            });
+        });
+    }
+
+    /// <summary>
+    /// Every step of every surgery has the popup bystanders see while it runs: the procedure's own line, or the
+    /// step's generic one. A step with neither printed its raw key ("surgery-popup-step-WFSurgeryStepClampArtery").
+    /// </summary>
+    [Test]
+    public async Task EverySurgeryStepHasAPopupTest()
+    {
+        var server = Pair.Server;
+        await server.WaitIdleAsync();
+        var prototypes = server.ResolveDependency<IPrototypeManager>();
+        var locale = server.ResolveDependency<ILocalizationManager>();
+        var factory = server.ResolveDependency<Robust.Shared.GameObjects.IComponentFactory>();
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.Multiple(() =>
+            {
+                foreach (var surgery in prototypes.EnumeratePrototypes<EntityPrototype>().OrderBy(proto => proto.ID))
+                {
+                    // Test fixtures carry an unprefixed Wolfmed id; everything shipped is WF-prefixed or upstream.
+                    if (surgery.Abstract || surgery.ID.StartsWith("Wolfmed", StringComparison.Ordinal) ||
+                        !surgery.TryComp(out Content.Shared._Shitmed.Medical.Surgery.SurgeryComponent? comp, factory))
+                        continue;
+
+                    foreach (var step in comp.Steps)
+                    {
+                        Assert.That(locale.HasString($"surgery-popup-procedure-{surgery.ID}-step-{step}") ||
+                                    locale.HasString($"surgery-popup-step-{step}"), Is.True,
+                            $"{surgery.ID} step {step} has no popup string (surgery-popup-step-{step}).");
                     }
                 }
             });

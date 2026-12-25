@@ -16,7 +16,7 @@ health-analyzer-wound-brain-dead-core = [color=#d63c2c]ОТКАЗ ЯДРА[/colo
 alerts-wolfmed-cant-breathe-air-name = Нечем дышать: нет воздуха
 alerts-wolfmed-cant-breathe-air-desc = В лёгкие не поступает пригодный для дыхания воздух. Найдите воздух или включите баллон.
 alerts-wolfmed-cant-breathe-lungs-name = Нечем дышать: нет лёгких
-alerts-wolfmed-cant-breathe-lungs-desc = У вас нет рабочих лёгких. Нужна пересадка; СЛР поможет выиграть время.
+alerts-wolfmed-cant-breathe-lungs-desc = У вас нет рабочих лёгких. Нужны новые; аппарат ИВЛ, автодок или СЛР помогут выиграть время.
 wolfmed-card-blockers = Также удерживает без сознания: { $blockers }.
 wolfmed-card-cpr = Кто-то делает вам СЛР.
 wolfmed-card-examined = Медик осматривает вас.
@@ -49,3 +49,6 @@ wolfmed-dormant-route-sepsis = общее заражение (сепсис)
 wolfmed-dormant-route-sedation = критический уровень седации замедляет дыхание
 wolfmed-dormant-route-tissueloss = гипоксия тканей головного мозга
 wolfmed-dormant-route-sepsisorgans = сепсис вызывает повреждение органов
+
+wolfmed-dormant-route-vacuum = вы в вакууме без скафандра
+wolfmed-vacuum-exposed = Вакуум! Без скафандра вы потеряете сознание через считаные секунды.

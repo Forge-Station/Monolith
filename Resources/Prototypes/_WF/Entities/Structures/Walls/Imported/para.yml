@@ -2,9 +2,7 @@
   parent: [ BaseWallTierOne, BaseWallBitmask ]
   id: ParaMineralBananium
   components:
-  - type: Construction
-    graph: Girder
-    node: bananiumWall
+  # Forge-Change: the construction node does not exist here, so no Construction component
   - type: RCDDeconstructable
     cost: 6
     delay: 8

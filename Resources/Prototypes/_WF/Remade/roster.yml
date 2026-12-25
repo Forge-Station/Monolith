@@ -1,0 +1,676 @@
+
+- type: damageModifierSet
+  id: WFRemadeLeaperEnhanced
+  coefficients:
+    Blunt: 0.35
+    Piercing: 0.55
+    Slash: 0.7
+    Heat: 0.8
+    Caustic: 0.05
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: damageModifierSet
+  id: WFRemadeExploder
+  coefficients:
+    Blunt: 0.75
+    Piercing: 0.7
+    Slash: 0.95
+    Heat: 1.2
+    Caustic: 0
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: damageModifierSet
+  id: WFRemadeExploderEnhanced
+  coefficients:
+    Blunt: 0.6
+    Piercing: 0.6
+    Slash: 0.85
+    Heat: 0.9
+    Caustic: 0
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: damageModifierSet
+  id: WFRemadePuker
+  coefficients:
+    Blunt: 0.5
+    Piercing: 0.5
+    Slash: 0.8
+    Heat: 1
+    Caustic: 0
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: damageModifierSet
+  id: WFRemadeLurkerOpen
+  coefficients:
+    Blunt: 0.9
+    Piercing: 0.9
+    Slash: 1
+    Heat: 1.2
+    Caustic: 0.5
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeLeaperEnhanced
+  components:
+  - type: HTN
+    rootTask:
+      task: WFRemadeLeaperCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        14
+      AggroVisionRadius: !type:Single
+        20
+  - type: WFWallHugger
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/leaper_enhanced.rsi
+    noRot: true
+    offset: 0,0
+    layers:
+    - map: [ "l_leg" ]
+      state: enhanced_leaper_l_leg
+    - map: [ "r_leg" ]
+      state: enhanced_leaper_r_leg
+    - map: [ "chest" ]
+      state: enhanced_leaper_chest
+    - map: [ "l_arm" ]
+      state: enhanced_leaper_l_arm
+    - map: [ "r_arm" ]
+      state: enhanced_leaper_r_arm
+    - map: [ "head" ]
+      state: enhanced_leaper_head
+    # Its dead art has less empty room below it than its standing art, so it sits half a tile higher.
+    - map: [ "dead" ]
+      state: dead
+      offset: 0,0.5
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeLeaperEnhanced
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      195: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.4
+    baseSprintSpeed: 3.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeLeaperAttack
+    soundHit:
+      collection: WFRemadeLeaperClaw
+    damage:
+      types:
+        Slash: 26
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeLeaperFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeLeaperSpeech
+    pain:
+      collection: WFRemadeLeaperPain
+    death:
+      collection: WFRemadeLeaperDeath
+    shout:
+      collection: WFRemadeLeaperShoutLong
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/leaper_enhanced.rsi
+    floors: { Melee: 0.2, Speed: 0.2, Sight: 0.4 }
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-tail-left
+      health: 45
+      weight: 1.5
+      loss: 25
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: enhanced_leaper_l_leg_lying
+    - id: r_leg
+      name: wf-remade-limb-tail-right
+      health: 45
+      weight: 1.5
+      loss: 25
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: enhanced_leaper_r_leg_lying
+    - id: chest
+      health: 300
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: enhanced_leaper_chest_lying
+    - id: l_arm
+      name: wf-remade-limb-claw-left
+      health: 40
+      weight: 1.5
+      loss: 20
+      zones: [ LeftArm, LeftHand ]
+      provides: { Melee: 0.5 }
+      lying: enhanced_leaper_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-claw-right
+      health: 40
+      weight: 1.5
+      loss: 20
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 0.5 }
+      lying: enhanced_leaper_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 50
+      weight: 1
+      loss: 45
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: enhanced_leaper_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeLeaperShout
+    - !type:WFTailStabAbility
+      cooldown: 8
+      windUp: 0.5
+      arc: 110
+      reach: 2
+      knockdownTime: 0.5
+      damage:
+        types:
+          Slash: 36
+      sound:
+        collection: WFRemadeLeaperTailswing
+      hitSound:
+        path: /Audio/Weapons/slash.ogg
+    - !type:WFLeapAbility
+      cooldown: 12
+      minRange: 4
+      range: 13
+      windUp: 1
+      wallRange: 4
+      wallWindUp: 0.6
+      wallDamage: 1.25
+      speed: 17
+      knockdownTime: 2
+      damage:
+        types:
+          Slash: 36
+      sound:
+        collection: WFRemadeLeaperShoutLong
+      hitSound:
+        path: /Audio/Effects/hit_kick.ogg
+
+# Exploder
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeExploder
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/exploder.rsi
+    noRot: true
+    offset: 0,0.25
+    layers:
+    - map: [ "chest" ]
+      state: exploder_chest
+    - map: [ "l_arm" ]
+      state: exploder_l_arm
+    - map: [ "r_arm" ]
+      state: exploder_r_arm
+    - map: [ "head" ]
+      state: exploder_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeExploder
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 3
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeExploderAttack
+    soundHit:
+      path: /Audio/Weapons/genhit1.ogg
+    damage:
+      types:
+        Blunt: 6
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeExploderFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeExploderSpeech
+    pain:
+      collection: WFRemadeExploderPain
+    death:
+      collection: WFRemadeExploderDeath
+    shout:
+      collection: WFRemadeExploderShoutLong
+  # DS13: dev 0, heavy 2, light 3, flame 2. About a 2.7 tile blast.
+  - type: WFRemadeExploder
+    pustule: l_arm
+    intensity: 80
+    slope: 4
+    maxIntensity: 12
+    burstSound:
+      collection: WFRemadeExploderBlast
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/exploder.rsi
+    floors: { Melee: 0.2, Sight: 0.4 }
+    limbs:
+    - id: chest
+      health: 160
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin, LeftLeg, LeftFoot, RightLeg, RightFoot ]
+      lying: exploder_chest_lying
+    # The pustule is the left arm. Shot off it bursts where it stands; cut off it just comes away.
+    - id: l_arm
+      name: wf-remade-limb-pustule
+      health: 18
+      weight: 2
+      loss: 0
+      zones: [ LeftArm, LeftHand ]
+      provides: { Burst: 1 }
+      lying: exploder_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-claw-right
+      health: 25
+      weight: 1.5
+      loss: 12
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 1 }
+      lying: exploder_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 30
+      weight: 1
+      loss: 30
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: exploder_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeExploderShout
+    - !type:WFExplodeAbility
+      cooldown: 12
+      range: 3.5
+      fuse: 2.2
+      walkSpeed: 0.6
+      sound:
+        collection: WFRemadeExploderShoutLong
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeExploderEnhanced
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/exploder_enhanced.rsi
+    noRot: true
+    offset: 0,0.34
+    layers:
+    - map: [ "chest" ]
+      state: enhanced_exploder_chest
+    - map: [ "l_arm" ]
+      state: enhanced_exploder_l_arm
+    - map: [ "r_arm" ]
+      state: enhanced_exploder_r_arm
+    - map: [ "head" ]
+      state: enhanced_exploder_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeExploderEnhanced
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 3.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeExploderAttack
+    soundHit:
+      path: /Audio/Weapons/genhit1.ogg
+    damage:
+      types:
+        Blunt: 13
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeExploderFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeExploderSpeech
+    pain:
+      collection: WFRemadeExploderPain
+    death:
+      collection: WFRemadeExploderDeath
+    shout:
+      collection: WFRemadeExploderShoutLong
+  # DS13: dev 0, heavy 3, light 4, flame 5. About a 4 tile blast.
+  - type: WFRemadeExploder
+    pustule: l_arm
+    intensity: 250
+    slope: 4
+    maxIntensity: 18
+    burstSound:
+      collection: WFRemadeExploderBlast
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/exploder_enhanced.rsi
+    floors: { Melee: 0.2, Sight: 0.4 }
+    limbs:
+    - id: chest
+      health: 300
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin, LeftLeg, LeftFoot, RightLeg, RightFoot ]
+      lying: enhanced_exploder_chest_lying
+    - id: l_arm
+      name: wf-remade-limb-pustule
+      health: 28
+      weight: 2
+      loss: 0
+      zones: [ LeftArm, LeftHand ]
+      provides: { Burst: 1 }
+      lying: enhanced_exploder_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-claw-right
+      health: 40
+      weight: 1.5
+      loss: 20
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 1 }
+      lying: enhanced_exploder_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 50
+      weight: 1
+      loss: 45
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: enhanced_exploder_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeExploderShout
+    - !type:WFExplodeAbility
+      cooldown: 12
+      range: 4
+      fuse: 2.2
+      walkSpeed: 0.6
+      sound:
+        collection: WFRemadeExploderShoutLong
+
+# Puker. Its sprite sheet has no lying or dead states, so the dead layer is its living state laid on its side and greyed.
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadePuker
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/puker.rsi
+    noRot: true
+    offset: 0,0.25
+    layers:
+    - map: [ "l_leg" ]
+      state: puker_l_leg
+    - map: [ "r_leg" ]
+      state: puker_r_leg
+    - map: [ "chest" ]
+      state: puker_chest
+    - map: [ "l_arm" ]
+      state: puker_l_arm
+    - map: [ "r_arm" ]
+      state: puker_r_arm
+    - map: [ "head" ]
+      state: puker_head
+    - map: [ "dead" ]
+      state: full
+      rotation: 90
+      color: "#777777"
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadePuker
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      125: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.2
+    baseSprintSpeed: 3.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadePukerAttack
+    soundHit:
+      path: /Audio/Weapons/genhit1.ogg
+    damage:
+      types:
+        Blunt: 8
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadePukerFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadePukerSpeech
+    pain:
+      collection: WFRemadePukerPain
+    death:
+      collection: WFRemadePukerDeath
+    shout:
+      collection: WFRemadePukerShoutLong
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/puker.rsi
+    floors: { Melee: 0.2, Speed: 0.15, Sight: 0.4 }
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-leg-left
+      health: 35
+      weight: 1.5
+      loss: 18
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5 }
+    - id: r_leg
+      name: wf-remade-limb-leg-right
+      health: 35
+      weight: 1.5
+      loss: 18
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5 }
+    - id: chest
+      health: 200
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin ]
+    - id: l_arm
+      name: wf-remade-limb-arm-left
+      health: 30
+      weight: 1.5
+      loss: 12
+      zones: [ LeftArm, LeftHand ]
+      provides: { Melee: 0.5 }
+    - id: r_arm
+      name: wf-remade-limb-arm-right
+      health: 30
+      weight: 1.5
+      loss: 12
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 0.5 }
+    - id: head
+      name: wf-remade-limb-head
+      health: 40
+      weight: 1
+      loss: 35
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1, Fire: 1 }
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadePukerShout
+    - !type:WFVomitAbility
+      cooldown: 7
+      range: 4.5
+      windUp: 0.8
+      arc: 70
+      slowTime: 4
+      slowSpeed: 0.5
+      spill: 3
+      damage:
+        types:
+          Caustic: 16
+      sound:
+        collection: WFRemadePukerShoutLong
+      vomitSound:
+        collection: WFRemadePukerAttack
+
+- type: wfRemadeMob
+  id: WFRemadeLeaperEnhanced
+  entity: WFRemadeLeaperEnhanced
+  cost: 140
+  minStage: Rapture
+  spawnWeight: 1.5
+
+- type: wfRemadeMob
+  id: WFRemadeExploder
+  entity: WFRemadeExploder
+  cost: 75
+  minStage: Harvest
+  spawnWeight: 3
+  conversionWeight: 2.5
+  conversionSex: Male
+
+- type: wfRemadeMob
+  id: WFRemadeExploderEnhanced
+  entity: WFRemadeExploderEnhanced
+  cost: 165
+  minStage: Rapture
+  spawnWeight: 1
+  conversionWeight: 0.5
+  conversionSex: Male
+
+- type: wfRemadeMob
+  id: WFRemadePuker
+  entity: WFRemadePuker
+  cost: 125
+  minStage: Rapture
+  # DS13 picks a puker's look at 2 to 1 (plain, flayed); the flayed one is in variants.yml.
+  spawnWeight: 1.33
+  conversionWeight: 1.33
+  minPoison: 60
+
+# AI
+
+# Closes in until it sees the target from the hold range, then stands and lets its abilities fire, backing off when pressed.
+- type: htnCompound
+  id: WFRemadeSkirmishCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyMeleeTargets
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: Target
+      operator: !type:WFSkirmishOperator
+        targetKey: Target
+        holdRange: 9
+        backOffRange: 4
+        retreatStep: 3
+      services:
+      - !type:UtilityService
+        id: MeleeService
+        proto: NearbyMeleeTargets
+        key: Target
+
+- type: htnCompound
+  id: WFRemadeSkirmishHuntCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WFRemadeSkirmishCompound
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: WFRemadeHunt
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        pathfindInPlanning: false
+        targetKey: WFRemadeHunt
+        shutdownState: PlanFinished
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound

@@ -40,8 +40,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedBreathingSystem))]
-public sealed class WolfmedBreathingClockTest : GameTest
+public sealed class WolfmedBreathingClockTest : WolfmedGameTest
 {
+    private static readonly EntProtoId BloodpackProto = "Bloodpack";
+
     private const float Band = 0.2f;
 
     /// <summary>The plan's starting values for everything the clock arithmetic reads.</summary>
@@ -84,7 +86,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task BleedingScenarioTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;
         var bleedRate = 0f;
@@ -202,7 +204,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
             Assert.Multiple(() =>
             {
                 Assert.That(units, Is.EqualTo(0.35f * s.Pool(a) - 0.24f * s.Pool(a)).Within(1f));
-                Assert.That(safe, Is.EqualTo(0.5f * s.Pool(a) - 0.24f * s.Pool(a)).Within(1f));
+                Assert.That(safe, Is.EqualTo(s.Life.BrainSafeTarget * s.Pool(a) - 0.24f * s.Pool(a)).Within(1f));
                 Assert.That(text, Does.Contain($"{MathF.Ceiling(units)} u"), "the refusal does not name the units.");
                 Assert.That(text, Does.Not.Contain("will work"));
             });
@@ -219,14 +221,14 @@ public sealed class WolfmedBreathingClockTest : GameTest
                 Assert.That(s.Breathing.BreathingSuppressed(a), Is.False, "a restarted patient is not allowed to breathe.");
             });
 
-            // The analyzer's two numbers, bleed stopped: N to 35%, M to 50%.
+            // The analyzer's two numbers, bleed stopped: N to 35%, M to the brain-safe target (60% since the revival pass).
             var analyzer = SEntMan.System<HealthAnalyzerSystem>();
             var stopped = analyzer.BuildWoundDiagnostics(a)!;
             var pool = s.Pool(a);
             Assert.Multiple(() =>
             {
                 Assert.That(stopped.PostShockUnits, Is.EqualTo(0.10f * pool).Within(1f), "N with the bleed stopped.");
-                Assert.That(stopped.PostShockSafeUnits, Is.EqualTo(0.25f * pool).Within(1f), "M.");
+                Assert.That(stopped.PostShockSafeUnits, Is.EqualTo((s.Life.BrainSafeTarget - 0.25f) * pool).Within(1f), "M.");
                 Assert.That(stopped.PostShockGraceSeconds, Is.EqualTo(45f).Within(1f));
             });
 
@@ -234,7 +236,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
                 stopped.PostShockGraceSeconds, stopped.PostShockSafeLine);
             TestContext.Out.WriteLine($"analyzer after the shock: {shown}");
             Assert.That(shown, Does.Contain($"Transfuse ≈ {MathF.Ceiling(0.10f * pool)} u within 45 s"));
-            Assert.That(shown, Does.Contain($"≈ {MathF.Ceiling(0.25f * pool)} u to 50%"));
+            Assert.That(shown, Does.Contain($"≈ {MathF.Ceiling(MathF.Round((s.Life.BrainSafeTarget - 0.25f) * pool, 2))} u to 60%"));
 
             // A slow bleed: N grows by what it takes over the grace.
             SEntMan.System<DamageableSystem>().TryChangeDamage(a, WolfmedScenario.Spec("Slash", 10),
@@ -367,8 +369,8 @@ public sealed class WolfmedBreathingClockTest : GameTest
             Assert.That(s.State(e), Is.EqualTo(WolfmedConsciousness.Up));
 
             // OD6 (c) input: how fast a hand medic can put blood in.
-            if (SProtoMan.Index<EntityPrototype>("Bloodpack")
-                .TryGetComponent<HealingComponent>(out var pack, SEntMan.ComponentFactory))
+            if (SProtoMan.Index(BloodpackProto)
+                .TryComp<HealingComponent>(out var pack, SEntMan.ComponentFactory))
             {
                 var perSecond = pack.ModifyBloodLevel / pack.Delay;
                 var self = pack.ModifyBloodLevel / (pack.Delay * pack.SelfHealPenaltyMultiplier);
@@ -389,7 +391,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     {
         await PinClock();
         await OverrideCVar(Side.Server, WolfmedCVars.BleedRate, ShippedBleedRate);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid artery = default;
         EntityUid cut = default;
@@ -474,7 +476,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task RepeatedShockTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
 
@@ -576,7 +578,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task PostShockOxygenTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid body = default;
 
@@ -651,7 +653,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task OxygenScenarioTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid body = default;
 
@@ -776,7 +778,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task InternalBleedTickTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid control = default, ten = default, twenty = default;
         float c0 = 0, t0 = 0, w0 = 0;
@@ -825,7 +827,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.PainScale, 1f); // playtest 5: Blunt 60 + 40 reaches the shock line at Onyx's figures
 
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -880,7 +882,7 @@ public sealed class WolfmedBreathingClockTest : GameTest
     public async Task NonWoundHostCriticalStillDoesNotBreatheTest()
     {
         await PinClock();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid stock = default, host = default;
         RespiratorStatus stockBefore = default;

@@ -84,3 +84,11 @@ wf-remade-torment-end-name = End torment
 wf-remade-torment-end-description = Lifts the torment.
 wf-remade-lockdown-smite-name = Biohazard lockdown
 wf-remade-lockdown-smite-description = Bolts the powered doors within 9 m of them for a minute and sounds the biohazard alarm. For other lengths, use wf_remade lockdown.
+
+
+ent-WFRemadeGlimpse = something
+    .desc = Gone.
+ent-WFRemadeSmear = smear
+    .desc = Something was dragged through here. The blood is still wet.
+ent-WFRemadeSplatter = splatter
+    .desc = Fresh blood. Nobody is hurt, and nobody is here.

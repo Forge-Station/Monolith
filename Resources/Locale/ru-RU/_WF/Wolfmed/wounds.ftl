@@ -176,3 +176,14 @@ health-analyzer-part-infection-septic-short = ткани: септическая
 health-analyzer-part-infection-local = инфекция тканей: местная
 health-analyzer-part-infection-spreading = инфекция тканей: распространяется
 health-analyzer-part-infection-septic = инфекция тканей: септическая
+
+reagent-effect-guidebook-mend-brain =
+    { $chance ->
+        [1] Восстанавливает
+       *[other] с некоторым шансом восстанавливает
+    } { $amount } здоровья повреждённому, но ещё работающему мозгу
+reagent-effect-guidebook-mend-eyes =
+    { $chance ->
+        [1] Восстанавливает
+       *[other] с некоторым шансом восстанавливает
+    } { $amount } здоровья повреждённым, но ещё работающим глазам

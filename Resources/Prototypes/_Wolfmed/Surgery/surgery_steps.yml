@@ -189,6 +189,19 @@
     slot: kidneys
     amount: 3 # WOLFGATE (P4 balance): Onyx ships 1; 15 repeats of a 2 s step is dead time. Revert by editing this line.
 
+- type: entity
+  parent: SurgeryStepInsertOrgan
+  id: WFSurgeryStepInsertKidneys
+  name: Add kidneys
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryDamageChangeEffect
+    damage:
+      types:
+        Poison: -2147483648
+    sleepModifier: 1
+    isConsumable: true
+
 # Slash and bite (W2) ---------------------------------------------------------
 # The artery is clamped first and sutured second: WolfmedArterialBleedBehavior refuses every treatment
 # while the bleed is still running, so the clamp step is what makes the suture step possible.
@@ -274,6 +287,47 @@
     woundPrototype: WFWolfmedTendonCutWound
   - type: WolfmedSurgeryPainEffect
     amount: 10
+  - type: SurgeryStepEmoteEffect
+
+# Necrosis (W5) ---------------------------------------------------------------
+# The scalpel cuts the dead flesh away and the graft replaces it. The part stays necrotic until the graft is on, so
+# closing up after the cut alone cures nothing. One pass each: like charring, dead tissue has no damage to whittle down.
+
+- type: entity
+  parent: SurgeryStepBase
+  id: WFSurgeryStepRemoveNecroticFlesh
+  name: Cut away the necrotic flesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    add:
+    - type: WolfmedNecrosisExcised
+    duration: 6
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: WolfmedSurgeryPainEffect
+    amount: 14
+  - type: SurgeryStepEmoteEffect
+
+- type: entity
+  parent: SurgeryStepBase
+  id: WFSurgeryStepGraftNecroticFlesh
+  name: Graft over the excised flesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: WolfmedSkinGraft
+    duration: 6
+  - type: Sprite
+    sprite: _DV/Objects/Specific/medical.rsi
+    state: regenerative-mesh
+  - type: WolfmedSurgeryRemoveNecrosisEffect
+  - type: WolfmedSurgeryPainEffect
+    amount: 14
   - type: SurgeryStepEmoteEffect
 
 # Mechanical (W6) -------------------------------------------------------------

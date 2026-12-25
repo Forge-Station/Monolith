@@ -23,6 +23,8 @@ public sealed partial class SalvageSystem
 
     private void ForgeUpdateLingeringWorlds()
     {
+        ForgeUpdateExpeditionTimers();
+
         for (var i = _forgeLingering.Count - 1; i >= 0; i--)
         {
             var (station, active) = _forgeLingering[i];

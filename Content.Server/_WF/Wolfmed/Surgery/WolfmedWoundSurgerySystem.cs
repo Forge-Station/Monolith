@@ -15,7 +15,7 @@ namespace Content.Server._WF.Wolfmed.Surgery;
 /// server-assembly classes (D13); the listing conditions and completion checks stay shared
 /// (WolfmedSurgeryConditionSystem). One component in both systems is legal because the events differ.
 /// </remarks>
-public sealed class WolfmedWoundSurgerySystem : EntitySystem
+public sealed partial class WolfmedWoundSurgerySystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IRobustRandom _random = default!;
@@ -27,6 +27,7 @@ public sealed class WolfmedWoundSurgerySystem : EntitySystem
     [Dependency] private Content.Shared._WF.Wolfmed.Wounds.WolfmedDislocationSystem _dislocation = default!;
     [Dependency] private Content.Shared._WF.Wolfmed.Wounds.WolfmedEmbeddedObjectSystem _embedded = default!;
     [Dependency] private Wounds.WolfmedEmbeddedRemovalSystem _removal = default!;
+    [Dependency] private Wounds.WolfmedNecrosisSystem _necrosis = default!;
     [Dependency] private WoundBleedingSystem _bleeding = default!;
     [Dependency] private WoundFractureSystem _fractures = default!;
     [Dependency] private WoundScarSystem _scars = default!;
@@ -46,6 +47,12 @@ public sealed class WolfmedWoundSurgerySystem : EntitySystem
         SubscribeLocalEvent<WolfmedSurgeryIncisionTreatmentEffectComponent, SurgeryStepEvent>(OnTreatIncision);
         SubscribeLocalEvent<WolfmedSurgeryExtractEmbeddedEffectComponent, SurgeryStepEvent>(OnExtractEmbedded);
         SubscribeLocalEvent<WolfmedSurgeryRelocateJointEffectComponent, SurgeryStepEvent>(OnRelocateJoint);
+        SubscribeLocalEvent<WolfmedSurgeryRemoveNecrosisEffectComponent, SurgeryStepEvent>(OnRemoveNecrosis);
+    }
+
+    private void OnRemoveNecrosis(Entity<WolfmedSurgeryRemoveNecrosisEffectComponent> ent, ref SurgeryStepEvent args)
+    {
+        _necrosis.RemoveNecrosis(args.Part);
     }
 
     /// <summary>

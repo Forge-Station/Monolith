@@ -54,7 +54,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedVitalsText))]
-public sealed class WolfmedMedicInfoTest : GameTest
+public sealed class WolfmedMedicInfoTest : WolfmedGameTest
 {
     private async Task Pin()
     {
@@ -143,7 +143,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task AnalyzerVitalsTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid calm = default, bleeder = default, septic = default, overdosed = default, arrest = default;
 
@@ -208,7 +208,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
                 Assert.That(report.RestartPresent, Is.True);
                 Assert.That(restart, Does.StartWith("After a restart: arrest cause blood. Still present: yes. Transfuse ≈"));
                 Assert.That(restart, Does.Contain("within 45 s"));
-                Assert.That(restart, Does.Contain("to 50% to stop the brain injury"));
+                Assert.That(restart, Does.Contain("to 60% to stop the brain injury"));
             });
 
             // Transfused to 60%: the cause is gone but the line stays for the memory window.
@@ -237,7 +237,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task ExplanationCardTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var alerts = SEntMan.System<WolfmedConditionAlertSystem>();
         var cards = SEntMan.System<WolfmedCardSystem>();
@@ -332,7 +332,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task SedationModelTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var relief = SEntMan.System<WolfmedPainReliefSystem>();
         var doses = new (string Reagent, float Units)[] { ("WFWolfmedOpiate", 3f), ("Tramadol", 5f), ("Oxycodone", 5f) };
@@ -465,7 +465,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task StimOnStrongTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid both = default, stimOnly = default;
 
         await Server.WaitPost(() =>
@@ -503,7 +503,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task WaitAsGhostTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var dormant = SEntMan.System<WolfmedDormantSystem>();
         var minds = SEntMan.System<SharedMindSystem>();
@@ -635,7 +635,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task PlayDeadTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var crawl = SEntMan.System<WolfmedCrawlActionsSystem>();
         var inspection = SEntMan.System<WolfmedVisualInspectionSystem>();
         EntityUid body = default, medic = default;
@@ -704,7 +704,7 @@ public sealed class WolfmedMedicInfoTest : GameTest
     public async Task AdjacentDownedAidTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var downed = SEntMan.System<WolfmedDownedSystem>();
         var blocker = SEntMan.System<ActionBlockerSystem>();
         EntityUid helper = default, patient = default, standing = default, far = default, gauze = default;
@@ -716,8 +716,11 @@ public sealed class WolfmedMedicInfoTest : GameTest
             standing = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             far = SEntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new System.Numerics.Vector2(3f, 0f)));
             gauze = SEntMan.SpawnEntity("Gauze1", map.GridCoords);
-            foreach (var body in new[] { helper, patient, far })
+            foreach (var body in new[] { helper, far })
                 SetPain(body, BodyPartType.Torso, 129);
+            // On the head, because the cut gives the torso its own wound floor in place of a set one: pain set there
+            // recovers, and the patient was back up six or seven seconds in, about when the gauze goes on.
+            SetPain(patient, BodyPartType.Head, 129);
             SEntMan.System<DamageableSystem>().TryChangeDamage(patient, Spec("Slash", 20), ignoreResistances: true,
                 targetPart: TargetBodyPart.Torso);
         });
@@ -745,6 +748,8 @@ public sealed class WolfmedMedicInfoTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
+            Assert.That(Consc(patient).State, Is.EqualTo(WolfmedConsciousness.Downed),
+                "the neighbour did not stay Downed while the gauze went on.");
             var torso = new WolfmedScenario(SEntMan).Part(patient, BodyPartType.Torso);
             var treated = SEntMan.System<WoundSystem>().GetWounds((torso, SEntMan.GetComponent<WoundableComponent>(torso)))
                 .Any(wound => SEntMan.TryGetComponent(wound, out WoundBleedingComponent? bleeding) &&

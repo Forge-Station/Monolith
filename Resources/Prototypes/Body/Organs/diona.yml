@@ -146,7 +146,8 @@
 
 - type: entity
   id: OrganDionaStomachNymph
-  parent: OrganDionaStomach
+  # WOLFGATE(Wolfmed): Wolfmed stomach data, so the organ can be hurt, scanned and treated
+  parent: [OrganDionaStomach, WFWolfmedOrganStomach]
   categories: [ HideSpawnMenu ]
   name: stomach
   description: "Gross. This is hard to stomach."

@@ -14,3 +14,22 @@ wf-shard-cut-free = You cut the shard free. The threads go slack.
 wf-shard-stuck = It is rooted in the deck. You would have to cut it free.
 wf-shard-examine = A chip of the stone. Slot it where a power cell goes and it never runs down. Left still near a stone that has woken, it takes root.
 wf-shard-examine-rooted = Black threads hold it to the deck. You would need something sharp to cut it free.
+
+
+wf-monolith-tap-climb = rising {$rate}% a minute
+wf-monolith-gift-power = Power
+wf-monolith-gift-matter = Matter
+wf-monolith-gift-flesh = Flesh
+wf-monolith-gift-reach = Reach
+wf-monolith-gift-ward = Ward
+wf-monolith-warning-quiet = The stone is quiet. It is only a rock until it is used.
+wf-monolith-warning-hymn = The stone hums. Some of the crew hear singing.
+wf-monolith-warning-growth = Corruption is growing out from the stone. Bodies left on it turn.
+wf-monolith-warning-harvest = The stone is feeding its growth, and the Remade are hunting the crew.
+wf-monolith-warning-rapture = The stone is nearly awake. Get it off the ship.
+wf-monolith-warning-crescendo = The stone has rooted. Matter, Flesh, Reach and Ward run at full and their dials are locked. Nothing quiets it now.
+wf-monolith-warning-flesh = Anyone the stone raises is marked. When they die again they get up as Remade.
+wf-monolith-warning-shards = {$count ->
+    [one] One shard has been cut from the stone, and cutting more adds resonance.
+    *[other] {$count} shards have been cut from the stone, and cutting more adds resonance.
+    }

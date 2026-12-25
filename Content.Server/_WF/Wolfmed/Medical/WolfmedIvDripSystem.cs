@@ -356,11 +356,12 @@ public sealed partial class WolfmedIvDripSystem : EntitySystem
 
         if (own.Volume > FixedPoint2.Zero)
         {
-            var room = _solutions.ResolveSolution(patient, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood)
-                ? blood.AvailableVolume
-                : FixedPoint2.Zero;
+            var room = (_solutions.ResolveSolution(patient, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var blood)
+                    ? blood.AvailableVolume
+                    : FixedPoint2.Zero);
             var fits = FixedPoint2.Min(room, own.Volume);
-            if (fits > FixedPoint2.Zero && _bloodstream.TryModifyBloodLevel(patient, fits, bloodstream))
+            if (fits > FixedPoint2.Zero &&
+                _bloodstream.TryModifyBloodLevel(patient, fits, bloodstream))
                 own.SplitSolution(fits);
             leftover.AddSolution(own, _protos);
         }

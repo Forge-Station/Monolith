@@ -22,6 +22,9 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
 
     // Mono
     public event Action<MapCoordinates, Angle>? RequestAutopilot;
+    public event Action<MapCoordinates>? RequestBioScan; // Forge-Change - BioScan
+    public event Action? OnCloaking; // Forge-Change - Cloaking
+    public event Action? OnMapToggleMod; // Forge-Change - Cloaking
 
     public event Action<NetEntity, NetEntity>? DockRequest;
     public event Action<NetEntity>? UndockRequest;
@@ -51,7 +54,6 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
 
         NavModeButton.Pressed = true;
         SetupMode(_mode);
-
         MapContainer.RequestFTL += (coords, angle) =>
         {
             RequestFTL?.Invoke(coords, angle);
@@ -66,6 +68,23 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         MapContainer.RequestAutopilot += (coords, angle) =>
         {
             RequestAutopilot?.Invoke(coords, angle);
+        };
+
+        // Forge-Change-start - Cloaking
+        MapContainer.OnCloaking += () =>
+        {
+            OnCloaking?.Invoke();
+        };
+
+        MapContainer.OnMapToggleMod += () =>
+        {
+            OnMapToggleMod?.Invoke();
+        };
+        // Forge-Change-end - Cloaking
+
+        MapContainer.RequestBioScan += coords => // Forge-Change - BioScan
+        {
+            RequestBioScan?.Invoke(coords);
         };
 
         DockContainer.DockRequest += (entity, netEntity) =>

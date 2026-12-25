@@ -6,6 +6,7 @@ using Content.Server.Construction; // Frontier
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Lathe.Components;
 using Content.Server.Materials;
+using Content.Server._WF.Remade.Gifts; // WOLFGATE(Remade)
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -336,6 +337,11 @@ namespace Content.Server.Lathe
 
                         // Mono: Handle printable contraband
                         _contraband.HandleContrabandValueByCompany(result, prodComp.Actor);
+
+                        // WOLFGATE(Remade) START: lets a print from Monolith-made stock mark its product unsellable
+                        var printedEv = new WFLatheProducedEvent(result);
+                        RaiseLocalEvent(uid, ref printedEv);
+                        // WOLFGATE END
                     }
 
                     _stack.TryMergeToContacts(result);

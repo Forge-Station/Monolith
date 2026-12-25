@@ -50,3 +50,9 @@ cmd-wf_remade-state-none = не отслеживается
 cmd-wf_remade-state-wild = дикий
 cmd-wf_remade-state-disturbed = потревоженный
 cmd-wf_remade-state-quiet = тихий
+
+
+wf-remade-choir-zone-warn-1 = {$intruder}, до тихого корпуса {$distance} м. Отверни. Это не для тебя.
+wf-remade-choir-zone-warn-2 = {$intruder}, это принадлежит Хору. Отойди, или тебя выпоют.
+wf-remade-choir-zone-warn-3 = Последнее предупреждение, {$intruder}. Оставь это.
+wf-remade-choir-zone-attack = {$intruder}, всё-таки пришёл за этим. Присоединяйся к песне.

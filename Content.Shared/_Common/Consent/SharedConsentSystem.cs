@@ -13,6 +13,7 @@ public abstract partial class SharedConsentSystem : EntitySystem
 {
     [Dependency] protected SharedMindSystem _mindSystem = default!;
     [Dependency] private ExamineSystemShared _examineSystem = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!; // Forge-Change
 
     protected virtual bool ConsentTextUpdatedSinceLastRead(Entity<ConsentComponent> targetEnt, EntityUid readerUid)
     {
@@ -46,6 +47,11 @@ public abstract partial class SharedConsentSystem : EntitySystem
 
     private void OnGetExamineVerbs(Entity<ConsentComponent> ent, ref GetVerbsEvent<ExamineVerb> args)
     {
+        // Forge-Change-Start: with no toggles the consent feature is off, same as its button and options tab
+        if (_prototypes.Count<ConsentTogglePrototype>() == 0)
+            return;
+        // Forge-Change-End
+
         var user = args.User;
         bool updatedSinceLastRead = ConsentTextUpdatedSinceLastRead(ent, user);
         ResPath iconPath = updatedSinceLastRead

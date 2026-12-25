@@ -37,6 +37,7 @@ using Content.Server._NF.Shuttles.Components;
 using Content.Server._NF.Station.Components;
 using Content.Shared._Forge.CloakingShuttle; // Forge-Change - Cloaking
 using Content.Shared._Mono.FireControl;
+using Content.Shared._Mono.Shuttles; // Forge-Change - BioScan
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
@@ -92,6 +93,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         {
             subs.Event<ShuttleConsoleFTLBeaconMessage>(OnBeaconFTLMessage);
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
+            subs.Event<ShuttleConsoleBioScanPositionMessage>(OnBioScanPositionMessage); // Forge-Change - BioScan
+            subs.Event<MapToggleModShuttleMessage>(OnMapToggleModShuttleMessage); // Forge-Change - Cloaking
             subs.Event<ToggleFTLLockRequestMessage>(OnToggleFTLLock);
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
         });
@@ -112,10 +115,32 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         SubscribeLocalEvent<FTLDestinationComponent, ComponentStartup>(OnFtlDestStartup);
         SubscribeLocalEvent<FTLDestinationComponent, ComponentShutdown>(OnFtlDestShutdown);
 
+        SubscribeLocalEvent<CloakingShuttleComponent, CloakingShuttleStateChangedEvent>(OnCloakingChanged); // Forge-Change - Cloaking
+
         InitializeFTL();
+        InitializeBioScan(); // Forge-Change - BioScan
 
         InitializeNFDrone(); // Frontier: add our drone subscriptions
     }
+
+    // Forge-Change-start - Cloaking
+    private void OnMapToggleModShuttleMessage(EntityUid uid, ShuttleConsoleComponent component, MapToggleModShuttleMessage args)
+    {
+        component.MapScreenMode = component.MapScreenMode switch
+        {
+            ShuttleConsoleMapScreenMode.BioScan => ShuttleConsoleMapScreenMode.Cloaking,
+            _ => ShuttleConsoleMapScreenMode.BioScan,
+        };
+
+        DockingInterfaceState? dockState = null;
+        UpdateState(uid, ref dockState);
+    }
+
+    private void OnCloakingChanged(EntityUid gridUid, CloakingShuttleComponent component, CloakingShuttleStateChangedEvent args)
+    {
+        RefreshShuttleConsoles(gridUid);
+    }
+    // Forge-Change-end - Cloaking
 
     private void OnFtlDestStartup(EntityUid uid, FTLDestinationComponent component, ComponentStartup args)
     {
@@ -142,6 +167,11 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public void RefreshShuttleConsoles(EntityUid gridUid)
     {
+        // Forge-Change-Start: rate limit, autopilot braking froze the game
+        if (TryDeferGridRefresh(gridUid))
+            return;
+        // Forge-Change-End
+
         var exclusions = new List<ShuttleExclusionObject>();
         GetExclusions(ref exclusions);
         _consoles.Clear();
@@ -418,7 +448,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         if (shuttleGridUid != null && entity != null)
         {
             navState = GetNavState(entity.Value, dockState.Docks);
-            mapState = GetMapState(shuttleGridUid.Value);
+            mapState = GetMapState(consoleUid, shuttleGridUid.Value); // Forge-Change - BioScan
         }
         else
         {
@@ -428,7 +458,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 default,
                 new List<ShuttleBeaconObject>(),
                 new List<ShuttleExclusionObject>(),
-                WFFtlDriveStatus.Missing); // WOLFGATE(Shuttles): a console off any grid has no drive
+                WFFtlDriveStatus.Missing, // WOLFGATE(Shuttles): a console off any grid has no drive
+                default, ShuttleBioScanStatus.None, false, // Forge-Change - BioScan
+                default, default, ShuttleCloakingStatus.None, ShuttleConsoleMapScreenMode.BioScan); // Forge-Change - Cloaking
         }
 
         if (_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key))
@@ -449,6 +481,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateBioScans(); // Forge-Change - BioScan
+        UpdateDeferredGridRefreshes(); // Forge-Change
         UpdateTractorCaptureWarnings(frameTime); // WOLFGATE(TractorBeam)
         UpdateWolfgateShieldHelms(frameTime); // WOLFGATE(ShipShields): refresh open helm shield status on visible changes
         UpdateWfCockpitStatuses(frameTime); // WOLFGATE(Cockpit): keep autopilot lamps current while any helm page is open.
@@ -604,7 +638,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// <summary>
     /// Specific to a particular shuttle.
     /// </summary>
-    public ShuttleMapInterfaceState GetMapState(Entity<FTLComponent?> shuttle)
+    public ShuttleMapInterfaceState GetMapState(EntityUid consoleUid, Entity<FTLComponent?> shuttle)
     {
         FTLState ftlState = FTLState.Available;
         StartEndTime stateDuration = default;
@@ -614,6 +648,31 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             ftlState = shuttle.Comp.State;
             stateDuration = _shuttle.GetStateTime(shuttle.Comp);
         }
+
+        // Forge-Change-start - BioScan and cloaking
+        StartEndTime bioScanTime = default;
+        var bioScanStatus = ShuttleBioScanStatus.None;
+        var bioScanAvailable = false;
+        StartEndTime cloakingTimeActive = default;
+        StartEndTime cloakingTimeCooldown = default;
+        var cloakingState = ShuttleCloakingStatus.None;
+        var mapScreenMode = ShuttleConsoleMapScreenMode.BioScan;
+
+        if (TryComp<ShuttleConsoleComponent>(consoleUid, out var console))
+        {
+            bioScanTime = console.BioScanTime;
+            bioScanStatus = console.BioScanStatus;
+            bioScanAvailable = CanUseBioScan((consoleUid, console), shuttle.Owner);
+            mapScreenMode = console.MapScreenMode;
+        }
+
+        if (TryComp<CloakingShuttleComponent>(Transform(consoleUid).GridUid, out var cloakingShuttle))
+        {
+            cloakingTimeActive = cloakingShuttle.TimeActive;
+            cloakingTimeCooldown = cloakingShuttle.TimeCooldown;
+            cloakingState = cloakingShuttle.Status;
+        }
+        // Forge-Change-end
 
         List<ShuttleBeaconObject>? beacons = null;
         List<ShuttleExclusionObject>? exclusions = null;
@@ -625,7 +684,9 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             stateDuration,
             beacons ?? new List<ShuttleBeaconObject>(),
             exclusions ?? new List<ShuttleExclusionObject>(),
-            _shuttle.GetFtlDriveStatus(shuttle.Owner)); // WOLFGATE(Shuttles): report the drive so the FTL page can warn
+            _shuttle.GetFtlDriveStatus(shuttle.Owner), // WOLFGATE(Shuttles): report the drive so the FTL page can warn
+            bioScanTime, bioScanStatus, bioScanAvailable, // Forge-Change - BioScan
+            cloakingTimeActive, cloakingTimeCooldown, cloakingState, mapScreenMode); // Forge-Change - Cloaking
     }
 
     /// <summary>

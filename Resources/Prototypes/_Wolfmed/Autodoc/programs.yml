@@ -15,6 +15,7 @@
   - WFSurgeryTendWoundsBruteDeep
   - WFSurgeryTendWoundsBurnDeep
   - WFSurgeryGraftSkin
+  - WFSurgeryRemoveNecroticFlesh
   # Bleeding.
   - WFSurgeryStopBleeding
   - WFSurgeryStopInternalBleeding
@@ -54,6 +55,8 @@
   - SurgeryInsertLiver
   - SurgeryRemoveStomach
   - SurgeryInsertStomach
+  - WFSurgeryRemoveKidneys
+  - WFSurgeryInsertKidneys
   - SurgeryInsertPump
 
 - type: autodocProgram
@@ -83,6 +86,9 @@
   - SurgeryInsertEyes
   - WFSurgeryHealBrain
   - WFSurgeryRepairBrain
+  # A slime's brain is the core in its torso.
+  - WFSurgeryHealSlimeCore
+  - WFSurgeryRepairSlimeCore
   - WFSurgeryHealEyes
   # M6: a machine's core, the positronic brain's repair (OD10). The IPC's is in the chassis, a synth's in the head.
   - WFSurgeryRepairCore

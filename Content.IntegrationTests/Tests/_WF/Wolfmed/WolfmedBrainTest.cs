@@ -38,7 +38,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedLifeSystem))]
-public sealed class WolfmedBrainTest : GameTest
+public sealed class WolfmedBrainTest : WolfmedGameTest
 {
     /// <summary>Blood at or under 30% stops the heart, and only a defibrillator starts it again.</summary>
     [Test]
@@ -47,7 +47,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -95,7 +95,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -127,7 +127,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid untreated = default;
 
         await server.WaitAssertion(() =>
@@ -201,7 +201,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid body = default;
 
         await server.WaitAssertion(() =>
@@ -277,7 +277,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid body = default;
 
         await server.WaitAssertion(() =>
@@ -305,7 +305,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -320,9 +320,10 @@ public sealed class WolfmedBrainTest : GameTest
             Assert.That(revival.TryDefibrillate(body, out var line), Is.False);
             Assert.That(line, Is.EqualTo(WolfmedRevivalSystem.NoBlood));
 
-            // 20% of a 300 u pool: 45 u to the 35% post-shock target, 90 u to 50%.
+            // 20% of a 300 u pool: 45 u to the 35% post-shock target, 120 u to 60% (the brain's 50% line plus the
+            // revival pass's 10% margin).
             var text = revival.LocalizeLine(body, line);
-            Assert.That(text, Does.Contain("≈ 45 u").And.Contain("≈ 90 u"), $"the refusal names no units: {text}");
+            Assert.That(text, Does.Contain("≈ 45 u").And.Contain("≈ 120 u"), $"the refusal names no units: {text}");
 
             var healthy = entities.SpawnEntity("MobHuman", map.GridCoords);
             Assert.That(revival.TryDefibrillate(healthy, out var pulse), Is.False, "the paddles restarted a beating heart.");
@@ -338,7 +339,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -364,7 +365,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid body = default;
 
         await server.WaitAssertion(() =>
@@ -402,7 +403,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var scenario = new WolfmedScenario(entities);
         EntityUid body = default;
         var starved = 0f;
@@ -466,7 +467,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -486,6 +487,43 @@ public sealed class WolfmedBrainTest : GameTest
         });
     }
 
+    /// <summary>Rejuvenate brings every damaged organ back to full health, not only the brain.</summary>
+    [Test]
+    public async Task RejuvenateRestoresEveryOrganTest()
+    {
+        var server = Pair.Server;
+        await server.WaitIdleAsync();
+        var entities = server.ResolveDependency<IEntityManager>();
+        var map = await CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var organs = entities.System<OrganHealthSystem>();
+            var body = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var damaged = entities.System<SharedBodySystem>().GetBodyOrgans(body)
+                .Where(organ => entities.HasComponent<WolfmedOrganComponent>(organ.Id))
+                .Select(organ => (organ.Id, Health: entities.GetComponent<WolfmedOrganComponent>(organ.Id)))
+                .ToList();
+            Assert.That(damaged, Has.Count.GreaterThan(1), "a human should have more organs with health than a brain.");
+
+            foreach (var (organ, health) in damaged)
+            {
+                organs.SetHealth((organ, health), health.MaxHealth / 4);
+            }
+
+            entities.EventBus.RaiseLocalEvent(body, new RejuvenateEvent());
+
+            Assert.Multiple(() =>
+            {
+                foreach (var (organ, health) in damaged)
+                {
+                    Assert.That(health.Health, Is.EqualTo(health.MaxHealth),
+                        $"{entities.ToPrettyString(organ)} kept its damage through a rejuvenate.");
+                }
+            });
+        });
+    }
+
     /// <summary>
     /// A machine body has no clock. Losing the pump shuts it down, which is not death; losing the positronic
     /// brain is.
@@ -496,7 +534,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid ipc = default;
 
         await server.WaitAssertion(() =>
@@ -569,7 +607,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -606,7 +644,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -646,7 +684,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid ipc = default;
 
         await server.WaitPost(() =>
@@ -676,7 +714,7 @@ public sealed class WolfmedBrainTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

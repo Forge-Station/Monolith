@@ -18,6 +18,7 @@ public static class ForgePlanetZoneDrawer
     private static readonly Color ZoneColor = Color.FromHex("#4fb3ff");
     private static readonly Color TargetColor = Color.FromHex("#ffb347");
     private static readonly Color SiteColor = Color.FromHex("#ff6a3d");
+    private static readonly Color AutopilotColor = Color.FromHex("#7dff8a");
 
     public static void Draw(
         DrawingHandleScreen handle,
@@ -41,6 +42,10 @@ public static class ForgePlanetZoneDrawer
         if (scale <= 0f || !float.IsFinite(scale))
             return;
 
+        Vector2? hullPosition = null;
+        if (hull != null && entMan.TryGetComponent(hull, out TransformComponent? hullXform) && hullXform.MapID == map)
+            hullPosition = xformSystem.GetWorldPosition(hullXform);
+
         var query = entMan.AllEntityQueryEnumerator<WFSectorPlanetComponent, TransformComponent>();
         while (query.MoveNext(out var body, out var sector, out var xform))
         {
@@ -59,6 +64,16 @@ public static class ForgePlanetZoneDrawer
             if (viewCentre.X + radius < 0 || viewCentre.Y + radius < 0
                 || viewCentre.X - radius > pixelSize.X || viewCentre.Y - radius > pixelSize.Y)
             {
+                // The expedition's world still shows which way it is.
+                if (isTarget)
+                {
+                    var away = entMan.GetComponent<MetaDataComponent>(body).EntityName;
+                    DrawPointer(handle, font, uiScale, viewCentre, pixelSize, TargetColor,
+                        hullPosition is { } from
+                            ? Loc.GetString("forge-planet-zone-away", ("world", away), ("km", Km(from, centre)))
+                            : Loc.GetString("forge-planet-zone-target", ("world", away)));
+                }
+
                 continue;
             }
 
@@ -79,6 +94,52 @@ public static class ForgePlanetZoneDrawer
             if (drawSite && isTarget && target!.Site is { } site)
                 DrawSite(handle, font, uiScale, Vector2.Transform(target.SitePosition, worldToView), Loc.GetString(site));
         }
+
+        // Where the autopilot is taking the hull.
+        if (hullPosition is { } start && target?.Autopilot is { } destination)
+        {
+            var end = Vector2.Transform(destination, worldToView);
+            handle.DrawLine(Vector2.Transform(start, worldToView), end, AutopilotColor);
+            DrawPointer(handle, font, uiScale, end, pixelSize, AutopilotColor,
+                Loc.GetString("forge-planet-autopilot", ("km", Km(start, destination))));
+        }
+    }
+
+    private static float Km(Vector2 from, Vector2 to)
+    {
+        return MathF.Round((to - from).Length() / 1000f, 1);
+    }
+
+    /// <summary>A labelled diamond, held at the edge of the plot when its point is outside it.</summary>
+    private static void DrawPointer(
+        DrawingHandleScreen handle,
+        Font font,
+        float uiScale,
+        Vector2 position,
+        Vector2 pixelSize,
+        Color color,
+        string label)
+    {
+        var size = 6f * uiScale;
+        var inset = new Vector2(size + 2f * uiScale);
+        position = Vector2.Clamp(position, inset, Vector2.Max(inset, pixelSize - inset));
+
+        var top = position - new Vector2(0, size);
+        var right = position + new Vector2(size, 0);
+        var bottom = position + new Vector2(0, size);
+        var left = position - new Vector2(size, 0);
+        handle.DrawLine(top, right, color);
+        handle.DrawLine(right, bottom, color);
+        handle.DrawLine(bottom, left, color);
+        handle.DrawLine(left, top, color);
+
+        var labelScale = uiScale * 0.8f;
+        var dimensions = handle.GetDimensions(font, label, labelScale);
+        var x = position.X + size + 2f * uiScale;
+        if (x + dimensions.X > pixelSize.X)
+            x = position.X - size - 2f * uiScale - dimensions.X;
+
+        handle.DrawString(font, new Vector2(MathF.Max(0, x), position.Y + size), label, labelScale, color);
     }
 
     private static void DrawRing(DrawingHandleScreen handle, Vector2 centre, float radius, Color color, bool dashed)

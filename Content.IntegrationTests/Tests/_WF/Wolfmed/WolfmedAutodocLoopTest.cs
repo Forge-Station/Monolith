@@ -1,4 +1,6 @@
 #nullable enable
+using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared._WF.Wolfmed.CCVar;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -36,7 +38,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(AutodocSystem))]
-public sealed class WolfmedAutodocLoopTest : GameTest
+public sealed class WolfmedAutodocLoopTest : WolfmedGameTest
 {
     [TestPrototypes]
     private const string Prototypes = @"
@@ -182,7 +184,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         await server.WaitIdleAsync();
         await server.WaitPost(() => server.System<WolfmedWoundRuleSystem>().ForcedRoll = 0f);
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid torso = default;
 
@@ -264,7 +266,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid leg = default;
 
@@ -323,7 +325,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid arm = default;
 
@@ -370,7 +372,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
 
         await server.WaitAssertion(() =>
@@ -411,13 +413,16 @@ public sealed class WolfmedAutodocLoopTest : GameTest
     [Test]
     public async Task TendClosesThePartAndIgnoresTheRestOfTheBodyTest()
     {
+        // Revival pass: a Slash of 22 or more always opens an artery, which on a ladder takes the cut over and refuses
+        // treatment until it is repaired; this test is the tend of the cut itself.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         // A plain cut: the W2 rules would otherwise roll a severed artery, which refuses every treatment
         // while it pumps and is not what "tend a moderate cut" measures.
         await server.WaitPost(() => server.System<WolfmedWoundRuleSystem>().ForcedRoll = 1f);
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid torso = default;
         EntityUid hand = default;
@@ -478,7 +483,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid body = default;
         EntityUid jug = default;
@@ -572,7 +577,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid leg = default;
 
@@ -630,7 +635,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid leg = default;
 
@@ -677,7 +682,7 @@ public sealed class WolfmedAutodocLoopTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         Entity<AutodocComponent> pod = default;
         EntityUid body = default;
 

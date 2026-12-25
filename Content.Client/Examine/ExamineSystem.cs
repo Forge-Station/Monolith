@@ -156,6 +156,11 @@ namespace Content.Client.Examine
             // since there's probably one open already if it's coming in from the server.
             var entity = GetEntity(ev.EntityUid);
 
+            // Forge-Change-Start: the reply can outlive the examined entity
+            if (!Exists(entity))
+                return;
+            // Forge-Change-End
+
             OpenTooltip(player.Value, entity, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget);
             UpdateTooltipInfo(player.Value, entity, ev.Message, ev.Verbs);
             RaiseServerInfoShown(entity, ev.Message, ev.KnowTarget); // WOLFGATE(ExamineCard): fills the character card with server info

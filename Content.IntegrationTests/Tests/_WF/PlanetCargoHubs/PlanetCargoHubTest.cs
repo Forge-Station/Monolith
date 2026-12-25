@@ -207,8 +207,8 @@ public sealed class PlanetCargoHubTest
             maps.CreateMap(out var mapId);
             server.System<PointOfInterestSystem>().GenerateDepots(mapId, depotProtos, out var depots);
             var names = depots.Select(depot => entMan.GetComponent<MetaDataComponent>(depot).EntityName).ToList();
-            // Forge-Change: the server runs in ru-RU, so compare against the localized name.
-            var expected = server.ResolveDependency<ILocalizationManager>().GetString("wf-planet-cargo-hub-b");
+            // Forge-Change: the space depots are named in Russian in their prototypes.
+            var expected = "Грузовое депо B";
             Assert.That(names, Is.EquivalentTo(new[] { expected }));
             var stations = server.System<StationSystem>();
             foreach (var depot in depots)

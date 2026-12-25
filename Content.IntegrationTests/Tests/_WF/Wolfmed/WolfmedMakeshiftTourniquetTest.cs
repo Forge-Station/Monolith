@@ -1,4 +1,5 @@
 #nullable enable
+using Content.IntegrationTests.Tests._WF.EngineCompat;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
@@ -24,7 +25,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedTourniquetSlipSystem))]
-public sealed class WolfmedMakeshiftTourniquetTest : GameTest
+public sealed class WolfmedMakeshiftTourniquetTest : WolfmedGameTest
 {
     private const string Makeshift = "WFWolfmedMakeshiftTourniquet";
 
@@ -32,7 +33,7 @@ public sealed class WolfmedMakeshiftTourniquetTest : GameTest
     [Test]
     public async Task JumpsuitTearsIntoAMakeshiftTourniquetTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid user = default, held = default, worn = default;
 
         await Server.WaitPost(() =>
@@ -76,7 +77,7 @@ public sealed class WolfmedMakeshiftTourniquetTest : GameTest
     [Test]
     public async Task MakeshiftTourniquetStopsTheBleedButSlipsOnAHardHitTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid patient = default, medic = default, attacker = default, strap = default;
         EntityUid right = default, left = default;
@@ -164,7 +165,7 @@ public sealed class WolfmedMakeshiftTourniquetTest : GameTest
     [Test]
     public async Task SlippedStrapReleasesTheFootTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid patient = default, attacker = default;
 
@@ -206,7 +207,7 @@ public sealed class WolfmedMakeshiftTourniquetTest : GameTest
     [Test]
     public async Task BleedStartingOnAnOldWoundUnderAStrapIsTiedOffTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid patient = default, attacker = default;
 
@@ -254,7 +255,7 @@ public sealed class WolfmedMakeshiftTourniquetTest : GameTest
     }
 
     private EntityUid[] Straps() =>
-        SEntMan.EntityQuery<WolfmedMakeshiftTourniquetComponent>().Select(strap => strap.Owner).ToArray();
+        SEntMan.EntityQuery<WolfmedMakeshiftTourniquetComponent>().Select(strap => strap.Uid()).ToArray();
 
     private EntityUid SpawnInHand(EntityUid user, string id, TestMapData map)
     {

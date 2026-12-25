@@ -44,7 +44,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// <remarks>Times are asserted as order plus a ±20% band, with every CVar the arithmetic reads pinned.</remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedOrganThresholdSystem))]
-public sealed class WolfmedConsequencesTest : GameTest
+public sealed class WolfmedConsequencesTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
     private const float Scale = 3.4f;
@@ -128,7 +128,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task OrganCalibrationTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         string[] slots = ["lungs", "heart", "liver", "stomach", "kidneys"];
 
@@ -190,19 +190,19 @@ public sealed class WolfmedConsequencesTest : GameTest
             Routing.TryApplyPartDamage(clean, s.Part(clean, BodyPartType.Torso), Spec("Piercing", 10), shooter);
             Assert.That(slots.All(slot => Hp(clean, slot) >= 25f), Is.True, "a hit at the reach line reached an organ.");
 
-            // Same shot, same organ damage, saturated or not (plan §6.2): a torso already holding its 250 hands the
+            // Same shot, same organ damage, saturated or not (plan §6.2): a torso already holding its 200 hands the
             // organ step the whole hit, exactly as a fresh one does. The saturating hits sit on the line.
             var fresh = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             var saturated = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             var freshTorso = s.Part(fresh, BodyPartType.Torso);
             var saturatedTorso = s.Part(saturated, BodyPartType.Torso);
-            for (var i = 0; i < 26; i++)
+            for (var i = 0; i < 21; i++)
                 Routing.TryApplyPartDamage(saturated, saturatedTorso, Spec("Piercing", 10), shooter);
 
             Assert.Multiple(() =>
             {
                 Assert.That(SEntMan.GetComponent<DamageableComponent>(saturatedTorso).TotalDamage.Float(),
-                    Is.EqualTo(250f).Within(0.01f), "the torso is not saturated.");
+                    Is.EqualTo(200f).Within(0.01f), "the torso is not saturated.");
                 Assert.That(slots.All(slot => Hp(saturated, slot) >= 25f), Is.True, "saturating reached an organ.");
             });
 
@@ -225,7 +225,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task LungRouteTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -280,7 +280,7 @@ public sealed class WolfmedConsequencesTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.ArrestBlood, 0.30f);
         await OverrideCVar(Side.Server, WolfmedCVars.DefibBlood, 0.25f);
         await OverrideCVar(Side.Server, WolfmedCVars.ArrestCauseMemorySeconds, 300f);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -345,7 +345,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task BrainInjuryInputTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var alerts = SEntMan.System<WolfmedConditionAlertSystem>();
         EntityUid attacker = default, struck = default, glancing = default;
@@ -435,7 +435,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task IpcCoreInputTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid damaged = default, scratched = default;
 
@@ -495,7 +495,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task ElectricalHeartBandTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -521,7 +521,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task CrushInternalBleedBandTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -557,7 +557,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task StumpTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -638,7 +638,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task BarotraumaPartTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateVacuumTestMap();
         var s = new WolfmedScenario(SEntMan);
         var hits = new Dictionary<EntityUid, int>();
         var hitSystem = SEntMan.System<WolfmedPartHitSystem>();
@@ -693,7 +693,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task BlastHeadTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var explosion = SEntMan.System<WolfmedExplosionSystem>();
         EntityUid attacker = default, control = default;
@@ -703,11 +703,12 @@ public sealed class WolfmedConsequencesTest : GameTest
             var graph = SEntMan.System<SharedBodySystem>();
             attacker = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
 
-            // Slash 200 is the head's sever threshold: the next finishing hit would take it off.
+            // Slash 200 was the head's sever threshold. Revival pass: a capped head is never armed by piled-up damage,
+            // so the blast below is the only thing that could take it.
             var masked = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             var head = s.Part(masked, BodyPartType.Head);
             Routing.TryApplyPartDamage(masked, head, Spec("Slash", 200), attacker);
-            Assert.That(SEntMan.GetComponent<WoundableComponent>(head).Severable, Is.True);
+            Assert.That(SEntMan.GetComponent<WoundableComponent>(head).Severable, Is.False);
 
             // The whole blast on the head: Onyx's explosion roll saturates at progress 2.
             Routing.TryRouteDistributedDamage(masked, Spec("Piercing", 500), TargetBodyPart.Head,
@@ -755,7 +756,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task HeartBandTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid healthy = default, weak = default;
 
@@ -804,7 +805,7 @@ public sealed class WolfmedConsequencesTest : GameTest
     public async Task IpcTorsoLastsAsLongAsAHumanChestTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>

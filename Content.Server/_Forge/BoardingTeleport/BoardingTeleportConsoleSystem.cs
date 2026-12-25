@@ -251,7 +251,9 @@ public sealed partial class BoardingTeleportConsoleSystem : EntitySystem
             default,
             new List<ShuttleBeaconObject>(),
             new List<ShuttleExclusionObject>(),
-            WFFtlDriveStatus.Missing);
+            WFFtlDriveStatus.Missing,
+            default, ShuttleBioScanStatus.None, false,
+            default, default, ShuttleCloakingStatus.None, ShuttleConsoleMapScreenMode.BioScan);
 
         TryGetPrimaryPlatform(ent.Owner, out var platformUid, out var platform);
         var distanceScale = GetDistanceScale(ent);

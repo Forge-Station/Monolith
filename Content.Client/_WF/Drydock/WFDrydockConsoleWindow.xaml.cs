@@ -49,6 +49,9 @@ public sealed partial class WFDrydockConsoleWindow : FancyWindow
     /// <summary>Raised when the break key is pressed and confirmed.</summary>
     public event Action? OnBreakPressed;
 
+    /// <summary>Raised when the clean Drift button is pressed.</summary>
+    public event Action? OnCleanDriftPressed;
+
     /// <summary>Raised when the cancel booking button is pressed.</summary>
     public event Action? OnCancelBookingPressed;
 
@@ -89,6 +92,7 @@ public sealed partial class WFDrydockConsoleWindow : FancyWindow
         _quote.EmptyText = _salvage.EmptyText = Loc.GetString("drydock-console-materials-none");
         RepairButton.OnPressed += _ => OnRepairPressed?.Invoke();
         BreakButton.OnPressed += _ => OnBreakPressed?.Invoke();
+        CleanDriftButton.OnPressed += _ => OnCleanDriftPressed?.Invoke();
         BreakButton.Text = Loc.GetString("drydock-ui-break-key");
         BreakButton.ConfirmationText = Loc.GetString("drydock-ui-break-confirm");
         CancelBookingButton.OnPressed += _ => OnCancelBookingPressed?.Invoke();
@@ -131,7 +135,7 @@ public sealed partial class WFDrydockConsoleWindow : FancyWindow
 
         // Right: the hull survey and repair key, the cranes' supplies, the refit bay, and the berth's lights and booking.
         var counters = Row(_tiles, _parts, _damage);
-        var survey = Panel("drydock-ui-repairs", Column(counters, _quote, _progress, _eta, RepairButton, _salvage, BreakButton), padding: 10, gap: 4);
+        var survey = Panel("drydock-ui-repairs", Column(counters, _quote, _progress, _eta, RepairButton, CleanDriftButton, _salvage, BreakButton), padding: 10, gap: 4);
         var supplies = new ScrollContainer { HScrollEnabled = false, HorizontalExpand = true, SetHeight = SupplyListHeight };
         supplies.AddChild(_supplyList);
         _suppliesPanel = Panel("drydock-ui-supplies", supplies, padding: 10, gap: 4);
@@ -287,6 +291,9 @@ public sealed partial class WFDrydockConsoleWindow : FancyWindow
         _salvage.Visible = state.CanBreak && !state.Working;
         _salvage.SetRows(BillRows(state.BreakYield, new Dictionary<string, int>()));
         _salvage.Lit = state.BreakYield.Count > 0;
+        CleanDriftButton.Visible = state.CleanDriftPrice > 0 && !state.Working;
+        CleanDriftButton.Text = Loc.GetString("drydock-ui-clean-drift", ("price", state.CleanDriftPrice.ToString("N0", CultureInfo.InvariantCulture)));
+        CleanDriftButton.Disabled = blocked;
         BreakButton.Visible = state.CanBreak;
         BreakButton.Disabled = state.ShipName is null || state.Working || !state.Breakable || blocked;
 

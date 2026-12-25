@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Shared._WF.BloodColour; // Forge-Change: the server blood colour system is not ported
 using Content.Server._WF.BloodTrail;
 using Content.Server._WF.Cleaning;
 using Content.Server.Body.Components;
@@ -31,7 +32,7 @@ namespace Content.Server._WF.Wolfmed.Gore;
 /// be an entity because decals draw under walls; a floor splat is a cleanable decal, so space cleaner
 /// already washes it off.
 /// </remarks>
-public sealed class WolfmedGoreSystem : EntitySystem
+public sealed partial class WolfmedGoreSystem : EntitySystem
 {
     [Dependency] private WFDecalCleaningSystem _cleaning = default!;
     [Dependency] private DecalSystem _decals = default!;
@@ -141,9 +142,12 @@ public sealed class WolfmedGoreSystem : EntitySystem
         return null;
     }
 
-    /// <summary>The colour of whatever this body bleeds, or null when it does not bleed at all.</summary>
+    /// <summary>The colour of whatever this body bleeds, the profile's own if it picked one, or null when it does not bleed at all.</summary>
     public Color? GetBloodColor(EntityUid body)
     {
+        if (TryComp(body, out WFBloodColourComponent? own) && own.Color is { } colour) // Forge-Change: read the component
+            return colour;
+
         return TryComp(body, out BloodstreamComponent? bloodstream) &&
                _prototypes.TryIndex<ReagentPrototype>(bloodstream.BloodReagent, out var reagent)
             ? reagent.SubstanceColor
@@ -174,8 +178,7 @@ public sealed class WolfmedGoreSystem : EntitySystem
         // blood goes (Wolfmed's splats and gibs, BloodTrail's prints), so a spilled cup never washes a mapper's paint.
         if (TryComp(gridUid, out DecalGridComponent? decalGrid))
         {
-            var bounds = _lookup.GetLocalBounds(tile, grid.TileSize).Enlarged(0.5f).Translated(new Vector2(-0.5f, -0.5f));
-            foreach (var (index, decal) in _decals.GetDecalsIntersecting(gridUid, bounds, decalGrid).ToList())
+            foreach (var (index, decal) in _decals.GetDecalsIntersecting(gridUid, WashBounds(tile, grid), decalGrid).ToList())
             {
                 if (!_cleaning.IsCleanable(decal) || !IsBloodDecal(decal.Id) || spent + DecalCleanCost > budget)
                     continue;
@@ -186,6 +189,12 @@ public sealed class WolfmedGoreSystem : EntitySystem
         }
 
         return spent;
+    }
+
+    /// <summary>The reach of one wash: the tile and half a tile around it, as CleanDecalsReaction has it.</summary>
+    private Box2 WashBounds(Vector2i tile, MapGridComponent grid)
+    {
+        return _lookup.GetLocalBounds(tile, grid.TileSize).Enlarged(0.5f).Translated(new Vector2(-0.5f, -0.5f));
     }
 
     /// <summary>Every decal Wolfmed leaves starts with this: the floor splats and the gibs.</summary>
@@ -213,7 +222,7 @@ public sealed class WolfmedGoreSystem : EntitySystem
         float tiles,
         Color color)
     {
-        var start = _map.TileIndicesFor(grid.Owner, grid.Comp, _transform.GetMapCoordinates(xform.Owner));
+        var start = _map.TileIndicesFor(grid.Owner, grid.Comp, _transform.GetMapCoordinates(xform));
         // The walk is in the grid's own frame; the angle is a world angle, so the grid's rotation comes off.
         var step = (angle - _transform.GetWorldRotation(grid.Owner)).ToVec();
         var reach = Math.Max(1, (int) MathF.Round(tiles));

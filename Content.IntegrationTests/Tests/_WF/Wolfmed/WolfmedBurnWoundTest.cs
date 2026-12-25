@@ -1,4 +1,6 @@
 #nullable enable
+using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared._WF.Wolfmed.CCVar;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -34,8 +36,13 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedCauterySystem))]
-public sealed class WolfmedBurnWoundTest : GameTest
+public sealed class WolfmedBurnWoundTest : WolfmedGameTest
 {
+    private static readonly EntProtoId WFWolfmedSkinGraftProto = "WFWolfmedSkinGraft";
+    private static readonly EntProtoId WFSurgeryStepGraftSkinProto = "WFSurgeryStepGraftSkin";
+    private static readonly EntProtoId WFSurgeryGraftSkinProto = "WFSurgeryGraftSkin";
+    private static readonly ProtoId<WoundPrototype> WFWolfmedCharringWoundProto = "WFWolfmedCharringWound";
+
     /// <summary>
     /// A burn that reaches its critical stage leaves charred tissue, which nothing in a medkit reaches and
     /// which the graft surgery is the only exit from.
@@ -43,11 +50,13 @@ public sealed class WolfmedBurnWoundTest : GameTest
     [Test]
     public async Task CharringComesOffTheBurnsTopStageTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var prototypes = server.ResolveDependency<IPrototypeManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -87,10 +96,10 @@ public sealed class WolfmedBurnWoundTest : GameTest
             // The graft step treats it outright, which is the whole of the surgery's effect.
             Assert.Multiple(() =>
             {
-                Assert.That(prototypes.HasIndex<EntityPrototype>("WFWolfmedSkinGraft"));
-                Assert.That(prototypes.HasIndex<EntityPrototype>("WFSurgeryStepGraftSkin"));
-                Assert.That(prototypes.HasIndex<EntityPrototype>("WFSurgeryGraftSkin"));
-                Assert.That(prototypes.Index<WoundPrototype>("WFWolfmedCharringWound").DamageTypes, Is.Empty);
+                Assert.That(prototypes.HasIndex(WFWolfmedSkinGraftProto));
+                Assert.That(prototypes.HasIndex(WFSurgeryStepGraftSkinProto));
+                Assert.That(prototypes.HasIndex(WFSurgeryGraftSkinProto));
+                Assert.That(prototypes.Index<WoundPrototype>(WFWolfmedCharringWoundProto).DamageTypes, Is.Empty);
             });
 
             wounds.TreatWound(charring, FixedPoint2.MaxValue);
@@ -105,10 +114,12 @@ public sealed class WolfmedBurnWoundTest : GameTest
     [Test]
     public async Task BurnAtItsCapEscalatesIntoCharringTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -143,10 +154,12 @@ public sealed class WolfmedBurnWoundTest : GameTest
     [Test]
     public async Task HeatSealsBleedingWoundsTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -215,7 +228,7 @@ public sealed class WolfmedBurnWoundTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -277,7 +290,7 @@ public sealed class WolfmedBurnWoundTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -316,6 +329,20 @@ public sealed class WolfmedBurnWoundTest : GameTest
                     "the burn itself stays and heals like any other.");
                 Assert.That(residue.Wash(body), Is.Zero);
             });
+
+            // The burn healing changes its severity; that must not put the residue back.
+            wounds.ChangeSeverity(FindWound(entities, wounds, torso, "WFWolfmedChemicalBurnWound"), -2);
+            residue.Update(5f);
+            Assert.Multiple(() =>
+            {
+                Assert.That(entities.HasComponent<WolfmedChemicalBurnComponent>(torso), Is.False,
+                    "a healing burn stays rinsed.");
+                Assert.That(Damage(entities, torso, "Caustic"), Is.LessThanOrEqualTo(washed));
+            });
+
+            Damage(entities, body, TargetBodyPart.Torso, "Caustic", 20);
+            Assert.That(entities.HasComponent<WolfmedChemicalBurnComponent>(torso), Is.True,
+                "fresh acid on a rinsed burn is residue again.");
         });
     }
 
@@ -329,7 +356,7 @@ public sealed class WolfmedBurnWoundTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -385,7 +412,7 @@ public sealed class WolfmedBurnWoundTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var locale = server.ResolveDependency<ILocalizationManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

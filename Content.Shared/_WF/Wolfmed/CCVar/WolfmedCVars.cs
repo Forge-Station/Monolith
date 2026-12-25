@@ -143,6 +143,14 @@ public sealed class WolfmedCVars
     public static readonly CVarDef<float> ConsciousnessPainOut =
         CVarDef.Create("wolfmed.consc_pain_out", 1.4f, CVar.SERVERONLY);
 
+    /// <summary>
+    /// The weight each further part's pain carries in the body's pain, worst part first: 1, this, this squared...
+    /// Ships at 1, the plain sum: at 0.6 a body burning all over, which is pain spread across every part, stopped
+    /// going down in a fire. A Downed patient is a painkiller's job. The faint line always reads the plain sum.
+    /// </summary>
+    public static readonly CVarDef<float> PainSpreadFalloff =
+        CVarDef.Create("wolfmed.pain_spread_falloff", 1f, CVar.SERVER | CVar.REPLICATED);
+
     /// <summary>Blood volume fraction at or below which a body goes Downed.</summary>
     public static readonly CVarDef<float> ConsciousnessBloodDown =
         CVarDef.Create("wolfmed.consc_blood_down", 0.5f, CVar.SERVERONLY);
@@ -199,9 +207,39 @@ public sealed class WolfmedCVars
     public static readonly CVarDef<float> BrainArrestSeconds =
         CVarDef.Create("wolfmed.brain_arrest_seconds", 180f, CVar.SERVERONLY);
 
-    /// <summary>Seconds of not breathing at all that drain brain oxygenation from full to nothing.</summary>
+    /// <summary>
+    /// Seconds of not breathing at all (no air, no lungs) that drain brain oxygenation from full to nothing. Was 180:
+    /// with wolfmed.airloss_full 100 a body with no air stood for three minutes (Downed at 185 s, in arrest at 256), and
+    /// "going out without oxygen takes a long time to die". With 90 and 30, measured: Downed at 76 s, Unconscious at 84,
+    /// in arrest at 111. Never counted while the heart is stopped, which is wolfmed.brain_arrest_seconds' alone.
+    /// </summary>
     public static readonly CVarDef<float> BrainAirlossSeconds =
-        CVarDef.Create("wolfmed.brain_airloss_seconds", 180f, CVar.SERVERONLY);
+        CVarDef.Create("wolfmed.brain_airloss_seconds", 90f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The same clock for breathing that goes on but falls short: damaged lungs and a sedative overdose, each at its own
+    /// level. Split from wolfmed.brain_airloss_seconds so that speeding up no air leaves these where they were.
+    /// </summary>
+    public static readonly CVarDef<float> BrainWeakBreathSeconds =
+        CVarDef.Create("wolfmed.brain_weak_breath_seconds", 180f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Seconds of hard vacuum with no pressure suit and no air that drain brain oxygenation from full to nothing: the
+    /// air leaves the lungs at once, with no Asphyxiation ramp. 0 turns the vacuum drain off. Measured, a naked human in
+    /// space: Downed at 29 s, Unconscious at 36, in arrest at 85 (was 75, 126 and 172, all three the cold's). The
+    /// cooling core slows the end: the arrest lands just before the brain's cold protection reaches a tenth, about
+    /// 66 s in, and a slower clock than this puts it past two minutes.
+    /// </summary>
+    public static readonly CVarDef<float> BrainVacuumSeconds =
+        CVarDef.Create("wolfmed.brain_vacuum_seconds", 55f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The share of the vacuum drain a body still breathing from internals takes: a mask keeps air in the lungs, not
+    /// pressure on the body. 1 makes internals worthless without a suit, 0 makes them a full answer. Measured at 0.75:
+    /// Downed at 39 s, Unconscious at 52, and the cold stops the heart at 172 as before.
+    /// </summary>
+    public static readonly CVarDef<float> BrainVacuumBreathingFactor =
+        CVarDef.Create("wolfmed.brain_vacuum_breathing_factor", 0.75f, CVar.SERVERONLY);
 
     /// <summary>
     /// Seconds at <see cref="BrainBloodFull"/> blood that drain oxygenation from full to nothing. 600 since playtest 5
@@ -218,6 +256,13 @@ public sealed class WolfmedCVars
     /// <summary>Blood volume fraction at which the blood drain is at its full rate.</summary>
     public static readonly CVarDef<float> BrainBloodFull =
         CVarDef.Create("wolfmed.brain_blood_full", 0.3f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Blood, as a fraction of the pool, the analyzer's brain-safe transfusion figure aims above
+    /// <see cref="BrainBloodStart"/>. A patient left exactly on the line hovered there and never woke.
+    /// </summary>
+    public static readonly CVarDef<float> TransfuseSafeMargin =
+        CVarDef.Create("wolfmed.transfuse_safe_margin", 0.1f, CVar.SERVERONLY);
 
     /// <summary>
     /// Seconds of late sepsis that drain brain oxygenation from full to nothing. 0 since playtest 5: septic shock
@@ -368,10 +413,18 @@ public sealed class WolfmedCVars
 
     /// <summary>
     /// Asphyxiation at which a suffocating body counts as not breathing at all. Read only while the respirator
-    /// is actually suffocating; leftover damage on a breathing body is bookkeeping.
+    /// is actually suffocating; leftover damage on a breathing body is bookkeeping. The respirator deals 0.5 a
+    /// second, so 30 is a minute of held breath (was 100, over three).
     /// </summary>
     public static readonly CVarDef<float> AirlossFull =
-        CVarDef.Create("wolfmed.airloss_full", 100f, CVar.SERVERONLY);
+        CVarDef.Create("wolfmed.airloss_full", 30f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Asphyxiation a second that a living wound host with no respirator sheds while its heart beats: the 1 a breath
+    /// cycle a breathing body recovers. A species that does not breathe had no way to lose it at all. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> BreathlessRecovery =
+        CVarDef.Create("wolfmed.breathless_recovery", 0.5f, CVar.SERVERONLY);
 
     /// <summary>Brain oxygenation a successful shock or a brain repair leaves at the least.</summary>
     public static readonly CVarDef<float> PostShockOxygenation =
@@ -554,9 +607,10 @@ public sealed class WolfmedCVars
     // M1b: burns and caps (plan §3.7, §6, OD11, OD12).
 
     /// <summary>
-    /// Per-part ceiling for damage nobody dealt, as a fraction of the part's lowest destruction threshold (arm
-    /// and leg 168, hand and foot 144 since M3 raised the limbs' Blunt and Heat rungs, head 400). A part without one (the torso) keeps its own cap. What the
-    /// ceiling trims still grows wounds and fluid loss; it is only not stored. Zero turns it off.
+    /// Per-part ceiling for damage nobody dealt, as a fraction of the part's damage cap (revival pass: torso 160,
+    /// head, arm and leg 80, hand and foot 48), or of its lowest destruction threshold for a part with no cap. What
+    /// the ceiling trims still grows wounds and fluid loss, up to the wound ladders' top rung; it is only not stored.
+    /// Zero turns it off.
     /// </summary>
     public static readonly CVarDef<float> AmbientPartCapFraction =
         CVarDef.Create("wolfmed.ambient_part_cap_fraction", 0.8f, CVar.SERVER | CVar.REPLICATED);
@@ -677,6 +731,22 @@ public sealed class WolfmedCVars
         CVarDef.Create("wolfmed.organ_hit_cap", 3f, CVar.SERVERONLY);
 
     /// <summary>
+    /// How much of a hit's organ damage the part's overflow carries, 0 to 1; the share the part stored always counts.
+    /// 1 is the M1b behaviour: a full torso still hands the organs the whole hit. Below 1 a full chest stops hurting
+    /// what is inside it, which leaves a chassis whose death runs through its core nearly unkillable by chest fire.
+    /// The head's overflow always counts in full.
+    /// </summary>
+    public static readonly CVarDef<float> OrganOverflowFactor =
+        CVarDef.Create("wolfmed.organ_overflow_factor", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Whether an organ at 0 health is torn out and deleted, Onyx's behaviour. Off (revival pass): it stays in at 0,
+    /// failed and switched off, and the organ heal surgery brings it back.
+    /// </summary>
+    public static readonly CVarDef<bool> OrganDestructionRemoves =
+        CVarDef.Create("wolfmed.organ_destruction_removes", false, CVar.SERVERONLY);
+
+    /// <summary>
     /// Damaged lungs as a breathing input (plan §3.3): (impaired line - lung health fraction) / impaired line,
     /// times this, while the lungs are under their impaired line. Zero turns the route off.
     /// </summary>
@@ -786,11 +856,24 @@ public sealed class WolfmedCVars
         CVarDef.Create("wolfmed.reagent_toxin_factor", 0.5f, CVar.SERVERONLY);
 
     /// <summary>
+    /// Wound severity a metabolising reagent closes per unit of damage it heals, on the worst open wounds of the healed
+    /// types. 0 leaves wounds to the 0.15 that removed damage takes off them.
+    /// </summary>
+    public static readonly CVarDef<float> ReagentWoundMend =
+        CVarDef.Create("wolfmed.reagent_wound_mend", 1f, CVar.SERVERONLY);
+
+    /// <summary>
     /// What a hit on a wound host in Avali stasis keeps before it becomes a wound. The stock stasis healed back half
-    /// of the flat total after the fact, which a wound host does not read.
+    /// of the flat total after the fact, which a wound host does not read. 1 is the whole hit.
     /// </summary>
     public static readonly CVarDef<float> StasisDamageFactor =
-        CVarDef.Create("wolfmed.stasis_damage_factor", 0.5f, CVar.SERVERONLY);
+        CVarDef.Create("wolfmed.stasis_damage_factor", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Seconds a wound host can hold Avali stasis before it ends by itself and the cooldown starts. 0 is no limit.
+    /// </summary>
+    public static readonly CVarDef<float> StasisMaxSeconds =
+        CVarDef.Create("wolfmed.stasis_max_seconds", 60f, CVar.SERVERONLY);
 
     /// <summary>
     /// Share of a wound host's blood each point of spawn Bloodloss takes (a corpse's preset damage, a medical
@@ -1122,4 +1205,33 @@ public sealed class WolfmedCVars
     /// <summary>One swing of a blunt weapon from which an execution crushes the head. Above a maintenance jack in both hands (45).</summary>
     public static readonly CVarDef<float> ExecutionBluntHeavy =
         CVarDef.Create("wolfmed.execution_blunt_heavy", 50f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Wound ladders (revival pass): a part holds one wound of each kind, which gets worse rather than more wounds
+    /// piling up beside it. Off is the old stacking.
+    /// </summary>
+    public static readonly CVarDef<bool> WoundLadders =
+        CVarDef.Create("wolfmed.wound_ladders", true, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Where a wound pushed past its maximum opens the next rung of its ladder, as a share of that rung's maximum,
+    /// before the excess is added.
+    /// </summary>
+    public static readonly CVarDef<float> WoundLadderEntry =
+        CVarDef.Create("wolfmed.wound_ladder_entry", 0.5f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// The share of a lesser wound's severity, rescaled to the worse wound already on the part, that it adds there.
+    /// One hit can make a cut, its tendon and its artery together; at 1 they summed into one far worse bleed.
+    /// </summary>
+    public static readonly CVarDef<float> WoundLadderLowerShare =
+        CVarDef.Create("wolfmed.wound_ladder_lower_share", 0f, CVar.SERVERONLY);
+
+    /// <summary>
+    /// Lets a mindless body off-planet skip its life upkeep while no player is within about 48-64 m on its map, it is
+    /// not bleeding or critical, and its grid is not piloted or in FTL. Off by default so tests, which have no
+    /// players, keep every body running.
+    /// </summary>
+    public static readonly CVarDef<bool> OffPlanetDormancy =
+        CVarDef.Create("wolfmed.off_planet_dormancy", false, CVar.SERVERONLY);
 }

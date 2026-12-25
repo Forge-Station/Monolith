@@ -32,7 +32,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// the medkit grid to 6x2 and put it back.
 /// </remarks>
 [TestFixture]
-public sealed class WolfmedAvailabilityTest : GameTest
+public sealed class WolfmedAvailabilityTest : WolfmedGameTest
 {
     /// <summary>
     /// Items Wolfmed added, or relies on, that a player has to be able to get hold of: vended, printed, or inside
@@ -162,14 +162,14 @@ public sealed class WolfmedAvailabilityTest : GameTest
                     continue;
 
                 var inner = new List<string>();
-                if (proto.TryGetComponent<StorageFillComponent>(out var fill, factory))
+                if (proto.TryComp<StorageFillComponent>(out var fill, factory))
                 {
                     inner.AddRange(fill.Contents
                         .Where(entry => entry.PrototypeId != null)
                         .Select(entry => entry.PrototypeId!.Value.Id));
                 }
 
-                if (proto.TryGetComponent<FlatpackComponent>(out var flatpack, factory) && flatpack.Entity is { } unpacked)
+                if (proto.TryComp<FlatpackComponent>(out var flatpack, factory) && flatpack.Entity is { } unpacked)
                     inner.Add(unpacked.Id);
 
                 foreach (var next in inner)
@@ -247,7 +247,7 @@ public sealed class WolfmedAvailabilityTest : GameTest
         var entities = server.ResolveDependency<IEntityManager>();
         var prototypes = server.ResolveDependency<IPrototypeManager>();
         var factory = server.ResolveDependency<IComponentFactory>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -262,7 +262,7 @@ public sealed class WolfmedAvailabilityTest : GameTest
                         $"{id} does not contain {content}: the fill overflowed or the entry was dropped.");
 
                     // ITEMS: every certain entry, not just the one named, so the last item in a full kit counts.
-                    if (prototypes.Index<EntityPrototype>(id).TryGetComponent<StorageFillComponent>(out var fill, factory))
+                    if (prototypes.Index<EntityPrototype>(id).TryComp<StorageFillComponent>(out var fill, factory))
                     {
                         foreach (var entry in fill.Contents)
                         {
@@ -287,7 +287,7 @@ public sealed class WolfmedAvailabilityTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -339,7 +339,7 @@ public sealed class WolfmedAvailabilityTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var prototypes = server.ResolveDependency<IPrototypeManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         foreach (var (flatpack, expected) in Flatpacks)
         {

@@ -142,7 +142,12 @@ public sealed partial class SalvageSystem
         foreach (var (index, mission) in _wfBoard)
             data.Missions[index] = mission;
 
-        data.NextOffer = _wfBoardNextOffer;
+        // Forge-Change-Start: a board that still has free offers keeps its old time; a past NextOffer would rebuild
+        // every console every tick
+        data.NextOffer = _wfBoardNextOffer > _timing.CurTime
+            ? _wfBoardNextOffer
+            : _timing.CurTime + TimeSpan.FromSeconds(_cooldown);
+        // Forge-Change-End
         EnsureComp<WFPlanetExpeditionComponent>(station).Offers.Clear();
     }
 

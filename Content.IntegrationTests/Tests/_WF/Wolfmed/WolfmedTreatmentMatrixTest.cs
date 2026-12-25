@@ -1,3 +1,5 @@
+using Content.IntegrationTests.Fixtures.Attributes;
+using Content.Shared._WF.Wolfmed.CCVar;
 using System.Collections.Generic;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
@@ -34,7 +36,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WoundHealingSystem))]
-public sealed class WolfmedTreatmentMatrixTest : GameTest
+public sealed class WolfmedTreatmentMatrixTest : WolfmedGameTest
 {
     /// <summary>
     /// PLAN5 §6.2 T-P5-15. The six cells: <c>{Biological, Mechanical, Electrical}</c> against an organic wound
@@ -45,10 +47,12 @@ public sealed class WolfmedTreatmentMatrixTest : GameTest
     [Test]
     public async Task TreatmentCapabilityMatrixTest()
     {
+        // Revival pass: this pins one wound's own behaviour, not what the wound ladders fold together.
+        await OverrideCVar(Side.Server, WolfmedCVars.WoundLadders, false);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -139,7 +143,7 @@ public sealed class WolfmedTreatmentMatrixTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -210,7 +214,7 @@ public sealed class WolfmedTreatmentMatrixTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

@@ -46,8 +46,11 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedGoreSystem))]
-public sealed class WolfmedGoreTest : GameTest
+public sealed class WolfmedGoreTest : WolfmedGameTest
 {
+    private static readonly ProtoId<ReagentPrototype> WaterProto = "Water";
+    private static readonly ProtoId<ReagentPrototype> SpaceCleanerProto = "SpaceCleaner";
+
     // --- G1 ---------------------------------------------------------------------------------------
 
     /// <summary>
@@ -66,7 +69,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var protoMan = server.ResolveDependency<IPrototypeManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         await server.WaitAssertion(() =>
         {
             var decals = entities.System<DecalSystem>();
@@ -77,7 +80,7 @@ public sealed class WolfmedGoreTest : GameTest
             var wall = entities.SpawnEntity("WFWolfmedBloodSplatWall", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
             Assert.That(entities.HasComponent<WolfmedCleanableComponent>(wall), Is.True);
 
-            var water = protoMan.Index<ReagentPrototype>("Water");
+            var water = protoMan.Index<ReagentPrototype>(WaterProto);
             Assert.That(water.TileReactions.Any(r => r is WolfmedCleanSplats), Is.True, "water does not clean Wolfmed's blood.");
             var grid = entities.GetComponent<MapGridComponent>(map.Grid);
             var tile = entities.System<SharedMapSystem>().GetTileRef(map.Grid, grid, coords);
@@ -100,7 +103,7 @@ public sealed class WolfmedGoreTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -163,7 +166,7 @@ public sealed class WolfmedGoreTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -201,7 +204,7 @@ public sealed class WolfmedGoreTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitPost(() => Floor(entities, map, 4));
 
@@ -246,7 +249,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var prototypes = server.ProtoMan;
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -288,7 +291,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var clientEntities = Pair.Client.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var spray = EntityUid.Invalid;
 
         await server.WaitPost(() => Floor(entities, map, 4));
@@ -341,7 +344,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var clientEntities = Pair.Client.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var colour = Color.White;
         var wallSplat = EntityUid.Invalid;
 
@@ -432,7 +435,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var prototypes = server.ProtoMan;
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitPost(() => Floor(entities, map, 4));
 
@@ -440,7 +443,7 @@ public sealed class WolfmedGoreTest : GameTest
         {
             // The reagent that purges cleanable decals also runs the Wolfmed reaction, so one mop stroke
             // takes both halves of a splat.
-            var cleaner = prototypes.Index<ReagentPrototype>("SpaceCleaner");
+            var cleaner = prototypes.Index<ReagentPrototype>(SpaceCleanerProto);
             Assert.That(cleaner.TileReactions.Any(reaction => reaction is WolfmedCleanSplats), Is.True,
                 "space cleaner does not know about the wall splats.");
 
@@ -490,7 +493,7 @@ public sealed class WolfmedGoreTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -613,7 +616,7 @@ public sealed class WolfmedGoreTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var clientEntities = Pair.Client.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var body = EntityUid.Invalid;
 
         await server.WaitAssertion(() =>
@@ -705,7 +708,7 @@ public sealed class WolfmedGoreTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {

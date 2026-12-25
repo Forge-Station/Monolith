@@ -81,6 +81,7 @@ wolfmed-cause-hypoxia-source-lungs = отказ лёгких
 wolfmed-cause-hypoxia-source-circulation = нарушение кровообращения
 wolfmed-cause-hypoxia-source-sepsis = сепсис
 wolfmed-cause-hypoxia-source-sedation = замедление дыхания
+wolfmed-cause-hypoxia-source-vacuum = воздействие вакуума
 wolfmed-cause-hypoxia-symptom = Вы не можете вдохнуть.
 wolfmed-cause-hypoxia-help = Выберитесь на воздух. Устраните причину кислородного голодания.
 wolfmed-cause-hypoxia-help-out = Вам нужен пригодный для дыхания воздух или баллон, а также устранение причины удушья.

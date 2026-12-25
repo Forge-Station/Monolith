@@ -1,0 +1,77 @@
+# Forge-Change: restored from Wolfgate, lost when the _WF prototypes were reorganised
+- type: entity
+  parent: ArcadeBase
+  id: WFDoomArcade
+  name: freedoom arcade
+  description: An arcade cabinet running Freedoom.
+  components:
+  - type: ActivatableUI
+    key: enum.DoomArcadeUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.DoomArcadeUiKey.Key:
+        type: DoomArcadeBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: WFGameCabinet
+  - type: Computer
+    board: WFDoomArcadeComputerCircuitboard
+
+- type: entity
+  parent: WFDoomArcade
+  id: WFFreedoom2Arcade
+  name: freedoom phase 2 arcade
+  description: An arcade cabinet running Freedoom Phase 2.
+  components:
+  - type: WFGameCabinet
+    game: WFGameFreedoom2
+  - type: Computer
+    board: WFFreedoom2ComputerCircuitboard
+
+# Sold by John Wolfgate and the Wolfgate vendor.
+- type: entity
+  parent: BaseNFFlatpack
+  id: WFDoomArcadeFlatpack
+  name: freedoom arcade flatpack
+  description: A flatpack used for constructing a freedoom arcade cabinet.
+  components:
+  - type: Flatpack
+    entity: WFDoomArcade
+  - type: Sprite
+    layers:
+    - state: service_music
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: WFDoomArcadeComputerCircuitboard
+  name: freedoom arcade board
+  description: A computer printed circuit board for a freedoom arcade cabinet.
+  components:
+  - type: ComputerBoard
+    prototype: WFDoomArcade
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: WFFreedoom2ArcadeFlatpack
+  name: freedoom phase 2 arcade flatpack
+  description: A flatpack used for constructing a freedoom phase 2 arcade cabinet.
+  components:
+  - type: Flatpack
+    entity: WFFreedoom2Arcade
+  - type: Sprite
+    layers:
+    - state: service_music
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: WFFreedoom2ComputerCircuitboard
+  name: freedoom phase 2 arcade board
+  description: A computer printed circuit board for a freedoom phase 2 arcade cabinet.
+  components:
+  - type: ComputerBoard
+    prototype: WFFreedoom2Arcade

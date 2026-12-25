@@ -24,8 +24,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedLifeSystem))]
-public sealed class WolfmedArrestLooksDeadTest : GameTest
+public sealed class WolfmedArrestLooksDeadTest : WolfmedGameTest
 {
+    private static readonly ProtoId<HealthIconPrototype> WFHealthIconWolfmedArrestProto = "WFHealthIconWolfmedArrest";
+
     [TestPrototypes]
     private const string Prototypes = @"
 # Starts under its own suffocation threshold, so the first respirator update either gasps or does not.
@@ -49,7 +51,7 @@ public sealed class WolfmedArrestLooksDeadTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -78,7 +80,7 @@ public sealed class WolfmedArrestLooksDeadTest : GameTest
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid breathing = default;
         EntityUid arrested = default;
 
@@ -122,7 +124,7 @@ public sealed class WolfmedArrestLooksDeadTest : GameTest
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();
         var locale = server.ResolveDependency<ILocalizationManager>();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
@@ -165,7 +167,7 @@ public sealed class WolfmedArrestLooksDeadTest : GameTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(protos.TryIndex<HealthIconPrototype>("WFHealthIconWolfmedArrest", out var icon), Is.True,
+            Assert.That(protos.TryIndex<HealthIconPrototype>(WFHealthIconWolfmedArrestProto, out var icon), Is.True,
                 "the arrest HUD icon prototype is missing.");
 
             Assert.That(icon!.Icon, Is.InstanceOf<SpriteSpecifier.Rsi>());

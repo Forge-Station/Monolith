@@ -26,6 +26,7 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Stunnable;
 using Content.Shared.Traits.Assorted;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;
@@ -42,7 +43,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// <remarks>Times are asserted as order plus a ±20% band, with every CVar the arithmetic reads pinned.</remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedFluidLossSystem))]
-public sealed class WolfmedBurnScenarioTest : GameTest
+public sealed class WolfmedBurnScenarioTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
     private const float FaintSeconds = 20f;
@@ -119,13 +120,14 @@ public sealed class WolfmedBurnScenarioTest : GameTest
     /// <summary>
     /// The uncapped-fire measurement (plan §3.7, §14): a human in a 10-stack fire in station air, never patting
     /// it out. Records every hit's Total as the dispatcher hands it on (what the fire really did, stored or
-    /// not), what was stored, burn severity, fluid loss and blood over time. The burn rate is set against it.
+    /// not), what was stored, burn severity, fluid loss and blood over time. Since Monolith#4831 this fire lands
+    /// about 250 Heat and puts the patient down for a while; before it, 1615 and an arrest.
     /// </summary>
     [Test]
     public async Task FireMeasurementTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;
         var parts = new List<(string Name, EntityUid Id)>();
@@ -155,6 +157,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         var lines = new List<string>();
         var fireOut = -1;
         var arrest = -1;
+        var downed = false;
         try
         {
             for (var second = 0; second <= 300; second += 10)
@@ -166,6 +169,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                         fireOut = second;
                     if (s.Life.InArrest(a) && arrest < 0)
                         arrest = second;
+                    downed |= s.State(a) != WolfmedConsciousness.Up;
 
                     var alive = parts.Where(p => !SEntMan.Deleted(p.Id)).ToList();
                     storedHeat = alive.Sum(p => PartHeat(p.Id));
@@ -189,9 +193,9 @@ public sealed class WolfmedBurnScenarioTest : GameTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(totalHeat, Is.GreaterThan(1000f), "the fire landed far less Heat than measured (1615).");
+            Assert.That(totalHeat, Is.InRange(150f, 500f), "the fire landed far from the Heat measured (252).");
             Assert.That(fireOut, Is.GreaterThan(0), "the fire never went out.");
-            Assert.That(arrest, Is.GreaterThan(fireOut), "the untreated burns never arrested the patient.");
+            Assert.That(downed, Is.True, "the fire never put the patient down.");
         });
     }
 
@@ -206,7 +210,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
     public async Task BurnScenarioTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;
         EntityUid b = default;
@@ -216,9 +220,9 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         {
             s.SetAir(map.MapUid, true);
             s.KeepGrid(map.Grid);
-            a = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+            a = SEntMan.SpawnEntity(WolfmedScenario.BurnPatient, map.GridCoords);
             // Far enough apart that neither body can set the other alight again.
-            b = SEntMan.SpawnEntity("MobHuman", new MapCoordinates(new Vector2(40f, 40f), map.MapId));
+            b = SEntMan.SpawnEntity(WolfmedScenario.BurnPatient, new MapCoordinates(new Vector2(40f, 40f), map.MapId));
         });
         await RunSeconds(2);
 
@@ -304,6 +308,14 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                     if (MathF.Abs(now - 60f) < 0.1f)
                     {
                         SEntMan.System<FlammableSystem>().Extinguish(b);
+                        // Where the fire's hits pile up on one part, its organs take the overflow; a chest's leaves the lungs
+                        // short of air at random. The treatment checked here is for the burns, so the organs start it whole.
+                        foreach (var (organ, _) in SEntMan.System<SharedBodySystem>().GetBodyOrgans(b))
+                        {
+                            if (SEntMan.TryGetComponent<WolfmedOrganComponent>(organ, out var health))
+                                SEntMan.System<Content.Shared._Onyx.Body.Systems.OrganHealthSystem>().SetHealth((organ, health), health.MaxHealth);
+                        }
+
                         Fluid.Tick(0f);
                         rateBeforeDressing = Fluid.GetRate(b);
                         foreach (var part in Parts(b))
@@ -364,9 +376,15 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                 var mob = SEntMan.System<MobStateSystem>();
                 Assert.That(mob.IsDead(b), Is.False, "the treated patient died.");
                 Assert.That(s.Life.InArrest(b), Is.False);
-                Assert.That(s.State(b), Is.AnyOf(WolfmedConsciousness.Up, WolfmedConsciousness.Downed));
+                Assert.That(s.State(b), Is.AnyOf(WolfmedConsciousness.Up, WolfmedConsciousness.Downed),
+                    $"the treated patient is {s.State(b)} from {s.Vitals(b).Cause} ({s.Vitals(b).HypoxiaSource}): oxygenation {s.Life.GetOxygenation(b):0.00}, lungs {s.Life.LungDamageLevel(b):0.00}, blood {s.Blood(b):P0}.");
                 Assert.That(s.Blood(b), Is.GreaterThanOrEqualTo(bloodB540 - 0.005f), "the treated patient's blood is still falling.");
             });
+
+            // The fire's organ hits can leave the brain under its Downed line, which only surgery lifts; this step is
+            // about what the opiate does to the burns' pain, so the brain is put back first.
+            if (s.Life.GetBrainOrgan(b) is { } brain)
+                SEntMan.System<Content.Shared._Onyx.Body.Systems.OrganHealthSystem>().SetHealth(brain, brain.Comp.MaxHealth);
 
             SEntMan.System<BloodstreamSystem>().TryAddToChemicals(b, new Solution("WFWolfmedOpiate", FixedPoint2.New(5)));
         });
@@ -378,20 +396,31 @@ public sealed class WolfmedBurnScenarioTest : GameTest
             await Server.WaitPost(() => stood = s.State(b) == WolfmedConsciousness.Up);
         }
 
-        Assert.That(stood, Is.True, "an opiate did not stand the treated burn patient up.");
+        var why = "";
+        await Server.WaitPost(() =>
+        {
+            var vitals = s.Vitals(b);
+            var chem = SEntMan.System<Content.Shared.Chemistry.EntitySystems.SharedSolutionContainerSystem>();
+            var stream = SEntMan.GetComponent<BloodstreamComponent>(b);
+            var opiate = chem.TryGetSolution(b, stream.ChemicalSolutionName, out _, out var sol)
+                ? sol.GetTotalPrototypeQuantity("WFWolfmedOpiate").Float() : -1f;
+            why = $" state {vitals.State}, cause {vitals.Cause}/{vitals.CauseSource}, opiate left {opiate:0.0} u, " +
+                  $"vomits {SEntMan.GetComponentOrNull<Content.Server._WF.Wolfmed.Life.WolfmedConditionEmoteComponent>(b)?.VomitCount ?? 0}";
+        });
+        Assert.That(stood, Is.True, "an opiate did not stand the treated burn patient up." + why);
     }
 
     /// <summary>
-    /// Same hit, same consequences, saturated or not (P8, plan §6.2). A torso at its 250 and a fresh one each take
+    /// Same hit, same consequences, saturated or not (P8, plan §6.2). A torso at its 200 (revival pass; was 250) and a fresh one each take
     /// the same five stabs: per stab the wound growth, the bleed-rate change and the Total handed on match; the
-    /// saturated torso stores nothing (Applied 0, Overflow the whole stab), never fractures, stays at 250 with its
+    /// saturated torso stores nothing (Applied 0, Overflow the whole stab), never fractures, stays at 200 with its
     /// pain at the clamp; one event per stab; the accumulator and the body total count Applied only.
     /// </summary>
     [Test]
     public async Task SaturatedTorsoTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid sat = default, fresh = default, attacker = default, satTorso = default, freshTorso = default;
 
@@ -409,8 +438,8 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                 SEntMan.EnsureComponent<PainNumbnessComponent>(body);
 
             // Saturate with a burn: a separate wound, so the stabs' own wound starts equal on both torsos.
-            Routing.TryApplyPartDamage(sat, satTorso, Spec("Heat", 250), attacker, ignoreResistances: true);
-            Assert.That(Stored(satTorso), Is.EqualTo(250f).Within(0.01f), "the torso did not saturate at 250.");
+            Routing.TryApplyPartDamage(sat, satTorso, Spec("Heat", 200), attacker, ignoreResistances: true);
+            Assert.That(Stored(satTorso), Is.EqualTo(200f).Within(0.01f), "the torso did not saturate at 200.");
         });
 
         var events = new Dictionary<EntityUid, List<PartDamageAppliedEvent>>();
@@ -472,7 +501,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
 
                 Assert.Multiple(() =>
                 {
-                    Assert.That(Stored(satTorso), Is.EqualTo(250f).Within(0.01f), "the saturated torso's store moved.");
+                    Assert.That(Stored(satTorso), Is.EqualTo(200f).Within(0.01f), "the saturated torso's store moved.");
                     Assert.That(SEntMan.GetComponent<DamageableComponent>(sat).TotalDamage, Is.EqualTo(satBody),
                         "the saturated body's total drifted with overflow.");
                     Assert.That(SEntMan.System<WoundFractureSystem>().GetFracture(satTorso), Is.Null, "overflow fractured the torso.");
@@ -490,9 +519,9 @@ public sealed class WolfmedBurnScenarioTest : GameTest
     }
 
     /// <summary>
-    /// The ceilings (P31, plan §6.1). The admin part command passes them and can destroy a limb; an arm in the fire
-    /// stores its ceiling (168 since M3 raised the Blunt and Heat rungs; 0.8 of the Slash rung 210) while its burn
-    /// keeps growing; a corpse stops at the corpse ceiling. A tick that crosses the
+    /// The ceilings (P31, plan §6.1). The admin part command passes the fire ceiling up to the part's cap and can arm
+    /// a limb for severing (revival pass: a capped limb is never destroyed by damage); an arm in the fire stores its
+    /// ceiling (0.8 of its cap of 100) while its burn keeps growing; a corpse stops at the corpse ceiling. A tick that crosses the
     /// ceiling raises one event whose Applied + Overflow is the tick, and grows the burn and its fluid loss exactly
     /// as the same tick with no ceiling does; the accumulator counts Applied only.
     /// </summary>
@@ -500,7 +529,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
     public async Task AmbientCeilingTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid admin = default;
 
@@ -513,28 +542,28 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         });
         await RunSeconds(1);
 
-        // --- The admin part command: past 600 in all, and a limb destroyed. ---
+        // --- The admin part command: past the fire ceiling up to each part's cap, and a limb armed. ---
         var net = SEntMan.GetNetEntity(admin);
         await Pair.WaitCommand($"damage Heat 240 true {net} LeftLeg");
         await Pair.WaitCommand($"damage Heat 240 true {net} RightLeg");
         await Pair.WaitCommand($"damage Piercing 200 true {net} Torso");
         await Server.WaitAssertion(() =>
         {
-            Assert.That(PartHeat(s.Part(admin, BodyPartType.Leg, BodyPartSymmetry.Left)), Is.EqualTo(240f).Within(0.01f),
-                "the admin command was held at the ceiling.");
-            Assert.That(SEntMan.GetComponent<DamageableComponent>(admin).TotalDamage, Is.GreaterThan(FixedPoint2.New(600)),
-                "the admin command could not pass 600.");
+            Assert.That(PartHeat(s.Part(admin, BodyPartType.Leg, BodyPartSymmetry.Left)), Is.EqualTo(100f).Within(0.01f),
+                "the admin command was held at the fire ceiling, or passed the leg's cap.");
+            Assert.That(SEntMan.GetComponent<DamageableComponent>(admin).TotalDamage, Is.EqualTo(FixedPoint2.New(400)),
+                "two legs and the torso at their caps of 100, 100 and 200.");
         });
 
         EntityUid rightArm = default;
         await Server.WaitPost(() => rightArm = s.Part(admin, BodyPartType.Arm, BodyPartSymmetry.Right));
-        await Pair.WaitCommand($"damage Blunt 410 true {net} RightArm"); // M3 (P19): the Blunt rung is 400
+        await Pair.WaitCommand($"damage Blunt 410 true {net} RightArm"); // 100 stored, 310 over: past the Blunt threshold of 250
         await RunSeconds(1);
         await Server.WaitAssertion(() =>
-            Assert.That(SEntMan.System<SharedBodySystem>().BodyHasChild(admin, rightArm), Is.False,
-                "the admin command could not destroy a limb."));
+            Assert.That(SEntMan.GetComponent<WoundableComponent>(rightArm).Severable, Is.True,
+                "the admin command could not arm a limb."));
 
-        // --- An arm in the fire: stores its ceiling (168), the burn keeps growing. ---
+        // --- An arm in the fire: stores its ceiling (80), the burn keeps growing. ---
         EntityUid burning = default, burningArm = default;
         await Server.WaitAssertion(() =>
         {
@@ -545,13 +574,13 @@ public sealed class WolfmedBurnScenarioTest : GameTest
             for (var i = 0; i < 45; i++)
             {
                 Routing.TryApplyPartDamage(burning, burningArm, Spec("Heat", 5), null, ignoreResistances: true);
-                if (i == 34)
+                if (i == 16)
                     burnAtCeiling = BurnSeverity(burningArm);
             }
 
             Assert.Multiple(() =>
             {
-                Assert.That(Stored(burningArm), Is.EqualTo(168f).Within(0.5f), "the arm is not held at 0.8 x 210.");
+                Assert.That(Stored(burningArm), Is.EqualTo(80f).Within(0.5f), "the arm is not held at 0.8 x 100.");
                 Assert.That(BurnSeverity(burningArm), Is.GreaterThan(burnAtCeiling), "the burn stopped growing at the ceiling.");
             });
         });
@@ -591,10 +620,10 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                 var openArm = s.Part(open, BodyPartType.Arm, BodyPartSymmetry.Left);
                 var parts = SEntMan.System<WolfmedBodyPartSystem>();
 
-                // Both arms at 166 Heat and a 166 burn, 2 under the ceiling; the open one got there with it off.
-                Routing.TryApplyPartDamage(capped, cappedArm, Spec("Heat", 166), null, ignoreResistances: true);
+                // Both arms at 78 Heat and a 78 burn, 2 under the ceiling; the open one got there with it off.
+                Routing.TryApplyPartDamage(capped, cappedArm, Spec("Heat", 78), null, ignoreResistances: true);
                 parts.WithCeilingBypass(open, () =>
-                    Routing.TryApplyPartDamage(open, openArm, Spec("Heat", 166), null, ignoreResistances: true));
+                    Routing.TryApplyPartDamage(open, openArm, Spec("Heat", 78), null, ignoreResistances: true));
                 Assert.That(BurnSeverity(cappedArm), Is.EqualTo(BurnSeverity(openArm)).Within(0.01f));
 
                 events.Clear();
@@ -616,7 +645,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
                         "Applied is not the room under the ceiling.");
                     Assert.That(events[capped][0].Overflow?.DamageDict.GetValueOrDefault("Heat").Float() ?? 0f,
                         Is.EqualTo(8f).Within(0.01f), "Overflow is not what the ceiling cut.");
-                    Assert.That(Stored(cappedArm), Is.EqualTo(168f).Within(0.01f), "Applied was not the room under the ceiling.");
+                    Assert.That(Stored(cappedArm), Is.EqualTo(80f).Within(0.01f), "Applied was not the room under the ceiling.");
                     Assert.That(cappedReturn?.DamageDict.GetValueOrDefault("Heat").Float() ?? 0f, Is.EqualTo(2f).Within(0.01f),
                         "the accumulator counted overflow.");
                     Assert.That(BurnSeverity(cappedArm) - cappedBurn, Is.EqualTo(BurnSeverity(openArm) - openBurn).Within(0.01f),
@@ -641,7 +670,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         await Pin();
         await OverrideCVar(Side.Server, WolfmedCVars.InfectionEnabled, true);
         await OverrideCVar(Side.Server, WolfmedCVars.InfectionRate, 1f);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
 
         await Server.WaitAssertion(() =>
@@ -690,7 +719,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.CharCrumbleSeconds, crumble);
         await OverrideCVar(Side.Server, WolfmedCVars.CharCrumbleLimbMultiplier, 2f);
         await OverrideCVar(Side.Server, WolfmedCVars.CharCrumbleGapSeconds, 10f);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid body = default, hand = default, arm = default, head = default, torso = default;
 
@@ -774,7 +803,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
     public async Task DownedCanPatOutFireTest()
     {
         await Pin();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;
 
@@ -782,7 +811,7 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         {
             s.SetAir(map.MapUid, true);
             s.KeepGrid(map.Grid);
-            a = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+            a = SEntMan.SpawnEntity(WolfmedScenario.BurnPatient, map.GridCoords);
         });
         await RunSeconds(1);
         await Server.WaitPost(() => SEntMan.System<FlammableSystem>().SetFireStacks(a, 10, ignite: true));
@@ -796,9 +825,20 @@ public sealed class WolfmedBurnScenarioTest : GameTest
 
         Assert.That(downed, Is.True, "the fire never put the patient down, so the test proves nothing.");
         // Still burning, but slowly: at ten stacks the pain climbs from the Downed line to a faint within the
-        // wait below. Past the fall's own short stun, which cancels every action.
+        // wait below.
         await Server.WaitPost(() => SEntMan.System<FlammableSystem>().SetFireStacks(a, 1, ignite: true));
-        await RunSeconds(3);
+
+        // The pain shock (130) sits just past the Downed line (128.25), so its two-second stun, which cancels every
+        // action, starts with the fall or with a later burn. Poll until the body is not stunned and resist on that
+        // same tick: nothing runs in between, so a stun that is still to come cannot get in first.
+        var stunned = true;
+        for (var i = 0; i < 25 && stunned; i++)
+        {
+            await RunSeconds(0.2f);
+            await Server.WaitPost(() => stunned = SEntMan.HasComponent<StunnedComponent>(a));
+        }
+
+        Assert.That(stunned, Is.False, "the pain shock's stun never passed.");
         await Server.WaitAssertion(() =>
         {
             Assert.That(s.State(a), Is.EqualTo(WolfmedConsciousness.Downed));

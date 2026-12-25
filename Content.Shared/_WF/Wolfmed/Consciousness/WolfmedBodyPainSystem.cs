@@ -5,12 +5,13 @@ using Content.Shared.Body.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Configuration;
+using Robust.Shared.Network;
 using Robust.Shared.Timing;
 
 namespace Content.Shared._WF.Wolfmed.Consciousness;
 
 /// <summary>The Wolfmed half of Onyx's <see cref="PainSystem"/>: one pain number per body.</summary>
-// A body's pain is min(soft cap, Σ parts), suppression is shared out once across the parts, and the pain shock reads
+// A body's pain is min(soft cap, the parts summed with wolfmed.pain_spread_falloff), suppression is shared out once across the parts, and the pain shock reads
 // its lines from CVars. Adrenaline does not lower pain; it speeds the crawl and lifts the Downed do-after penalty.
 public sealed partial class WolfmedBodyPainSystem : EntitySystem
 {
@@ -18,24 +19,58 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedBodySystem _body = default!;
+    [Dependency] private INetManager _net = default!;
 
-    public FixedPoint2 ShockThreshold => FixedPoint2.New(_cfg.GetCVar(WolfmedCVars.PainShockThreshold));
+    // Cached cvars. The server-only ones exist on the server alone; elsewhere they stay null and are read as before.
+    private float _painShockThreshold;
+    private float _painShockRearm;
+    private float _adrenalineSeconds;
+    private float _adrenalineCrawlMultiplier;
+    private float _partPainCapArm;
+    private float _partPainCapHand;
+    private float _partPainCapLeg;
+    private float _partPainCapFoot;
+    private float _painSpreadFalloff;
+    private float? _painLooseRecovery;
+    private float? _painScale;
+    private float? _painFloorRest;
+    private float? _painFloorSettleSeconds;
+    private readonly List<float> _partPains = new();
 
-    public FixedPoint2 ShockRearm => FixedPoint2.New(_cfg.GetCVar(WolfmedCVars.PainShockRearm));
+    public FixedPoint2 ShockThreshold => FixedPoint2.New(_painShockThreshold);
 
-    public TimeSpan AdrenalineTime => TimeSpan.FromSeconds(MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.AdrenalineSeconds)));
+    public FixedPoint2 ShockRearm => FixedPoint2.New(_painShockRearm);
 
-    public float AdrenalineCrawlMultiplier => MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.AdrenalineCrawlMultiplier));
+    public TimeSpan AdrenalineTime => TimeSpan.FromSeconds(MathF.Max(0f, _adrenalineSeconds));
+
+    public float AdrenalineCrawlMultiplier => MathF.Max(0f, _adrenalineCrawlMultiplier);
 
     /// <summary>Pain a second a part sheds from the share no open wound backs (playtest 4).</summary>
-    public FixedPoint2 LooseRecovery => FixedPoint2.New(MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.PainLooseRecovery)));
+    public FixedPoint2 LooseRecovery => FixedPoint2.New(MathF.Max(0f, (_painLooseRecovery ?? _cfg.GetCVar(WolfmedCVars.PainLooseRecovery))));
 
     /// <summary>Playtest 5: wolfmed.pain_scale, on every gain and every floor.</summary>
-    public float PainScale => MathF.Max(0f, _cfg.GetCVar(WolfmedCVars.PainScale));
+    public float PainScale => MathF.Max(0f, (_painScale ?? _cfg.GetCVar(WolfmedCVars.PainScale)));
 
     public override void Initialize()
     {
         base.Initialize();
+        Subs.CVar(_cfg, WolfmedCVars.PainShockThreshold, value => _painShockThreshold = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PainShockRearm, value => _painShockRearm = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.AdrenalineSeconds, value => _adrenalineSeconds = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.AdrenalineCrawlMultiplier, value => _adrenalineCrawlMultiplier = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PartPainCapArm, value => _partPainCapArm = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PartPainCapHand, value => _partPainCapHand = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PartPainCapLeg, value => _partPainCapLeg = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PartPainCapFoot, value => _partPainCapFoot = value, true);
+        Subs.CVar(_cfg, WolfmedCVars.PainSpreadFalloff, value => _painSpreadFalloff = value, true);
+        if (_net.IsServer)
+        {
+            Subs.CVar(_cfg, WolfmedCVars.PainLooseRecovery, value => _painLooseRecovery = value, true);
+            Subs.CVar(_cfg, WolfmedCVars.PainScale, value => _painScale = value, true);
+            Subs.CVar(_cfg, WolfmedCVars.PainFloorRest, value => _painFloorRest = value, true);
+            Subs.CVar(_cfg, WolfmedCVars.PainFloorSettleSeconds, value => _painFloorSettleSeconds = value, true);
+        }
+
         SubscribeLocalEvent<PainComponent, ComponentInit>(OnPainInit);
         SubscribeLocalEvent<WoundHostComponent, ModifyPainGainEvent>(OnModifyPainGain);
     }
@@ -68,8 +103,8 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
         if (floor <= FixedPoint2.Zero)
             return floor;
 
-        var rest = Math.Clamp(_cfg.GetCVar(WolfmedCVars.PainFloorRest), 0f, 1f);
-        var settle = _cfg.GetCVar(WolfmedCVars.PainFloorSettleSeconds);
+        var rest = Math.Clamp((_painFloorRest ?? _cfg.GetCVar(WolfmedCVars.PainFloorRest)), 0f, 1f);
+        var settle = (_painFloorSettleSeconds ?? _cfg.GetCVar(WolfmedCVars.PainFloorSettleSeconds));
         if (rest >= 1f)
             return floor;
 
@@ -102,17 +137,17 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
     {
         return type switch
         {
-            BodyPartType.Arm => _cfg.GetCVar(WolfmedCVars.PartPainCapArm),
-            BodyPartType.Hand => _cfg.GetCVar(WolfmedCVars.PartPainCapHand),
-            BodyPartType.Leg => _cfg.GetCVar(WolfmedCVars.PartPainCapLeg),
-            BodyPartType.Foot => _cfg.GetCVar(WolfmedCVars.PartPainCapFoot),
+            BodyPartType.Arm => _partPainCapArm,
+            BodyPartType.Hand => _partPainCapHand,
+            BodyPartType.Leg => _partPainCapLeg,
+            BodyPartType.Foot => _partPainCapFoot,
             _ => 0f,
         };
     }
 
     /// <summary>
-    /// P13: the pain a body with feeling parts carries is the sum of the parts, capped at its soft cap,
-    /// whatever anything tries to set it to. False for a part, or a body with no part that feels pain.
+    /// P13: the pain a body with feeling parts carries is its parts combined by <see cref="Combine"/>, capped at its
+    /// soft cap, whatever anything tries to set it to. False for a part, or a body with no part that feels pain.
     /// </summary>
     public bool TryGetDerivedPain(EntityUid uid, out FixedPoint2 value)
     {
@@ -120,6 +155,8 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
         if (HasComp<BodyPartComponent>(uid))
             return false;
 
+        var parts = _partPains;
+        parts.Clear();
         var any = false;
         foreach (var (part, _) in _body.GetBodyChildren(uid))
         {
@@ -131,10 +168,31 @@ public sealed partial class WolfmedBodyPainSystem : EntitySystem
             if (HasComp<Content.Shared._WF.Synthetics.WFIsolatedPartComponent>(part))
                 continue;
 
-            value += pain.Value;
+            parts.Add(pain.Value.Float());
         }
 
+        value = FixedPoint2.New(Combine(parts));
         return any;
+    }
+
+    /// <summary>
+    /// Revival pass: parts' pain summed worst first, each one after the first weighted by another factor of
+    /// wolfmed.pain_spread_falloff. One mangled part still counts in full; many light ones no longer add up to the
+    /// same. A falloff of 1 is the plain sum.
+    /// </summary>
+    public float Combine(List<float> parts)
+    {
+        var falloff = Math.Clamp(_painSpreadFalloff, 0f, 1f);
+        parts.Sort((a, b) => b.CompareTo(a));
+        var total = 0f;
+        var weight = 1f;
+        foreach (var pain in parts)
+        {
+            total += MathF.Max(0f, pain) * weight;
+            weight *= falloff;
+        }
+
+        return total;
     }
 
     /// <summary>

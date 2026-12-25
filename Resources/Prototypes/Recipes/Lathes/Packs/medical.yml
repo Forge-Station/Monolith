@@ -87,7 +87,7 @@
   # - HotplateMachineCircuitboard # Frontier: dynamic
   - OperatingTableCircuitboard # Shitmed Change
   - OrganHarvesterMachineCircuitboard # :)
-  - WFAutodocMachineCircuitboard # WOLFGATE(Wolfmed): AUTODOC
+  # - WFAutodocMachineCircuitboard # WOLFGATE(Wolfmed): AUTODOC: researched now, in NFMedicalBoards
 
 # Shitmed
 - type: latheRecipePack

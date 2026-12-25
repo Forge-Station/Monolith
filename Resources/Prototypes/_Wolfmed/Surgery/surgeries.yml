@@ -173,6 +173,47 @@
   - type: WolfmedSurgeryOrganDamagedCondition
     slot: kidneys
 
+# Kidneys can be swapped like the other torso organs; Shitmed ships no kidney surgeries.
+- type: entity
+  parent: SurgeryBase
+  id: WFSurgeryRemoveKidneys
+  name: Remove Kidneys
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganCondition
+    organ:
+    - type: WFKidneys
+
+- type: entity
+  parent: SurgeryBase
+  id: WFSurgeryInsertKidneys
+  name: Insert Kidneys
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - WFSurgeryStepInsertKidneys
+    - SurgeryStepSealOrganWound
+  - type: SurgeryOrganSlotCondition
+    organSlot: kidneys
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganCondition
+    organ:
+    - type: WFKidneys
+    inverse: true
+    reattaching: true
+
 - type: entity
   parent: SurgeryBase
   id: WFSurgeryHealBrain
@@ -253,6 +294,25 @@
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
     woundPrototype: WFWolfmedCharringWound
+
+# Necrosis (W5) ---------------------------------------------------------------
+# A torso or a head cannot be amputated, so dead tissue there is cut out and grafted over. A dead limb still has to
+# come off.
+
+- type: entity
+  parent: SurgeryBase
+  id: WFSurgeryRemoveNecroticFlesh
+  name: Remove Necrotic Flesh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenIncision
+    steps:
+    - WFSurgeryStepRemoveNecroticFlesh
+    - WFSurgeryStepGraftNecroticFlesh
+    - SurgeryStepSealTendWound
+  - type: WolfmedSurgeryNecrosisCondition
+    parts: [ Torso, Head ]
 
 # Mechanical (W6) -------------------------------------------------------------
 # The mechanical repair procedure. Servo damage carries no damage type, so neither the welder nor the cable

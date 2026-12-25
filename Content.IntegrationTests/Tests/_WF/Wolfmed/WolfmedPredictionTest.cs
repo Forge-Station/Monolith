@@ -23,8 +23,10 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedPredictedDamageSystem))]
-public sealed class WolfmedPredictionTest : GameTest
+public sealed class WolfmedPredictionTest : WolfmedGameTest
 {
+    private static readonly ProtoId<DamageTypePrototype> BluntProto = "Blunt";
+
     /// <summary>A damageable with no body and no WoundHostComponent: the client must still predict on it.</summary>
     [TestPrototypes]
     private const string Prototypes = @"
@@ -38,7 +40,7 @@ public sealed class WolfmedPredictionTest : GameTest
     [Test]
     public async Task ClientDoesNotWritePredictedWoundHostDamageTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
 
         EntityUid host = default;
         EntityUid control = default;
@@ -66,7 +68,7 @@ public sealed class WolfmedPredictionTest : GameTest
             var entMan = Client.EntMan;
             var damageable = entMan.System<DamageableSystem>();
             var protos = Client.ResolveDependency<IPrototypeManager>();
-            var blunt = protos.Index<DamageTypePrototype>("Blunt");
+            var blunt = protos.Index<DamageTypePrototype>(BluntProto);
 
             isWoundHost = entMan.HasComponent<WoundHostComponent>(clientHost);
 

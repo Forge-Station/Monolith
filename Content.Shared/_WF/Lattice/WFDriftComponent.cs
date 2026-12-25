@@ -40,11 +40,13 @@ public sealed partial class WFDriftComponent : Component
     [DataField, AutoNetworkedField]
     public WFDriftFlavour Flavour;
 
-    /// <summary>Drift this person feels from where they are, after charm, grounding, sleep and company. Server only.</summary>
+    /// <summary>
+    /// On a person: the Drift they feel from where they are, after their charm, grounding, sleep and company. Server only.
+    /// </summary>
     [DataField]
     public float Felt;
 
-    /// <summary><see cref="Felt"/> in steps of <see cref="LevelStep"/>.</summary>
+    /// <summary><see cref="Felt"/> in steps of <see cref="LevelStep"/>; 0 once it goes stale off the Lattice.</summary>
     [DataField, AutoNetworkedField]
     public int FeltLevel;
 
@@ -52,7 +54,7 @@ public sealed partial class WFDriftComponent : Component
     [DataField]
     public TimeSpan FeltAt;
 
-    /// <summary>Drift soaked into a ship's hull. Drift never falls below it until a drydock cleans it.</summary>
+    /// <summary>On a ship: Drift soaked into the hull from long stays in the Coda. Drift never falls below it until a drydock cleans it.</summary>
     [DataField]
     public float Residue;
 }

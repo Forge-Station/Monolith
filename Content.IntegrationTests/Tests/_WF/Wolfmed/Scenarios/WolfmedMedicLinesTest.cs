@@ -28,7 +28,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedVitalsText))]
-public sealed class WolfmedMedicLinesTest : GameTest
+public sealed class WolfmedMedicLinesTest : WolfmedGameTest
 {
     private async Task PinLines()
     {
@@ -73,7 +73,7 @@ public sealed class WolfmedMedicLinesTest : GameTest
     public async Task AnalyzerStateLinesTest()
     {
         await PinLines();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid up = default, pain = default, bled = default, faint = default, pale = default,
             bledOut = default, hypoxic = default, arrest = default, dead = default, ipc = default;
@@ -170,7 +170,7 @@ public sealed class WolfmedMedicLinesTest : GameTest
                     $"transfuse ≈ {MathF.Ceiling(s.Life.GetTransfusionGuidance(bled).ToBrainSafe)} u"));
                 Assert.That(lines[1], Does.Not.Contain("transfuse"), "the units are on the vitals line too.");
                 Assert.That(s.Life.GetTransfusionGuidance(bled).ToBrainSafe,
-                    Is.EqualTo(0.5f * s.Pool(bled) - s.Blood(bled) * s.Pool(bled)).Within(0.5f));
+                    Is.EqualTo(s.Life.BrainSafeTarget * s.Pool(bled) - s.Blood(bled) * s.Pool(bled)).Within(0.5f));
                 Assert.That(s.Report(bled).BloodBand, Is.EqualTo(WolfmedBloodBand.Weak));
             });
 
@@ -220,7 +220,7 @@ public sealed class WolfmedMedicLinesTest : GameTest
             s.SetBlood(arrest, 0.24f);
             var (units, safe) = s.Life.GetTransfusionGuidance(arrest);
             Assert.That(s.AnalyzerLines(arrest)[^1], Is.EqualTo(
-                $"Defib: refused: blood 24%, transfuse ≈ {MathF.Ceiling(units)} u first (≈ {MathF.Ceiling(safe)} u to 50%)"));
+                $"Defib: refused: blood 24%, transfuse ≈ {MathF.Ceiling(units)} u first (≈ {MathF.Ceiling(safe)} u to 60%)"));
             Assert.That(units, Is.EqualTo((0.35f - 0.24f) * s.Pool(arrest)).Within(1f), "N is the units to 35%.");
             Assert.That(string.Join(" ", s.AnalyzerLines(arrest)), Does.Not.Contain("will work"));
 

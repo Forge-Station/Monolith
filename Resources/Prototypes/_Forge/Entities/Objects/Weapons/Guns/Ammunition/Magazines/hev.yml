@@ -34,7 +34,7 @@
   components:
   - type: BallisticAmmoProvider
     proto: null
-    capacity: 25
+    capacity: 32
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/union.rsi
     layers:
@@ -48,7 +48,7 @@
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeHEVRifle
-    capacity: 25
+    capacity: 32
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/union.rsi
     layers:
@@ -64,7 +64,7 @@
   components:
   - type: BallisticAmmoProvider
     proto: CartridgeHEVRifleXRay
-    capacity: 15
+    capacity: 32
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/union.rsi
     layers:
@@ -120,21 +120,21 @@
     - state: o3
       shader: unshaded
 
-- type: entity
-  parent: BaseMagazineHEVRifle
-  id: MagazineHEVRifleOverpressureDisabler
-  name: AE-AR energy magazine (overpressure disabler)
-  description: A compact magazine of overpressure disabler energy capsules for AE energy rifles.
-  components:
-  - type: BallisticAmmoProvider
-    proto: CartridgeHEVRifleOverpressureDisabler
-    capacity: 10
-  - type: Sprite
-    sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/union.rsi
-    layers:
-    - state: disabler_hs
-    - state: o3
-      shader: unshaded
+#- type: entity
+# parent: BaseMagazineHEVRifle
+# id: MagazineHEVRifleOverpressureDisabler
+#  name: AE-AR energy magazine (overpressure disabler)
+# description: A compact magazine of overpressure disabler energy capsules for AE energy rifles.
+#  components:
+#  - type: BallisticAmmoProvider
+#    proto: CartridgeHEVRifleOverpressureDisabler
+#    capacity: 10
+#  - type: Sprite
+#    sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/union.rsi
+#    layers:
+#    - state: disabler_hs
+#    - state: o3
+#     shader: unshaded
 
 - type: entity
   parent: BaseMagazineHEV
@@ -153,7 +153,7 @@
       tags:
       - CartridgeHEVLMG
     proto: CartridgeHEVLMG
-    capacity: 55
+    capacity: 75
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/heavion.rsi
     layers:
@@ -187,7 +187,7 @@
       tags:
       - CartridgeHEVShotgun
     proto: CartridgeHEVShotgun
-    capacity: 6
+    capacity: 12
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Ammunition/Magazine/energyshotgun.rsi
     layers:

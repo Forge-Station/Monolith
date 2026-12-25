@@ -652,3 +652,14 @@ Entries:
   id: 57
   time: '2026-12-25T11:09:55.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/651
+- author: Fallen-Seraphim
+  changes:
+    - type: Add
+      message: >-
+        Бафф количества патронов в хим магазинах. Добавление
+        аккумуляторов/батарей боевых.
+    - type: Fix
+      message: Специальные сабли убраны из лодаутов.
+  id: 58
+  time: '2026-12-25T11:11:18.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/645

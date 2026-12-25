@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseFactionGearPDVT2 ]
+  parent: [ ClothingOuterHardsuitSyndie ] # Forge-Change-delete: BaseFactionGearPDVT2
   id: ClothingOuterHardsuitPirateScaf
   name: PDV SCAF hardsuit
   description: An old SCAF suit painted in a PDV tan color scheme. The armor feels degraded, but lighter. # WOLFGATE(ArmorBalance): grammar pass.
@@ -55,7 +55,7 @@
     - RogueHardsuit
 
 - type: entity
-  parent: [ ClothingOuterHardsuitSyndie, BaseFactionGearPDVT2 ]
+  parent: [ ClothingOuterHardsuitSyndie ] # Forge-Change-delete: BaseFactionGearPDVT2
   id: ClothingOuterHardsuitAshen
   name: PDV CV-32 combat hardsuit
   description: A combat hardsuit designed by the Phaethon Dynasty. Heavier, but still general-purpose, it sacrifices some of its protection for reinforced ballistic plating. # WOLFGATE(ArmorBalance): grammar pass.
@@ -103,7 +103,7 @@
     coefficient: 0.75
 
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseFactionGearPDVT3 ]
+  parent: [ ClothingOuterHardsuitSyndie ] # Forge-Change-delete: BaseFactionGearPDVT2
   id: ClothingOuterHardsuitPDVMedic
   name: PDV CV-82 combat tacsuit
   description: A fast combat hardsuit designed by the Phaethon Dynasty. The armor features reinforced plating in vital areas. # WOLFGATE(ArmorBalance): grammar pass.

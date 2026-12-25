@@ -325,4 +325,10 @@ graphify-out/*
 
 # Forge-Change-Start: private content cloned next to the public repo, never commit it here
 /MonolithSecrets/
+# Copies made by Scripts/bat/syncSecrets.ps1
+/Resources/Prototypes/_Forge/MonolithSecrets/
+/Resources/Locale/ru-RU/monolith-secrets/
+/Resources/Textures/_Forge/MonolithSecrets/
+/Resources/Audio/_Forge/MonolithSecrets/
+/Resources/Maps/_Forge/MonolithSecrets/
 # Forge-Change-End

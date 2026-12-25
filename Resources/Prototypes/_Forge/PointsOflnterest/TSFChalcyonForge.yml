@@ -74,7 +74,6 @@
             TsfExecutiveOfficer: [ 1, 1 ]
             TsfSeniorOfficer: [ 1, 1 ]
             TsfSeniorAide: [ 2, 2 ]
-            TsfAmbassador: [ 1, 1 ]
             TsfRanger: [ -1, -1 ]
             TsfRecruit: [ -1, -1 ]
             TsfSl: [ 2, 2 ]

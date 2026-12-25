@@ -211,6 +211,11 @@
   - type: Item
     sprite: _Mono/Objects/Materials/plastitaniumglass.rsi
     heldPrefix: plastitaniumglass
+  # Forge-Change-Start: the Glass construction graph builds this sheet
+  - type: Construction
+    graph: Glass
+    node: SheetPlastitaniumGlass1
+  # Forge-Change-End
   - type: Stack
     stackType: PlastitaniumGlass
     count: 1

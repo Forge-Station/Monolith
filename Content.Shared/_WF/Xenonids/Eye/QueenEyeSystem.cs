@@ -442,9 +442,11 @@ public sealed partial class QueenEyeSystem : EntitySystem
         {
             var seed = Data[index];
             var seedXform = EntManager.GetComponent<TransformComponent>(seed);
+            // WOLFGATE(Xenonids): the box is grid-local; a world position only matches on a grid at origin, not on ships
+            var seedPos = Maps.WorldToLocal(Grid.Owner, Grid.Comp, System._transform.GetWorldPosition(seedXform));
             var squircles = Maps.GetLocalTilesIntersecting(Grid.Owner,
                 Grid.Comp,
-                Box2.CenteredAround(System._transform.GetWorldPosition(seedXform), new Vector2(seed.Comp.Range)),
+                Box2.CenteredAround(seedPos, new Vector2(seed.Comp.Range)),
                 ignoreEmpty: false);
 
             lock (VisibleTiles)

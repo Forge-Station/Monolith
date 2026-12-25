@@ -141,6 +141,10 @@
   reward: 8750, 12000
   minutes: 55
   weight: 2
+  # Forge-Change-Start: faction uplink currency
+  credits: 8
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   objective: !type:WFContractSupply
     pick: 2
     premium: 1.5
@@ -163,6 +167,10 @@
   deposit: 1000
   minutes: 60
   weight: 1.5
+  # Forge-Change-Start: faction uplink currency
+  credits: 10
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   harms:
     WFContractorTSFRequisitions: 1
   objective: !type:WFContractSupply
@@ -188,6 +196,10 @@
   minutes: 60
   crewBonus: 0.25
   weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 30
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   objective: !type:WFContractBounty
     encounters: [ WFContractTargetRaiderPair ]
     minDistance: 4000
@@ -205,6 +217,10 @@
   minutes: 55
   crewBonus: 0.25
   weight: 1.5
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   objective: !type:WFContractBounty
     encounters: [ WFContractTargetSmuggler ]
     minDistance: 3500
@@ -222,6 +238,10 @@
   minutes: 70
   crewBonus: 0.25
   weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   objective: !type:WFContractEscort
     encounters: [ WFContractEscortLight ]
     perKilometre: 1125
@@ -240,8 +260,10 @@
   minutes: 55
   crewBonus: 0.25
   weight: 2
+  # Forge-Change-Start: faction uplink currency
   credits: 15
-  creditEntity: Doubloon1
+  creditEntity: ImperialMark1
+  # Forge-Change-End
   objective: !type:WFContractBounty
     encounters: [ WFContractTargetSmuggler, WFContractTargetClaimJumper ]
     minDistance: 3500
@@ -259,8 +281,10 @@
   minutes: 60
   crewBonus: 0.25
   weight: 1.2
+  # Forge-Change-Start: faction uplink currency
   credits: 30
-  creditEntity: Doubloon1
+  creditEntity: ImperialMark1
+  # Forge-Change-End
   objective: !type:WFContractBounty
     encounters: [ WFContractTargetRaiderPair ]
     minDistance: 4000
@@ -276,8 +300,10 @@
   reward: 15000, 20000
   minutes: 60
   weight: 1.5
+  # Forge-Change-Start: faction uplink currency
   credits: 10
-  creditEntity: Doubloon1
+  creditEntity: ImperialMark1
+  # Forge-Change-End
   harms:
     WFContractorTSFRequisitions: 2
   objective: !type:WFContractSupply
@@ -304,8 +330,10 @@
   minutes: 60
   crewBonus: 0.25
   weight: 1.2
+  # Forge-Change-Start: faction uplink currency
   credits: 8
-  creditEntity: Doubloon1
+  creditEntity: ImperialMark1
+  # Forge-Change-End
   objective: !type:WFContractRecovery
     item: WFContractCargoManifest
     minDistance: 3500
@@ -390,6 +418,10 @@
   minCrew: 3
   crewBonus: 0.35
   weight: 1
+  # Forge-Change-Start: faction uplink currency
+  credits: 20
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   harms:
     WFContractorTSFRequisitions: 1
   objective: !type:WFContractSupply
@@ -439,6 +471,10 @@
   reward: 15000, 20000
   minutes: 55
   weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
   harms:
     WFContractorTSFRequisitions: 1
   objective: !type:WFContractSupply

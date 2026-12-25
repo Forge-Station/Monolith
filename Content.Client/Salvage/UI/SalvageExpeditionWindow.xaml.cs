@@ -70,8 +70,8 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             var missionParams = state.Missions[i];
             var config = missionParams.MissionType;
             var mission = _salvage.GetMission(missionParams.MissionType, missionParams.Difficulty, missionParams.Seed);
-            if (missionParams.WfExtraMinutes > 0)
-                mission.Duration += TimeSpan.FromMinutes(missionParams.WfExtraMinutes);
+            if (missionParams.WfSite != null) // Forge-Change: flat hour on every world
+                mission.Duration = Content.Shared._Forge.PlanetExpeditions.ForgePlanetExpeditions.MissionDuration;
 
             // Mission title
             var missionStripe = new StripeBack()

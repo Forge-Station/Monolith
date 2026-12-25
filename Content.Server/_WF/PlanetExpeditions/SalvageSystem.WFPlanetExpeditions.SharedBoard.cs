@@ -261,6 +261,7 @@ public sealed partial class SalvageSystem
         _wfBoard[offer.Index] = offer;
 
         var mission = GetMission(offer.MissionType, offer.Difficulty, offer.Seed);
+        WfLengthen(mission, offer); // Forge-Change
         var active = new WFPlanetExpeditionActive
         {
             Ground = ground,

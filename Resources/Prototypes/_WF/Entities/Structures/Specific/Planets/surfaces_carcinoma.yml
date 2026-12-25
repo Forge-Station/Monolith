@@ -50,19 +50,14 @@
   # Recoloured art, as the blood lake's: a red tint over the blue water sprite read as near black.
   - type: Sprite
     sprite: _WF/Planets/BloodWater/blood-river.rsi
-  - type: SolutionContainerManager
-    solutions:
-      pool:
-        maxVol: 9999999
-        reagents:
-        - ReagentId: Blood
-          Quantity: 9999999
-  - type: SolutionRegeneration
-    solution: pool
-    generated:
+  - type: Solution
+    id: pool
+    solution:
+      maxVol: 9999999
       reagents:
       - ReagentId: Blood
-        Quantity: 100
+        Quantity: 9999999
+  # WOLFGATE(Performance): bottomless pools never need refilling
 - type: entity
   id: WFFaunaCarcinoma
   parent: MarkerBase

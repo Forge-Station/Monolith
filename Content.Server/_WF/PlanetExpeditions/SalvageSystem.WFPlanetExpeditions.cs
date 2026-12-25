@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server._Forge.PlanetExpeditions; // Forge-Change
+using Content.Shared._Forge.PlanetExpeditions; // Forge-Change
 using Content.Server._WF.PlanetExpeditions;
 using Content.Server._WF.PlanetPois;
 using Content.Shared._WF.Planets;
@@ -103,8 +104,7 @@ public sealed partial class SalvageSystem
 
     private static void WfLengthen(SalvageMission mission, SalvageMissionParams missionParams)
     {
-        if (missionParams.WfExtraMinutes > 0)
-            mission.Duration += TimeSpan.FromMinutes(missionParams.WfExtraMinutes);
+        mission.Duration = ForgePlanetExpeditions.MissionDuration; // Forge-Change: flat hour on every world
     }
 
     /// <summary>Spawns the mission's objectives and hostiles on the site's free floor; returns what must be cleared.</summary>
@@ -315,6 +315,7 @@ public sealed partial class SalvageSystem
     private void WfUpdatePlanetExpeditions()
     {
         ForgeUpdateExpeditionRoutes(); // Forge-Change: claimed hulls are flown to their world
+        ForgeUpdateLingeringWorlds(); // Forge-Change
 
         if (_timing.CurTime < _wfNextCheck)
             return;
@@ -477,12 +478,12 @@ public sealed partial class SalvageSystem
         ForgeClearExpeditionTarget(station); // Forge-Change
         RemCompDeferred<ForgeExpeditionRouteComponent>(station); // Forge-Change
 
-        // Forge-Change: only a world spawned for this claim is torn down; a borrowed sector world stays.
-        if (active.OwnsWorld && active.Network != default && !TerminatingOrDeleted(active.Network))
-            _wfNetworks.DeleteNetwork(active.Network);
-
-        if (active.OwnsWorld && active.Body != default && !TerminatingOrDeleted(active.Body)) // Forge-Change
-            QueueDel(active.Body);
+        // Forge-Change-Start: a completed world stays until the mission clock runs out
+        if (completed && active.OwnsWorld)
+            ForgeKeepWorld(station, active);
+        else
+            ForgeDeleteWorld(active);
+        // Forge-Change-End
 
         if (completed)
         {

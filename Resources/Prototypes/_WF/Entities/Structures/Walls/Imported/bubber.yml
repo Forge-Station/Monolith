@@ -42,9 +42,7 @@
   parent: BaseWallTierOne
   id: BubberMineralBronze
   components:
-  - type: Construction
-    graph: ClockworkGirder
-    node: clockworkWall
+  # Forge-Change: the clockwork girder graph does not exist here, so no Construction component
   - type: RCDDeconstructable
     cost: 6
     delay: 8

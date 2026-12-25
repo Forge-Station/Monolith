@@ -72,8 +72,6 @@ public sealed class WFGunnerySupplyTest
                 ("WFGunneryFiniteTest", WFWeaponSupplyKind.Finite),
                 ("WFGunneryInfiniteTest", WFWeaponSupplyKind.Infinite),
                 ("WFGunneryRechargeTest", WFWeaponSupplyKind.Recharging),
-                ("SunnyMagazine", WFWeaponSupplyKind.Infinite),
-                ("WeaponTurretFlare", WFWeaponSupplyKind.Infinite),
             })
             {
                 var uid = em.SpawnEntity(prototype, map.GridCoords);
@@ -88,6 +86,14 @@ public sealed class WFGunnerySupplyTest
                 }
                 em.DeleteEntity(uid);
             }
+            // Forge-Change-Start: ship ammo is finite here, the Sunny autoloader included
+            foreach (var prototype in new[] { "SunnyMagazine", "WeaponTurretFlare" })
+            {
+                var sunny = em.SpawnEntity(prototype, map.GridCoords);
+                Assert.That(system.GetWeaponSupply(sunny).Kind, Is.EqualTo(WFWeaponSupplyKind.Finite), prototype);
+                em.DeleteEntity(sunny);
+            }
+            // Forge-Change-End
             var energy = em.SpawnEntity(null, map.GridCoords);
             var provider = em.AddComponent<ProjectileBatteryAmmoProviderComponent>(energy);
             provider.Shots = 3;

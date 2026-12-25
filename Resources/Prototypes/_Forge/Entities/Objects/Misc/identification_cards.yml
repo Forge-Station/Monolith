@@ -199,15 +199,6 @@
     job: TsfSeniorAide
 
 - type: entity
-  parent: SrIDCard
-  id: TsfAmbassadorIDCard
-  suffix: ТСФ
-  name: federation ambassador ID card
-  components:
-  - type: PresetIdCard
-    job: TsfAmbassador
-
-- type: entity
   parent: DeputyIDCard
   id: TsfRangerIDCard
   suffix: ТСФ

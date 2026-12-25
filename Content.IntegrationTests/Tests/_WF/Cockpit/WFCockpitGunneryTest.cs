@@ -655,7 +655,7 @@ public sealed class WFCockpitGunneryTest
         {
             // Forge-Change: the fork's gunnery state also carries MaxActiveWeapons and WeaponPresets.
             (typeof(FireControlConsoleBoundInterfaceState), 6), (typeof(FireControllableEntry), 6),
-            (typeof(WFCombatConsoleState), 9), (typeof(NavInterfaceState), 8), (typeof(DockingPortState), 10),
+            (typeof(WFCombatConsoleState), 9), (typeof(NavInterfaceState), 8), (typeof(DockingPortState), 11),
         })
         {
             Assert.That(type.GetFields(BindingFlags.Public | BindingFlags.Instance), Has.Length.EqualTo(count),

@@ -44,7 +44,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
                 comp = EnsureComp<AutoSalaryComponent>(uid);
                 comp.LastSalaryAt = _timing.CurTime;
                 comp.JobPrototype = jobId;
-                Dirty(uid, comp);
                 continue;
             }
 
@@ -52,7 +51,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
             {
                 comp.LastSalaryAt = _timing.CurTime;
                 comp.JobPrototype = jobId;
-                Dirty(uid, comp);
                 continue;
             }
 
@@ -63,7 +61,6 @@ public sealed partial class AutoSalarySystem : EntitySystem
                 TryPaySalary(uid, wage, account);
 
             comp.LastSalaryAt = _timing.CurTime;
-            Dirty(uid, comp);
         }
     }
 

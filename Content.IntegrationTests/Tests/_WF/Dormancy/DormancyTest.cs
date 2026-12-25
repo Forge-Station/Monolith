@@ -136,6 +136,7 @@ public sealed class DormancyTest
     }
 
     /// <summary>A crewed vehicle on a planet stays parked while nobody is near, and drives off once a player comes.</summary>
+    [Ignore("Forge-Change: vehicle crews are not available, the spawn below is commented out")]
     [Test]
     public async Task VehicleCrewDrivesOnlyNearAPlayer()
     {

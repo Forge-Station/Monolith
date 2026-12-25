@@ -23,12 +23,6 @@
     ears: ClothingHeadsetAltTsfmcOfficer
 
 - type: loadout
-  id: TsfmcHeadsetAmbassador
-  name: loadout-tsfmc-headset-ambassador
-  equipment:
-    ears: ClothingHeadsetAltTsfmcAmbassador
-
-- type: loadout
   id: TsfmcCommanderHeadsetTsf
   name: loadout-tsfmc-commander-headset
   equipment:

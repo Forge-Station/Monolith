@@ -11,7 +11,7 @@ public static class WFShipCrewJobs
 {
     public static readonly string[] Jobs =
     {
-        "Contractor", "Pilot", "Mercenary", "StationEngineer", "AtmosphericTechnician",
+        "Contractor", "StationEngineer", "AtmosphericTechnician", // Forge-Change: Pilot and Mercenary are disabled
         "MedicalDoctor", "MdMedic", "Chemist", "Paramedic", "SalvageSpecialist",
         "Scientist", "CargoTechnician", "Botanist", "Chef", "Bartender", "Janitor",
     };

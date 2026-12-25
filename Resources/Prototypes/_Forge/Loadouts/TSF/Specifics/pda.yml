@@ -56,20 +56,6 @@
   - LoadoutTsfSeniorAidePDA
 
 - type: loadout
-  id: LoadoutTsfAmbassadorPDA
-  equipment:
-    id: TsfAmbassadorPDA
-
-- type: loadoutGroup
-  id: TsfAmbassadorPDA
-  name: loadout-group-contractor-id
-  hidden: true
-  loadouts:
-  - LoadoutTsfAmbassadorPDA
-  fallbacks:
-  - LoadoutTsfAmbassadorPDA
-
-- type: loadout
   id: LoadoutTsfRangerPDA
   equipment:
     id: TsfRangerPDA

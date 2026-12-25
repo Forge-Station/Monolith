@@ -38,14 +38,6 @@
     job_id: Inquisitor
 
 - type: entity
-  id: ForgeSpawnPointConsul
-  parent: ForgeSpawnPointPraefect
-  name: spawn point Consul
-  components:
-  - type: SpawnPoint
-    job_id: Consul
-
-- type: entity
   id: ForgeSpawnPointPraetorian
   parent: ForgeSpawnPointPraefect
   name: spawn point Praetorian
@@ -174,15 +166,6 @@
   components:
   - type: SpawnPoint
     job_id: TsfSeniorAide
-
-- type: entity
-  id: ForgeSpawnPointTsfAmbassador
-  parent: SpawnPointPublicAffairsLiaison
-  name: spawn point Federation Ambassador
-  suffix: ТСФ
-  components:
-  - type: SpawnPoint
-    job_id: TsfAmbassador
 
 - type: entity
   id: ForgeSpawnPointTsfRanger

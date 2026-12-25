@@ -1,53 +1,109 @@
 # Stand-ins for imported parents this build does not have. Wolfgate entities keep their own sprites and components.
 # Each one inherits a local prototype of the same kind: plants, trees, structures, items, a helmet, a vendor, a wall, weeds.
 
-# parent: BaseTree
+# Forge-Change-Start: these four had no sprite here, so everything built on them was invisible. Restored from Wolfgate.
 - type: entity
-  parent: BaseStructure
+  parent: TgBoneSkullHalf
   id: TgBoneSkullHalf2
-  abstract: true
-  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    overrideDir: North
 - type: entity
-  parent: BaseStructure
+  parent: TgStatueBoneRib
   id: TgStatueBoneRib2
+  components:
+  - type: Sprite
+    overrideDir: North
+- type: entity
   abstract: true
-  categories: [ HideSpawnMenu ]
+  id: RMCPropTyrargoVehicleBase
+  categories: [ WFVehicles ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    noRot: false
+  # These have no fixtures: they are walked and driven through, and nothing moves them.
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+    fixedRotation: false
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_apc.rsi
+  - type: Clickable
+  - type: InteractionOutline
+- type: entity
+  parent: RMCPropTyrargoVehicleBase
+  id: RMCPropTyrargoVehicleHumvee
+  name: M540-B Armored Recon Carrier
+  description: An M540-B Armored Recon Carrier. A lightly armored reconnaissance and intelligence vehicle. This one has been rendered inoperable.
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_humvee.rsi
+    state: humvee
+- type: entity
+  parent: RMCPropTyrargoVehicleHumvee
+  id: RMCPropTyrargoVehicleHumveeDestroyed
+  suffix: Destroyed
+  components:
+  - type: Sprite
+    state: humvee_broken
+- type: entity
+  parent: RMCPropTyrargoVehicleBase
+  id: RMCPropTyrargoVehicleTruck
+  name: M887 Truck
+  description: A small box-type van with a rectangular cargo area. It appears to be non-functional.
+  components:
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_truck.rsi
+    state: truck
+- type: entity
+  parent: RMCPropTyrargoVehicleTruck
+  id: RMCPropTyrargoVehicleTruckAlt
+  name: M991 Truck
+  components:
+  - type: Sprite
+    state: truck_alt
+- type: entity
+  abstract: true
+  id: RMCPropVehicleBase
+  categories: [ WFVehicles ]
+  components:
+  - type: Transform
+    noRot: true
+  - type: Physics
+    bodyType: Static
+    fixedRotation: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,1.4,0.5"
+        density: 190
+        layer:
+        - MobMask
+  - type: Sprite
+    sprite: _WF/Vehicles/Props/vehicles.rsi
+    offset: 0.5, 0.5
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Clickable
+  - type: InteractionOutline
 - type: entity
   parent: BaseStructure
   id: RMCPropBase
   abstract: true
   categories: [ HideSpawnMenu ]
-- type: entity
-  parent: BaseStructure
-  id: RMCPropTyrargoVehicleHumvee
-  abstract: true
-  categories: [ HideSpawnMenu ]
-- type: entity
-  parent: BaseStructure
-  id: RMCPropTyrargoVehicleHumveeDestroyed
-  abstract: true
-  categories: [ HideSpawnMenu ]
-- type: entity
-  parent: BaseStructure
-  id: RMCPropTyrargoVehicleTruck
-  abstract: true
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_truck.rsi
-- type: entity
-  parent: BaseStructure
-  id: RMCPropTyrargoVehicleTruckAlt
-  abstract: true
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _WF/Vehicles/Props/Tyrargo/tyrargo_truck.rsi
-- type: entity
-  parent: BaseStructure
-  id: RMCPropVehicleBase
-  abstract: true
-  categories: [ HideSpawnMenu ]
+# Forge-Change-End
 # parent: BaseItem
 - type: entity
   parent: BaseItem
@@ -78,6 +134,9 @@
   id: VehicleSPPAPCHardpointBase
   abstract: true
   categories: [ HideSpawnMenu ]
+  components: # Forge-Change: sprite restored
+  - type: Sprite
+    sprite: _WF/Vehicles/hardpoints/sppapc.rsi
 - type: entity
   parent: BaseItem
   id: VehicleTankHardpointBase

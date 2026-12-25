@@ -35,6 +35,23 @@ public sealed partial class DeviceListSystem : EntitySystem
         ent.Comp.Devices.Clear();
     }
 
+    /// Forge-Change-Start: a list loaded from a map may have devices with no back-reference, so deleting one left
+    /// its uid in the list and every state sent to a client logged a resolve error.
+    [SubscribeLocalEvent]
+    private void OnListStartup(Entity<DeviceListComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Devices.RemoveWhere(device => TerminatingOrDeleted(device)) > 0)
+            Dirty(ent);
+
+        foreach (var device in ent.Comp.Devices)
+        {
+            var linked = EnsureComp<LinkedDeviceNetworkComponent>(device);
+            if (linked.DeviceLists.Add(ent))
+                DirtyField(device, linked, nameof(LinkedDeviceNetworkComponent.DeviceLists));
+        }
+    }
+    /// Forge-Change-End
+
     public IEnumerable<EntityUid> GetAllDevices(Entity<DeviceListComponent?> ent)
     {
         return !_deviceListQuery.Resolve(ent.Owner, ref ent.Comp) ? [] : ent.Comp.Devices;

@@ -83,7 +83,7 @@ public sealed class WFCombatConsoleTest
             em.GetComponent<FireControllableComponent>(flareUid).ControllingServer = serverUid;
             server.Controlled.Add(flareUid);
             var snapshot = system.GetState(consoleUid, console);
-            Assert.That(snapshot.UnlimitedSupply, Is.True, "Sunny's existing autoloader must remain usable at zero stored rounds.");
+            Assert.That(snapshot.UnlimitedSupply, Is.False, "The Sunny autoloader carries finite ammo."); // Forge-Change: finite ship ammo
 
             missileUid = em.SpawnEntity(null, new EntityCoordinates(map.MapUid, new Vector2(10, 0)));
             em.AddComponent<ProjectileComponent>(missileUid);

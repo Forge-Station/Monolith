@@ -615,6 +615,15 @@ public sealed partial class WFRoundSetupLobbyTest
         {
             LobbyId = id, Job = "Contractor", RoleName = "Engineer", Capacity = 2,
         });
+        // Forge-Change-Start: the Noble costs more than a fresh character has
+        var preferences = pair.Server.ResolveDependency<IServerPreferencesManager>();
+        var user = pair.Player!.UserId;
+        var saved = preferences.GetPreferences(user);
+        var slot = saved.SelectedCharacterIndex;
+        var original = (HumanoidCharacterProfile) saved.Characters[slot];
+        await pair.Server.WaitPost(() => preferences.SetProfile(user, slot,
+            original.WithoutAllTraitPreferences().WithBankBalance(200000)).Wait());
+        // Forge-Change-End
         await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.SelectVessel) { LobbyId = id, Vessel = "Noble" }); // Forge-Change: Forge has no Guppy hull
         state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.ConfirmJoin) { LobbyId = id });
         Assert.That(OwnLobby(state).Members.Single().Ready, Is.True);
@@ -659,6 +668,7 @@ public sealed partial class WFRoundSetupLobbyTest
         Assert.That(OwnLobby(state).Scenario, Is.EqualTo(WFRoundScenario.Ship));
         Assert.That(OwnLobby(state).Vessel, Is.Null);
         await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.Leave) { LobbyId = id });
+        await pair.Server.WaitPost(() => preferences.SetProfile(user, slot, original).Wait()); // Forge-Change
         await pair.Server.WaitPost(() => pair.Server.CfgMan.SetCVar(PlanetCVars.PlanetNetworks, enabled));
         await pair.CleanReturnAsync();
     }
@@ -1041,7 +1051,7 @@ public sealed partial class WFRoundSetupLobbyTest
             Assert.That(OwnLobby(state).Members.Single().RoleId, Is.EqualTo(medic.Id));
             state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.ChangeScenario) { LobbyId = id, Scenario = WFRoundScenario.Crashlanded });
             var crew = OwnLobby(state);
-            Assert.That(crew.Roles.Select(role => role.Job), Is.EquivalentTo(new[] { "Contractor", "StationEngineer" }));
+            Assert.That(crew.Roles.Select(role => role.Job), Is.EquivalentTo(new[] { "Contractor" })); // Forge-Change: a crash takes contractors only
             Assert.That(crew.Members.Single().Job, Is.Null);
             Assert.That(crew.Members.Single().RoleId, Is.Null);
             Assert.That(crew.Members.Single().Station, Is.Null);

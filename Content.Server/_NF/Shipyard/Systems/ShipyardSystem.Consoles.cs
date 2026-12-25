@@ -549,7 +549,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             && _records.TryGetRecord<GeneralStationRecord>(keyStorage.Key.Value, out var record))
         {
             //_records.RemoveRecord(keyStorage.Key.Value);
-            _records.AddRecordEntry(stationUid, record);
+            /// Forge-Change-Start: don't list the seller twice if this station already has their record
+            if (_records.GetRecordByName(stationUid, record.Name) == null)
+                _records.AddRecordEntry(stationUid, record);
+            /// Forge-Change-End
             _records.Synchronize(stationUid);
         }
 

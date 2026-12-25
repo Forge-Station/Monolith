@@ -181,3 +181,9 @@ SpawnPointPDVDenasvar: null
 SpawnPointPDVInfiltrator: null
 WeaponTurretSandbox: null
 WFWolfmedVentilator: null
+
+# 2026-12-26: TSF ambassador and Imperial consul jobs removed
+ForgeSpawnPointTsfAmbassador: null
+ForgeSpawnPointConsul: null
+TsfAmbassadorIDCard: null
+TsfAmbassadorPDA: null

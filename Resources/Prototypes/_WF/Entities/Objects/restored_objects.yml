@@ -326,9 +326,7 @@
       shader: unshaded
     - state: beacon_lights_distress
       shader: unshaded
-  - type: Construction
-    graph: CrocusRepairableBeacon
-    node: break
+  # Forge-Change: the repaired CrocusBeacon does not exist here, so no Construction component
   - type: SyndicateFOB
   - type: StealTarget
     stealGroup: BeaconDestroys

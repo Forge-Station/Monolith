@@ -47,7 +47,8 @@ public sealed partial class WFLoreBookSystem : EntitySystem
     public bool TryGetEntityLore(EntityUid uid, out ProtoId<GuideEntryPrototype> entry)
     {
         entry = default;
-        if (MetaData(uid).EntityPrototype is { } proto && ResolveEntity(proto.ID) is { } linked)
+        // Forge-Change: an examine reply can name an entity the client no longer has
+        if (TryComp(uid, out MetaDataComponent? meta) && meta.EntityPrototype is { } proto && ResolveEntity(proto.ID) is { } linked)
         {
             entry = linked;
             return true;

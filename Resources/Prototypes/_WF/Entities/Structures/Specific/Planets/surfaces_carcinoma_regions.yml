@@ -56,12 +56,7 @@
         reagents:
         - ReagentId: Blood
           Quantity: 9999999
-  - type: SolutionRegeneration
-    solution: pool
-    generated:
-      reagents:
-      - ReagentId: Blood
-        Quantity: 100
+  # WOLFGATE(Performance): bottomless pools never need refilling
 - type: entity
   parent: XenoWardingTower
   id: WFCarcinomaAssimilationSack

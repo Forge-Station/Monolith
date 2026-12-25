@@ -68,8 +68,9 @@ public sealed class ContractFlowTest
             Assert.That(homes.ContainsKey("WFContractorCamelot"), Is.False, "Camelot posted without its station in the round.");
             Assert.That(contracts.PostOffer("WFContractCamelotParcel"), Is.Null);
 
-            // Helios takes work from the PDV board only: open-ended public runs never end there.
-            var helios = Station(server, map, new Vector2(-3000f, 3000f), "HeliosFortress");
+            // Forge-Change: the PDV quartermaster posts from EmpireOutpost here, not from Helios.
+            // It takes work from the SIV board only: open-ended public runs never end there.
+            var helios = Station(server, map, new Vector2(-3000f, 3000f), "EmpireOutpost");
             Assert.That(contracts.ContractorHomes()["WFContractorPDVQuartermaster"], Is.EqualTo(helios));
             for (var i = 0; i < 40; i++)
             {

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 
 namespace Content.Client._WF.Cockpit;
@@ -36,7 +37,7 @@ public static class WFDockMarkerLayout
         for (var y = inset; y + size.Y <= viewport.Y - inset; y += size.Y + 3)
         for (var x = inset; x + size.X <= viewport.X - inset; x += size.X + 3)
         {
-            var bounds = UIBox2.FromDimensions(new Vector2(x, y), size);
+            var bounds = ForgeBox.FromDimensions(new Vector2(x, y), size);
             var distance = Vector2.DistanceSquared(bounds.Center, anchor);
             if (distance >= bestDistance)
                 continue;

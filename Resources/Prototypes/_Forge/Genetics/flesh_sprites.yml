@@ -1,0 +1,88 @@
+# Body of the unstable DNA gene, laid over the owner's own layers. Empty hides hair, tails and eyes.
+- type: humanoidBaseSprite
+  id: GeneFleshHead
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: head
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshChest
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: chest
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshLArm
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: l_arm
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshRArm
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: r_arm
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshLHand
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: l_hand
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshRHand
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: r_hand
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshLLeg
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: l_leg
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshRLeg
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: r_leg
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshLFoot
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: l_foot
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshRFoot
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: r_foot
+  allowsMarkings: false
+  matchSkin: false
+
+- type: humanoidBaseSprite
+  id: GeneFleshEmpty
+  baseSprite:
+    sprite: _Forge/Genetics/flesh.rsi
+    state: empty
+  allowsMarkings: false
+  matchSkin: false

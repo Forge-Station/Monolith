@@ -32,7 +32,7 @@ public sealed partial class IconSmoothComponent : Component
     /// Array of <see cref="ISpriteSmoothState"/> which each apply custom smoothing for individual sprite layers.
     /// </summary>
     [DataField]
-    public ISpriteSmoothState[] States { get; private set; } = [];
+    public ISpriteSmoothState[] States { get; internal set; } = []; // Forge-Change: set for the old base-only format
 
     /// <summary>Legacy smoothing mode read by content tests. The live smoother uses <see cref="States"/>.</summary>
     [DataField("mode")]

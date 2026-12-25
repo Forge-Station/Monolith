@@ -30,6 +30,24 @@
   effect: ShipDiscount
   amount: 15
 
+- type: companyProject
+  id: CompanyProjectHangarBerth
+  name: company-project-hangar-berth
+  purpose: company-project-hangar-berth-purpose
+  cost: 5000000
+  effect: HangarSlots
+  amount: 1
+  factionOnly: true
+
+- type: companyProject
+  id: CompanyProjectHangarFee
+  name: company-project-hangar-fee
+  purpose: company-project-hangar-fee-purpose
+  cost: 20000000
+  effect: HangarFee
+  amount: 175
+  factionOnly: true
+
 - type: companySupply
   id: CompanySupplyMaterials
   name: company-supply-materials

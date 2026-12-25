@@ -15,11 +15,12 @@ public sealed partial class WFShipScenarioSystem
     public bool TryCharge(int lobbyId, ICommonSession host, out string reason) => TryCharge(lobbyId, host,
         _scenarios.TryGetValue(lobbyId, out var scenario)
             ? new[] { new Contribution(host, _preferences.GetPreferences(host.UserId).SelectedCharacterIndex,
-                _prototypes.Index<VesselPrototype>(scenario.Vessel).Price) }
+                _demand.GetPrice(_prototypes.Index<VesselPrototype>(scenario.Vessel))) } // Forge-Change: demand-driven price
             : Array.Empty<Contribution>(), out reason);
 
     /// <summary>Checks every contributor before withdrawing, retaining separate receipts for rollback.</summary>
-    public bool TryCharge(int lobbyId, ICommonSession host, IReadOnlyCollection<Contribution> contributions, out string reason)
+    public bool TryCharge(int lobbyId, ICommonSession host, IReadOnlyCollection<Contribution> contributions, out string reason,
+        int? quotedPrice = null) // Forge-Change: the price the crew approved
     {
         reason = "wf-round-setup-ship-gone";
         if (!_scenarios.TryGetValue(lobbyId, out var scenario) || TerminatingOrDeleted(scenario.Station) ||
@@ -32,13 +33,15 @@ public sealed partial class WFShipScenarioSystem
             return false;
         }
         var vessel = _prototypes.Index<VesselPrototype>(scenario.Vessel);
+        // Forge-Change: demand-driven price; a paid scenario is held to what it paid.
+        var price = scenario.Paid > 0 ? scenario.Paid : quotedPrice ?? _demand.GetPrice(vessel);
         reason = "wf-round-setup-payment-total-error";
         if (contributions.Count == 0 || contributions.Any(part => part.Amount <= 0) ||
             contributions.Select(part => part.Player.UserId).Distinct().Count() != contributions.Count ||
-            contributions.Sum(part => (long) part.Amount) != vessel.Price)
+            contributions.Sum(part => (long) part.Amount) != price) // Forge-Change
             return false;
         if (scenario.Paid > 0)
-            return scenario.Buyer?.UserId == host.UserId && scenario.Paid == vessel.Price &&
+            return scenario.Buyer?.UserId == host.UserId && scenario.Paid == price && // Forge-Change
                 scenario.Receipts.Count == contributions.Count && contributions.All(part =>
                     scenario.Receipts.Contains(new PendingRefund(part.Player.UserId, part.Slot, part.Amount)));
         foreach (var part in contributions)
@@ -72,6 +75,7 @@ public sealed partial class WFShipScenarioSystem
             scenario.Receipts.Add(new PendingRefund(part.Player.UserId, part.Slot, part.Amount));
             scenario.Paid += part.Amount;
         }
+        scenario.PurchaseAppraisal = _shipyard.RecordShipPurchase(scenario.Hull, scenario.Paid); // Forge-Change
         scenario.Buyer = host;
         return true;
     }

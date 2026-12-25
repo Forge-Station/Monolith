@@ -10,9 +10,6 @@ ent-MobForgeVoidWorm = void worm
 ent-MobForgeVoidWormAI = void worm
     .suffix = AI, Forge
     .desc = { ent-MobForgeVoidWorm.desc }
-ent-MobForgeVoidWormling = void wormling
-    .desc = A freshly torn brood-spawn of a void worm. Small only by leviathan standards.
-    .suffix = Forge
 ent-MobForgeVoidWormSegment = void worm segment
     .desc = A living ring of armor and teeth.
 ent-MobForgeVoidWormSegmentAlt = void worm segment
@@ -35,16 +32,11 @@ ent-ActionForgeVoidWormWarpBreach = [color=#7dffcc]Warp Breach[/color]
     .desc = Tear a hole in space and reappear at the target, detonating the tunnel behind you.
 ent-ActionForgeVoidWormCoilSmash = [color=#c8f5e0]Coil Smash[/color]
     .desc = Contract your entire bulk and crush everything caught in the coil.
-ent-ActionForgeVoidWormBroodBurst = [color=#9bffc8]Brood Burst[/color]
-    .desc = Tear off living segments that hunt as wormlings.
 ent-MobForgeVoidMedusa = void medusa
     .desc = A hanging lantern of living vacuum. Tentacles drink thrust from ships; the bell blooms ion fire. It does not chew hulls — it steals them.
 ent-MobForgeVoidMedusaAI = void medusa
     .suffix = AI, Forge
     .desc = { ent-MobForgeVoidMedusa.desc }
-ent-MobForgeVoidMedusaPolyp = void polyp
-    .desc = A torn fragment of the medusa's bell. It wants a hull to cling to, then a fuse to die on.
-    .suffix = Forge
 ent-SpawnMobForgeVoidMedusa = void medusa spawner
     .suffix = AI, Forge
     .desc = { ent-MarkerBase.desc }
@@ -63,5 +55,3 @@ ent-ActionForgeVoidMedusaIonBloom = [color=#7a5cff]Ion Bloom[/color]
     .desc = The bell detonates an EMP flower. Consoles, guns, thrusters — all go dark.
 ent-ActionForgeVoidMedusaStasisVeil = [color=#a8e4ff]Stasis Veil[/color]
     .desc = Freeze nearby crew and damp a latched shuttle so it cannot thrust away.
-ent-ActionForgeVoidMedusaPolypRain = [color=#6ec8ff]Polyp Rain[/color]
-    .desc = Shed shock-jellies that hunt hulls and EMP when they die.

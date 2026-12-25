@@ -1,5 +1,7 @@
 using Content.Shared._NF.Bank.BUI;
 using Content.Shared._NF.Bank.Components;
+using Content.Shared._Mono.Company; // Forge-Change
+using Robust.Shared.Prototypes; // Forge-Change
 
 namespace Content.Server._NF.Bank;
 
@@ -32,4 +34,13 @@ public sealed partial class SectorBankAccountInfo
     /// </summary>
     [DataField]
     public int IncreasePerSecond;
+
+    /// Forge-Change-Start
+    /// <summary>
+    /// When set, the account keeps no money of its own: it uses this company's treasury.
+    /// <see cref="Balance"/> is then unused.
+    /// </summary>
+    [DataField]
+    public ProtoId<CompanyPrototype>? Company;
+    /// Forge-Change-End
 }

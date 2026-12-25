@@ -1,6 +1,3 @@
-/// Forge-Change-Start: plate model hides the suit coefficients plates take over
-using Content.Shared._Forge.ArmorPlates;
-/// Forge-Change-End
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
@@ -17,7 +14,6 @@ namespace Content.Shared.Armor;
 public abstract partial class SharedArmorSystem : EntitySystem
 {
     [Dependency] private ExamineSystemShared _examine = default!;
-    [Dependency] private ForgeArmorPlateSystem _forgePlates = default!; // Forge-Change: plate model examine
 
     /// <inheritdoc />
     public override void Initialize()
@@ -62,7 +58,7 @@ public abstract partial class SharedArmorSystem : EntitySystem
         if (!args.CanInteract || !args.CanAccess)
             return;
 
-        var examineMarkup = GetArmorExamine(component.Modifiers, uid); // Forge-Change: pass the item
+        var examineMarkup = GetArmorExamine(component.Modifiers);
 
         var ev = new ArmorExamineEvent(examineMarkup);
         RaiseLocalEvent(uid, ref ev);
@@ -72,18 +68,13 @@ public abstract partial class SharedArmorSystem : EntitySystem
             Loc.GetString("armor-examinable-verb-message"));
     }
 
-    private FormattedMessage GetArmorExamine(DamageModifierSet armorModifiers, EntityUid uid) // Forge-Change: item for plate model
+    private FormattedMessage GetArmorExamine(DamageModifierSet armorModifiers)
     {
         var msg = new FormattedMessage();
         msg.AddMarkupOrThrow(Loc.GetString("armor-examine"));
 
         foreach (var coefficientArmor in armorModifiers.Coefficients)
         {
-            /// Forge-Change-Start: plates take these types from attacks; ForgeArmorPlateSystem explains it instead
-            if (_forgePlates.HidesArmorType(uid, coefficientArmor.Key))
-                continue;
-            /// Forge-Change-End
-
             msg.PushNewline();
 
             var armorType = Loc.GetString("armor-damage-type-" + coefficientArmor.Key.ToLower());

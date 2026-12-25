@@ -316,9 +316,8 @@ public sealed class WolfmedSpeciesSpawnTest : GameTest
 
     /// <summary>
     /// PLAN5 §6.2 T-P5-9 (U4(a) shipped). The <c>WoundHost</c> exclusion is lifted: protogen is a plain
-    /// organic host. The organ half pins P5-D19/U12′ as a KNOWN gap rather than letting it rot — protogen
-    /// organs are <c>BaseProtogenOrgan</c>-derived and carry no <c>OrganDamage</c>, so there is no organ
-    /// damage, no organ destruction, no internal bleeding and none of the seven organ surgeries.
+    /// organic host. Forge-Change: the organ half used to pin a known gap;
+    /// all seven organs carry <c>OrganDamage</c> now, like a human's.
     /// </summary>
     [Test]
     public async Task ProtogenIsAWoundHostTest()
@@ -350,17 +349,13 @@ public sealed class WolfmedSpeciesSpawnTest : GameTest
                             Is.EqualTo(new ProtoId<BodyPartProfilePrototype>("OrganicBodyPartProfile")),
                             $"protogen is organic, not cybernetic (U4(a)); {component.PartType} must prove it.");
 
-                    // P5-D19 / U12′, flipped by M4 (OD16 parity, plan §9.2 group C): the brain, heart and lungs
-                    // carry Wolfmed data now (marked parent edits in _Mono/Body/Organs/protogen.yml). The other
-                    // protogen organs still carry none, as the human's eyes-to-kidneys set is outside §9.1's checks.
+                    // Forge-Change-Start: every protogen organ carries Wolfmed data now, not only the vital three
                     foreach (var (organ, _) in graph.GetBodyOrgans(host))
                     {
-                        var vital = entities.HasComponent<BrainComponent>(organ) ||
-                                    entities.HasComponent<HeartComponent>(organ) ||
-                                    entities.HasComponent<LungComponent>(organ);
-                        Assert.That(entities.HasComponent<OrganDamageComponent>(organ), Is.EqualTo(vital),
-                            "protogen brain, heart and lungs carry OrganDamage (M4); the rest do not.");
+                        Assert.That(entities.HasComponent<OrganDamageComponent>(organ), Is.True,
+                            $"{entities.ToPrettyString(organ)} carries no OrganDamage, so the analyzer can't show it.");
                     }
+                    // Forge-Change-End
                 }
             });
 

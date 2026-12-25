@@ -6,6 +6,8 @@
   icon: "JobIconContractor"
   supervisors: job-supervisors-hire
   displayWeight: 40 # Top
+  access: # Forge-Change: taken over from the disabled Mercenary
+  - Mercenary
   accessGroups: # Frontier
   - GeneralAccess # Frontier
   special:

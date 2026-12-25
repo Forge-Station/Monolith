@@ -145,9 +145,7 @@
 - type: technology
   id: AtmosphericTech
   name: research-technology-atmospheric-tech
-  icon:
-    sprite: _Impstation/Structures/Piping/Atmospherics/thermomachine.rsi # WOLFGATE(Resprites): Imp Sprite Ports
-    state: freezerOff
+  entityIcon: GasThermoMachineFreezer # Forge-Change: the console only draws entityIcon
   discipline: Industrial
   tier: 1
   cost: 8500

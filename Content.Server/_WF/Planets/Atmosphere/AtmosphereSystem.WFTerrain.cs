@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server._WF.Planets.Atmosphere;
 using Content.Server.Atmos.Components;
 using Content.Shared.Atmos;
@@ -104,17 +105,25 @@ public sealed partial class AtmosphereSystem
     }
 
     /// <summary>
-    /// Fills a tile newly built on a planet layer with the air around it, or the map's air, instead of a vacuum. On the
-    /// ground grid it takes its neighbours' air; on any other grid, the layer's.
+    /// Fills a tile newly built on a planet layer with the map's air instead of a vacuum. A tile that only had a wall
+    /// taken off it draws from its neighbours, and gets the map's air when it has none.
     /// </summary>
     private void WfFillTerrainTile(
         Entity<GridAtmosphereComponent, GasTileOverlayComponent, MapGridComponent, TransformComponent> ent,
         TileAtmosphere tile,
         AirtightData airtight)
     {
-        // FixVacuum has already averaged the neighbours in.
+        // FixVacuum has already drawn from the neighbours.
         if (airtight.FixVacuum || tile.Air is not { Immutable: false } air)
             return;
+
+        /// Forge-Change-Start: this used to copy the neighbours' gas, duplicating it each time a wall came down.
+        if (tile.AirShunted && tile.AdjacentTiles.Any(adjacent => adjacent?.Air != null))
+        {
+            GridFixTileVacuum(tile);
+            return;
+        }
+        /// Forge-Change-End
 
         if (!WfIsTerrain(ent))
         {
@@ -122,31 +131,6 @@ public sealed partial class AtmosphereSystem
             // tile at once; without this its sealed rooms start as a vacuum. Orbit's air is space, so it stays empty.
             if (ent.Comp4.MapUid is { } layer && HasComp<WFPlanetLayerComponent>(layer))
                 WfFillFromMap(ent, air);
-
-            return;
-        }
-
-        var neighbours = 0;
-
-        foreach (var adjacent in tile.AdjacentTiles)
-        {
-            if (adjacent?.Air != null)
-                neighbours++;
-        }
-
-        if (neighbours > 0)
-        {
-            // An equal share of each neighbour, put back afterwards. GridFixTileVacuum does the same but leaves
-            // the tile at room temperature, which is a gust on a hot or cold world.
-            foreach (var adjacent in tile.AdjacentTiles)
-            {
-                if (adjacent?.Air == null)
-                    continue;
-
-                var share = adjacent.Air.RemoveRatio(1f / neighbours);
-                Merge(air, share);
-                Merge(adjacent.Air, share);
-            }
 
             return;
         }

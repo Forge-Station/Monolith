@@ -44,6 +44,7 @@ public static partial class PoolManager
         ("wf.encounters.simulate", "false"), // WOLFGATE(Encounters): tests spawn real ships unless they turn simulation on
         ("wf.encounters.vote", "false"), // WOLFGATE(Encounters): a round-restart vote throws on a dummy session's join
         ("wf.newbie.welcome", "false"), // WOLFGATE(Newbie): welcome popups would open over other tests' windows
+        ("forge.ship_demand.enabled", "false"), // Forge-Change: purchases would change ship prices for the next test on the server
         (CCVars.StorageLimit.Name, "1"),// Frontier: test failures with multiple storage
         (MonoCVars.AreaEchoEnabled.Name, "false"),// headless client has no EFX slot; echo asserts and fails preset tests
         // Headless client does not draw. This skips the loose-texture pass. RSI decode still runs

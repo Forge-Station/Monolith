@@ -1,4 +1,5 @@
 using Content.Shared._Forge.ArmorPlates;
+using Content.Shared._Forge.AutoHelmet;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._WF.Wolfmed.Targeting;
@@ -18,6 +19,7 @@ namespace Content.Server._Forge.ArmorPlates;
 /// </remarks>
 public sealed class ForgeSplitHitSystem : EntitySystem
 {
+    [Dependency] private ForgeAutoHelmetSystem _autoHelmet = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private WoundTargetResolver _targets = default!;
 
@@ -40,6 +42,10 @@ public sealed class ForgeSplitHitSystem : EntitySystem
 
     private void OnPartDamageModify(Entity<WoundHostComponent> ent, ref PartDamageModifyEvent args)
     {
+        // Here because a body takes one subscription to this event, and it comes before the worn armour sees the hit.
+        if (args.PartType == BodyPartType.Head && args.Origin != null && !args.IsExplosion && args.Damage.AnyPositive())
+            _autoHelmet.OnHeadHit(ent);
+
         if (_applying || args.IsExplosion || args.Origin == null ||
             args.Tool is not { } tool || !TryComp(tool, out ForgeSplitHitComponent? split) || split.Share <= 0f)
             return;

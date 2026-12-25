@@ -1,0 +1,67 @@
+# Prototypes/_DV/Guidebook/species.yml guideEntry Felinid
+- type: guideEntry
+  id: Felinid
+  name: species-name-felinid
+  text: "/ServerInfo/Guidebook/Mobs/_DV/Felinid.xml"
+# Prototypes/_DV/Guidebook/species.yml guideEntry Feroxi
+- type: guideEntry
+  id: Feroxi
+  name: species-name-feroxi
+  text: "/ServerInfo/Guidebook/Mobs/_DV/Feroxi.xml"
+# Prototypes/_CE/Guidebook/flight.yml guideEntry Flight
+- type: guideEntry
+  id: Flight
+  name: Flight
+  text: "/ServerInfo/_CE/Flight.xml"
+# Prototypes/_WF/Species/Guidebook/species.yml guideEntry WFCanine
+- type: guideEntry
+  id: WFCanine
+  name: species-name-canine
+  text: "/ServerInfo/_WF/Species/Guidebook/Mobs/Canine.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreAds
+- type: guideEntry
+  id: WFLoreAds
+  name: wf-lore-entry-ads
+  text: "/ServerInfo/_WF/LoreBook/Factions/Ads.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreCarcinoma
+- type: guideEntry
+  id: WFLoreCarcinoma
+  name: wf-lore-entry-carcinoma
+  text: "/ServerInfo/_WF/LoreBook/StarSystem/Carcinoma.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreCollapse
+- type: guideEntry
+  id: WFLoreCollapse
+  name: wf-lore-entry-collapse
+  text: "/ServerInfo/_WF/LoreBook/StarSystem/Collapse.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreCrocus
+- type: guideEntry
+  id: WFLoreCrocus
+  name: wf-lore-entry-crocus
+  text: "/ServerInfo/_WF/LoreBook/StarSystem/Crocus.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreJudges
+- type: guideEntry
+  id: WFLoreJudges
+  name: wf-lore-entry-judges
+  text: "/ServerInfo/_WF/LoreBook/Factions/Judges.xml"
+# Prototypes/_WF/Lattice/guidebook.yml guideEntry WFLoreLattice
+- type: guideEntry
+  id: WFLoreLattice
+  name: wf-lore-entry-lattice
+  text: "/ServerInfo/_WF/LoreBook/StarSystem/Lattice.xml"
+  unease: 0.2
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLorePresentDay
+- type: guideEntry
+  id: WFLorePresentDay
+  name: wf-lore-entry-present-day
+  text: "/ServerInfo/_WF/LoreBook/PresentDay.xml"
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreReavers
+- type: guideEntry
+  id: WFLoreReavers
+  name: wf-lore-entry-reavers
+  text: "/ServerInfo/_WF/LoreBook/Factions/Reavers.xml"
+# Prototypes/_WF/Lattice/guidebook.yml guideEntry WFLoreUnmooring
+- type: guideEntry
+  id: WFLoreUnmooring
+  name: wf-lore-entry-unmooring
+  text: "/ServerInfo/_WF/LoreBook/StarSystem/Unmooring.xml"
+  unease: 0.3

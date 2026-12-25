@@ -25,6 +25,9 @@ public sealed partial class ShipyardConsoleBoundUserInterface
         _menu.HangarPanel.OnStore += () => SendMessage(new ShipyardHangarStoreMessage());
         _menu.HangarPanel.OnRetrieve += id => SendMessage(new ShipyardHangarRetrieveMessage(id));
         _menu.HangarPanel.OnExport += id => SendMessage(new ShipyardHangarExportMessage(id));
+        _menu.HangarPanel.OnCompanyStore += (hull, name) => SendMessage(new ShipyardCompanyHangarStoreMessage(hull, name));
+        _menu.HangarPanel.OnCompanyRetrieve += id => SendMessage(new ShipyardCompanyHangarRetrieveMessage(id));
+        _menu.HangarPanel.OnRefresh += () => SendMessage(new ShipyardHangarRefreshMessage());
         SendMessage(new ShipyardHangarRefreshMessage());
     }
 

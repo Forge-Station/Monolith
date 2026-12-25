@@ -1,4 +1,5 @@
 using Content.Shared._Shitmed.Body.Events;
+using Content.Shared.Body.Components; // Forge-Change
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Emp;
@@ -114,7 +115,12 @@ public sealed class WFSmartlinkSystem : EntitySystem
     /// <summary>The working link in the part behind one of a body's hands.</summary>
     private WFSmartlinkComponent? Link(EntityUid body, string handName)
     {
-        foreach (var (id, part) in _body.GetBodyChildrenOfType(body, BodyPartType.Hand))
+        // Forge-Change-Start: Wolfgate#1012. A client fills a hand of a body that enters view before its root container exists.
+        if (!TryComp(body, out BodyComponent? bodyComp) || bodyComp.RootContainer == null)
+            return null;
+
+        foreach (var (id, part) in _body.GetBodyChildrenOfType(body, BodyPartType.Hand, bodyComp))
+        // Forge-Change-End
         {
             if (part.Enabled && HandName(part) == handName && TryComp(id, out WFSmartlinkComponent? link))
                 return link;

@@ -36,5 +36,6 @@ public sealed class WFNewbieCVars
     /// Whether this player still wants the welcome popup. The crew popup ignores it.
     /// </summary>
     public static readonly CVarDef<bool> ShowWelcome =
-        CVarDef.Create("wf.newbie.show_welcome", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+        // Forge-Change: off by default, the rule changes popup (_Forge/RulesChanges) replaces it
+        CVarDef.Create("wf.newbie.show_welcome", false, CVar.CLIENTONLY | CVar.ARCHIVE);
 }

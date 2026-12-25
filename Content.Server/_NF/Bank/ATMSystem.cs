@@ -161,9 +161,10 @@ public sealed partial class BankSystem
             if (!float.IsFinite(taxCoeff) || taxCoeff <= 0.0f)
                 continue;
             var tax = (int)Math.Floor(originalDeposit * taxCoeff);
-            TrySectorDeposit(account, tax, LedgerEntryType.AtmTax); // Mono BlackMarketAtmTax->AtmTax
+            TrySectorDeposit(ResolveTaxAccount(uid, account), tax, LedgerEntryType.AtmTax); // Mono BlackMarketAtmTax->AtmTax // Forge-Change: local station taxes
             deposit -= tax; // Charge the user whether or not the deposit went through.
         }
+        deposit -= PayLocalTax(uid, Content.Server._Forge.Bank.LocalTaxKind.Atm, originalDeposit); // Forge-Change
 
         state.Enabled = true;
 

@@ -380,7 +380,7 @@ namespace Content.Server.Database
         Task<CompanyRole?> GetCompanyRole(Guid roleId, CancellationToken cancel = default);
         Task<CompanyRole> UpsertCompanyRole(CompanyRole role);
         Task<bool> DeleteCompanyRole(Guid roleId);
-        Task EnsureDefaultCompanyRole(string companyId);
+        Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null); // Forge-Change: skip
         Task<int> GetCompanyBankBalance(string companyId, CancellationToken cancel = default);
         Task<Dictionary<string, int>> GetAllCompanyBankBalances(CancellationToken cancel = default);
         Task SetCompanyBankBalance(string companyId, int balance);
@@ -570,22 +570,25 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile));
         }
 
+        // Forge-Change: overlapping character saves of one player delete the same rows and lose the newer profile.
+        private readonly Content.Server._Forge.Database.ForgeSerialQueue<NetUserId> _forgePrefsWrites = new();
+
         public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index))); // Forge-Change: one write per player at a time
         }
 
         public Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // Forge-Change: one write per player at a time
         }
 
         public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot));
+            return _forgePrefsWrites.Run(userId, () => RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot))); // Forge-Change: one write per player at a time
         }
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
@@ -1264,10 +1267,10 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.DeleteCompanyRole(roleId));
         }
 
-        public Task EnsureDefaultCompanyRole(string companyId)
+        public Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null) // Forge-Change: skip
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.EnsureDefaultCompanyRole(companyId));
+            return RunDbCommand(() => _db.EnsureDefaultCompanyRole(companyId, skip));
         }
 
         public Task<int> GetCompanyBankBalance(string companyId, CancellationToken cancel = default)

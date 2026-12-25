@@ -3,6 +3,7 @@
   name: wf-asf-job-field-researcher
   description: wf-asf-job-field-researcher-description
   playTimeTracker: JobWFAsfFieldResearcher
+  setPreference: false # Forge-Change: job disabled
   startingGear: WFAsfFieldResearcherGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

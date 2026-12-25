@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.Augments;
 using Content.Shared.Body.Components;
@@ -54,12 +55,12 @@ public sealed class WFAugmentIcon : Control
         {
             var state = layer.State;
             var mask = WFAugmentMask.Of(_resources, state.RSI.Path, state.StateId.Name, state.Size);
-            var bounds = mask?.Bounds ?? new UIBox2(0, 0, state.Size.X, state.Size.Y);
+            var bounds = mask?.Bounds ?? ForgeBox.New(0, 0, state.Size.X, state.Size.Y);
             if (bounds.Width <= 0 || bounds.Height <= 0)
                 continue;
             _bounds = _bounds.Width <= 0
                 ? bounds
-                : new UIBox2(Math.Min(_bounds.Left, bounds.Left),
+                : ForgeBox.New(Math.Min(_bounds.Left, bounds.Left),
                     Math.Min(_bounds.Top, bounds.Top),
                     Math.Max(_bounds.Right, bounds.Right),
                     Math.Max(_bounds.Bottom, bounds.Bottom));
@@ -82,7 +83,7 @@ public sealed class WFAugmentIcon : Control
         foreach (var layer in _layers)
         {
             var frame = layer.State.Frame0;
-            var region = new UIBox2(_bounds.Left,
+            var region = ForgeBox.New(_bounds.Left,
                 _bounds.Top,
                 Math.Min(_bounds.Right, frame.Width),
                 Math.Min(_bounds.Bottom, frame.Height));
@@ -90,7 +91,7 @@ public sealed class WFAugmentIcon : Control
                 continue;
 
             var color = Dimmed ? layer.Color.WithAlpha(layer.Color.A * 0.35f) : layer.Color;
-            handle.DrawTextureRectRegion(frame, UIBox2.FromDimensions(origin, region.Size * scale), region, color);
+            handle.DrawTextureRectRegion(frame, ForgeBox.FromDimensions(origin, region.Size * scale), region, color);
         }
     }
 }

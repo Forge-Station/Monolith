@@ -4,6 +4,10 @@
   name: PMC WL-01
   description: Nicknamed "Warlord",a former state-of-the-art technology in military equipment, now widespread among the mercenaries and black markets due to its schematics being revealed to the public, the warlord combat suit has been modified to withstand space depressurized atmosphere, rating it space capable.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFPainDampener
+  - type: WFBlastLiner
+  # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/merc_warlordsuit.rsi
   - type: Clothing
@@ -48,6 +52,9 @@
   name: SCAF hardsuit
   description: A Kevlar-reinforced combat hardsuit. Old, yet sturdy nonetheless. # mono - not green anymore cuh # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFAutoTourniquet
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner.
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine

@@ -102,7 +102,7 @@
   # Forge-change-end
   - type: Armor
     coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.9
         Slash: 0.9

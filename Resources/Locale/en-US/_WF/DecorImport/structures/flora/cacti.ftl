@@ -1,0 +1,14 @@
+ent-ChompFloraDesertPlanetBarrelcacti = barrel cacti
+    .desc = Small, adorable, and begging for a hug.
+ent-ChompFloraDesertPlanetLbarrelcacti = barrel cactus
+    .desc = Absolutely begging for pets.
+ent-CMBushDesertCactus = cactus
+    .desc = It's a small, spiky cactus.
+ent-CMDesertCactusMultiple = cacti
+    .desc = It's a small, spiky cactus.
+ent-CoyoteFloraChompBarrelcacti1 = barrel cactus
+ent-CoyoteFloraChompBarrelcacti2 = barrel cactus
+ent-CoyoteFloraChompBarrelcacti3 = barrel cactus
+ent-CoyoteFloraChompLbarrelcacti1 = barrel cactus
+ent-ShiptestFloraAshCacti = fruiting cacti
+    .desc = Several prickly cacti, brimming with ripe fruit and covered in a thin layer of ash.

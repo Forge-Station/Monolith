@@ -95,7 +95,7 @@ public sealed partial class AutoSalarySystem : EntitySystem
     private void TryPaySalary(EntityUid body, int salary, SectorBankAccount? account)
     {
         if (account is { } sector
-            && !_bank.TrySectorWithdraw(sector, salary, LedgerEntryType.StationWithdrawalPayroll))
+            && !_bank.TrySectorWithdraw(sector, salary, LedgerEntryType.StationWithdrawalPayroll, ignoreWarFreeze: true))
             return;
 
         if (_bank.TryBankDeposit(body, salary))

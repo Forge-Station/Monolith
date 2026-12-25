@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.Stylesheets;
@@ -146,7 +147,7 @@ public sealed class WFGagsColorRow : BoxContainer
         _editing = index;
         _popup.Color = _colors[index];
         var origin = anchor.GlobalPosition + new Vector2(0, anchor.Height + 2);
-        _popup.Open(UIBox2.FromDimensions(origin, new Vector2(260, 334)));
+        _popup.Open(ForgeBox.FromDimensions(origin, new Vector2(260, 334)));
     }
 
     private void OnPopupColor(Color color)

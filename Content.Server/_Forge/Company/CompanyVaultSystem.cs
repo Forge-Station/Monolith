@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Server.Popups;
+using Content.Server._Forge.Persistence;
 using Content.Server._Mono.Company;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
@@ -35,6 +36,7 @@ public sealed class CompanyVaultSystem : EntitySystem
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private RoundPersistenceSystem _roundPersistence = default!;
 
     private readonly Dictionary<string, EntityUid> _vaults = new();
     private readonly Dictionary<string, int> _sizes = new();
@@ -284,6 +286,9 @@ public sealed class CompanyVaultSystem : EntitySystem
                 }
 
                 var item = loaded.Value.Owner;
+                if (!_roundPersistence.CleanItem(item))
+                    continue;
+
                 ClearCooldowns(item);
                 if (!_slots.InsertRestored((vault, storage), item))
                 {
@@ -339,27 +344,49 @@ public sealed class CompanyVaultSystem : EntitySystem
 
     private void OnInsertAttempt(ContainerIsInsertingAttemptEvent args)
     {
-        if (args.Cancelled || !IsInsideReadOnlyVault(args.Container.Owner))
+        if (args.Cancelled || !TryGetVault(args.Container.Owner, out var vault))
+            return;
+
+        if (IsReadOnly(vault.Comp))
+        {
+            args.Cancel();
+            return;
+        }
+
+        // The blacklist only sees the item itself; this also stops a disk inside a device, now or later.
+        if (vault.Comp.Restoring || !_roundPersistence.HasForbidden(args.EntityUid))
             return;
 
         args.Cancel();
+        if (args.Container.Owner == vault.Owner && vault.Comp.OpenedBy is { } opener)
+            _popup.PopupEntity(Loc.GetString("slot-storage-refused"), opener, opener);
     }
 
     private void OnRemoveAttempt(ContainerIsRemovingAttemptEvent args)
     {
-        if (args.Cancelled || !IsInsideReadOnlyVault(args.Container.Owner))
+        if (args.Cancelled || !TryGetVault(args.Container.Owner, out var vault) || !IsReadOnly(vault.Comp))
             return;
 
         args.Cancel();
     }
 
-    private bool IsInsideReadOnlyVault(EntityUid uid)
+    private bool IsReadOnly(CompanyVaultComponent vault)
     {
+        return !vault.Writable && !vault.Restoring && !_shuttingDown;
+    }
+
+    /// <summary>The vault this entity is, or is somewhere inside of.</summary>
+    private bool TryGetVault(EntityUid uid, out Entity<CompanyVaultComponent> found)
+    {
+        found = default;
         var current = uid;
         for (var guard = 0; guard < 8 && current.IsValid(); guard++)
         {
             if (TryComp<CompanyVaultComponent>(current, out var vault))
-                return !vault.Writable && !vault.Restoring && !_shuttingDown;
+            {
+                found = (current, vault);
+                return true;
+            }
 
             var parent = Transform(current).ParentUid;
             if (parent == current)

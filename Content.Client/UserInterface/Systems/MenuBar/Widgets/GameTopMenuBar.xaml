@@ -33,8 +33,10 @@
         HorizontalExpand="True"
         AppendStyleClass="{x:Static style:StyleBase.ButtonSquare}"
         />
+    <!-- Forge-Change: lore book button hidden for now -->
     <ui:MenuButton
         Name="LoreBookButton"
+        Visible="False"
         Access="Internal"
         Icon="{xe:Tex '/Textures/_WF/LoreBook/lorebook.svg.192dpi.png'}"
         ToolTip="{Loc 'wf-lore-book-button-tooltip'}"

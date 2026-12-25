@@ -50,7 +50,6 @@ public sealed partial class VoidWormSystem : EntitySystem
         SubscribeLocalEvent<VoidWormComponent, DamageModifyEvent>(OnDamageModify);
         SubscribeLocalEvent<VoidWormComponent, VoidWormWarpBreachEvent>(OnWarp);
         SubscribeLocalEvent<VoidWormComponent, VoidWormCoilSmashEvent>(OnCoil);
-        SubscribeLocalEvent<VoidWormComponent, VoidWormBroodBurstEvent>(OnBrood);
         SubscribeLocalEvent<VoidWormComponent, StartCollideEvent>(OnRamCollide);
         SubscribeLocalEvent<VoidWormHitboxComponent, BeforeDamageChangedEvent>(OnHitboxBeforeDamage);
         SubscribeLocalEvent<VoidWormHitboxComponent, StartCollideEvent>(OnHitboxRamCollide);
@@ -77,7 +76,6 @@ public sealed partial class VoidWormSystem : EntitySystem
             UpdateChain(uid, worm);
             SyncHitboxes(uid, worm);
             MaybeDirtyPath(uid, worm);
-            PruneBrood(worm);
             if (TryComp(uid, out PhysicsComponent? body))
             {
                 worm.LastVelocity = body.LinearVelocity;
@@ -115,9 +113,6 @@ public sealed partial class VoidWormSystem : EntitySystem
                 else
                     TryWarp(uid, worm, Transform(prey).Coordinates);
             }
-
-            if (_timing.CurTime >= worm.NextBrood)
-                TryBrood(uid, worm);
         }
     }
 
@@ -272,14 +267,6 @@ public sealed partial class VoidWormSystem : EntitySystem
         args.Handled = TryCoil(ent, ent.Comp);
     }
 
-    private void OnBrood(Entity<VoidWormComponent> ent, ref VoidWormBroodBurstEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        args.Handled = TryBrood(ent, ent.Comp);
-    }
-
     private void OnRamCollide(Entity<VoidWormComponent> ent, ref StartCollideEvent args)
     {
         HandleRam(ent, args.OtherEntity);
@@ -399,31 +386,6 @@ public sealed partial class VoidWormSystem : EntitySystem
             if (HasComp<MobStateComponent>(target))
                 _stun.TryParalyze(target, stun, true);
         }
-    }
-
-    private bool TryBrood(EntityUid uid, VoidWormComponent worm)
-    {
-        if (_mobState.IsDead(uid))
-            return false;
-
-        PruneBrood(worm);
-        if (worm.Brood.Count >= worm.MaxBrood)
-            return false;
-
-        _popup.PopupEntity(Loc.GetString("forge-leviathan-worm-brood"), uid, PopupType.MediumCaution);
-        _audio.PlayPvs(worm.SoundRoar, uid);
-
-        var origin = Transform(uid).Coordinates;
-        var toSpawn = Math.Min(worm.BroodCount, worm.MaxBrood - worm.Brood.Count);
-        for (var i = 0; i < toSpawn; i++)
-        {
-            var offset = _random.NextVector2(0.6f, worm.BroodSpread);
-            var spawned = Spawn(worm.BroodPrototype, origin.Offset(offset));
-            worm.Brood.Add(spawned);
-        }
-
-        worm.NextBrood = _timing.CurTime + worm.BroodCooldown;
-        return true;
     }
 
     private void Burst(EntityUid uid, VoidWormComponent worm, MapCoordinates mapCoords, EntityCoordinates spawnCoords)
@@ -921,11 +883,6 @@ public sealed partial class VoidWormSystem : EntitySystem
         Dirty(uid, worm);
     }
 
-    private void PruneBrood(VoidWormComponent worm)
-    {
-        worm.Brood.RemoveAll(ent => !Exists(ent) || Deleted(ent) || _mobState.IsDead(ent));
-    }
-
     private bool TryGetPrey(EntityUid uid, float range, out EntityUid prey)
     {
         prey = default;
@@ -969,7 +926,6 @@ public sealed partial class VoidWormSystem : EntitySystem
             HasComp<VoidDrakeComponent>(target) ||
             HasComp<VoidWormComponent>(target) ||
             HasComp<VoidMedusaComponent>(target) ||
-            HasComp<VoidMedusaPolypComponent>(target) ||
             LeviathanSafety.IsLeviathanKin(EntityManager, target))
             return false;
 

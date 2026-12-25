@@ -14,4 +14,8 @@ public sealed partial class CompanyTreasuryShipComponent : Component
 
     [DataField]
     public float RefundPercent = 0.4f;
+
+    /// <summary>What the treasury paid for the ship; the resale value is counted from it.</summary>
+    [DataField]
+    public int PaidPrice;
 }

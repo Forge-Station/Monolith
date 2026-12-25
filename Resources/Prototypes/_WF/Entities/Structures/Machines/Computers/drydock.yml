@@ -1,0 +1,100 @@
+# Drydock berth console, whose berth is the cranes multitool-linked to it, and the dockmaster's traffic console for hails.
+
+- type: entity
+  parent: BaseComputer
+  id: WFComputerDrydock
+  name: drydock console
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      state: computer
+    - map: ["computerLayerKeyboard"]
+      state: generic_keyboard
+    - map: ["computerLayerScreen"]
+      state: shipyard
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  # Anchored, no unwrenching, like station cranes.
+  - type: Anchorable
+    flags:
+    - Anchorable
+  - type: WFDrydockConsole
+    refits:
+    - WFRefitThrusters
+    - WFRefitGyroscopes
+    - WFRefitPower
+    - WFRefitLandingThrusters
+    - WFRefitDurasteel
+  - type: DeviceLinkSource
+    ports:
+      - WFDrydockCraneSender
+  - type: ActivatableUI
+    key: enum.WFDrydockConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.WFDrydockConsoleUiKey.Key:
+        type: WFDrydockConsoleBoundUserInterface
+- type: entity
+  parent: ComputerShuttle
+  id: WFComputerDrydockTraffic
+  name: drydock traffic console
+  description: The dockmaster's console for hails.
+  components:
+  - type: Anchorable
+    flags:
+    - Anchorable
+# Mobile drydock: a buildable console and crane pair that pays in stored materials, not credits.
+# The crane is a Machine2x2 graph machine on the same four tiles as MachineFrame2x2 (origin, +X, and the two below -Y).
+
+- type: entity
+  parent: WFComputerDrydock
+  id: WFComputerMobileDrydock
+  name: mobile drydock console
+  description: A drydock console for ships. Work is paid for with materials from its linked cranes and their silos.
+  components:
+  - type: Computer
+    board: WFComputerMobileDrydockCircuitboard
+  # Wrenchable and rotatable while unanchored, like a ship machine.
+  - type: Anchorable
+    flags:
+    - Anchorable
+    - Unanchorable
+  - type: Rotatable
+    rotateWhileAnchored: false
+  - type: WiresPanel
+  # No fee.
+  - type: WFDrydockConsole
+    minFee: 0
+    feeFraction: 0
+  # Rates and limits are pegged to a T2 ship voucher; see the Drydock README.
+  - type: WFDrydockMaterialPayment
+    rates:
+      Steel: 0.055
+      Plasteel: 0.025
+      Glass: 0.025
+      Plastic: 0.01
+    maxBill:
+      Steel: 6000
+      Plasteel: 3000
+      Glass: 3000
+      Plastic: 1500
+      Plastitanium: 600
+    # Breaking a hull pays a quarter of every material the cranes strip, plastitanium and composite only 5%, plus steel
+    # and 2 scrap chunks per tile lifted, within caps per hull tile: plastitanium and composite 1 sheet per 20 tiles,
+    # plasteel 1 per 2, steel 1 per tile. Materials breakCap doesn't list are uncapped. Machines and computers also give
+    # up their boards and parts. See the Drydock README.
+    breakDefaultYield: 0.25
+    breakYield:
+      Plastitanium: 0.05
+      PdvComposite: 0.05
+    breakTileYield:
+      Steel: 25
+    breakTileSalvage:
+      RawScrap: 200
+    breakCap:
+      Plastitanium: 5
+      PdvComposite: 5
+      Plasteel: 50
+      Steel: 100

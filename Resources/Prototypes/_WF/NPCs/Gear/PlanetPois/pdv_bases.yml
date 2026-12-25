@@ -1,0 +1,27 @@
+# Mono's expedition PDV mobs and their gear were not in this build. The planet vault's troopers parent these.
+# The kit is the Vanguard uniform and a sidearm or rifle; WFPlanetPdvGear replaces the pack.
+
+- type: startingGear
+  id: PDVMobGearA
+  equipment:
+    jumpsuit: WFRMCUniformPDV
+    back: ClothingBackpackPDV
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHelmetMercenary
+    outerClothing: ClothingOuterArmorBulletproof
+    pocket1: WeaponPistolAnaconda
+- type: startingGear
+  id: PDVMobGearB
+  parent: PDVMobGearA
+  equipment:
+    suitstorage: WeaponRifleMolot
+- type: startingGear
+  id: PDVMobGearC
+  parent: PDVMobGearA
+  equipment:
+    suitstorage: WeaponRifleWSPR
+- type: startingGear
+  id: PDVMobGearD
+  parent: PDVMobGearA
+  equipment:
+    suitstorage: WeaponRifleVympel

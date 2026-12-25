@@ -1,4 +1,4 @@
-# Wallmount trophies crafted from leviathan organs (placeholder sprites).
+# Leviathan trophies (placeholder sprites). The item hangs on a wall; a screwdriver turns the mounted one back into the item.
 
 - type: entity
   parent: BaseStructureWallmount
@@ -9,6 +9,9 @@
   - type: Sprite
     sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
     state: drake
+    snapCardinals: true
+  - type: Clickable
+  - type: InteractionOutline
   - type: Construction
     graph: ForgeLeviathanTrophyDrake
     node: trophy
@@ -24,6 +27,9 @@
   - type: Sprite
     sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
     state: worm
+    snapCardinals: true
+  - type: Clickable
+  - type: InteractionOutline
   - type: Construction
     graph: ForgeLeviathanTrophyWorm
     node: trophy
@@ -39,8 +45,62 @@
   - type: Sprite
     sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
     state: medusa
+    snapCardinals: true
+  - type: Clickable
+  - type: InteractionOutline
   - type: Construction
     graph: ForgeLeviathanTrophyMedusa
     node: trophy
+  - type: StaticPrice
+    price: 16000
+
+- type: entity
+  parent: BaseItem
+  id: TrophyForgeVoidDrakeItem
+  name: void drake trophy
+  suffix: Item
+  description: A starfire gland on a plaque. Use it on a wall to hang it up.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: drake
+  - type: Item
+    size: Large
+  - type: WallTrophy
+    mounted: TrophyForgeVoidDrake
+  - type: StaticPrice
+    price: 15000
+
+- type: entity
+  parent: BaseItem
+  id: TrophyForgeVoidWormItem
+  name: void worm trophy
+  suffix: Item
+  description: A warp core on a plaque. Use it on a wall to hang it up.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: worm
+  - type: Item
+    size: Large
+  - type: WallTrophy
+    mounted: TrophyForgeVoidWorm
+  - type: StaticPrice
+    price: 18000
+
+- type: entity
+  parent: BaseItem
+  id: TrophyForgeVoidMedusaItem
+  name: void medusa trophy
+  suffix: Item
+  description: An ion organ on a plaque. Use it on a wall to hang it up.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Wallmounts/leviathan_trophies.rsi
+    state: medusa
+  - type: Item
+    size: Large
+  - type: WallTrophy
+    mounted: TrophyForgeVoidMedusa
   - type: StaticPrice
     price: 16000

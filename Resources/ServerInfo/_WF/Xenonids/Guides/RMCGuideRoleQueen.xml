@@ -1,49 +1,49 @@
 <Document>
 
-  #So, you've ascended to the throne of the Hive!
+  #Итак, вы взошли на трон улья!
   <Box>
     <GuideEntityEmbed Entity="CMXenoQueen"/>
   </Box>\n
-  - As the matriarch, your duty is to expand, defend, and lead. Without you, the Hive crumbles, but with you, it thrives.
-  - For intermediate players wishing to try out the commanding side of Xenonids, this will start with what should be done at the start.
+  - Ваш долг как матриарха — расширять улей, защищать его и вести за собой. Без вас он рушится, а с вами процветает.
+  - Это руководство для игроков со средним опытом, которые хотят попробовать командовать ксеноморфами. Начнём с того, что делать в самом начале.
 
-  #Now what?
-  First we must choose our hive location, this is not that all important and selecting where you spawn as your hive location will do. Once you have found a hive location follow the steps.
+  #Что теперь?
+  Сначала нужно выбрать место для улья. Это не так уж важно: подойдёт и точка вашего появления. Когда место выбрано, действуйте по шагам.
   <Box>
     <GuideEntityEmbed Entity="RMCGuidebookActionXenoOrderConstruction"/>
     <GuideEntityEmbed Entity="HiveCoreXeno"/>
   </Box>\n
 
-  - Use your Order Construction ability to create a hive core and then fill it with your plasma.
-  - You can emit recovery pheromones to gain plasma to fill the hivecore, remember your pheromones are the strongest in the hive!
+  - Используйте «Приказать строительство», чтобы создать ядро улья, и наполните его своей плазмой.
+  - Феромоны восстановления помогут набрать плазму для ядра. Помните: ваши феромоны самые сильные в улье!
   <Box>
     <GuideEntityEmbed Entity="XenoHiveWeeds"/>
   </Box>\n
 
-  - Once filled, move on top of the new hive weeds emitted from the hivecore then grow your ovipositor.
+  - Когда ядро наполнено, встаньте на новые сорняки улья вокруг него и отрастите яйцекладку.
 
-  Well done, you have successfully grown your ovipositor to allow for your children to gain evolution and thrive, now you can set hive leaders which will emit the same pheromones you are.
+  Отлично, вы отрастили яйцекладку: теперь ваши дети смогут эволюционировать и процветать. Ещё вы можете назначить лидеров улья, которые будут выделять те же феромоны, что и вы.
   \n
 
-  - Use the Watch xeno ability to find the xeno you wish to promote to leader.
-  - Once watching them, use the Choose leader ability to promote them to a leader, remember you can only have a max of 4.
-  - Now press a movement key to return back to normal view, and emit a pheromone for your leaders, recovery for now will do.
+  - Найдите ксеноморфа, которого хотите сделать лидером, способностью «Наблюдать за ксеноморфом».
+  - Наблюдая за ним, используйте «Выбрать/Следовать за лидерами ксеносов», чтобы повысить его. Лидеров может быть не больше 4.
+  - Нажмите клавишу движения, чтобы вернуться к обычному обзору, и выделите феромон для лидеров. Пока подойдёт восстановление.
 
-  Now you have some time to relax until hosts find your hive, with this you can enter your Queen eye.
+  Теперь можно передохнуть, пока жертвы не найдут улей. Самое время принять форму Ока.
 
-  ##Queen eye
-  This form is only usable while in ovi, during it, you ascend to a plane above, able to monitor and secrete resin anywhere your weeds are.
+  ##Око королевы
+  Эта форма доступна, только пока вы на яйцекладке. В ней вы словно поднимаетесь над миром и можете наблюдать и выделять смолу везде, где есть ваши сорняки.
 
-  This can be used to scout enemy locations and build up the hive with resin.
+  Так можно разведывать позиции врага и застраивать улей смолой.
 
-  ##What to do when hosts come
-  - War Queen
+  ##Что делать, когда придут жертвы
+  - Королева войны
 
-  In the case that you must get up to help aid the battle, make sure to be ready to neurospit and screech at any moment. Fighting at the frontline as a Queen involves the use of your frenzy pheromones and neurospit to drag lone hosts. If there is a big group of hosts, and you can screech onto them, your biggest threat is explosives so make sure to spread out.
+  Если придётся встать и помочь в бою, будьте готовы в любой момент применить нейротоксичный плевок и визг. На фронте королева использует феромоны ярости и нейротоксичный плевок, чтобы утаскивать одиночек. Если перед вами большая группа, которую можно накрыть визгом, главная угроза — взрывчатка, поэтому рассредоточьтесь.
 
-  Remember that Xenonids fight best in choked spaces and fortified ground, do not attempt to fight in open ground.
+  Помните: ксеноморфы лучше всего дерутся в узких и укреплённых местах. Не пытайтесь сражаться на открытом пространстве.
 
-  - Ovi Queen
+  - Королева на яйцекладке
 
-  This strategy is to stay on ovi for preferably the whole duration of the fight, while on ovi your hive leaders will be able to emit your pheromones the whole way through which are 4x as strong. You can also remotely heal your children to aid them in battle, and you will constantly give evolution and eggs.
+  Здесь идея в том, чтобы оставаться на яйцекладке, лучше всего весь бой. Всё это время лидеры улья будут выделять ваши феромоны, а они в 4 раза сильнее. Кроме того, вы можете лечить детей на расстоянии и постоянно давать улью эволюцию и яйца.
 </Document>

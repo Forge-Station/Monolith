@@ -74,6 +74,7 @@ guide-entry-botanicals = Botanicals
 guide-entry-cloning = Cloning
 guide-entry-genetics = Genetics
 guide-entry-genetics-genes = Genes
+guide-entry-genetics-reagents = Genetics Reagents
 guide-entry-cryogenics = Cryogenics
 guide-entry-science = Science
 guide-entry-technologies = Technologies

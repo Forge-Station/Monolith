@@ -20,7 +20,7 @@ namespace Content.Shared._WF.Wolfmed.Armor;
 /// </remarks>
 public sealed class WolfmedPartArmorSystem : EntitySystem
 {
-    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeArmorPlateSystem _forgePlates = default!; // Forge-Change: plate armour
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitCoverageSystem _forgeCoverage = default!; // Forge-Change: head and per-part armour
 
     /// <inheritdoc />
     public override void Initialize()
@@ -33,16 +33,11 @@ public sealed class WolfmedPartArmorSystem : EntitySystem
     /// <summary>Applies this armour's per-part or global penetration-adjusted modifiers to the routed part's damage.</summary>
     private void OnPartDamageModify(EntityUid uid, ArmorComponent component, InventoryRelayedEvent<PartDamageModifyEvent> args)
     {
-        // Forge-Change-Start: on a hit, suit coefficients only lengthen a plate's life; the body takes plate types whole
-        var plateTypes = _forgePlates.TakePlateTypes(args.Args);
-        ApplyPartArmor(component, args);
-        if (plateTypes != null)
-            args.Args.Damage += plateTypes;
-    }
-
-    private void ApplyPartArmor(ArmorComponent component, InventoryRelayedEvent<PartDamageModifyEvent> args)
-    {
+        // Forge-Change-Start: a suit guards the head only while its helmet is on
+        if (!_forgeCoverage.Protects(uid, args.Args.PartType))
+            return;
         // Forge-Change-End
+
         foreach (var profile in component.PartModifiers) // Onyx SharedArmorSystem.cs:114-122, first match wins.
         {
             if (profile.Parts.Count != 0 && !profile.Parts.Contains(args.Args.PartType) ||
@@ -60,7 +55,7 @@ public sealed class WolfmedPartArmorSystem : EntitySystem
             return;
 
         args.Args.Damage = DamageSpecifier.ApplyModifierSet(args.Args.Damage,
-            DamageSpecifier.PenetrateArmor(component.Modifiers, args.Args.ArmorPenetration));
+            DamageSpecifier.PenetrateArmor(_forgeCoverage.Scale(uid, args.Args.PartType, component.Modifiers), args.Args.ArmorPenetration)); // Forge-Change: per-part share
     }
 
     /// <summary>Whether this armour's global modifiers reach the given part. Unset or empty covers everything.</summary>

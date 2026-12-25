@@ -156,7 +156,7 @@
   - MercenaryJumpsuit
   - MercenaryGloves
   - MercenaryBackpack
-  - ContractorOuterClothing
+  - ForgeSharedContractorOuterClothing # Forge-Change
   - MercenaryShoes
   - MercenaryFace
   - MercenaryGlasses

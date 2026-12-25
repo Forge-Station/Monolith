@@ -1,16 +1,16 @@
 <Document>
-  #Defender, Tier 1
+  #Защитник, 1 уровень
   <GuideEntityEmbed Entity="CMXenoDefender"/>
-  ##Playing as a Defender
-  You can work both on defense and offense with your high armor. This can include charging in with headbutt to deliver a tailsweep or lowering your crest to protect retreating sisters and in some situations fortifying to break cades or cover for Boilers.
+  ##Как играть за защитника
+  Благодаря прочной броне вы полезны и в обороне, и в атаке. Можно ворваться с ударом головой и размахом хвоста, опустить гребень и прикрыть отступающих сестёр, а иногда укрепиться, чтобы ломать баррикады или прикрывать бойлеров.
 
-  They are also efficent cap carriers, as they can tackle and keep down hosts to devour and bring to a nest.
+  Защитники также хорошо таскают пленников: они могут прижать жертву к земле, проглотить её и отнести в гнездо.
 
-  For new players, using headbutt to propel yourself into hosts and then tailsweeping and then disengaging is enough, remember to toggle your crest after tailsweeping to not get stunned by shotguns.
+  Новичкам достаточно такой связки: влететь в жертву ударом головой, ударить размахом хвоста и отойти. После размаха не забудьте снова опустить гребень, чтобы вас не оглушили из дробовика.
 
-  ##Abilities:
-  - [bold]Headbutt[/bold]: Launches you into the target dealing low damage and knocking them back, if your crest is lowered then it will knock them back further.
-  - [bold]Tail Sweep[/bold]: Spin around and uses your tail to cause all targets within a one tile range around you be knocked down and thrown, deals a small amount of damage.
-  - [bold]Toggle Crest Defence[/bold]: Lowering your crest will increase your armor pool and make you immune to most forms of stun such as shotgun and grenades, however this will slow you down.
-  - [bold]Fortify[/bold]: Locks you into a tile increasing your armor pool heavily and granting explosive resistance at the cost of being immobile.
+  ##Способности:
+  - [bold]Удар головой[/bold]: бросает вас в цель, наносит небольшой урон и отталкивает её. С опущенным гребнем отталкивает дальше.
+  - [bold]Размах хвостом[/bold]: вы разворачиваетесь и хвостом сбиваете с ног и отбрасываете всех в пределах клетки вокруг, нанося небольшой урон.
+  - [bold]Переключить гребневую защиту[/bold]: опущенный гребень усиливает броню и защищает от большинства оглушений, например от дробовиков и гранат, но замедляет вас.
+  - [bold]Укрепиться[/bold]: приковывает вас к клетке, сильно усиливает броню и даёт устойчивость к взрывам, но двигаться вы не можете.
 </Document>

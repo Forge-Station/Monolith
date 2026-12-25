@@ -310,7 +310,13 @@ public sealed class TerrainAtmosphereTest
             {
                 walls[index] = entMan.SpawnEntity(Wall, new EntityCoordinates(hull, index.X + 0.5f, index.Y + 0.5f));
             }
+        });
 
+        /// Forge-Change: a wall going up pushes its tile's air into the cabin, so let that settle before measuring
+        await server.WaitRunTicks(pair.SecondsToTicks(1f));
+
+        await server.WaitPost(() =>
+        {
             canister = entMan.SpawnEntity(Canister, new EntityCoordinates(hull, 2.5f, 2.5f));
             var comp = entMan.GetComponent<GasCanisterComponent>(canister);
             comp.ReleasePressure = comp.MaxReleasePressure;

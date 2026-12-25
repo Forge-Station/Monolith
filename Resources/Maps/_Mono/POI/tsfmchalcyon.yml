@@ -55953,18 +55953,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -0.5,1.5
-- proto: SpawnPointTSFCivilian
-  entities:
-  - uid: 8121
-    components:
-    - type: Transform
-      parent: 1
-      pos: -34.5,-8.5
-  - uid: 8122
-    components:
-    - type: Transform
-      parent: 1
-      pos: -30.5,-8.5
 - proto: SpawnPointTsfEngi
   entities:
   - uid: 8123

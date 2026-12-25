@@ -9,9 +9,9 @@
   suffix: Forge, Xeno, Chitin
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi
   - type: Icon
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi
   - type: IconSmooth
     key: walls-exo
     states:

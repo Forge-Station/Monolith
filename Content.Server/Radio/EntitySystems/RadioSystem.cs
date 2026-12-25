@@ -108,7 +108,7 @@ public sealed partial class RadioSystem : EntitySystem
             // Use the speaker's voice (MessageSource), not the listener's own — Forge-Change
             if(!isOwnAudioRelay && radioTtsEnabled && TryComp<TTSComponent>(args.MessageSource, out var tts) && !string.IsNullOrWhiteSpace(tts.VoicePrototypeId))
             {
-                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true);
+                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true, speaker: args.MessageSource);
             }
             // Forge-Change-End
 

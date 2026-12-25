@@ -72,6 +72,7 @@
     emergencyAccessLayer: false
     animatePanel: false
     powered: true
+    openSpriteState: closed_unlit # Forge-Change: the RSI has no open_unlit
     openingSpriteState: closed_unlit
     closingSpriteState: closed_unlit
   - type: XenoConstructionPlasmaCost

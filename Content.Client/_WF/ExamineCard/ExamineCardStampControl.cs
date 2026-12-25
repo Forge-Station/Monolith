@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -34,12 +35,12 @@ public sealed class ExamineCardStampControl : Control
         handle.SetTransform(Matrix3x2.Multiply(Matrix3Helpers.CreateTransform((Vector2) PixelSize / 2f, Tilt), old));
 
         // A doubled border reads as a rubber stamp rather than a box.
-        var outer = new UIBox2(-half, half);
-        var inner = new UIBox2(-half + new Vector2(3 * scale), half - new Vector2(3 * scale));
+        var outer = ForgeBox.New(-half, half);
+        var inner = ForgeBox.New(-half + new Vector2(3 * scale), half - new Vector2(3 * scale));
         for (var i = 0; i < 2; i++)
         {
             var offset = new Vector2(i);
-            handle.DrawRect(new UIBox2(outer.TopLeft + offset, outer.BottomRight - offset), _ink, false);
+            handle.DrawRect(ForgeBox.New(outer.TopLeft + offset, outer.BottomRight - offset), _ink, false);
         }
         handle.DrawRect(inner, _ink.WithAlpha(_ink.A * 0.7f), false);
         handle.DrawString(_font, -text / 2, _text, scale, _ink);

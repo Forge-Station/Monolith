@@ -69,10 +69,12 @@ public sealed partial class CompanyManager
             if (proto.ID == "None")
                 continue;
 
-            await _db.EnsureDefaultCompanyRole(proto.ID);
+            await _db.EnsureDefaultCompanyRole(proto.ID, RedundantPresets(proto.ID)); // Forge-Change: company ranks
             await _db.EnsureCompanyBankAccount(proto.ID);
 
             _roles[proto.ID] = await _db.GetCompanyRoles(proto.ID);
+            await EnsureRankRoles(proto.ID); // Forge-Change: company ranks
+            await RemoveRedundantPresets(proto.ID); // Forge-Change
             if (_companies.TryGetValue(proto.ID, out var companyMembers))
             {
                 foreach (var member in companyMembers.Where(member => member.Owner).ToList())

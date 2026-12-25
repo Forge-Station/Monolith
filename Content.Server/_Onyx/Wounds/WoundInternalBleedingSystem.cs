@@ -15,6 +15,7 @@ public sealed partial class WoundInternalBleedingSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private Content.Shared._Forge.Medicine.ForgeMedicineSystem _forgeMedicine = default!; // Forge-Change: coagulin
     [Dependency] private IGameTiming _timing = default!; // WOLFGATE(Wolfmed): M1a
 
     // WOLFGATE(Wolfmed): M1a: P22. A per-frame amount (0.2 u/s is 0.0067 u at 30 Hz) rounds to nothing in FixedPoint2,
@@ -74,7 +75,9 @@ public sealed partial class WoundInternalBleedingSystem : EntitySystem
             if (internalBleeding.Severity <= FixedPoint2.Zero || core.State != WoundState.Open)
                 continue;
 
-            if (TryGetBody(core.HoldingPart, out var body) && TryComp(body, out BloodstreamComponent? bloodstream))
+            if (TryGetBody(core.HoldingPart, out var body) &&
+                !_forgeMedicine.HoldsInternalBleeding(body) && // Forge-Change: coagulin holds the bleed
+                TryComp(body, out BloodstreamComponent? bloodstream))
             {
                 var amount = FixedPoint2.New(internalBleeding.Rate * internalBleeding.Severity.Float() * seconds); // WOLFGATE(Wolfmed): M1a
                 if (amount > FixedPoint2.Zero)

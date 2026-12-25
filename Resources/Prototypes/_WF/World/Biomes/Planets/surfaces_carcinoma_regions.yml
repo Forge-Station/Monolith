@@ -1,0 +1,30 @@
+- type: biomeTemplate
+  id: WFCarcinomaTendonForest
+  layers:
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFFloorFlesh, FloorFlesh]
+    entities: [WFCarcinomaTendons]
+    threshold: 0.1
+    noise: { seed: 53, noiseType: OpenSimplex2, frequency: 0.6 }
+  # Grasping vines (_WF/Planets/Life) stand on tendon tiles: the same noise, a higher threshold.
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFFloorFlesh, FloorFlesh]
+    entities: [WFCarcinomaTendonVine]
+    threshold: 0.95
+    noise: { seed: 53, noiseType: OpenSimplex2, frequency: 0.6 }
+  # Rare pockets of resin and hive wall; they win over the tendons where they stand.
+  - !type:BiomeMetaLayer
+    template: WFCarcinomaHivePocket
+    threshold: 0.9
+    noise: { seed: 83, noiseType: OpenSimplex2, frequency: 0.04 }
+- type: biomeTemplate
+  id: WFCarcinomaBloodOcean
+  layers:
+  - !type:BiomeTileLayer
+    tile: WFBloodOceanSeabed
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFBloodOceanSeabed]
+    entities: [WFBloodOcean]
+    threshold: -1
+    noise: { seed: 0, noiseType: OpenSimplex2, frequency: 0.01 }

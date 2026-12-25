@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Robust.Client.Graphics;
@@ -58,7 +59,7 @@ public sealed class WFMiningAnnunciator : Control
         var width = (PixelWidth - gap * (_lit.Length - 1)) / _lit.Length;
         for (var i = 0; i < _lit.Length; i++)
         {
-            var box = UIBox2.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
+            var box = ForgeBox.FromDimensions(new Vector2(i * (width + gap), 0), new Vector2(width, PixelHeight));
             var color = i switch
             {
                 0 => skin.Good,
@@ -72,7 +73,7 @@ public sealed class WFMiningAnnunciator : Control
                 3 => _time * 1.5f % 1f < 0.7f,
                 _ => true,
             };
-            var inner = new UIBox2(box.TopLeft + new Vector2(2 * UIScale), box.BottomRight - new Vector2(2 * UIScale));
+            var inner = ForgeBox.New(box.TopLeft + new Vector2(2 * UIScale), box.BottomRight - new Vector2(2 * UIScale));
             if (digital)
             {
                 WFConsoleDigital.Panel(handle, box, UIScale, lit ? color.WithAlpha(0.22f) : skin.Glass,

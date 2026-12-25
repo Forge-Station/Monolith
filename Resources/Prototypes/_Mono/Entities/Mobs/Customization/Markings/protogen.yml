@@ -79,5 +79,5 @@
   markingCategory: Snout
   speciesRestriction: [Protogen, ProtoDawi, ProtoHumie]
   sprites:
-  - sprite: _Mono/Mobs/Customization/protogen_parts.rsi
+  - sprite: _Forge/Mobs/Customization/Protogen/protogen/visor_shapes.rsi # Forge-Change: fitted to the screen, was _Mono/Mobs/Customization/protogen_parts.rsi
     state: visor_protogen

@@ -292,6 +292,7 @@ public sealed partial class TraderUsedShipsSystem : EntitySystem
             return;
         }
 
+        _shipyard.RecordShipPurchase(shuttle.Value, listing.Price); // Forge-Change: replaces the seller's own record
         if (!AssignDeed(shuttle.Value, idCard, session, listing))
         {
             // Paid but not deeded: scrap the hull, keep the listing and put the money back in the bank.

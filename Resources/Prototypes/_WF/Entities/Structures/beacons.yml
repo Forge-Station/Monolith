@@ -7,14 +7,21 @@
   name: wf-sector-beacon-name
   description: wf-sector-beacon-desc
   components:
+  # Forge-Change-Start: own beacon sprite, screen and lamps painted in the claiming company's colour
   - type: Sprite
-    sprite: _Mono/Structures/Machines/beacon.rsi
+    sprite: _Forge/Structures/Machines/sector_beacon.rsi
     noRot: true
     drawdepth: Mobs
     layers:
-    - state: beacon
-    - state: beacon_lights
+    - state: base
+    - state: screen
       shader: unshaded
+      color: "#666666"
+      map: [ "enum.ForgeBeaconVisualLayers.Screen" ]
+    - state: antenna
+      shader: unshaded
+  - type: ForgeBeaconTint
+  # Forge-Change-End
   - type: Fixtures
     fixtures:
       fix1:
@@ -56,7 +63,6 @@
   - type: WFSectorBeacon
   - type: StaticPrice
     price: 2500
-
 - type: entity
   parent: WFSectorBeacon
   id: WFSectorBeaconImmortal
@@ -65,7 +71,6 @@
   components:
   - type: WFSectorBeacon
     immortal: true
-
 - type: entity
   parent: BaseFlatpack
   id: WFSectorBeaconFlatpack
@@ -77,20 +82,3 @@
     qualityNeeded: Anchoring
   - type: StaticPrice
     price: 2500
-
-- type: latheRecipe
-  id: WFSectorBeaconFlatpack
-  result: WFSectorBeaconFlatpack
-  categories:
-  - Tools
-  completetime: 8
-  materials:
-    Steel: 2000
-    Glass: 800
-    Gold: 400
-    Silver: 200
-
-- type: latheRecipePack
-  id: WFSectorBeaconPack
-  recipes:
-  - WFSectorBeaconFlatpack

@@ -1,31 +1,31 @@
 <Document>
-  # The Sector Today
+  # Сектор сегодня
 
-  The [textlink="Quick Timeline" link="Timeline"] ends with a ceasefire. It did not stay quiet for long.
+  [textlink="Краткая история" link="Timeline"] заканчивается перемирием. Тишина продержалась недолго.
 
-  ## The cold war
+  ## Холодная война
 
-  The [color=cyan]TSF[/color] and the [color=orange]Vanguard[/color] still face each other across the sector, guns loaded and safeties on. War comes only when both the Colonel and the Grand Vizier declare it. Until then they fight by proxy: smuggling runs, contested drop pods, Monolithic Fragments, and long looks across the docking ring at [textlink="Caelestinus Central" link="Caelestinus"].
+  [color=cyan]ТСФ[/color] и [color=orange]Авангард[/color] всё ещё стоят друг против друга через весь сектор: орудия заряжены, предохранители не сняты. Война начнётся, только если её объявят и полковник, и Великий визирь. До тех пор они воюют чужими руками: контрабандой, боями за десантные капсулы и Монолитные фрагменты и долгими взглядами через стыковочное кольцо [textlink="Целестина-Центрального" link="Caelestinus"].
 
-  ## The Collapse
+  ## Коллапс
 
-  Kyphrus, the sector's sun, is gone. In its place hangs a black hole ringed by a bright accretion disk. [textlink="The Collapse" link="WFLoreCollapse"] changed every world in the system, and opened some of them to landing for the first time.
+  Кифруса, солнца сектора, больше нет. На его месте висит чёрная дыра в кольце яркого аккреционного диска. [textlink="Коллапс" link="WFLoreCollapse"] изменил каждый мир системы, а некоторые впервые открыл для посадки.
 
-  ## The Lattice
+  ## Решётка
 
-  The black hole is not a quiet neighbour. Far from the sector's heart, reality comes loose: [textlink="the Unmooring" link="WFLoreUnmooring"]. Six ancient anchors around Caelestinus Central, [textlink="the Lattice" link="WFLoreLattice"], hold it back. Inside their reach the sector is merely dangerous. Outside it, ships come back with stories nobody believes, rich with [color=#d070ff]exotic matter[/color], or not at all.
+  Чёрная дыра — беспокойный сосед. Вдали от сердца сектора реальность расшатывается: это [textlink="Срыв" link="WFLoreUnmooring"]. Его сдерживают шесть древних якорей вокруг Целестина-Центрального, [textlink="Решётка" link="WFLoreLattice"]. В пределах их досягаемости сектор всего лишь опасен. За ними корабли возвращаются с историями, которым никто не верит, с трюмами [color=#d070ff]экзотической материи[/color] или не возвращаются вовсе.
 
-  ## The Bench
-  Neither navy would let the other hold the anchors, so both signed the Caelestinus Accord. It made the station's judges [textlink="the Bench" link="WFLoreJudges"], keepers of the anchors and of the [textlink="Common Writ" link="WFCommonWrit"]. They ticket, they fine, they outlaw, and they take anything you bring back from beyond the anchors, with no questions answered.
+  ## Скамья
+  Ни один флот не позволил бы другому владеть якорями, поэтому оба подписали Целестинское соглашение. Оно сделало судей станции [textlink="Скамьёй" link="WFLoreJudges"], хранителями якорей и [textlink="Общего свода" link="WFCommonWrit"]. Они выписывают квитанции, штрафуют, объявляют вне закона и без лишних вопросов забирают всё, что вы привезли из-за якорей.
 
-  ## New powers, old machines
+  ## Новые силы, старые машины
 
-  - The [textlink="Ashfall Reavers" link="WFLoreReavers"] grew out of the people the sector broke. They now hold strongholds and raid anyone too weak to shoot back.
-  - The [textlink="Automated Defense System" link="WFLoreAds"] woke. Its derelict hulls hold ground in the dark and query every ship that passes.
-  - The [textlink="Astraeus Solar Federation" link="WFAsf"] keeps an envoy post on the sector's edge, watching and taking notes.
-  - The judges of [textlink="the Bench" link="WFLoreJudges"] fly patrol around the station, and further out than anyone else is allowed to.
+  - [textlink="Пепельные риверы" link="WFLoreReavers"] выросли из людей, которых сломал сектор. Теперь у них есть крепости, и они грабят всех, кто слишком слаб, чтобы отстреливаться.
+  - [textlink="Автоматическая система обороны" link="WFLoreAds"] проснулась. Её покинутые корпуса удерживают территорию во тьме и опрашивают каждый проходящий корабль.
+  - [textlink="Астрейская Солнечная Федерация" link="WFAsf"] держит пост посланников на краю сектора, наблюдает и делает заметки.
+  - Судьи [textlink="Скамьи" link="WFLoreJudges"] патрулируют окрестности станции и залетают дальше, чем дозволено кому-либо ещё.
 
-  ## Things that should not be
+  ## То, чего быть не должно
 
-  Black stones that give power for nothing. Flesh that walks after it dies. Hives under alien soil. A choir that sings in the dark past the anchors. See [textlink="Things That Hunt" link="WFLoreThreats"].
+  Чёрные камни, дающие энергию ни за что. Плоть, которая ходит после смерти. Ульи под чужой почвой. Хор, поющий во тьме за якорями. Смотрите [textlink="Те, кто охотится" link="WFLoreThreats"].
 </Document>

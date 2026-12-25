@@ -29,6 +29,7 @@ using Content.Shared.Stacks;
 using Content.Shared.Tools;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
@@ -40,14 +41,14 @@ using Robust.Shared.Utility;
 namespace Content.Shared._Forge.ArmorPlates;
 
 /// <summary>
-/// Plate armour. A hit on a zone first loses the suit's percentage, then wears the zone's plate for the rest, scaled
-/// by the round's armour penetration and the plate's material; the wearer takes stamina damage for what the plate
-/// held, and only what the plate could not hold reaches the body. Without a plate the hit reaches the body whole:
-/// the suit's percentage only ever lengthens the plate's life.
+/// Plate armour. A hit on a zone lands on the zone's plate whole and wears it, scaled by the round's armour penetration
+/// and the plate's material. The plate stops most of it by its kind and the wearer takes stamina damage for that; the
+/// share it lets through and what its durability could not hold go on to the suit's own armour of the struck part.
 /// </summary>
 public sealed partial class ForgeArmorPlateSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private ForgeSuitCoverageSystem _coverage = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -81,9 +82,11 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     public const float BurnThrough = 0.25f;
 
     private static readonly ProtoId<DamageTypePrototype> HeatType = "Heat";
+    private static readonly ProtoId<DamageTypePrototype> StructuralType = "Structural";
 
     private bool _enabled;
     private float _structuralCap;
+    private float _structuralRest;
 
     public override void Initialize()
     {
@@ -91,6 +94,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
         Subs.CVar(_config, ForgeCCVars.ArmorPlateModel, v => _enabled = v, true);
         Subs.CVar(_config, ForgeCCVars.ArmorPlateStructuralCap, v => _structuralCap = v, true);
+        Subs.CVar(_config, ForgeCCVars.ArmorPlateStructuralRest, v => _structuralRest = v, true);
 
         SubscribeLocalEvent<ForgePlateCarrierComponent, ComponentInit>(OnCarrierInit);
         SubscribeLocalEvent<ArmorComponent, MapInitEvent>(OnArmorMapInit);
@@ -126,28 +130,31 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (carrier.Comp.Class is { } set)
             return set;
 
-        var walk = CompOrNull<ClothingSpeedModifierComponent>(carrier)?.WalkModifier ?? 1f;
-        return ClassForSpeed(walk);
+        return ClassForSpeed(SuitSpeed(carrier));
     }
 
+    /// <summary>The worse of the suit's walk and sprint modifiers: some suits walk freely but can barely run.</summary>
+    private float SuitSpeed(EntityUid suit) =>
+        TryComp(suit, out ClothingSpeedModifierComponent? speed)
+            ? MathF.Min(speed.WalkModifier, speed.SprintModifier)
+            : 1f;
+
     /// <summary>Light without a slowdown, medium down to -20%, heavy past that.</summary>
-    public static ForgeSuitClass ClassForSpeed(float walkModifier) => walkModifier switch
+    public static ForgeSuitClass ClassForSpeed(float speedModifier) => speedModifier switch
     {
         >= 0.995f => ForgeSuitClass.Light,
         >= 0.795f => ForgeSuitClass.Medium,
         _ => ForgeSuitClass.Heavy,
     };
 
-    public static float ClassPercent(ForgeSuitClass suitClass) => suitClass switch
-    {
-        ForgeSuitClass.Light => 0.15f,
-        ForgeSuitClass.Medium => 0.25f,
-        _ => 0.40f,
-    };
-
-    /// <summary>The share of a hit the suit takes off before the plate.</summary>
-    public float GetPercent(Entity<ForgePlateCarrierComponent> carrier) =>
-        Math.Clamp(carrier.Comp.Percent ?? ClassPercent(GetClass(carrier)), 0f, 0.95f);
+    /// <summary>Share of a hit an intact plate stops; the rest always goes on to the suit.</summary>
+    public static float GetHold(ForgeArmorPlateComponent plate) =>
+        Math.Clamp(plate.Hold ?? plate.Kind switch
+        {
+            ForgePlateKind.Light => 0.70f,
+            ForgePlateKind.Normal => 0.80f,
+            _ => 0.90f,
+        }, 0f, 1f);
 
     public IReadOnlyList<ForgePlateZone> GetZones(Entity<ForgePlateCarrierComponent> carrier)
     {
@@ -274,29 +281,9 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether this part hit goes through plates: a hit someone dealt, not a blast, while the plate model is on. Suit
-    /// armour then leaves the plate damage types to the plates.
+    /// Whether this part hit goes through plates: a hit someone dealt, not a blast, while the plate model is on.
     /// </summary>
     public bool IsPlateHit(PartDamageModifyEvent ev) => _enabled && ev.Origin != null && !ev.IsExplosion;
-
-    /// <summary>
-    /// For suit armour: takes the plate damage types of a plate hit out of the event and returns them, so the suit's
-    /// coefficients never touch them. Null when the hit is not a plate hit.
-    /// </summary>
-    public DamageSpecifier? TakePlateTypes(PartDamageModifyEvent ev)
-    {
-        if (!IsPlateHit(ev))
-            return null;
-
-        var held = new DamageSpecifier();
-        foreach (var type in PlateDamageTypes)
-        {
-            if (ev.Damage.DamageDict.Remove(type, out var amount))
-                held.DamageDict[type] = amount;
-        }
-
-        return held;
-    }
 
     /// <summary>The multiplier a round's armour penetration gives against a plate.</summary>
     public static float AmmoMultiplier(float armorPenetration) =>
@@ -312,11 +299,12 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (!IsPlateHit(ev) || !IsWorn(ent, ev.Body) || ZoneFor(ev.PartType) is not { } zone)
             return;
 
+        // An empty slot leaves the hit to the suit's own armour.
         if (!GetZones(ent).Contains(zone) || !TryGetPlate(ent, zone, out var plate))
             return;
 
         var laser = IsLaser(ev.Damage, ev.Tool);
-        var result = Resolve(ent, plate, ev.Damage, ev.ArmorPenetration, ev.Tool, ev.Origin);
+        var result = Resolve(plate, ev.Damage, ev.ArmorPenetration, ev.Tool);
         if (result.PlateDamage <= 0f)
             return;
 
@@ -378,25 +366,37 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     }
 
     /// <summary>What one hit does to a plate and to the body behind it.</summary>
-    /// <param name="Body">The hit's damage as it reaches the body.</param>
+    /// <param name="Body">The damage that gets past the plate, before the suit's own armour.</param>
     /// <param name="PlateDamage">Durability the plate loses.</param>
-    /// <param name="Held">Damage the plate stopped, in post-suit points; the wearer's stamina pays for it.</param>
+    /// <param name="Held">Damage the plate stopped; the wearer's stamina pays for it.</param>
     public readonly record struct PlateHit(DamageSpecifier Body, float PlateDamage, float Held);
 
     /// <summary>
-    /// The plate formula: D_plate = (D + min(S, cap)) x (1 - k_suit) x m_ammo x m_material. What the plate cannot hold
-    /// reaches the body at the suit-reduced amount; a bypassing round sends its share to the body regardless.
+    /// Structural damage as a plate feels it: whole up to the cap, a part of what is past it. The cap keeps shotgun slugs
+    /// in check while anti-materiel rounds still break any plate in two or three hits.
+    /// </summary>
+    public float StructuralWear(float structural) =>
+        MathF.Min(structural, _structuralCap) + MathF.Max(0f, structural - _structuralCap) * _structuralRest;
+
+    /// <summary>The Structural damage of the round or beam that dealt a hit; the body itself never takes any.</summary>
+    private float RoundStructural(EntityUid? tool)
+    {
+        var damage = CompOrNull<ProjectileComponent>(tool)?.Damage ?? CompOrNull<HitscanBasicDamageComponent>(tool)?.Damage;
+        return damage != null && damage.DamageDict.TryGetValue(StructuralType, out var amount) ? amount.Float() : 0f;
+    }
+
+    /// <summary>
+    /// The plate formula: D_plate = (D x m_material + S) x m_ammo, S as in <see cref="StructuralWear"/>. The hit wears the
+    /// plate whole. Past it go the share its kind lets through, a bypassing round's share and what its durability
+    /// could not hold.
     /// </summary>
     public PlateHit Resolve(
-        Entity<ForgePlateCarrierComponent> carrier,
         Entity<ForgeArmorPlateComponent> plate,
         DamageSpecifier incoming,
         float armorPenetration,
-        EntityUid? tool,
-        EntityUid? origin)
+        EntityUid? tool)
     {
         var body = new DamageSpecifier(incoming);
-        var suit = GetPercent(carrier);
         var ammo = AmmoMultiplier(armorPenetration);
         if (IsMelee(tool))
             ammo *= plate.Comp.MeleeMultiplier;
@@ -404,58 +404,40 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         // A laser heats the plate: every hit within the window burns harder, and at full heat some Heat goes through.
         var burn = IsLaser(incoming, tool) ? BurnFactor(plate.Comp) : 1f;
         var heatThrough = burn >= BurnMax ? BurnThrough : 0f;
+        var bypass = TryComp(tool, out ForgePlateBypassComponent? piercing) ? Math.Clamp(piercing.Fraction, 0f, 1f) : 0f;
 
-        var bypass = 0f;
-        var structural = 0f;
-        if (tool != null)
-        {
-            if (TryComp(tool, out ForgePlateBypassComponent? piercing))
-                bypass = Math.Clamp(piercing.Fraction, 0f, 1f);
-
-            if (TryComp(tool, out ProjectileComponent? projectile) &&
-                projectile.Damage.DamageDict.TryGetValue("Structural", out var structuralRaw))
-                structural = MathF.Min(structuralRaw.Float(), _structuralCap);
-        }
-
-        // Per type: the share that bypasses the plate, and the suit-reduced rest the plate is asked to hold.
-        // Plain arrays: the client sandbox's IL verifier rejects stackalloc.
-        var through = new float[PlateDamageTypes.Length];
-        var reduced = new float[PlateDamageTypes.Length];
+        // Per type: what the plate is asked to hold. The rest bypasses it.
+        // Plain array: the client sandbox's IL verifier rejects stackalloc.
+        var asked = new float[PlateDamageTypes.Length];
         var cost = 0f;
-        var any = false;
         for (var i = 0; i < PlateDamageTypes.Length; i++)
         {
             if (!incoming.DamageDict.TryGetValue(PlateDamageTypes[i], out var raw) || raw <= FixedPoint2.Zero)
                 continue;
 
-            any = true;
-            var amount = raw.Float();
             var isHeat = PlateDamageTypes[i] == HeatType;
-            var share = isHeat ? 1f - (1f - bypass) * (1f - heatThrough) : bypass;
-            through[i] = amount * share;
-            reduced[i] = (amount - through[i]) * (1f - suit);
-            cost += reduced[i] * ammo * plate.Comp.TypeMultipliers.GetValueOrDefault(PlateDamageTypes[i], 1f) *
+            asked[i] = raw.Float() * (1f - bypass) * (isHeat ? 1f - heatThrough : 1f);
+            cost += asked[i] * ammo * plate.Comp.TypeMultipliers.GetValueOrDefault(PlateDamageTypes[i], 1f) *
                     (isHeat ? burn : 1f);
         }
 
-        if (!any)
-            return new PlateHit(body, 0f, 0f);
-
-        cost += structural * (1f - suit) * ammo;
         if (cost <= 0f)
             return new PlateHit(body, 0f, 0f);
 
+        cost += StructuralWear(RoundStructural(tool)) * ammo;
+
         var durability = MathF.Max(0f, plate.Comp.Durability);
-        var heldShare = cost <= durability ? 1f : durability / cost;
+        var heldShare = GetHold(plate.Comp) * (cost <= durability ? 1f : durability / cost);
         var held = 0f;
         for (var i = 0; i < PlateDamageTypes.Length; i++)
         {
-            var type = PlateDamageTypes[i];
-            if (!body.DamageDict.ContainsKey(type))
+            if (asked[i] <= 0f)
                 continue;
 
-            held += reduced[i] * heldShare;
-            var reaches = through[i] + reduced[i] * (1f - heldShare);
+            var stopped = asked[i] * heldShare;
+            held += stopped;
+            var type = PlateDamageTypes[i];
+            var reaches = body.DamageDict[type].Float() - stopped;
             if (reaches > 0.005f)
                 body.DamageDict[type] = FixedPoint2.New(reaches);
             else
@@ -498,50 +480,73 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
     public const float CombatCoefficient = 0.95f;
 
     /// <summary>
-    /// Every combat suit takes plates: outer armour that cuts Piercing or Heat gets a carrier even when its prototype
-    /// never asked for one, so no suit is left that only had percentages.
+    /// A helmet that cuts a plate damage type takes a head plate. Light suits' helmets cut bullets by exactly 5%, so
+    /// that much counts here; hats that only cut one other type that little don't. Juggernaut helmets take a flat
+    /// amount off instead.
     /// </summary>
-    /// <summary>
-    /// With the plate model on, a carrier's coefficients for the plate damage types never touch an attack (the plates
-    /// take those), so the armour list leaves them out.
-    /// </summary>
-    public bool HidesArmorType(EntityUid uid, string damageType) =>
-        _enabled && HasComp<ForgePlateCarrierComponent>(uid) && PlateDamageTypes.Any(t => t.Id == damageType);
+    public static bool HelmetTakesPlate(DamageModifierSet modifiers) =>
+        modifiers.Coefficients.GetValueOrDefault("Piercing", 1f) <= CombatCoefficient ||
+        PlateDamageTypes.Any(type => modifiers.Coefficients.GetValueOrDefault(type, 1f) < CombatCoefficient ||
+                                     modifiers.FlatReduction.GetValueOrDefault(type) > 0f);
 
-    // Says where the hidden coefficients went: plates against attacks, the suit only against blasts and surroundings.
+    // The coefficients above this line guard single parts: say which ones, and what the plates do before them.
     private void OnArmorExamine(Entity<ForgePlateCarrierComponent> ent, ref ArmorExamineEvent args)
     {
         if (!_enabled || !TryComp(ent, out ArmorComponent? armor))
             return;
 
-        var parts = new List<string>();
-        foreach (var type in PlateDamageTypes)
-        {
-            if (!armor.Modifiers.Coefficients.TryGetValue(type, out var coefficient) || coefficient >= 1f)
-                continue;
+        args.Msg.PushNewline();
+        args.Msg.AddMarkupOrThrow(Loc.GetString("forge-plate-armor-examine"));
 
-            parts.Add(Loc.GetString("forge-plate-armor-examine-part",
-                ("type", Loc.GetString("armor-damage-type-" + type.Id.ToLowerInvariant())),
-                ("value", MathF.Round((1f - coefficient) * 100, 1))));
+        if (_coverage.HasHelmet(ent))
+        {
+            args.Msg.PushNewline();
+            args.Msg.AddMarkupOrThrow(Loc.GetString("forge-plate-armor-examine-helmet"));
+        }
+        else if (!_coverage.Protects(ent, BodyPartType.Head) || !WolfmedPartArmorSystem.Covers(armor, BodyPartType.Head, default))
+        {
+            args.Msg.PushNewline();
+            args.Msg.AddMarkupOrThrow(Loc.GetString("forge-plate-armor-examine-no-head"));
         }
 
-        args.Msg.PushNewline();
-        args.Msg.AddMarkupOrThrow(parts.Count == 0
-            ? Loc.GetString("forge-plate-armor-examine-plates")
-            : Loc.GetString("forge-plate-armor-examine", ("list", string.Join(", ", parts))));
+        foreach (var (part, scale) in ent.Comp.PartProtection)
+        {
+            args.Msg.PushNewline();
+            args.Msg.AddMarkupOrThrow(Loc.GetString("forge-plate-armor-examine-part",
+                ("part", Loc.GetString("autodoc-body-part-" + part)),
+                ("value", (int) MathF.Round(scale * 100f))));
+        }
     }
 
+    /// <summary>
+    /// Every combat suit takes plates: outer armour that cuts Piercing or Heat gets a carrier even when its prototype
+    /// never asked for one, so no suit is left that only had percentages. Helmets that cut any plate type get a head
+    /// slot the same way.
+    /// </summary>
     private void OnArmorMapInit(Entity<ArmorComponent> ent, ref MapInitEvent args)
     {
         if (HasComp<ForgePlateCarrierComponent>(ent) ||
-            !TryComp(ent, out ClothingComponent? clothing) ||
-            (clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
+            !TryComp(ent, out ClothingComponent? clothing))
             return;
 
         if (ent.Comp.Modifiers is not { } modifiers)
             return;
 
         var coefficients = modifiers.Coefficients;
+
+        // A helmet that stops anything a plate would take gets a head slot, whatever base it was built on: hardsuit
+        // helmets of other layers copy the base instead of inheriting it.
+        if ((clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
+        {
+            if ((clothing.Slots & SlotFlags.HEAD) == 0 ||
+                !HelmetTakesPlate(modifiers))
+                return;
+
+            // Zones set before the add, so its init makes only the head container.
+            AddComp(ent, new ForgePlateCarrierComponent { Zones = new List<ForgePlateZone> { ForgePlateZone.Head } }); // no [..]: sandbox
+            return;
+        }
+
         if (coefficients.GetValueOrDefault("Piercing", 1f) >= CombatCoefficient &&
             coefficients.GetValueOrDefault("Heat", 1f) >= CombatCoefficient)
             return;
@@ -928,8 +933,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         using (args.PushGroup(nameof(ForgePlateCarrierComponent)))
         {
             args.PushMarkup(Loc.GetString("forge-plate-carrier-examine",
-                ("class", Loc.GetString("forge-plate-class-" + GetClass(ent).ToString().ToLowerInvariant())),
-                ("percent", (int) MathF.Round(GetPercent(ent) * 100f))));
+                ("class", Loc.GetString("forge-plate-class-" + GetClass(ent).ToString().ToLowerInvariant()))));
 
             foreach (var zone in GetZones(ent))
             {
@@ -961,6 +965,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
                 ("size", Loc.GetString("forge-plate-size-" + plate.Size.ToString().ToLowerInvariant())),
                 ("kind", Loc.GetString("forge-plate-kind-" + plate.Kind.ToString().ToLowerInvariant())),
                 ("tier", plate.Tier)));
+            args.PushMarkup(Loc.GetString("forge-plate-examine-hold", ("percent", (int) MathF.Round(GetHold(plate) * 100f))));
             args.PushMarkup(Loc.GetString("forge-plate-examine-durability",
                 ("current", (int) MathF.Ceiling(plate.Durability)), ("max", (int) plate.MaxDurability),
                 ("percent", percent), ("color", DurabilityColor(percent))));

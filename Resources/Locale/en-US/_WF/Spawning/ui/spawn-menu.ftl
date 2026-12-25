@@ -113,3 +113,10 @@ wf-spawn-category-debug = Debug
 wf-spawn-category-items-other = Other Items
 wf-spawn-category-structures-other = Other Structures
 wf-spawn-category-uncategorised = Uncategorised
+
+wf-spawn-group-streets = Streets
+wf-spawn-category-street-furniture = Furniture
+wf-spawn-category-street-signs = Signs and posters
+wf-spawn-category-street-lighting = Lighting
+wf-spawn-category-street-buildings = Platforms, fences and rails
+wf-spawn-category-street-yards = Containers and yards

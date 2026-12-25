@@ -1,0 +1,17 @@
+- type: wfAugment
+  id: WFAugmentCyberLeftFoot
+  slot: LeftFoot
+  kind: Limb
+  part: LeftFootCybernetic
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentLeftThreatSole
+  name: wf-augment-threat-sole
+  description: wf-augment-threat-sole-desc
+  icon: { sprite: Objects/Misc/landmine.rsi, state: landmine }
+  slot: LeftFoot
+  kind: Upgrade
+  autosurgeon: WFAutosurgeonLeftThreatSole
+  price: 300000
+  speciesBlacklist: [ Felinid, Tajaran, Harpy ]

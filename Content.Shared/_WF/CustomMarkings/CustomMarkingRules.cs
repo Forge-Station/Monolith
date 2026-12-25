@@ -3,7 +3,7 @@ using System.Text;
 namespace Content.Shared._WF.CustomMarkings;
 
 /// <summary>Sizes, limits and checks for custom markings, shared by the editor and the server.</summary>
-public static class CustomMarkingRules
+public static partial class CustomMarkingRules // Forge-Change: partial, see CustomMarkingRules.Faces.cs
 {
     /// <summary>Width and height of one facing, the size of a body sprite.</summary>
     public const int FrameSize = 32;
@@ -93,10 +93,8 @@ public static class CustomMarkingRules
 
         foreach (var marking in worn)
         {
-            if (clean.Count >= max)
-                break;
-
-            if (IsValidHash(marking.Hash) && Enum.IsDefined(marking.Placement) && !clean.Contains(marking))
+            // Forge-Change: room is asked for each marking, as mood faces don't take a body marking's place
+            if (IsValidHash(marking.Hash) && Enum.IsDefined(marking.Placement) && !clean.Contains(marking) && HasRoom(clean, marking.Placement, max))
                 clean.Add(marking);
         }
 
@@ -111,11 +109,7 @@ public static class CustomMarkingRules
         if (worn.Remove(marking))
             return true;
 
-        if (worn.Count >= max)
-            return false;
-
-        worn.Add(marking);
-        return true;
+        return PutOn(worn, marking, max); // Forge-Change
     }
 
     /// <summary>
@@ -129,11 +123,7 @@ public static class CustomMarkingRules
         var marking = new CustomMarking(saved.Hash, saved.Placement);
         if (before is not { } old)
         {
-            if (worn.Count >= max || worn.Contains(marking))
-                return false;
-
-            worn.Add(marking);
-            return true;
+            return !worn.Contains(marking) && PutOn(worn, marking, max); // Forge-Change
         }
 
         var at = worn.IndexOf(new CustomMarking(old.Hash, old.Placement));
@@ -144,6 +134,7 @@ public static class CustomMarkingRules
         if (!worn.Contains(marking))
             worn.Insert(at, marking);
 
+        KeepOneFace(worn, marking); // Forge-Change
         return true;
     }
 

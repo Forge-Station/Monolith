@@ -1,0 +1,14 @@
+# A primary anchor until the anchor stations are built: holds the field and nothing else.
+- type: entity
+  id: WFLatticeAnchorMarker
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WFLatticeAnchor
+    primary: true
+
+# A weaker anchor for admins to place by hand.
+- type: entity
+  id: WFLatticeAnchorRelayMarker
+  components:
+  - type: WFLatticeAnchor
+    strength: 0.4

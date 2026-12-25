@@ -1,5 +1,6 @@
-wf-console-fire-title = WOLFGATE / FIRE CONTROL
-wf-console-helm-title = WOLFGATE / FLIGHT DECK
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
+wf-console-fire-title = FORGESPACE / FIRE CONTROL
+wf-console-helm-title = FORGESPACE / FLIGHT DECK
 wf-console-fire-scope = TACTICAL PLOT / FIRE DIRECTOR
 wf-console-ballistic = KINETIC
 wf-console-energy = ENERGY

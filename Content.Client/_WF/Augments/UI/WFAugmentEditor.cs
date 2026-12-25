@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using System.Text;
@@ -558,7 +559,7 @@ public sealed partial class WFAugmentEditor : BoxContainer
             base.Draw(handle);
             for (var i = 0; i < _slots; i++)
             {
-                var box = UIBox2.FromDimensions(i * (Pip + Gap) * UIScale, 0, Pip * UIScale, Pip * UIScale);
+                var box = ForgeBox.FromDimensions(i * (Pip + Gap) * UIScale, 0, Pip * UIScale, Pip * UIScale);
                 if (i < _used)
                     handle.DrawRect(box, _full);
                 else

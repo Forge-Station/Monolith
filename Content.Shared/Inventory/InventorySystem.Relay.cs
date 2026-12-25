@@ -54,6 +54,10 @@ public partial class InventorySystem
         SubscribeLocalEvent<InventoryComponent, CoefficientQueryEvent>(RelayInventoryEvent);
 
         // by-ref events
+        /// Forge-Change-Start: a merge lost Mono's relay, so personal shields never saw a hit; before the wound routing takes it
+        SubscribeLocalEvent<InventoryComponent, BeforeDamageChangedEvent>(RefRelayInventoryEvent,
+            before: [typeof(Content.Shared._Mono.ArmorPlate.SharedArmorPlateSystem), typeof(Content.Shared._Onyx.Wounds.WoundDamageRoutingSystem)]);
+        /// Forge-Change-End
         SubscribeLocalEvent<InventoryComponent, RefreshFrictionModifiersEvent>(RefRelayInventoryEvent);
         SubscribeLocalEvent<InventoryComponent, RefreshWeightlessModifiersEvent>(RefRelayInventoryEvent); // Mono
         SubscribeLocalEvent<InventoryComponent, GetExplosionResistanceEvent>(RefRelayInventoryEvent);

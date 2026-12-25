@@ -33,11 +33,19 @@
   text: "/ServerInfo/_Forge/Guidebook/Medical/Genetics.xml"
   children:
   - GeneticsGenes
+  - GeneticsReagents # Forge-Change
 
 - type: guideEntry
   id: GeneticsGenes
   name: guide-entry-genetics-genes
   text: "/ServerInfo/_Forge/Guidebook/Medical/GeneticsGenes.xml"
+
+# Forge-Change-Start: recipes come from the reaction prototypes, so the page cannot go stale
+- type: guideEntry
+  id: GeneticsReagents
+  name: guide-entry-genetics-reagents
+  text: "/ServerInfo/_Forge/Guidebook/Medical/GeneticsReagents.xml"
+# Forge-Change-End
 
 - type: guideEntry
   id: Cryogenics

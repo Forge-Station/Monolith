@@ -214,7 +214,7 @@ public sealed class UsedShipMarketSystem : EntitySystem
             return false;
         }
 
-        var saleValue = _shipyard.GetPostSaleRateBill(console, appraisal);
+        var saleValue = _shipyard.GetSaleBill(console, shuttle, appraisal); // Forge-Change
         var now = _timing.CurTime;
 
         listing = new UsedShipListing

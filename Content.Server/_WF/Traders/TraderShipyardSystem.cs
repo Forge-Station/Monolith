@@ -23,6 +23,7 @@ public sealed partial class TraderShipyardSystem : EntitySystem
     [Dependency] private ServerGameTicker _gameTicker = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ShipyardSystem _shipyard = default!;
+    [Dependency] private Content.Server._Forge.Shipyard.Demand.ShipDemandSystem _demand = default!; // Forge-Change
     [Dependency] private TraderSystem _trader = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
@@ -151,7 +152,7 @@ public sealed partial class TraderShipyardSystem : EntitySystem
             && _proto.TryIndex<VesselPrototype>(vessel.VesselId, out var proto))
         {
             design = proto.Name;
-            price = proto.Price;
+            price = _demand.GetPaidPrice(shuttle) ?? proto.Price; // Forge-Change: demand-driven price
         }
 
         var body = new StringBuilder();

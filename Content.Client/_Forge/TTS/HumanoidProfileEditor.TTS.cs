@@ -8,47 +8,40 @@ namespace Content.Client.Lobby.UI;
 
 public sealed partial class HumanoidProfileEditor
 {
-    private TTSTab? _ttsTab;
+    private TTSTab _ttsTab = default!;
 
-    private void RefreshTTS()
+    /// <summary>Fills the TTS section of the Voice tab.</summary>
+    private void InitializeTts()
     {
-        if (_cfgManager.GetCVar(ForgeCCVars.TTSEnabled))
-        {
-            if (_ttsTab != null)
-                return;
+        _ttsTab = new TTSTab { VerticalExpand = true };
+        _ttsTab.OnVoiceSelected += OnTTSVoiceSelected;
+        _ttsTab.OnPreviewRequested += OnTTSPreviewRequested;
+        _ttsTab.OnAvailabilityChanged += UpdateTtsControls;
+        TtsSection.AddChild(_ttsTab);
 
-            _ttsTab = new TTSTab();
-            TabContainer.AddChild(_ttsTab);
-            TabContainer.SetTabTitle(TabContainer.ChildCount - 1, Loc.GetString("humanoid-profile-editor-voice-tab"));
-
-            _ttsTab.OnVoiceSelected += OnTTSVoiceSelected;
-            _ttsTab.OnPreviewRequested += OnTTSPreviewRequested;
-        }
-        else
-        {
-            if (_ttsTab == null)
-                return;
-
-            TabContainer.RemoveChild(_ttsTab);
-            _ttsTab.OnVoiceSelected -= OnTTSVoiceSelected;
-            _ttsTab.OnPreviewRequested -= OnTTSPreviewRequested;
-            _ttsTab.Dispose();
-            _ttsTab = null;
-        }
+        VoiceSections.SetTabTitle(0, Loc.GetString("forge-voice-section-barks"));
+        VoiceSections.SetTabTitle(1, Loc.GetString("forge-voice-section-tts"));
     }
 
-    private void UpdateTTSControls()
+    private void UpdateTtsControls()
     {
-        if (Profile == null || _ttsTab == null)
-            return;
+        var enabled = _cfgManager.GetCVar(ForgeCCVars.TTSEnabled);
+        VoiceSections.SetTabVisible(1, enabled);
+        _speechVoicePicker.SetTtsAvailable(enabled);
+        // The tab header is only laid out again on request.
+        VoiceSections.InvalidateMeasure();
 
-        _ttsTab.UpdateControls(Profile, Profile.Sex);
+        if (!enabled)
+            VoiceSections.CurrentTab = 0;
+
+        if (Profile != null)
+            _ttsTab.UpdateControls(Profile, Profile.Sex);
     }
 
     private void OnTTSVoiceSelected(string voiceId)
     {
         SetVoice(voiceId);
-        _ttsTab?.SetSelectedVoice(voiceId);
+        _ttsTab.SetSelectedVoice(voiceId);
     }
 
     private void SetVoice(string voiceId)

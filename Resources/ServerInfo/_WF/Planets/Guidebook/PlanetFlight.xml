@@ -1,32 +1,32 @@
 <Document>
-  # Planet Flight
+  # Полёты над планетой
 
-  Over a planet, your gravity generator does nothing. Your thrusters hold the ship up. The flight panel on the shuttle console shows whether they can.
+  Над планетой генератор гравитации ничего не даёт. Корабль держат в воздухе двигатели. Справляются ли они, показывает полётная панель на консоли шаттла.
 
-  ## The flight panel
+  ## Полётная панель
 
-  - The top line says what the ship is doing: in orbit, landed, lifting off, climbing, hovering, descending, or [color=#ff3030]LIFT LOST[/color].
-  - [bold]Lift[/bold] is thrust against the ship's weight on this planet. You need [color=#3fe05a]100%[/color] to hover, climb or take off. Under 100% the ship sinks. Under 50% it falls.
-  - [bold]Power[/bold] says whether your grid can run every thruster. If it is short, thrusters cut out and lift drops.
-  - When landed, the panel says [color=#3fe05a]READY FOR LIFTOFF[/color] or [color=#ff3030]NOT READY[/color], and why.
-  - A [color=#ffd23f]Fix[/color] line tells you how many thrusters to convert or add, or how much power you are missing.
+  - Верхняя строка сообщает, что делает корабль: на орбите, на земле, взлетает, набирает высоту, висит, снижается или [color=#ff3030]ПОТЕРЯ ПОДЪЁМНОЙ СИЛЫ[/color].
+  - [bold]Подъёмная сила[/bold] — это тяга относительно веса корабля на этой планете. Чтобы висеть, набирать высоту или взлетать, нужно [color=#3fe05a]100%[/color]. Если меньше 100%, корабль снижается. Если меньше 50%, он падает.
+  - [bold]Питание[/bold] показывает, хватает ли энергии сети на все двигатели. Если её мало, двигатели отключаются и подъёмная сила падает.
+  - На земле панель показывает [color=#3fe05a]ГОТОВ К ВЗЛЁТУ[/color] или [color=#ff3030]НЕ ГОТОВ[/color] и объясняет почему.
+  - Строка [color=#ffd23f]«Исправить»[/color] подсказывает, сколько двигателей переделать или добавить либо сколько энергии не хватает.
 
-  ## Thrusters in atmosphere
+  ## Двигатели в атмосфере
 
-  - Ordinary thrusters give [bold]half thrust[/bold] below orbit.
-  - Landing thrusters give [bold]full thrust[/bold]. Convert an anchored thruster with a landing thruster conversion kit, or have a drydock fit atmospheric thrusters to the whole ship.
-  - Heavier planets need more lift. The ship previewer estimates the strongest gravity a ship can lift off in.
+  - Обычные двигатели ниже орбиты дают [bold]половину тяги[/bold].
+  - Посадочные двигатели дают [bold]полную тягу[/bold]. Переделайте закреплённый двигатель комплектом переоборудования в посадочный или закажите в доке установку атмосферных двигателей на весь корабль.
+  - На более тяжёлых планетах нужно больше подъёмной силы. Окно предпросмотра корабля оценивает самую сильную гравитацию, при которой он сможет взлететь.
 
-  ## Going down and coming back up
+  ## Как спуститься и вернуться
 
-  1. Fly to the planet and press [bold]Enter orbit[/bold].
-  2. Check the panel. With 100% lift and enough power, hold [bold]descend[/bold] or press [bold]Enter atmosphere[/bold]. With less, the console asks you to confirm, because the ship will not be able to climb back out.
-  3. In the air, ascend and descend change altitude. Land gently.
-  4. To leave, hold [bold]ascend[/bold] or press [bold]Liftoff[/bold]. Keep climbing to reach orbit, then press [bold]Leave orbit[/bold].
+  1. Подлетите к планете и нажмите [bold]«Выйти на орбиту»[/bold].
+  2. Проверьте панель. Если подъёмная сила 100% и питания хватает, удерживайте [bold]снижение[/bold] или нажмите [bold]«Войти в атмосферу»[/bold]. Если нет, консоль попросит подтверждения, потому что выбраться обратно корабль не сможет.
+  3. В воздухе набор высоты и снижение меняют высоту. Садитесь мягко.
+  4. Чтобы улететь, удерживайте [bold]набор высоты[/bold] или нажмите [bold]«Взлёт»[/bold]. Поднимайтесь до орбиты, затем нажмите [bold]«Покинуть орбиту»[/bold].
 
-  ## When it goes wrong
+  ## Когда что-то пошло не так
 
-  - A ship that loses lift glides down and the alarms call out its height. Restore power or thrust and it recovers.
-  - Hitting the ground too fast is a crash: hull damage, a skid and broken systems.
-  - Force-anchored ships and ships held by something on the ground cannot lift off. The panel says what is holding you.
+  - Корабль, потерявший подъёмную силу, планирует вниз, а сигнализация объявляет высоту. Верните питание или тягу, и он выровняется.
+  - Слишком быстрый удар о землю — это крушение: повреждения корпуса, занос и сломанные системы.
+  - Принудительно закреплённые корабли и корабли, которые что-то удерживает на земле, взлететь не могут. Панель сообщит, что именно вас держит.
 </Document>

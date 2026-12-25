@@ -145,8 +145,7 @@ public sealed class ForgePlateWindow : FancyWindow
         {
             var suitClass = _plates.GetClass(suit);
             _class.Text = Loc.GetString("forge-plate-ui-class",
-                ("class", Loc.GetString("forge-plate-class-" + suitClass.ToString().ToLowerInvariant())),
-                ("percent", (int) MathF.Round(_plates.GetPercent(suit) * 100f)));
+                ("class", Loc.GetString("forge-plate-class-" + suitClass.ToString().ToLowerInvariant())));
         }
         else
         {

@@ -62,6 +62,18 @@ public sealed partial class BankSystem
             return;
         }
 
+        /// Forge-Change-Start: a company treasury is drawn on only by that company's members
+        if (!IsAccountCompanyMember(player, component.Account))
+        {
+            _log.Info($"{player} tried to withdraw from {component.Account} without being in its company");
+            ConsolePopup(args.Actor, Loc.GetString("station-bank-not-company-member"));
+            PlayDenySound(uid, component);
+            _uiSystem.SetUiState(uid, args.UiKey,
+                new StationBankATMMenuInterfaceState(stationBank, false, deposit));
+            return;
+        }
+        /// Forge-Change-End
+
         if (args.Description == null || args.Reason == null)
         {
             ConsolePopup(args.Actor, Loc.GetString("station-bank-requires-reason"));
@@ -246,7 +258,8 @@ public sealed partial class BankSystem
         // Nobody accessing UI
         if (actorSet.Count() <= 0)
             return;
-        var hasAccess = _access.IsAllowed(actorSet.First(), uid);
+        var hasAccess = _access.IsAllowed(actorSet.First(), uid)
+            && IsAccountCompanyMember(actorSet.First(), component.Account); // Forge-Change
 
         if (component.CashSlot.ContainerSlot?.ContainedEntity is not { Valid: true })
         {
@@ -273,7 +286,8 @@ public sealed partial class BankSystem
         }
 
         _uiSystem.SetUiState(uid, BankATMMenuUiKey.ATM,
-            new StationBankATMMenuInterfaceState(stationBank, _access.IsAllowed(player, uid), deposit));
+            new StationBankATMMenuInterfaceState(stationBank,
+                _access.IsAllowed(player, uid) && IsAccountCompanyMember(player, component.Account), deposit)); // Forge-Change
     }
 
     private void GetInsertedCashAmount(StationBankATMComponent component, out int amount)

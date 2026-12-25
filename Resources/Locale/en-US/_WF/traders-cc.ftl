@@ -1,3 +1,4 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 # WOLFGATE - NPC traders added to Caelestinus Central (Docs/Wolfgate/Traders/plan.md)
 
 ## Otho Kessler - EVA outfitter (astro_trader.yml)
@@ -41,9 +42,9 @@ trader-clothes-prompt-who = Who are you?
 trader-clothes-response-who = Wilhelmina Farrow. I've dressed half of Caelestinus Central out of the back of this stall - nothing fancy, just clean uniforms and good boots that won't fall apart on shift one.
 
 ## John Wolfgate
-trader-wolfgate-greeting = John Wolfgate. Good to see you.
-trader-wolfgate-farewell = Tell them Wolfgate sent you.
+trader-wolfgate-greeting = John Forge. Good to see you.
+trader-wolfgate-farewell = Tell them Forge sent you.
 trader-wolfgate-prompt-shop = What have you got for sale?
 trader-wolfgate-response-shop = Only the good stuff. Have a look.
 trader-wolfgate-prompt-who = Who are you?
-trader-wolfgate-response-who = John Wolfgate. My name's on the gate, the station and half the crates in the hold. Anything built under that name ends up on my shelves before it ends up anywhere else.
+trader-wolfgate-response-who = John Forge. My name's on the gate, the station and half the crates in the hold. Anything built under that name ends up on my shelves before it ends up anywhere else.

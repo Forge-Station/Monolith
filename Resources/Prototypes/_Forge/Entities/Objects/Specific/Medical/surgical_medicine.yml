@@ -1,0 +1,144 @@
+# Stock of the Forge surgical medicines (_Forge/Reagents/surgery.yml).
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ForgeRegenerinChemistryBottle
+  name: regenerin bottle
+  suffix: regenerin
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-regenerin
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: ForgeRegenerin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ForgeCoagulinChemistryBottle
+  name: coagulin bottle
+  suffix: coagulin
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-coagulin
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: ForgeCoagulin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ForgeOrganostatChemistryBottle
+  name: organostat bottle
+  suffix: organostat
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-organostat
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: ForgeOrganostat
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ForgeCerebrinChemistryBottle
+  name: cerebrin bottle
+  suffix: cerebrin
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-cerebrin
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: ForgeCerebrin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: ForgeSurgicalStabilizerChemistryBottle
+  name: surgical stabilizer bottle
+  suffix: surgical stabilizer
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-surgical-stabilizer
+  - type: SolutionContainerManager
+    solutions:
+      drink: # This solution name and target volume is hard-coded in ChemMasterComponent
+        maxVol: 30
+        reagents:
+        - ReagentId: ForgeSurgicalStabilizer
+          Quantity: 30
+
+- type: entity
+  parent: Pill
+  id: ForgeRegenerinPill
+  name: regenerin pill
+  description: Closes scratches and small wounds all over the body. Useless against a serious wound, which still needs a suture or a surgeon.
+  components:
+  - type: Pill
+    pillType: 14
+  - type: Sprite
+    sprite: _DV/Objects/Specific/Chemistry/pills.rsi
+    state: pill15
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 20
+        reagents:
+        - ReagentId: ForgeRegenerin
+          Quantity: 10
+
+- type: entity
+  parent: PillCanister
+  id: ForgeRegenerinPillCanister
+  name: regenerin pill canister
+  suffix: Regenerin 10u, 5
+  components:
+  - type: Label
+    currentLabel: reagent-name-forge-regenerin
+  - type: StorageFill
+    contents:
+    - id: ForgeRegenerinPill
+      amount: 5
+  - type: StaticPrice
+    price: 0
+    vendPrice: 300
+
+- type: entity
+  parent: ChemicalMedipen
+  id: ForgeCoagulinPen
+  name: coagulin pen
+  description: Holds internal bleeding for about five minutes, long enough to reach a table. Cures nothing, the bleed comes back.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: medipen
+      map: ["enum.SolutionContainerLayers.Fill"]
+      color: "#7a1f2b"
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: medipen_empty
+  - type: Injector
+    transferAmount: 10
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 10
+        reagents:
+        - ReagentId: ForgeCoagulin
+          Quantity: 10
+  - type: StaticPrice
+    price: 10

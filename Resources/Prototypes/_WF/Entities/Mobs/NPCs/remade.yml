@@ -1,4 +1,62 @@
 - type: entity
+  abstract: true
+  parent:
+  - MobNonHumanHostileBase
+  - MobHumanoidHostileAISimpleMelee
+  id: WFMobChoirBase
+  components:
+  - type: NpcFactionMember
+    factions:
+    - WFChoir
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Critical
+      100: Dead
+  - type: DamageStateVisuals
+  - type: RotationVisuals
+    defaultRotation: 90
+    horizontalRotation: 90
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 3.5
+# A chorister left on a hulk to mind the Scion. It does not argue.
+- type: entity
+  parent: WFMobChoirBase
+  id: WFMobChoirist
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: Clothing/Uniforms/Jumpsuit/color.rsi
+      state: equipped-INNERCLOTHING
+      color: "#2b2b2b"
+    - sprite: Clothing/OuterClothing/Misc/cultrobes.rsi
+      state: equipped-OUTERCLOTHING
+    - sprite: Clothing/Head/Hoods/cult.rsi
+      state: equipped-HELMET
+    - sprite: Objects/Weapons/Melee/cleaver.rsi
+      state: inhand-right
+  - type: MeleeWeapon
+    attackRate: 1.0
+    altDisarm: false
+    animation: WeaponArcPunch
+    angle: 0
+    damage:
+      types:
+        Slash: 9
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+# While this rule runs a dormant Scion is now and then placed in the sector. The Contested Sector and Escalation presets carry it.
+- type: entity
+  id: WFRemadeDiscoveryRule
+  parent: BaseGameRule
+  components:
+  - type: WFRemadeDiscoveryRule
+- type: entity
   parent: BaseItem
   id: WFRemadeSeveredLimb
   components:
@@ -44,7 +102,6 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-
 - type: entity
   parent: WFRemadeBase
   id: WFRemadeSlasher
@@ -171,7 +228,6 @@
       cooldown: 20
       sound:
         collection: WFRemadeSlasherSpeech
-
 - type: entity
   parent: WFRemadeBase
   id: WFRemadeSlasherEnhanced
@@ -302,7 +358,6 @@
       cooldown: 6
       sound:
         collection: WFRemadeSlasherEnhancedSpeech
-
 - type: entity
   parent: WFRemadeBase
   id: WFRemadeInfector
@@ -437,29 +492,859 @@
       provides: { Melee: 1, Reanimate: 1 }
       lying: infector_proboscis_lying
 
-- type: wfRemadeMob
-  id: WFRemadeSlasher
-  entity: WFRemadeSlasher
-  cost: 50
-  minStage: Growth
-  # DS13 picks a slasher's look at 8 to 2 to 0.1 (plain, desiccated, carrion); the others are in variants.yml.
-  spawnWeight: 4.75
-  conversionWeight: 7.5
-  compatibilityPower: -1
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeHopper
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/hopper.rsi
+    noRot: true
+    layers:
+    - map: [ "l_leg" ]
+      state: hopper_l_leg
+    - map: [ "r_leg" ]
+      state: hopper_r_leg
+    - map: [ "chest" ]
+      state: hopper_chest
+    - map: [ "tail" ]
+      state: hopper_r_arm
+    - map: [ "head" ]
+      state: hopper_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: HTN
+    rootTask:
+      task: WFRemadeHopperCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        14
+      AggroVisionRadius: !type:Single
+        20
+  # Sneaking flags it for the client to draw under a table, as for Rodentia; a hider sets it itself.
+  - type: CrawlUnderObjects
+    sneakSpeedModifier: 1
+  - type: WFHider
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeHopper
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      65: Dead
+  # DS13: speedmod 0.5, almost as fast as a person.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.2
+    baseSprintSpeed: 4.2
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeLeaperAttack
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 12
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeLeaperFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeLeaperSpeech
+    pain:
+      collection: WFRemadeLeaperPain
+    death:
+      collection: WFRemadeLeaperDeath
+    shout:
+      collection: WFRemadeLeaperShoutLong
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/hopper.rsi
+    floors: { Melee: 0.2, Speed: 0.15, Sight: 0.4 }
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-leg-left
+      health: 15
+      weight: 1.5
+      loss: 8
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: l_arm_lying
+    - id: r_leg
+      name: wf-remade-limb-leg-right
+      health: 15
+      weight: 1.5
+      loss: 8
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: r_arm_lying
+    - id: chest
+      health: 100
+      weight: 3
+      scale: 0.4
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: hopper_chest_lying
+    - id: tail
+      name: wf-remade-limb-tail
+      health: 12
+      weight: 1
+      loss: 6
+      zones: [ LeftArm, LeftHand, RightArm, RightHand ]
+      lying: tail_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 20
+      weight: 1
+      loss: 20
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 10
+      range: 16
+      radius: 5
+      shakeTime: 1.5
+      sound:
+        collection: WFRemadeLeaperShout
+    - !type:WFLeapAbility
+      cooldown: 15
+      minRange: 2.5
+      range: 7
+      windUp: 0.5
+      speed: 12
+      overshoot: 0.8
+      knockdownTime: 1
+      damage:
+        types:
+          Slash: 12
+      sound:
+        collection: WFRemadeLeaperShout
+      hitSound:
+        collection: WFRemadeLeaperClaw
+# Leaper
 
-- type: wfRemadeMob
-  id: WFRemadeSlasherEnhanced
-  entity: WFRemadeSlasherEnhanced
-  cost: 125
-  minStage: Rapture
-  spawnWeight: 2
-  conversionWeight: 1
+- type: entity
+  parent: WFRemadeHopper
+  id: WFRemadeHopperFennec
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/fennec.rsi
+    noRot: true
+    layers:
+    - map: [ "tail" ]
+      state: tail
+    - map: [ "chest" ]
+      state: torso
+    - map: [ "l_leg" ]
+      state: l_arm
+    - map: [ "r_leg" ]
+      state: r_arm
+    - map: [ "head" ]
+      state: head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      100: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.6
+    baseSprintSpeed: 4.6
+  - type: MeleeWeapon
+    damage:
+      types:
+        Slash: 16
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/fennec.rsi
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-leg-left
+      health: 22
+      weight: 1.5
+      loss: 12
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: l_arm_lying
+    - id: r_leg
+      name: wf-remade-limb-leg-right
+      health: 22
+      weight: 1.5
+      loss: 12
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: r_arm_lying
+    - id: chest
+      health: 150
+      weight: 3
+      scale: 0.4
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: torso_lying
+    - id: tail
+      name: wf-remade-limb-tail
+      health: 18
+      weight: 1
+      loss: 9
+      zones: [ LeftArm, LeftHand, RightArm, RightHand ]
+      lying: tail_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 30
+      weight: 1
+      loss: 30
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 10
+      range: 16
+      radius: 5
+      shakeTime: 1.5
+      sound:
+        collection: WFRemadeLeaperShout
+    - !type:WFLeapAbility
+      cooldown: 15
+      minRange: 2.5
+      range: 7
+      windUp: 0.5
+      speed: 12
+      overshoot: 0.8
+      knockdownTime: 0.7
+      damage:
+        types:
+          Slash: 7
+      sound:
+        collection: WFRemadeLeaperShout
+      hitSound:
+        collection: WFRemadeLeaperClaw
 
-- type: wfRemadeMob
-  id: WFRemadeInfector
-  entity: WFRemadeInfector
-  cost: 100
-  minStage: Harvest
-  spawnWeight: 1
-  maxAlive: 1
-  needsCorpses: true
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeLeaper
+  components:
+  - type: HTN
+    rootTask:
+      task: WFRemadeLeaperCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        14
+      AggroVisionRadius: !type:Single
+        20
+  - type: WFWallHugger
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/leaper.rsi
+    noRot: true
+    offset: 0,0
+    layers:
+    - map: [ "l_leg" ]
+      state: leaper_l_leg
+    - map: [ "r_leg" ]
+      state: leaper_r_leg
+    - map: [ "chest" ]
+      state: leaper_chest
+    - map: [ "l_arm" ]
+      state: leaper_l_arm
+    - map: [ "r_arm" ]
+      state: leaper_r_arm
+    - map: [ "head" ]
+      state: leaper_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeLeaper
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      110: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.4
+    baseSprintSpeed: 3.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeLeaperAttack
+    soundHit:
+      collection: WFRemadeLeaperClaw
+    damage:
+      types:
+        Slash: 17
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeLeaperFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeLeaperSpeech
+    pain:
+      collection: WFRemadeLeaperPain
+    death:
+      collection: WFRemadeLeaperDeath
+    shout:
+      collection: WFRemadeLeaperShoutLong
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/leaper.rsi
+    floors: { Melee: 0.2, Speed: 0.2, Sight: 0.4 }
+    limbs:
+    # The tail is the two legs fused: cut both off and it can't leap or stab.
+    - id: l_leg
+      name: wf-remade-limb-tail-left
+      health: 28
+      weight: 1.5
+      loss: 16
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: leaper_l_leg_lying
+    - id: r_leg
+      name: wf-remade-limb-tail-right
+      health: 28
+      weight: 1.5
+      loss: 16
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5, Leap: 0.5 }
+      lying: leaper_r_leg_lying
+    - id: chest
+      health: 200
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: leaper_torso_lying
+    - id: l_arm
+      name: wf-remade-limb-claw-left
+      health: 25
+      weight: 1.5
+      loss: 12
+      zones: [ LeftArm, LeftHand ]
+      provides: { Melee: 0.5 }
+      lying: leaper_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-claw-right
+      health: 25
+      weight: 1.5
+      loss: 12
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 0.5 }
+      lying: leaper_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 30
+      weight: 1
+      loss: 30
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: leaper_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeLeaperShout
+    - !type:WFTailStabAbility
+      cooldown: 9
+      windUp: 0.6
+      arc: 90
+      reach: 1.8
+      damage:
+        types:
+          Slash: 24
+      sound:
+        collection: WFRemadeLeaperTailswing
+      hitSound:
+        path: /Audio/Weapons/slash.ogg
+    - !type:WFLeapAbility
+      cooldown: 14
+      minRange: 4
+      range: 12
+      windUp: 1.2
+      # From against a wall: 4 tiles further, a faster crouch, harder landing.
+      wallRange: 4
+      wallWindUp: 0.6
+      wallDamage: 1.25
+      speed: 15
+      knockdownTime: 2
+      damage:
+        types:
+          Slash: 24
+      sound:
+        collection: WFRemadeLeaperShoutLong
+      hitSound:
+        path: /Audio/Effects/hit_kick.ogg
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeLurker
+  components:
+  - type: Appearance
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/lurker.rsi
+    noRot: true
+    offset: 0,0.25
+    layers:
+    - map: [ "chest" ]
+      state: lurker_chest
+    - map: [ "tentacle_1" ]
+      state: lurker_tentacle_1
+    - map: [ "tentacle_2" ]
+      state: lurker_tentacle_2
+    - map: [ "tentacle_3" ]
+      state: lurker_tentacle_3
+    - map: [ "shell" ]
+      state: lurker_lurker_shell
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRemadeShellVisuals.Open:
+        shell:
+          True: { visible: false }
+          False: { visible: true }
+  - type: HTN
+    rootTask:
+      task: WFRemadeSkirmishHuntCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        14
+      AggroVisionRadius: !type:Single
+        20
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeLurkerShell
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      65: Dead
+  # DS13-2.0: speedmod 1.4. Open, the shell cuts it to a third.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 3.6
+  # A bite, only if something gets in close. The spines are its weapon.
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcBite
+    soundSwing:
+      collection: WFRemadeLurkerAttack
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    damage:
+      types:
+        Piercing: 4
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeLurkerFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeLurkerSpeech
+    pain:
+      collection: WFRemadeLurkerPain
+    death:
+      collection: WFRemadeLurkerDeath
+    shout:
+      collection: WFRemadeLurkerShoutLong
+  - type: WFRemadeShell
+    covered: [ tentacle_1, tentacle_2, tentacle_3 ]
+  # DS13: with all three tentacles gone it dies.
+  - type: WFDiesWithoutLimbs
+    limbs: [ tentacle_1, tentacle_2, tentacle_3 ]
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/lurker.rsi
+    floors: { Sight: 0.4 }
+    limbs:
+    - id: chest
+      health: 150
+      weight: 3
+      scale: 0.5
+      severable: false
+      zones: [ Torso, Groin, LeftLeg, LeftFoot, RightLeg, RightFoot ]
+      lying: lurker_chest_lying
+    # The tentacles are the weak point: they fire the spines, and all three off kills it.
+    - id: tentacle_1
+      name: wf-remade-limb-tentacle
+      health: 18
+      weight: 1.5
+      loss: 12
+      zones: [ LeftArm, LeftHand ]
+      provides: { Fire: 0.34 }
+    - id: tentacle_2
+      name: wf-remade-limb-tentacle
+      health: 18
+      weight: 1.5
+      loss: 12
+      zones: [ Head ]
+      provides: { Fire: 0.33 }
+    - id: tentacle_3
+      name: wf-remade-limb-tentacle
+      health: 18
+      weight: 1.5
+      loss: 12
+      zones: [ RightArm, RightHand ]
+      provides: { Fire: 0.33 }
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeLurkerShout
+    - !type:WFSpineAbility
+      cooldown: 6
+      minRange: 3
+      range: 13
+      projectile: WFRemadeSpine
+      projectileSpeed: 18
+      windUp: 0.85
+      openTime: 1
+      volleyCooldown: 3
+      curlTime: 4
+      giveUp: 5
+      spread: 14
+      openSpeed: 0.35
+      spines: [ tentacle_1, tentacle_2, tentacle_3 ]
+      sound:
+        collection: WFRemadeLurkerAttack
+      openSound:
+        collection: WFRemadeLurkerShoutLong
+      fireSound:
+        collection: WFRemadeLurkerSpineFire
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeSpitter
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/spitter.rsi
+    noRot: true
+    offset: 0,0.125
+    layers:
+    - map: [ "l_leg" ]
+      state: spitter_l_leg
+    - map: [ "r_leg" ]
+      state: spitter_r_leg
+    - map: [ "chest" ]
+      state: spitter_chest
+    - map: [ "l_arm" ]
+      state: spitter_l_arm
+    - map: [ "r_arm" ]
+      state: spitter_r_arm
+    - map: [ "head" ]
+      state: spitter_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: HTN
+    rootTask:
+      task: WFRemadeSkirmishHuntCompound
+    blackboard:
+      NavClimb: !type:Bool
+        true
+      NavInteract: !type:Bool
+        true
+      NavPry: !type:Bool
+        true
+      NavSmash: !type:Bool
+        true
+      VisionRadius: !type:Single
+        14
+      AggroVisionRadius: !type:Single
+        20
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeSpitter
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      90: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.4
+    baseSprintSpeed: 3.4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 0.8
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeSpitterAttack
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 14
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeSpitterSpeech
+    pain:
+      collection: WFRemadeSpitterPain
+    death:
+      collection: WFRemadeSpitterDeath
+    shout:
+      collection: WFRemadeSpitterShoutLong
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/spitter.rsi
+    floors: { Melee: 0.2, Speed: 0.15, Sight: 0.4 }
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-leg-left
+      health: 25
+      weight: 1.5
+      loss: 14
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5 }
+      lying: spitter_l_leg_lying
+    - id: r_leg
+      name: wf-remade-limb-leg-right
+      health: 25
+      weight: 1.5
+      loss: 14
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5 }
+      lying: spitter_r_leg_lying
+    - id: chest
+      health: 160
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: spitter_torso_lying
+    - id: l_arm
+      name: wf-remade-limb-arm-left
+      health: 22
+      weight: 1.5
+      loss: 10
+      zones: [ LeftArm, LeftHand ]
+      provides: { Melee: 0.5 }
+      lying: spitter_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-arm-right
+      health: 22
+      weight: 1.5
+      loss: 10
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 0.5 }
+      lying: spitter_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 28
+      weight: 1
+      loss: 28
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1, Fire: 1 }
+      lying: spitter_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeSpitterShout
+    # A quick bolt while it's close, a heavier one with a pause to aim from further off.
+    - !type:WFShootAbility
+      projectile: WFRemadeSpitSnap
+      cooldown: 3
+      minRange: 0
+      range: 5
+      windUp: 0
+      projectileSpeed: 14
+      sound:
+        collection: WFRemadeSpitterAttack
+    - !type:WFShootAbility
+      projectile: WFRemadeSpitLong
+      cooldown: 3.5
+      minRange: 5
+      range: 11
+      windUp: 0.5
+      projectileSpeed: 18
+      sound:
+        collection: WFRemadeSpitterAttackExtreme
+      fireSound:
+        collection: WFRemadeSpitterAttack
+# Exploder
+
+- type: entity
+  parent: WFRemadeBase
+  id: WFRemadeTwitcher
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _WF/Remade/Mobs/twitcher.rsi
+    noRot: true
+    offset: 0,0.25
+    layers:
+    - map: [ "l_leg" ]
+      state: twitcher_l_leg
+    - map: [ "r_leg" ]
+      state: twitcher_r_leg
+    - map: [ "chest" ]
+      state: twitcher_chest
+    - map: [ "l_arm" ]
+      state: twitcher_l_arm
+    - map: [ "r_arm" ]
+      state: twitcher_r_arm
+    - map: [ "head" ]
+      state: twitcher_head
+    - map: [ "dead" ]
+      state: dead
+      visible: false
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFRemadeTwitcher
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      175: Dead
+  # DS13: speedmod 0.8.
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4
+    baseSprintSpeed: 4
+  - type: MeleeWeapon
+    altDisarm: false
+    angle: 0
+    attackRate: 1
+    animation: WeaponArcClaw
+    soundSwing:
+      collection: WFRemadeTwitcherAttack
+    soundHit:
+      path: /Audio/Weapons/slash.ogg
+    damage:
+      types:
+        Slash: 18
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFRemadeTwitcherFootstep
+  - type: WFRemadeVoice
+    speech:
+      collection: WFRemadeTwitcherSpeech
+    pain:
+      collection: WFRemadeTwitcherPain
+    death:
+      collection: WFRemadeTwitcherDeath
+    shout:
+      collection: WFRemadeTwitcherShoutLong
+  - type: WFDodgePool
+    pool: 100
+    max: 100
+    drainChance: 0.55
+    usage: 8
+    regen: 0.6
+  - type: WFRemadeLimbs
+    rsi: _WF/Remade/Mobs/twitcher.rsi
+    floors: { Melee: 0.2, Speed: 0.15, Sight: 0.4 }
+    limbs:
+    - id: l_leg
+      name: wf-remade-limb-leg-left
+      health: 40
+      weight: 1.5
+      loss: 20
+      zones: [ LeftLeg, LeftFoot ]
+      provides: { Speed: 0.5 }
+      lying: twitcher_l_leg_lying
+    - id: r_leg
+      name: wf-remade-limb-leg-right
+      health: 40
+      weight: 1.5
+      loss: 20
+      zones: [ RightLeg, RightFoot ]
+      provides: { Speed: 0.5 }
+      lying: twitcher_r_leg_lying
+    - id: chest
+      health: 200
+      weight: 3
+      scale: 0.3
+      severable: false
+      zones: [ Torso, Groin ]
+      lying: twitcher_chest_lying
+    - id: l_arm
+      name: wf-remade-limb-arm-left
+      health: 30
+      weight: 1.5
+      loss: 14
+      zones: [ LeftArm, LeftHand ]
+      provides: { Melee: 0.5 }
+      lying: twitcher_l_arm_lying
+    - id: r_arm
+      name: wf-remade-limb-arm-right
+      health: 30
+      weight: 1.5
+      loss: 14
+      zones: [ RightArm, RightHand ]
+      provides: { Melee: 0.5 }
+      lying: twitcher_r_arm_lying
+    - id: head
+      name: wf-remade-limb-head
+      health: 40
+      weight: 1
+      loss: 30
+      zones: [ Head ]
+      provides: { Voice: 1, Sight: 1 }
+      lying: twitcher_head_lying
+  - type: WFRemadeAbilities
+    abilities:
+    - !type:WFShoutAbility
+      cooldown: 8
+      range: 20
+      sound:
+        collection: WFRemadeTwitcherShout
+    # Stepstrike: a very fast, short charge.
+    - !type:WFChargeAbility
+      cooldown: 8
+      minRange: 3.5
+      range: 12
+      windUp: 0.1
+      duration: 1.2
+      speed: 3
+      knockdownTime: 2
+      sound:
+        collection: WFRemadeTwitcherShoutLong
+      hitSound:
+        path: /Audio/Effects/hit_kick.ogg
+    - !type:WFBlinkAbility
+      cooldown: 6
+      minRange: 4
+      range: 12
+      distance: 3.2
+      evadeDistance: 2.5
+      sound:
+        collection: WFRemadeTwitcherSpeech

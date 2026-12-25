@@ -251,7 +251,6 @@ namespace Content.Shared.Preferences
             BloodColor = other.BloodColor; // WOLFGATE(BloodColour)
             Nationality = other.Nationality;
             Voice = other.Voice;
-            BarkVoice = other.BarkVoice;
             SpeechVoice = other.SpeechVoice; // WOLFGATE(Voice)
         }
 
@@ -295,7 +294,6 @@ namespace Content.Shared.Preferences
             BloodColor = other.BloodColor; // WOLFGATE(BloodColour)
             Nationality = other.Nationality;
             Voice = other.Voice;
-            BarkVoice = other.BarkVoice;
             SpeechVoice = other.SpeechVoice; // WOLFGATE(Voice)
         }
 
@@ -829,6 +827,10 @@ namespace Content.Shared.Preferences
 
             EnsureCustomMarkingsValid(configManager); // WOLFGATE(CustomMarkings)
             EnsureValidEmoteVoices(prototypeManager); // WOLFGATE(EmoteVoices)
+            // Forge-Change-Start: an unknown TTS voice becomes the default
+            if (!prototypeManager.HasIndex<Content.Shared._Forge.TTS.TTSVoicePrototype>(Voice))
+                Voice = SharedHumanoidAppearanceSystem.DefaultVoice;
+            // Forge-Change-End
             SpeechVoice = (SpeechVoice ?? new SpeechVoice()).Clamped(); // WOLFGATE(Voice): out-of-range sliders come back inside their range; crafted network data can deliver null
             LegStance = LegStyleRules.Validate(Species, LegStance, prototypeManager); // WOLFGATE(LegStyle): legs the species doesn't have fall back to its own
             Biotype = WFBiotypeRules.Resolve(Biotype, speciesPrototype); // WOLFGATE(Biotype): Default and unknown values become the species' own

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Robust.Client.Graphics;
@@ -123,7 +124,7 @@ public sealed class WFMiningPowerLever : Control
             WFConsoleMetal.MetalPanel(handle, bounds, UIScale, skin.GlassRaised);
 
         WFInstrumentText.DrawFitted(handle, _small, _caption,
-            UIBox2.FromDimensions(new Vector2(4 * UIScale, 4 * UIScale), new Vector2(PixelWidth - 8 * UIScale, 14 * UIScale)),
+            ForgeBox.FromDimensions(new Vector2(4 * UIScale, 4 * UIScale), new Vector2(PixelWidth - 8 * UIScale, 14 * UIScale)),
             UIScale, skin.Text);
 
         var (top, bottom) = Track();
@@ -136,12 +137,12 @@ public sealed class WFMiningPowerLever : Control
             handle.DrawLine(new Vector2(right - length, y), new Vector2(right, y), i % 10 == 0 ? skin.Text : skin.TextMuted);
             if (i % 10 == 0)
                 WFInstrumentText.DrawFitted(handle, _small, (i * 5).ToString(),
-                    UIBox2.FromDimensions(new Vector2(2 * UIScale, y - 5 * UIScale), new Vector2(right - length - 4 * UIScale, 10 * UIScale)),
+                    ForgeBox.FromDimensions(new Vector2(2 * UIScale, y - 5 * UIScale), new Vector2(right - length - 4 * UIScale, 10 * UIScale)),
                     UIScale, skin.TextMuted);
         }
 
         // The slot the lever runs in, lit from the bottom up to the setting.
-        var slotBox = new UIBox2(slot - 4 * UIScale, top - 4 * UIScale, slot + 4 * UIScale, bottom + 4 * UIScale);
+        var slotBox = ForgeBox.New(slot - 4 * UIScale, top - 4 * UIScale, slot + 4 * UIScale, bottom + 4 * UIScale);
         if (digital)
             handle.DrawRect(slotBox, skin.Ink);
         else
@@ -153,16 +154,16 @@ public sealed class WFMiningPowerLever : Control
             {
                 var segmentBottom = bottom - (bottom - top) * i / 20f;
                 var lit = (i + 0.5f) / 20f <= _grip;
-                handle.DrawRect(new UIBox2(slot - 2 * UIScale, segmentBottom - (bottom - top) / 20f + UIScale, slot + 2 * UIScale,
+                handle.DrawRect(ForgeBox.New(slot - 2 * UIScale, segmentBottom - (bottom - top) / 20f + UIScale, slot + 2 * UIScale,
                     segmentBottom), lit ? skin.Accent : skin.GlassLight);
             }
         }
         else
         {
-            handle.DrawRect(new UIBox2(slot - 2 * UIScale, gripY, slot + 2 * UIScale, bottom + 2 * UIScale), skin.Accent.WithAlpha(0.55f));
+            handle.DrawRect(ForgeBox.New(slot - 2 * UIScale, gripY, slot + 2 * UIScale, bottom + 2 * UIScale), skin.Accent.WithAlpha(0.55f));
         }
 
-        var grip = new UIBox2(slot - 20 * UIScale, gripY - 7 * UIScale, slot + 14 * UIScale, gripY + 7 * UIScale);
+        var grip = ForgeBox.New(slot - 20 * UIScale, gripY - 7 * UIScale, slot + 14 * UIScale, gripY + 7 * UIScale);
         if (digital)
         {
             WFConsoleDigital.Panel(handle, grip, UIScale, skin.GlassRaised, _dragging ? skin.Text : skin.Accent, false, 3);
@@ -180,10 +181,10 @@ public sealed class WFMiningPowerLever : Control
             handle.DrawLine(new Vector2(slot - 4 * UIScale, gripY), new Vector2(grip.Right - 2 * UIScale, gripY), skin.Accent);
         }
 
-        var readout = new UIBox2(5 * UIScale, PixelHeight - 28 * UIScale, PixelWidth - 5 * UIScale, PixelHeight - 5 * UIScale);
+        var readout = ForgeBox.New(5 * UIScale, PixelHeight - 28 * UIScale, PixelWidth - 5 * UIScale, PixelHeight - 5 * UIScale);
         handle.DrawRect(readout, skin.Ink);
         WFInstrumentText.DrawReading(handle, _digits, _figure, _unit,
-            new UIBox2(readout.TopLeft + new Vector2(2 * UIScale), readout.BottomRight - new Vector2(2 * UIScale)), UIScale,
+            ForgeBox.New(readout.TopLeft + new Vector2(2 * UIScale), readout.BottomRight - new Vector2(2 * UIScale)), UIScale,
             skin.Accent, skin.TextMuted);
         WFInstrumentGlass.Window(handle, readout, UIScale);
     }

@@ -1,0 +1,116 @@
+# Surgical medicines: they buy time or clear the small stuff, the serious wounds stay the surgeon's.
+
+- type: reagent
+  id: ForgeRegenerin
+  name: reagent-name-forge-regenerin
+  group: Medicine
+  desc: reagent-desc-forge-regenerin
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: medicine
+  color: "#e58fa3"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.25
+      effects:
+      - !type:ForgeMendMinorWounds
+        amount: 0.25
+        maxSeverity: 25
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 25
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: ForgeCoagulin
+  name: reagent-name-forge-coagulin
+  group: Medicine
+  desc: reagent-desc-forge-coagulin
+  physicalDesc: reagent-physical-desc-thick
+  flavor: medicine
+  color: "#7a1f2b"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.15
+      effects:
+      - !type:ForgeHoldInternalBleeding # a 10 u pen holds for five minutes
+        perUnit: 30
+        maximum: 600
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 20
+        damage:
+          types:
+            Asphyxiation: 1.5 # clots in the lungs
+            Poison: 0.5
+
+- type: reagent
+  id: ForgeOrganostat
+  name: reagent-name-forge-organostat
+  group: Medicine
+  desc: reagent-desc-forge-organostat
+  physicalDesc: reagent-physical-desc-syrupy
+  flavor: medicine
+  color: "#c9a34f"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.2
+      effects:
+      - !type:ForgeRestoreOrgans
+        amount: 0.1
+        limit: 0.5
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 25
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: ForgeCerebrin
+  name: reagent-name-forge-cerebrin
+  group: Medicine
+  desc: reagent-desc-forge-cerebrin
+  physicalDesc: reagent-physical-desc-translucent
+  flavor: medicine
+  color: "#8fb7ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.2
+      effects:
+      - !type:ForgeEaseConcussion
+        seconds: 5
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 20
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: ForgeSurgicalStabilizer
+  name: reagent-name-forge-surgical-stabilizer
+  group: Medicine
+  desc: reagent-desc-forge-surgical-stabilizer
+  physicalDesc: reagent-physical-desc-milky
+  flavor: medicine
+  color: "#9ad9c8"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.1
+      effects:
+      - !type:ForgeStabilizeSurgery
+        speed: 1.5
+        pain: 0.4
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 20
+        damage:
+          types:
+            Poison: 1

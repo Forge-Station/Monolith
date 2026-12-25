@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem;
@@ -35,7 +36,7 @@ public sealed partial class ShuttleMapControl
         shader.SetParameter("viewportMin", planet.Position - size / 2f);
         shader.SetParameter("viewportSize", size);
 
-        var box = new UIBox2(Vector2.Zero, PixelSize);
+        var box = ForgeBox.New(Vector2.Zero, PixelSize);
         handle.DrawRect(box, Color.Black);
         handle.UseShader(shader);
         handle.DrawRect(box, Color.White);

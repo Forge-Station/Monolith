@@ -1,14 +1,20 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Server._Forge.Genetics.Components;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._Forge.Genetics;
 using Content.Shared._Forge.Genetics.Components;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
+using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
+using Robust.Shared.Containers;
 
 namespace Content.Server._Forge.Genetics;
 
@@ -16,7 +22,12 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 {
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private DnaModifierScannerSystem _scanner = default!;
+    [Dependency] private GeneFoundrySystem _foundry = default!;
+    [Dependency] private GeneOrderSystem _orders = default!;
     [Dependency] private GeneticsSystem _genetics = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
@@ -31,6 +42,26 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         SubscribeLocalEvent<GeneticsConsoleComponent, AfterActivatableUIOpenEvent>(OnUiOpen);
         SubscribeLocalEvent<GeneticsConsoleComponent, GeneticsConsoleActionMessage>(OnAction);
         SubscribeLocalEvent<GeneticsConsoleComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<GeneticsConsoleComponent, EntInsertedIntoContainerMessage>(OnTubeInserted);
+        SubscribeLocalEvent<GeneticsConsoleComponent, EntRemovedFromContainerMessage>(OnTubeRemoved);
+        SubscribeLocalEvent<GeneticsConsoleComponent, InteractUsingEvent>(OnInteractUsing);
+    }
+
+    private void OnInteractUsing(Entity<GeneticsConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<GeneCassetteComponent>(args.Used, out var cassette))
+            return;
+
+        args.Handled = true;
+        if (!_power.IsPowered(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-sequence-power"), ent, args.User);
+            return;
+        }
+
+        _orders.TrySell(ent, (args.Used, cassette), out var message);
+        _popup.PopupEntity(message, ent, args.User);
+        UpdateUserInterface(ent);
     }
 
     private void OnInit(Entity<GeneticsConsoleComponent> ent, ref ComponentInit args)
@@ -111,7 +142,71 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
     private void OnPowerChanged(Entity<GeneticsConsoleComponent> ent, ref PowerChangedEvent args)
     {
+        ReadTube(ent);
         UpdateUserInterface(ent);
+    }
+
+    private void OnTubeInserted(Entity<GeneticsConsoleComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID != GeneticsConsoleComponent.TubeSlot)
+            return;
+
+        ReadTube(ent);
+        _popup.PopupEntity(ent.Comp.TubeVerdict, ent);
+        UpdateUserInterface(ent);
+    }
+
+    private void OnTubeRemoved(Entity<GeneticsConsoleComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID != GeneticsConsoleComponent.TubeSlot || TerminatingOrDeleted(ent))
+            return;
+
+        ent.Comp.TubeVerdict = string.Empty;
+        UpdateUserInterface(ent);
+    }
+
+    private bool TryGetTube(EntityUid uid, [NotNullWhen(true)] out GeneSampleComponent? sample)
+    {
+        sample = null;
+        return _itemSlots.GetItemOrNull(uid, GeneticsConsoleComponent.TubeSlot) is { } tube
+               && TryComp(tube, out sample);
+    }
+
+    private void ReadTube(Entity<GeneticsConsoleComponent> ent)
+    {
+        if (!TryGetTube(ent, out var sample))
+        {
+            ent.Comp.TubeVerdict = _itemSlots.GetItemOrNull(ent, GeneticsConsoleComponent.TubeSlot) == null
+                ? string.Empty
+                : Loc.GetString("genetics-sequence-empty");
+            return;
+        }
+
+        ent.Comp.TubeVerdict = _power.IsPowered(ent)
+            ? _foundry.ReadSample(ent, sample)
+            : Loc.GetString("genetics-sequence-power");
+    }
+
+    private void PrintFragment(Entity<GeneticsConsoleComponent> ent, string geneId, EntityUid user)
+    {
+        if (!_genetics.IsGeneInRound(geneId) || !_genetics.IsDiscovered(ent, geneId))
+            return;
+
+        RecheckRange(ent);
+        if (ent.Comp.Scanner is not { } scanner || !ent.Comp.ScannerInRange)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-console-print-no-scanner"), ent, user);
+            return;
+        }
+
+        if (!_scanner.TryConsumeMutagen(scanner, ent.Comp.PrintCost))
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-console-print-no-mutagen", ("cost", ent.Comp.PrintCost)), ent, user);
+            return;
+        }
+
+        _hands.TryPickupAnyHand(user, _foundry.SpawnFragment(ent, geneId));
+        _popup.PopupEntity(Loc.GetString("genetics-console-print-done"), ent, user);
     }
 
     private void OnAction(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleActionMessage args)
@@ -129,7 +224,11 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
                 if (!TryGetOccupant(ent, out var occupant) || !_genetics.TryEnsureCanModifyGenes(occupant))
                     break;
                 if (args.GeneId != null)
-                    _genetics.TryDeactivateGene(occupant, args.GeneId, requireAssembled: true);
+                    _genetics.TryDeactivateGene(occupant, args.GeneId);
+                break;
+            case GeneticsConsoleAction.Print:
+                if (args.GeneId != null)
+                    PrintFragment(ent, args.GeneId, args.Actor);
                 break;
         }
 
@@ -188,11 +287,13 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
             Powered = _power.IsPowered(uid),
             ScannerConnected = console.Scanner != null,
             ScannerInRange = console.ScannerInRange,
+            ServerConnected = console.Servers.Count > 0,
         };
 
         if (TryGetOccupant((uid, console), out var occupant))
         {
             state.OccupantPresent = true;
+            state.Occupant = GetNetEntity(occupant);
             state.OccupantCritical = !_genetics.CanModifyGenes(occupant);
             state.OccupantName = Identity.Name(occupant, EntityManager);
             state.UniqueDna = _genetics.GetUniqueDna(occupant);
@@ -205,7 +306,21 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
             }
         }
 
+        if (console.Scanner is { } scanner && _scanner.TryGetMutagen(scanner, out var mutagen, out var mutagenMax))
+        {
+            state.Mutagen = mutagen.Float();
+            state.MutagenMax = mutagenMax.Float();
+        }
+
+        state.PrintCost = console.PrintCost.Float();
+        state.TubeVerdict = console.TubeVerdict;
+        if (TryGetTube(uid, out var sample))
+            state.Sample = _foundry.DescribeSample(uid, sample);
+
+        state.Progress = _genetics.GetBranchProgress(uid);
+        state.HybridHints = _genetics.GetHybridHints(uid);
         state.Discoveries = _genetics.GetDiscoveryJournal(uid);
+        state.Orders = _orders.DescribeOrders();
 
         _ui.SetUiState(uid, GeneticsConsoleUiKey.Key, state);
     }

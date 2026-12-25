@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.UserInterface.WindowPopout;
 using Robust.Client.UserInterface;
@@ -185,6 +186,6 @@ public sealed class ChatTabBar : BoxContainer
 
         anchor ??= _buttons.GetChild(index);
         _settings.SetTab(index);
-        _settings.Open(UIBox2.FromDimensions(anchor.GlobalPosition + new Vector2(0, anchor.Size.Y), Vector2.One));
+        _settings.Open(ForgeBox.FromDimensions(anchor.GlobalPosition + new Vector2(0, anchor.Size.Y), Vector2.One));
     }
 }

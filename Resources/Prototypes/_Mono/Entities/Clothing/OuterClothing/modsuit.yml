@@ -5,6 +5,9 @@
   description: Thick plating fused with internal atmosphere control.
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFDeconCoating
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): bone plating.
   - type: WFWoundWard
     examine: wf-armor-spec-bone-plating-examine
@@ -41,11 +44,15 @@
   categories: [ HideSpawnMenu ]
   components:
   # WOLFGATE(ArmorSpecialization): spall liner.
+  # Forge-Change-Start: a trait combination of its own
+  - type: ForgeArmorAbsorb
+    threshold: 22
   - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
-    blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    examine: wf-armor-spec-shock-absorbers-examine
+    hardens:
+      WFWolfmedConcussionWound: 2
+      WFWolfmedOrganContusionWound: 2
+  # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-zastavnik.rsi
   - type: ClothingSpeedModifier
@@ -75,6 +82,9 @@
   description: The chestpiece has some warning label on the inside about radiation leaks- and a note next to it 'Remove this label in the final product - Felix
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFRadSink
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner.
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine
@@ -113,6 +123,9 @@
   description: Reinforced military modification of Sapper Modsuit, featuring better bullet resistance.
   categories: [ HideSpawnMenu ]
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFBlastLiner
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation.
   - type: WFWoundWard
     examine: wf-armor-spec-insulation-examine
@@ -122,8 +135,8 @@
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/tsfmc-volta.rsi
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -194,5 +207,5 @@
   - type: StaminaDamageResistance
     coefficient: 0.4 # Forge-change 0.7 -> 0.4
   - type: ClothingSpeedModifier # Forge-change
-    walkModifier: 0.95 # Forge-change
-    sprintModifier: 0.95 # Forge-change
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown

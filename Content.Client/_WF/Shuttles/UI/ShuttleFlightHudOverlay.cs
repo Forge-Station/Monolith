@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Cockpit; // WOLFGATE(Cockpit)
 using Content.Shared._WF.Shuttles;
@@ -165,7 +166,7 @@ public sealed partial class ShuttleFlightHudOverlay : Overlay
 
         UIBox2 shown = control.GlobalPixelRect;
 
-        return new UIBox2(
+        return ForgeBox.New(
             Math.Max(bounds.Left, shown.Left),
             Math.Max(bounds.Top, shown.Top),
             Math.Min(bounds.Right, shown.Right),

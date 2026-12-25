@@ -1,0 +1,62 @@
+# The Bench terminal: the same tools as the app, for Central's court.
+- type: entity
+  id: WFBenchTerminal
+  name: bench terminal
+  description: The Bench's record of the round's tickets and posted ordinances.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: security
+      shader: unshaded
+    - state: security_key
+      shader: unshaded
+  - type: Icon
+    sprite: Structures/Machines/computers.rsi
+    state: computer
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ActivatableUI
+    key: enum.WFBenchTerminalUiKey.Key
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.WFBenchTerminalUiKey.Key:
+        type: WFBenchTerminalBoundUserInterface
+  - type: WFBenchTerminal
+  - type: GuideHelp
+    guides:
+    - WFCommonWrit
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#37946e"
+    lightMask: ConeSingle
+    autoRot: true
+    offset: "0, 0.4"
+    castShadows: false
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard
+      params:
+        volume: -1
+        variation: 0.10
+        pitch: 1.10

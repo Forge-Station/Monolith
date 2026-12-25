@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.PlanetScan;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -35,7 +36,7 @@ public partial class ShuttleNavControl
 
         _wfScopeSprites ??= new WFPlanetScopeSprites(EntManager, IoCManager.Resolve<IPrototypeManager>());
         _wfScopeSprites.Draw(handle, xform.MapID, system, worldToView, WfScopeMinRadius * UIScale,
-            new UIBox2(Vector2.Zero, PixelSize));
+            ForgeBox.New(Vector2.Zero, PixelSize));
         return true;
     }
 

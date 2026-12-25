@@ -42,7 +42,8 @@
                                 <vote:VoteCallMenuButton Name="CallVoteButton" TextAlign="Left" StyleClasses="LobbyNav" />
                                 <Button Name="OptionsButton" Access="Public" TextAlign="Left"
                                         Text="{Loc 'ui-lobby-options-button'}" StyleClasses="LobbyNav" />
-                                <Button Name="LoreBookButton" Access="Public" TextAlign="Left"
+                                <!-- Forge-Change: lore book button hidden for now -->
+                                <Button Name="LoreBookButton" Access="Public" TextAlign="Left" Visible="False"
                                         Text="{Loc 'wf-lore-book-button'}" StyleClasses="LobbyNav" />
                                 <!-- Forge-Change: sponsorship stays in the menu -->
                                 <Button Name="SponsorButton" Access="Public" TextAlign="Left"

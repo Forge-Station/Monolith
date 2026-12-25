@@ -4,6 +4,7 @@ using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
+using Content.Shared._WF.CCVar;
 using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.Lobby.UI;
@@ -47,6 +48,7 @@ public sealed partial class HumanoidProfileEditor
         {
             _forgeTabHooked = true;
             TabContainer.OnTabChanged += OnForgeTabChanged;
+            _cfgManager.OnValueChanged(WolfgateCVars.UiStyle, OnForgeSkinChanged);
         }
 
         var session = _playerManager.LocalSession;
@@ -180,6 +182,17 @@ public sealed partial class HumanoidProfileEditor
         return true;
     }
 
+    /// <summary>The panel takes its colours when it is built, so a skin switch builds it anew.</summary>
+    private void OnForgeSkinChanged(string skin)
+    {
+        // Deferred: the stylesheet is rebuilt by another subscriber of the same setting.
+        UserInterfaceManager.DeferAction(() =>
+        {
+            if (!Disposed && _forgeJobs != null)
+                ForgeBuildJobEntry();
+        });
+    }
+
     private bool _forgeFocused;
 
     /// <summary>On the Jobs tab only the panel and the tab bar are left; the slot list, name card and preview step aside.</summary>
@@ -205,7 +218,7 @@ public sealed partial class HumanoidProfileEditor
         }
 
         // Preview column and the name card.
-        if (SpriteView.Parent?.Parent is PanelContainer preview)
+        if (SpriteView.Parent?.Parent?.Parent is PanelContainer preview) // sprite, frame, column, panel
             preview.Visible = !focus;
 
         if (NameEdit.Parent?.Parent?.Parent is PanelContainer nameCard)

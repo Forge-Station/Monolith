@@ -82,7 +82,8 @@ wolfmed-treatment-step-systemic-bleeding-wound-mechanical-1 = Вскройте �
 wolfmed-treatment-step-systemic-bleeding-wound-mechanical-2 = После этого проверьте все части корпуса на наличие незаваренных пробоин.
 
 wolfmed-treatment-short-internal-bleeding-wound = Внутреннее кровотечение в части тела. Повязки не достают — нужна операция.
-wolfmed-treatment-step-internal-bleeding-wound-1 = Запомните повреждённую часть тела: снаружи кровотечение не видно, его показывает только сканер.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-internal-bleeding-wound-1 = Запомните повреждённую часть тела: снаружи кровотечение не видно, его показывает только сканер. Коагулин сдержит его по пути на стол.
 wolfmed-treatment-step-internal-bleeding-wound-2 = Сделайте разрез на этой части тела.
 wolfmed-treatment-step-internal-bleeding-wound-3 = Проведите операцию по остановке внутреннего кровотечения.
 wolfmed-treatment-step-internal-bleeding-wound-4 = Проверьте вкладку «Органы»: обычно причиной становится разрушенный орган или сильный ушиб.
@@ -227,7 +228,8 @@ wolfmed-treatment-step-wolfmed-crush-injury-wound-1 = Применяйте ге�
 wolfmed-treatment-step-wolfmed-crush-injury-wound-2 = Повторно просканируйте на внутреннее кровотечение, перелом и вывих сустава: один сильный удар способен вызвать всё сразу.
 
 wolfmed-treatment-short-wolfmed-concussion-wound = Сотрясение мозга. Вызывает падения, затуманенное зрение и невнятную речь, пока не пройдёт.
-wolfmed-treatment-step-wolfmed-concussion-wound-1 = Специального лечения нет — сотрясение проходит само.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-concussion-wound-1 = Церебрин ускоряет восстановление. Без него сотрясение проходит само.
 wolfmed-treatment-step-wolfmed-concussion-wound-2 = Оно проходит в четыре раза быстрее, если пациент спит или пристёгнут к медицинской кровати. Уложите его туда.
 wolfmed-treatment-step-wolfmed-concussion-wound-3 = Заодно проверьте голову на наличие перелома.
 wolfmed-treatment-avoid-wolfmed-concussion-wound-1 = Обезболивающие лишь заглушают боль, но не ускоряют восстановление после сотрясения.
@@ -242,7 +244,8 @@ wolfmed-treatment-avoid-wolfmed-dislocation-wound-1 = Ни один предме
 wolfmed-treatment-short-wolfmed-organ-contusion-wound = Ушиб внутреннего органа под гематомой. Рана и орган лечатся отдельно.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-1 = Приложите гематогенный пакет к груди, чтобы снять внешний ушиб.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-2 = Проверьте состояние органа на вкладке «Органы».
-wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Восстановите орган отдельной операцией — гематогенный пакет не достаёт под рёбра.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Восстановите орган отдельной операцией — гематогенный пакет не достаёт под рёбра. Органостат восстановит его до половины без операции.
 
 wolfmed-treatment-short-wolfmed-charring-wound = Обугленные отмершие ткани после критического ожога. Конечность не работает и может начать гнить.
 wolfmed-treatment-step-wolfmed-charring-wound-1 = Сделайте разрез на поражённой части тела.

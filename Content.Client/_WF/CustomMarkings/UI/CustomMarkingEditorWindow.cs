@@ -466,6 +466,12 @@ public sealed partial class CustomMarkingEditorWindow : CustomMarkingWindow
         _placement = new OptionButton { MinWidth = 170 };
         foreach (var placement in Enum.GetValues<CustomMarkingPlacement>())
         {
+            // Forge-Change: mood faces are for Protogens, unless the marking being changed already is one
+            if (CustomMarkingRules.IsFace(placement)
+                && placement != entry?.Placement
+                && (profile == null || !Content.Shared._Forge.Protogen.ProtogenFrames.InFamily(_prototype, profile.Species)))
+                continue;
+
             _placement.AddItem(Loc.GetString(PlacementName(placement)), (int) placement);
         }
 

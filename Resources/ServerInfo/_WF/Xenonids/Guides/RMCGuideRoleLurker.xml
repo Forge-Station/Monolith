@@ -1,18 +1,18 @@
 <Document>
-  #Lurker, Tier 2
+  #Охотник, 2 уровень
   <GuideEntityEmbed Entity="CMXenoLurker"/>
-  ##Playing as a Lurker
-  What you lose in speed is gained in health and invisibility, being capable to quickly drag off hosts from the frontline and backline to capture.
+  ##Как играть за охотника
+  Вы теряете в скорости, но получаете больше здоровья и невидимость. Охотник быстро утаскивает жертв с фронта и из тыла, чтобы захватить их.
 
-  To execute the Lurker combo, you must first be invisible then leap onto your target. Time your slash to hit after your leap connects and then use Crippling Strike to drag them off and tackle. You can also otherwise continue with a burst of damage.
+  Главная связка охотника: сначала станьте невидимым, потом прыгните на цель. Ударьте когтями сразу после наскока, затем примените калечащий удар, утащите жертву и прижмите к земле. Можно вместо этого продолжить наносить урон.
 
-  Remember to monitor your invisibility, as it could run out at a inopportune time. You are also not entirely invisible so stick to low light conditions.
+  Следите за невидимостью: она может закончиться в самый неподходящий момент. Она к тому же неполная, поэтому держитесь в полумраке.
 
-  ##Abilities:
-  - [bold]Pounce[/bold]: Leap at a target pinning them to the ground only if invisible, this stun is longer than a runner but will root you onto your target unless you slash after.
+  ##Способности:
+  - [bold]Наскок[/bold]: прыжок на цель, который прижимает её к земле, только если вы невидимы. Оглушение дольше, чем у бегуна, но вы прикованы к цели, пока не ударите её когтями.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoPounce"/>
-  - [bold]Turn Invisible[/bold]: Become partially invisible, your movement speed is increased but if you attack or pounce your invisibility will wear off.
+  - [bold]Стать невидимым[/bold]: вы становитесь частично невидимым и двигаетесь быстрее, но атака или наскок снимают невидимость.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoTurnInvisible"/>
-  - [bold]Crippling Strike[/bold]: The next target you slash will do more damage and slow them down.
+  - [bold]Калечащий удар[/bold]: следующий удар когтями нанесёт больше урона и замедлит цель.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoCripplingStrike"/>
 </Document>

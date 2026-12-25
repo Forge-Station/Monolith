@@ -234,7 +234,7 @@ public sealed class WFArmorSpecializationTest
     }
 
     [Test]
-    public async Task LastHardShieldsAreSoft()
+    public async Task ShieldSuitsAreHard() // Forge-Change: hard shields are back
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -243,8 +243,8 @@ public sealed class WFArmorSpecializationTest
 
         await server.WaitAssertion(() =>
         {
-            foreach (var id in new[] { "ClothingOuterHardsuitViperGroupShield", "ClothingOuterHardsuitUIEnforcerMKII" })
-                Assert.That(prototypes.Index<EntityPrototype>(id).TryComp<WFSoftShieldComponent>(out _, factory), Is.True, id);
+            foreach (var id in new[] { "ClothingOuterHardsuitViperGroupShield", "ClothingOuterHardsuitUIEnforcerMKII", "ClothingOuterHardsuitAshenElite", "ClothingOuterHardsuitNfsdExperimental" }) // Forge-Change
+                Assert.That(prototypes.Index<EntityPrototype>(id).TryComp<WFSoftShieldComponent>(out _, factory), Is.False, id); // Forge-Change
         });
 
         await pair.CleanReturnAsync();

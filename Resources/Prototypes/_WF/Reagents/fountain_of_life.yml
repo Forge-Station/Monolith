@@ -1,0 +1,35 @@
+# Carcinoma's shrine. Vitae can't be made or bought: each round the fountain holds three doses, and a dose heals
+# everything at once.
+
+- type: reagent
+  id: WFVitae
+  name: reagent-name-wf-vitae
+  group: Medicine
+  desc: reagent-desc-wf-vitae
+  physicalDesc: reagent-physical-desc-wf-vitae
+  flavor: sweet
+  color: "#ffd678"
+  metabolisms:
+    Medicine:
+      # Slow, so a dose builds up as it is absorbed; less than a dose waits for more.
+      metabolismRate: 0.1
+      effects:
+      - !type:WFLifeSurge
+        conditions:
+        - !type:ReagentThreshold
+          min: 10
+      - !type:PopupMessage
+        conditions:
+        - !type:ReagentThreshold
+          min: 10
+        type: Local
+        visualType: Large
+        messages: [ "wf-vitae-surge" ]
+        probability: 1
+      # Last: the conditions above read the amount still in the blood.
+      - !type:AdjustReagent
+        conditions:
+        - !type:ReagentThreshold
+          min: 10
+        reagent: WFVitae
+        amount: -10

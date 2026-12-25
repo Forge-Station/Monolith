@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface.Controls;
 
@@ -99,7 +100,7 @@ public sealed class LoadoutTileGrid : Container
             var row = StartRow + index / Columns;
             var column = index % Columns;
 
-            child.Arrange(UIBox2.FromDimensions(
+            child.Arrange(ForgeBox.FromDimensions(
                 column * (CellWidth + Separation),
                 row * RowHeight,
                 CellWidth,

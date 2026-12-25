@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.Warmth;
 using Robust.Client.Graphics;
@@ -106,17 +107,17 @@ public sealed class WFWarmthGauge : BoxContainer
             for (var i = 0; i < Segments; i++)
             {
                 var color = RampColor((i + 0.5f) / Segments);
-                handle.DrawRect(new UIBox2(barRight * i / Segments, top, barRight * (i + 1) / Segments, bottom), color);
+                handle.DrawRect(ForgeBox.New(barRight * i / Segments, top, barRight * (i + 1) / Segments, bottom), color);
             }
 
             var marker = barRight * Math.Clamp(Gauge, 0, 100) / 100f;
-            handle.DrawRect(new UIBox2(marker - scale, top - 2f * scale, marker + scale, bottom + 2f * scale), Color.White);
+            handle.DrawRect(ForgeBox.New(marker - scale, top - 2f * scale, marker + scale, bottom + 2f * scale), Color.White);
 
             var centre = new Vector2(width - ArrowWidth * 0.5f * scale, height * 0.5f);
             var half = 3.5f * scale;
             if (Trend == WFWarmthTrend.Steady)
             {
-                handle.DrawRect(new UIBox2(centre.X - half, centre.Y - 0.5f * scale, centre.X + half, centre.Y + 0.5f * scale),
+                handle.DrawRect(ForgeBox.New(centre.X - half, centre.Y - 0.5f * scale, centre.X + half, centre.Y + 0.5f * scale),
                     Color.FromHex("#8A9C96"));
                 return;
             }

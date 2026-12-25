@@ -317,7 +317,12 @@ Resources/MapImages
 /MonolithSecrets
 
 AGENTS.md
+CLAUDE.md
 # Graphify generated artifacts (regenerate with: python Tools/build_graphify.py)
 graphify-out/*
 !graphify-out/README.md
 .agents
+
+# Forge-Change-Start: private content cloned next to the public repo, never commit it here
+/MonolithSecrets/
+# Forge-Change-End

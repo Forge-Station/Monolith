@@ -1,7 +1,8 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 wf-cockpit-enter = Enter Cockpit
 wf-cockpit-exit = Exit Cockpit
 wf-cockpit-seat-required = Buckle into a seat on this ship while operating its helm.
-wf-cockpit-title = WOLFGATE / COCKPIT
+wf-cockpit-title = FORGESPACE / COCKPIT
 wf-cockpit-mfd = MFD
 wf-cockpit-comms = COMMUNICATIONS
 wf-cockpit-flight = FLIGHT CONTROL

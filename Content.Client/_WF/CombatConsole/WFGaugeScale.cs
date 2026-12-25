@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 
 namespace Content.Client._WF.CombatConsole;
@@ -20,7 +21,7 @@ public static class WFGaugeScale
         : 0;
 
     /// <summary>Reserves separate endpoint labels entirely inside the lower dial face.</summary>
-    public static UIBox2 RoundLabelBounds(float radius, bool maximum) => UIBox2.FromDimensions(
+    public static UIBox2 RoundLabelBounds(float radius, bool maximum) => ForgeBox.FromDimensions(
         new Vector2((maximum ? 0.06f : -0.62f) * radius, 0.50f * radius), new Vector2(0.56f * radius, 0.24f * radius));
 
     /// <summary>Formats a reading with fixed decimals, so a value that rounds to zero is never shown as negative zero.</summary>
@@ -64,8 +65,8 @@ public static class WFGaugeScale
     public static (UIBox2 Digits, UIBox2 Unit) RingReadout(Vector2 center, float radius, float scale)
     {
         var inner = MathF.Max(1, radius - 12 * scale);
-        return (new UIBox2(center + new Vector2(-0.84f, -0.52f) * inner, center + new Vector2(0.84f, 0.12f) * inner),
-            new UIBox2(center + new Vector2(-0.70f, 0.18f) * inner, center + new Vector2(0.70f, 0.52f) * inner));
+        return (ForgeBox.New(center + new Vector2(-0.84f, -0.52f) * inner, center + new Vector2(0.84f, 0.12f) * inner),
+            ForgeBox.New(center + new Vector2(-0.70f, 0.18f) * inner, center + new Vector2(0.70f, 0.52f) * inner));
     }
 
     /// <summary>Places a compass panel and the text band beneath it as one block, centred in a control of this size.</summary>
@@ -74,8 +75,8 @@ public static class WFGaugeScale
         var band = 26 * scale;
         var side = MathF.Max(1, MathF.Min(width, height - band));
         var offset = MathF.Max(0, (height - side - band) / 2);
-        var panel = UIBox2.FromDimensions(new Vector2((width - side) / 2, offset), new Vector2(side));
-        return (panel, UIBox2.FromDimensions(new Vector2(panel.Left, panel.Bottom + 2 * scale), new Vector2(side, band - 4 * scale)));
+        var panel = ForgeBox.FromDimensions(new Vector2((width - side) / 2, offset), new Vector2(side));
+        return (panel, ForgeBox.FromDimensions(new Vector2(panel.Left, panel.Bottom + 2 * scale), new Vector2(side, band - 4 * scale)));
     }
 
     /// <summary>Centres a linear instrument's fixed-height content in a control that may be taller than it.</summary>

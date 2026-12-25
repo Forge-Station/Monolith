@@ -1,21 +1,21 @@
 <Document>
-# Conflict Rule 5
-## Declaring war
+# Правило конфликтов 5
+## Объявление войны
 
-[italic][color=yellow]Every round starts with a TSF/PDV ceasefire. Your PDA shows the war level.[/color][/italic]
+[italic][color=yellow]Каждый раунд начинается с перемирия между ТСФ и ПДВ. Уровень войны показан на вашем КПК.[/color][/italic]
 
-- Only the [color=cyan]Colonel[/color] and the [color=tan]Grand Vizier[/color] can declare war, using their [bold]war declarators[/bold].
--- War starts when [bold]both[/bold] have declared. The war level is then [color=red][bold]HOT[/bold][/color].
--- If only one side declares, nothing changes. They can use the declarator again to take it back.
+- Объявить войну могут только [color=cyan]полковник[/color] и [color=tan]Великий визирь[/color] с помощью своих [bold]устройств объявления войны[/bold].
+-- Война начинается, когда её объявили [bold]обе стороны[/bold]. Тогда уровень войны становится [color=red][bold]ГОРЯЧИМ[/bold][/color].
+-- Если войну объявила только одна сторона, ничего не меняется. Она может отозвать объявление, использовав устройство ещё раз.
 
-- You need an [color=green]RP reason[/color] to declare war, and you should make demands or try to talk first.
--- Declaring with no reason falls under the [textlink="commander rule" link="MonolithRuleRoleplayNineCommandingRoles"].
+- Для объявления войны нужна [color=green]РП-причина[/color]. Сначала стоит выдвинуть требования или попробовать договориться.
+-- Объявление без причины подпадает под [textlink="правило о командирах" link="MonolithRuleRoleplayNineCommandingRoles"].
 
-- Ending a war works the same way: both sides use their declarators again and the war level goes back to [color=cyan][bold]COLD[/bold][/color].
--- When that happens, stop fighting and stop [textlink="striking outposts" link="MonolithRuleConflictFourPortStriking"].
+- Закончить войну можно так же: обе стороны снова используют свои устройства, и уровень войны возвращается к [color=cyan][bold]ХОЛОДНОМУ[/bold][/color].
+-- Когда это произошло, прекратите бои и [textlink="удары по аванпостам" link="MonolithRuleConflictFourPortStriking"].
 
-- While COLD, factions can hire contractors for escort, transport and info, but [color=red][bold]not[/bold][/color] to attack the other faction for them.
+- При ХОЛОДНОМ уровне фракции могут нанимать подрядчиков для сопровождения, перевозок и сбора сведений, но [color=red][bold]не[/bold][/color] для нападения на другую фракцию.
 
-- No Colonel or Grand Vizier this round? Ahelp if the war level needs to change.
+- В этом раунде нет ни полковника, ни Великого визиря? Если уровень войны нужно изменить, напишите в ahelp.
 
 </Document>

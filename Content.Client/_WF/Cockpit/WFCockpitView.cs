@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
@@ -271,9 +272,9 @@ public sealed partial class WFCockpitView : Control
         var (top, left, _, bottom) = Edges(size);
         var frame = CurrentFrame(size);
         if (_banner.Visible)
-            _banner.Arrange(UIBox2.FromDimensions(new Vector2(margin), new Vector2(size.X - 2 * margin, _banner.DesiredSize.Y)));
+            _banner.Arrange(ForgeBox.FromDimensions(new Vector2(margin), new Vector2(size.X - 2 * margin, _banner.DesiredSize.Y)));
         var brandHeight = _brand.DesiredSize.Y;
-        _brand.Arrange(UIBox2.FromDimensions(new Vector2(margin, top), new Vector2(left, brandHeight)));
+        _brand.Arrange(ForgeBox.FromDimensions(new Vector2(margin, top), new Vector2(left, brandHeight)));
         var leftTop = top + brandHeight + 6;
         var leftSpan = size.Y - margin - leftTop;
         var flight = WFCockpitPanelLayout.FlightHeight(size);
@@ -283,18 +284,18 @@ public sealed partial class WFCockpitView : Control
         var tcasHeight = _tcas.DesiredSize.Y;
         var tcasY = (_showGunnery ? size.Y - margin : cameraY - 6) - tcasHeight;
         var instrumentsTop = leftTop + ArrangeGunnery(left, leftTop, leftSpan - tcasHeight - 6);
-        _left.Arrange(UIBox2.FromDimensions(new Vector2(margin, instrumentsTop), new Vector2(left, Math.Max(1, tcasY - instrumentsTop - 6))));
-        _tcas.Arrange(UIBox2.FromDimensions(new Vector2(margin, tcasY), new Vector2(left, tcasHeight)));
-        _camera.Arrange(UIBox2.FromDimensions(new Vector2(margin, cameraY), new Vector2(left, cameraHeight)));
-        _flight.Arrange(UIBox2.FromDimensions(new Vector2(margin, flightY), new Vector2(left, flight)));
+        _left.Arrange(ForgeBox.FromDimensions(new Vector2(margin, instrumentsTop), new Vector2(left, Math.Max(1, tcasY - instrumentsTop - 6))));
+        _tcas.Arrange(ForgeBox.FromDimensions(new Vector2(margin, tcasY), new Vector2(left, tcasHeight)));
+        _camera.Arrange(ForgeBox.FromDimensions(new Vector2(margin, cameraY), new Vector2(left, cameraHeight)));
+        _flight.Arrange(ForgeBox.FromDimensions(new Vector2(margin, flightY), new Vector2(left, flight)));
         _translation.Arrange(frame.Motion);
         _right.Arrange(frame.Mfd);
         if (frame.WorldShown)
             _world.Arrange(frame.World);
         ArrangeHud(frame);
         var (comms, shields) = WFCockpitPanelLayout.SplitRow(frame.Row.Width, _shieldNeed);
-        _comms.Arrange(UIBox2.FromDimensions(frame.Row.TopLeft, new Vector2(comms, bottom)));
-        _shields.Arrange(UIBox2.FromDimensions(frame.Row.TopLeft + new Vector2(comms + WFCockpitPanelLayout.Gap, 0), new Vector2(shields, bottom)));
+        _comms.Arrange(ForgeBox.FromDimensions(frame.Row.TopLeft, new Vector2(comms, bottom)));
+        _shields.Arrange(ForgeBox.FromDimensions(frame.Row.TopLeft + new Vector2(comms + WFCockpitPanelLayout.Gap, 0), new Vector2(shields, bottom)));
         return size;
     }
 

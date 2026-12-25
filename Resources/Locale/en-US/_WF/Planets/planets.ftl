@@ -1,3 +1,4 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 ## Map and marker names
 wf-planet-orbit-map-name = { $planet } orbit
 wf-planet-orbit-marker-name = { $planet } orbital marker
@@ -37,14 +38,14 @@ wf-planet-round-hold = Worlds are still forming. The round starts as soon as the
 wf-planet-round-hold-expired = Worlds are still forming, but the round is starting anyway.
 
 ## wfplanet command
-cmd-wfplanet-desc = Build, inspect and tear down Wolfgate planet networks.
+cmd-wfplanet-desc = Build, inspect and tear down Forgespace planet networks.
 cmd-wfplanet-help = Usage: { $command } <list | build <planet> | delete <planet> | spawn <surface id> | system <starSystem id> | tp <planet>>
 cmd-wfplanet-disabled = Planet networks are off. Set wf.planet_networks to true.
 cmd-wfplanet-invalid-args = Expected one of: list, build, delete, spawn, system, tp.
 cmd-wfplanet-unknown-planet = No sector planet named "{ $planet }".
 cmd-wfplanet-unknown-surface = No wfPlanetSurface prototype "{ $surface }".
 cmd-wfplanet-unknown-system = No starSystem prototype "{ $system }".
-cmd-wfplanet-no-surface = { $planet } has no Wolfgate surface.
+cmd-wfplanet-no-surface = { $planet } has no Forgespace surface.
 cmd-wfplanet-already-built = { $planet } already has a network ({ $network }).
 cmd-wfplanet-not-built = { $planet } has no network.
 cmd-wfplanet-built = Built { $layers } layers for { $planet }: network { $network }, orbit { $orbit }.

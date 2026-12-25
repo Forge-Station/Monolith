@@ -8,7 +8,8 @@ public sealed class SpeechVoiceCVars
 {
     /// <summary>Plays characters' voices. Off, they all use their message sounds. The creator's Test button plays either way.</summary>
     public static readonly CVarDef<bool> Enabled =
-        CVarDef.Create("wf.voice.enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+        // Forge-Change: replicated, so the server can send TTS instead to a listener with voices off
+        CVarDef.Create("wf.voice.enabled", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE);
 
     /// <summary>The highest <see cref="Volume"/>, as far as a voice goes before it clips on its own.</summary>
     public const float MaxVolume = 1.5f;

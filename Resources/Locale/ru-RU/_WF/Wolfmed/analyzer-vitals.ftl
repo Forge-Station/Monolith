@@ -103,7 +103,8 @@ wolfmed-vitals-aid-tissueloss = срочно подать кислород
 wolfmed-vitals-aid-coreheat = потушить огонь и охладить корпус
 wolfmed-vitals-aid-toxin = антитоксин
 wolfmed-vitals-aid-heatstroke = срочно охладить пациента
-wolfmed-vitals-aid-marrow = антирадиационные препараты и кровь
+# Forge-Change: cellular damage counts as radiation sickness
+wolfmed-vitals-aid-marrow = антирадиационные препараты, при клеточном уроне доксарубиксадон, и кровь
 wolfmed-vitals-aid-hypothermia = согреть пациента
 wolfmed-vitals-aid-sepsisorgans = срочно антибиотики, сепсис поражает органы
 wolfmed-vitals-aid-sepsis-shock = срочно антибиотики, септический шок

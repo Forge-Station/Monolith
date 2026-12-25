@@ -12,6 +12,16 @@
         amount: 5
   - node: trophy
     entity: TrophyForgeVoidDrake
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidDrakeItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2
 
 - type: constructionGraph
   id: ForgeLeviathanTrophyWorm
@@ -27,6 +37,16 @@
         amount: 5
   - node: trophy
     entity: TrophyForgeVoidWorm
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidWormItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2
 
 - type: constructionGraph
   id: ForgeLeviathanTrophyMedusa
@@ -42,3 +62,13 @@
         amount: 5
   - node: trophy
     entity: TrophyForgeVoidMedusa
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidMedusaItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2

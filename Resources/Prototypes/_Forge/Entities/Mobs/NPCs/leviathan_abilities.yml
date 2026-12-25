@@ -226,22 +226,6 @@
     priority: 4
 
 - type: entity
-  id: ActionForgeVoidWormBroodBurst
-  name: "[color=#9bffc8]Brood Burst[/color]"
-  description: Tear off living segments that hunt as wormlings.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: InstantAction
-    icon:
-      sprite: _Forge/Interface/Actions/leviathans.rsi
-      state: brood
-    event: !type:VoidWormBroodBurstEvent
-    useDelay: 45
-    checkCanInteract: false
-    itemIconStyle: BigAction
-    priority: 5
-
-- type: entity
   categories: [ HideSpawnMenu ]
   id: ForgeVoidMedusaIonGun
   name: medusa ion organ
@@ -357,19 +341,3 @@
     checkCanInteract: false
     itemIconStyle: BigAction
     priority: 5
-
-- type: entity
-  id: ActionForgeVoidMedusaPolypRain
-  name: "[color=#6ec8ff]Polyp Rain[/color]"
-  description: Shed shock-jellies that hunt hulls and EMP when they die.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: InstantAction
-    icon:
-      sprite: _Forge/Interface/Actions/leviathans.rsi
-      state: polyp
-    event: !type:VoidMedusaPolypRainEvent
-    useDelay: 32
-    checkCanInteract: false
-    itemIconStyle: BigAction
-    priority: 6

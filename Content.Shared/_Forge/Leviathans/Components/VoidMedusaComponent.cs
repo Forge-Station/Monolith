@@ -1,12 +1,11 @@
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Forge.Leviathans.Components;
 
 /// <summary>
 /// Cosmic jellyfish leviathan. Does not chew hulls — it latches shuttles,
-/// EMP-blinds electronics, freezes crews in a stasis veil, and rains shock polyps.
+/// EMP-blinds electronics and freezes crews in a stasis veil.
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class VoidMedusaComponent : Component
@@ -23,14 +22,35 @@ public sealed partial class VoidMedusaComponent : Component
     [DataField]
     public float LatchRange = 42f;
 
+    /// <summary>
+    /// Speed, in m/s, at which a latched shuttle is dragged in.
+    /// </summary>
     [DataField]
     public float LatchPull = 22f;
 
     /// <summary>
-    /// Tangential shove so a latched shuttle is swung around the bell, not just yanked inward.
+    /// Speed, in m/s, at which a latched shuttle is swung around the bell.
     /// </summary>
     [DataField]
     public float LatchSpin = 10f;
+
+    /// <summary>
+    /// Turn rate of a latched shuttle, in radians per second.
+    /// </summary>
+    [DataField]
+    public float LatchTurnSpeed = 1.4f;
+
+    /// <summary>
+    /// How hard the latch overrides the shuttle's own movement, per second. Higher leaves thrusters less say.
+    /// </summary>
+    [DataField]
+    public float LatchGrip = 10f;
+
+    /// <summary>
+    /// Speed, in m/s, the shuttle is thrown away with when the hold ends.
+    /// </summary>
+    [DataField]
+    public float FlingSpeed = 60f;
 
     [DataField]
     public TimeSpan LatchHoldDuration = TimeSpan.FromSeconds(14);
@@ -72,18 +92,6 @@ public sealed partial class VoidMedusaComponent : Component
     public float StasisGridDamp = 0.18f;
 
     [DataField]
-    public EntProtoId PolypPrototype = "MobForgeVoidMedusaPolyp";
-
-    [DataField]
-    public int PolypCount = 5;
-
-    [DataField]
-    public float PolypRadius = 18f;
-
-    [DataField]
-    public TimeSpan PolypCooldown = TimeSpan.FromSeconds(32);
-
-    [DataField]
     public int MinHealth = 500;
 
     [DataField]
@@ -104,7 +112,6 @@ public sealed partial class VoidMedusaComponent : Component
     public TimeSpan NextLatchAnnounce;
     public TimeSpan NextIon;
     public TimeSpan NextStasis;
-    public TimeSpan NextPolyp;
     public TimeSpan NextNpcCheck;
     public TimeSpan NextShot;
     public TimeSpan StasisUntil;

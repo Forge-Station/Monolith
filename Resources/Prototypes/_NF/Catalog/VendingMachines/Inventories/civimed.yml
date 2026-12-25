@@ -21,6 +21,12 @@
     WFWolfmedIbuprofenPillCanister: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
     WFWolfmedKetorolacPillCanister: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
     WFWolfmedOsteogenPillCanister: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
+    # Forge-Change-Start: surgical medicines, limited
+    ForgeRegenerinPillCanister: 20
+    ForgeCoagulinPen: 20
+    ForgeOrganostatChemistryBottle: 5
+    ForgeCerebrinChemistryBottle: 5
+    # Forge-Change-End
     Cautery: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite, the surgical basics a wound procedure names.
     Hemostat: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite
     Bonesetter: 4294967295 # WOLFGATE(Wolfmed): ITEMS: Infinite

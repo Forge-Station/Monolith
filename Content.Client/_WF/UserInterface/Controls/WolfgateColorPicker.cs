@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.Stylesheets;
 using Robust.Client.Graphics;
@@ -97,7 +98,7 @@ public sealed class WolfgateColorPicker : BoxContainer
 
         _popup.Color = Color;
         var origin = _custom.GlobalPosition + new Vector2(0, _custom.Height + 2);
-        _popup.Open(UIBox2.FromDimensions(origin, new Vector2(260, 334)));
+        _popup.Open(ForgeBox.FromDimensions(origin, new Vector2(260, 334)));
     }
 
     protected override void ExitedTree()

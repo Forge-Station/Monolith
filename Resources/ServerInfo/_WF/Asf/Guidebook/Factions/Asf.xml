@@ -1,37 +1,37 @@
 <Document>
-  # Astraeus Solar Federation
+  # Астрейская Солнечная Федерация
 
   <Box>
     <GuideEntityEmbed Entity="WFAsfBanner" Caption="ASF"/>
   </Box>
 
-  The [color=#A66BE0]Astraeus Solar Federation[/color] (ASF) is a union of many species, Sol among them. The moth fleet ended humanity's last great war and offered the survivors a seat on the Federation council, where humans now sit as one member of many.
+  [color=#A66BE0]Астрейская Солнечная Федерация[/color] (ASF) — союз множества видов, в который входит и Солнечная система. Флот молей положил конец последней большой войне человечества и предложил выжившим место в совете Федерации, где люди теперь лишь одни из многих.
 
-  The ASF keeps only a small presence in the Colossus Sector: a handful of envoys, researchers and colonists working out of [color=#A66BE0]Lantern Post[/color]. It is not a combat faction but it's trained to defend itself. Relations with the [color=cyan]Trans-Solarian Federation[/color] are cordial, if a little awkward given the names.
+  В секторе Колосс ASF держит совсем небольшое присутствие: горстка посланников, исследователей и колонистов, работающих на [color=#A66BE0]посту «Фонарь»[/color]. Это не боевая фракция, но защищать себя она обучена. Отношения с [color=cyan]Транссолнечной Федерацией[/color] тёплые, хотя из-за названий и немного неловкие.
 
-  The Federation council asks three things of its people in the sector:
+  Совет Федерации просит своих людей в секторе о трёх вещах:
 
-  > [bold][color=#A66BE0]Try to establish a more permanent presence; including colonization[/color][/bold]
+  > [bold][color=#A66BE0]Постарайтесь закрепиться здесь надолго, вплоть до колонизации.[/color][/bold]
 
-  > [bold][color=#A66BE0]Study the sector, its artifacts, and bring the data home.[/color][/bold]
+  > [bold][color=#A66BE0]Изучайте сектор и его артефакты и доставляйте данные домой.[/color][/bold]
 
-  > [bold][color=#A66BE0]Help whoever docks at Lantern Post, whatever their flag, within reason.[/color][/bold]
+  > [bold][color=#A66BE0]Помогайте всем, кто стыкуется с постом «Фонарь», под каким бы флагом они ни летали, в разумных пределах.[/color][/bold]
 
-  ## Roles
+  ## Роли
 
-  - [color=#A66BE0]Envoy[/color]: runs Lantern Post and speaks for the Federation.
-  - [color=#A66BE0]Enforcer[/color]: keeps the post and ASF members safe. May or may not hold a rank within the Navy.
-  - [color=#A66BE0]Field Researcher[/color]: takes survey ships out, studies what they find and brings the data back to the lab.
-  - [color=#A66BE0]Colonist[/color]: keeps the post running and looks for expansion opportunities.
+  - [color=#A66BE0]Посланник[/color]: управляет постом «Фонарь» и говорит от имени Федерации.
+  - [color=#A66BE0]Страж порядка[/color]: охраняет пост и членов ASF. Может иметь звание во флоте, а может и не иметь.
+  - [color=#A66BE0]Полевой исследователь[/color]: водит исследовательские корабли, изучает находки и привозит данные в лабораторию.
+  - [color=#A66BE0]Колонист[/color]: поддерживает работу поста и ищет возможности для расширения.
 
-  All ASF crew answer to the Envoy, and the Envoy to the Federation council.
+  Весь экипаж ASF подчиняется посланнику, а посланник — совету Федерации.
 
-  ## Astraeus Reward Grants
+  ## Наградные гранты Астреи
 
   <Box>
-    <GuideEntityEmbed Entity="WFAsfRewardGrant" Caption="Astraeus Reward Grant"/>
+    <GuideEntityEmbed Entity="WFAsfRewardGrant" Caption="Наградной грант Астреи"/>
   </Box>
 
-  The bounty console in Lantern Post's cargo bay offers ASF bounties, and they pay in Astraeus Reward Grants (ARG), which can be traded for valuables from home.
+  Консоль заказов в грузовом отсеке поста «Фонарь» предлагает заказы ASF. За них платят наградными грантами Астреи (ARG), которые можно обменять на ценности из дома.
 
 </Document>

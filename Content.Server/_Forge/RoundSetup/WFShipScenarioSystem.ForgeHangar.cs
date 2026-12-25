@@ -16,6 +16,7 @@ public sealed partial class WFShipScenarioSystem
 {
     [Dependency] private ShuttleHangarStorageSystem _forgeHangarStorage = default!;
     [Dependency] private Content.Server._WF.Shipyard.UsedShipReinitSystem _forgeHangarReinit = default!;
+    [Dependency] private Content.Server._Forge.Persistence.RoundPersistenceSystem _forgeRoundPersistence = default!;
 
     private readonly Dictionary<int, (NetUserId Owner, Guid Vessel)> _forgeHangarLaunches = new();
 
@@ -75,8 +76,9 @@ public sealed partial class WFShipScenarioSystem
             return false;
         }
 
-        _shipyard.StripForResale(hull.Value);
+        _shipyard.StripForResale(hull.Value, sameOwner: true);
         _forgeHangarReinit.ReinitLoadedShip(hull.Value);
+        _forgeRoundPersistence.CleanShip(hull.Value);
         loaded = (hull.Value, grid);
         return true;
     }

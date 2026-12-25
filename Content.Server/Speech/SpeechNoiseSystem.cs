@@ -3,6 +3,8 @@ using Content.Server.Chat;
 using Content.Server.Chat.Systems;
 using Content.Shared.Speech;
 using Content.Shared._WF.Voice; // WOLFGATE(Voice)
+using Content.Server._Forge.Voice; // Forge-Change
+using Content.Shared._Forge.Voice; // Forge-Change
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
@@ -17,6 +19,7 @@ namespace Content.Server.Speech
         [Dependency] private IPrototypeManager _protoManager = default!;
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private SharedAudioSystem _audio = default!;
+        [Dependency] private SpeechOutputSystem _output = default!; // Forge-Change
 
         public override void Initialize()
         {
@@ -64,10 +67,6 @@ namespace Content.Server.Speech
             if (component.SpeechSounds == null)
                 return;
 
-            // WOLFGATE(Voice): the voice plays instead, unless the character chose the message sound
-            if (TryComp<SpeechVoiceComponent>(uid, out var voice) && voice.Voice.Enabled)
-                return;
-
             var currentTime = _gameTiming.CurTime;
             var cooldown = TimeSpan.FromSeconds(component.SoundCooldownTime);
 
@@ -77,7 +76,15 @@ namespace Content.Server.Speech
 
             var sound = GetSpeechSound((uid, component), args.Message);
             component.LastTimeSoundPlayed = currentTime;
-            _audio.PlayPvs(sound, uid);
+            // Forge-Change-Start: only for listeners who get neither barks nor TTS
+            var filter = Filter.Pvs(uid);
+            if (args.Language.SpeechOverride.RequireSpeech)
+                filter.RemoveWhere(session => _output.Resolve(session, uid, args.Message) != SpeechOutput.Sound);
+            else if (TryComp<SpeechVoiceComponent>(uid, out var voice) && voice.Voice.Enabled)
+                return;
+
+            _audio.PlayEntity(sound, filter, uid, true);
+            // Forge-Change-End
         }
     }
 }

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface.Controls;
 
@@ -33,7 +34,7 @@ public sealed partial class WFRoundSetupWindow
             for (var i = 0; i < ChildCount; i++)
             {
                 var width = cardWidth;
-                Children[i].Arrange(UIBox2.FromDimensions(new Vector2(left, 0), new Vector2(width, finalSize.Y)));
+                Children[i].Arrange(ForgeBox.FromDimensions(new Vector2(left, 0), new Vector2(width, finalSize.Y)));
                 left += width + Gap;
             }
             return finalSize;

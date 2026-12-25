@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.UI;
@@ -340,24 +341,24 @@ public sealed class WFCrtGlass : Control
     protected override void Draw(DrawingHandleScreen handle)
     {
         var size = PixelSize;
-        WFInstrumentGlass.Window(handle, new UIBox2(Vector2.Zero, size), UIScale);
+        WFInstrumentGlass.Window(handle, ForgeBox.New(Vector2.Zero, size), UIScale);
         if (WFInstrumentTheme.Digital)
         {
             var skin = WFInstrumentTheme.Skin;
-            handle.DrawRect(new UIBox2(Vector2.Zero, size), skin.Accent.WithAlpha(0.004f));
-            handle.DrawRect(new UIBox2(Vector2.Zero, size), skin.EdgeLight, false);
+            handle.DrawRect(ForgeBox.New(Vector2.Zero, size), skin.Accent.WithAlpha(0.004f));
+            handle.DrawRect(ForgeBox.New(Vector2.Zero, size), skin.EdgeLight, false);
             return;
         }
         // Forge-Change-Start: the simplified interface keeps only the screen outline
         if (WFInstrumentTheme.Simplified)
         {
-            handle.DrawRect(new UIBox2(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.3f), false);
+            handle.DrawRect(ForgeBox.New(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.3f), false);
             return;
         }
         // Forge-Change-End
-        handle.DrawRect(new UIBox2(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.004f));
+        handle.DrawRect(ForgeBox.New(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.004f));
         for (var x = 12; x < size.X - 12; x += 20)
             handle.DrawLine(new Vector2(x, 0), new Vector2(x, 4), WFInstrumentTheme.Accent.WithAlpha(0.4f));
-        handle.DrawRect(new UIBox2(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.3f), false);
+        handle.DrawRect(ForgeBox.New(Vector2.Zero, size), WFInstrumentTheme.Accent.WithAlpha(0.3f), false);
     }
 }

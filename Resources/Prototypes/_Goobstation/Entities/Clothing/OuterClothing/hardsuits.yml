@@ -59,6 +59,9 @@
   name: stealth hardsuit
   description: A hardsuit with stealth plating for covert operations. The field can be switched on and off from the helmet, which it needs to work, and it fades while you're moving. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFEmpHardened
+  # Forge-Change-End
   # Forge-Change-Start: sabotage suit gets a spall liner like other combat suits
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine
@@ -78,17 +81,18 @@
   - type: ExplosionResistance
     damageCoefficient: 0.65
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7 # WOLFGATE(Stealth): Monolith#4845's stealth suit piercing.
-        Heat: 0.5
-        Radiation: 0.2
-        Caustic: 0.3
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.55
+        Heat: 0.6
+        Radiation: 0.6
+        Caustic: 0.6
+        Shock: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

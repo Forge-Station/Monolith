@@ -22,6 +22,9 @@
   cost: 80000
   recipeUnlocks:
   - CharonSubnuclearSlugUniversal
+  # Forge-Change-Start: STYX slug
+  - ForgeStyxSlugUniversal
+  # Forge-Change-End
   technologyPrerequisites:
   - UniversalRailgunAmmo
   - UniversalMaterialResearchT3

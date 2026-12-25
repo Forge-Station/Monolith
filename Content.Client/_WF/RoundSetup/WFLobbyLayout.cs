@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Robust.Client.UserInterface;
@@ -62,6 +63,6 @@ public sealed class WFLobbyLayout : Container
     {
         child.Measure(size);
         if (arrange)
-            child.Arrange(UIBox2.FromDimensions(position, size));
+            child.Arrange(ForgeBox.FromDimensions(position, size));
     }
 }

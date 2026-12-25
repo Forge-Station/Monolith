@@ -153,3 +153,22 @@ MagazineVector22: Magazine57x28mmSubMachineGunFMJ
 MagazineVector22Empty: Magazine57x28mmSubMachineGunEmpty
 MagazineVector45: Magazine45_ACPSubMachineGunFMJ
 MagazineVector45Empty: Magazine45_ACPSubMachineGunEmpty
+
+# Faction job consoles: jobs are granted by company ranks
+ComputerTsfRank: null
+ComputerTtiRank: null
+ComputerRngRank: null
+ComputerEmpireRank: null
+TsfRankComputerCircuitboard: null
+TtiRankComputerCircuitboard: null
+RngRankComputerCircuitboard: null
+EmpRankComputerCircuitboard: null
+
+# 2026-12-22: leviathans no longer spawn minions
+MobForgeVoidWormling: null
+MobForgeVoidMedusaPolyp: null
+ActionForgeVoidWormBroodBurst: null
+ActionForgeVoidMedusaPolypRain: null
+
+# 2026-12-22: TTI suit storage renamed
+SuitStorageTrauma: SuitStorageHardsuitTrauma

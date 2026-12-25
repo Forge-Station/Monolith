@@ -109,21 +109,29 @@ public sealed partial class SpeechVoiceSynth
         {
             var c = text[index];
 
-            if (char.IsAsciiLetter(c))
+            // Forge-Change-Start: Russian letters are spoken too
+            if (IsSpokenLetter(c))
             {
                 var end = index;
-                while (end < text.Length && char.IsAsciiLetter(text[end]))
+                while (end < text.Length && IsSpokenLetter(text[end]))
                 {
                     end++;
                 }
 
                 for (var i = index; i < end; i++)
                 {
-                    Add(Letter(char.ToLowerInvariant(text[i]), i == index));
+                    if (IsSilentLetter(text[i]))
+                        continue;
+
+                    var lower = char.ToLowerInvariant(text[i]);
+                    Add(IsRussianLetter(lower)
+                        ? RussianLetter(lower, i == index || Iotates(text[i - 1]))
+                        : Letter(lower, i == index));
                     letters++;
-                    if (char.IsAsciiLetterUpper(text[i]))
+                    if (char.IsUpper(text[i]))
                         upper++;
                 }
+                // Forge-Change-End
 
                 index = end;
                 continue;

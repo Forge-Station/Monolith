@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.AsteroidMining;
 using Content.Client._WF.CombatConsole;
@@ -270,7 +271,7 @@ public sealed partial class WFPlanetScanner : Control
         var left = right ? center.X + half + gap : center.X - half - gap - width;
         left = Math.Clamp(left, 4f * scale, MathF.Max(4f * scale, PixelWidth - width - 4f * scale));
         var top = Math.Clamp(center.Y - half, 4f * scale, MathF.Max(4f * scale, PixelHeight - height - 4f * scale));
-        var box = UIBox2.FromDimensions(new Vector2(left, top), new Vector2(width, height));
+        var box = ForgeBox.FromDimensions(new Vector2(left, top), new Vector2(width, height));
         var alpha = _fade;
 
         var corner = center + new Vector2(right ? half : -half, -half);

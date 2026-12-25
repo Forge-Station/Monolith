@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.ShipPreview;
 using Content.Shared._NF.Shipyard.Prototypes;
@@ -193,8 +194,8 @@ public sealed partial class WFRoundSetupWindow
         {
             var width = Math.Max(0, finalSize.X - Gap);
             var detailsWidth = width * 0.45f;
-            _details.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(detailsWidth, finalSize.Y)));
-            _preview.Arrange(UIBox2.FromDimensions(new Vector2(detailsWidth + Gap, 0), new Vector2(width - detailsWidth, finalSize.Y)));
+            _details.Arrange(ForgeBox.FromDimensions(Vector2.Zero, new Vector2(detailsWidth, finalSize.Y)));
+            _preview.Arrange(ForgeBox.FromDimensions(new Vector2(detailsWidth + Gap, 0), new Vector2(width - detailsWidth, finalSize.Y)));
             return finalSize;
         }
     }

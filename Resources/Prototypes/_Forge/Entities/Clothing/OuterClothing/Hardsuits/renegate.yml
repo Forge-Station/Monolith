@@ -6,6 +6,12 @@
   suffix: Renegates
   description: A second-generation hardsuit. The first variation for mass production, and your model has already seen several battles and owners, which doesn't make it any worse.
   components:
+  - type: WFDeconCoating
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatelight.rsi
   - type: Item
@@ -29,8 +35,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -52,6 +58,13 @@
   suffix: Renegates
   description: Modified version of BSII-20. Modified helmet from the skin of a large insect, and a chest from linked military locks. Heavy, but not unmanageable. You like heavy, right?
   components:
+  - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-bone-plating-examine
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatearmed.rsi
   - type: Clothing
@@ -64,17 +77,17 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.55
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.425
+        Heat: 0.5
         Radiation: 0.275
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
+    walkModifier: 0.78
+    sprintModifier: 0.78
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -96,6 +109,13 @@
   suffix: Renegates
   description: An improved version of the second-generation hardsuits, with increased power, mobility, and protection made of polymer tungsten plates and threads. It bears the inscription "For authorized only."
   components:
+  - type: WFPainDampener
+  - type: WFWoundWard
+    examine: wf-armor-spec-bone-plating-examine
+    hardens:
+      InternalBleedingWound: 2
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatecommand.rsi
   - type: Clothing
@@ -108,18 +128,18 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.5
-        Heat: 0.5
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.4
+        Heat: 0.4
         Radiation: 0.3
         Shock: 0.8
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.88
+    sprintModifier: 0.88
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -141,6 +161,7 @@
   suffix: Renegates
   description: An advanced third-generation combat suit. Polymer plates and advanced electronics—all of this made this suit possible. You've just received a model, almost factory-fresh, manufactured on Ensis.
   components:
+  - type: WFEmpHardened
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegateadvanced.rsi
   - type: Clothing
@@ -162,8 +183,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.88
+    sprintModifier: 0.88
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -209,6 +230,10 @@
   suffix: Renegates
   description: A heavy jauggernaut hardsuit of resistance. A literal walking coffin. Huge piece of armor that can protect you from most of the firearms shots.
   components:
+  - type: ForgeAutoHelmet
+  - type: ForgeArmorAbsorb
+    threshold: 24
+  - type: WFLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/renegatejuggernaut.rsi
   - type: Clothing
@@ -226,10 +251,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.525
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.25
+        Heat: 0.325
         Radiation: 0.15
         Shock: 0.6
         Caustic: 0.6
@@ -259,6 +284,13 @@
   suffix: Renegates
   description: A secret prototype of the renegate hardsuit with a stealth generator. Intended for secret operations and sabotage.
   components:
+  - type: WFEmpHardened
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi
   - type: Clothing
@@ -281,8 +313,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -304,6 +336,9 @@
   suffix: Renegates
   description: The latest development of resistance! The hardsuit is not restricting movement and has good protective properties.
   components:
+  - type: WFAutoTourniquet
+  - type: WFPlasmaReserve
+  - type: WFSuitThrusters
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
   - type: Clothing
@@ -318,10 +353,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.525
-        Slash: 0.525
-        Piercing: 0.5
-        Heat: 0.525
+        Blunt: 0.425
+        Slash: 0.425
+        Piercing: 0.4
+        Heat: 0.425
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance
@@ -349,6 +384,8 @@
   suffix: Renegates
   description: Based on stolen Imperial blueprints, a copy of the "Prism" hardsuit was developed. The hardsuit is capable of partially reflecting laser weapons and can withstand explosions and radiation.
   components:
+  - type: WFSteadyHands
+  - type: WFAblativeCoat
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/pdv_medic.rsi
   - type: Clothing
@@ -363,11 +400,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.575
-        Slash: 0.575
-        Piercing: 0.5
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.45
         Shock: 0.75
-        Heat: 0.45
+        Heat: 0.4
         Radiation: 0.05
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -377,7 +414,7 @@
     sprintModifier: 1
   - type: HeldSpeedModifier
   - type: Reflect
-    reflectProb: 0.3
+    reflectProb: 0.25 # the ablative coat takes over part of the laser defence
     damageOnReflectModifier: 0
     reflects:
       - Energy
@@ -401,6 +438,13 @@
   suffix: Renegates
   description: An improved version of the CRIII-200 "Beetle" hardsuit, developed specifically for resistance commanders.
   components:
+  - type: ForgeAutoHelmet
+  - type: WFEmpHardened
+  - type: WFWoundWard
+    examine: wf-armor-spec-commander-examine
+    blocks:
+    - WFWolfmedConcussionWound
+    - WFWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
   - type: Clothing
@@ -410,18 +454,18 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.5
-        Heat: 0.475
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.375
+        Heat: 0.35
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false

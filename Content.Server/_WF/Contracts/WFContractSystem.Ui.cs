@@ -235,7 +235,7 @@ public sealed partial class WFContractSystem
                     var (line, count) = contract.Goods[i];
                     var packed = have?[i] ?? 0;
                     view.Objectives.Add(new WFContractObjectiveView(Loc.GetString("wf-contract-objective-goods",
-                        ("name", GoodsName(supply.Goods[line])), ("have", Math.Min(packed, count)), ("count", count),
+                        ("name", LineName(contract, supply.Goods[line])), ("have", Math.Min(packed, count)), ("count", count),
                         ("active", active)), packed >= count));
                 }
 
@@ -334,7 +334,7 @@ public sealed partial class WFContractSystem
         var proto = _proto.Index(contract.Prototype);
         var goods = proto.Objective is WFContractSupply supply
             ? string.Join(", ", contract.Goods.Select(g => Loc.GetString("wf-contract-goods-entry", ("count", g.Count),
-                ("name", GoodsName(supply.Goods[g.Line])))))
+                ("name", LineName(contract, supply.Goods[g.Line]))))) // Forge-Change
             : string.Empty;
         return
         [
@@ -346,6 +346,10 @@ public sealed partial class WFContractSystem
             ("goods", goods),
             ("target", TargetName(contract)),
             ("km", Km(contract.Distance)),
+            /// Forge-Change-Start: genetics contracts
+            ("gene", contract.Gene is { } gene ? _geneOrders.Title(gene) : string.Empty),
+            ("source", contract.Gene is { } sought ? _geneOrders.Source(sought) : string.Empty),
+            /// Forge-Change-End
         ];
     }
 

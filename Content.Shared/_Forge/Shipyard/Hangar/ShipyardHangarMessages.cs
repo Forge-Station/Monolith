@@ -1,3 +1,4 @@
+using Robust.Shared.GameObjects;
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Forge.Shipyard.Hangar;
@@ -21,8 +22,12 @@ public sealed class ShipyardHangarStateMessage(
     int maxSlots,
     bool canExport,
     bool enabled,
-    int? storeFee) : BoundUserInterfaceMessage
+    int? storeFee,
+    CompanyHangarState? company) : BoundUserInterfaceMessage
 {
+    /// <summary>The company hangar, for members who manage it; null for everyone else.</summary>
+    public readonly CompanyHangarState? Company = company;
+
     public readonly List<ShipyardHangarVesselEntry> Vessels = vessels;
     public readonly int MaxSlots = maxSlots;
     public readonly bool CanExport = canExport;
@@ -30,6 +35,34 @@ public sealed class ShipyardHangarStateMessage(
 
     /// <summary>What storing the vessel of the inserted deed costs; null when there is no vessel to store.</summary>
     public readonly int? StoreFee = storeFee;
+}
+
+/// <summary>A docked hull the company hangar would take, with what storing it costs.</summary>
+[Serializable, NetSerializable]
+public sealed record CompanyHangarHull(NetEntity Hull, string Name, int Fee);
+
+[Serializable, NetSerializable]
+public sealed record CompanyHangarState(
+    string CompanyName,
+    List<ShipyardHangarVesselEntry> Vessels,
+    int MaxSlots,
+    List<CompanyHangarHull> Hulls);
+
+/// <summary>Client -> server: store a self-built hull into the company hangar.</summary>
+[Serializable, NetSerializable]
+public sealed class ShipyardCompanyHangarStoreMessage(NetEntity hull, string name) : BoundUserInterfaceMessage
+{
+    public const int MaxNameLength = 48;
+
+    public readonly NetEntity Hull = hull;
+    public readonly string Name = name;
+}
+
+/// <summary>Client -> server: deploy a company hull onto the inserted ID card.</summary>
+[Serializable, NetSerializable]
+public sealed class ShipyardCompanyHangarRetrieveMessage(Guid vesselId) : BoundUserInterfaceMessage
+{
+    public readonly Guid VesselId = vesselId;
 }
 
 /// <summary>

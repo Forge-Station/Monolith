@@ -1,7 +1,7 @@
 <Document>
-  #Resin Holes
+  #Смоляные ямы
 
-  Resin holes can be created by the Burrower and Carrier, yet they can be filled by any caste with acid by clicking on them with harm mode off!
+  Смоляные ямы создают бурильщик и носитель, но наполнить их может любая каста с кислотой: нажмите на яму с выключенным режимом боя!
 
   <Box>
     <GuideEntityEmbed Entity="CMXenoBurrower"/>
@@ -11,18 +11,18 @@
     <GuideEntityEmbed Entity="XenoResinHole"/>
   </Box>
 
-  ##Where to place?
-  You can hide resin holes by planting them under debris such as planks and certain chairs, use this to your advantage to get the sneak up on any host and capture them, it is recommended to place these on the backline as they are easily destroyed by explosions which are common on the front.
+  ##Где их ставить?
+  Смоляную яму можно спрятать под хламом, например под досками и некоторыми стульями. Так удобно заставать жертв врасплох и захватывать их. Лучше ставить ямы в тылу: их легко уничтожают взрывы, а на фронте взрывов много.
 
-  Tip is to break wooden chairs and barricades to make planks so that you can hide your traps!
+  Совет: ломайте деревянные стулья и баррикады, чтобы получить доски и прятать под ними ловушки!
 
-  They also give off a alert when destroyed, this can be used to gather intel or to block off flank routes that hosts might use!
+  Уничтоженная яма подаёт сигнал. По нему можно следить за врагом или перекрыть обходные пути!
 
-  ##Variants
-  - [bold]Weak acid trap[/bold]: Filled by lesser drones, drones, and sentinels. This trap will do minimal damage and will NOT stun.
-  - [bold]Normal acid trap[/bold]: Filled by base praetorian, spitter, queen, and hivelord. Does a decent amount of damage with a short stun.
-  - [bold]Strong acid traps[/bold]: Filled by burrowers, has a long stun and high damage.
-  - [bold]Neurotoxin gas trap[/bold]: Filled by a boiler with the neurotoxin gas type selected, sprays out neurotoxin gas which gives them debuffs that disorient, stun and damage
-  - [bold]Acid gas trap[/bold]: Filled by boilers with acid gas selected, sprays out acid gas which does high damage to hosts.
-  - [bold]Parasite trap[/bold]: Stuns a host when they step on it. The parasite will then jump out and infect the host. Filled by any caste that can pick up a parasite, however most commonly made by carriers.
+  ##Виды
+  - [bold]Ловушка со слабой кислотой[/bold]: наполняют малые дроны, дроны и стражи. Наносит минимальный урон и НЕ оглушает.
+  - [bold]Ловушка с обычной кислотой[/bold]: наполняют базовый преторианец, плеватель, королева и лорд улья. Наносит приличный урон и ненадолго оглушает.
+  - [bold]Ловушка с сильной кислотой[/bold]: наполняют бурильщики. Надолго оглушает и наносит большой урон.
+  - [bold]Ловушка с нейротоксином[/bold]: наполняет бойлер с выбранным нейротоксичным газом. Распыляет газ, который дезориентирует, оглушает и ранит.
+  - [bold]Ловушка с кислотным газом[/bold]: наполняет бойлер с выбранным кислотным газом. Распыляет газ, который наносит жертвам большой урон.
+  - [bold]Ловушка с лицехватом[/bold]: оглушает жертву, которая на неё наступила. Затем лицехват выпрыгивает и заражает её. Наполнить может любая каста, способная подобрать лицехвата, но чаще всего это делают носители.
 </Document>

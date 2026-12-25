@@ -1,0 +1,78 @@
+# ---- Wildlife ----
+# Reskins of the space animals; their sprites are made by Tools/_WF/Caverns/gen_life_karst_cinder_sandstone.py.
+
+- type: entity
+  parent: MobSpiderSpace
+  id: WFMobCinderSpider
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: Temperature
+    heatDamageThreshold: 800
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+  - type: Sprite
+    sprite: _WF/Caverns/Life/fervidus/cinder_spider.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: spacespider
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: glow
+      shader: unshaded
+- type: entity
+  parent: MobCobraSpace
+  id: WFMobEmberViper
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: Temperature
+    heatDamageThreshold: 800
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+  - type: Sprite
+    sprite: _WF/Caverns/Life/fervidus/ember_viper.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: spacecobra
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: glow
+      shader: unshaded
+- type: entity
+  parent: MobTick
+  id: WFMobSlagTick
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: Temperature
+    heatDamageThreshold: 800
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+      sprite: _WF/Caverns/Life/fervidus/slag_tick.rsi
+      scale: 0.8, 0.8
+# A carp that swims the hot air over the vents.
+- type: entity
+  parent: BaseMobCarp
+  id: WFMobSulphurCarp
+  components:
+  - type: NpcFactionMember
+    factions:
+    - Xeno
+  - type: Temperature
+    heatDamageThreshold: 800
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+  - type: Sprite
+    sprite: _WF/Caverns/Life/fervidus/sulphur_carp.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: mouth
+      shader: unshaded

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 
@@ -38,7 +39,7 @@ public sealed class WFCockpitSpeechClip : Control
     protected override Vector2 ArrangeOverride(Vector2 finalSize)
     {
         foreach (var child in Children)
-            child.Arrange(UIBox2.FromDimensions(-_origin, _screen));
+            child.Arrange(ForgeBox.FromDimensions(-_origin, _screen));
         return finalSize;
     }
 }

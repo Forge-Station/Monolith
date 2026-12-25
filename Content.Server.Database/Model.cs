@@ -630,6 +630,10 @@ namespace Content.Server.Database
         // WOLFGATE(Voice): the voice settings as JSON, null in rows saved before voices existed.
         [Column("speech_voice")] public string? SpeechVoice { get; set; }
 
+        // Forge-Change-Start: the TTS voice prototype id, empty for the default
+        [Column("voice")] public string Voice { get; set; } = "";
+        // Forge-Change-End
+
         // WOLFGATE(TypingBubble): the typingIndicator prototype id, null for the species' own.
         [Column("typing_indicator")] public string? TypingIndicator { get; set; }
 

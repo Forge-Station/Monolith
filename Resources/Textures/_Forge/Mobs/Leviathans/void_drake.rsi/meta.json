@@ -1,83 +1,23 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Pixel art for Corvax Forge leviathans.",
+  "copyright": "Made by ifi07 (Discord) for Corvax Forge.",
   "size": {
-    "x": 1024,
-    "y": 1024
+    "x": 304,
+    "y": 304
   },
   "states": [
     {
       "name": "alive",
-      "directions": 4,
       "delays": [
         [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
+          0.36,
+          0.36
         ]
       ]
     },
     {
-      "name": "alive-unshaded",
-      "directions": 4,
-      "delays": [
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ],
-        [
-          0.18,
-          0.18,
-          0.18,
-          0.18
-        ]
-      ]
-    },
-    {
-      "name": "crit",
-      "directions": 4
-    },
-    {
-      "name": "dead",
-      "directions": 4
-    },
-    {
-      "name": "dead-unshaded",
-      "directions": 4
+      "name": "dead"
     }
   ]
 }

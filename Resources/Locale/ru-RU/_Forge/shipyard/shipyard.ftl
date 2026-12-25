@@ -1,4 +1,6 @@
 shipyard-console-appraisal-voucher-label = Доп. стоимость (сверх базовой):{ " " }
+shipyard-console-price-raised = {$price} (+{$percent}%)
+shipyard-console-price-lowered = {$price} (-{$percent}%)
 
 shipyard-voucher-examine-recyclable = Можно переработать в переработчике материалов.
 shipyard-voucher-examine-reclaimable = Пока не использован — возвращает [color=green]100%[/color] материалов крафта.

@@ -9,7 +9,6 @@
     whitelist:
       components:
       - SlimeExtract
-
 - type: xenobiologyBounty
   id: BountyExtractAnyThreeTier1
   pointsAwarded: 10000
@@ -22,7 +21,6 @@
       - XenobiologyPurpleExtract
       - XenobiologyBlueExtract
       - XenobiologyMetalExtract
-
 - type: xenobiologyBounty
   id: BountyExtractAnyThreeTier2
   pointsAwarded: 22500
@@ -38,7 +36,6 @@
       - XenobiologyBluespaceExtract
       - XenobiologySepiaExtract
       - XenobiologyCeruleanExtract
-
 - type: xenobiologyBounty
   id: BountyExtractAnyThreeTier3
   pointsAwarded: 47500
@@ -51,7 +48,6 @@
       - XenobiologyGreenExtract
       - XenobiologyPinkExtract
       - XenobiologyGoldExtract
-
 - type: xenobiologyBounty
   id: BountyExtractAnyThreeTier4
   pointsAwarded: 65000
@@ -64,7 +60,6 @@
       - XenobiologyLightPinkExtract
       - XenobiologyBlackExtract
       - XenobiologyAdamantineExtract
-
 - type: xenobiologyBounty
   id: BountyGreyExtract
   pointsAwarded: 1250
@@ -74,7 +69,6 @@
     whitelist:
       tags:
       - XenobiologyGreyExtract
-
 - type: xenobiologyBounty
   id: BountyGreyExtractBulk
   pointsAwarded: 7000
@@ -84,7 +78,6 @@
     whitelist:
       tags:
       - XenobiologyGreyExtract
-
 - type: xenobiologyBounty
   id: BountyOrangeExtract
   pointsAwarded: 2500
@@ -94,7 +87,6 @@
     whitelist:
       tags:
       - XenobiologyOrangeExtract
-
 - type: xenobiologyBounty
   id: BountyPurpleExtract
   pointsAwarded: 2500
@@ -104,7 +96,6 @@
     whitelist:
       tags:
       - XenobiologyPurpleExtract
-
 - type: xenobiologyBounty
   id: BountyBlueExtract
   pointsAwarded: 2500
@@ -114,7 +105,6 @@
     whitelist:
       tags:
       - XenobiologyBlueExtract
-
 - type: xenobiologyBounty
   id: BountyMetalExtract
   pointsAwarded: 2500
@@ -124,7 +114,6 @@
     whitelist:
       tags:
       - XenobiologyMetalExtract
-
 - type: xenobiologyBounty
   id: BountyYellowExtract
   pointsAwarded: 5000
@@ -134,7 +123,6 @@
     whitelist:
       tags:
       - XenobiologyYellowExtract
-
 - type: xenobiologyBounty
   id: BountyDarkPurpleExtract
   pointsAwarded: 5000
@@ -144,7 +132,6 @@
     whitelist:
       tags:
       - XenobiologyDarkPurpleExtract
-
 - type: xenobiologyBounty
   id: BountyDarkBlueExtract
   pointsAwarded: 5000
@@ -154,7 +141,6 @@
     whitelist:
       tags:
       - XenobiologyDarkBlueExtract
-
 - type: xenobiologyBounty
   id: BountySilverExtract
   pointsAwarded: 5000
@@ -164,7 +150,6 @@
     whitelist:
       tags:
       - XenobiologySilverExtract
-
 - type: xenobiologyBounty
   id: BountyBluespaceExtract
   pointsAwarded: 10000
@@ -174,7 +159,6 @@
     whitelist:
       tags:
       - XenobiologyBluespaceExtract
-
 - type: xenobiologyBounty
   id: BountySepiaExtract
   pointsAwarded: 10000
@@ -184,7 +168,6 @@
     whitelist:
       tags:
       - XenobiologySepiaExtract
-
 - type: xenobiologyBounty
   id: BountyCeruleanExtract
   pointsAwarded: 10000
@@ -194,7 +177,6 @@
     whitelist:
       tags:
       - XenobiologyCeruleanExtract
-
 - type: xenobiologyBounty
   id: BountyPyriteExtract
   pointsAwarded: 10000
@@ -204,7 +186,6 @@
     whitelist:
       tags:
       - XenobiologyPyriteExtract
-
 - type: xenobiologyBounty
   id: BountyRedExtract
   pointsAwarded: 15000
@@ -214,7 +195,6 @@
     whitelist:
       tags:
       - XenobiologyRedExtract
-
 - type: xenobiologyBounty
   id: BountyGreenExtract
   pointsAwarded: 15000
@@ -224,7 +204,6 @@
     whitelist:
       tags:
       - XenobiologyGreenExtract
-
 - type: xenobiologyBounty
   id: BountyPinkExtract
   pointsAwarded: 15000
@@ -234,7 +213,6 @@
     whitelist:
       tags:
       - XenobiologyPinkExtract
-
 - type: xenobiologyBounty
   id: BountyGoldExtract
   pointsAwarded: 15000
@@ -244,7 +222,6 @@
     whitelist:
       tags:
       - XenobiologyGoldExtract
-
 - type: xenobiologyBounty
   id: BountyOilExtract
   pointsAwarded: 20000
@@ -254,7 +231,6 @@
     whitelist:
       tags:
       - XenobiologyOilExtract
-
 - type: xenobiologyBounty
   id: BountyLightPinkExtract
   pointsAwarded: 20000
@@ -264,7 +240,6 @@
     whitelist:
       tags:
       - XenobiologyLightPinkExtract
-
 - type: xenobiologyBounty
   id: BountyBlackExtract
   pointsAwarded: 20000
@@ -274,7 +249,6 @@
     whitelist:
       tags:
       - XenobiologyBlackExtract
-
 - type: xenobiologyBounty
   id: BountyAdamantineExtract
   pointsAwarded: 20000

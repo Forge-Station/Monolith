@@ -73,6 +73,20 @@ wf-custom-marking-placement-hair = Over the hair
 wf-custom-marking-placement-hair-hint = Drawn over the hair, under hats and masks.
 wf-custom-marking-placement-front = Over clothing
 wf-custom-marking-placement-front-hint = Drawn over everything the character wears.
+wf-custom-marking-placement-facehappy = Face: happy
+wf-custom-marking-placement-facehappy-hint = Shown on a Protogen's visor in place of the normal face while it is happy. Doesn't count against the limit.
+wf-custom-marking-placement-facesad = Face: sad
+wf-custom-marking-placement-facesad-hint = Shown on a Protogen's visor in place of the normal face while it is sad. Doesn't count against the limit.
+wf-custom-marking-placement-faceangry = Face: angry
+wf-custom-marking-placement-faceangry-hint = Shown on a Protogen's visor in place of the normal face while it is angry. Doesn't count against the limit.
+wf-custom-marking-placement-facealert = Face: alert
+wf-custom-marking-placement-facealert-hint = Shown on a Protogen's visor in place of the normal face while it is alert. Doesn't count against the limit.
+wf-custom-marking-placement-facelove = Face: in love
+wf-custom-marking-placement-facelove-hint = Shown on a Protogen's visor in place of the normal face while it is in love. Doesn't count against the limit.
+wf-custom-marking-placement-faceglitch = Face: glitch
+wf-custom-marking-placement-faceglitch-hint = Shown on a Protogen's visor in place of the normal face while it is glitching or overheated. Doesn't count against the limit.
+wf-custom-marking-placement-facetalk = Face: speaking
+wf-custom-marking-placement-facetalk-hint = An open mouth, shown by turns with the normal face while the Protogen speaks. Doesn't count against the limit.
 
 ## Animation
 wf-custom-marking-editor-frames = Frames

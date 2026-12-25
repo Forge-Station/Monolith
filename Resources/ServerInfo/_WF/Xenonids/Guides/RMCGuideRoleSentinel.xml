@@ -1,16 +1,16 @@
 <Document>
-  #Sentinel, Tier 1
+  #Страж, 1 уровень
   <GuideEntityEmbed Entity="CMXenoSentinel"/>
-  ##Playing as a Sentinel
-  You are relatively fragile and ranged. Use your spits to disrupt hosts on the frontline and transport hosts.
+  ##Как играть за стража
+  Вы довольно хрупкий стрелок. Плевками мешайте жертвам на фронте и помогайте уносить их.
 
-  Peek around corners and stack scattered spit and slowing spit in the same volley, this lets you spit while minimizing risk to yourself, if any host gets too close then you can paralyzing slash them.
+  Выглядывайте из-за угла и выпускайте рассеянный и замедляющий плевки одним залпом: так вы меньше рискуете. Если жертва подошла слишком близко, примените парализующий удар.
 
-  You can also capture hosts that are alone by scatter spitting them and slashing them with paralyzing slash, wait for them to drop and then tackle them.
+  Одиночек можно захватывать и так: рассеянный плевок, парализующий удар, дождитесь, пока жертва упадёт, и прижмите её к земле.
 
-  ##Abilities:
-  - [bold]Slowing Spit[/bold]: Glob a spit that slows hosts and drains their chemicals, if they have no armor it will stun them down.
-  - [bold]Scattered Spit[/bold]: Glob spits in a shotgun like fashion that briefly knocks down hosts, very useful for any hosts that are pushing.
-  - [bold]Paralyzing Slash[/bold]: Empowers your next attack or tailstab to inject neurotoxin which will make them fall over after a brief period of time.
+  ##Способности:
+  - [bold]Замедляющий плевок[/bold]: замедляет жертв и выводит из них химикаты. Жертву без брони сбивает с ног.
+  - [bold]Рассеянный плевок[/bold]: залп плевков, как из дробовика, который ненадолго сбивает жертв с ног. Очень полезен против наступающих.
+  - [bold]Парализующий удар[/bold]: следующий удар когтями или хвостом впрыснет нейротоксин, от которого цель вскоре упадёт.
   <GuideEntityEmbed Entity="RMCGuidebookActionXenoCripplingStrike"/>
 </Document>

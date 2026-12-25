@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Threading.Tasks;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
@@ -7,6 +8,8 @@ using Content.Shared._EinsteinEngines.Language.Components;
 using Content.Shared._EinsteinEngines.Language.Systems;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.TTS;
+using Content.Server._Forge.Voice;
+using Content.Shared._Forge.Voice;
 using Content.Shared.Chat;
 using Content.Shared.Silicons.StationAi;
 using Content.Shared.GameTicking;
@@ -31,6 +34,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private readonly SharedTransformSystem _xforms = default!;
     [Dependency] private readonly IRobustRandom _rng = default!;
     [Dependency] private readonly ISharedPlayerManager _player = default!;
+    [Dependency] private readonly SpeechOutputSystem _output = default!;
 
     private readonly List<string> _sampleText =
         new()
@@ -49,7 +53,7 @@ public sealed partial class TTSSystem : EntitySystem
             "Бармен, налей мне самого крепкого вина, которое есть в твоих запасах!"
         };
 
-    private const int MaxMessageChars = 100 * 2; // same as SingleBubbleCharLimit * 2
+    private const int MaxMessageChars = SpeechOutputSystem.MaxTtsMessageChars;
     private bool _isEnabled = false;
 
     public override void Initialize()
@@ -94,20 +98,17 @@ public sealed partial class TTSSystem : EntitySystem
         if (!_isEnabled || args.Message.Length > MaxMessageChars)
             return;
 
-        if (TryComp<MindContainerComponent>(uid, out var mindCon)
-            && mindCon.Mind is { } mindUid
-            && TryComp<MindComponent>(mindUid, out var mind)
-            && mind.UserId is { } userId
-            && _player.TryGetSessionById(userId, out var session))
-        {
-            if (!_netCfg.GetClientCVar(session.Channel, ForgeCCVars.LocalTTSEnabled))
-                return;
-        }
-
         // snapshot the listener set on the speaking tick, before any await below.
         // Audio must reach exactly who received the text; recomputing it after the TTS API
         // round-trip would use world state up to several seconds newer than the chat message.
         var recipients = CaptureRecipients(args.Source, args.IsWhisper, args.Recipients, out var inPvs);
+        // Listeners who hear this speaker as barks or the message sound get no TTS.
+        foreach (var listener in recipients.Keys.ToArray())
+        {
+            if (_output.Resolve(listener, uid, args.Message) != SpeechOutput.Tts)
+                recipients.Remove(listener);
+        }
+
         if (recipients.Count == 0)
             return;
 
@@ -276,8 +277,11 @@ public sealed partial class TTSSystem : EntitySystem
         return await _ttsManager.ConvertTextToSpeech(speaker, textSanitized);
     }
 
-    public void OnlyPlayerTTS(EntityUid source, string message, string? voiceId, ICommonSession session, bool ifWhisper, LanguagePrototype language, bool isRadio = false)
+    public void OnlyPlayerTTS(EntityUid source, string message, string? voiceId, ICommonSession session, bool ifWhisper, LanguagePrototype language, bool isRadio = false, EntityUid? speaker = null)
     {
+        if (_output.Resolve(session, speaker ?? source, message) != SpeechOutput.Tts)
+            return;
+
         _ = OnlyPlayerTTSAsync(source, message, voiceId, session, ifWhisper, language, isRadio);
     }
 

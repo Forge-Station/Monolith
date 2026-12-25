@@ -15,7 +15,8 @@ public sealed class WFArmorDeflectTest
     private const string Suit = "ClothingOuterHardsuitJuggernaut";
 
     private static readonly string[] Bounces = ["Bullet9x19mmFMJ", "Bullet9x19mmHP", "Bullet9x19mmRIP", "Bullet45_ACPFMJ"];
-    private static readonly string[] Penetrates = ["Bullet9x19mmPlasteelAP", "Bullet762x39mmFMJ", "Bullet762x51mmFMJ", "Bullet127x99mm"];
+    // Forge-Change: steel-core pistol rounds get through too.
+    private static readonly string[] Penetrates = ["Bullet9x19mmAP", "Bullet45_ACPAP", "Bullet57x28mmAP", "Bullet9x19mmPlasteelAP", "Bullet762x39mmFMJ", "Bullet762x51mmFMJ", "Bullet127x99mm"];
 
     [Test]
     public async Task LightRoundsBounceAndHeavyOnesDoNot()
@@ -70,6 +71,14 @@ public sealed class WFArmorDeflectTest
             var heavyEv = new ProjectileReflectAttemptEvent(heavy, entities.GetComponent<ProjectileComponent>(heavy), false);
             entities.EventBus.RaiseLocalEvent(human, ref heavyEv);
             Assert.That(heavyEv.Cancelled, Is.False, "A full-power rifle round gets through.");
+
+            // Forge-Change-Start: the ricochet stays live, so it can still damage whoever it hits next
+            var live = entities.SpawnEntity("Bullet9x19mmFMJ", new MapCoordinates(2, 0, mapId));
+            var liveComp = entities.GetComponent<ProjectileComponent>(live);
+            entities.System<Content.Server.Projectiles.ProjectileSystem>().ProjectileCollide(
+                (live, liveComp, entities.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(live)), human);
+            Assert.That(liveComp.ProjectileSpent, Is.False, "A ricochet must not be spent.");
+            // Forge-Change-End
 
             Assert.That(entities.GetComponent<DamageableComponent>(human).TotalDamage.Float(), Is.Zero);
 

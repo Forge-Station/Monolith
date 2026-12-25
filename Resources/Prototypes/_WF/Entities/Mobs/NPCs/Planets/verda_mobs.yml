@@ -1,0 +1,183 @@
+# ---- Deer ----
+
+# The herd's buck and does: reindeer given a sickly glow, quick to run.
+- type: entity
+  parent: MobReindeerBuck
+  id: WFMobVerdaDeer
+  components:
+  - type: Sprite
+    color: "#d6f0b0"
+  - type: PointLight
+    radius: 1.6
+    energy: 0.5
+    color: "#a6d65a"
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5.5
+  - type: HTN
+    rootTask:
+      task: WFVerdaSkittishCompound
+    blackboard:
+      WFVerdaStartleRange: !type:Single
+        8
+      WFVerdaFleeRange: !type:Single
+        14
+      WFVerdaMinFleeRange: !type:Single
+        2.5
+- type: entity
+  parent: MobReindeerDoe
+  id: WFMobVerdaDoe
+  components:
+  - type: Sprite
+    color: "#d6f0b0"
+  - type: PointLight
+    radius: 1.6
+    energy: 0.5
+    color: "#a6d65a"
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5.5
+  - type: HTN
+    rootTask:
+      task: WFVerdaSkittishCompound
+    blackboard:
+      WFVerdaStartleRange: !type:Single
+        8
+      WFVerdaFleeRange: !type:Single
+        14
+      WFVerdaMinFleeRange: !type:Single
+        2.5
+# One deer in ten charges: it goes for anyone it sees, with a short gore.
+- type: entity
+  parent: MobReindeerBuck
+  id: WFMobVerdaDeerCharger
+  components:
+  - type: Sprite
+    color: "#e8c78a"
+  - type: PointLight
+    radius: 1.6
+    energy: 0.6
+    color: "#d6c24a"
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 6
+  - type: MeleeWeapon
+    attackRate: 1.5
+    animation: WeaponArcThrust
+    soundHit:
+      collection: WFFloraGore
+    damage:
+      types:
+        Piercing: 14
+        Blunt: 6
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+# The scars' own: a second head, a bigger frame and a hunting temper.
+- type: entity
+  parent: MobReindeerBuck
+  id: WFMobVerdaDeerTwoHeaded
+  components:
+  - type: Sprite
+    scale: 1.15, 1.15
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: reindeer_buck
+      sprite: _WF/Planets/Life/verda/mutant_deer_buck.rsi
+  - type: PointLight
+    radius: 2
+    energy: 0.8
+    color: "#7fd65a"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead
+  - type: Stamina
+    critThreshold: 180
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.5
+    baseSprintSpeed: 6
+  - type: MeleeWeapon
+    attackRate: 1.5
+    animation: WeaponArcThrust
+    soundHit:
+      collection: WFFloraGore
+    damage:
+      types:
+        Piercing: 22
+        Blunt: 10
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 6
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+# ---- Scar vermin ----
+
+- type: entity
+  parent: MobMouse
+  id: WFMobVerdaScarRat
+  components:
+  - type: Sprite
+    color: "#b4d8a0"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      20: Critical
+      35: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Piercing: 3
+        Slash: 3
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: HTN
+    constantlyReplan: true
+    rootTask:
+      task: SimpleHostileCompound
+- type: entity
+  parent: MobRatKing
+  id: WFMobVerdaRatKing
+  components:
+  - type: Sprite
+    color: "#b4d8a0"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      250: Dead
+# ---- Highlands ----
+
+- type: entity
+  parent: MobBearSpace
+  id: WFMobVerdaFrostBear
+  components:
+  - type: Sprite
+    sprite: _WF/Planets/Life/verda/frost_bear.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: bear
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: glow
+      shader: unshaded
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      130: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 6
+        Slash: 12

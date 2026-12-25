@@ -1,0 +1,82 @@
+# Drone ships. A drone's tier sets how good the loot of the vault it guards is. All get the same kind of name, so a
+# scanner doesn't tell what is attacking.
+
+#region T1
+- type: forgeDrone
+  id: ForgeDroneAttackT1A
+  path: /Maps/_Forge/DroneVaults/Guards/attack_dryn_1.yml
+  tier: T1
+
+- type: forgeDrone
+  id: ForgeDroneAttackT1B
+  path: /Maps/_Forge/DroneVaults/Guards/attack_dryn_2.yml
+  tier: T1
+
+- type: forgeDrone
+  id: ForgeDroneDefenseT1A
+  path: /Maps/_Forge/DroneVaults/Guards/defens_dryn_1.yml
+  tier: T1
+
+- type: forgeDrone
+  id: ForgeDroneDefenseT1B
+  path: /Maps/_Forge/DroneVaults/Guards/defens_dryn_2.yml
+  tier: T1
+
+- type: forgeDrone
+  id: ForgeDroneRamT1A
+  path: /Maps/_Forge/DroneVaults/Guards/taran_dryn_1.yml
+  tier: T1
+
+- type: forgeDrone
+  id: ForgeDroneRamT1B
+  path: /Maps/_Forge/DroneVaults/Guards/taran_dryn_2.yml
+  tier: T1
+
+#region T1-T2
+- type: forgeDrone
+  id: ForgeDroneAttackT12
+  path: /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
+  tier: T12
+
+- type: forgeDrone
+  id: ForgeDroneDefenseT12
+  path: /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
+  tier: T12
+
+- type: forgeDrone
+  id: ForgeDroneRamT12
+  path: /Maps/_Forge/DroneVaults/Guards/DrynT1-2/TarandrynT-1-2.yml
+  tier: T12
+
+#region T2
+- type: forgeDrone
+  id: ForgeDroneAttackT2
+  path: /Maps/_Forge/DroneVaults/Guards/drynyT2/AttakaT2.yml
+  tier: T2
+
+- type: forgeDrone
+  id: ForgeDroneDefenseT2
+  path: /Maps/_Forge/DroneVaults/Guards/drynyT2/deffensdrynT2.yml
+  tier: T2
+
+- type: forgeDrone
+  id: ForgeDroneRamT2
+  path: /Maps/_Forge/DroneVaults/Guards/drynyT2/tarandrynT2.yml
+  tier: T2
+
+#region EMP
+- type: forgeDrone
+  id: ForgeDroneEmpT1
+  path: /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT1_1.yml
+  tier: T1
+
+# The same ship as T1, among T1-T2 guards.
+- type: forgeDrone
+  id: ForgeDroneEmpT12
+  path: /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT1_1.yml
+  tier: T12
+
+- type: forgeDrone
+  id: ForgeDroneEmpT2
+  path: /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT2_1.yml
+  tier: T2

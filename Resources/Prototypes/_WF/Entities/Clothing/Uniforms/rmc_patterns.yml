@@ -1,0 +1,467 @@
+- type: entity
+  parent: WFRMCUniformMarine
+  id: WFRMCLookUniformMarineJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMarine
+  id: WFRMCLookUniformMarineDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMarine
+  id: WFRMCLookUniformMarineSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMarine
+  id: WFRMCLookUniformMarineUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMarine
+  id: WFRMCLookUniformMarineClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine/classic.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineEngineer
+  id: WFRMCLookUniformMarineEngineerJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineEngineer
+  id: WFRMCLookUniformMarineEngineerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineEngineer
+  id: WFRMCLookUniformMarineEngineerSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineEngineer
+  id: WFRMCLookUniformMarineEngineerUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineEngineer
+  id: WFRMCLookUniformMarineEngineerClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_engineer/classic.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineMedic
+  id: WFRMCLookUniformMarineMedicJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineMedic
+  id: WFRMCLookUniformMarineMedicDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineMedic
+  id: WFRMCLookUniformMarineMedicSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineMedic
+  id: WFRMCLookUniformMarineMedicUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineMedic
+  id: WFRMCLookUniformMarineMedicClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_medic/classic.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineRTO
+  id: WFRMCLookUniformMarineRTOJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineRTO
+  id: WFRMCLookUniformMarineRTODesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineRTO
+  id: WFRMCLookUniformMarineRTOSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineRTO
+  id: WFRMCLookUniformMarineRTOUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineRTO
+  id: WFRMCLookUniformMarineRTOClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_rto/classic.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineTanker
+  id: WFRMCLookUniformMarineTankerJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineTanker
+  id: WFRMCLookUniformMarineTankerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineTanker
+  id: WFRMCLookUniformMarineTankerSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineTanker
+  id: WFRMCLookUniformMarineTankerUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMarineTanker
+  id: WFRMCLookUniformMarineTankerClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_marine_tanker/classic.rsi
+
+- type: entity
+  parent: WFRMCUniformIntel
+  id: WFRMCLookUniformIntelJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformIntel
+  id: WFRMCLookUniformIntelSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformIntel
+  id: WFRMCLookUniformIntelUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_intel/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformBoiler
+  id: WFRMCLookUniformBoilerJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformBoiler
+  id: WFRMCLookUniformBoilerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformBoiler
+  id: WFRMCLookUniformBoilerSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_boiler/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMP
+  id: WFRMCLookUniformMPJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/jungle.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/jungle.rsi
+
+- type: entity
+  parent: WFRMCUniformMP
+  id: WFRMCLookUniformMPDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/desert.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/desert.rsi
+
+- type: entity
+  parent: WFRMCUniformMP
+  id: WFRMCLookUniformMPSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/snow.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/snow.rsi
+
+- type: entity
+  parent: WFRMCUniformMP
+  id: WFRMCLookUniformMPUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/urban.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/urban.rsi
+
+- type: entity
+  parent: WFRMCUniformMP
+  id: WFRMCLookUniformMPClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/classic.rsi
+  - type: Item
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_mp/classic.rsi

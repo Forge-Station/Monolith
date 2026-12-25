@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.Wolfmed.Examine;
 using Robust.Client.Graphics;
@@ -168,7 +169,7 @@ public sealed class WolfmedLookFlow : Container
             if (x > 0f)
                 x += Separation;
 
-            child.Arrange(UIBox2.FromDimensions(new Vector2(x, y), size));
+            child.Arrange(ForgeBox.FromDimensions(new Vector2(x, y), size));
             x += size.X;
             lineHeight = MathF.Max(lineHeight, size.Y);
         }

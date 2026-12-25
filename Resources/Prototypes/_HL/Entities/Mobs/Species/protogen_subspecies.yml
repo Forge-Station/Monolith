@@ -8,6 +8,8 @@
   name: Urist McVulpster
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/vulp/faces.rsi
   - type: Wagging
   - type: Satiation
     satiations:
@@ -109,6 +111,8 @@
   name: Urist McVoxster
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/vox/faces.rsi
   - type: ActionGrant # Forge: frame ability, a short leap
     actions:
     - ActionGravityJump
@@ -344,6 +348,8 @@
   name: Urist McEarster
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/thaven/faces.rsi
   - type: Icon
     sprite: _FarHorizons/Mobs/Species/Proto-Thaven/parts.rsi
     state: full
@@ -469,6 +475,8 @@
   name: Urist McSlimester
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/slime/faces.rsi
   - type: HumanoidAppearance
     species: ProtoSlimePerson
     hideLayersOnEquip:
@@ -611,6 +619,7 @@
   abstract: true
   components:
     - type: ProtogenFace # Forge: LED face mood, glow, overheat
+      faces: /Textures/_Forge/Mobs/Customization/Protogen/kin/faces.rsi
     # WOLFGATE(Wolfmed): M4, OD16: a wound host, so Wolfmed decides its state (plan 9.2 group D). Not reparented to
     # BaseMobSpeciesOrganic: that would add a respirator to a species with no lungs. LayingDown for the crawl.
     - type: WoundHost
@@ -824,6 +833,8 @@
   id: BaseMobProtoResomi
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/resomi/faces.rsi
   - type: ActionGrant # Wolfgate: JumpAbility here does not grant its own action
     actions:
     - ActionGravityJump
@@ -1238,6 +1249,8 @@
   id: BaseMobProtoReptile
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/vulp/faces.rsi
   - type: ActionGrant # Forge: frame ability, a short leap
     actions:
     - ActionGravityJump
@@ -1380,6 +1393,8 @@
   id: BaseMobProtoMoth
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/moth/faces.rsi
   - type: HumanoidAppearance
     species: ProtoMoth
     hideLayersOnEquip:
@@ -1699,6 +1714,8 @@
   name: Urist McFelinster
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/feline/faces.rsi
   - type: ActionGrant # Forge: frame ability, a short leap
     actions:
     - ActionGravityJump
@@ -1956,6 +1973,8 @@
   id: BaseMobProtoDionae
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/dionae/faces.rsi
   - type: Tag
     tags:
     - CanPilot
@@ -2093,6 +2112,8 @@
   id: BaseMobProtoAvali
   abstract: true
   components:
+    - type: ProtogenFace # Forge: mood faces fitted to this visor
+      faces: /Textures/_Forge/Mobs/Customization/Protogen/avali/faces.rsi
     - type: ActionGrant # Forge: frame ability, a short leap
       actions:
       - ActionGravityJump
@@ -2315,6 +2336,8 @@
   id: BaseMobProtoArachnid
   abstract: true
   components:
+  - type: ProtogenFace # Forge: mood faces fitted to this visor
+    faces: /Textures/_Forge/Mobs/Customization/Protogen/arachnid/faces.rsi
   - type: Sericulture
     action: ActionSericulture
     productionLength: 2

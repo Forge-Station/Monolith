@@ -1,0 +1,48 @@
+- type: entity
+  id: WFCavernFaunaThrasciasHollows
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaThrasciasHollows
+- type: entity
+  id: WFCavernFaunaThrasciasFalls
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaThrasciasFalls
+- type: entity
+  id: WFCavernFaunaThrasciasLake
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaThrasciasLake
+# ---- Plants -----------------------------------------------------------------------------------------------------
+
+# A cave mushroom in the drift hollows; pick it and cook it.
+- type: entity
+  parent: NebulaFloraPlantMushroom
+  id: WFCavernRimeCapPlant
+  components:
+  - type: Sprite
+    layers:
+    - state: blue_mushroom1
+      color: "#c4dcff"
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6" }
+          False: { scale: "1,1" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1.5
+    regrowTime: 600
+    table: !type:AllSelector
+      children:
+      - id: WFRimeCap
+        amount: !type:RangeNumberSelector
+          range: 1, 2

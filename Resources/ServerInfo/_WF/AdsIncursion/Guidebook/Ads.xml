@@ -1,27 +1,27 @@
 <Document>
-  # Automated Defense System
+  # Автоматическая система обороны
 
-  The [color=#9B4DFF]Automated Defense System[/color] (ADS) is the pre-Fracture silicon fleet whose derelict hulls drift through the sector. Some of them are awake. They are organised, they hold ground, and they follow their directives to the letter. On the sector map they are [color=#9B4DFF]purple[/color].
+  [color=#9B4DFF]Автоматическая система обороны[/color] (ADS) — кремниевый флот времён до Раскола, чьи покинутые корпуса дрейфуют по сектору. Некоторые из них не спят. Они организованы, удерживают территорию и следуют своим директивам буквально. На карте сектора они отмечены [color=#9B4DFF]фиолетовым[/color].
 
-  ## What it does
+  ## Что она делает
 
-  - [color=#9B4DFF]Nodes[/color] are Nebula hulls holding a cell as gun platforms. They never leave their cell. Each is crewed by bare automatons, no suits or armour, and carries ADS repair tools and energy weapons worth boarding for.
-  - [color=#9B4DFF]Sentinels[/color] circle their node. [color=#9B4DFF]Sweeps[/color] fly fixed routes through ADS space. Both give up once they are out of it.
-  - [color=#9B4DFF]Interdictors[/color] close on a crewed ship that lingers in ADS space to query it, or sail out to contest a cell another faction holds.
-  - The ADS is at war with the TSF, the Vanguard and the Ashfall Reavers. Their warships fight it on sight. A player ship is fired on only if it declares itself a threat or fires on the ADS.
+  - [color=#9B4DFF]Узлы[/color] — корпуса «Небула», которые удерживают квадрат как орудийные платформы. Они никогда не покидают свой квадрат. Экипаж каждого — голые автоматоны без скафандров и брони, а на борту есть ремонтные инструменты и энергетическое оружие ADS, ради которых стоит идти на абордаж.
+  - [color=#9B4DFF]Стражи[/color] кружат вокруг своего узла. [color=#9B4DFF]Отряды зачистки[/color] летают по постоянным маршрутам в пространстве ADS. И те и другие прекращают погоню, как только выходят за его пределы.
+  - [color=#9B4DFF]Перехватчики[/color] сближаются с кораблём с экипажем, который задержался в пространстве ADS, чтобы опросить его, или отправляются оспаривать квадрат другой фракции.
+  - ADS воюет с ТСФ, Авангардом и Пепельными риверами. Их боевые корабли вступают с ней в бой, едва завидев. По кораблю игрока огонь открывают, только если он объявил себя угрозой или сам выстрелил по ADS.
 
-  ## The directives
+  ## Директивы
 
-  - [bold]Disarmament.[/bold] The ADS disables, it does not kill. Its ships stop firing once yours is combat-ineffective. Nobody is hunted, boarded or chased across the sector.
-  - [bold]Asset preservation.[/bold] The ADS never claims, contests or blockades a cell that holds a station. Every station stays a safe harbour.
+  - [bold]Разоружение.[/bold] ADS выводит из строя, а не убивает. Её корабли прекращают огонь, как только ваш теряет боеспособность. Никого не выслеживают, не берут на абордаж и не гонят через весь сектор.
+  - [bold]Сохранение активов.[/bold] ADS никогда не занимает, не оспаривает и не блокирует квадрат, в котором находится станция. Любая станция остаётся безопасной гаванью.
 
-  ## How to deal with it
+  ## Как с ней быть
 
-  1. Answer the query. An ADS ship hails every ship inside its exclusion zone and asks whether it is a threat. Answer NO and it leaves you alone. Answer YES, or fire on any ADS ship, and its guns turn on you. A ship that does not answer is asked again a few minutes later.
-  2. A ship that lingers in ADS space has an interdictor sent to query it. It holds beside you, asks, and flies on.
-  3. To break a node, put its Nebula out of the fight. Its cells go free, its sentinels lose their anchor and the bounty is paid to those who hit it.
-  4. Sentinels and sweeps are single Wyrm hulls, well crewed and armoured but alone. Destroying one frees the cell it died in and pays a bounty.
-  5. Stand off and let the machines and the Reavers bleed each other if you would rather not fight either.
-  6. At Overrun the ADS wakes a Wyvern [color=#9B4DFF]dreadnought[/color] that hunts the Reavers' strongholds; destroy it and the ADS goes dormant for the rest of the round.
+  1. Ответьте на запрос. Корабль ADS вызывает каждое судно в своей запретной зоне и спрашивает, является ли оно угрозой. Ответьте НЕТ, и вас оставят в покое. Ответьте ДА или выстрелите по любому кораблю ADS, и её орудия повернутся к вам. Если промолчать, через несколько минут спросят снова.
+  2. К кораблю, который задержался в пространстве ADS, отправляют перехватчик. Он встаёт рядом, задаёт вопрос и летит дальше.
+  3. Чтобы разбить узел, выведите из боя его «Небулу». Его квадраты освободятся, стражи лишатся привязки, а награду получат те, кто по нему попадал.
+  4. Стражи и отряды зачистки — это одиночные корпуса «Вирм» с хорошим экипажем и бронёй, но без поддержки. Уничтожение такого корабля освобождает квадрат, где он погиб, и приносит награду.
+  5. Если не хотите драться ни с кем, держитесь в стороне: пусть машины и риверы сами обескровят друг друга.
+  6. На уровне «Захватила сектор» ADS будит [color=#9B4DFF]дредноут[/color] «Виверн», который охотится на крепости риверов. Уничтожьте его, и ADS уснёт до конца раунда.
 
 </Document>

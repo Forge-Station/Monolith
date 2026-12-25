@@ -1,0 +1,60 @@
+- type: entity
+  parent: [ClothingShoesClown, WFBaseWaddleShoes]
+  id: WFClothingShoesCircus
+  components:
+    - type: Sprite
+      sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/circusclownshoes.rsi
+    - type: Clothing
+      sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/circusclownshoes.rsi
+    - type: FootstepModifier
+      footstepSoundCollection:
+        collection: FootstepJester
+        params:
+          variation: 0.07 #copied from the existing jester shoes
+
+- type: entity
+  parent: [ClothingShoesClown, WFBaseWaddleShoes]
+  id: WFClothingShoesJokester
+  components:
+    - type: Sprite
+      sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/clown_jokestershoes.rsi
+    - type: Clothing
+      sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/clown_jokestershoes.rsi
+
+- type: entity
+  parent: [ClothingShoesBaseButcherable, WFBaseWaddleShoes]
+  id: WFClothingShoesJesterEvilJanglers
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/jestereviljanglers.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Shoes/Specific/jestereviljanglers.rsi
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepJester
+      params:
+        variation: 0.07 #copied from the existing jester shoes
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+
+- type: entity
+  parent: ClothingShoesBase
+  id: WFClothingShoesMimeBoots
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Shoes/Boots/mimeboots.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Shoes/Boots/mimeboots.rsi
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: WFFootstepBoots
+
+- type: entity
+  parent: ClothingShoesBase
+  id: WFClothingUnderSocksMime
+  components:
+  - type: Sprite
+    sprite: _WF/ClownCosmetics/Clothing/Under/mime_socks.rsi
+  - type: Clothing
+    sprite: _WF/ClownCosmetics/Clothing/Under/mime_socks.rsi

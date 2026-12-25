@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._Shitmed.UserInterface.Systems.Targeting.Widgets;
 using Content.Client.UserInterface.Systems.Alerts.Widgets;
@@ -35,8 +36,8 @@ public static class WFHudPlacement
                 if (!child.Visible)
                     continue;
 
-                var box = UIBox2.FromDimensions(child.GlobalPosition - root.GlobalPosition, child.Size);
-                var panel = UIBox2.FromDimensions(left, top, size.X, size.Y);
+                var box = ForgeBox.FromDimensions(child.GlobalPosition - root.GlobalPosition, child.Size);
+                var panel = ForgeBox.FromDimensions(left, top, size.X, size.Y);
                 if (box.Intersects(panel))
                     left = MathF.Max(0, box.Left - Gap - size.X);
             }

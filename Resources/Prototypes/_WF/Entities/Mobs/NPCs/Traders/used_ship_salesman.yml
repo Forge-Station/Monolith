@@ -1,0 +1,18 @@
+- type: entity
+  id: WFTraderUsedShips
+  parent: WFBaseTraderShipyard
+  name: Benny Sokolov
+  description: A used ship salesman in a jacket you can hear from two decks away.
+  suffix: Trader, Used Ships
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFTraderUsedShipsProfile
+  - type: Loadout
+    prototypes: [ WFTraderUsedShipsGear ]
+  - type: Trader
+    dialogue: WFTraderUsedShipsDialogue
+  - type: TraderUsedShips
+    console: ComputerShipyard
+    usedShipMarkup: 0.05
+    relistDelay: 60

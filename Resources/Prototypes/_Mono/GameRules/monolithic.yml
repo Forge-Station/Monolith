@@ -21,8 +21,8 @@
         - mono-monolithic-event-name-MonolithicFragment
         minCount: 1
         maxCount: 1
-        minimumDistance: 2000
-        maximumDistance: 4000
+        minimumDistance: 5000 # Forge-Change: 2000 -> 5000
+        maximumDistance: 10000 # Forge-Change: 4000 -> 10000
         addComponents:
         - type: Gravity
           enabled: true

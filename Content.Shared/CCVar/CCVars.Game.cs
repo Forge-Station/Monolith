@@ -115,7 +115,9 @@ public sealed partial class CCVars
     ///     Controls the game map prototype to load. SS14 stores these prototypes in Prototypes/Maps.
     /// </summary>
     public static readonly CVarDef<string>
-        GameMap = CVarDef.Create("game.map", "Frontier", CVar.SERVERONLY); // Frontier: string.Empty<Frontier
+        /// Forge-Change-Start: start on the Forge central station
+        GameMap = CVarDef.Create("game.map", "Icarus", CVar.SERVERONLY); // Frontier: string.Empty<Frontier
+        /// Forge-Change-End
 
     /// <summary>
     ///     Controls whether to use world persistence or not.

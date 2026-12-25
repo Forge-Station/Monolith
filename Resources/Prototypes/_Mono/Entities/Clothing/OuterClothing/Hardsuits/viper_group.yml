@@ -4,6 +4,9 @@
   name: JACKAL mk.II viper hardsuit
   description: A combat hardsuit adorned with signature markings of the Viper Group. The armor is remarkably flexible for the protection it offers.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFPainDampener
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): trauma gel.
   - type: WFWoundWard
     examine: wf-armor-spec-trauma-gel-examine
@@ -21,13 +24,14 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.67
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.67
-        Radiation: 0.5
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Heat: 0.525
+        Radiation: 0.45
+        Shock: 0.9
         Caustic: 0.5
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
@@ -75,19 +79,19 @@
   - type: ExplosionResistance
     damageCoefficient: 0.75
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.67
-        Slash: 0.34
-        Piercing: 0.67
-        Heat: 0.4
-        Radiation: 0.25
-        Caustic: 0.1
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.525
+        Heat: 0.475
+        Radiation: 0.5
+        Caustic: 0.3
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -110,6 +114,13 @@
   name: IMP mk.IV viper hardsuit
   description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features reinforced plating and padding fitting for close encounters.
   components:
+  - type: ForgeAutoHelmet # Forge-Change
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFWoundWard
+    examine: wf-armor-spec-tendon-ward-examine
+    blocks:
+    - WFWolfmedTendonCutWound
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): limb lock.
   - type: WFLimbLock
   - type: Sprite
@@ -126,19 +137,20 @@
   - type: FireProtection # Mono
     reduction: 0.67
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.6
-        Slash: 0.34
-        Piercing: 0.34
-        Heat: 0.6
-        Radiation: 0.5
-        Caustic: 0.25
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.325
+        Heat: 0.45
+        Radiation: 0.3
+        Caustic: 0.6
+        Shock: 0.6
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.34
   - type: ClothingSpeedModifier
-    walkModifier: 0.75
-    sprintModifier: 0.75
+    walkModifier: 0.675 # Forge-Change: speed of the main branch
+    sprintModifier: 0.675 # Forge-Change: speed of the main branch
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -159,8 +171,14 @@
   parent: [ ClothingOuterHardsuitBase, MonoEnergyShieldClothing ]
   id: ClothingOuterHardsuitViperGroupShield
   name: MEDUSA mk.VI viper hardsuit
-  description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features a soft shield projector integrated into the suit. # WOLFGATE(ArmorBalance): grammar pass.
+  description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features an energy shield projector integrated into the suit. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFWoundWard
+    examine: wf-armor-spec-concussion-ward-examine
+    blocks:
+    - WFWolfmedConcussionWound
+  # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_shield.rsi
   - type: Item
@@ -190,7 +208,7 @@
     sprintModifier: 0.75
   - type: HeldSpeedModifier
   # Mono - Shielding comps
-  - type: WFSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened.
+  # - type: WFSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
   - type: PersonalShield
     visuals:
       fillLevel: 0.2
@@ -228,9 +246,9 @@
     - description: Alt-click or otherwise interact to toggle additional shielding.
       color: "#4f94ad"
       requireDetailRange: true
-    # WOLFGATE(SoftShield) START: the description matches the soft shield it now has.
+    # WOLFGATE(SoftShield) START: the description matches the shield. Forge-Change: a hard shield again
     # - description: The MEDUSA shield projector is designed to inhibit the velocity of incoming conventional firearms. However, it struggles against anything involving high-energy particles and close-range directed force.
-    - description: The MEDUSA soft-shield lets blows and rounds through but bleeds off much of their force, and keeps its wearer from bleeding while it holds. It does nothing against lasers or fire.
+    - description: The MEDUSA shield stops blows, rounds and beams outright until its charge runs out. Anti-materiel rounds pierce it.
     # WOLFGATE END
       color: "#94768c"
       requireDetailRange: true
@@ -267,19 +285,19 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.8
-        Slash: 0.88
-        Piercing: 0.67
-        Heat: 0.84
-        Radiation: 0.5
-        Caustic: 0.5
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.6
+        Heat: 0.65
+        Radiation: 0.55
+        Caustic: 0.75
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

@@ -1,0 +1,271 @@
+# Prototypes/_Mono/Recipes/Categories/categories.yml latheCategory AltRecipes
+- type: latheCategory
+  id: AltRecipes
+  name: lathe-category-altrecipes
+# Prototypes/_Mono/Recipes/Categories/categories.yml latheCategory TradeCrates
+- type: latheCategory
+  id: TradeCrates
+  name: lathe-category-tradecrates
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe AltairVoucherTSF
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: AltairVoucherTSF
+  result: ShipVoucherAltair
+  completetime: 100
+  materials:
+    Steel: 40000
+    Plasteel: 20000
+    Plastic: 30000
+    Glass: 10000
+    Plasma: 5000
+    UraniumFissile: 600
+    UraniumDepleted: 4000
+    Silver: 10000
+    Gold: 5000
+# The Andromeda was a T2 LPC with no recipe; at T3 it costs what the Altair does.
+
+# Prototypes/_Mono/Recipes/Lathes/Ammo/Intermediate_68x52mm.yml latheRecipe AmmoBox68x52mmCaselessPlasma
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox68x52mmCaselessPlasma
+  categories:
+  - Ammo
+  materials:
+    Steel: 1000
+    UraniumDepleted: 300
+  reagents:
+    Plasma: 120
+  result: AmmoBox68x52mmCaselessPlasma
+#big box
+
+# Prototypes/_Mono/Recipes/Lathes/Factions/viper_group.yml latheRecipe ClothingOuterHardsuitViperGroupShield
+- type: latheRecipe
+  parent: MonoHardsuitT2Recipe
+  id: ClothingOuterHardsuitViperGroupShield
+  result: ClothingOuterHardsuitViperGroupShield
+  materials:
+    Steel: 2500
+    Plasteel: 4000
+    Durathread: 500
+    Silver: 1500
+    Gold: 1000
+    Plasma: 2500
+# Prototypes/_Mono/Recipes/Lathes/Factions/equipment_rogue.yml latheRecipe ClothingOuterVestWebEliteRogue
+- type: latheRecipe
+  id: ClothingOuterVestWebEliteRogue
+  categories:
+  - ArmorNF
+  - ClothesNF
+  - FactionEquipment
+  parent: NFBaseArmorRecipe
+  result: ClothingOuterVestWebElite
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe FlyssaVoucherTSF
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: FlyssaVoucherTSF
+  result: ShipVoucherFlyssa
+  completetime: 130
+  materials:
+    Steel: 40000
+    Plasteel: 55000
+    Plastic: 50000
+    Glass: 9000
+    Plasma: 500
+    UraniumFissile: 1000
+    UraniumDepleted: 5000
+    Silver: 5000
+    Gold: 5000
+# Prototypes/_Mono/Recipes/Lathes/Ammo/Intermediate_68x52mm.yml latheRecipe LargePowerCellPlasma68x52mm
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: LargePowerCellPlasma68x52mm
+  categories:
+  - Ammo
+  materials:
+    Steel: 350
+    Plasma: 1500
+    Plastitanium: 100
+    UraniumFissile: 100
+  result: LargePowerCellPlasma68x52mm
+# Prototypes/_Mono/Recipes/Lathes/Ammo/grenade_35mm.yml latheRecipe Magazine35mmGrenadeStinger
+- type: latheRecipe
+  parent: BaseAmmoRubberFullyPoweredAmmoBoxRecipe
+  id: Magazine35mmGrenadeStinger
+  result: Magazine35mmGrenadeStinger
+# Prototypes/_Mono/Recipes/Lathes/Ammo/Intermediate_68x52mm.yml latheRecipe Magazine68x52mmCaselessPlasma
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: Magazine68x52mmCaselessPlasma
+  categories:
+  - Ammo
+  materials:
+    Steel: 500
+    UraniumDepleted: 150
+  reagents:
+    Plasma: 60
+  result: Magazine68x52mmCaselessPlasma
+#Boxes
+
+# Prototypes/_Mono/Recipes/Lathes/Factions/HardBombs.yml latheRecipe PDVBomb
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: PDVBomb
+  result: PDVBomb
+  categories:
+  - FactionEquipment
+  - Explosive
+  completetime: 10
+  materials:
+    Plasteel: 2500
+    Plastic: 5000
+    Steel: 5000
+    Plasma: 2500
+    UraniumFissile: 200
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe ShipVoucherUsspLedokol
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspLedokol
+  result: ShipVoucherLedokol
+  completetime: 50
+  materials:
+    Steel: 40000
+    Plasteel: 55000
+    Plastic: 50000
+    Glass: 9000
+    Plasma: 500
+    UraniumFissile: 1000
+    UraniumDepleted: 5000
+    Silver: 5000
+    Gold: 5000
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe ShipVoucherUsspLedokolAttachment
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspLedokolAttachment
+  result: ShipVoucherLedokolAttachment
+  completetime: 10
+  materials:
+    Steel: 10000
+    Copper: 10000
+    Plasteel: 5000
+    Lithium: 5000
+    Glass: 5000
+    Plasma: 5000
+    Gold: 5000
+    Silver: 5000
+    UraniumDepleted: 1000
+# The Ravager's drone LPC, printed at any security techfab. It only buys at the Ravager's own console.
+
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe ShipVoucherUsspRemontnik
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspRemontnik
+  result: ShipVoucherRemontnik
+  completetime: 10
+  materials:
+    Steel: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 5000
+    Uranium: 5000
+    Silver: 5000
+    Gold: 5000
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe ShipVoucherUsspSulak
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspSulak
+  result: ShipVoucherSulak
+  completetime: 25
+  materials:
+    Steel: 10000
+    Copper: 10000
+    Plasteel: 5000
+    Lithium: 10000
+    Glass: 5000
+    Plasma: 5000
+    Gold: 5000
+    Silver: 5000
+    UraniumDepleted: 1000
+    UraniumFissile: 250
+# Prototypes/Recipes/Lathes/electronics.yml latheRecipe ThermobathMachineCircuitboard
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ThermobathMachineCircuitboard
+  result: ThermobathMachineCircuitboard
+# Prototypes/_WF/OldVessels/Recipes/shipyard.yml latheRecipe WFAndromedaVoucherTSF
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: WFAndromedaVoucherTSF
+  result: ShipVoucherAndromeda
+  completetime: 100
+  materials:
+    Steel: 40000
+    Plasteel: 20000
+    Plastic: 30000
+    Glass: 10000
+    Plasma: 5000
+    UraniumFissile: 600
+    UraniumDepleted: 4000
+    Silver: 10000
+    Gold: 5000
+# Prototypes/_WF/Lathe/Recipes/Lathes/electronics.yml latheRecipe WFChemicalSiloMachineCircuitboard
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: WFChemicalSiloMachineCircuitboard
+  result: WFChemicalSiloMachineCircuitboard
+# Prototypes/_WF/Drydock/lathe_recipes.yml latheRecipe WFComputerMobileDrydockCircuitboard
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: WFComputerMobileDrydockCircuitboard
+  result: WFComputerMobileDrydockCircuitboard
+# Prototypes/_WF/Drydock/lathe_recipes.yml latheRecipe WFMobileDrydockCraneMachineCircuitboard
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: WFMobileDrydockCraneMachineCircuitboard
+  result: WFMobileDrydockCraneMachineCircuitboard
+# Prototypes/_WF/Lathe/Recipes/Lathes/electronics.yml latheRecipe WFPartsSiloMachineCircuitboard
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: WFPartsSiloMachineCircuitboard
+  result: WFPartsSiloMachineCircuitboard
+# Prototypes/_WF/Tether/Recipes/lathe_recipes.yml latheRecipe WFTetherInstaller
+- type: latheRecipe
+  id: WFTetherInstaller
+  result: WFTetherInstaller
+  categories:
+  - Tools
+  completetime: 4
+  materials:
+    Steel: 150
+    Plastic: 50
+- type: latheRecipe
+  id: MatterBinEconomy2
+  result: MatterBinEconomy2
+  categories:
+  - Components
+  completetime: 15
+  entities:
+    MatterBinEconomy1: 2
+    ArmorPlateEconomy1: 1
+# Microprocessors
+
+- type: latheCategory
+  id: Components
+  name: lathe-category-components
+- type: latheRecipe
+  id: AvaliAutoInjector
+  result: AvaliAutoInjector
+  completetime: 5
+  entities:
+    BlankMediPen: 1
+  reagents:
+    Amoxla: 15
+    TranexamicAcid: 5
+- type: latheRecipe
+  id: TapeRecorder
+  result: TapeRecorder
+  categories:
+  - Tools
+  completetime: 3
+  materials:
+    Steel: 250
+    Plastic: 250

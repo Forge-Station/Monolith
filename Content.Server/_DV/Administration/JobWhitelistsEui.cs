@@ -201,6 +201,7 @@ public sealed partial class JobWhitelistsEui : BaseEui
 
         var verb = added ? "added" : "removed";
         _sawmill.Info($"{Player.Name} ({Player.UserId}) {verb} whitelist for {role} to player {PlayerName} ({PlayerId.UserId})");
+        _companyManager.RefreshLobby(PlayerId); // Forge-Change
         StateDirty();
     }
 
@@ -238,6 +239,7 @@ public sealed partial class JobWhitelistsEui : BaseEui
 
         var verb = added ? "added" : "removed";
         _sawmill.Info($"{Player.Name} ({Player.UserId}) {verb} whitelist for {role} to player {PlayerName} ({PlayerId.UserId})");
+        _companyManager.RefreshLobby(PlayerId); // Forge-Change
         StateDirty();
     }
 

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Client.Resources;
@@ -141,7 +142,7 @@ public sealed class WFCockpitStatusLamp : Control
     {
         var skin = WFInstrumentTheme.Skin;
         handle.DrawRect(PixelSizeBox, skin.Ink);
-        var bounds = new UIBox2(Vector2.One * UIScale, PixelSize - Vector2.One * UIScale);
+        var bounds = ForgeBox.New(Vector2.One * UIScale, PixelSize - Vector2.One * UIScale);
         handle.DrawRect(bounds, Color.InterpolateBetween(skin.Glass, color, lit ? 0.06f : 0));
         var cut = 4 * UIScale;
         var trace = lit ? color.WithAlpha(0.42f) : skin.EdgeSoft;
@@ -170,7 +171,7 @@ public sealed class WFCockpitStatusLamp : Control
     {
         var radius = height / 2;
         var half = new Vector2((width - height) / 2, 0);
-        handle.DrawRect(new UIBox2(center - half - new Vector2(0, radius), center + half + new Vector2(0, radius)), color);
+        handle.DrawRect(ForgeBox.New(center - half - new Vector2(0, radius), center + half + new Vector2(0, radius)), color);
         WFConsoleDigital.Dot(handle, center - half, radius, color, ref _vertices);
         WFConsoleDigital.Dot(handle, center + half, radius, color, ref _vertices);
     }

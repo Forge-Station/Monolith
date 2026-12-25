@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: creator drawn like its Jobs tab
 using Content.Client._WF.Humanoid;
 using Content.Client._WF.UserInterface.Controls;
 using Content.Client.Stylesheets;
@@ -45,49 +46,42 @@ public sealed partial class StyleWolfgate
     /// <summary>Rules for the character creator: cards, headings, tabs, primary/toggle/link buttons, slot cards and swatches.</summary>
     private StyleRule[] CreatorRules()
     {
-        var card = new StyleBoxFlat
-        {
-            BackgroundColor = GlassRaised.WithAlpha(0.85f),
-            BorderColor = EdgeSoft,
-            BorderThickness = new Thickness(1),
-        };
+        // Forge-Change-Start: cards and tabs look like the Jobs tab, in the palette of the skin
+        var palette = ForgePanelPalette.For(_skin);
+
+        var card = FramedBox(palette.Panel, palette.Border);
         card.SetContentMarginOverride(StyleBox.Margin.All, 12);
 
-        var preview = Box("window_panel.png", 9);
+        var preview = FramedBox(palette.Panel, palette.Border);
 
-        var tabActive = new StyleBoxFlat { BackgroundColor = GlassLight, BorderColor = Accent, BorderThickness = new Thickness(0, 0, 0, 2) };
+        var tabActive = FramedBox(palette.AccentFill, palette.Accent);
         tabActive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
         tabActive.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
-        var tabInactive = new StyleBoxFlat { BackgroundColor = Glass, BorderColor = EdgeSoft, BorderThickness = new Thickness(0, 0, 0, 1) };
+        var tabInactive = FramedBox(palette.Cell, palette.Border);
         tabInactive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 14);
         tabInactive.SetContentMarginOverride(StyleBox.Margin.Vertical, 4);
+        // Forge-Change-End
 
         var linkBox = new StyleBoxFlat { BackgroundColor = Color.White.WithAlpha(0.16f) };
         linkBox.SetContentMarginOverride(StyleBox.Margin.Horizontal, 6);
         linkBox.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
 
-        var slotBox = Box("panel.png", 9);
-        slotBox.SetContentMarginOverride(StyleBox.Margin.All, 4);
+        // Forge-Change-Start: slot cards and tiles are the cut cells of the Jobs tab
+        var cell = CutBox(palette.Cell, palette.Border);
+        var cellHover = CutBox(palette.CellHover, palette.Border);
+        var cellPicked = CutBox(palette.AccentFill, palette.Accent);
+        var cellOff = CutBox(palette.Panel, palette.Border);
+        // Forge-Change-End
 
         var swatchBox = new StyleBoxFlat { BackgroundColor = Color.White };
 
-        // Inset field: sunken and outlined, so a text editor has an edge.
-        var insetBox = new StyleBoxFlat
-        {
-            BackgroundColor = Ink.WithAlpha(0.55f),
-            BorderColor = EdgeSoft,
-            BorderThickness = new Thickness(1),
-        };
+        // Forge-Change-Start: inset fields and species groups use the same flat panels
+        var insetBox = FramedBox(palette.Cell, palette.Border);
         insetBox.SetContentMarginOverride(StyleBox.Margin.All, 4);
 
-        // Group backpane: a tint rather than a solid card, so the tiles inside still read as the surface.
-        var groupBox = new StyleBoxFlat
-        {
-            BackgroundColor = GlassLight.WithAlpha(0.35f),
-            BorderColor = EdgeSoft,
-            BorderThickness = new Thickness(1),
-        };
+        var groupBox = FramedBox(palette.Panel, palette.Border);
         groupBox.SetContentMarginOverride(StyleBox.Margin.All, 10);
+        // Forge-Change-End
 
         return new StyleRule[]
         {
@@ -99,9 +93,9 @@ public sealed partial class StyleWolfgate
                 .Prop(PanelContainer.StylePropertyPanel, preview),
             Element<Label>().Class(StyleClassCreatorHeading)
                 .Prop(Label.StylePropertyFont, Display(16))
-                .Prop(Label.StylePropertyFontColor, Accent),
+                .Prop(Label.StylePropertyFontColor, palette.Accent), // Forge-Change
             Element<Label>().Class(StyleClassCreatorFieldLabel)
-                .Prop(Label.StylePropertyFontColor, TextMuted),
+                .Prop(Label.StylePropertyFontColor, palette.Muted), // Forge-Change
             Element<RichTextLabel>().Class(StyleClassCreatorWarning)
                 .Prop(Label.StylePropertyFont, _resCache.NotoStack(size: 10)),
             Element<TabContainer>().Class(StyleClassCreatorTabs)
@@ -123,7 +117,7 @@ public sealed partial class StyleWolfgate
 
             // Toggle: lit accent when on
             Element<Button>().Class(StyleClassCreatorToggle).Pseudo(ContainerButton.StylePseudoClassPressed)
-                .Prop(Control.StylePropertyModulateSelf, AccentDim),
+                .Prop(Control.StylePropertyModulateSelf, palette.AccentFill), // Forge-Change
             Child().Parent(Element<Button>().Class(StyleClassCreatorToggle).Pseudo(ContainerButton.StylePseudoClassPressed)).Child(Element<Label>())
                 .Prop(Label.StylePropertyFontColor, Text),
 
@@ -143,29 +137,32 @@ public sealed partial class StyleWolfgate
             Child().Parent(Element<Button>().Class(StyleClassLinkButton).Pseudo(ContainerButton.StylePseudoClassHover)).Child(Element<Label>())
                 .Prop(Label.StylePropertyFontColor, Accent),
 
-            // Character slot cards: the selected slot (pressed) is tinted with the selection colour
-            Element<ContainerButton>().Class(StyleClassCreatorSlot)
-                .Prop(ContainerButton.StylePropertyStyleBox, slotBox),
+            // Character slot cards and marking tiles
+            // Forge-Change: a style box per state instead of one tinted texture, so the border can light up too
             Element<ContainerButton>().Class(StyleClassCreatorSlot).Pseudo(ContainerButton.StylePseudoClassNormal)
-                .Prop(Control.StylePropertyModulateSelf, EdgeSoft),
+                .Prop(ContainerButton.StylePropertyStyleBox, cell)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(StyleClassCreatorSlot).Pseudo(ContainerButton.StylePseudoClassHover)
-                .Prop(Control.StylePropertyModulateSelf, EdgeLight),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellHover)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(StyleClassCreatorSlot).Pseudo(ContainerButton.StylePseudoClassPressed)
-                .Prop(Control.StylePropertyModulateSelf, AccentDim),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellPicked)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(StyleClassCreatorSlot).Pseudo(ContainerButton.StylePseudoClassDisabled)
-                .Prop(Control.StylePropertyModulateSelf, Ink),
-
-            // Marking tiles: dark cards, lit when the marking is chosen
-            Element<ContainerButton>().Class(WolfgateMarkingTile.StyleClassTile)
-                .Prop(ContainerButton.StylePropertyStyleBox, slotBox),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellOff)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(WolfgateMarkingTile.StyleClassTile).Pseudo(ContainerButton.StylePseudoClassNormal)
-                .Prop(Control.StylePropertyModulateSelf, EdgeSoft),
+                .Prop(ContainerButton.StylePropertyStyleBox, cell)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(WolfgateMarkingTile.StyleClassTile).Pseudo(ContainerButton.StylePseudoClassHover)
-                .Prop(Control.StylePropertyModulateSelf, EdgeLight),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellHover)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(WolfgateMarkingTile.StyleClassTile).Pseudo(ContainerButton.StylePseudoClassPressed)
-                .Prop(Control.StylePropertyModulateSelf, AccentDim),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellPicked)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             Element<ContainerButton>().Class(WolfgateMarkingTile.StyleClassTile).Pseudo(ContainerButton.StylePseudoClassDisabled)
-                .Prop(Control.StylePropertyModulateSelf, Ink),
+                .Prop(ContainerButton.StylePropertyStyleBox, cellOff)
+                .Prop(Control.StylePropertyModulateSelf, Color.White),
             new StyleRule(new SelectorChild(
                     new SelectorChild(
                         new SelectorElement(typeof(ContainerButton), new[] { WolfgateMarkingTile.StyleClassTile }, null, new[] { ContainerButton.StylePseudoClassPressed }),
@@ -179,7 +176,7 @@ public sealed partial class StyleWolfgate
                 .Prop(PanelContainer.StylePropertyPanel, groupBox),
             Element<Label>().Class(StyleClassCreatorCardTitle)
                 .Prop(Label.StylePropertyFont, Display(13))
-                .Prop(Label.StylePropertyFontColor, Accent),
+                .Prop(Label.StylePropertyFontColor, palette.Accent), // Forge-Change
 
             // Sex selector glyphs: texture per sex, tint per selection state. A child TextureRect does not
             // inherit the button's pressed modulate, so the selector swaps the on/off class in code.
@@ -205,4 +202,23 @@ public sealed partial class StyleWolfgate
                 .Prop(Control.StylePropertyModulateSelf, Text),
         };
     }
+
+    // Forge-Change-Start: the flat panel and the cut cell of the Jobs tab
+    private static StyleBoxFlat FramedBox(Color fill, Color border)
+    {
+        return new StyleBoxFlat
+        {
+            BackgroundColor = fill,
+            BorderColor = border,
+            BorderThickness = new Thickness(1),
+        };
+    }
+
+    private static ForgeCutStyleBox CutBox(Color fill, Color border)
+    {
+        var box = new ForgeCutStyleBox { Fill = fill, Line = border };
+        box.SetContentMarginOverride(StyleBox.Margin.All, 4);
+        return box;
+    }
+    // Forge-Change-End
 }

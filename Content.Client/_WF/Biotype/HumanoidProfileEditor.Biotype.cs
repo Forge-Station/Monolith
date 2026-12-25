@@ -74,6 +74,11 @@ public sealed partial class HumanoidProfileEditor
         if (Profile == null || !_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species))
             return;
 
+        // Forge-Change-Start: no switch for a species with a fixed body
+        if (BiotypeSwitch.Parent is { } row)
+            row.Visible = !species.BiotypeLocked;
+        // Forge-Change-End
+
         if (_wfBiotypeButtons.TryGetValue(WFBiotypeRules.Resolve(Profile.Biotype, species), out var button))
             button.Pressed = true; // the group unpresses the other
     }

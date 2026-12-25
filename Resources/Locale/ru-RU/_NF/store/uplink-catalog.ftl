@@ -134,7 +134,9 @@ uplink-security-shotincend-name = Зажигательные патроны дл
 uplink-security-shotincend-desc = Коробка смертоносных зажигательных патронов калибра .50 для дробовика. Для тех случаев, когда нужно немного подогреть атмосферу.
 uplink-security-shotslug-name = Патроны с пулей для дробовика
 uplink-security-shotslug-desc = Коробка смертоносных патронов калибра .50 с пулей для дробовика. Для тех, кто предпочитает точность разбросу.
-uplink-security-cash1000-name = 1,000 Кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-security-cash1000-name = 1,000 Талеров
+# Forge-Change-End
 uplink-security-cash1000-desc = Наличные деньги в твердой валюте.
 uplink-security-empgrenade-box-name = Ящик с ЭМИ-гранатами
 uplink-security-empgrenade-box-desc = { uplink-security-emp-ammo-desc }

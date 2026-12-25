@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -71,7 +72,7 @@ public sealed class WFPlanetScopeSprites
     {
         var reach = planet.Rings is { } rings ? MathF.Max(AtmosphereReach, rings.RadiusOuter + RingMargin) : AtmosphereReach;
         var half = radius * reach;
-        var box = UIBox2.FromDimensions(centre - new Vector2(half), new Vector2(half * 2f));
+        var box = ForgeBox.FromDimensions(centre - new Vector2(half), new Vector2(half * 2f));
         if (!box.Intersects(bounds))
             return;
 

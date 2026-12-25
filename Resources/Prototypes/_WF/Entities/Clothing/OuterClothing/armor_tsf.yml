@@ -1,0 +1,297 @@
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3Jungle
+    - name: desert
+      look: WFRMCLookArmorM3Desert
+    - name: snow
+      look: WFRMCLookArmorM3Snow
+    - name: urban
+      look: WFRMCLookArmorM3Urban
+    - name: classic
+      look: WFRMCLookArmorM3Classic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorM3L
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_l/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_l/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3LJungle
+    - name: desert
+      look: WFRMCLookArmorM3LDesert
+    - name: snow
+      look: WFRMCLookArmorM3LSnow
+    - name: urban
+      look: WFRMCLookArmorM3LUrban
+    - name: classic
+      look: WFRMCLookArmorM3LClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3EOD
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_eod/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_eod/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3EODJungle
+    - name: desert
+      look: WFRMCLookArmorM3EODDesert
+    - name: snow
+      look: WFRMCLookArmorM3EODSnow
+    - name: urban
+      look: WFRMCLookArmorM3EODUrban
+    - name: classic
+      look: WFRMCLookArmorM3EODClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3T
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_t/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_t/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3TJungle
+    - name: desert
+      look: WFRMCLookArmorM3TDesert
+    - name: snow
+      look: WFRMCLookArmorM3TSnow
+    - name: urban
+      look: WFRMCLookArmorM3TUrban
+    - name: classic
+      look: WFRMCLookArmorM3TClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorB12
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_b12/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_b12/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorB12Jungle
+    - name: desert
+      look: WFRMCLookArmorB12Desert
+    - name: snow
+      look: WFRMCLookArmorB12Snow
+    - name: urban
+      look: WFRMCLookArmorB12Urban
+    - name: classic
+      look: WFRMCLookArmorB12Classic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3G4
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_g4/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_g4/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3G4Jungle
+    - name: desert
+      look: WFRMCLookArmorM3G4Desert
+    - name: snow
+      look: WFRMCLookArmorM3G4Snow
+    - name: urban
+      look: WFRMCLookArmorM3G4Urban
+    - name: classic
+      look: WFRMCLookArmorM3G4Classic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM35
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m35/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m35/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM35Jungle
+    - name: desert
+      look: WFRMCLookArmorM35Desert
+    - name: snow
+      look: WFRMCLookArmorM35Snow
+    - name: urban
+      look: WFRMCLookArmorM35Urban
+    - name: classic
+      look: WFRMCLookArmorM35Classic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorML66A
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ml66_a/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ml66_a/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorML66AJungle
+    - name: desert
+      look: WFRMCLookArmorML66ADesert
+    - name: snow
+      look: WFRMCLookArmorML66ASnow
+    - name: urban
+      look: WFRMCLookArmorML66AUrban
+    - name: classic
+      look: WFRMCLookArmorML66AClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorXM4
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_xm4/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_xm4/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorXM4Jungle
+    - name: desert
+      look: WFRMCLookArmorXM4Desert
+    - name: snow
+      look: WFRMCLookArmorXM4Snow
+    - name: urban
+      look: WFRMCLookArmorXM4Urban
+    - name: classic
+      look: WFRMCLookArmorXM4Classic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3CO
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_co/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_co/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3COJungle
+    - name: desert
+      look: WFRMCLookArmorM3CODesert
+    - name: snow
+      look: WFRMCLookArmorM3COSnow
+    - name: urban
+      look: WFRMCLookArmorM3COUrban
+    - name: classic
+      look: WFRMCLookArmorM3COClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorM3XL
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_xl/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_xl/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3XLJungle
+    - name: desert
+      look: WFRMCLookArmorM3XLDesert
+    - name: snow
+      look: WFRMCLookArmorM3XLSnow
+    - name: urban
+      look: WFRMCLookArmorM3XLUrban
+    - name: classic
+      look: WFRMCLookArmorM3XLClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorM3Scout
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_scout/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_scout/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3ScoutJungle
+    - name: desert
+      look: WFRMCLookArmorM3ScoutDesert
+    - name: snow
+      look: WFRMCLookArmorM3ScoutSnow
+    - name: urban
+      look: WFRMCLookArmorM3ScoutUrban
+    - name: classic
+      look: WFRMCLookArmorM3ScoutClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorM70Flak
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m70_flak/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m70_flak/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM70FlakJungle
+    - name: snow
+      look: WFRMCLookArmorM70FlakSnow
+    - name: urban
+      look: WFRMCLookArmorM70FlakUrban
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorM3Officer
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_officer/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_m3_officer/jungle.rsi
+  - type: WFCamoPattern
+    patterns:
+    - name: jungle
+      look: WFRMCLookArmorM3OfficerJungle
+    - name: desert
+      look: WFRMCLookArmorM3OfficerDesert

@@ -574,7 +574,8 @@ public sealed partial class AutodocSystem
         ent.Comp.StepRuns[stepId.Id] = ent.Comp.StepRuns.GetValueOrDefault(stepId.Id) + 1;
         ent.Comp.CurrentStep = stepId;
         ent.Comp.CurrentSurgery = owningSurgery;
-        ent.Comp.StepLength = MathF.Max(0.1f, _surgery.WolfmedStepDuration(stepEnt) * GetStepSpeed(ent));
+        ent.Comp.StepLength = MathF.Max(0.1f, _surgery.WolfmedStepDuration(stepEnt) * GetStepSpeed(ent) /
+            _surgery.ForgePatientSpeed(body, true)); // Forge-Change: surgical stabilizer in the patient's blood
         ent.Comp.StepRemaining = ent.Comp.StepLength;
         ent.Comp.State = AutodocState.Step;
         ent.Comp.Pending = null;

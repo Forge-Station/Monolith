@@ -1,29 +1,29 @@
 <Document>
-# Conflict Rule 6
-## Go easy on new players
+# Правило конфликтов 6
+## Будьте мягче с новичками
 
-[italic][color=yellow]New players have a learner plate over their head, "They are new around here." when examined, and [bold](L)[/bold] after their ship's name on radar and hails.[/color][/italic]
+[italic][color=yellow]Над головой новых игроков висит значок ученика, при осмотре видно, что персонаж здесь новичок, а на радаре и в вызовах после названия их корабля стоит [bold](L)[/bold].[/color][/italic]
 
-- [color=red][bold]Do not frag newbies.[/bold][/color] No killing, spacing, stranding or round-removing a tagged player over low-level conflict.
--- Round-removing means gibbing, borging, selling them or refusing to clone them.
--- Arrest, fine, rob or disable them instead, then let them go.
+- [color=red][bold]Не убивайте новичков ради фрагов.[/bold][/color] Нельзя убивать игрока с меткой, выбрасывать его в космос, бросать без возможности выбраться или выводить из раунда из-за мелкого конфликта.
+-- Вывести из раунда — значит разорвать на куски, превратить в борга, продать или отказать в клонировании.
+-- Вместо этого арестуйте, оштрафуйте, ограбьте или обезвредьте его, а потом отпустите.
 
-- [bold]Newbie ships are not for sinking.[/bold] You can hail, board, rob or disable a ship tagged [bold](L)[/bold]. You can't destroy it or kill its crew unless they fight back.
--- [textlink="Demands and piracy" link="MonolithRuleConflictThreeFairPlay"] still apply on top of this.
+- [bold]Корабли новичков не топят.[/bold] Корабль с меткой [bold](L)[/bold] можно вызвать, взять на абордаж, ограбить или вывести из строя. Нельзя уничтожить его или убить экипаж, если они не отбиваются.
+-- Кроме того, по-прежнему действуют [textlink="правила о требованиях и пиратстве" link="MonolithRuleConflictThreeFairPlay"].
 
-- [bold]No big handouts.[/bold] Don't give a newbie more than [color=yellow][bold]20,000 spesos[/bold][/color] in cash or gear per round.
--- No gifting ships, top-tier weapons or contraband.
+- [bold]Никаких крупных подачек.[/bold] Не давайте новичку больше [color=yellow][bold]20 000 талеров[/bold][/color] деньгами или снаряжением за раунд.
+-- Нельзя дарить корабли, оружие высшего класса и контрабанду.
 
-- [bold]Don't bait newbies.[/bold] No tricking them into breaking rules or wrecking things, no teaching them wrong as a joke, no telling them a rule isn't real.
+- [bold]Не подставляйте новичков.[/bold] Нельзя обманом подталкивать их к нарушению правил или порче имущества, учить их неправильному ради шутки и говорить, что какого-то правила не существует.
 
-- [bold]Don't use newbies as disposable crew.[/bold] You can recruit them into crime, but don't send them on suicide jobs or leave them to take the blame.
+- [bold]Не используйте новичков как расходный экипаж.[/bold] Их можно вербовать в преступники, но нельзя отправлять на самоубийственные задания или оставлять отвечать за других.
 
-- [bold]Don't scam newbies.[/bold] No lopsided trades for their ship, deed or savings.
+- [bold]Не обманывайте новичков в сделках.[/bold] Никаких неравных обменов на их корабль, документ о владении или сбережения.
 
-- [bold]The tag is OOC.[/bold] Don't bring it up in character, and don't pick a target because of it. That falls under [textlink="metagaming" link="MonolithRuleRoleplaySixMetagame"].
+- [bold]Метка — это OOC.[/bold] Не упоминайте её в игре и не выбирайте из-за неё цель. Это подпадает под правило о [textlink="метагейме" link="MonolithRuleRoleplaySixMetagame"].
 
-- [bold]Leniency, not immunity.[/bold] A newbie who starts the violence loses this protection for that fight. Admins will explain the rules to them before punishing.
+- [bold]Снисхождение, а не неприкосновенность.[/bold] Новичок, который начал насилие первым, теряет эту защиту до конца той стычки. Прежде чем наказывать, администраторы объяснят ему правила.
 
-- [bold]No tag, no protection.[/bold] Players can hide their tag in Options > Extra. An untagged player is treated like anyone else.
+- [bold]Нет метки — нет защиты.[/bold] Метку можно скрыть в «Настройки > Дополнительно». С игроком без метки обращаются как со всеми.
 
 </Document>

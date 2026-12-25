@@ -2,8 +2,8 @@
 - type: entity
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, VendingMachine]
   id: VendingMachineWolfgate
-  name: Wolfgate Vending Machine
-  description: Stocks everything that carries the Wolfgate name.
+  name: Forgespace Vending Machine # Forge-Change
+  description: Stocks everything that carries the Forgespace name. # Forge-Change
   components:
   - type: VendingMachine
     pack: WolfgateVendInventory
@@ -48,3 +48,50 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: AccessReader
     access: [["WFAsf"]]
+
+- type: entity
+  parent: VendingMachine
+  id: WFVendingMachineLuvvits
+  components:
+  - type: VendingMachine
+    pack: WFLuvvitsInventory
+    dispenseOnHitChance: 0.25
+    dispenseOnHitThreshold: 2
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+  - type: Sprite
+    sprite: _WF/BritishFood/luvvits.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#FA9632"
+
+- type: entity
+  parent: VendingMachineNfsdDrobe
+  id: WFVendingMachineTsfOutfitter
+  components:
+  - type: VendingMachine
+    pack: WFRMCTsfOutfitterInventory
+  - type: AccessReader
+    access: [["Security"]]
+
+- type: entity
+  parent: VendingMachineYarrrDrobe
+  id: WFVendingMachinePdvOutfitter
+  components:
+  - type: VendingMachine
+    pack: WFRMCPdvOutfitterInventory
+    requiresCash: true
+  - type: Advertise
+    pack: YarrrDrobeAds
+  - type: AccessReader
+    access: [["Pirate"]]

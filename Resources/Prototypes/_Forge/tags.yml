@@ -315,3 +315,7 @@
 
 - type: Tag
   id: TurbineSmallMachineCircuitboard
+
+#ship weapon ammo
+- type: Tag
+  id: ForgeStyxSlug

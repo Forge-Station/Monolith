@@ -22,14 +22,14 @@ public static class WFWindowBranding
 
     private const string LowDividerClass = "LowDivider";
     // Pre-shrunk from logo.png by generate_icons.py, drawn at half its pixel height.
-    private const string WordmarkPath = "/Textures/_WF/Branding/Logo/wordmark.png";
+    private const string WordmarkPath = "/Textures/_Forge/Branding/Logo/wordmark.png"; // Forge-Change: Forgespace logo
     private const float WordmarkHeight = 9f;
     private const int SearchDepth = 6;
     private const float BadgeAlpha = 0.85f;
     private const float RuleAlpha = 0.7f;
 
     // The badge gives way before it can crowd the title.
-    private const float BadgeWidth = 112f;
+    private const float BadgeWidth = 125f; // Forge-Change: the Forgespace wordmark is wider
     private const float ButtonsWidth = 72f;
     private const float TitleCharWidth = 10f;
     private const float NameOnlyWidth = 26f;

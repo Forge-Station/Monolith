@@ -20,7 +20,7 @@
   - type: UserInterface
     interfaces:
       enum.SlotStorageUiKey.Key:
-        type: SlotStorageBoundUserInterface
+        type: SlotStorageListBoundUserInterface
   - type: ActivatableUI
     key: enum.SlotStorageUiKey.Key
   - type: SlotStorage
@@ -50,6 +50,11 @@
       - Pill # Bypasses reagent storage
       - MachineBoard # lets you lockbox TSF servers and shit :face_holding_back_tears:
       - Flatpack # ditto
+      # Forge-Change-Start: do not carry over between rounds, see RoundPersistenceSystem
+      - DisciplinesDisk
+      - ResearchDisk
+      - TechnologyDisk
+      # Forge-Change-End
       tags:
       - Unstashable
       - SafetyDepositBlacklist

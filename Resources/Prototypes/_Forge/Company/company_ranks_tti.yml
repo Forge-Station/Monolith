@@ -1,0 +1,13 @@
+# Ranks of Trauma Team International. Paramedics stay open to everyone, only the director is appointed.
+
+- type: companyRank
+  id: TtiRankDirector
+  job: DirectorOfCare
+  demotedJob: MdMedic
+  company: MD
+  name: job-name-doc
+  order: 40
+  maxHolders: 3
+  tier: High
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess, EditBulletin, ConfigureDoors ]
+  jobs: [ DirectorOfCare ]

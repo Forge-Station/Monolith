@@ -81,10 +81,11 @@ public sealed partial class CompanyManagementCartridgeSystem
             return;
         }
 
-        var cost = _company.Priced(company.Value, vessel.Price, CompanyProjectEffect.ShipDiscount);
+        var cost = _company.Priced(company.Value, _demand.GetPrice(vessel), CompanyProjectEffect.ShipDiscount);
         if (!await TrySpend(actor, company.Value, cost, session.UserId))
             return;
 
+        _demand.RecordDemand(vessel);
         var voucher = Spawn("CompanyShipVoucher", coords);
         _transform.Unanchor(voucher, Transform(voucher));
         var shipVoucher = EnsureComp<ShipyardVoucherComponent>(voucher);
@@ -92,6 +93,7 @@ public sealed partial class CompanyManagementCartridgeSystem
         shipVoucher.CompanyName = company.Value.Id;
         var funded = EnsureComp<CompanyTreasuryShipComponent>(voucher);
         funded.CompanyId = company.Value.Id;
+        funded.PaidPrice = cost;
         funded.RefundPercent = CompanyOrgLimits.ShipSaleRefundPercent / 100f;
 
         await _company.AddLog(company.Value, CompanyLogType.TreasurySpent, $"Ship voucher {offer.Vessel} for {cost}", session.UserId);

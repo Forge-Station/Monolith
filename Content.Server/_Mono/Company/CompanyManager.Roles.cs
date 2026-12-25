@@ -246,7 +246,8 @@ public sealed partial class CompanyManager
             return false;
 
         var role = roles.FirstOrDefault(r => r.Id == roleId);
-        if (role == null || role.IsDefault || CompanyRolePresets.IsPreset(role.Name))
+        if (role == null || role.IsDefault || CompanyRolePresets.IsPreset(role.Name) ||
+            CompanyRanks.TryGetRank(_proto, roleId, out _)) // Forge-Change: rank roles stay
             return false;
 
         await _db.DeleteCompanyRole(roleId);
@@ -290,8 +291,14 @@ public sealed partial class CompanyManager
         await _db.SetCompanyMemberRole(company, player.UserId, member.CharacterSlot, roleId);
         _companies[company].RemoveWhere(w =>
             w.PlayerUserId == player && w.CharacterSlot == member.CharacterSlot);
+        var previousRole = member.RoleId; // Forge-Change: company ranks
         member.RoleId = roleId;
         _companies[company].Add(member);
+        // Forge-Change-Start: company ranks
+        SendJobAccess(player);
+        _entitySystems.GetEntitySystem<Content.Server._Forge.Company.CompanyRankSystem>()
+            .ApplyRankInRound(player, company, member.CharacterSlot, previousRole, roleId);
+        // Forge-Change-End
 
         var roleName = roles.First(r => r.Id == roleId).Name;
         var label = string.IsNullOrWhiteSpace(member.CharacterName)

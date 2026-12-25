@@ -47,7 +47,8 @@ public sealed partial class CompanyManager
 
     public async Task<string?> TryStartFundraiser(ProtoId<CompanyPrototype> company, string? projectId, NetUserId actor)
     {
-        if (projectId == null || !_proto.TryIndex<CompanyProjectPrototype>(projectId, out _))
+        if (projectId == null || !_proto.TryIndex<CompanyProjectPrototype>(projectId, out var offered) ||
+            offered.FactionOnly && !CompanyRanks.HasRanks(_proto, company)) // Forge-Change
             return "company-fund-gone";
         if (HasProject(company, projectId))
             return "company-spend-owned";
@@ -217,5 +218,7 @@ public sealed partial class CompanyManager
         }
 
         await LoadJobTerms();
+        await LoadPublicTexts();
+        await SeedStartingRelations();
     }
 }

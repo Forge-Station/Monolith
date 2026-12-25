@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Shared._WF.TractorBeam;
 using Robust.Client.Graphics;
@@ -38,7 +39,7 @@ public sealed class TractorBeamRadarControl : Control
         var center = size / 2f;
         var radius = MathF.Min(size.X, size.Y) * 0.45f;
         var gridColor = new Color(0.12f, 0.3f, 0.35f);
-        handle.DrawRect(new UIBox2(Vector2.Zero, size), new Color(0.015f, 0.035f, 0.045f));
+        handle.DrawRect(ForgeBox.New(Vector2.Zero, size), new Color(0.015f, 0.035f, 0.045f));
         handle.DrawCircle(center, radius, gridColor, false);
         handle.DrawCircle(center, radius / 2, gridColor, false);
         handle.DrawLine(center - new Vector2(radius, 0), center + new Vector2(radius, 0), gridColor);

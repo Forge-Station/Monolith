@@ -29,6 +29,15 @@ public sealed partial class GeneticTelekinesisComponent : Component
     [DataField, AutoNetworkedField]
     public float FlingDistance = 15f;
 
+    /// <summary>
+    /// Blunt damage per unit of mass for a flung object that has no throw damage of its own.
+    /// </summary>
+    [DataField]
+    public float FlingDamagePerMass = 0.4f;
+
+    [DataField]
+    public float FlingMaxDamage = 20f;
+
     [DataField]
     public EntProtoId Action = "ActionGeneticTelekinesis";
 

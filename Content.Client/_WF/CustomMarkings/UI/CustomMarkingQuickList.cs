@@ -143,7 +143,7 @@ public sealed partial class CustomMarkingQuickList : BoxContainer
         var tile = new WolfgateMarkingTile(null, name, sprites, _direction)
         {
             Pressed = worn,
-            Disabled = !worn && _worn.Count >= MaxWorn,
+            Disabled = !worn && !CustomMarkingRules.CanPutOn(_worn, marking.Placement, MaxWorn), // Forge-Change
         };
         tile.ToolTip = Loc.GetString("wf-custom-marking-tile-tooltip",
             ("name", name),

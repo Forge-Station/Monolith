@@ -1,0 +1,75 @@
+#region Ballistic turret
+- type: constructionGraph
+  id: WeaponTurretEmpirePackingGraph
+  start: WeaponTurretEmpirePacked
+  graph:
+  - node: WeaponTurretEmpirePacked
+    entity: WeaponTurretEmpire
+    edges:
+    - to: WeaponTurretEmpirePacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretEmpirePacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Shotgun
+- type: constructionGraph
+  id: WeaponTurretEmpireShotgunPackingGraph
+  start: WeaponTurretEmpireShotgunPacked
+  graph:
+  - node: WeaponTurretEmpireShotgunPacked
+    entity: WeaponTurretEmpireShotgun
+    edges:
+    - to: WeaponTurretEmpireShotgunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretEmpireShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Sniper
+- type: constructionGraph
+  id: WeaponTurretEmpireSniperPackingGraph
+  start: WeaponTurretEmpireSniperPacked
+  graph:
+  - node: WeaponTurretEmpireSniperPacked
+    entity: WeaponTurretEmpireSniper
+    edges:
+    - to: WeaponTurretEmpireSniperPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretEmpireSniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Machine
+- type: constructionGraph
+  id: WeaponTurretEmpireMachinegunPackingGraph
+  start: WeaponTurretEmpireMachinegunPacked
+  graph:
+  - node: WeaponTurretEmpireMachinegunPacked
+    entity: WeaponTurretEmpireMachinegun
+    edges:
+    - to: WeaponTurretEmpireMachinegunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretEmpireMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14

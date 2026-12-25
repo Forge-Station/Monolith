@@ -338,6 +338,7 @@ namespace Content.Server.Database
                 ChatFont = WFChatFontRules.FromStored(profile.ChatFont), // WOLFGATE(ChatFont)
                 TypingIndicator = WFTypingBubbleRules.FromStored(profile.TypingIndicator), // WOLFGATE(TypingBubble)
                 SpeechVoice = SpeechVoiceJson.FromStored(profile.SpeechVoice), // WOLFGATE(Voice)
+                Voice = string.IsNullOrEmpty(profile.Voice) ? SharedHumanoidAppearanceSystem.DefaultVoice : profile.Voice, // Forge-Change: TTS
             };
         }
 
@@ -441,6 +442,7 @@ namespace Content.Server.Database
             profile.ScreamVoice = EmoteVoiceRules.ToStored(humanoid.ScreamVoice); // WOLFGATE(EmoteVoices)
             profile.LaughVoice = EmoteVoiceRules.ToStored(humanoid.LaughVoice); // WOLFGATE(EmoteVoices)
             profile.SpeechVoice = SpeechVoiceJson.ToStored(humanoid.SpeechVoice); // WOLFGATE(Voice)
+            profile.Voice = humanoid.Voice; // Forge-Change: TTS
 
             // Mono start
             profile.Flags = [..humanoid.Flags];
@@ -2424,7 +2426,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return true;
         }
 
-        public async Task EnsureDefaultCompanyRole(string companyId)
+        public async Task EnsureDefaultCompanyRole(string companyId, HashSet<string>? skip = null) // Forge-Change: skip
         {
             await using var db = await GetDb();
             var roles = await db.DbContext.CompanyRoles
@@ -2434,6 +2436,10 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
             foreach (var preset in Content.Shared._Forge.Company.CompanyRolePresets.All)
             {
+                // Forge-Change: companies with ranks do without some stock roles
+                if (skip?.Contains(preset.Name) == true)
+                    continue;
+
                 var role = roles.FirstOrDefault(r => r.Name == preset.Name);
                 if (role == null && preset.Leader)
                     role = roles.FirstOrDefault(r => r.Name is "Лидер" or "Leader");

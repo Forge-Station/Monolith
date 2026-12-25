@@ -130,8 +130,8 @@
         Caustic: 0.5
         Radiation: 0.2
   - type: ClothingSpeedModifier
-    walkModifier: 0.95 # Mono
-    sprintModifier: 0.95 # Mono
+    walkModifier: 0.85 # Forge-Change: speed of the main branch
+    sprintModifier: 0.85 # Forge-Change: speed of the main branch
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -163,6 +163,9 @@
   name: spationaut hardsuit
   description: A lightweight hardsuit designed for industrial EVA in zero gravity.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFRadSink
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): impact dampers and emergency thrusters.
   - type: WFSuitThrusters
   - type: WFWoundWard
@@ -179,13 +182,14 @@
     highPressureMultiplier: 0.7
     lowPressureMultiplier: 1000
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.6
+        Blunt: 0.7
         Slash: 0.6
-        Piercing: 0.85 # Mono: this is not meant to be good against bullets.
-        Radiation: 0.25 #salv is supposed to have radiation hazards in the future
+        Piercing: 0.65
+        Radiation: 0.25
         Caustic: 0.45
+        Poison: 0.4
   - type: ClothingSpeedModifier
     walkModifier: 0.95
     sprintModifier: 0.87
@@ -365,6 +369,9 @@
   name: judge's hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Has an additional layer of armor.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSteadyHands
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner.
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine
@@ -381,13 +388,14 @@
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.5
-        Slash: 0.6
-        Piercing: 0.5
-        Caustic: 0.8
-        Heat: 0.7 # Goobstation
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.55
+        Caustic: 0.75
+        Heat: 0.625
+        Radiation: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
@@ -410,6 +418,12 @@
   name: brigmedic hardsuit
   description: Special hardsuit of the guardian angel of the brig. It is the medical version of the security hardsuit.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFWoundWard
+    examine: wf-armor-spec-concussion-ward-examine
+    blocks:
+    - WFWolfmedConcussionWound
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): auto-tourniquet, plasma reserve and steady hands.
   - type: WFSteadyHands
   - type: WFPlasmaReserve
@@ -422,13 +436,14 @@
     highPressureMultiplier: 0.06
     lowPressureMultiplier: 1000
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.65
-        Slash: 0.65
+        Blunt: 0.7
+        Slash: 0.7
         Piercing: 0.6
-        Caustic: 0.3
-        Heat: 0.75 # Goobstation
+        Caustic: 0.75
+        Heat: 0.5
+        Radiation: 0.5
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -451,6 +466,9 @@
   name: warden's hardsuit
   description: A specialized riot suit geared to combat low pressure environments.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFBlastLiner
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): shock absorbers.
   - type: WFWoundWard
     examine: wf-armor-spec-shock-absorbers-examine
@@ -467,13 +485,14 @@
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.35
-        Slash: 0.45
-        Piercing: 0.40
-        Caustic: 0.7
-        Heat: 0.55 # Goobstation
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.475
+        Caustic: 0.6
+        Heat: 0.55
+        Radiation: 0.35
   - type: ClothingSpeedModifier
     walkModifier: 0.7
     sprintModifier: 0.7
@@ -513,14 +532,14 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.8
-        Slash: 0.8
-        Piercing: 0.6
-        Heat: 0.5
-        Radiation: 0.5
-        Caustic: 0.6
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.55
+        Heat: 0.55
+        Radiation: 0.6
+        Caustic: 0.75
   - type: ClothingSpeedModifier
     walkModifier: 0.9 # Mono
     sprintModifier: 0.9 # Mono
@@ -567,8 +586,8 @@
         Radiation: 0.1 # Mono 0.0 -> 0.1
         Caustic: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.95 # Mono
-    sprintModifier: 0.95 # Mono
+    walkModifier: 0.8 # Forge-Change: speed of the main branch
+    sprintModifier: 0.8 # Forge-Change: speed of the main branch
   - type: HeldSpeedModifier
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.45
@@ -600,6 +619,9 @@
   name: chief medical officer's hardsuit
   description: A special suit that protects against hazardous, low pressure environments. Built with lightweight materials for faster movement.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSterileWeave
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): plasma reserve, steady hands and emergency stasis weave.
   - type: WFSteadyHands
   - type: WFStasisWeave
@@ -612,12 +634,13 @@
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
         Caustic: 0.1
+        Poison: 0.1
   - type: ClothingSpeedModifier
     walkModifier: 1.10 # 0.9-> 1.10 - Mono
     sprintModifier: 1.10 # 0.95-> 1.10 - Mono
@@ -657,11 +680,11 @@
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.45
-        Slash: 0.65 # Mono 0.65 < 0.8
-        Piercing: 0.8 # Mono 0.8 < 0.9
+        Slash: 0.65
+        Piercing: 0.65
         Heat: 0.3
         Radiation: 0.1
         Caustic: 0.2
@@ -720,14 +743,14 @@
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.6
-        Slash: 0.5
+        Slash: 0.6
         Piercing: 0.45
-        Radiation: 0.5
+        Radiation: 0.4
         Caustic: 0.6
-        Heat: 0.55 # Goobstation
+        Heat: 0.525
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
@@ -820,14 +843,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.5
         Slash: 0.5
-        Piercing: 0.5
+        Piercing: 0.45
         Heat: 0.5
         Radiation: 0.5
         Caustic: 0.5
+        Shock: 0.9
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.9
@@ -864,14 +888,14 @@
   - type: Clothing
     sprite: Clothing/OuterClothing/Hardsuits/syndiemedic.rsi
   - type: Armor # Mono
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.5
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.55
         Heat: 0.5
-        Radiation: 0.35
-        Caustic: 0.2
+        Radiation: 0.5
+        Caustic: 0.3
   - type: ClothingSpeedModifier # Mono
     walkModifier: 0.93
     sprintModifier: 0.93
@@ -895,6 +919,9 @@
   name: elite hardsuit
   description: An elite version of the blood-red hardsuit, with improved mobility and fireproofing.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFPainDampener
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): ablative coat.
   - type: WFAblativeCoat
   - type: Sprite
@@ -912,14 +939,15 @@
   - type: FireProtection
     reduction: 0.8
   - type: Armor # Mono - Armor Value Changes
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.6
         Slash: 0.6
-        Piercing: 0.6
-        Heat: 0.35
-        Radiation: 0.1 # Mono: 0.01 -> 0.1
-        Caustic: 0.5
+        Piercing: 0.5
+        Heat: 0.4
+        Radiation: 0.15
+        Caustic: 0.4
+        Shock: 0.8
   - type: Item
     size: Huge
   - type: ClothingSpeedModifier
@@ -944,6 +972,7 @@
   name: commander hardsuit
   description: A bulked up version of the blood-red hardsuit, purpose-built for the commander of a boarding squad. Has significantly improved armor for those deadly front-lines firefights.
   components:
+  - type: ForgeAutoHelmet # Forge-Change
   # WOLFGATE(ArmorSpecialization): commander's weave.
   - type: WFWoundWard
     examine: wf-armor-spec-commander-examine
@@ -960,17 +989,18 @@
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor # Mono - Armor Value Changes
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.27
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.35
         Heat: 0.4
-        Radiation: 0.25
-        Caustic: 0.4
+        Radiation: 0.4
+        Caustic: 0.5
+        Shock: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 1.0
-    sprintModifier: 1.0
+    walkModifier: 0.925 # Forge-Change: speed of the main branch
+    sprintModifier: 0.925 # Forge-Change: speed of the main branch
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -1006,14 +1036,15 @@
     heatingCoefficient: 0.01
     coolingCoefficient: 0.01
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.2
-        Slash: 0.2
-        Piercing: 0.2
-        Heat: 0.2
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.4
         Radiation: 0.2
-        Caustic: 0.2
+        Caustic: 0.6
+        Shock: 0.6
   - type: ClothingSpeedModifier
     walkModifier: 0.9
     sprintModifier: 0.6 # 0.65-> 0.6 Mono
@@ -1166,6 +1197,9 @@
   name: pirate captain's hardsuit
   description: An ancient armored hardsuit, perfect for defending against space scurvy and toolbox-wielding scallywags.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFHaulFrame
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): concussion ward and plush lining.
   - type: WFWoundWard
     examine: wf-armor-spec-concussion-ward-examine
@@ -1215,6 +1249,21 @@
   name: ERT leader's hardsuit
   description: A protective hardsuit worn by the leader of an emergency response team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: ClothingSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.4
+        Heat: 0.45
+        Shock: 0.8
+        Radiation: 0.5
+        Caustic: 0.5
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): concussion ward and steady hands.
   - type: WFSteadyHands
   - type: WFWoundWard
@@ -1241,6 +1290,18 @@
   name: ERT chaplain's hardsuit
   description: A protective hardsuit worn by the chaplains of an Emergency Response Team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.375
+        Slash: 0.375
+        Piercing: 0.3
+        Heat: 0.375
+        Shock: 0.6
+        Radiation: 0.225
+        Caustic: 0.6
+  # Forge-Change-End
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertchaplain.rsi #if you change this, please update the humanoid.yml with a better markers sprite.
   - type: Clothing
@@ -1261,6 +1322,19 @@
   name: ERT engineer's hardsuit
   description: A protective hardsuit worn by the engineers of an emergency response team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.8
+        Heat: 0.8
+        Cold: 0.3
+        Shock: 0.6
+        Radiation: 0.05
+        Caustic: 0.8
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation and servo assist.
   - type: WFServoAssist
   - type: WFWoundWard
@@ -1289,6 +1363,17 @@
   name: ERT medic's hardsuit
   description: A protective hardsuit worn by the medics of an emergency response team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.5
+        Heat: 0.55
+        Radiation: 0.55
+        Caustic: 0.3
+  # Forge-Change-End
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/ERTSuits/ertmedical.rsi
   - type: Clothing
@@ -1309,6 +1394,18 @@
   name: ERT security's hardsuit
   description: A protective hardsuit worn by the security officers of an emergency response team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.475
+        Heat: 0.475
+        Radiation: 0.45
+        Caustic: 0.5
+        Shock: 0.9
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner and blast liner.
   - type: WFBlastLiner
   - type: WFWoundWard
@@ -1340,6 +1437,17 @@
   name: ERT janitor's hardsuit
   description: A protective hardsuit worn by the janitors of an emergency response team.
   components:
+  # Forge-Change-Start: values of the main branch
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.75
+        Radiation: 0.5
+        Caustic: 0
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): anti-slip treads and decon coating.
   - type: WFDeconCoating
   - type: NoSlip
@@ -1435,16 +1543,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.7
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.6
-        Heat: 0.1
-        Cold: 0.1
-        Shock: 0.1
-        Radiation: 0.1
-        Caustic: 0.1
+        Blunt: 0.525
+        Slash: 0.525
+        Piercing: 0.475
+        Heat: 0.375
+        Shock: 0.8
+        Radiation: 0.15
+        Caustic: 0.4
   - type: ClothingSpeedModifier
     walkModifier: 1.0
     sprintModifier: 1.0

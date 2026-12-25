@@ -31,13 +31,6 @@ public sealed partial class AudioTab : Control
             scale: ContentAudioSystem.MasterVolumeMultiplier);
         masterVolume.ImmediateValueChanged += OnMasterVolumeSliderChanged;
 
-        // Corvax-Frontier-Barks-start
-        Control.AddOptionPercentSlider(
-            ForgeCCVars.BarksVolume,
-            SliderVolumeBarks,
-            scale: ContentAudioSystem.BarksMultiplier);
-        // Corvax-Frontier-Barks-end
-
         // Corvax-TTS-Start
         Control.AddOptionPercentSlider(
             ForgeCCVars.TTSVolume,
@@ -111,6 +104,7 @@ public sealed partial class AudioTab : Control
         Control.AddOptionCheckBox(MonoCVars.CombatMusicEnabled, CombatMusicCheckBox);
         // Mono end
         Control.AddOptionCheckBox(SpeechVoiceCVars.Enabled, SpeechVoicesCheckBox); // WOLFGATE(Voice)
+        Control.AddOptionCheckBox(ForgeCCVars.LocalTTSEnabled, TtsCheckBox); // Forge-Change
         Control.AddOptionCheckBox(CCVars.LobbyMusicEnabled, LobbyMusicCheckBox);
         Control.AddOptionCheckBox(CCVars.RestartSoundsEnabled, RestartSoundsCheckBox);
         Control.AddOptionCheckBox(CCVars.EventMusicEnabled, EventMusicCheckBox);

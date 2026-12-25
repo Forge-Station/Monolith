@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared.Body.Part;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.DoAfter;
 using Content.Shared.Inventory;
@@ -37,7 +38,7 @@ public enum ForgePlateKind : byte
     Heavy,
 }
 
-/// <summary>Suit class, by how much the suit slows its wearer. Sets the suit's percentage and what plates it takes.</summary>
+/// <summary>Suit class, by how much the suit slows its wearer. Sets its zones and what plates it takes.</summary>
 [Serializable, NetSerializable]
 public enum ForgeSuitClass : byte
 {
@@ -48,7 +49,7 @@ public enum ForgeSuitClass : byte
 
 /// <summary>
 /// An armour plate. Inserted into a <see cref="ForgePlateCarrierComponent"/> slot it takes the hits on its zone on its
-/// durability; only what it cannot hold reaches the body. A plate at zero durability is destroyed.
+/// durability and stops most of each. A plate at zero durability is destroyed.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ForgeArmorPlateComponent : Component
@@ -80,6 +81,12 @@ public sealed partial class ForgeArmorPlateComponent : Component
     /// <summary>How much more a melee blow wears the plate than a shot of the same damage.</summary>
     [DataField, AutoNetworkedField]
     public float MeleeMultiplier = 1f;
+
+    /// <summary>
+    /// Share of a hit the intact plate stops, or null for its kind's default: light 70%, normal 80%, heavy 90%.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float? Hold;
 
     /// <summary>Stamina damage dealt to the wearer per point of damage the plate holds.</summary>
     [DataField, AutoNetworkedField]
@@ -116,7 +123,7 @@ public sealed partial class ForgeArmorPlateComponent : Component
 
 /// <summary>
 /// Clothing that holds armour plates in zone slots: every combat suit, vest and helmet. The suit's class follows its
-/// speed penalty unless set, and decides its percentage, its zones and the plate kinds it takes.
+/// speed penalty unless set, and decides its zones and the plate kinds it takes.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ForgePlateCarrierComponent : Component
@@ -125,9 +132,12 @@ public sealed partial class ForgePlateCarrierComponent : Component
     [DataField, AutoNetworkedField]
     public ForgeSuitClass? Class;
 
-    /// <summary>Share of a hit the suit takes off before it reaches the plate, or null for the class default.</summary>
-    [DataField, AutoNetworkedField]
-    public float? Percent;
+    /// <summary>
+    /// How much of the suit's armour a body part gets: 0.8 on Arm turns a 50% reduction into 40%. Parts not listed get all
+    /// of it. The head only counts while the suit's helmet is on.
+    /// </summary>
+    [DataField]
+    public Dictionary<BodyPartType, float> PartProtection = new();
 
     /// <summary>The zones with a plate slot, or null for the class default: chest for light, all limbs for the rest.</summary>
     [DataField, AutoNetworkedField]

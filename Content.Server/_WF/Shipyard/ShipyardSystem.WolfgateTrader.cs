@@ -169,7 +169,11 @@ public sealed partial class ShipyardSystem
     /// </summary>
     public int GetShipResaleValue(EntityUid console, EntityUid shuttle)
     {
-        return CalculateShipResaleValue(new Entity<ShipyardConsoleComponent?>(console, null), GetShipAppraisal(shuttle));
+        /// Forge-Change-Start: by the purchase price when it is on record
+        return TryComp<ShipyardConsoleComponent>(console, out var comp)
+            ? CalculateShipSaleValue((console, comp), shuttle)
+            : 0;
+        /// Forge-Change-End
     }
 
     #endregion
@@ -181,7 +185,7 @@ public sealed partial class ShipyardSystem
     /// Everything taken off here is put back by the system that owns it or by the buyer's deed; what
     /// survives a sale on purpose, such as the repair record, is left alone.
     /// </summary>
-    public void StripForResale(EntityUid grid)
+    public void StripForResale(EntityUid grid, bool sameOwner = false) // Forge-Change: sameOwner, for the account hangar
     {
         RemComp<ShuttleDeedComponent>(grid);
         RemComp<ShipOwnershipComponent>(grid);
@@ -192,7 +196,7 @@ public sealed partial class ShipyardSystem
 
         // Guests the seller waved aboard, by card and by borg, and the seller's allow list, codes, door rules and seals.
         RemComp<ShipGuestAccessComponent>(grid);
-        _wfShipAccess.ClearForResale(grid);
+        _wfShipAccess.ClearForResale(grid, sameOwner); // Forge-Change
 
         // Job slots and the station they were counted against; the console saves them again on power loss.
         RemComp<ShuttleConsoleJobSlotsComponent>(grid);

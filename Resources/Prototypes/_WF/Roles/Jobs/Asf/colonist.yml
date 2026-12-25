@@ -3,6 +3,7 @@
   name: wf-asf-job-colonist
   description: wf-asf-job-colonist-description
   playTimeTracker: JobWFAsfColonist
+  setPreference: false # Forge-Change: job disabled
   startingGear: WFAsfColonistGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

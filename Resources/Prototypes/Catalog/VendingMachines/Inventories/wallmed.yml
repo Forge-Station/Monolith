@@ -23,5 +23,9 @@
     WFWolfmedKetorolacPillCanister: 1 # WOLFGATE(Wolfmed): ITEMS: the strongest mild painkiller.
     WFWolfmedOsteogenPillCanister: 2 # WOLFGATE(Wolfmed): ITEMS: knits a simple fracture without surgery.
     WFWolfmedOsteogenChemistryBottle: 1 # WOLFGATE(Wolfmed): ITEMS: osteogen beside the epinephrine bottles.
+    # Forge-Change-Start: surgical medicines
+    ForgeRegenerinPillCanister: 1
+    ForgeCoagulinPen: 2
+    # Forge-Change-End
   contrabandInventory:
     PowerCellSmall: 2

@@ -34,6 +34,11 @@ public sealed class WFContract
     /// <summary>Supply lines: index into the objective's goods, and how many.</summary>
     public List<(int Line, int Count)> Goods = new();
 
+    /// Forge-Change-Start: genetics contracts
+    /// <summary>The gene a <see cref="WFContractGoods.Gene"/> line asks for.</summary>
+    public Content.Server._Forge.Genetics.GeneOrder? Gene;
+    /// Forge-Change-End
+
     /// <summary>The encounter a bounty is on.</summary>
     public ProtoId<Shared._WF.Encounters.WFEncounterPrototype>? Encounter;
 

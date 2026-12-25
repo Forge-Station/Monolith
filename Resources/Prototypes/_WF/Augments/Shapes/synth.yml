@@ -1,0 +1,9 @@
+- type: wfAugmentShape
+  id: WFAugmentShapeSynthLArm
+  baseSprites:
+  - MobSynthLArm
+
+- type: wfAugmentShape
+  id: WFAugmentShapeSynthRArm
+  baseSprites:
+  - MobSynthRArm

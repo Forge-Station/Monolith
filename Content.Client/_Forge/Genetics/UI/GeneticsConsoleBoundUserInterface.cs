@@ -1,4 +1,5 @@
 using Content.Shared._Forge.Genetics;
+using Content.Shared.Containers.ItemSlots;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -23,6 +24,9 @@ public sealed class GeneticsConsoleBoundUserInterface : BoundUserInterface
 
         _window.EjectButton.OnPressed += _ =>
             SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Eject));
+        _window.TubeButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent("tube"));
+        _window.OnPrint += geneId =>
+            SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Print, geneId));
         _window.OnDeactivate += geneId =>
             SendMessage(new GeneticsConsoleActionMessage(GeneticsConsoleAction.Deactivate, geneId));
     }

@@ -333,14 +333,11 @@ public sealed partial class AtmosphereSystem
             return;
 
         var ratio = 1f / (count + 1);
-        var totalTemperature = 0f;
 
         foreach (var adj in tile.AdjacentTiles)
         {
             if (adj?.Air == null)
                 continue;
-
-            totalTemperature += adj.Temperature;
 
             // Remove a bit of gas from the adjacent ratio...
             var mix = adj.Air.RemoveRatio(ratio);
@@ -349,8 +346,8 @@ public sealed partial class AtmosphereSystem
             Merge(tile.Air, mix);
         }
 
-        // New temperature is the arithmetic mean of the sum of the adjacent temperatures...
-        tile.Air.Temperature = totalTemperature / count;
+        /// Forge-Change: Merge already mixed the temperatures by heat capacity. Overwriting that with the mean of the
+        /// neighbours' floor temperatures made or destroyed heat, and so pressure.
     }
 
     /// <summary>

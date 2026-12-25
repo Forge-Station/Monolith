@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client.UserInterface.Screens;
@@ -83,10 +84,10 @@ public sealed partial class WFCockpitView
         if (!frame.WorldShown)
         {
             // Bubbles have no world view to speak over, so the clip keeps them off screen; chat still carries the speech.
-            _speechClip.Arrange(UIBox2.FromDimensions(frame.Mfd.TopLeft, Vector2.Zero));
+            _speechClip.Arrange(ForgeBox.FromDimensions(frame.Mfd.TopLeft, Vector2.Zero));
             var stripHeight = Math.Min(_crewAlerts.DesiredSize.Y, frame.Alerts.Height);
-            _crewAlerts.Arrange(UIBox2.FromDimensions(frame.Alerts.TopLeft, new Vector2(frame.Alerts.Width, stripHeight)));
-            _votes.Arrange(UIBox2.FromDimensions(frame.Votes.TopLeft,
+            _crewAlerts.Arrange(ForgeBox.FromDimensions(frame.Alerts.TopLeft, new Vector2(frame.Alerts.Width, stripHeight)));
+            _votes.Arrange(ForgeBox.FromDimensions(frame.Votes.TopLeft,
                 new Vector2(Math.Min(VoteWidth, frame.Votes.Width), frame.Votes.Height)));
             return;
         }
@@ -94,9 +95,9 @@ public sealed partial class WFCockpitView
         // Speech bubbles use screen coordinates; the clip keeps them inside the world view without moving the origin.
         _speechClip.Arrange(world);
         var alertHeight = Math.Min(_crewAlerts.DesiredSize.Y, Math.Max(1, world.Height - 12));
-        _crewAlerts.Arrange(UIBox2.FromDimensions(new Vector2(world.Right - 150, world.Top + 6), new Vector2(144, alertHeight)));
+        _crewAlerts.Arrange(ForgeBox.FromDimensions(new Vector2(world.Right - 150, world.Top + 6), new Vector2(144, alertHeight)));
         var voteWidth = Math.Max(140, Math.Min(340, world.Width - 164));
-        _votes.Arrange(UIBox2.FromDimensions(world.TopLeft + new Vector2(6),
+        _votes.Arrange(ForgeBox.FromDimensions(world.TopLeft + new Vector2(6),
             new Vector2(voteWidth, Math.Max(0, Math.Min(world.Height - 12, _votes.DesiredSize.Y)))));
     }
 }

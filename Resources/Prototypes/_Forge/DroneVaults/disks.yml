@@ -1,0 +1,194 @@
+# Technology disks in vault cases. Combat and shield disks lie only in the armory cases, the rest in research ones.
+
+- type: entity
+  abstract: true
+  parent: MarkerBasePlaceFree
+  id: ForgeDroneVaultDiskBase
+  name: drone vault tech disk
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _Mono/Objects/Specific/Research/researchdisk.rsi
+      state: icon
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskCombatT1
+  suffix: Combat, T1
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskTSFLecter
+      - id: TechDiskTSFDrozd
+      - id: TechDiskTSFBandit
+      - id: TechDiskC20r
+      - id: TechDiskM90
+      - id: TechDiskUniversalShipAmmo
+        weight: 2
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskCombatT21
+  suffix: Combat, T2-1
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskTSFAnnie
+      - id: TechDiskBulldog
+      - id: TechDiskHristov
+      - id: TechDiskMla73
+      - id: TechDiskEnergyWeapons
+      - id: TechDiskMechWeaponsMedium
+      - id: TechDiskUniversalShipAmmoAdvanced
+        weight: 2
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskCombatT22
+  suffix: Combat, T2-2
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskOmegaGunnery
+        weight: 3
+      - id: TechDiskTSFICWS
+        weight: 2
+      - id: TechDiskEnergyWeapons
+        weight: 2
+      - id: TechDiskMechWeaponsHeavy
+        weight: 2
+      - id: TechDiskUniversalShipAmmoAdvanced
+        weight: 3
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskShieldT21
+  suffix: Shield, T2-1
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskShields
+        weight: 2
+      - id: TechDiskForgeFSGCivilianT3
+        weight: 3
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskShieldT22
+  suffix: Shield, T2-2
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskForgeFSGCivilianT3
+        weight: 2
+      - id: TechDiskForgeFSG900P
+        weight: 2
+      - id: TechDiskForgeFSGT4Specialists
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskResearchT1
+  suffix: Research, T1
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskCivBluespaceBags
+      - id: TechDiskRCD
+      - id: TechDiskMechCiv
+      - id: TechDiskCivShipComps
+      - id: TechDiskCivBackpackWaterTank
+      - id: TechDiskCivAdvancedTools
+      - id: TechDiskCivTranslationBasic
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskResearchT21
+  suffix: Research, T2-1
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskCivMicroreactors
+        weight: 2
+      - id: TechDiskCivAdvancedTools
+        weight: 2
+      - id: TechDiskMechHeavyIndustrial
+      - id: TechDiskMechGygax
+      - id: TechDiskMechEWAR
+      - id: TechDiskMechIFF
+
+- type: entity
+  parent: ForgeDroneVaultDiskBase
+  id: ForgeDroneVaultDiskResearchT22
+  suffix: Research, T2-2
+  components:
+  - type: EntityTableSpawner
+    offset: 0
+    table: !type:GroupSelector
+      children:
+      - id: TechDiskTierBS4
+        weight: 2
+      - id: TechDiskSpeedBoots
+      - id: TechDiskBluespaceBags
+      - id: TechDiskTranslationPreFracture
+      - id: TechDiskBoardingScrambler
+        weight: 0.5
+      - id: TechDiskMechS4Base
+      - id: TechDiskMechS2Base
+
+# The only way to unlock the leviathan boards. Printing one still takes a leviathan's organ.
+- type: entity
+  parent: TechDiskBase
+  id: TechDiskForgeT5Gunnery
+  name: tier 5 ship weapons tech disk
+  description: A disk that adds the three tier 5 ship weapon boards to a server's recipes. Printing each one takes a leviathan's organ.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      map: ["enum.DamageStateVisualLayers.Base"]
+      color: "#e0503c"
+    - state: label
+    - state: protect
+    - state: holo
+      shader: unshaded
+  - type: TechnologyDisk
+    recipes:
+    - WeaponTurretForgeStarfireCircuitboard
+    - WeaponTurretForgeVoidMawCircuitboard
+    - WeaponTurretForgeIonHarpoonCircuitboard
+
+- type: entity
+  parent: TechDiskBase
+  id: TechDiskForgeT5Shields
+  name: tier 5 ship shields tech disk
+  description: A disk that adds the three tier 5 ship shield boards to a server's recipes. Printing each one takes a leviathan's organ.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      map: ["enum.DamageStateVisualLayers.Base"]
+      color: "#5a8cff"
+    - state: label
+    - state: protect
+    - state: holo
+      shader: unshaded
+  - type: TechnologyDisk
+    recipes:
+    - MachineShieldForgeDrakeMantleCircuitboard
+    - MachineShieldForgeWormCoilCircuitboard
+    - MachineShieldForgeMedusaVeilCircuitboard

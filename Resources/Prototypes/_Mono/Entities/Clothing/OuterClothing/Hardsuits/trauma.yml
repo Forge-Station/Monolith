@@ -49,19 +49,19 @@
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.7
+        Blunt: 0.6
+        Slash: 0.6
+        Piercing: 0.6
         Heat: 0.8
-        Radiation: 0.6
-        Caustic: 0.7
+        Radiation: 0.5
+        Caustic: 0.4
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.50
   - type: ClothingSpeedModifier
-    walkModifier: 1.15
-    sprintModifier: 1.15
+    walkModifier: 1.1 # Forge-change 1.15-> 1.1
+    sprintModifier: 1.1 # Forge-change 1.15-> 1.1
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -80,6 +80,7 @@
   name: Armed Trauma Unit T-53 tacsuit # WOLFGATE(ArmorBalance): grammar pass.
   description: Developed for extracting mission-critical patients under heavy fire, this is the standard gear of the Armed Trauma Unit's captain, with heavy plating and an integrated long-range mass scanner to match.
   components:
+  - type: ForgeAutoHelmet # Forge-Change
   # WOLFGATE(ArmorSpecialization): trauma gel, plasma reserve and emergency stasis weave.
   - type: WFStasisWeave
   - type: WFPlasmaReserve
@@ -99,14 +100,15 @@
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.4
-        Heat: 0.55
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.45
+        Heat: 0.45
         Radiation: 0.5
-        Caustic: 0.6
+        Caustic: 0.4
+        Shock: 0.7
   - type: StaminaDamageResistance
     coefficient: 0.55
   - type: ClothingSpeedModifier

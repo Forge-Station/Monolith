@@ -36,6 +36,10 @@ public abstract class PathRequest
     public readonly int CollisionLayer;
     public readonly int CollisionMask;
 
+    /// Forge-Change-Start: a cancelled search is dropped instead of being run to the end
+    public readonly CancellationToken CancelToken;
+    /// Forge-Change-End
+
     #endregion
 
     public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
@@ -44,6 +48,7 @@ public abstract class PathRequest
         Flags = flags;
         CollisionLayer = layer;
         CollisionMask = mask;
+        CancelToken = cancelToken; // Forge-Change
         Tcs = new TaskCompletionSource<PathResult>(cancelToken);
     }
 }
@@ -56,6 +61,15 @@ public sealed class AStarPathRequest : PathRequest
     /// How close we need to be to the end node to be considered as arrived.
     /// </summary>
     public float Distance;
+
+    /// Forge-Change-Start: long walks may search further than the usual limit
+    public int NodeLimit = PathfindingSystem.NodeLimit;
+
+    /// <summary>Nodes a long search expanded in earlier ticks, so that its limit holds for the whole search.</summary>
+    public int Expanded;
+
+    public bool Long => NodeLimit > PathfindingSystem.NodeLimit;
+    /// Forge-Change-End
 
     public AStarPathRequest(
         EntityCoordinates start,

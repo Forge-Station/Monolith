@@ -21,7 +21,7 @@ public sealed partial class CustomMarkingSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!; // Forge-Change
 
     /// <summary>Layer keys are numbered, so this is also the most markings one body can show.</summary>
-    private const int MaxLayers = CustomMarkingRules.MaxWornCap;
+    private const int MaxLayers = CustomMarkingRules.MaxWornCap + CustomMarkingRules.FaceCount; // Forge-Change: mood faces come on top
 
     /// <summary>The layers hair, frills and ears are drawn on.</summary>
     private static readonly HumanoidVisualLayers[] HeadLayers =
@@ -261,6 +261,24 @@ public sealed partial class CustomMarkingSystem : EntitySystem
             if (ent.Comp.HiddenCustomMarkings.Contains(marking) || !TryGetArt(marking.Hash, out var rsi))
                 continue;
 
+            // Forge-Change-Start: a Protogen's mood face waits hidden for its mood (ProtogenFaceVisualsSystem) and
+            // erases nothing, as it is not there most of the time. Nobody else has a visor to show it on.
+            if (CustomMarkingRules.IsFace(marking.Placement))
+            {
+                if (!Content.Shared._Forge.Protogen.ProtogenFrames.InFamily(_prototype, ent.Comp.Species))
+                    continue;
+
+                var over = GetLayerIndex(sprite, marking.Placement);
+                if (ArtFor(sprite, marking, rsi, over)?.Rsi is not { } face)
+                    continue;
+
+                var faceLayer = _sprite.AddRsiLayer(sprite, CustomMarkingResources.State, face, over);
+                _sprite.LayerMapSet(sprite, LayerKey(i), faceLayer);
+                _sprite.LayerSetVisible(sprite, faceLayer, false);
+                continue;
+            }
+            // Forge-Change-End
+
             // Art on the body goes without the pixels that lay on a hidden body part.
             var depth = GetLayerIndex(sprite, marking.Placement);
             if (ArtFor(sprite, marking, rsi, depth) is not { } shown)
@@ -323,6 +341,10 @@ public sealed partial class CustomMarkingSystem : EntitySystem
                 break;
             case CustomMarkingPlacement.Hair:
                 return GetIndexOverHead(sprite);
+            // Forge-Change-Start: mood faces are drawn where the normal face is
+            case >= CustomMarkingPlacement.FaceHappy and <= CustomMarkingPlacement.FaceTalk:
+                return GetIndexOverHead(sprite);
+            // Forge-Change-End
             case CustomMarkingPlacement.Front:
                 if (_sprite.LayerMapTryGet(sprite, "helmetcover", out index, false))
                     return index;

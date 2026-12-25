@@ -1,0 +1,7 @@
+# Available alongside the ordinary wristwatch in the shared contractor trinket group.
+- type: loadout
+  id: WFPlanetTimepiece
+  price: 0
+  storage:
+    back:
+    - WFPlanetTimepiece

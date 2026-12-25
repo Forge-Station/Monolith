@@ -193,7 +193,9 @@ trader-shipyard-response-civilian = Полный список гражданск
 trader-shipyard-prompt-expedition = Есть ли что-нибудь, предназначенное для экспедиций?
 trader-shipyard-response-expedition = Длинные корпуса, вот они.
 trader-shipyard-prompt-sr = Я слышал о колониальных кораблях - есть в наличии?
-trader-shipyard-response-sr = Список сотрудников. Кредиты говорят сами за себя.
+# Forge-Change-Start: credits are called thalers
+trader-shipyard-response-sr = Список сотрудников. Талеры говорят сами за себя.
+# Forge-Change-End
 trader-shipyard-prompt-who = Что вы делаете?
 trader-shipyard-response-who = Агент Судоверфи, прямые продажи с завода. Каждый корпус в моих списках приходит с линии без изменений, передаётся вам сразу. Я не покупаю обратно - если вы закончили с одним, Бенни в конце коридора занимается обменами.
 

@@ -98,7 +98,7 @@ public sealed class WFLatticeStationTest
             Assert.That(entities.GetComponent<WFLatticeAnchorComponent>(relay).Active, Is.True, "the parked relay didn't take hold.");
             Assert.That(field.Anchors, Has.Count.EqualTo(4), "three primaries and the relay should hold the field.");
             var meta = entities.GetComponent<MetaDataComponent>(stations[2]).EntityName;
-            Assert.That(meta, Does.StartWith("DEAD ANCHOR"), "a lost anchor's station still looks alive on radar.");
+            Assert.That(meta, Does.StartWith(Robust.Shared.Localization.Loc.GetString("wf-lattice-station-name-dead", ("anchor", "|")).Split('|')[0])/* Forge-Change: localized */, "a lost anchor's station still looks alive on radar.");
             Assert.That(entities.GetComponent<Content.Shared.Shuttles.Components.IFFComponent>(stations[2]).Color, Is.EqualTo(Color.FromHex("#6e6e6e")),
                 "a lost anchor's station isn't greyed out.");
 

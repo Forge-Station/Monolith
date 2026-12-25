@@ -115,7 +115,7 @@ public sealed partial class HealthAnalyzerSystem
             report.Liver = _vitalsToxin.GetLiver(body);
         }
 
-        var radiation = _vitalsRadiation.GetRadiation(body);
+        var radiation = _vitalsRadiation.GetDose(body); // Forge-Change: cellular damage counts too
         if (radiation > 0f)
         {
             report.Radiation = radiation;

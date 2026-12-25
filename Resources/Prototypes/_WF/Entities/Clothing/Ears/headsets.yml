@@ -71,3 +71,18 @@
       key_slots:
       - EncryptionKeyCommon
       - WFAsfEncryptionKey
+
+- type: entity
+  parent: ClothingHeadset
+  id: ClothingHeadsetTsfCivilian
+  name: TSF radio
+  components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd

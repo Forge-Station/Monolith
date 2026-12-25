@@ -29,6 +29,13 @@ public static class WFBiotypeGates
     /// <summary>Whether the trait lists the profile's effective biotype in its biotype blacklist.</summary>
     public static bool TraitBlocked(TraitPrototype trait, HumanoidCharacterProfile profile, IPrototypeManager protoManager)
     {
+        // Forge-Change-Start: a species can share another one's trait restrictions
+        if (protoManager.TryIndex(profile.Species, out var species) &&
+            species.TraitsAs is { } traitsAs &&
+            trait.SpeciesBlacklist.Contains(traitsAs))
+            return true;
+        // Forge-Change-End
+
         return trait.BiotypeBlacklist.Count > 0 && trait.BiotypeBlacklist.Contains(Effective(profile, protoManager));
     }
 }

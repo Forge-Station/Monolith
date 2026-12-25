@@ -1,14 +1,14 @@
 <Document>
-  # Canine
+  # Псовый
 
-  Canines are Vulpkanin in everything but the face. Same build, same reflexes, same short temper about
-  cold weather.
+  Псовые — это вульпканины во всём, кроме морды. То же телосложение, те же рефлексы и та же
+  нелюбовь к холодам.
 
-  Where a Vulpkanin's muzzle is part of the face they were born with, a Canine's is not: pick the snout you
-  want in character setup and change it whenever you like. Everything else - ears, tail, markings, the
-  Canilunzt they grew up speaking - is Vulpkanin.
+  У вульпканина морда — часть лица, с которым он родился, а у псового нет: выберите понравившуюся
+  морду в редакторе персонажа и меняйте её когда угодно. Всё остальное — уши, хвост, отметины и
+  канилунцт, на котором они говорят с детства, — вульпканинское.
 
   <Box>
-    <GuideEntityEmbed Entity="WFMobCanine" Caption="Canine"/>
+    <GuideEntityEmbed Entity="WFMobCanine" Caption="Псовый"/>
   </Box>
 </Document>

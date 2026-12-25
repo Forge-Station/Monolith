@@ -1,0 +1,9 @@
+- type: cargoProduct
+  id: WFXenobiologyStarter
+  icon:
+    sprite: _WF/Xenobiology/Mobs/slimesBaby.rsi
+    state: base
+  product: WFCrateXenobiologyStarter
+  cost: 4000
+  category: cargoproduct-category-name-science
+  group: market

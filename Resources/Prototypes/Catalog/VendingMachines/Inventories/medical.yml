@@ -26,6 +26,14 @@
     WFWolfmedOxycodoneChemistryBottle: 1 # WOLFGATE(Wolfmed): ITEMS: the strongest painkiller, easy to overdose.
     WFWolfmedOsteogenPillCanister: 3 # WOLFGATE(Wolfmed): ITEMS: knits a simple fracture without surgery.
     WFWolfmedOsteogenChemistryBottle: 2 # WOLFGATE(Wolfmed): ITEMS: osteogen for a syringe or a pill press.
+    # Forge-Change-Start: surgical medicines
+    ForgeRegenerinPillCanister: 3
+    ForgeCoagulinPen: 3
+    ForgeCoagulinChemistryBottle: 1
+    ForgeOrganostatChemistryBottle: 2
+    ForgeCerebrinChemistryBottle: 2
+    ForgeSurgicalStabilizerChemistryBottle: 2
+    # Forge-Change-End
     Cautery: 1 # WOLFGATE(Wolfmed): ITEMS: the surgical basics a wound procedure names.
     Hemostat: 1 # WOLFGATE(Wolfmed): ITEMS
     Bonesetter: 1 # WOLFGATE(Wolfmed): ITEMS

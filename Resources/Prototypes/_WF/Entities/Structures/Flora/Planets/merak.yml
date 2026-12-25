@@ -1,0 +1,20 @@
+# Sweet and sticky: sugar for the still.
+- type: entity
+  id: WFAgaveSap
+  parent: WFWildProduceBase
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/aloe.rsi
+    color: "#d9b25a"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Sugar
+          Quantity: 6
+        - ReagentId: Nutriment
+          Quantity: 2

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Robust.Client.Graphics;
@@ -84,7 +85,7 @@ public sealed class WFCockpitCoordinates : Control
         var width = MathF.Max(0, PixelWidth - 2 * inset);
         var y = WFGaugeScale.StripOffset(PixelHeight, 44 * UIScale);
         WFInstrumentText.DrawFitted(handle, _small, _caption,
-            UIBox2.FromDimensions(new Vector2(inset, y + 2 * UIScale), new Vector2(width, 12 * UIScale)),
+            ForgeBox.FromDimensions(new Vector2(inset, y + 2 * UIScale), new Vector2(width, 12 * UIScale)),
             UIScale, digital ? skin.TextMuted : skin.Text);
 
         var top = y + 15 * UIScale;
@@ -92,17 +93,17 @@ public sealed class WFCockpitCoordinates : Control
         var edge = 4 * UIScale;
         if (_position == null)
             WFInstrumentText.DrawFitted(handle, _digits, _offline,
-                UIBox2.FromDimensions(new Vector2(inset + edge, top), new Vector2(MathF.Max(0, width - 2 * edge), height)),
+                ForgeBox.FromDimensions(new Vector2(inset + edge, top), new Vector2(MathF.Max(0, width - 2 * edge), height)),
                 UIScale, skin.TextMuted);
         else
         {
             var half = MathF.Max(0, (width - 2 * edge) / 2);
             var color = skin.Accent;
             WFInstrumentText.DrawReading(handle, _digits, _xText, _x,
-                UIBox2.FromDimensions(new Vector2(inset + edge, top), new Vector2(half - UIScale, height)),
+                ForgeBox.FromDimensions(new Vector2(inset + edge, top), new Vector2(half - UIScale, height)),
                 UIScale, color, skin.TextMuted, true);
             WFInstrumentText.DrawReading(handle, _digits, _yText, _y,
-                UIBox2.FromDimensions(new Vector2(PixelWidth / 2f + UIScale, top), new Vector2(half - UIScale, height)),
+                ForgeBox.FromDimensions(new Vector2(PixelWidth / 2f + UIScale, top), new Vector2(half - UIScale, height)),
                 UIScale, color, skin.TextMuted, true);
             handle.DrawLine(new Vector2(PixelWidth / 2f, top + 3 * UIScale),
                 new Vector2(PixelWidth / 2f, top + height - 3 * UIScale), skin.EdgeSoft);

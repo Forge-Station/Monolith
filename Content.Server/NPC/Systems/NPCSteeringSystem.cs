@@ -507,7 +507,11 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
         steering.ForceRepath = false;
         ScheduleNextRepath(steering);
 
-        var flags = _pathfindingSystem.GetFlags(uid);
+        /// Forge-Change-Start: minds other than HTN set their flags on the steering component
+        var flags = _pathfindingSystem.GetFlags(uid) | steering.Flags;
+        /// Forge-Change-End
+
+        var token = steering.PathfindToken.Token; // Forge-Change
 
         var result = await _pathfindingSystem.GetPathSafe(
             uid,
@@ -515,7 +519,13 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             steering.Coordinates,
             steering.Range,
             steering.PathfindToken.Token,
-            flags);
+            flags,
+            steering.PathNodeLimit); // Forge-Change: PathNodeLimit
+
+        /// Forge-Change-Start: the walk was called off or has a newer request by now
+        if (token.IsCancellationRequested)
+            return;
+        /// Forge-Change-End
 
         steering.PathfindToken = null;
 

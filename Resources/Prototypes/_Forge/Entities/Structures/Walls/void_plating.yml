@@ -8,10 +8,10 @@
   suffix: ""
   components:
   - type: Sprite
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi
     color: "#6b5b8c"
   - type: Icon
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi
   - type: IconSmooth
     key: walls
     base: plastitanium
@@ -68,11 +68,11 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi
     state: state0
     color: "#6b5b8c"
   - type: Icon
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi
     state: state0
   - type: IconSmooth
     mode: Diagonal
@@ -130,10 +130,10 @@
   description: Void plating threaded with medusa ion lattice. Absorbs EMP pulses so consoles behind it keep working.
   components:
   - type: Sprite
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi
     color: "#88a0ff"
   - type: Icon
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi
   - type: EmpAbsorbingWall
     absorbFraction: 0.35
     absorbDamage:
@@ -156,11 +156,11 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi
     state: state0
     color: "#88a0ff"
   - type: Icon
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi
     state: state0
   - type: EmpAbsorbingWall
     absorbFraction: 0.35

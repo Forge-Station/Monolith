@@ -1,4 +1,4 @@
-# Rare deep-space leviathan encounters (60–120 km from sector origin).
+# Rare deep-space leviathan encounters (40–120 km from sector origin).
 
 - type: entityTable
   id: ForgeLeviathanEventsTable
@@ -24,7 +24,7 @@
     maxOccurrences: 1
   - type: ForgeSpaceMobSpawnRule
     prototype: MobForgeVoidDrakeAI
-    minDistance: 60000
+    minDistance: 40000
     maxDistance: 120000
 
 - type: entity
@@ -43,7 +43,7 @@
     maxOccurrences: 1
   - type: ForgeSpaceMobSpawnRule
     prototype: MobForgeVoidWormAI # Forge-Change: AI variant carries the kill announce
-    minDistance: 60000
+    minDistance: 40000
     maxDistance: 120000
 
 - type: entity
@@ -62,5 +62,5 @@
     maxOccurrences: 1
   - type: ForgeSpaceMobSpawnRule
     prototype: MobForgeVoidMedusaAI
-    minDistance: 60000
+    minDistance: 40000
     maxDistance: 120000

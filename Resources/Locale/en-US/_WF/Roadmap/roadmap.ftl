@@ -1,3 +1,4 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 wf-roadmap-button = Roadmap
 wf-roadmap-window-title = Roadmap
 wf-roadmap-header = [font size=24]ROADMAP [bold]{ $year }[/bold][/font]
@@ -26,7 +27,7 @@ wf-roadmap-item-encounters-desc = NPC-crewed ships roam the sector: patrols, fre
 wf-roadmap-item-ship-shields = Ship shields
 wf-roadmap-item-ship-shields-desc = A reworked shield with new effects that also stops collisions, flak and mines. Shunt it toward one side for stronger cover there.
 wf-roadmap-item-species = New species
-wf-roadmap-item-species-desc = New playable species from HardLight and Starlight, including Avali, Shadekin and Protogens, plus Wolfgate's own Canines, with their own markings, voices, languages and medicine.
+wf-roadmap-item-species-desc = New playable species from HardLight and Starlight, including Avali, Shadekin and Protogens, plus Forgespace's own Canines, with their own markings, voices, languages and medicine.
 wf-roadmap-item-custom-markings = Custom markings
 wf-roadmap-item-custom-markings-desc = Draw your own markings in a pixel editor or import a PNG, animate them, and wear up to four on a character.
 wf-roadmap-item-appearance = Appearance options
@@ -55,7 +56,7 @@ wf-roadmap-item-dredger = The Dredger
 wf-roadmap-item-dredger-desc = A salvage-class ship, with its own plushie.
 wf-roadmap-item-tethers = Ropes and harpoons
 wf-roadmap-item-tethers-desc = Ropes, anchor eyes, a ship harpoon turret and power cords between grids.
-wf-roadmap-item-interface = Wolfgate interface
+wf-roadmap-item-interface = Forgespace interface
 wf-roadmap-item-interface-desc = A new lobby, character creator and HUD, with Futurist and Retro skins.
 wf-roadmap-item-prediction = Projectile prediction
 wf-roadmap-item-prediction-desc = Your own shots leave the barrel the moment you fire. Ported from RMC-14.

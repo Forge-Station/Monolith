@@ -16,9 +16,11 @@
   id: WFMinecraftia
   path: /Fonts/Minecraftia.ttf
 
-# The Automated Defense System's face: Minecraftia (already shipped under Resources/Fonts), a pixel font that reads as a
-# machine readout. The synth speech verb and the system's banners use it; size 10 sits at chat height.
+# The Automated Defense System's face: a monospace font that reads as a machine readout. The synth speech verb and the
+# system's banners use it; size 10 sits at chat height.
 - type: font
   id: WFAdsSynth
-  path: /Fonts/Minecraftia.ttf
+  # Forge-Change-Start: Minecraftia has no Cyrillic glyphs, so Russian ADS speech needs another face
+  path: /Fonts/RobotoMono/RobotoMono-Regular.ttf
+  # Forge-Change-End
 

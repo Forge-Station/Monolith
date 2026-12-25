@@ -15,7 +15,6 @@
     - PurpleMutation
     - BlueMutation
     - MetalMutation
-
 - type: breed
   breedName: orange slime
   id: OrangeMutation
@@ -31,7 +30,6 @@
     - YellowMutation
     - DarkPurpleMutation
     - RedMutation
-
 - type: breed
   breedName: purple slime
   id: PurpleMutation
@@ -47,7 +45,6 @@
     - DarkPurpleMutation
     - DarkBlueMutation
     - GreenMutation
-
 - type: breed
   breedName: blue slime
   id: BlueMutation
@@ -63,7 +60,6 @@
     - DarkBlueMutation
     - SilverMutation
     - PinkMutation
-
 - type: breed
   breedName: metal slime
   id: MetalMutation
@@ -81,7 +77,6 @@
     - SilverMutation
     - YellowMutation
     - GoldMutation
-
 - type: breed
   breedName: yellow slime
   id: YellowMutation
@@ -96,7 +91,6 @@
     - OrangeMutation
     - MetalMutation
     - BluespaceMutation
-
 - type: breed
   breedName: dark purple slime
   id: DarkPurpleMutation
@@ -111,7 +105,6 @@
     - PurpleMutation
     - OrangeMutation
     - SepiaMutation
-
 - type: breed
   breedName: dark blue slime
   id: DarkBlueMutation
@@ -126,7 +119,6 @@
     - BlueMutation
     - PurpleMutation
     - CeruleanMutation
-
 - type: breed
   breedName: silver slime
   id: SilverMutation
@@ -143,7 +135,6 @@
     - BlueMutation
     - MetalMutation
     - PyriteMutation
-
 - type: breed
   breedName: bluespace slime
   id: BluespaceMutation
@@ -158,7 +149,6 @@
     mutationChance: 0.45
     potentialMutations:
     - BluespaceMutation
-
 - type: breed
   breedName: sepia slime
   id: SepiaMutation
@@ -173,7 +163,6 @@
     mutationChance: 0.45
     potentialMutations:
     - SepiaMutation
-
 - type: breed
   breedName: cerulean slime
   id: CeruleanMutation
@@ -186,7 +175,6 @@
     mutationChance: 0.45
     potentialMutations:
     - CeruleanMutation
-
 - type: breed
   breedName: pyrite slime
   id: PyriteMutation
@@ -201,7 +189,6 @@
     mutationChance: 0.45
     potentialMutations:
     - PyriteMutation
-
 - type: breed
   breedName: red slime
   id: RedMutation
@@ -215,7 +202,6 @@
     potentialMutations:
     - RedMutation
     - OilMutation
-
 - type: breed
   breedName: green slime
   id: GreenMutation
@@ -229,7 +215,6 @@
     potentialMutations:
     - GreenMutation
     - BlackMutation
-
 - type: breed
   breedName: pink slime
   id: PinkMutation
@@ -243,7 +228,6 @@
     potentialMutations:
     - PinkMutation
     - LightPinkMutation
-
 - type: breed
   breedName: gold slime
   id: GoldMutation
@@ -259,7 +243,6 @@
     potentialMutations:
     - GoldMutation
     - AdamantineMutation
-
 - type: breed
   breedName: oil slime
   id: OilMutation
@@ -274,7 +257,6 @@
     mutationChance: 0.45
     potentialMutations:
     - OilMutation
-
 - type: breed
   breedName: light pink slime
   id: LightPinkMutation
@@ -287,7 +269,6 @@
     mutationChance: 0.45
     potentialMutations:
     - LightPinkMutation
-
 - type: breed
   breedName: black slime
   id: BlackMutation
@@ -300,7 +281,6 @@
     mutationChance: 0.45
     potentialMutations:
     - BlackMutation
-
 - type: breed
   breedName: adamantine slime
   id: AdamantineMutation

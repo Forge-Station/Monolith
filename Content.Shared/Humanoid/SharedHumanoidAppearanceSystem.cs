@@ -46,7 +46,6 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
     public const string DefaultSpecies = "Human";
     public const string DefaultNationality = "TransSolarFederation";
-    public const string DefaultBarkVoice = "BarksGoonSpeak1";
     public const string DefaultVoice = "Papich";
 
     public static readonly Dictionary<Sex, string> DefaultSexVoice = new()

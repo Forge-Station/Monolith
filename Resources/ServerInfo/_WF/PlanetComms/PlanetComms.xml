@@ -1,27 +1,27 @@
 <Document>
-  # Planetary Comms
+  # Планетарная связь
 
-  Wolfgate's pull drags space-time around every world in the sector. Below orbit that drag smears the phase of ordinary radio until nothing can lock onto it. A [bold]mass transceiver[/bold] gets around this by riding a world's signals on a mass-modulated carrier, which the drag doesn't scramble.
+  Притяжение Forgespace увлекает за собой пространство-время вокруг каждого мира в секторе. Ниже орбиты это увлечение так размывает фазу обычного радиосигнала, что его невозможно поймать. [bold]Масс-трансивер[/bold] обходит это: он передаёт сигналы мира на несущей с модуляцией массы, которую увлечение не искажает.
 
   <Box>
     <GuideEntityEmbed Entity="WFMassTransceiver"/>
     <GuideEntityEmbed Entity="WFMassTransceiverBroken"/>
   </Box>
 
-  ## When a world is dark
+  ## Когда мир без связи
 
-  A world is [color=#3fe05a]up[/color] while any mass transceiver on it, from the caverns to orbit, has power and is in one piece. Otherwise it is [color=#ff3030]dark[/color]:
+  Мир [color=#3fe05a]на связи[/color], пока хотя бы один масс-трансивер на нём, где угодно от пещер до орбиты, запитан и цел. Иначе он [color=#ff3030]без связи[/color]:
 
-  - Headsets, intercoms and other radios on it can't send or hear. Talking into one says [italic]No signal[/italic].
-  - Announcements from off-world don't reach anyone on it, and a global announcement can't leave it.
-  - The world's own PAs and station announcements still work, since they're wired.
-  - A ship in orbit counts as on the world.
+  - Гарнитуры, интеркомы и другие рации на нём не передают и не принимают. При попытке говорить в них появляется [italic]«Нет сигнала»[/italic].
+  - Объявления извне не доходят ни до кого на этом мире, а глобальное объявление не может его покинуть.
+  - Собственная громкая связь мира и станционные объявления работают: они проводные.
+  - Корабль на орбите считается находящимся на этом мире.
 
-  The [bold]crew channel[/bold] and [bold]handheld radios[/bold] work either way.
+  [bold]Канал экипажа[/bold] и [bold]портативные рации[/bold] работают в любом случае.
 
-  ## Keeping it running
+  ## Как поддерживать его в работе
 
-  - The transceiver draws 3 kW from the nearest APC. Cut the power, or hit it with an EMP, and the world goes dark.
-  - Enough damage from gunfire or explosions wrecks it.
-  - To fix a wreck: add [bold]5 steel sheets[/bold], use a [bold]screwdriver[/bold], then a [bold]welder[/bold]. It comes back working, but still needs power.
+  - Трансивер потребляет 3 кВт от ближайшего ЛКП. Обесточьте его или ударьте по нему ЭМИ, и мир останется без связи.
+  - Достаточный урон от стрельбы или взрывов его разрушает.
+  - Чтобы починить разрушенный трансивер, добавьте [bold]5 листов стали[/bold], затем примените [bold]отвёртку[/bold], а потом [bold]сварочный аппарат[/bold]. Он снова заработает, но питание ему всё равно нужно.
 </Document>

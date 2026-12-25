@@ -401,9 +401,14 @@ namespace Content.Server.NPC.Pathfinding
             EntityCoordinates end,
             float range,
             CancellationToken cancelToken,
-            PathFlags flags = PathFlags.None)
+            PathFlags flags = PathFlags.None,
+            int nodeLimit = NodeLimit) // Forge-Change: nodeLimit
         {
             var request = GetRequest(entity, start, end, range, cancelToken, flags);
+            /// Forge-Change-Start: long walks may search further than the usual limit
+            if (request is AStarPathRequest astar)
+                astar.NodeLimit = nodeLimit;
+            /// Forge-Change-End
             return await GetPath(request, true);
         }
 

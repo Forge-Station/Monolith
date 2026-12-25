@@ -223,4 +223,17 @@
     tags:
     - PetWearable
     - SafetyDepositBlacklist
-    
+
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: ClothingEyesGlassesSecurityPrescription
+  name: prescription security glasses
+  description: A set of unshielded prescription glasses with an integrated humanoid infoscanner heads-up display.
+  components:
+  - type: Clothing
+    sprite: _Starlight/Clothing/Eyes/Glasses/prescriptionsecglasses.rsi
+  - type: VisionCorrection
+  - type: Tag
+    tags:
+    - HudSecurity
+    - WhitelistChameleon

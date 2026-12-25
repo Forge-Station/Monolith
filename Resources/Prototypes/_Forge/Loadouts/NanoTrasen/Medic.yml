@@ -7,9 +7,9 @@
   - MdMedicGloves
   - MdMedicBackpack
   - MedicOuterClothing # Forge
-  - ContractorShoes
-  - ContractorFace
-  - ContractorGlasses
+  - ForgeSharedContractorShoes # Forge-Change
+  - ForgeSharedContractorFace # Forge-Change
+  - ForgeSharedContractorGlasses # Forge-Change
   - MdMedicBelt # Forge
   - MdMedicEars
   - ContractorBoxSurvival

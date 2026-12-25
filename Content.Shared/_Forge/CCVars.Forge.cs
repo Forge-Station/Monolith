@@ -17,18 +17,23 @@ public sealed class ForgeCCVars
 
     #region Armor plates
     /// <summary>
-    ///     Plate armour model: a hit's suit percentage only lengthens the life of the plate on the struck zone,
-    ///     the plate takes the rest on its durability, and only the overflow reaches the body. False restores
-    ///     suit coefficients on the body.
+    ///     Plate armour model: a hit lands on the plate of the struck zone whole, and what gets past it goes on to the
+    ///     suit's own armour. False leaves every hit to the suit's armour alone.
     /// </summary>
     public static readonly CVarDef<bool> ArmorPlateModel =
         CVarDef.Create("forge.armor.plate_model", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    ///     Most Structural damage of a round that counts against a plate per hit.
+    ///     Structural damage of a round up to this much wears a plate in full.
     /// </summary>
     public static readonly CVarDef<float> ArmorPlateStructuralCap =
         CVarDef.Create("forge.armor.plate_structural_cap", 50f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Share of a round's Structural damage past forge.armor.plate_structural_cap that wears a plate.
+    /// </summary>
+    public static readonly CVarDef<float> ArmorPlateStructuralRest =
+        CVarDef.Create("forge.armor.plate_structural_rest", 0.25f, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     ///     Whether a burning body takes its fire damage evenly on every part, rather than on one random part a tick.
@@ -133,6 +138,13 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.wolfmed.rad_out", 300f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     How much a unit of Cellular damage counts towards radiation sickness. It had no effect on a wounded body
+    ///     otherwise. 0 turns it off.
+    /// </summary>
+    public static readonly CVarDef<float> CellularDose =
+        CVarDef.Create("forge.wolfmed.cellular_dose", 1f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Poison past the toxic-coma line (wolfmed.consc_toxin_out) that adds one more wolfmed.toxin_clearance to the
     ///     liver's rate: a heavy dose clears in minutes, not an hour. 0 keeps the flat rate.
     /// </summary>
@@ -154,6 +166,13 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.wolfmed.trauma_out", 100f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     Multiplier on the chance that a shot aimed at the head lands there. The rest scatters to the neighbours as
+    ///     any other miss does.
+    /// </summary>
+    public static readonly CVarDef<float> WolfmedAimHeadFactor =
+        CVarDef.Create("forge.wolfmed.aim_head_factor", 0.6f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     Seconds of a toxic coma after which the body counts as dying: the player is offered Succumb. 0 turns it off.
     /// </summary>
     public static readonly CVarDef<float> ToxinComaDyingSeconds =
@@ -172,20 +191,6 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> AutoKickGuestAfkMinutes =
         CVarDef.Create("autokick.guest_afk_minutes", 25f, CVar.SERVERONLY);
-    #endregion
-
-    #region Barks
-    /// <summary>
-    /// Responsible for turning on and off the bark system.
-    /// </summary>
-    public static readonly CVarDef<bool> BarksEnabled =
-        CVarDef.Create("voice.barks_enabled", true, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
-
-    /// <summary>
-    /// Default volume setting of Barks sound
-    /// </summary>
-    public static readonly CVarDef<float> BarksVolume =
-        CVarDef.Create("voice.barks_volume", 1f, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
 
     /// <summary>
@@ -299,6 +304,25 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> PoiCaptureSalesTaxRate =
         CVarDef.Create("forge.poi_capture.sales_tax_rate", 0.1f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Cash a POI earns (reward ticks and sales tax) goes to the owning company's bank instead of the
+    ///     physical treasury. Item loot still lands in the treasury.
+    /// </summary>
+    public static readonly CVarDef<bool> PoiCaptureCashToCompanyBank =
+        CVarDef.Create("forge.poi_capture.cash_to_company_bank", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Spesos a company earns per held sector hex every <see cref="SectorHoldIncomeIntervalMinutes"/>. 0 disables it.
+    /// </summary>
+    public static readonly CVarDef<int> SectorHoldIncomePerHex =
+        CVarDef.Create("forge.sector.hold_income_per_hex", 500, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Minutes between sector holding payouts.
+    /// </summary>
+    public static readonly CVarDef<float> SectorHoldIncomeIntervalMinutes =
+        CVarDef.Create("forge.sector.hold_income_interval_minutes", 15f, CVar.SERVERONLY);
     #endregion
 
     #region Pricing
@@ -494,6 +518,58 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
     #endregion
 
+    #region Ship demand
+    /// <summary>
+    ///     Ship prices follow demand, and a bought ship sells for a share of what was paid for it.
+    ///     When false, prices are the prototype's and ships sell by appraisal alone.
+    /// </summary>
+    public static readonly CVarDef<bool> ShipDemandEnabled =
+        CVarDef.Create("forge.ship_demand.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     How much of the base price one purchase adds to the ship's price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandPurchaseStep =
+        CVarDef.Create("forge.ship_demand.purchase_step", 0.03f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     How much of the base price every ship loses at the end of a round.
+    ///     Equal to the purchase step, a ship bought once a round keeps its price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandRoundDecay =
+        CVarDef.Create("forge.ship_demand.round_decay", 0.03f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Shorter rounds do not lower the prices.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinRoundMinutes =
+        CVarDef.Create("forge.ship_demand.min_round_minutes", 30f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Lowest price of an unwanted ship, as a share of the base price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinMultiplier =
+        CVarDef.Create("forge.ship_demand.min_multiplier", 0.75f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Highest price of a popular ship, as a share of the base price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMaxMultiplier =
+        CVarDef.Create("forge.ship_demand.max_multiplier", 1.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the purchase price lost when selling the most popular ships.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinSaleLoss =
+        CVarDef.Create("forge.ship_demand.min_sale_loss", 0.15f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the purchase price lost when selling the least popular ships.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMaxSaleLoss =
+        CVarDef.Create("forge.ship_demand.max_sale_loss", 0.30f, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Hangar
     /// <summary>
     ///     Enables the account hangar on shipyard consoles: vessels stored there survive between rounds.
@@ -531,6 +607,14 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<float> HangarStoreFeeMultiplier =
         CVarDef.Create("forge.hangar.store_fee_multiplier", 2.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>Hangar slots of a large company before its hangar project.</summary>
+    public static readonly CVarDef<int> HangarCompanySlots =
+        CVarDef.Create("forge.hangar.company_slots", 1, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>What the treasury pays to store a hull, in times its appraisal. A project lowers it.</summary>
+    public static readonly CVarDef<float> HangarCompanyStoreFeeMultiplier =
+        CVarDef.Create("forge.hangar.company_store_fee_multiplier", 2.0f, CVar.SERVERONLY | CVar.ARCHIVE);
     #endregion
 
     #region Shuttle FTL
@@ -540,5 +624,97 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<bool> FtlSameMapJumps =
         CVarDef.Create("forge.ftl.same_map_jumps", false, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+    #endregion
+
+    #region Company ranks
+    /// <summary>
+    ///     Jobs of companies with ranks are granted by their leaders instead of by playtime.
+    /// </summary>
+    public static readonly CVarDef<bool> CompanyRanks =
+        CVarDef.Create("forge.company.ranks", true, CVar.SERVER | CVar.REPLICATED | CVar.ARCHIVE);
+    #endregion
+
+    #region Rules changes
+    /// <summary>
+    ///     Highest <c>forgeRulesChange</c> version this player has closed the popup on.
+    /// </summary>
+    public static readonly CVarDef<int> RulesChangesSeen =
+        CVarDef.Create("forge.rules_changes.seen", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
+    #endregion
+
+    /*
+     * Xenonid ranks: hours played on a caste for each name prefix.
+     */
+
+    public static readonly CVarDef<int> XenoRankTwoHours =
+        CVarDef.Create("forge.xeno_rank.bronze_hours", 10, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankThreeHours =
+        CVarDef.Create("forge.xeno_rank.silver_hours", 25, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankFourHours =
+        CVarDef.Create("forge.xeno_rank.gold_hours", 50, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankFiveHours =
+        CVarDef.Create("forge.xeno_rank.platinum_hours", 70, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> XenoRankSixHours =
+        CVarDef.Create("forge.xeno_rank.ruby_hours", 100, CVar.SERVERONLY);
+
+    /*
+     * Ship workshop: players draw or pick a hull and build it with repair tools.
+     */
+
+    public static readonly CVarDef<bool> WorkshopEnabled =
+        CVarDef.Create("forge.workshop.enabled", true, CVar.SERVERONLY);
+
+    /// <summary>Side of the square a design is drawn in, in tiles. At most 64.</summary>
+    public static readonly CVarDef<int> WorkshopMaxSize =
+        CVarDef.Create("forge.workshop.max_size", 40, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> WorkshopMaxDesigns =
+        CVarDef.Create("forge.workshop.max_designs", 10, CVar.SERVERONLY);
+
+    /// <summary>Share of the layout that must stand before the hull can be commissioned.</summary>
+    public static readonly CVarDef<float> WorkshopCommissionFraction =
+        CVarDef.Create("forge.workshop.commission_fraction", 0.9f, CVar.SERVERONLY);
+
+    /// <summary>Money for a ready ship's blueprint, as a share of the ship's price.</summary>
+    public static readonly CVarDef<float> WorkshopBlueprintFee =
+        CVarDef.Create("forge.workshop.blueprint_fee", 0.3f, CVar.SERVERONLY);
+
+    /// <summary>Multiplies the money genetics consoles pay for ordered cassettes. 0 turns the orders off.</summary>
+    public static readonly CVarDef<float> GeneOrderRewardScale =
+        CVarDef.Create("forge.genetics.order_reward_scale", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Pressure in kPa over which pipes start to give way: twice what a volume pump, the strongest one, can reach.
+    ///     Reactors and turbines fill pipes to 13500. 0 turns bursting off.
+    /// </summary>
+    public static readonly CVarDef<float> PipeBurstPressure =
+        CVarDef.Create("forge.atmos.pipe_burst_pressure", 18000f, CVar.SERVERONLY);
+
+    /// <summary>Seconds a pipe holds over <see cref="PipeBurstPressure"/> before it bursts.</summary>
+    public static readonly CVarDef<float> PipeBurstTime =
+        CVarDef.Create("forge.atmos.pipe_burst_time", 30f, CVar.SERVERONLY);
+
+    #region Living NPCs
+    /// <summary>
+    ///     Master switch for the Forge living NPC brain. Does not affect HTN mobs.
+    /// </summary>
+    public static readonly CVarDef<bool> LivingNpcEnabled =
+        CVarDef.Create("forge.living_npc.enabled", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Maximum living NPC brains processed per tick.
+    /// </summary>
+    public static readonly CVarDef<int> LivingNpcMaxUpdates =
+        CVarDef.Create("forge.living_npc.max_updates", 64, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Sleep living NPCs when no players are within this range.
+    /// </summary>
+    public static readonly CVarDef<float> LivingNpcPauseDistance =
+        CVarDef.Create("forge.living_npc.pause_distance", 28f, CVar.SERVERONLY);
     #endregion
 }

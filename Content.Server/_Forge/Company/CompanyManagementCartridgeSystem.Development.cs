@@ -105,6 +105,9 @@ public sealed partial class CompanyManagementCartridgeSystem
 
         foreach (var project in _proto.EnumeratePrototypes<CompanyProjectPrototype>().OrderBy(p => p.Cost))
         {
+            if (project.FactionOnly && !CompanyRanks.HasRanks(_proto, company))
+                continue;
+
             var owned = _company.HasProject(company, project.ID);
             var next = project.Effect == CompanyProjectEffect.MemberSlots
                 ? _company.MaxMembers(company) + (owned ? 0 : project.Amount)
@@ -144,7 +147,8 @@ public sealed partial class CompanyManagementCartridgeSystem
             if (!_proto.TryIndex<VesselPrototype>(offer.Vessel, out var vessel) || vessel.Price <= 0)
                 continue;
 
-            var cost = _company.Priced(company, vessel.Price, CompanyProjectEffect.ShipDiscount);
+            var price = _demand.GetPrice(vessel);
+            var cost = _company.Priced(company, price, CompanyProjectEffect.ShipDiscount);
             state.Spends.Add(new CompanySpendEntry
             {
                 Id = offer.ID,
@@ -153,7 +157,7 @@ public sealed partial class CompanyManagementCartridgeSystem
                 Purpose = "company-spend-ship-purpose",
                 Cost = cost,
                 Arg1 = CompanyOrgLimits.ShipSaleRefundPercent,
-                Discounted = cost != vessel.Price,
+                Discounted = cost != price,
                 CanBuy = Can(CompanyPermission.OrderShips),
                 Detail = vessel.Description,
             });

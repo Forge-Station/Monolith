@@ -8,8 +8,9 @@
     capacity: 20
   - type: StorageFill
     contents:
-    # Tools. The sampler makes the blood tube itself.
+    # Tools. The sampler draws blood into an ordinary vial.
     - id: GeneSampler
+    - id: BoxVial
     - id: GeneSampleRack
     - id: EmptyPlasmid
       amount: 2

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 
@@ -18,10 +19,10 @@ public static class WFConsoleDigital
         if (WFInstrumentTheme.Simplified)
         {
             handle.DrawRect(box, fill);
-            handle.DrawRect(new UIBox2(box.Left, box.Top, box.Right, box.Top + 1), edge);
-            handle.DrawRect(new UIBox2(box.Left, box.Bottom - 1, box.Right, box.Bottom), edge);
-            handle.DrawRect(new UIBox2(box.Left, box.Top + 1, box.Left + 1, box.Bottom - 1), edge);
-            handle.DrawRect(new UIBox2(box.Right - 1, box.Top + 1, box.Right, box.Bottom - 1), edge);
+            handle.DrawRect(ForgeBox.New(box.Left, box.Top, box.Right, box.Top + 1), edge);
+            handle.DrawRect(ForgeBox.New(box.Left, box.Bottom - 1, box.Right, box.Bottom), edge);
+            handle.DrawRect(ForgeBox.New(box.Left, box.Top + 1, box.Left + 1, box.Bottom - 1), edge);
+            handle.DrawRect(ForgeBox.New(box.Right - 1, box.Top + 1, box.Right, box.Bottom - 1), edge);
             return;
         }
         // Forge-Change-End

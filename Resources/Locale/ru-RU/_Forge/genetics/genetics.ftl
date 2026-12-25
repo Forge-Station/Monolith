@@ -211,26 +211,22 @@ gene-weightless-desc = Тело почти не чувствует гравит�
 
 # Консоль
 
-genetics-console-title = Консоль ДНК-модификатора
+genetics-console-title = Консоль генетики
 genetics-console-irradiate = Облучить
 genetics-console-activate = Экспрессировать
-genetics-console-deactivate = Деактивировать
+genetics-console-deactivate = Снять ген
 genetics-console-isolate = Изолировать
 genetics-console-clean = Очистить
-genetics-console-eject = Извлечь
+genetics-console-eject = Выпустить
 genetics-console-scanner-missing = ДНК-модификатор не подключён.
 genetics-console-scanner-far = Подключённый сканер вне зоны связи.
-genetics-console-scanner-empty = Сканер пуст.
-genetics-console-occupant = Субъект: {$name}
-genetics-console-occupant-none = Субъект: нет
-genetics-console-unique-dna = Уникальная ДНК: {$dna}
-genetics-console-unique-dna-none = Уникальная ДНК: —
+genetics-console-scanner-empty = Капсула пуста
+genetics-console-unique-dna = ДНК: {$dna}
 genetics-console-instability = Нестабильность: {$current} / {$threshold}
-genetics-console-instability-none = Нестабильность: —
 genetics-console-unpowered = Консоль без питания
-genetics-console-scanner-disconnected = ДНК-модификатор не подключён
-genetics-console-scanner-out-of-range = Подключённый сканер вне зоны связи
-genetics-console-scanner-connected = Сканер подключён
+genetics-console-scanner-disconnected = ДНК-модификатор: нет связи
+genetics-console-scanner-out-of-range = ДНК-модификатор: далеко
+genetics-console-scanner-connected = ДНК-модификатор: на связи
 genetics-console-mutagen = Мутаген: {$current} / {$max} ед. (облучение {$cost}, импульс {$pulse})
 genetics-console-mutagen-none = Мутаген: —
 genetics-console-genes = Энзимные цепочки
@@ -244,17 +240,10 @@ genetics-console-gene-list-entry = [{$branch}] {$sequence}
 genetics-console-tab-work = Сборка
 genetics-console-tab-journal = Журнал
 genetics-console-tab-hybrids = Гибриды
-genetics-console-tubes-hint = Пробирку прислоняют к экрану. Журнал заполняется с прочитанного.
-genetics-console-hybrid-help = Сложные мутации приходят со скрещённых проб. Пары журнал заранее не пишет.
-genetics-console-hybrid-empty = На этой консоли ещё не прочитан ни один гибрид.
-genetics-console-hybrid-entry = {$name}  ({$parents})  {$sequence}
 genetics-console-journal = Журнал лаборатории
-genetics-console-journal-help = Прочитанные пробирки этой смены. Снять ген можно, пока субъект лежит в сканере.
 genetics-console-journal-print = Печать активатора
 genetics-console-journal-clean = Печать очистителя
-genetics-console-journal-empty = Чистых пробирок ещё не читали.
-genetics-console-journal-entry = {$name}  [{$branch}]  {$sequence}
-genetics-console-journal-desc = {$desc}
+genetics-console-journal-empty = Нет открытых генов
 genetics-console-phenotype-blind = Импульсируйте блоки и нажмите Экспрессировать. Консоль окрасит кодоны: белый — мимо, жёлтый — кодон чужой, зелёный — начало цепочки верное. Цвета гаснут, как только блок снова импульсируют.
 genetics-console-phenotype-locked = Мутация закрепилась. Чтобы снять её, снова соберите ту же комбинацию и нажмите Деактивировать.
 genetics-console-phenotype-unknown = Тело изменилось. Смотрите на субъекта — этой уникальности ещё нет в журнале.
@@ -319,9 +308,9 @@ genetics-feral-speech = Горло и слух ушли в зверя. Обща�
 # Сущности
 
 ent-DnaModifierScanner = ДНК-модификатор
-    .desc = Тяжёлый стол с крышкой. Тело укладывают внутрь.
+    .desc = Стеклянная капсула на одно тело. Мутаген в баке расходует консоль генетики.
 ent-ComputerGeneticsConsole = консоль генетики
-    .desc = Панель поста. Пробирку прислоняют к экрану, журнал помнит прочитанное.
+    .desc = Читает пробирки, подсказывает следующий шаг и выдаёт фрагменты из журнала.
 ent-DnaModifierScannerMachineCircuitboard = ДНК-модификатор (машинная плата)
     .desc = Печатная плата для ДНК-модификатора.
 ent-GeneticsConsoleComputerCircuitboard = консоль генетики (консольная плата)
@@ -348,19 +337,19 @@ gene-strong-stomach-name = Крепкий желудок
 gene-strong-stomach-desc = Протухшее и порченое мясо больше не травит. Натурально токсичная и кислотная плоть (ксено и подобное) по-прежнему опасна.
 
 gene-unstable-dna-name = Нестабильная цепочка ДНК
-gene-unstable-dna-desc = Переписывает тело в живую слизь. Переключайтесь между комком плоти и слаймолюдом — каждое превращение наносит 5 режущего.
+gene-unstable-dna-desc = Кожа сходит, и тело становится живым мясом с пастью на груди. Может осесть комком плоти и подняться снова, каждое превращение наносит 5 режущего урона.
 
 gene-stabilized-dna-name = Стабилизированная ДНК
 gene-stabilized-dna-desc = Снимает все прочие полезные и вредные мутации. Взамен клеточные повреждения заживают невероятно быстро.
 
 gene-bone-weapon-name = Боевой скелет
-gene-bone-weapon-desc = Отращивайте костное лезвие прямо в руку. Отращивание стоит 15 режущего урона. Повторное нажатие втягивает клинок.
+gene-bone-weapon-desc = Вытащите из себя кость и бейтесь ею как копьём или метните. Второе действие наращивает костяную броню и шлем. Кость стоит 15 режущего урона, броня — 20.
 
 gene-atomic-metabolism-name = Атомный метаболизм
 gene-atomic-metabolism-desc = Превращает радиацию в лечение и сытость — около трёх единиц здоровья и питания за рад. Вы светитесь зелёным и слегка фоните.
 
 gene-organ-adapt-name = Адаптация внутренних органов
-gene-organ-adapt-desc = Кожа держит вакуум, внутреннее давление падает (объём крови вдвое). Биологический запас воздуха (~2 мин) появляется внутри рюкзака, не занимая слот спины.
+gene-organ-adapt-desc = Кожа держит вакуум, но крови вдвое меньше. В теле растёт мешок с кислородом на две минуты: он сам открывается без воздуха и наполняется, когда воздух есть.
 
 gene-telekinesis-blocked = Нельзя дотянуться сквозь преграду.
 gene-telekinesis-pull = Предмет поднят — ведите его курсором.
@@ -378,18 +367,18 @@ gene-telepathy-heard = Голос звучит у вас в голове
 gene-telepathy-sent = Мысль ушла.
 gene-telepathy-admin = ТЕЛЕПАТИЯ: {$user} → {$target}: {$message}
 
-gene-slime-form-activate = Плоть расползается в живую слизь.
-gene-slime-form-humanoid = Вы собираете себя в тело слаймолюда.
-gene-slime-form-blob = Вы оседаете бесформенным комком.
-gene-slime-form-fail = Слизь отказывается менять форму.
+gene-slime-form-activate = Кожа сползает, под ней шевелится мясо.
+gene-slime-form-humanoid = Вы собираете мясо обратно на кости.
+gene-slime-form-blob = Вы оседаете комком плоти.
+gene-slime-form-fail = Плоть отказывается менять форму.
 
 gene-stabilized-stripped = Геном сбрасывает {$count} конфликтующих мутаций.
 
-gene-bone-weapon-retracted = Костное лезвие втягивается обратно в руку.
-gene-bone-weapon-grown = Кость рвёт кожу и твердеет в клинок.
-gene-bone-weapon-drop = Клинок вырывается, но руки заняты.
+gene-bone-weapon-retracted = Кость уходит обратно в тело.
+gene-bone-weapon-grown = Вы с хрустом вытаскиваете из себя кость.
+gene-bone-weapon-drop = Руки заняты, кость вытащить нечем.
 
-gene-organ-adapt-activate = В теле формируется биологический запас воздуха. Кровь редеет.
+gene-organ-adapt-activate = В груди растёт мешок с воздухом. Кровь редеет.
 gene-organ-adapt-sac-fail = Биологический воздушный запас не может сформироваться.
 
 metabolizer-type-strong-stomach = крепкий желудок
@@ -404,17 +393,15 @@ ent-ActionGeneticTelekinesisFling = Телекинетический бросо�
     .desc = Швырнуть удержание разума в указанную точку.
 ent-ActionGeneticTelepathy = Телепатия
     .desc = Послать беззвучное мысленное сообщение видимому разуму.
-ent-ActionGeneticSlimeTransform = Слайм-трансформация
-    .desc = Переключение между комком и слаймолюдом. Стоит 5 режущего.
-ent-ActionGeneticBoneWeapon = Отрастить костное лезвие
-    .desc = Отрастить или втянуть костное лезвие. Отращивание стоит 15 режущего.
+ent-ActionGeneticSlimeTransform = Осесть комком
+    .desc = Осесть комком плоти или подняться снова. Стоит 5 режущего урона.
+ent-ActionGeneticBoneWeapon = Вытащить кость
+    .desc = Вытащить из тела костяное копьё или убрать его обратно. Стоит 15 режущего урона.
 
-ent-GeneBoneBlade = костное лезвие
-    .desc = Зазубренный клинок из живой кости, вырванный сквозь плоть. Ещё тёплый.
-ent-ClothingBackGeneticAirSac = биологический воздушный баллон
-    .desc = Живой резервуар дыхательной смеси, вросший в спину. Примерно на две минуты.
-ent-MobGeneSlimeBlob = сгусток слизи
-    .desc = Нестабильный комок живой слизи. Может снова стать слаймолюдом.
+ent-ClothingBackGeneticAirSac = воздушный мешок
+    .desc = Живой мешок с кислородом, выросший внутри тела.
+ent-MobGeneSlimeBlob = комок плоти
+    .desc = Шевелящаяся груда мяса и костей. Когда-то она ходила на двух ногах.
 
 # Исследования / порты / гайдбук
 
@@ -444,7 +431,7 @@ gene-cross-flock-name = нерв стаи
 gene-cross-flock-desc = Разряд уходит мимо сердца.
 
 ent-GeneSampler = заборник проб
-    .desc = Тяжёлая игла с колбой. Стекло чистое, пока его не наполнили.
+    .desc = Тяжёлая игла с гнездом под пробирку. Кровь идёт сразу в стекло.
 ent-GeneSampleVial = пробирка с пробой
     .desc = Тонкое стекло. Пустое оно прозрачное, цвет берёт только жидкость внутри.
 ent-GeneSampleRack = штатив для проб
@@ -460,7 +447,7 @@ ent-PcrCycler = термоблок
 ent-PcrCyclerMachineCircuitboard = плата термоблока
     .desc = Машинная плата термоблока.
 ent-CrateGeneticsKit = ящик генетики
-    .desc = Заборник, штатив, носители, чашки, платы и четыре коробки бутылок. На одну смену.
+    .desc = Заборник, коробка пробирок, штатив, носители, чашки, платы и четыре коробки бутылок. На одну смену.
 ent-BoxGeneSeeds = коробка затравок
     .desc = Шесть бутылок. На крышке написано «Затравки».
 ent-BoxGeneLinks = коробка звеньев
@@ -475,20 +462,22 @@ genetics-sample-no-entity = У этого тела нет породного с�
 genetics-sample-source = Порода: {$entity}
 genetics-cross-pair = {$a} × {$b}
 genetics-cross-same = Обе пробы одной породы.
-genetics-cross-dirty = Обе линии ещё мутные.
-genetics-cross-damaged = Породный след порван.
-genetics-cross-none = Эти две породы не сходятся.
+genetics-cross-dirty = Обе пробы нужно очистить до 80%.
+genetics-cross-damaged = Породный след повреждён. Возьмите новую пробу.
+genetics-cross-none = Эти две породы не сходятся. Ни одна не участвует в гибридах.
 genetics-cross-done = Сшитая порода. Край {$codon}.
 genetics-sequence-entity = {$entity}  {$sequence}  x{$copies}
 genetics-sequence-entity-header = Породный след.
+genetics-sampler-no-vial = Сначала вставьте в заборник пустую пробирку.
+genetics-sampler-vial-used = Пробирка в заборнике занята. Нужна пустая.
 genetics-sample-taken = Проба снята с {$target}.
 genetics-sample-examine = {$kind}. Донор: {$donor}. Чистота {$purity}%. Копий {$copies}. Фрагментов: {$count}.
 genetics-sample-fragment = Пробирка с фрагментом
 genetics-sample-plasmid = Носитель
-genetics-sample-unread = Ещё не читали. Букв на этикетке нет.
-genetics-sample-mutated = В пробе что-то сидит. Имени на стекле нет.
-genetics-tube-mutated = Мутаген переписал пробу. Стекло молчит, что именно выросло.
-genetics-tube-mutate-refuse = Мутаген в этом стекле ни за что не цепляется.
+genetics-sample-unread = Не прочитана. Вставьте пробирку в консоль генетики.
+genetics-sample-mutated = В пробе есть ген. Какой именно, покажет консоль.
+genetics-tube-mutated = Мутаген записал в пробу случайный ген. Прочитайте её на консоли.
+genetics-tube-mutate-refuse = Мутагену нужна проба крови. Носитель, гибрид и заказанный фрагмент не подходят.
 genetics-tube-mutate-empty = Мутагену в этом вылете не за что зацепиться.
 genetics-sample-sticky = Край: {$codon}
 genetics-sample-no-sticky = Края нет.
@@ -507,25 +496,25 @@ genetics-pcr-eject = Извлечь пробирку
 genetics-pcr-loaded = В блоке стоит пробирка.
 genetics-pcr-empty-slot = Блок пуст.
 genetics-pcr-examine = Баня: {$setting}. {$loaded}
-genetics-pcr-cold = Слишком холодно. Ничего не село.
-genetics-pcr-reagents = Баня пустая: нужны затравка, репликаза и звенья.
-genetics-pcr-primers = В бане две затравки. Блок берёт одну.
-genetics-pcr-wrong = Затравка не легла. Проба помутнела.
+genetics-pcr-cold = Блок холодный, проба отдыхает.
+genetics-pcr-reagents = Не хватает реагентов. На проход нужно по 1 ед. затравки и репликазы.
+genetics-pcr-primers = В блоке или пробирке две разные затравки. Оставьте одну.
+genetics-pcr-wrong = Чужая затравка исказила ген. Рецепт испорчен.
 genetics-pcr-clean = Проход с вычиткой. Чистота {$purity}%.
 genetics-pcr-double = Фрагмент удвоен, копий: {$copies}.
-genetics-pcr-hot = Горячий проход удвоил фрагмент и ошибся в знаке.
-genetics-pcr-capped = В пробирке и так уже плотно.
+genetics-pcr-hot = Горячий проход: копий {$copies}. Рецепт цел, чистота упала.
+genetics-pcr-capped = Копий уже максимум.
 
 genetics-cut-open = Носитель вскрыт. Край {$codon}.
 genetics-cut-hit = Разрез. Край {$codon}.
-genetics-cut-miss = Фермент прошёл мимо. Проба помутнела.
+genetics-cut-miss = В пробе нет метки для этого фермента. Чистота упала на 25%.
 
-genetics-ligate-need-pair = Шов берёт вскрытый носитель и разрезанную пробу.
+genetics-ligate-need-pair = Нужны вскрытый носитель и разрезанная проба.
 genetics-ligate-loaded = В этом носителе уже есть вставка.
-genetics-ligate-sticky = Края ещё закрыты.
-genetics-ligate-mismatch = Края не сошлись.
-genetics-ligate-dilute = В пробе слишком пусто для шва.
-genetics-ligate-enzyme = Шов не берётся. В пробирках нет сшивазы.
+genetics-ligate-sticky = Сначала разрежьте и пробу, и носитель одним ферментом.
+genetics-ligate-mismatch = Края разные. Пробу и носитель режут одним и тем же ферментом.
+genetics-ligate-dilute = Мало копий: нужно {$needed}, сейчас {$copies}. Размножьте пробу в термоблоке.
+genetics-ligate-enzyme = Нужна 1 ед. сшивазы в пробе или носителе.
 genetics-ligate-none = В пробе нет того, что несёт этот край.
 genetics-ligate-done = Сшито. Тяга: {$promoter}.
 
@@ -533,7 +522,7 @@ genetics-culture-need-plasmid = Чашка берёт носитель, не с�
 genetics-culture-empty = В носителе нет вставки.
 genetics-culture-busy = Эта чашка уже растёт.
 genetics-culture-start = Засеяно. Ей нужно время.
-genetics-culture-fail = Чашка загрязнилась. Доз нет.
+genetics-culture-fail = Чашка загрязнилась, кассет нет. Чем чище проба, тем ниже риск.
 genetics-culture-done = Колонии. Три кассеты.
 genetics-culture-idle = Чистая чашка.
 genetics-culture-examine = Растёт. Осталось около {$time} с.
@@ -541,11 +530,147 @@ genetics-culture-examine = Растёт. Осталось около {$time} с.
 genetics-sequence-power = На консоли нет питания.
 genetics-sequence-empty = Пробирка пуста.
 genetics-sequence-clean = Чистая проба. Записано в журнал.
-genetics-sequence-unknown = Прочитанное не совпадает с геном из каталога.
-genetics-sequence-dirty = Мутная проба. Одна-две буквы врут.
+genetics-sequence-unknown = Рецепт повреждён и не совпадает ни с одним геном.
+genetics-sequence-dirty = Чистота ниже 80%: одна-две буквы неверны, в журнал не записано.
 genetics-sequence-line = {$branch}  {$sequence}  x{$copies}
 genetics-cassette-used = Пустая кассета.
-genetics-cassette-silent = Вставка легла, тело её не приняло.
+genetics-cassette-silent = Рецепт повреждён, ген не включился.
 genetics-cassette-promoter = Тяга давит на геном (+{$bonus} к нестабильности).
 genetics-cassette-examine = Вставка {$sequence}. Тяга: {$promoter}.
 
+# Console sample tab
+
+genetics-console-tab-sample = Проба
+genetics-console-tube-slot = пробирка
+genetics-console-tube-insert = Вставить пробирку
+genetics-console-tube-eject = Извлечь пробирку
+genetics-console-sample-none = Пробирки нет
+genetics-console-sample-guide = Вставьте пробирку или носитель
+genetics-console-sample-hidden = не прочитано
+genetics-console-next-step = Следующий шаг
+genetics-console-progress-branch = {$branch} {$known}/{$total}
+genetics-console-print = Заказать фрагмент · {$cost} ед.
+genetics-console-print-donor = журнал консоли
+genetics-console-print-done = Фрагмент готов.
+genetics-console-print-no-scanner = Нужен подключённый сканер рядом с консолью.
+genetics-console-print-no-mutagen = В сканере не хватает мутагена: нужно {$cost} ед.
+genetics-tube-mutated-branch = Мутаген записал в пробу ген ветви «{$branch}». Прочитайте её на консоли.
+genetics-tube-mutate-primers = В пробирке две разные затравки. Ветвь задаёт только одна.
+
+genetics-step-enzyme = {$name} ({$codon})
+genetics-step-empty = Проба пуста, больше не нужна.
+genetics-step-blood = Для нового гена влейте 1 ед. затравки нужной ветви, затем мутаген. Для гибрида прогрейте пробу в термоблоке на «тепло», реактивы не нужны. Проходов: {$passes}.
+genetics-step-blood-clean = Для гибрида приложите пробу к чистой пробе другой породы. Для нового гена влейте 1 ед. затравки нужной ветви, затем мутаген.
+genetics-step-clean = Очистите пробу до 80%. Термоблок на «тепло», затравка «{$branch}» и репликаза, по 1 ед. на проход. Проходов: {$passes}. Чужая затравка испортит ген.
+genetics-step-broken = Рецепт повреждён, его не исправить. Влейте затравку и мутаген заново или возьмите новую пробу.
+genetics-step-amplify = Размножьте до {$needed} копий, сейчас {$copies}. Затравка «{$branch}», репликаза и звено из рецепта: {$links}. На «тепло» проходов: {$passes}. На «горячо» хватит одного, но рецепт испортится с шансом {$risk}%.
+genetics-step-cut = Разрежьте пробу и пустой носитель одним ферментом. Подходит: {$enzymes}.
+genetics-step-ligate = Проба разрезана: {$enzyme}. Вскройте носитель тем же ферментом, влейте 1 ед. сшивазы и приложите пробу к носителю.
+genetics-step-carrier-closed = Вскройте носитель тем же ферментом, что и пробу.
+genetics-step-carrier-open = Носитель вскрыт: {$enzyme}. Влейте 1 ед. сшивазы и приложите к пробе, разрезанной тем же ферментом.
+genetics-step-culture = Посейте носитель на чашку. Риск загрязнения {$risk}%.
+genetics-step-culture-dirty = Проба слишком грязная, чашка точно загрязнится. Начните с новой.
+
+genetics-console-subject = Субъект
+genetics-console-equipment = Оборудование
+genetics-console-server-connected = Сервер ДНК: на связи
+genetics-console-server-disconnected = Сервер ДНК: нет связи
+genetics-console-mutagen-level = Мутаген: {$current} / {$max} ед.
+genetics-console-sample-donor = Донор: {$donor}
+genetics-console-sample-purity = Чистота {$purity}%
+genetics-console-breed-trace = породный след
+genetics-console-fragment-info = {$branch} · копий: {$copies}
+genetics-console-search = Поиск гена
+genetics-console-hybrid-unknown = не открыт
+
+genetics-stage-gene = 1. Ген
+genetics-stage-clean = 2. Очистка
+genetics-stage-amplify = 3. Копии
+genetics-stage-cut = 4. Разрез
+genetics-stage-ligate = 5. Шов
+genetics-stage-culture = 6. Чашка
+
+genetics-cross-none-one = Эти две породы не сходятся. {$entity} подходит для гибрида, но с другой породой.
+genetics-cross-none-both = Эти две породы не сходятся. Обе подходят для гибридов, но с другими породами.
+genetics-pcr-nothing = В пробирке нечего обрабатывать.
+genetics-pcr-links = Нет звеньев. Для копий нужна 1 ед. звена из рецепта на проход.
+genetics-pcr-links-wrong = В блоке или пробирке есть звено не из рецепта. Проход не начат.
+genetics-pcr-hot-broken = Горячий проход: копий {$copies}, но рецепт испорчен.
+genetics-pcr-blood-hot = Кровь свернулась, породный след повреждён.
+genetics-pcr-blood-ready = Кровь уже чистая.
+
+ent-ActionGeneticBoneArmor = Костяная броня
+    .desc = Нарастить костяную броню или втянуть её. Стоит 20 режущего урона. Голова и верхняя одежда должны быть свободны.
+ent-GeneBoneSpear = костяное копьё
+    .desc = Длинная кость, вытащенная из живого тела. Колет и летит как копьё.
+ent-ClothingOuterGeneBoneArmor = живая костяная броня
+    .desc = Рёбра и пластины, наросшие поверх кожи.
+ent-ClothingHeadGeneBoneHelmet = живой костяной шлем
+    .desc = Второй череп поверх первого.
+ent-GeneBonePlateBase = костяная пластина
+    .desc = Кусок живой кости. Рассыпается, стоит вынуть его из брони.
+ent-GeneBonePlateChest = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+ent-GeneBonePlateLimb = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+ent-GeneBonePlateHead = { ent-GeneBonePlateBase }
+    .desc = { ent-GeneBonePlateBase.desc }
+
+gene-bone-armor-grown = Кости прорастают сквозь кожу и смыкаются в броню.
+gene-bone-armor-retracted = Броня уходит обратно под кожу.
+gene-bone-armor-blocked = Мешает одежда. Освободите голову или снимите верхнюю одежду.
+
+gene-cross-ancestor-name = сила предка
+gene-cross-ancestor-desc = Мышцы помнят, как лазали по деревьям. Человек крепче и дольше не выдыхается.
+gene-cross-prowl-name = лисий шаг
+gene-cross-prowl-desc = Лапы держат любой пол. Чуть быстрее ходьба и бег, ноги не скользят.
+gene-cross-ninelives-name = девять жизней
+gene-cross-ninelives-desc = Тело цепляется за жизнь дольше обычного и сбрасывает десятую часть урона.
+gene-cross-coldblood-name = ровная кровь
+gene-cross-coldblood-desc = Кровь сама держит тепло. Тело медленно греется и медленно остывает.
+gene-cross-echo-name = слух в темноте
+gene-cross-echo-desc = Чувства складываются в картину: живое тепло видно сквозь темноту.
+gene-cross-bulwark-name = бычья стать
+gene-cross-bulwark-desc = Тяжёлая кость и толстая шея. Держит удар лучше и бьёт больнее.
+gene-cross-hoarder-name = желудок запасливого
+gene-cross-hoarder-desc = Порченое мясо не травит, а выпивка почти не бьёт в голову.
+gene-cross-hollowbone-name = полые кости
+gene-cross-hollowbone-desc = Кости легче пуха. Бег намного быстрее, но любой урон больнее.
+gene-cross-pilferer-name = енотьи пальцы
+gene-cross-pilferer-desc = Чужие карманы открываются быстро и тихо.
+gene-cross-marsh-name = болотная кожа
+gene-cross-marsh-desc = Слизь на коже смывает кислоту, яд и излучение.
+
+# Доводка
+genetics-step-tune = Можно довести: на «холодно» 1 ед. вытравы уменьшит нагрузку гена до −{$next} (сейчас −{$cut}). Шанс испортить рецепт {$risk}%.
+genetics-step-tuned = Ген доведён до предела, нагрузка −{$cut}.
+genetics-tune-raw = Доводить можно чистую пробу с целым геном, от {$needed} копий.
+genetics-tune-capped = Ген уже доведён до предела.
+genetics-tune-broken = Вытрава проела рецепт. Ген испорчен.
+genetics-tune-done = Лишнее вытравлено. Нагрузка гена −{$cut}.
+genetics-cassette-tuned = Доведённый ген: нагрузка −{$cut}.
+
+# Заказы
+genetics-console-tab-orders = Заказы
+genetics-order-guide = Приложите готовую кассету к консоли, она выдаст деньги. Замена придёт через 10 минут.
+genetics-order-gene = Ген «{$gene}»
+genetics-order-gene-desc = Ветвь: {$source}. Заказ сменится через {$minutes} мин.
+genetics-order-load = Доведённый ген «{$gene}», нагрузка до {$load}
+genetics-order-load-desc = Ветвь: {$source}. Снизьте нагрузку доводкой, тяга не считается. Заказ сменится через {$minutes} мин.
+genetics-order-hybrid = Гибрид «{$gene}»
+genetics-order-hybrid-desc = Пара: {$source}. Заказ сменится через {$minutes} мин.
+genetics-order-reward = {$reward} талеров
+genetics-order-sold = Такой ген в этой смене уже сдавали.
+genetics-order-broken = Рецепт в кассете повреждён, её не купят.
+genetics-order-none = Эта кассета не подходит ни к одному заказу.
+genetics-order-heavy = Ген слишком тяжёлый: нагрузка {$load}, нужно до {$max}. Поможет доводка.
+genetics-order-done = Заказ выполнен: {$reward} талеров.
+
+# Контракты
+wf-contractor-gene-bank = Генный банк
+wf-contractor-gene-bank-desc = Собирает кассеты с редкими генами. Платит за точный рецепт, а не за количество.
+wf-contractor-gene-bank-employer = медицинские центры сектора
+wf-contract-gene-bank-title = {$gene}
+wf-contract-gene-bank-gene-brief = Банку нужна кассета с этим геном. Ветвь: {$source}. Положите её в ящик контракта и закройте его на {$destination}.
+wf-contract-gene-bank-tuned-brief = Нужна кассета с доведённым геном. Ветвь: {$source}. Тяга не считается. Положите её в ящик контракта и закройте его на {$destination}.
+wf-contract-gene-bank-hybrid-brief = Нужна кассета с гибридом. Пара: {$source}. Положите её в ящик контракта и закройте его на {$destination}.

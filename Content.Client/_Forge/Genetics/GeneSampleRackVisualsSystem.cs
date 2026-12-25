@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared._Forge.Genetics;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -74,7 +75,7 @@ public sealed class GeneSampleRackVisualsSystem : EntitySystem
             var showLiquid = false;
             var color = Color.White;
             if (occupied
-                && _solutions.TryGetSolution(items[i], "sample", out _, out var solution)
+                && TryGetLiquid(items[i], out var solution)
                 && solution.Volume > 0)
             {
                 showLiquid = true;
@@ -88,6 +89,15 @@ public sealed class GeneSampleRackVisualsSystem : EntitySystem
             if (showLiquid)
                 _sprite.LayerSetColor((rack, sprite), liquid, color);
         }
+    }
+
+    /// <summary>
+    /// Ordinary vials and genetics tubes keep their liquid under different names.
+    /// </summary>
+    private bool TryGetLiquid(EntityUid vial, [NotNullWhen(true)] out Solution? solution)
+    {
+        return _solutions.TryGetSolution(vial, "beaker", out _, out solution)
+               || _solutions.TryGetSolution(vial, "sample", out _, out solution);
     }
 
     private void SetVisible(EntityUid uid, SpriteComponent sprite, string layer, bool visible)

@@ -7,6 +7,8 @@ using Content.Server._Forge.Shipyard.Hangar;
 using Content.Server._NF.SectorServices;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server._WF.RoundSetup;
+using Content.Server._WF.ShipAccess;
+using Content.Shared._WF.ShipAccess;
 using Content.Server.GameTicking;
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared._NF.Shipyard.Components;
@@ -130,6 +132,14 @@ public sealed class HangarCrewLaunchTest
                     Assert.That(hullDeed.PurchasedWithVoucher, Is.True);
                     Assert.That(storage.GetVessels(player.UserId), Is.Empty, "The launched vessel leaves the hangar.");
                 });
+
+                // A real spawn is enough for the hangar to remember whose card is listed on another ship.
+                var other = server.System<SharedMapSystem>().CreateMap(out _);
+                var ship = new Entity<WFShipAccessComponent>(other, em.EnsureComponent<WFShipAccessComponent>(other));
+                Assert.That(server.System<WFShipAccessServerSystem>().TryAddCard(ship, card.Owner, "Tester"), Is.True);
+                var remembered = server.System<ForgeHangarAccessSystem>().Capture(other).Single();
+                Assert.That(remembered.UserId, Is.EqualTo(player.UserId.UserId));
+                server.EntMan.DeleteEntity(other);
             });
         }
         finally

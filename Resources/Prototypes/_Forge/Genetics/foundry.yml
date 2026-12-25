@@ -12,6 +12,17 @@
     sprite: Objects/Specific/Medical/hypospray.rsi
     size: Small
   - type: GeneSampler
+  - type: ItemSlots
+    slots:
+      vial:
+        name: genetics-console-tube-slot
+        ejectOnUse: true
+        whitelist:
+          tags:
+          - GeneSampleVial
+  - type: ContainerContainer
+    containers:
+      vial: !type:ContainerSlot
 
 - type: entity
   parent: BaseItem
@@ -179,9 +190,8 @@
     snapCardinals: true
     layers:
     - state: base
-    - state: vial
+    - state: open
       map: ["enum.PcrCyclerVisualLayers.Vial"]
-      visible: false
     - state: powered
       map: ["enum.PowerDeviceVisualLayers.Powered"]
       shader: unshaded
@@ -191,8 +201,8 @@
     visuals:
       enum.PcrCyclerVisuals.Loaded:
         enum.PcrCyclerVisualLayers.Vial:
-          True: { visible: true }
-          False: { visible: false }
+          True: { state: loaded }
+          False: { state: open }
       enum.PowerDeviceVisuals.Powered:
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }

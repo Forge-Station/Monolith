@@ -3,6 +3,8 @@
          xmlns:humanoid="clr-namespace:Content.Client.Humanoid"
          xmlns:wfh="clr-namespace:Content.Client._WF.Humanoid"
          xmlns:wfa="clr-namespace:Content.Client._WF.Augments.UI"
+         xmlns:forge="clr-namespace:Content.Client._Forge.Company"
+         xmlns:forgel="clr-namespace:Content.Client._Forge.Loadouts"
          HorizontalExpand="True"
          SeparationOverride="0">
     <!-- WOLFGATE(Stylesheets) START: creator rebuilt as cards with a preview column (also covers the root tag above, which
@@ -355,31 +357,13 @@
                     <BoxContainer Name="TraitsList" Orientation="Vertical" />
                 </ScrollContainer>
             </BoxContainer>
-            <!-- Company (Monolith) -->
+            <!-- Forge-Change-Start: company tab rebuilt like the company PDA (catalog, card, map, invites, public word).
+                 The root tag above gains the forge xmlns for it. The old card held CompanyButton, CompanyJoinStatusLabel,
+                 CompanyDescriptionLabel, CompanyDiplomacyLabel and CompanyImage. -->
             <BoxContainer Orientation="Vertical" Margin="8">
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="8">
-                        <PanelContainer StyleClasses="CreatorCard">
-                            <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                                <Label Text="{Loc 'humanoid-profile-editor-company-label'}" StyleClasses="CreatorFieldLabel" VAlign="Center" />
-                                <Control HorizontalExpand="True" />
-                                <OptionButton Name="CompanyButton" MinWidth="220" />
-                            </BoxContainer>
-                        </PanelContainer>
-                        <Label Name="CompanyJoinStatusLabel" StyleClasses="CreatorFieldLabel" />
-                        <PanelContainer StyleClasses="CreatorCard" MaxWidth="1200">
-                            <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                                <RichTextLabel Name="CompanyDescriptionLabel" VerticalAlignment="Top" HorizontalExpand="True" />
-                                <RichTextLabel Name="CompanyDiplomacyLabel" VerticalAlignment="Top" HorizontalExpand="True" />
-                            </BoxContainer>
-                        </PanelContainer>
-                        <BoxContainer HorizontalAlignment="Center">
-                            <TextureRect Name="CompanyImage" HorizontalAlignment="Center" Stretch="KeepAspect"
-                                         MinWidth="500" MaxWidth="500" MinHeight="400" MaxHeight="400" Visible="False" />
-                        </BoxContainer>
-                    </BoxContainer>
-                </ScrollContainer>
+                <forge:CompanyProfileTab Name="CompanyTab" />
             </BoxContainer>
+            <!-- Forge-Change-End -->
             <!-- Markings -->
             <BoxContainer Name="MarkingsTab" Orientation="Vertical" Margin="8">
                 <!-- WOLFGATE(CustomMarkings): integrates the drawing library with the creator's marking cards -->
@@ -402,9 +386,14 @@
                 </ScrollContainer>
             </BoxContainer>
             <BoxContainer Name="VoiceTab" Orientation="Vertical" Margin="8">
-                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
-                    <BoxContainer Name="SpeechVoiceContainer" Orientation="Vertical" HorizontalExpand="True" />
-                </ScrollContainer>
+                <!-- Forge-Change-Start: the babble voice and TTS are sections of one tab -->
+                <TabContainer Name="VoiceSections" VerticalExpand="True">
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="SpeechVoiceContainer" Orientation="Vertical" HorizontalExpand="True" />
+                    </ScrollContainer>
+                    <BoxContainer Name="TtsSection" Orientation="Vertical" VerticalExpand="True" />
+                </TabContainer>
+                <!-- Forge-Change-End -->
             </BoxContainer>
         </TabContainer>
     </BoxContainer>
@@ -415,8 +404,13 @@
             <!-- WOLFGATE(Stylesheets): fixed box. SpriteView sizes itself from the sprite's rotated bounding box, so a
                  species whose required marking uses a wide RSI (Shadekin's 64x32 tail) blew the whole pane
                  out. Fit shrinks those to the box instead. -->
-            <SpriteView Name="SpriteView" Scale="8 8" Margin="4" HorizontalAlignment="Center"
-                        SetSize="288 288" Stretch="Fit" SizeFlagsStretchRatio="1" />
+            <!-- Forge-Change-Start: the character stands in the same monitor frame as on the Jobs tab.
+                 The root tag above gains the forgel xmlns for it. -->
+            <forgel:ForgeGridPanel HorizontalAlignment="Center">
+                <SpriteView Name="SpriteView" Scale="8 8" Margin="4"
+                            SetSize="288 288" Stretch="Fit" />
+            </forgel:ForgeGridPanel>
+            <!-- Forge-Change-End -->
             <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="0">
                 <Button Name="SpriteRotateLeft" Text="◀" StyleClasses="OpenRight" />
                 <!-- WOLFGATE(Stylesheets): separator dropped, the two rotate buttons now form one segmented control -->
@@ -444,10 +438,6 @@
                     <Control HorizontalExpand="True" />
                     <Label Name="DescriptionCounter" StyleClasses="CreatorFieldLabel" VAlign="Center" />
                 </BoxContainer>
-            </BoxContainer>
-            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                <OptionButton Name="BarkVoiceButton" HorizontalExpand="True" />
-                <Button Name="BarkVoicePlayButton" Text="▶" />
             </BoxContainer>
             <Control VerticalExpand="True" />
             <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}" StyleClasses="CreatorPrimary" />

@@ -4,6 +4,9 @@
   name: USSP L-27 tacsuit
   description: The standard combat suit of USSP naval operations.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFHaulFrame
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner.
   - type: WFWoundWard
     examine: wf-armor-spec-spall-liner-examine
@@ -55,6 +58,9 @@
   name: USSP L-10 lightsuit
   description: An old model of USSP combat suit that is still in use on the front lines. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFPainDampener
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): sealed layer.
   - type: WFWoundWard
     examine: wf-armor-spec-sealed-examine
@@ -105,6 +111,9 @@
   name: USSP L-10-A lightsuit
   description: An old model of USSP combat suit that is still in use on the front lines. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFBlastLiner
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): sealed layer.
   - type: WFWoundWard
     examine: wf-armor-spec-sealed-examine
@@ -155,6 +164,9 @@
   name: USSP M-10 scoutsuit
   description: A new prototype combat suit using the old L-10 as a baseline. It has an integrated mass scanner in its helmet. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFSuitThrusters
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): pain dampener.
   - type: WFPainDampener
   - type: Sprite
@@ -180,8 +192,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.92 # Forge-Change: medium class pays a real slowdown
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -229,8 +241,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3 # Forge-change 0.45 -> 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -251,10 +263,14 @@
   description: Developed by Union armament manufacturers for use by members of the commissariat on the front lines. Features enhanced plating for survivability, allowing commanders to continue to give orders even while under heavy fire. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # WOLFGATE(ArmorSpecialization): concussion ward and pain dampener.
+  # Forge-Change-Start: a trait combination of its own
   - type: WFWoundWard
-    examine: wf-armor-spec-concussion-ward-examine
+    examine: wf-armor-spec-overseer-examine
     blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
     - WFWolfmedConcussionWound
+  # Forge-Change-End
   - type: WFPainDampener
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_officer_combat.rsi

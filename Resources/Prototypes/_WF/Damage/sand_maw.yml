@@ -1,0 +1,17 @@
+# Only an edge gets through it.
+- type: damageModifierSet
+  id: WFSandMawTentacle
+  coefficients:
+    Slash: 1
+    Piercing: 0.3
+    Heat: 0.5
+    Blunt: 0.1
+
+# The belly's muscle takes blades and blows alike, and burns well.
+- type: damageModifierSet
+  id: WFSandMawBelly
+  coefficients:
+    Blunt: 1
+    Slash: 1.2
+    Piercing: 1
+    Heat: 1.5

@@ -146,6 +146,7 @@ public sealed partial class CompanySystem : EntitySystem
         // Leader opened recruiting: doll company becomes a real membership on first PDA sync.
         if (TryComp<CompanyComponent>(mob, out var companyComp) &&
             companyComp.CompanyName != "None" &&
+            !CompanyRanks.HasRanks(_prototypeManager, companyComp.CompanyName) && // Forge-Change: a trial job does not join
             _manager.IsRecruitingOpen(companyComp.CompanyName))
         {
             _ = EnsureMembershipOnSpawn(session.UserId, companyComp.CompanyName, slot, characterName);

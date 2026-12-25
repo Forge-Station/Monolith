@@ -359,3 +359,6 @@ wf-encounter-trader-hail-leave = Never mind.
 wf-encounter-trader-hail-stopping = Understood. Holding position for {$minutes} minutes. Dock when ready.
 wf-encounter-trader-hail-cannot = Sorry, we can't stop here.
 wf-encounter-trader-hail-farewell = Safe travels.
+
+wf-encounter-kill-bounty-paid = {$amount} thalers paid into your account for killing one of the {$company}.
+wf-encounter-reward-capped = You hit the {$cap} thaler hourly payout cap, so your share for {$name} was cut.

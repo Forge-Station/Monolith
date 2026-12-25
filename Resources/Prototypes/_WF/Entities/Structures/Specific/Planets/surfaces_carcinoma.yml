@@ -1,0 +1,73 @@
+- type: entity
+  id: WFFleshTreeBase
+  abstract: true
+  parent: BaseTree
+  name: flesh tree
+  description: Veined limbs reach from a trunk of living meat. Its swollen branches twitch in the wind.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WF/Planets/Structures/flesh_trees.rsi
+    offset: 0,0.5
+    layers:
+    - state: tree01
+      map: ["tree"]
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [Destruction]
+    - trigger: !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          FoodMeat:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [Destruction]
+- type: entity
+  id: WFFleshPolyp
+  parent: FleshBlocker
+  name: flesh polyp
+  description: A bulbous growth rooted in the living ground.
+  components:
+  - type: Sprite
+    color: "#b87989"
+- type: entity
+  id: WFBloodRiver
+  parent: FloorWaterEntity
+  name: blood river
+  description: A slow current of dark blood runs through the planet's flesh.
+  components:
+  # Recoloured art, as the blood lake's: a red tint over the blue water sprite read as near black.
+  - type: Sprite
+    sprite: _WF/Planets/BloodWater/blood-river.rsi
+  - type: SolutionContainerManager
+    solutions:
+      pool:
+        maxVol: 9999999
+        reagents:
+        - ReagentId: Blood
+          Quantity: 9999999
+  - type: SolutionRegeneration
+    solution: pool
+    generated:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 100
+- type: entity
+  id: WFFaunaCarcinoma
+  parent: MarkerBase
+  name: quarantined biothreat spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaCarcinoma

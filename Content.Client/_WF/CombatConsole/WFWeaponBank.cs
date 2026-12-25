@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -48,20 +49,20 @@ public sealed class WFWeaponBank : Control
         if (_grid.ContentHeight <= list + 0.5f && _scroll.VScroll != 0)
             _scroll.VScroll = 0;
         var y = 0f;
-        _head.Arrange(UIBox2.FromDimensions(Vector2.Zero, new Vector2(finalSize.X, head)));
+        _head.Arrange(ForgeBox.FromDimensions(Vector2.Zero, new Vector2(finalSize.X, head)));
         y += head;
         if (list > 0)
         {
             y += head > 0 ? Gap : 0;
-            _scroll.Arrange(UIBox2.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, list)));
+            _scroll.Arrange(ForgeBox.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, list)));
             y += list;
         }
         else
         {
-            _scroll.Arrange(UIBox2.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, 0)));
+            _scroll.Arrange(ForgeBox.FromDimensions(new Vector2(0, y), new Vector2(finalSize.X, 0)));
         }
         if (tail > 0)
-            _tail.Arrange(UIBox2.FromDimensions(new Vector2(0, y + (y > 0 ? Gap : 0)), new Vector2(finalSize.X, tail)));
+            _tail.Arrange(ForgeBox.FromDimensions(new Vector2(0, y + (y > 0 ? Gap : 0)), new Vector2(finalSize.X, tail)));
         return finalSize;
     }
 

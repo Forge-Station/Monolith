@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._Forge.Genetics; // Forge-Change: genetics contracts
 using Content.Server._WF.Encounters;
 using Content.Server._WF.Encounters.Systems;
 using Content.Server.Anomaly.Components;
@@ -28,6 +29,7 @@ public sealed partial class WFContractSystem
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private WFEncounterSchedulerSystem _scheduler = default!;
     [Dependency] private SharedAnomalySystem _anomalies = default!;
+    [Dependency] private GeneOrderSystem _geneOrders = default!; // Forge-Change: genetics contracts
 
     /// <summary>How close a player must be to a wreck to keep it in the world once its contract ends.</summary>
     private const float WreckKeepRange = 300f;
@@ -87,6 +89,14 @@ public sealed partial class WFContractSystem
                 foreach (var line in lines)
                 {
                     var goods = supply.Goods[line];
+                    /// Forge-Change-Start: genetics contracts
+                    if (goods.Gene is { } kind)
+                    {
+                        contract.Gene = _geneOrders.RollOrder(kind);
+                        if (contract.Gene == null)
+                            return false;
+                    }
+                    /// Forge-Change-End
                     var count = _random.Next(goods.Count.X, Math.Max(goods.Count.X, goods.Count.Y) + 1);
                     contract.Goods.Add((line, count));
                     value += UnitValue(goods) * count;
@@ -200,6 +210,12 @@ public sealed partial class WFContractSystem
         return 0;
     }
 
+    /// Forge-Change-Start: genetics contracts
+    /// <summary>What one of a contract's lines is called: the ordered gene, or the goods' own name.</summary>
+    private string LineName(WFContract contract, WFContractGoods goods) =>
+        goods.Gene != null && contract.Gene is { } gene ? _geneOrders.Title(gene) : GoodsName(goods);
+    /// Forge-Change-End
+
     /// <summary>What a supply line is called on the manifest.</summary>
     public string GoodsName(WFContractGoods goods)
     {
@@ -254,7 +270,12 @@ public sealed partial class WFContractSystem
         {
             for (var i = 0; i < contract.Goods.Count; i++)
             {
-                var count = Matches(supply.Goods[contract.Goods[i].Line], uid);
+                var goods = supply.Goods[contract.Goods[i].Line]; // Forge-Change: genetics contracts
+                // Forge-Change: a gene line takes only the ordered gene
+                if (goods.Gene != null && (contract.Gene is not { } gene || !_geneOrders.Fits(gene, uid)))
+                    continue;
+
+                var count = Matches(goods, uid); // Forge-Change
                 if (count <= 0)
                     continue;
 
@@ -622,7 +643,7 @@ public sealed partial class WFContractSystem
             for (var i = 0; i < contract.Goods.Count; i++)
             {
                 var (line, count) = contract.Goods[i];
-                args.PushMarkup(Loc.GetString("wf-contract-crate-line", ("name", GoodsName(supply.Goods[line])),
+                args.PushMarkup(Loc.GetString("wf-contract-crate-line", ("name", LineName(contract, supply.Goods[line])), // Forge-Change
                     ("have", Math.Min(have[i], count)), ("count", count), ("done", have[i] >= count)));
             }
         }
@@ -646,7 +667,7 @@ public sealed partial class WFContractSystem
         var missing = contract.Goods
             .Select((line, i) => (line, have: have[i]))
             .Where(entry => entry.have < entry.line.Count)
-            .Select(entry => Loc.GetString("wf-contract-crate-missing-line", ("name", GoodsName(supply.Goods[entry.line.Line])),
+            .Select(entry => Loc.GetString("wf-contract-crate-missing-line", ("name", LineName(contract, supply.Goods[entry.line.Line])), // Forge-Change
                 ("count", entry.line.Count - entry.have)));
         _popup.PopupEntity(Loc.GetString("wf-contract-crate-short", ("missing", string.Join(", ", missing))), ent);
     }

@@ -31,7 +31,10 @@ public sealed partial class CompanyManager
             }
         }
 
-        return CompanyOrgLimits.MaxMembersPerCompany + extra;
+        // Forge-Change-Start: large companies take more members
+        var limit = _proto.TryIndex(company, out var prototype) ? prototype.MemberLimit : null;
+        return (limit ?? CompanyOrgLimits.MaxMembersPerCompany) + extra;
+        // Forge-Change-End
     }
 
     public int RelationCooldownSeconds(ProtoId<CompanyPrototype> company)
@@ -129,6 +132,8 @@ public sealed partial class CompanyManager
         if (!_proto.TryIndex<CompanyProjectPrototype>(projectId, out var project))
             return false;
         if (HasProject(company, projectId))
+            return false;
+        if (project.FactionOnly && !CompanyRanks.HasRanks(_proto, company)) // Forge-Change
             return false;
         if (!await TryWithdrawBank(company, project.Cost, actor))
             return false;

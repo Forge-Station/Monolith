@@ -380,7 +380,7 @@ public sealed partial class DroneInnerZoneFleeSystem : EntitySystem
 
     /// <summary>
     /// Worldgen drone hulls use NpcDroneAi* and NpcStationAi* cores. Eligibility also requires
-    /// the SpawnDroneBase cleanup marker so fixed POI station AI is ignored.
+    /// the DroneVaultSystem cleanup marker so fixed POI station AI is ignored.
     /// </summary>
     private bool IsFleeEligibleAiCore(EntityUid uid, EntityUid gridUid)
     {
@@ -402,7 +402,7 @@ public sealed partial class DroneInnerZoneFleeSystem : EntitySystem
     }
 
     /// <summary>
-    /// SpawnDroneBase sets ignorePowered/ignoreIFF; GridCleanupSystem.EnsureComp uses defaults on player grids.
+    /// DroneVaultSystem sets IgnorePowered and IgnoreIFF; GridCleanupSystem.EnsureComp uses defaults on player grids.
     /// </summary>
     private bool IsProceduralDroneGrid(EntityUid gridUid)
     {

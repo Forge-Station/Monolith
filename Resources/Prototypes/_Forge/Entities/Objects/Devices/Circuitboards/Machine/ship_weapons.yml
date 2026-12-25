@@ -425,7 +425,7 @@
 - type: entity
   id: WeaponTurretForgeStarfireCircuitboard
   parent: ForgeShipWeaponCircuitboardT5
-  name: V-90 Starfire lance machine board
+  name: VL-90 ZENITH accumulator beam machine board
   description: A T5 naval board. Requires a void-drake starfire gland to print.
   components:
   - type: MachineBoard
@@ -448,7 +448,7 @@
 - type: entity
   id: WeaponTurretForgeVoidMawCircuitboard
   parent: ForgeShipWeaponCircuitboardT5
-  name: V-W Void Maw driver machine board
+  name: M500 STYX mass driver machine board
   description: A T5 naval board. Requires a void-worm warp core to print.
   components:
   - type: MachineBoard
@@ -471,7 +471,7 @@
 - type: entity
   id: WeaponTurretForgeIonHarpoonCircuitboard
   parent: ForgeShipWeaponCircuitboardT5
-  name: V-M Ion Harpoon battery machine board
+  name: VR-70 IMPULSE repulsor cannon machine board
   description: A T5 naval board. Requires a void-medusa ion organ to print.
   components:
   - type: MachineBoard

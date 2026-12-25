@@ -33,6 +33,10 @@
       # WOLFGATE(Wolfmed): W7: charring is a burn and nothing else in this kit reaches it.
       # Eight of fourteen cells - WolfmedAvailabilityTest spawns the kit so an overflow fails a test, not a round.
       - id: WFWolfmedSkinGraft
+      # Forge-Change-Start: small wounds
+      - id: ForgeRegenerinPill
+        amount: 2
+      # Forge-Change-End
 
 - type: entity
   id: MedkitBruteFilled
@@ -53,6 +57,7 @@
       - id: Tourniquet
       - id: WFWolfmedSuture
       # WOLFGATE END
+      - id: ForgeRegenerinPill # Forge-Change: small wounds; the last free cell
 
 - type: entity
   id: MedkitToxinFilled
@@ -131,6 +136,7 @@
       - id: WFWolfmedSplint
       - id: EmergencyMedipen
       # WOLFGATE END
+      - id: ForgeRegenerinPill # Forge-Change: small wounds; the last free cell
 
 - type: entity
   id: StimkitFilled

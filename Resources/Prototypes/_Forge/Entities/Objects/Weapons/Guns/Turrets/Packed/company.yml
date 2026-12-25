@@ -1,0 +1,185 @@
+#region Ballistic turret
+#USSP
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPPacked
+  name: packed USSP ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSP
+    doAfter: 5
+    removeOnInteract: true
+
+#Viper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretViperPacked
+  name: packed Viper Group ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretViper
+    doAfter: 5
+    removeOnInteract: true
+
+#Mercenary
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretMercenaryPacked
+  name: packed mercenary turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretMercenary
+    doAfter: 5
+    removeOnInteract: true
+
+#Adventure
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretAdventurerPacked
+  name: packed adventurer turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretAdventurer
+    doAfter: 5
+    removeOnInteract: true
+
+#region Shotgun
+#USSP
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPShotgunPacked
+  name: packed USSP shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#Viper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGShotgunPacked
+  name: packed Viper Group shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#Mercenary
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretMercenaryShotgunPacked
+  name: packed mercenary shotgun turret
+  suffix: Mercenary, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretMercenaryShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#Adventure
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretAdventurerShotgunPacked
+  name: packed adventurer shotgun turret
+  suffix: Adventurer, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretAdventurerShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#region Sniper
+#USSP
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPSniperPacked
+  name: packed USSP sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#Viper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGSniperPacked
+  name: packed Viper Group sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#Mercenary
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretMercenarySniperPacked
+  name: packed mercenary sniper turret
+  suffix: Mercenary, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretMercenarySniper
+    doAfter: 5
+    removeOnInteract: true
+
+#Adventure
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretAdventurerSniperPacked
+  name: packed adventurer sniper turret
+  suffix: Adventurer, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretAdventurerSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#region Machine
+#USSP
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretUSSPMachinegunPacked
+  name: packed USSP machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretUSSPMachinegun
+    doAfter: 5
+    removeOnInteract: true
+
+#Viper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretVGMachinegunPacked
+  name: packed Viper Group machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretVGMachinegun
+    doAfter: 5
+    removeOnInteract: true
+
+#Mercenary
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretMercenaryMachinegunPacked
+  name: packed mercenary machine gun turret
+  suffix: Mercenary, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretMercenaryMachinegun
+    doAfter: 5
+    removeOnInteract: true
+
+#Adventure
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretAdventurerMachinegunPacked
+  name: packed adventurer machine gun turret
+  suffix: Adventurer, Packed
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretAdventurerMachinegun
+    doAfter: 5
+    removeOnInteract: true

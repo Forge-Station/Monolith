@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using Robust.Client.Utility;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Utility;
@@ -56,17 +57,17 @@ internal sealed record WFAugmentMask(int Width, int Height, bool[] Opaque, List<
 
             mask = new WFAugmentMask(width, height, opaque, set, new List<UIBox2>());
             if (set.Count > 0)
-                mask.Bounds = new UIBox2(left, top, right, bottom);
+                mask.Bounds = ForgeBox.New(left, top, right, bottom);
             foreach (var (x, y) in set)
             {
                 if (!mask.Contains(x - 1, y))
-                    mask.Edges.Add(new UIBox2(x, y, x, y + 1));
+                    mask.Edges.Add(ForgeBox.New(x, y, x, y + 1));
                 if (!mask.Contains(x + 1, y))
-                    mask.Edges.Add(new UIBox2(x + 1, y, x + 1, y + 1));
+                    mask.Edges.Add(ForgeBox.New(x + 1, y, x + 1, y + 1));
                 if (!mask.Contains(x, y - 1))
-                    mask.Edges.Add(new UIBox2(x, y, x + 1, y));
+                    mask.Edges.Add(ForgeBox.New(x, y, x + 1, y));
                 if (!mask.Contains(x, y + 1))
-                    mask.Edges.Add(new UIBox2(x, y + 1, x + 1, y + 1));
+                    mask.Edges.Add(ForgeBox.New(x, y + 1, x + 1, y + 1));
             }
         }
         catch (Exception e)

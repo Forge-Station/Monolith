@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using Content.Client._WF.Shuttles.UI;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -69,7 +70,7 @@ public sealed partial class WFThermalGlitchOverlay : Overlay
 
         var scanline = Color.Black.WithAlpha(0.3f * fade);
         for (var y = bounds.Top; y < bounds.Bottom; y += ScanlineGap)
-            handle.DrawRect(new UIBox2(bounds.Left, y, bounds.Right, y + 1), scanline);
+            handle.DrawRect(ForgeBox.New(bounds.Left, y, bounds.Right, y + 1), scanline);
 
         var height = bounds.Height;
         var width = bounds.Width;
@@ -84,14 +85,14 @@ public sealed partial class WFThermalGlitchOverlay : Overlay
             var color = _random.Prob(0.6f)
                 ? _color.WithAlpha(_random.NextFloat(0.35f, 0.7f) * fade)
                 : Color.Black.WithAlpha(_random.NextFloat(0.5f, 0.8f) * fade);
-            handle.DrawRect(new UIBox2(start, top, start + run, top + thick), color);
+            handle.DrawRect(ForgeBox.New(start, top, start + run, top + thick), color);
 
             // A few bright specks of snow along the band.
             for (var s = 0; s < 6; s++)
             {
                 var x = bounds.Left + _random.NextFloat() * width;
                 var y = top + _random.NextFloat() * thick;
-                handle.DrawRect(new UIBox2(x, y, x + 2f, y + 2f), Color.White.WithAlpha(0.6f * fade));
+                handle.DrawRect(ForgeBox.New(x, y, x + 2f, y + 2f), Color.White.WithAlpha(0.6f * fade));
             }
         }
     }

@@ -12,7 +12,6 @@
     Glass: 5000
     Plasma: 2000
     Silver: 1000
-
 - type: latheRecipePack
   id: WFRavagerDroneVouchersStatic
   recipes:

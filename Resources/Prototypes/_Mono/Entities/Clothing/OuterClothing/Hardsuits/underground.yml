@@ -4,6 +4,9 @@
   name: UGR WL-01
   description: Nicknamed "Warlord", this was once state-of-the-art military equipment, and is now widespread on black markets after a critical security breach. It has been modified to withstand vacuum, making it spaceworthy. # WOLFGATE(ArmorBalance): grammar pass.
   components:
+  # Forge-Change-Start: a trait combination of its own
+  - type: WFEmpHardened
+  # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): pain dampener.
   - type: WFPainDampener
     relief: 20
@@ -26,8 +29,8 @@
         Radiation: 0.6
         Caustic: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90 # Forge-Change: medium class pays a real slowdown
+    sprintModifier: 0.90 # Forge-Change: medium class pays a real slowdown
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

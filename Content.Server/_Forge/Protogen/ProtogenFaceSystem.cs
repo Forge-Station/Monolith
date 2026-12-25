@@ -1,8 +1,13 @@
+using System.Linq;
+using System.Text;
 using Content.Server.Chat.Systems;
+using Content.Server.Speech;
 using Content.Server.Temperature.Components;
 using Content.Shared._Forge.Protogen;
+using Content.Shared.Actions;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Damage;
+using Content.Shared.Emp;
 using Content.Shared.Examine;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -12,17 +17,22 @@ using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Protogen;
 
 /// <summary>
-/// Drives the mood of a Protogen's LED face: emotes, taking damage, going down or to sleep, and overheating. It also
+/// Drives the mood of a Protogen's LED face: emotes, taking damage, going down or to sleep, overheating,
+/// an EMP, and the mood the player picks in the face menu. It also
 /// carries the little things that go with a face: the boop verb and the examine line.
 /// </summary>
 public sealed class ProtogenFaceSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -33,16 +43,24 @@ public sealed class ProtogenFaceSystem : EntitySystem
     private static readonly TimeSpan BoopMood = TimeSpan.FromSeconds(5);
     private static readonly TimeSpan HeatCheck = TimeSpan.FromSeconds(2);
 
+    /// <summary>How long the mouth moves for each character said, and the least and most it moves for one line.</summary>
+    private const double TalkPerCharacter = 0.06;
+    private const double MinTalk = 0.6;
+    private const double MaxTalk = 6;
+
+    private const string GarbleCharacters = "01#%_";
+
     private static readonly SoundSpecifier BoopSound = new SoundPathSpecifier("/Audio/Machines/quickbeep.ogg");
     private static readonly SoundSpecifier RebootSound = new SoundPathSpecifier("/Audio/Machines/chime.ogg");
+
+    private static readonly SoundSpecifier CrashSound = new SoundPathSpecifier("/Audio/Machines/buzz-two.ogg");
 
     private static readonly Dictionary<string, ProtogenFaceState> EmoteMoods = new()
     {
         ["Laugh"] = ProtogenFaceState.Happy,
-        ["Chuckle"] = ProtogenFaceState.Happy,
-        ["Giggle"] = ProtogenFaceState.Happy,
-        ["Cheer"] = ProtogenFaceState.Happy,
-        ["Cry"] = ProtogenFaceState.Sad,
+        ["Purr"] = ProtogenFaceState.Happy,
+        ["Crying"] = ProtogenFaceState.Sad,
+        ["Whine"] = ProtogenFaceState.Sad,
         ["Whimper"] = ProtogenFaceState.Sad,
         ["Sigh"] = ProtogenFaceState.Sad,
         ["Scream"] = ProtogenFaceState.Angry,
@@ -50,6 +68,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
         ["Hiss"] = ProtogenFaceState.Angry,
         ["Snarl"] = ProtogenFaceState.Angry,
         ["Gasp"] = ProtogenFaceState.Alert,
+        ["Surprise"] = ProtogenFaceState.Alert,
     };
 
     private TimeSpan _nextHeatCheck;
@@ -58,6 +77,13 @@ public sealed class ProtogenFaceSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<ProtogenFaceComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<ProtogenFaceComponent, ComponentShutdown>(OnShutdown);
+        SubscribeLocalEvent<ProtogenFaceComponent, ProtogenFaceMenuEvent>(OnMenu);
+        SubscribeLocalEvent<ProtogenFaceComponent, ProtogenFaceSelectMessage>(OnSelect);
+        SubscribeLocalEvent<ProtogenFaceComponent, EntitySpokeEvent>(OnSpoke);
+        SubscribeLocalEvent<ProtogenFaceComponent, AccentGetEvent>(OnAccent);
+        SubscribeLocalEvent<ProtogenFaceComponent, EmpPulseEvent>(OnEmpPulse);
         SubscribeLocalEvent<ProtogenFaceComponent, EmoteEvent>(OnEmote);
         SubscribeLocalEvent<ProtogenFaceComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<ProtogenFaceComponent, SleepStateChangedEvent>(OnSleepChanged);
@@ -66,11 +92,89 @@ public sealed class ProtogenFaceSystem : EntitySystem
         SubscribeLocalEvent<ProtogenFaceComponent, ExaminedEvent>(OnExamined);
     }
 
+    private void OnMapInit(Entity<ProtogenFaceComponent> ent, ref MapInitEvent args)
+    {
+        _actions.AddAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
+
+        // Set here and not in the prototypes: several frames list their interfaces anew and would lose it.
+        _ui.SetUi(ent.Owner, ProtogenFaceUiKey.Key, new InterfaceData("ProtogenFaceBoundUserInterface"));
+    }
+
+    private void OnShutdown(Entity<ProtogenFaceComponent> ent, ref ComponentShutdown args)
+    {
+        _actions.RemoveAction(ent.Comp.ActionEntity);
+    }
+
+    private void OnMenu(Entity<ProtogenFaceComponent> ent, ref ProtogenFaceMenuEvent args)
+    {
+        if (args.Handled)
+            return;
+
+        args.Handled = _ui.TryToggleUi(ent.Owner, ProtogenFaceUiKey.Key, args.Performer);
+    }
+
+    private void OnSelect(Entity<ProtogenFaceComponent> ent, ref ProtogenFaceSelectMessage args)
+    {
+        if (args.Actor != ent.Owner || !ProtogenFaces.Pickable.Contains(args.State))
+            return;
+
+        ent.Comp.Picked = args.State;
+
+        // A visor that is off or crashed comes back with the new mood later.
+        if (ent.Comp.Resting != ProtogenFaceState.Off && ent.Comp.State != ProtogenFaceState.Crash)
+            SetResting(ent, args.State);
+        else
+            Dirty(ent);
+    }
+
+    private void OnSpoke(Entity<ProtogenFaceComponent> ent, ref EntitySpokeEvent args)
+    {
+        var length = Math.Clamp(args.Message.Length * TalkPerCharacter, MinTalk, MaxTalk);
+        ent.Comp.TalkUntil = _timing.CurTime + TimeSpan.FromSeconds(length);
+        Dirty(ent);
+    }
+
+    private void OnAccent(Entity<ProtogenFaceComponent> ent, ref AccentGetEvent args)
+    {
+        if (ent.Comp.State != ProtogenFaceState.Crash)
+            return;
+
+        var garbled = new StringBuilder(args.Message.Length);
+        foreach (var c in args.Message)
+        {
+            garbled.Append(char.IsLetter(c) && _random.Prob(0.35f) ? _random.Pick(GarbleCharacters.ToCharArray()) : c);
+        }
+
+        args.Message = garbled.ToString();
+    }
+
+    private void OnEmpPulse(Entity<ProtogenFaceComponent> ent, ref EmpPulseEvent args)
+    {
+        if (ent.Comp.Resting == ProtogenFaceState.Off)
+            return;
+
+        args.Affected = true;
+
+        var again = ent.Comp.State == ProtogenFaceState.Crash;
+        var ticks = Math.Clamp(args.Duration.Ticks, ent.Comp.MinCrash.Ticks, ent.Comp.MaxCrash.Ticks);
+        var until = _timing.CurTime + TimeSpan.FromTicks(ticks);
+        ent.Comp.ResetAt = again && ent.Comp.ResetAt > until ? ent.Comp.ResetAt : until;
+        ent.Comp.State = ProtogenFaceState.Crash;
+        Dirty(ent);
+        _movement.RefreshMovementSpeedModifiers(ent);
+
+        if (again)
+            return;
+
+        _audio.PlayPvs(CrashSound, ent);
+        _popup.PopupEntity(Loc.GetString("forge-protogen-crash-start"), ent, ent, PopupType.LargeCaution);
+    }
+
     /// <summary>Shows a mood for a while, then goes back to the resting one.</summary>
     private void Show(Entity<ProtogenFaceComponent> ent, ProtogenFaceState state, TimeSpan duration)
     {
         // A face that is off stays off whatever the mood: the body is down or asleep.
-        if (ent.Comp.Resting == ProtogenFaceState.Off)
+        if (ent.Comp.Resting == ProtogenFaceState.Off || ent.Comp.State == ProtogenFaceState.Crash)
             return;
 
         ent.Comp.State = state;
@@ -80,10 +184,14 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
     private void SetResting(Entity<ProtogenFaceComponent> ent, ProtogenFaceState state)
     {
+        var crashed = ent.Comp.State == ProtogenFaceState.Crash;
         ent.Comp.Resting = state;
         ent.Comp.State = state;
         ent.Comp.ResetAt = null;
         Dirty(ent);
+
+        if (crashed)
+            _movement.RefreshMovementSpeedModifiers(ent);
     }
 
     private void OnEmote(Entity<ProtogenFaceComponent> ent, ref EmoteEvent args)
@@ -98,7 +206,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
         if (args.NewMobState == MobState.Alive)
         {
             var wasDown = ent.Comp.Resting == ProtogenFaceState.Off;
-            SetResting(ent, ProtogenFaceState.Neutral);
+            SetResting(ent, ent.Comp.Picked);
             if (wasDown && args.OldMobState != MobState.Alive)
                 _audio.PlayPvs(RebootSound, ent);
         }
@@ -110,7 +218,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
     private void OnSleepChanged(Entity<ProtogenFaceComponent> ent, ref SleepStateChangedEvent args)
     {
-        SetResting(ent, args.FellAsleep ? ProtogenFaceState.Off : ProtogenFaceState.Neutral);
+        SetResting(ent, args.FellAsleep ? ProtogenFaceState.Off : ent.Comp.Picked);
     }
 
     private void OnDamageChanged(EntityUid uid, ProtogenFaceComponent comp, DamageChangedEvent args)
@@ -141,7 +249,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
         _audio.PlayPvs(BoopSound, target);
         _popup.PopupEntity(Loc.GetString("forge-protogen-boop-popup", ("user", user), ("target", target)), target, PopupType.Small);
-        Show((target, face), ProtogenFaceState.Happy, BoopMood);
+        Show((target, face), ProtogenFaceState.Love, BoopMood);
     }
 
     private void OnExamined(EntityUid uid, ProtogenFaceComponent comp, ExaminedEvent args)
@@ -150,7 +258,7 @@ public sealed class ProtogenFaceSystem : EntitySystem
         if (!args.IsInDetailsRange)
             return;
 
-        var key = ent.Comp.Overheated
+        var key = ent.Comp.Overheated && ent.Comp.State != ProtogenFaceState.Crash
             ? "forge-protogen-examine-overheated"
             : $"forge-protogen-examine-{ent.Comp.State.ToString().ToLowerInvariant()}";
 
@@ -174,9 +282,17 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
             if (face.ResetAt is { } at && now >= at)
             {
+                var crashed = face.State == ProtogenFaceState.Crash;
                 face.ResetAt = null;
                 face.State = face.Resting;
                 Dirty(uid, face);
+
+                if (crashed)
+                {
+                    _movement.RefreshMovementSpeedModifiers(uid);
+                    _audio.PlayPvs(RebootSound, uid);
+                    _popup.PopupEntity(Loc.GetString("forge-protogen-crash-end"), uid, uid);
+                }
             }
 
             if (heat)

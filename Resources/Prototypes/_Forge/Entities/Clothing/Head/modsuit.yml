@@ -156,10 +156,11 @@
     coverage: [Head]
     modifiers:
       coefficients:
-        Slash: 0.9
-        Blunt: 0.9
         Piercing: 0.9
         Heat: 0.9
+      flatReductions:
+        Blunt: 7.5
+        Slash: 7.5
   - type: ComponentToggler
     components:
     - type: BreathMask

@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Shared._WF.Wolfmed.Hud;
@@ -115,12 +116,12 @@ public static class WolfmedSyntheticHudLayout
         var width = MathF.Min(SystemWidth(scale), screen.Width * 0.26f);
         var left = screen.Left + screen.Width * 0.14f;
         var top = screen.Top + screen.Height * PanelTop;
-        var box = new UIBox2(left, top, left + width, top + SystemHeight(scale, gauges, adviceRows));
+        var box = ForgeBox.New(left, top, left + width, top + SystemHeight(scale, gauges, adviceRows));
 
         var y = top + Padding;
         UIBox2 Next(float rows = 1f)
         {
-            var row = new UIBox2(left + Padding, y, left + width - Padding, y + line * rows);
+            var row = ForgeBox.New(left + Padding, y, left + width - Padding, y + line * rows);
             y += line * rows;
             return row;
         }
@@ -194,7 +195,7 @@ public static class WolfmedSyntheticHudLayout
             screen.Width * 0.30f);
         var height = (1 + Math.Max(lines, 1)) * LineHeight(scale) + Padding * 2f;
         var top = screen.Top + screen.Height * PanelTop;
-        return new UIBox2(
+        return ForgeBox.New(
             screen.Left + screen.Width * 0.90f - width,
             top,
             screen.Left + screen.Width * 0.90f,
@@ -222,7 +223,7 @@ public static class WolfmedSyntheticHudLayout
     {
         var height = LineHeight(scale) + Padding * 2f;
         var top = screen.Top + screen.Height * 0.25f;
-        return new UIBox2(screen.Left + screen.Width * 0.32f, top,
+        return ForgeBox.New(screen.Left + screen.Width * 0.32f, top,
             screen.Left + screen.Width * 0.68f, top + height);
     }
 
@@ -257,19 +258,19 @@ public static class WolfmedSyntheticHudLayout
     {
         var w = screen.Width;
         var h = screen.Height;
-        yield return ("toolbar", new UIBox2(screen.Left, screen.Top,
+        yield return ("toolbar", ForgeBox.New(screen.Left, screen.Top,
             screen.Left + w * 0.45f, screen.Top + h * 0.16f));
-        yield return ("action buttons", new UIBox2(screen.Left, screen.Top + h * 0.16f,
+        yield return ("action buttons", ForgeBox.New(screen.Left, screen.Top + h * 0.16f,
             screen.Left + w * 0.12f, screen.Top + h * 0.82f));
-        yield return ("hotbar", new UIBox2(
+        yield return ("hotbar", ForgeBox.New(
             screen.Left + w * 0.18f, screen.Top + h * 0.84f, screen.Left + w * 0.82f, screen.Bottom));
-        yield return ("alerts", new UIBox2(
+        yield return ("alerts", ForgeBox.New(
             screen.Left + w * 0.94f, screen.Top + h * 0.34f, screen.Right, screen.Top + h * 0.86f));
-        yield return ("chat", new UIBox2(
+        yield return ("chat", ForgeBox.New(
             screen.Left + w * 0.70f, screen.Top, screen.Right, screen.Top + h * 0.38f));
-        yield return ("doll", new UIBox2(
+        yield return ("doll", ForgeBox.New(
             screen.Left + w * 0.92f, screen.Top + h * 0.84f, screen.Right, screen.Bottom));
-        yield return ("central sightline", new UIBox2(screen.Left + w * 0.42f, screen.Top + h * 0.42f,
+        yield return ("central sightline", ForgeBox.New(screen.Left + w * 0.42f, screen.Top + h * 0.42f,
             screen.Left + w * 0.58f, screen.Top + h * 0.64f));
     }
 

@@ -13,6 +13,9 @@ public static class CompanyOrgLimits
 
     public const int MaxBulletinLength = 1024;
 
+    /// <summary>The leader's public word about the company in the lobby catalog.</summary>
+    public const int MaxPublicTextLength = 1500;
+
     public const int MaxRolesPerCompany = 24;
     public const int MaxRoleNameLength = 32;
 

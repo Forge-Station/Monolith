@@ -214,9 +214,9 @@ public sealed class CompanyDiplomacyMapControl : Control
 
         // Orbits, with their meaning written on them.
         if (_outer.Count > 0)
-            DrawOrbit(handle, center, Vector2.Distance(center, _positions[_outer[0].Id]), _texts.Outer);
+            DrawOrbit(handle, center, Vector2.Distance(center, _positions[_outer[0].Id]), _texts.Outer, _outer);
         if (_inner.Count > 0)
-            DrawOrbit(handle, center, Vector2.Distance(center, _positions[_inner[0].Id]), _texts.Inner);
+            DrawOrbit(handle, center, Vector2.Distance(center, _positions[_inner[0].Id]), _texts.Inner, _inner);
 
         // Relations between other companies: faint unless the hover is on one of them.
         foreach (var edge in _edges)
@@ -272,15 +272,37 @@ public sealed class CompanyDiplomacyMapControl : Control
             DrawCard(handle, hovered);
     }
 
-    private void DrawOrbit(DrawingHandleScreen handle, Vector2 center, float ring, string caption)
+    private void DrawOrbit(DrawingHandleScreen handle, Vector2 center, float ring, string caption, List<Node> nodes)
     {
         handle.DrawCircle(center, ring, _grid, false);
         if (_small == null || string.IsNullOrEmpty(caption))
             return;
 
-        // Caption just inside the ring at the bottom: names point outward, so the inside stays free.
+        // Caption just inside the ring, in the widest gap between its nodes, so no planet sits on it.
+        var angles = nodes
+            .Select(n => _positions[n.Id] - center)
+            .Select(d => MathF.Atan2(d.Y, d.X))
+            .OrderBy(a => a)
+            .ToList();
+        var angle = MathF.PI / 2f; // bottom
+        if (angles.Count > 0)
+        {
+            var best = -1f;
+            for (var i = 0; i < angles.Count; i++)
+            {
+                var from = angles[i];
+                var to = i + 1 < angles.Count ? angles[i + 1] : angles[0] + MathF.Tau;
+                if (to - from > best)
+                {
+                    best = to - from;
+                    angle = (from + to) / 2f;
+                }
+            }
+        }
+
         var dims = handle.GetDimensions(_small, caption, 1f);
-        var at = center + new Vector2(-dims.X / 2f, ring - dims.Y - 12f * Scale);
+        var inside = ring - dims.Y - 14f * Scale;
+        var at = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * inside - dims / 2f;
         handle.DrawRect(UIBox2.FromDimensions(at - new Vector2(2f, 1f) * Scale, dims + new Vector2(4f, 2f) * Scale), _background);
         handle.DrawString(_small, at, caption, _subText.WithAlpha(0.7f));
     }

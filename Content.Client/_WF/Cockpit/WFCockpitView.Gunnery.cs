@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
@@ -178,9 +179,9 @@ public sealed partial class WFCockpitView
         if (!_gunneryModes.Visible)
             return 0;
         var modesHeight = _gunneryModes.DesiredSize.Y;
-        _gunneryModes.Arrange(UIBox2.FromDimensions(new Vector2(8, top), new Vector2(width, modesHeight)));
+        _gunneryModes.Arrange(ForgeBox.FromDimensions(new Vector2(8, top), new Vector2(width, modesHeight)));
         if (_showGunnery)
-            _gunneryDeck.Arrange(UIBox2.FromDimensions(new Vector2(8, top + modesHeight + 6),
+            _gunneryDeck.Arrange(ForgeBox.FromDimensions(new Vector2(8, top + modesHeight + 6),
                 new Vector2(width, Math.Max(80, height - modesHeight - 6))));
         return modesHeight + 6;
     }

@@ -6,7 +6,7 @@
   components:
   - type: VendingMachine
     cashSlot: Null
-    offState: tti
+    offState: base
     brokenState: broken
     normalState: normal-unshaded
     ejectState: eject-unshaded
@@ -14,10 +14,10 @@
   - type: Advertise
     pack: FactionUplinkAds
   - type: Sprite
-    sprite: _Forge/Structures/Machines/VendingMachines/tti_vendor.rsi
+    sprite: _Forge/Structures/Machines/VendingMachines/siv_vendor.rsi
     noRot: true
     layers:
-    - state: tti
+    - state: base
       map: [ "enum.VendingMachineVisualLayers.Base" ]
     - state: normal-unshaded
       map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
@@ -60,7 +60,7 @@
   components:
   - type: VendingMachine
     cashSlot: Null
-    offState: tti
+    offState: base
     brokenState: broken
     normalState: normal-unshaded
     ejectState: eject-unshaded
@@ -68,10 +68,10 @@
   - type: Advertise
     pack: FactionUplinkAds
   - type: Sprite
-    sprite: _Forge/Structures/Machines/VendingMachines/tti_vendor.rsi
+    sprite: _Forge/Structures/Machines/VendingMachines/vkr_vendor.rsi
     noRot: true
     layers:
-    - state: tti
+    - state: base
       map: [ "enum.VendingMachineVisualLayers.Base" ]
     - state: normal-unshaded
       map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]

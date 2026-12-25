@@ -1,0 +1,13 @@
+wf-round-setup-company-open = Company
+wf-round-setup-company-open-help = Open your character's player company.
+wf-round-setup-company-crew = Flying for [{ $tag }] { $company }.
+wf-round-setup-company-crew-heading = Company
+wf-round-setup-company-crew-help = Fly this crew under your company. Its tag shows on the crew list and postings, and its ship carries the company IFF.
+wf-round-setup-company-crew-none = No company
+wf-round-setup-join-as-rank = Join as { $rank }
+wf-round-setup-company-rank-locked = { $rank } ({ $job }). This crew flies under your company, so you serve at your company rank.
+wf-round-setup-access-companyonly = Company only
+wf-round-setup-access-companyfirst = Company joins, others ask the host
+wf-round-setup-company-only-help = Only members of this crew's company can join.
+wf-round-setup-request-as-rank = their company rank
+wf-round-setup-company-crew-create = Fly for [{ $tag }] { $company }

@@ -36,6 +36,8 @@ namespace Content.Server.Preferences.Managers
 
         private ISawmill _sawmill = default!;
 
+        public event Action<NetUserId, int>? CharacterDeleted; // Forge-Change
+
         private int MaxCharacterSlots => _cfg.GetCVar(CCVars.GameMaxCharacterSlots);
 
         public void Init()
@@ -148,8 +150,19 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor);
 
+            /// Forge-Change-Start: most callers do not await this, so a failed save must be logged here to be seen.
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+            {
+                try
+                {
+                    await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                }
+                catch (Exception e)
+                {
+                    _sawmill.Error($"Failed to save character for user {userId} in slot {slot}: {e}");
+                }
+            }
+            /// Forge-Change-End
 
             // WOLFGATE(Augments): the creator shows the balance, unlocks and dropped augments the save left
             if (wfAugmentsSettled)
@@ -194,6 +207,7 @@ namespace Content.Server.Preferences.Managers
             arr.Remove(slot);
 
             prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor);
+            CharacterDeleted?.Invoke(userId, slot); // Forge-Change
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {

@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Forge.Leviathans;
 
 /// <summary>
-/// Spawns an AI leviathan in deep space far from the sector centre (default 60–120 km), not beside stations.
+/// Spawns an AI leviathan in deep space far from the sector centre (default 40–120 km), not beside stations.
 /// </summary>
 [RegisterComponent]
 public sealed partial class ForgeSpaceMobSpawnRuleComponent : Component
@@ -17,7 +17,7 @@ public sealed partial class ForgeSpaceMobSpawnRuleComponent : Component
 
     /// <summary>Minimum distance from map origin, in metres.</summary>
     [DataField]
-    public float MinDistance = 60000f;
+    public float MinDistance = 40000f;
 
     /// <summary>Maximum distance from map origin, in metres.</summary>
     [DataField]

@@ -1,5 +1,6 @@
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
 ent-WFMassTransceiver = mass transceiver
-    .desc = A planetary uplink mast. Wolfgate's pull drags space-time around every world in the sector and scrambles ordinary radio below orbit, so this rig rides a world's signals on a mass-modulated carrier instead. With none running, nothing gets on or off the planet but handheld and crew radios.
+    .desc = A planetary uplink mast. Forgespace's pull drags space-time around every world in the sector and scrambles ordinary radio below orbit, so this rig rides a world's signals on a mass-modulated carrier instead. With none running, nothing gets on or off the planet but handheld and crew radios.
 ent-WFMassTransceiverBroken = wrecked mass transceiver
     .desc = { ent-WFMassTransceiver.desc } This one is torn open and dead. Five steel sheets, a screwdriver and a welder will get it back up.
 

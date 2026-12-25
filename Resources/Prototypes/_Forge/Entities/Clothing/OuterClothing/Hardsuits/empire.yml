@@ -5,6 +5,13 @@
   name: HV-2 light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFBlastLiner
+  - type: WFLimbLock
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight.rsi
   - type: Clothing
@@ -17,10 +24,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.425
-        Heat: 0.575
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.375
+        Heat: 0.525
         Radiation: 0.3
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -48,6 +55,13 @@
   name: HV-2c light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
+  - type: WFWoundWard
+    examine: wf-armor-spec-overseer-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_commander.rsi
   - type: Clothing
@@ -65,17 +79,17 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.525
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.375
+        Heat: 0.475
         Radiation: 0.25
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
+    walkModifier: 0.79
+    sprintModifier: 0.79
   - type: StaticPrice
     price: 34800
     vendPrice: 8500
@@ -87,6 +101,7 @@
   name: HV-2i light jagernaut hardsuit
   description: A hardsuit issued to Imperial Inquisitor operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_violet.rsi
   - type: Clothing
@@ -111,6 +126,12 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFServoAssist
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light.rsi
   - type: Item
@@ -127,15 +148,15 @@
       coefficients:
         Blunt: 0.55
         Slash: 0.55
-        Piercing: 0.425
+        Piercing: 0.4
         Heat: 0.55
         Radiation: 0.5
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -157,6 +178,13 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFWoundWard
+    examine: wf-armor-spec-sealed-examine
+    blocks:
+    - WFWolfmedChemicalBurnWound
+    - WFWolfmedFrostbiteWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing
@@ -178,8 +206,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -199,6 +227,10 @@
   name: RI-14i light inquisitor hardsuit
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: ClothingSpeedModifier
+    walkModifier: 0.90
+    sprintModifier: 0.90
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_inq.rsi
   - type: Clothing
@@ -215,6 +247,12 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFAutoTourniquet
+  - type: WFWoundWard
+    examine: wf-armor-spec-shock-absorbers-examine
+    hardens:
+      WFWolfmedConcussionWound: 2
+      WFWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium.rsi
   - type: Clothing
@@ -227,18 +265,18 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.55
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.4
         Shock: 0.8
         Radiation: 0.4
         Caustic: 0.5
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
+    walkModifier: 0.87
+    sprintModifier: 0.87
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing
@@ -260,6 +298,10 @@
   suffix: Empire
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: ClothingSpeedModifier
+    walkModifier: 0.87
+    sprintModifier: 0.87
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_inquisitor.rsi
   - type: Clothing
@@ -284,6 +326,13 @@
   suffix: Empire
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: ForgeAutoHelmet
+  - type: WFWoundWard
+    examine: wf-armor-spec-commander-examine
+    blocks:
+    - WFWolfmedConcussionWound
+    - WFWolfmedArterialBleedWound
+    hardens: {} # the parent's ward is replaced, not extended
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium_lord.rsi
   - type: Clothing
@@ -293,10 +342,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.55
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.4
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.7
@@ -311,8 +360,8 @@
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: ClothingSpeedModifier
-    walkModifier: 0.925
-    sprintModifier: 0.925
+    walkModifier: 0.89
+    sprintModifier: 0.89
   - type: StaticPrice
     price: 2000
     vendPrice: 5000
@@ -325,6 +374,10 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
+  - type: WFBlastLiner
+  - type: WFArmorDeflect
+  - type: WFLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy.rsi
   - type: Clothing
@@ -339,10 +392,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.225
+        Heat: 0.375
         Shock: 0.6
         Radiation: 0.15
         Caustic: 0.6
@@ -371,6 +424,11 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
+  - type: WFWoundWard
+    examine: wf-armor-spec-concussion-ward-examine
+    blocks:
+    - WFWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_lord.rsi
   - type: Clothing
@@ -378,10 +436,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.375
+        Slash: 0.375
+        Piercing: 0.225
+        Heat: 0.35
         Shock: 0.6
         Radiation: 0.1
         Caustic: 0.6
@@ -404,6 +462,7 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_inq.rsi
   - type: Clothing
@@ -425,6 +484,8 @@
   suffix: Empire
   description: Higaris Victories' military prototype 9, codenamed «Vigilance». A high-tech reflect suit developed by Higaris Victories for special operations. Partial reflect capabilities against laser weapons.
   components:
+  - type: WFEmpHardened
+  - type: WFAblativeCoat
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_vigilance.rsi
   - type: Clothing
@@ -439,21 +500,21 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.45
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.4
         Shock: 0.75
-        Heat: 0.45
+        Heat: 0.4
         Radiation: 0.1
         Caustic: 0.4
   - type: StaminaDamageResistance
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.985
-    sprintModifier: 0.985
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: HeldSpeedModifier
   - type: Reflect
-    reflectProb: 0.3
+    reflectProb: 0.25 # the ablative coat takes over part of the laser defence
     damageOnReflectModifier: 0
     reflects:
       - Energy
@@ -477,6 +538,11 @@
   suffix: Empire
   description: Higaris Victories' military prototype 0-4, codenamed «Militant».
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_militant.rsi
   - type: Clothing
@@ -548,6 +614,13 @@
   suffix: Empire
   description: Higaris Victories' military prototype 33R, codenamed «Imperceptible».
   components:
+  - type: WFSteadyHands
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_stealh.rsi
   - type: Clothing
@@ -593,6 +666,9 @@
   suffix: Empire
   description: A light hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments.
   components:
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFStasisWeave
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing
@@ -607,17 +683,17 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.35
+        Heat: 0.475
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.99
-    sprintModifier: 0.99
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false

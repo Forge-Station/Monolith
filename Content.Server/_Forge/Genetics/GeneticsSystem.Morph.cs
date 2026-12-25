@@ -150,6 +150,33 @@ public sealed partial class GeneticsSystem
         }
 
         ApplyLimbReplacement(uid, geneId, payload, morph);
+        ApplyBodySprites(uid, geneId, morph);
+    }
+
+    /// <summary>
+    /// Lays the gene's own body over every layer the species draws. RestoreLimb puts the old layers back.
+    /// </summary>
+    private void ApplyBodySprites(EntityUid uid, string geneId, GeneticMorphComponent morph)
+    {
+        if (morph.LimbLayers.ContainsKey(geneId)
+            || !Prototypes.TryIndex<GenePrototype>(geneId, out var gene)
+            || gene.BodySprites.Count == 0
+            || !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
+            || !Prototypes.TryIndex<SpeciesPrototype>(humanoid.Species, out var species)
+            || !Prototypes.TryIndex<HumanoidSpeciesBaseSpritesPrototype>(species.SpriteSet, out var sprites))
+            return;
+
+        var previous = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo?>();
+        foreach (var layer in sprites.Sprites.Keys)
+        {
+            previous[layer] = humanoid.CustomBaseLayers.TryGetValue(layer, out var info) ? info : null;
+            var sprite = gene.BodySprites.TryGetValue(layer, out var own) ? own : gene.HiddenSprite;
+            _humanoid.SetBaseLayerId(uid, layer, sprite.Id, false, humanoid);
+            _humanoid.SetBaseLayerColor(uid, layer, Color.White, false, humanoid);
+        }
+
+        morph.LimbLayers[geneId] = previous;
+        Dirty(uid, humanoid);
     }
 
     private void ApplySpeciesForm(EntityUid uid, string geneId, GeneRoundPayload payload, GeneticMorphComponent morph)

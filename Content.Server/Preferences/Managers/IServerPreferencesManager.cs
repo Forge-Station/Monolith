@@ -22,6 +22,9 @@ namespace Content.Server.Preferences.Managers
         bool HavePreferencesLoaded(ICommonSession session);
         Task RefreshPreferencesAsync(ICommonSession session, CancellationToken cancel);
         void ResendPreferences(NetUserId userId);
+        // Forge-Change: a deleted character leaves its company
+        event Action<NetUserId, int>? CharacterDeleted;
+
         Task SetProfile(NetUserId userId, int slot, ICharacterProfile profile,
             bool authoritative = true); // Mono
     }

@@ -1,50 +1,24 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Pixel art for Corvax Forge leviathans, palette from tgstation slimes.",
+  "copyright": "Made by ifi07 (Discord) for Corvax Forge.",
   "size": {
-    "x": 1024,
-    "y": 1024
+    "x": 512,
+    "y": 512
   },
   "states": [
     {
       "name": "alive",
       "delays": [
         [
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16
+          0.3,
+          0.3,
+          0.3
         ]
       ]
-    },
-    {
-      "name": "alive-unshaded",
-      "delays": [
-        [
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16,
-          0.16
-        ]
-      ]
-    },
-    {
-      "name": "crit"
     },
     {
       "name": "dead"
-    },
-    {
-      "name": "dead-unshaded"
     }
   ]
 }

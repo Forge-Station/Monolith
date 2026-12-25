@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -182,9 +183,9 @@ public sealed class HailScreen : Control
             {
                 // Brightest across the middle and breathing slowly.
                 var breath = 0.5f + 0.5f * MathF.Sin(Time * 1.4f);
-                handle.DrawRect(new UIBox2(0f, 0f, size.X, size.Y), GlowColor.WithAlpha(0.10f + 0.06f * breath));
-                handle.DrawRect(new UIBox2(0f, size.Y * 0.25f, size.X, size.Y * 0.75f), GlowColor.WithAlpha(0.10f + 0.08f * breath));
-                handle.DrawRect(new UIBox2(0f, size.Y * 0.4f, size.X, size.Y * 0.6f), GlowColor.WithAlpha(0.12f + 0.10f * breath));
+                handle.DrawRect(ForgeBox.New(0f, 0f, size.X, size.Y), GlowColor.WithAlpha(0.10f + 0.06f * breath));
+                handle.DrawRect(ForgeBox.New(0f, size.Y * 0.25f, size.X, size.Y * 0.75f), GlowColor.WithAlpha(0.10f + 0.08f * breath));
+                handle.DrawRect(ForgeBox.New(0f, size.Y * 0.4f, size.X, size.Y * 0.6f), GlowColor.WithAlpha(0.12f + 0.10f * breath));
             }
 
             if (Static)
@@ -195,19 +196,19 @@ public sealed class HailScreen : Control
                     var y = _random.NextSingle() * size.Y;
                     var width = (4f + _random.NextSingle() * 22f) * UIScale;
                     var shade = Color.White.WithAlpha(0.04f + _random.NextSingle() * 0.22f);
-                    handle.DrawRect(new UIBox2(x, y, MathF.Min(x + width, size.X), y + line * 2f), shade);
+                    handle.DrawRect(ForgeBox.New(x, y, MathF.Min(x + width, size.X), y + line * 2f), shade);
                 }
             }
 
             for (var y = 0f; y < size.Y; y += line * 3f)
             {
-                handle.DrawRect(new UIBox2(0f, y, size.X, y + line), ScanColor);
+                handle.DrawRect(ForgeBox.New(0f, y, size.X, y + line), ScanColor);
             }
 
             // A slow bright bar rolling down the tube.
             var height = 30f * UIScale;
             var top = Time * 45f * UIScale % (size.Y + height) - height;
-            handle.DrawRect(new UIBox2(0f, MathF.Max(top, 0f), size.X, MathF.Min(top + height, size.Y)), BandColor);
+            handle.DrawRect(ForgeBox.New(0f, MathF.Max(top, 0f), size.X, MathF.Min(top + height, size.Y)), BandColor);
         }
     }
 }

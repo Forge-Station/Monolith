@@ -1,0 +1,8 @@
+- type: damageModifierSet
+  id: VehicleFrameCLFVan
+  coefficients:
+    Blunt: 0.8
+    Slash: 0.9
+    Piercing: 0.8
+    Structural: 0.8
+    Heat: 1

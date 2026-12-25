@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -158,11 +159,11 @@ public sealed class WFGlassGauge : Control
         var maximum = WFGaugeScale.RoundLabelBounds(face, true).Translated(center);
         var readoutHeight = MathF.Min(18 * UIScale, face * 0.34f);
         var readoutTop = MathF.Min(center.Y + face * 0.17f, minimum.Top - 3 * UIScale - readoutHeight);
-        var readout = UIBox2.FromDimensions(new Vector2(center.X - face * 0.73f, readoutTop), new Vector2(face * 1.46f, readoutHeight));
+        var readout = ForgeBox.FromDimensions(new Vector2(center.X - face * 0.73f, readoutTop), new Vector2(face * 1.46f, readoutHeight));
         handle.DrawRect(readout, WFInstrumentTheme.Skin.Ink);
         if (Powered)
             WFInstrumentText.DrawFitted(handle, _dialDigits, _reading.Text,
-            new UIBox2(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale)), UIScale, color);
+            ForgeBox.New(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale)), UIScale, color);
         if (Powered)
             TextInBox(handle, _small, _minimumText, minimum, WFInstrumentTheme.Muted);
         if (Powered)
@@ -198,13 +199,13 @@ public sealed class WFGlassGauge : Control
         var content = (compact ? 44 : 64) * UIScale;
         var y = WFGaugeScale.StripOffset(PixelHeight, content);
         var inset = 4 * UIScale;
-        var header = UIBox2.FromDimensions(new Vector2(inset, y + 2 * UIScale),
+        var header = ForgeBox.FromDimensions(new Vector2(inset, y + 2 * UIScale),
             new Vector2(MathF.Max(0, PixelWidth - 2 * inset), (compact ? 20 : 22) * UIScale));
         var captionWidth = MathF.Min(header.Width * 0.4f, handle.GetDimensions(_small, _caption, UIScale).X + 8 * UIScale);
-        TextInBox(handle, _small, _caption, UIBox2.FromDimensions(header.TopLeft, new Vector2(captionWidth, header.Height)),
+        TextInBox(handle, _small, _caption, ForgeBox.FromDimensions(header.TopLeft, new Vector2(captionWidth, header.Height)),
             digital ? skin.TextMuted : skin.Text);
         // Keeps the figures clear of the strip's right edge and of the caption.
-        Readout(handle, new UIBox2(header.Left + captionWidth + 4 * UIScale, header.Top + 2 * UIScale,
+        Readout(handle, ForgeBox.New(header.Left + captionWidth + 4 * UIScale, header.Top + 2 * UIScale,
             header.Right - 3 * UIScale, header.Bottom - 2 * UIScale), color);
 
         var left = 10 * UIScale;
@@ -218,7 +219,7 @@ public sealed class WFGlassGauge : Control
             {
                 var fraction = (i + 0.5f) / 40;
                 var active = _needle is { } needle && fraction >= MathF.Min(zero, needle) && fraction <= MathF.Max(zero, needle);
-                handle.DrawRect(UIBox2.FromDimensions(new Vector2(left + width * i / 40, top + tall * 0.125f),
+                handle.DrawRect(ForgeBox.FromDimensions(new Vector2(left + width * i / 40, top + tall * 0.125f),
                     new Vector2(MathF.Max(1, width / 40 - 2 * UIScale), tall * 0.75f)), active ? color : skin.GlassLight);
             }
             if (_reading.Minimum < 0 && _reading.Maximum > 0)
@@ -253,12 +254,12 @@ public sealed class WFGlassGauge : Control
         var labelsTop = top + tall + 2 * UIScale;
         var labelsBottom = y + content - 3 * UIScale;
         if (Powered)
-            TextInBox(handle, _small, _minimumText, new UIBox2(inset, labelsTop, PixelWidth * 0.32f, labelsBottom), skin.TextMuted, true);
+            TextInBox(handle, _small, _minimumText, ForgeBox.New(inset, labelsTop, PixelWidth * 0.32f, labelsBottom), skin.TextMuted, true);
         if (Powered)
-            TextInBox(handle, _small, _middleText, new UIBox2(PixelWidth * 0.34f, labelsTop, PixelWidth * 0.66f, labelsBottom),
+            TextInBox(handle, _small, _middleText, ForgeBox.New(PixelWidth * 0.34f, labelsTop, PixelWidth * 0.66f, labelsBottom),
             digital ? skin.TextMuted : skin.Text, true);
         if (Powered)
-            TextInBox(handle, _small, _maximumText, new UIBox2(PixelWidth * 0.68f, labelsTop, PixelWidth - inset, labelsBottom), skin.TextMuted, true);
+            TextInBox(handle, _small, _maximumText, ForgeBox.New(PixelWidth * 0.68f, labelsTop, PixelWidth - inset, labelsBottom), skin.TextMuted, true);
         if (!digital)
             WFInstrumentGlass.Window(handle, bounds, UIScale);
     }
@@ -290,7 +291,7 @@ public sealed class WFGlassGauge : Control
             WFInstrumentText.DrawFitted(handle, _digits, _reading.Unit, unit, UIScale * WFInstrumentText.TagScale, skin.TextMuted);
         }
         else if (Powered)
-            WFInstrumentText.DrawFitted(handle, _digits, _reading.Text, UIBox2.FromDimensions(figure.TopLeft,
+            WFInstrumentText.DrawFitted(handle, _digits, _reading.Text, ForgeBox.FromDimensions(figure.TopLeft,
                 new Vector2(figure.Width, unit.Bottom - figure.Top)), UIScale, color);
         if (Powered)
             Text(handle, _small, _minimumText, center + new Vector2(-radius * 0.57f, radius * 0.86f), radius * 0.8f, skin.TextMuted);

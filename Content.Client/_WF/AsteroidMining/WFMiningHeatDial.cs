@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Numerics;
 using Content.Client._WF.CombatConsole;
 using Content.Shared._WF.AsteroidMining;
@@ -128,7 +129,7 @@ public sealed class WFMiningHeatDial : Control
                 major ? skin.Text : skin.TextMuted);
             if (major)
                 WFInstrumentText.DrawFitted(handle, _small, (i * 10).ToString(),
-                    UIBox2.FromDimensions(center + direction * (ticks - 16 * UIScale) - new Vector2(10, 6) * UIScale,
+                    ForgeBox.FromDimensions(center + direction * (ticks - 16 * UIScale) - new Vector2(10, 6) * UIScale,
                         new Vector2(20, 12) * UIScale), UIScale, skin.TextMuted);
         }
 
@@ -158,9 +159,9 @@ public sealed class WFMiningHeatDial : Control
 
         // The figure sits under the hub, narrow enough to clear the 0 and 100 numerals, and the caption in the gap at the
         // bottom of the scale; the window, crack and yield figures are in the strip under the dial.
-        var readout = UIBox2.FromDimensions(new Vector2(center.X - face * 0.32f, center.Y + face * 0.12f),
+        var readout = ForgeBox.FromDimensions(new Vector2(center.X - face * 0.32f, center.Y + face * 0.12f),
             new Vector2(face * 0.64f, face * 0.28f));
-        var inner = new UIBox2(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale));
+        var inner = ForgeBox.New(readout.TopLeft + new Vector2(UIScale), readout.BottomRight - new Vector2(UIScale));
         if (!digital)
             handle.DrawRect(readout, skin.Ink);
         if (rock is { } target)
@@ -182,7 +183,7 @@ public sealed class WFMiningHeatDial : Control
         void Fitted(Font font, string text, float top, float width, float height, Color color)
         {
             WFInstrumentText.DrawFitted(handle, font, text,
-                UIBox2.FromDimensions(new Vector2(center.X - width / 2f, top), new Vector2(width, height)), UIScale, color);
+                ForgeBox.FromDimensions(new Vector2(center.X - width / 2f, top), new Vector2(width, height)), UIScale, color);
         }
     }
 }

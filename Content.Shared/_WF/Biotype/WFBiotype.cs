@@ -18,6 +18,9 @@ public static class WFBiotypeRules
     /// <summary>The effective biotype: Default becomes the species' native one.</summary>
     public static WFBiotype Resolve(WFBiotype stored, SpeciesPrototype species)
     {
+        if (species.BiotypeLocked) // Forge-Change
+            return species.Biotype;
+
         return stored switch
         {
             WFBiotype.Organic => WFBiotype.Organic,

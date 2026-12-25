@@ -116,7 +116,9 @@ barsign-prototype-description-emprah = Нравится и фанатикам, �
 
 ## Spacebucks
 
-barsign-prototype-name-spacebucks = Кредиты
+# Forge-Change-Start: credits are called thalers
+barsign-prototype-name-spacebucks = Талеры
+# Forge-Change-End
 barsign-prototype-description-spacebucks = От них нельзя скрыться, даже в космосе.
 
 ## EmpBarSign

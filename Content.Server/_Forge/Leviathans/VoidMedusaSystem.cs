@@ -23,7 +23,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._Forge.Leviathans;
 
 /// <summary>
-/// Latch-tractor, ion EMP, stasis freeze and polyp rain — no hull chewing.
+/// Latch-tractor, ion EMP and stasis freeze — no hull chewing.
 /// </summary>
 public sealed partial class VoidMedusaSystem : EntitySystem
 {
@@ -51,8 +51,6 @@ public sealed partial class VoidMedusaSystem : EntitySystem
         SubscribeLocalEvent<VoidMedusaComponent, VoidMedusaLatchEvent>(OnLatch);
         SubscribeLocalEvent<VoidMedusaComponent, VoidMedusaIonBloomEvent>(OnIonBloom);
         SubscribeLocalEvent<VoidMedusaComponent, VoidMedusaStasisVeilEvent>(OnStasisVeil);
-        SubscribeLocalEvent<VoidMedusaComponent, VoidMedusaPolypRainEvent>(OnPolypRain);
-        SubscribeLocalEvent<VoidMedusaPolypComponent, MobStateChangedEvent>(OnPolypMobState);
     }
 
     public override void Update(float frameTime)
@@ -68,7 +66,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
                 continue;
             }
 
-            TickLatch(uid, medusa, xform);
+            TickLatch(uid, medusa, xform, frameTime);
 
             if (IsPlayerControlled(uid) || _timing.CurTime < medusa.NextNpcCheck)
                 continue;
@@ -79,14 +77,11 @@ public sealed partial class VoidMedusaSystem : EntitySystem
             if (!near)
                 continue;
 
+            // One ability per check, so they never all land in the same tick.
             if (_timing.CurTime >= medusa.NextIon)
                 TryIonBloom(uid, medusa);
-
-            if (_timing.CurTime >= medusa.NextStasis)
+            else if (_timing.CurTime >= medusa.NextStasis)
                 TryStasisVeil(uid, medusa);
-
-            if (_timing.CurTime >= medusa.NextPolyp)
-                TryPolypRain(uid, medusa);
         }
     }
 
@@ -119,15 +114,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
         args.Handled = TryStasisVeil(ent, ent.Comp);
     }
 
-    private void OnPolypRain(Entity<VoidMedusaComponent> ent, ref VoidMedusaPolypRainEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        args.Handled = TryPolypRain(ent, ent.Comp);
-    }
-
-    private void TickLatch(EntityUid uid, VoidMedusaComponent medusa, TransformComponent xform)
+    private void TickLatch(EntityUid uid, VoidMedusaComponent medusa, TransformComponent xform, float frameTime)
     {
         if (!_hunt.TryGetHuntTarget(uid, medusa.LatchRange, out _, out var dest))
         {
@@ -160,7 +147,9 @@ public sealed partial class VoidMedusaSystem : EntitySystem
             {
                 medusa.LatchedGrid = null;
                 medusa.LatchRestUntil = _timing.CurTime + medusa.LatchRestDuration;
-                _popup.PopupEntity(Loc.GetString("forge-leviathan-medusa-release"), uid, PopupType.MediumCaution);
+                _popup.PopupEntity(Loc.GetString("forge-leviathan-medusa-release"), uid, PopupType.LargeCaution);
+                _audio.PlayPvs(medusa.SoundLatch, uid);
+                FlingGrid(medusa, grid, origin);
                 return;
             }
         }
@@ -177,7 +166,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
             }
         }
 
-        PullGrid(uid, medusa, grid, origin);
+        PullGrid(medusa, grid, origin, frameTime);
 
         if (_timing.CurTime < medusa.StasisUntil)
             DampGrid(grid, medusa.StasisGridDamp);
@@ -194,7 +183,6 @@ public sealed partial class VoidMedusaSystem : EntitySystem
 
         medusa.LatchedGrid = grid;
         medusa.LatchUntil = _timing.CurTime + medusa.LatchHoldDuration;
-        PullGrid(uid, medusa, grid, origin);
 
         if (announce)
         {
@@ -245,33 +233,11 @@ public sealed partial class VoidMedusaSystem : EntitySystem
         return true;
     }
 
-    private bool TryPolypRain(EntityUid uid, VoidMedusaComponent medusa)
-    {
-        var origin = Transform(uid).Coordinates;
-        for (var i = 0; i < medusa.PolypCount; i++)
-        {
-            var angle = _random.NextFloat() * MathF.Tau;
-            var dist = 6f + _random.NextFloat() * medusa.PolypRadius;
-            var offset = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * dist;
-            Spawn(medusa.PolypPrototype, origin.Offset(offset));
-        }
-
-        _popup.PopupEntity(Loc.GetString("forge-leviathan-medusa-polyp"), uid, PopupType.MediumCaution);
-        Spawn("EffectEmpBlast", origin);
-        medusa.NextPolyp = _timing.CurTime + medusa.PolypCooldown;
-        return true;
-    }
-
-    private void OnPolypMobState(Entity<VoidMedusaPolypComponent> ent, ref MobStateChangedEvent args)
-    {
-        if (args.NewMobState != MobState.Dead)
-            return;
-
-        var coords = Transform(ent).Coordinates;
-        _emp.EmpPulse(coords, ent.Comp.EmpRange, ent.Comp.EmpEnergy, ent.Comp.EmpDuration, ent);
-    }
-
-    private void PullGrid(EntityUid _, VoidMedusaComponent medusa, EntityUid grid, MapCoordinates origin)
+    /// <summary>
+    /// Drags the grid to the hover ring and swings it around the bell. Speeds are targets the grid is eased
+    /// towards, so the hold feels the same at any tickrate and never builds up speed.
+    /// </summary>
+    private void PullGrid(VoidMedusaComponent medusa, EntityUid grid, MapCoordinates origin, float frameTime)
     {
         if (!HasComp<ShuttleComponent>(grid) || !TryComp<PhysicsComponent>(grid, out var body))
             return;
@@ -285,10 +251,29 @@ public sealed partial class VoidMedusaSystem : EntitySystem
         if (dist < 0.2f)
             return;
 
-        var inward = (delta / dist) * medusa.LatchPull;
-        var tangent = new Vector2(-delta.Y, delta.X) / dist * medusa.LatchSpin;
-        _physics.SetLinearVelocity(grid, body.LinearVelocity * 0.82f + inward + tangent, body: body);
-        _physics.SetAngularVelocity(grid, body.AngularVelocity * 0.72f + medusa.LatchSpin * 0.04f, body: body);
+        // Full pull from afar, none on the ring, a push back out when closer than that.
+        var pull = Math.Clamp((dist - medusa.HoverRange) / 10f, -1f, 1f) * medusa.LatchPull;
+        var tangent = new Vector2(-delta.Y, delta.X) / dist;
+        var velocity = delta / dist * pull + tangent * medusa.LatchSpin;
+        var ease = 1f - MathF.Exp(-medusa.LatchGrip * frameTime);
+
+        _physics.SetLinearVelocity(grid, Vector2.Lerp(body.LinearVelocity, velocity, ease), body: body);
+        _physics.SetAngularVelocity(grid, MathHelper.Lerp(body.AngularVelocity, medusa.LatchTurnSpeed, ease), body: body);
+    }
+
+    /// <summary>
+    /// End of the hold: the medusa lets go sharply and the shuttle flies straight away from it.
+    /// </summary>
+    private void FlingGrid(VoidMedusaComponent medusa, EntityUid grid, MapCoordinates origin)
+    {
+        if (!HasComp<ShuttleComponent>(grid) ||
+            !TryComp<PhysicsComponent>(grid, out var body) ||
+            body.BodyType != Robust.Shared.Physics.BodyType.Dynamic)
+            return;
+
+        var away = _lookup.GetWorldAABB(grid).Center - origin.Position;
+        var direction = away.LengthSquared() > 0.04f ? away.Normalized() : _random.NextAngle().ToVec();
+        _physics.SetLinearVelocity(grid, direction * medusa.FlingSpeed, body: body);
     }
 
     private void DampGrid(EntityUid grid, float factor)
@@ -340,7 +325,6 @@ public sealed partial class VoidMedusaSystem : EntitySystem
             HasComp<VoidDrakeComponent>(target) ||
             HasComp<VoidWormComponent>(target) ||
             HasComp<VoidMedusaComponent>(target) ||
-            HasComp<VoidMedusaPolypComponent>(target) ||
             LeviathanSafety.IsLeviathanKin(EntityManager, target))
             return false;
 

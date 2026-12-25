@@ -1,0 +1,63 @@
+# Construction
+
+- type: constructionGraph
+  id: WFShipHarpoonTurret
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: turret
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 4
+      - material: Plasteel
+        amount: 5
+        doAfter: 4
+      - material: MetalRod
+        amount: 4
+        doAfter: 2
+      - material: Cable
+        amount: 5
+        doAfter: 2
+      - tool: Welding
+        doAfter: 4
+  - node: turret
+    entity: ShipHarpoonTurret
+    actions:
+    - !type:SetAnchor
+      value: true
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 10
+      - !type:SpawnPrototype
+        prototype: SheetPlasteel1
+        amount: 5
+      - !type:DeleteEntity { }
+      steps:
+      - tool: Welding
+        doAfter: 5
+      - tool: Prying
+        doAfter: 3
+- type: construction
+  name: harpoon turret
+  id: ShipHarpoonTurret
+  graph: WFShipHarpoonTurret
+  startNode: start
+  targetNode: turret
+  category: construction-category-structures
+  description: A deck-mounted harpoon launcher for tow cables.
+  icon:
+    sprite: _WF/Tether/harpoon_turret.rsi
+    state: base
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: true
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

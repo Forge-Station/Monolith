@@ -26,11 +26,15 @@ uplink-security-cyborg-module-name = { ent-BorgModuleSecurity }
 
 uplink-security-cyborg-module-desc = Мачете, энергетическое ружьё и электрошоковая дубинка специально для киборгов. Погодите, разве у ПДВ нет такого же?
 
-uplink-security-cash7500-name = 7 500 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-security-cash7500-name = 7 500 талеров
+# Forge-Change-End
 
 uplink-security-cash7500-desc = Настоящие наличные.
 
-uplink-security-cash75000-name = 75 000 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-security-cash75000-name = 75 000 талеров
+# Forge-Change-End
 
 uplink-security-cash75000-desc = Настоящие наличные. Много наличных.
 

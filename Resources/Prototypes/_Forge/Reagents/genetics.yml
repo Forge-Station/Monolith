@@ -80,14 +80,14 @@
           types:
             Cellular: 1.2
 
-# Poured into a tube. The bottle name does not say which mark it opens.
+# Poured into a tube. The description says which mark it opens.
 # vitrease AA, umbrase CG, ochrase TT, aurase GA.
 
 - type: reagent
   id: RestrictEnzymeI
   name: reagent-name-restrict-enzyme-1
   group: Toxins
-  desc: reagent-desc-restrict-enzyme
+  desc: reagent-desc-restrict-enzyme-1
   physicalDesc: reagent-physical-desc-glowing
   flavor: bitter
   color: "#b9c6e0"
@@ -96,7 +96,7 @@
   id: RestrictEnzymeII
   name: reagent-name-restrict-enzyme-2
   group: Toxins
-  desc: reagent-desc-restrict-enzyme
+  desc: reagent-desc-restrict-enzyme-2
   physicalDesc: reagent-physical-desc-glowing
   flavor: bitter
   color: "#d08050"
@@ -105,7 +105,7 @@
   id: RestrictEnzymeIII
   name: reagent-name-restrict-enzyme-3
   group: Toxins
-  desc: reagent-desc-restrict-enzyme
+  desc: reagent-desc-restrict-enzyme-3
   physicalDesc: reagent-physical-desc-glowing
   flavor: bitter
   color: "#c0a060"
@@ -114,7 +114,7 @@
   id: RestrictEnzymeIV
   name: reagent-name-restrict-enzyme-4
   group: Toxins
-  desc: reagent-desc-restrict-enzyme
+  desc: reagent-desc-restrict-enzyme-4
   physicalDesc: reagent-physical-desc-glowing
   flavor: metallic
   color: "#e6c84a"

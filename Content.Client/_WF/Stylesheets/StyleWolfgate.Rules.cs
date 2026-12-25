@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Client._WF.ChatTabs;
@@ -67,12 +68,12 @@ public sealed partial class StyleWolfgate
         panel.SetPatchMargin(StyleBox.Margin.All, 9);
         var panelOpenRight = new StyleBoxTexture(panel)
         {
-            Texture = new AtlasTexture(panelTex, UIBox2.FromDimensions(new Vector2(0, 0), new Vector2(16, 32))),
+            Texture = new AtlasTexture(panelTex, ForgeBox.FromDimensions(new Vector2(0, 0), new Vector2(16, 32))),
         };
         panelOpenRight.SetPatchMargin(StyleBox.Margin.Right, 0);
         var panelOpenLeft = new StyleBoxTexture(panel)
         {
-            Texture = new AtlasTexture(panelTex, UIBox2.FromDimensions(new Vector2(16, 0), new Vector2(16, 32))),
+            Texture = new AtlasTexture(panelTex, ForgeBox.FromDimensions(new Vector2(16, 0), new Vector2(16, 32))),
         };
         panelOpenLeft.SetPatchMargin(StyleBox.Margin.Left, 0);
 
@@ -86,7 +87,7 @@ public sealed partial class StyleWolfgate
 
         var buttonOpenRight = new StyleBoxTexture(button)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(0, 0), new Vector2(14, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(0, 0), new Vector2(14, 24))),
         };
         buttonOpenRight.SetPatchMargin(StyleBox.Margin.Right, 0);
         buttonOpenRight.SetContentMarginOverride(StyleBox.Margin.Right, 8);
@@ -94,7 +95,7 @@ public sealed partial class StyleWolfgate
 
         var buttonOpenLeft = new StyleBoxTexture(button)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(10, 0), new Vector2(14, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(10, 0), new Vector2(14, 24))),
         };
         buttonOpenLeft.SetPatchMargin(StyleBox.Margin.Left, 0);
         buttonOpenLeft.SetContentMarginOverride(StyleBox.Margin.Left, 8);
@@ -102,7 +103,7 @@ public sealed partial class StyleWolfgate
 
         var buttonOpenBoth = new StyleBoxTexture(button)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(10, 0), new Vector2(3, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(10, 0), new Vector2(3, 24))),
         };
         buttonOpenBoth.SetPatchMargin(StyleBox.Margin.Horizontal, 0);
         buttonOpenBoth.SetContentMarginOverride(StyleBox.Margin.Horizontal, 8);
@@ -126,17 +127,17 @@ public sealed partial class StyleWolfgate
         topButton.SetContentMarginOverride(StyleBox.Margin.All, 0);
         var topOpenRight = new StyleBoxTexture(topButton)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(0, 0), new Vector2(14, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(0, 0), new Vector2(14, 24))),
         };
         topOpenRight.SetPatchMargin(StyleBox.Margin.Right, 0);
         var topOpenLeft = new StyleBoxTexture(topButton)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(10, 0), new Vector2(14, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(10, 0), new Vector2(14, 24))),
         };
         topOpenLeft.SetPatchMargin(StyleBox.Margin.Left, 0);
         var topSquare = new StyleBoxTexture(topButton)
         {
-            Texture = new AtlasTexture(buttonTex, UIBox2.FromDimensions(new Vector2(10, 0), new Vector2(3, 24))),
+            Texture = new AtlasTexture(buttonTex, ForgeBox.FromDimensions(new Vector2(10, 0), new Vector2(3, 24))),
         };
         topSquare.SetPatchMargin(StyleBox.Margin.Horizontal, 0);
 

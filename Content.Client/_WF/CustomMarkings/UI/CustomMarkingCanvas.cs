@@ -1,3 +1,4 @@
+using Content.Client._Forge.UserInterface; // Forge-Change: ForgeBox keeps squeezed controls from crashing
 using System.Linq;
 using System.Numerics;
 using Content.Shared._WF.CustomMarkings;
@@ -183,11 +184,11 @@ public sealed partial class CustomMarkingCanvas : Control
             if (axis % 2 == 0)
             {
                 var column = Cells(axis / 2, 0, 1, cell);
-                handle.DrawRect(new UIBox2(column.Left, 0, column.Right, PixelSize.Y), MirrorColumn);
+                handle.DrawRect(ForgeBox.New(column.Left, 0, column.Right, PixelSize.Y), MirrorColumn);
             }
 
             var middle = MathF.Round((axis + 1) / 2f * cell);
-            handle.DrawRect(new UIBox2(middle - 1, 0, middle + 1, PixelSize.Y), MirrorGuide);
+            handle.DrawRect(ForgeBox.New(middle - 1, 0, middle + 1, PixelSize.Y), MirrorGuide);
         }
 
         if (Hover is not { } hover)
@@ -258,16 +259,16 @@ public sealed partial class CustomMarkingCanvas : Control
 
                 var box = Cells(x, y, 1, cell);
                 if (!InReach(sections, x - 1, y))
-                    handle.DrawRect(new UIBox2(box.Left - thick, box.Top, box.Left, box.Bottom), ReachEdge);
+                    handle.DrawRect(ForgeBox.New(box.Left - thick, box.Top, box.Left, box.Bottom), ReachEdge);
 
                 if (!InReach(sections, x + 1, y))
-                    handle.DrawRect(new UIBox2(box.Right, box.Top, box.Right + thick, box.Bottom), ReachEdge);
+                    handle.DrawRect(ForgeBox.New(box.Right, box.Top, box.Right + thick, box.Bottom), ReachEdge);
 
                 if (!InReach(sections, x, y - 1))
-                    handle.DrawRect(new UIBox2(box.Left - thick, box.Top - thick, box.Right + thick, box.Top), ReachEdge);
+                    handle.DrawRect(ForgeBox.New(box.Left - thick, box.Top - thick, box.Right + thick, box.Top), ReachEdge);
 
                 if (!InReach(sections, x, y + 1))
-                    handle.DrawRect(new UIBox2(box.Left - thick, box.Bottom, box.Right + thick, box.Bottom + thick), ReachEdge);
+                    handle.DrawRect(ForgeBox.New(box.Left - thick, box.Bottom, box.Right + thick, box.Bottom + thick), ReachEdge);
             }
         }
     }
@@ -285,7 +286,7 @@ public sealed partial class CustomMarkingCanvas : Control
                 var box = Cells(x, y, 1, cell);
                 handle.DrawRect(box, ErasedTint);
                 if (MouseFilter == MouseFilterMode.Stop)
-                    handle.DrawRect(new UIBox2(box.Left + 1, box.Top + 1, box.Right - 1, box.Bottom - 1), ErasedEdge, false);
+                    handle.DrawRect(ForgeBox.New(box.Left + 1, box.Top + 1, box.Right - 1, box.Bottom - 1), ErasedEdge, false);
             }
         }
     }
@@ -390,7 +391,7 @@ public sealed partial class CustomMarkingCanvas : Control
             if (erased)
                 handle.UseShader(erase!.For(texture.Size));
 
-            handle.DrawTextureRect(texture, UIBox2.FromDimensions(centre - drawn / 2f, drawn), layer.Color * sprite.Color);
+            handle.DrawTextureRect(texture, ForgeBox.FromDimensions(centre - drawn / 2f, drawn), layer.Color * sprite.Color);
             if (erased)
                 handle.UseShader(null);
         }
@@ -399,7 +400,7 @@ public sealed partial class CustomMarkingCanvas : Control
     /// <summary>The screen box of a square of art pixels, with edges rounded so neighbours never leave a seam.</summary>
     private static UIBox2 Cells(int x, int y, int span, float cell)
     {
-        return new UIBox2(MathF.Round(x * cell), MathF.Round(y * cell), MathF.Round((x + span) * cell), MathF.Round((y + span) * cell));
+        return ForgeBox.New(MathF.Round(x * cell), MathF.Round(y * cell), MathF.Round((x + span) * cell), MathF.Round((y + span) * cell));
     }
 
     private Vector2i PixelAt(Vector2 position)

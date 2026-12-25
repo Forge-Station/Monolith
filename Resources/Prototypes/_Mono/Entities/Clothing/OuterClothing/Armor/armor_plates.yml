@@ -16,12 +16,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225 # Forge-Change: plate durability x1.5
     meleeMultiplier: 0.8
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Steel
-    repairPerSheet: 30
+    repairPerSheet: 45 # Forge-Change: scaled with durability
   # Forge-Change-End
   - type: Damageable
     damageContainer: Inorganic
@@ -51,12 +51,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225 # Forge-Change: plate durability x1.5
     meleeMultiplier: 1.25
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Glass
-    repairPerSheet: 30
+    repairPerSheet: 45 # Forge-Change: scaled with durability
     typeMultipliers:
       Heat: 1.5
   # Forge-Change-End
@@ -88,12 +88,12 @@
     size: Chest
     kind: Normal
     tier: 1
-    maxDurability: 150
+    maxDurability: 225 # Forge-Change: plate durability x1.5
     meleeMultiplier: 1.0
     staminaMultiplier: 0.3
     speedModifier: 0.98
     repairMaterial: Plasteel
-    repairPerSheet: 30
+    repairPerSheet: 45 # Forge-Change: scaled with durability
     typeMultipliers:
       Heat: 0.5
       Piercing: 1.5
@@ -126,12 +126,12 @@
     size: Chest
     kind: Light
     tier: 1
-    maxDurability: 90
+    maxDurability: 135 # Forge-Change: plate durability x1.5
     meleeMultiplier: 1.0
     staminaMultiplier: 0.4
     speedModifier: 1.0
     repairMaterial: Plastic
-    repairPerSheet: 18
+    repairPerSheet: 27 # Forge-Change: scaled with durability
     typeMultipliers:
       Blunt: 1.25
       Slash: 1.25

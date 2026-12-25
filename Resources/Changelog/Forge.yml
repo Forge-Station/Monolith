@@ -643,3 +643,12 @@ Entries:
   id: 56
   time: '2026-11-15T17:44:06.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/476
+- author: Gordod3
+  changes:
+    - type: Tweak
+      message: >-
+        Теперь все Товары в Вендиговых автоматах стоят денег, никакой
+        благотворительности!
+  id: 57
+  time: '2026-12-25T11:09:55.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/651

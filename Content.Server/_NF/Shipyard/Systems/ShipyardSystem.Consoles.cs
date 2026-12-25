@@ -145,6 +145,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (vessel.Price <= 0)
             return;
 
+        var price = _demand.GetPrice(vessel); // Forge-Change: demand-driven price
+
         if (_station.GetOwningStation(shipyardConsoleUid) is not { Valid: true } station)
         {
             ConsolePopup(player, Loc.GetString("shipyard-console-invalid-station"));
@@ -168,7 +170,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var shuttleUid = shuttleUidOut.Value;
         if (!_entityManager.TryGetComponent<ShuttleComponent>(shuttleUid, out var shuttle))
         {
-            ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
+            ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", price)));
             PlayDenySound(player, shipyardConsoleUid, component);
             return;
         }
@@ -238,22 +240,30 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
         else
         {
-            if (bank.Balance <= vessel.Price)
+            if (bank.Balance <= price)
             {
                 Del(shuttleUid);
-                ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
+                ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", price)));
                 PlayDenySound(player, shipyardConsoleUid, component);
                 return;
             }
 
-            if (!_bank.TryBankWithdraw(player, vessel.Price))
+            if (!_bank.TryBankWithdraw(player, price))
             {
                 Del(shuttleUid);
-                ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
+                ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", price)));
                 PlayDenySound(player, shipyardConsoleUid, component);
                 return;
             }
         }
+
+        // Forge-Change-Start: remember what the hull cost its owner, and count the purchase towards demand
+        TryComp<CompanyTreasuryShipComponent>(targetId, out var treasuryVoucher);
+        if (!voucherUsed)
+            _demand.RecordDemand(vessel, RecordShipPurchase(shuttleUid, price));
+        else if (treasuryVoucher is { PaidPrice: > 0 })
+            RecordShipPurchase(shuttleUid, treasuryVoucher.PaidPrice);
+        // Forge-Change-End
 
         // Add company information to the shuttle from the ID card or voucher
         string? companyName = null;
@@ -403,12 +413,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var sellValue = 0;
         if (!voucherUsed)
         {
-            // Get the price of the ship
-            if (TryComp<ShuttleDeedComponent>(targetId, out var deed))
-                sellValue = (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp);
-
-            // Adjust for taxes
-            sellValue = CalculateShipResaleValue((shipyardConsoleUid, component), sellValue);
+            sellValue = CalculateShipSaleValue((shipyardConsoleUid, component), shuttleUid); // Forge-Change
         }
 
         SendPurchaseMessage(shipyardConsoleUid, player, name, component.ShipyardChannel, secret: false);
@@ -434,7 +439,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (voucherUsed)
             _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} with a voucher via {ToPrettyString(shipyardConsoleUid)}");
         else
-            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} for {vessel.Price} credits via {ToPrettyString(shipyardConsoleUid)}");
+            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} for {price} credits via {ToPrettyString(shipyardConsoleUid)}");
 
         // Adding the record to the shuttle records system makes them eligible to be copied.
         // Can be set on the component of the shipyard.
@@ -447,7 +452,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                     ownerName: shuttleOwner,
                     entityUid: _entityManager.GetNetEntity(shuttleUid),
                     purchasedWithVoucher: voucherUsed,
-                    purchasePrice: (uint)vessel.Price
+                    purchasePrice: (uint)price
                 )
             );
         }
@@ -595,8 +600,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         if (!voucherUsed)
         {
-            if (!component.IgnoreBaseSaleRate)
-                bill = (int)(bill * _baseSaleRate);
+            bill = GetSaleBill(uid, shuttleUid, bill); // Forge-Change: by the purchase price, was the base sale rate
 
             int originalBill = bill;
             foreach (var (account, taxCoeff) in component.TaxAccounts)
@@ -613,8 +617,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
         else if (!string.IsNullOrEmpty(treasuryCompany) && treasuryRefund > 0f)
         {
-            if (!component.IgnoreBaseSaleRate)
-                bill = (int)(bill * _baseSaleRate);
+            bill = GetSaleBill(uid, shuttleUid, bill); // Forge-Change: by the purchase price, was the base sale rate
             bill = int.Max(0, bill);
             PayShipSale(player, bill, treasuryCompany, treasuryRefund);
             PlayConfirmSound(player, uid, component);
@@ -695,8 +698,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         int sellValue = 0;
         if (deed?.ShuttleUid != null)
         {
-            sellValue = (int)_pricing.AppraiseGrid((EntityUid)(deed?.ShuttleUid!), LacksPreserveOnSaleComp);
-            sellValue = CalculateShipResaleValue((uid, component), sellValue);
+            sellValue = CalculateShipSaleValue((uid, component), deed.ShuttleUid.Value); // Forge-Change
         }
 
         var fullName = deed != null ? GetFullName(deed) : null;
@@ -799,8 +801,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             int sellValue = 0;
             if (deed?.ShuttleUid != null)
             {
-                sellValue = (int)_pricing.AppraiseGrid(deed.ShuttleUid.Value, LacksPreserveOnSaleComp);
-                sellValue = CalculateShipResaleValue((uid, component), sellValue);
+                sellValue = CalculateShipSaleValue((uid, component), deed.ShuttleUid.Value); // Forge-Change
             }
 
             var fullName = deed != null ? GetFullName(deed) : null;
@@ -1008,6 +1009,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
     private void RefreshState(EntityUid uid, int balance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings)
     {
+        var listed = GetAvailableShuttles(uid, uiKey, targetId: targetId); // Forge-Change
         var newState = new ShipyardConsoleInterfaceState(
             balance,
             access,
@@ -1015,11 +1017,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             shipSellValue,
             targetId.HasValue,
             ((byte)uiKey),
-            GetAvailableShuttles(uid, uiKey, targetId: targetId),
+            listed, // Forge-Change
             uiKey.ToString(),
             freeListings,
             false,
-            CalculateSellRate(uid));
+            CalculateDisplayedSellRate(uid, targetId), // Forge-Change
+            GetChangedPrices(listed)); // Forge-Change
 
         _ui.SetUiState(uid, uiKey, newState);
     }

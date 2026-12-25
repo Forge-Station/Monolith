@@ -3,6 +3,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using Content.Server._Forge.Persistence;
 using Content.Server._Forge.Shipyard.Hangar;
 using Content.Server._Forge.ShipWorkshop;
 using Content.Server._Forge.Sponsor;
@@ -38,6 +39,7 @@ public sealed partial class ShipyardSystem
     [Dependency] private UsedShipMarketSystem _hangarUsedShips = default!;
     [Dependency] private UsedShipReinitSystem _hangarReinit = default!;
     [Dependency] private ForgeHangarAccessSystem _hangarAccess = default!;
+    [Dependency] private RoundPersistenceSystem _roundPersistence = default!;
 
     /// <summary>Sponsor tier from which an account gets <see cref="ForgeCCVars.HangarSlotsSponsor"/> slots.</summary>
     public const SponsorLevel HangarSponsorTier = SponsorLevel.Level3;
@@ -263,6 +265,7 @@ public sealed partial class ShipyardSystem
         // Exactly the used-ship lot's path: drop the stale owner bindings, redo map-init work, dock, deed.
         StripForResale(shuttle, sameOwner: true);
         _hangarReinit.ReinitLoadedShip(shuttle);
+        _roundPersistence.CleanShip(shuttle);
 
         // A deed whose ship is gone would block the new one.
         if (HasComp<ShuttleDeedComponent>(targetId))
@@ -468,8 +471,7 @@ public sealed partial class ShipyardSystem
                 deedName = GetFullName(deed);
                 if (!deed.PurchasedWithVoucher)
                 {
-                    sellValue = CalculateShipResaleValue((console, component),
-                        (int) _pricing.AppraiseGrid(shuttle, LacksPreserveOnSaleComp));
+                    sellValue = CalculateShipSaleValue((console, component), shuttle);
                 }
             }
 

@@ -5,6 +5,7 @@ using Content.Server._WF.SectorControl.Systems; // WOLFGATE(SectorControl): fact
 using Content.Server._WF.TradeGoods.Components; // WOLFGATE(TradeGoods)
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
+using Content.Server._Forge.SectorSpacing; // Forge-Change
 using Content.Shared._Forge.CCVars; // Forge-Change: faction bases sit on their hex centre
 using Content.Shared._NF.CCVar;
 using Content.Shared.GameTicking;
@@ -35,6 +36,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private WFPlanetCargoHubSystem _wfCargoHubs = default!; // WOLFGATE(PlanetCargoHubs)
     [Dependency] private WFSectorCompanyHomeSystem _homes = default!; // WOLFGATE(SectorControl)
+    [Dependency] private SectorSpacingSystem _spacing = default!; // Forge-Change
 
     /// <summary>Prototype distances are written for the old sector. This spreads every POI out with the field.</summary>
     private float Spread => MathF.Max(_cfg.GetCVar(NFCCVars.POIDistanceModifier), 0f);
@@ -106,6 +108,13 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 far = near + 1;
             Vector2i offset = new Vector2i(_random.Next(near, far), 0);
             offset = offset.Rotate(rotationOffset);
+            // Forge-Change-Start: off the planets, without leaving the depot's own side of the sector
+            for (var retry = 0; retry < 50 && !_spacing.ClearOfPlanets(offset); retry++)
+            {
+                offset = new Vector2i(_random.Next(near, far), 0)
+                    .Rotate(rotationOffset + _random.NextFloat(-0.3f, 0.3f));
+            }
+            // Forge-Change-End
             rotationOffset += rotation;
             // Append letter to depot name.
 
@@ -219,7 +228,8 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             return;
         var currentPreset = _ticker.CurrentPreset!.ID;
 
-        foreach (var proto in requiredPrototypes)
+        // Forge-Change: stations with a fixed place go first, so the rest keep clear of them
+        foreach (var proto in requiredPrototypes.OrderByDescending(p => p.PositionX != 0 || p.PositionY != 0))
         {
             // Safety check: ensure selected POIs are either fine in any preset or accepts this current one.
             if (proto.SpawnGamePreset.Length > 0 && !proto.SpawnGamePreset.Contains(currentPreset))
@@ -345,7 +355,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 inBand = length >= min && length <= max;
             }
 
-            if (inBand && IsPoiPlacementValid(candidate, proto))
+            if (inBand && IsPoiPlacementValid(Placed(proto, candidate), proto)) // Forge-Change: check where it ends up
             {
                 coords = candidate;
                 break;
@@ -371,6 +381,11 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
     private bool IsPoiPlacementValid(Vector2 coords, PointOfInterestPrototype proto)
     {
+        // Forge-Change-Start
+        if (!_spacing.ClearOfPlanets(coords))
+            return false;
+        // Forge-Change-End
+
         var minDistance = Scaled(float.Max(_cfg.GetCVar(NFCCVars.MinPOIDistance), 0));
 
         foreach (var existing in _stationPlacements)

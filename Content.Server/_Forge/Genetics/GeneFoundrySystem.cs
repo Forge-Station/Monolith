@@ -11,9 +11,10 @@ using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
-using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
+using Content.Shared.Item;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Server.Containers;
@@ -63,7 +64,6 @@ public sealed partial class GeneFoundrySystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
-    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -77,6 +77,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         SubscribeLocalEvent<GeneSamplerComponent, AfterInteractEvent>(OnSamplerInteract);
         SubscribeLocalEvent<GeneSamplerComponent, GeneSampleDoAfterEvent>(OnSamplerDoAfter);
 
+        SubscribeLocalEvent<GeneSampleComponent, ComponentStartup>(OnSampleStartup);
         SubscribeLocalEvent<GeneSampleComponent, ExaminedEvent>(OnSampleExamined);
         SubscribeLocalEvent<GeneSampleComponent, AfterInteractEvent>(OnSampleInteract);
         SubscribeLocalEvent<GeneSampleComponent, SolutionChangedEvent>(OnSampleSolution);
@@ -97,6 +98,8 @@ public sealed partial class GeneFoundrySystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        ClearStaleVials();
 
         var now = _timing.CurTime;
         var cyclers = EntityQueryEnumerator<PcrCyclerComponent>();
@@ -124,6 +127,16 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         if (args.Handled || !args.CanReach || args.Target is not { } target)
             return;
 
+        // Clicking a vial picks it up into the sampler, same as putting it in by hand.
+        if (_itemSlots.TryInsert(ent, GeneSamplerComponent.VialSlot, target, args.User))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        if (HasComp<ItemComponent>(target) && !HasComp<MobStateComponent>(target))
+            return;
+
         if (_genetics.IsSteel(target))
         {
             _popup.PopupEntity(Loc.GetString("genetics-steel-no-mutate"), target, args.User);
@@ -135,6 +148,9 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             _popup.PopupEntity(Loc.GetString("genetics-sample-no-entity"), target, args.User);
             return;
         }
+
+        if (!TryGetEmptyVial(ent, args.User, out _, out _))
+            return;
 
         var doAfter = new DoAfterArgs(EntityManager, args.User, ent.Comp.Delay, new GeneSampleDoAfterEvent(), ent, target, ent)
         {
@@ -151,6 +167,9 @@ public sealed partial class GeneFoundrySystem : EntitySystem
     private void OnSamplerDoAfter(Entity<GeneSamplerComponent> ent, ref GeneSampleDoAfterEvent args)
     {
         if (args.Cancelled || args.Handled || args.Target is not { } target)
+            return;
+
+        if (!TryGetEmptyVial(ent, args.User, out var vial, out var soln))
             return;
 
         TryComp<GenomeComponent>(target, out var genome);
@@ -193,15 +212,18 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             }
         }
 
-        var vial = Spawn("GeneSampleVial", Transform(args.User).Coordinates);
         var sample = EnsureComp<GeneSampleComponent>(vial);
+        ResetSample(sample);
+        sample.Solution = GeneSampleComponent.VialSolutionName;
+        sample.Drawn = true;
         sample.Donor = Identity.Name(target, EntityManager, args.User);
         sample.SourcePrototype = prototypeId;
         sample.EntityCode = new List<string>(code);
         sample.Purity = _random.NextFloat(0.42f, 0.58f);
-        sample.Plasmid = false;
         sample.Fragments = fragments;
-        _hands.TryPickupAnyHand(args.User, vial);
+        // Pouring from hand would mix two samples on touch instead of crossing them.
+        RemComp<SolutionTransferComponent>(vial);
+        DrawBlood(target, soln, ent.Comp.Amount);
         _audio.PlayPvs("/Audio/Items/hypospray.ogg", target);
         _popup.PopupEntity(Loc.GetString("genetics-sample-taken", ("target", sample.Donor)), vial, args.User);
         args.Handled = true;
@@ -265,11 +287,17 @@ public sealed partial class GeneFoundrySystem : EntitySystem
 
     private void OnSampleSolution(Entity<GeneSampleComponent> ent, ref SolutionChangedEvent args)
     {
-        if (_solutionBusy || args.Solution.Comp.Id != GeneSampleComponent.SolutionName)
+        if (_solutionBusy || args.Solution.Comp.Id != ent.Comp.Solution)
             return;
 
-        if (!_solutions.TryGetSolution(ent.Owner, GeneSampleComponent.SolutionName, out var soln, out var solution))
+        if (!_solutions.TryGetSolution(ent.Owner, ent.Comp.Solution, out var soln, out var solution))
             return;
+
+        if (ent.Comp.Drawn && solution.Volume <= FixedPoint2.Zero)
+        {
+            ReleaseVial(ent);
+            return;
+        }
 
         _solutionBusy = true;
         var sites = new List<string>();
@@ -302,7 +330,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
 
         // A primer poured in before the mutagen aims the roll at its branch.
         GeneBranch? aimed = null;
-        var sources = new List<(EntityUid Entity, string Solution)> { (ent.Owner, GeneSampleComponent.SolutionName) };
+        var sources = new List<(EntityUid Entity, string Solution)> { (ent.Owner, ent.Comp.Solution) };
         if (TryFindPrimer(sources, out var primerBranch, out var ambiguous))
             aimed = primerBranch;
 
@@ -473,13 +501,16 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         if (recipe.Count == 0)
             return;
 
-        var vial = Spawn("GeneSampleVial", Transform(user).Coordinates);
-        var hybrid = EnsureComp<GeneSampleComponent>(vial);
-        hybrid.Donor = Loc.GetString("genetics-cross-pair",
+        var donor = Loc.GetString("genetics-cross-pair",
             ("a", _genetics.EntityName(used.Comp.SourcePrototype)),
             ("b", _genetics.EntityName(target.Comp.SourcePrototype)));
-        hybrid.Purity = 1f;
-        hybrid.Plasmid = false;
+
+        // Both bloods end up in the tube that was touched, the one in hand is left empty.
+        MergeBlood(used, target);
+
+        var hybrid = target.Comp;
+        ResetSample(hybrid);
+        hybrid.Donor = donor;
         hybrid.StickyEnd = recipe[^1];
         hybrid.Fragments.Add(new GeneFragment
         {
@@ -488,8 +519,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             Copies = CopiesNeeded,
             Sequence = new List<string>(recipe),
         });
-        _hands.TryPickupAnyHand(user, vial);
-        _popup.PopupEntity(Loc.GetString("genetics-cross-done", ("codon", hybrid.StickyEnd)), vial, user);
+        _popup.PopupEntity(Loc.GetString("genetics-cross-done", ("codon", hybrid.StickyEnd)), target, user);
     }
 
     private static bool EntityLineIntact(GeneSampleComponent sample)
@@ -579,8 +609,8 @@ public sealed partial class GeneFoundrySystem : EntitySystem
             return;
         }
 
-        if (!TryConsumeReagent(plasmid, GeneSampleComponent.SolutionName, "GeneLigase", FixedPoint2.New(1))
-            && !TryConsumeReagent(insert, GeneSampleComponent.SolutionName, "GeneLigase", FixedPoint2.New(1)))
+        if (!TryConsumeReagent(plasmid, plasmid.Comp.Solution, "GeneLigase", FixedPoint2.New(1))
+            && !TryConsumeReagent(insert, insert.Comp.Solution, "GeneLigase", FixedPoint2.New(1)))
         {
             _popup.PopupEntity(Loc.GetString("genetics-ligate-enzyme"), used, user);
             return;
@@ -723,10 +753,14 @@ public sealed partial class GeneFoundrySystem : EntitySystem
 
     private void OnPcrInteract(Entity<PcrCyclerComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !HasComp<GeneSampleComponent>(args.Used))
+        if (args.Handled || !TryComp<GeneSampleComponent>(args.Used, out var tube))
             return;
 
         if (ent.Comp.Slot is not { } slot)
+            return;
+
+        // A vial with nothing left of its sample is just glass with a reagent, let it pour.
+        if (tube.Drawn && tube.Fragments.Count == 0)
             return;
 
         if (slot.ContainedEntity != null)
@@ -842,7 +876,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         var sources = new List<(EntityUid Entity, string Solution)>
         {
             (uid, PcrCyclerComponent.SolutionName),
-            (vial, GeneSampleComponent.SolutionName),
+            (vial, sample.Solution),
         };
 
         if (!TryFindPrimer(sources, out var branch, out var ambiguous))

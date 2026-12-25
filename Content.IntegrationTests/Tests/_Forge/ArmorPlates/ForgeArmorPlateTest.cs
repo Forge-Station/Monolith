@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
@@ -21,17 +22,16 @@ using Robust.Shared.Physics.Components;
 namespace Content.IntegrationTests.Tests._Forge.ArmorPlates;
 
 /// <summary>
-/// The plate model through the live hit path: the suit's percentage only shortens the plate's wear, the plate holds the
-/// hit on its durability, the overflow and the bypass of armour-piercing rounds reach the body, and the slot rules.
+/// The plate model through the live hit path: the plate takes a hit whole, what gets past it meets the suit's own armour,
+/// Structural damage breaks plates, and the slot rules.
 /// </summary>
 [TestFixture]
 [TestOf(typeof(ForgeArmorPlateSystem))]
 public sealed class ForgeArmorPlateTest : GameTest
 {
-    private const string MediumSuit = "ClothingOuterHardsuitSecurity"; // -15% speed: medium, 40.8%
-    private const float MediumShare = 0.35f + 0.10f * 0.07f / 0.12f;
-    private const string LightSuit = "ClothingOuterArmorBasic"; // no slowdown: light, 25%
-    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // -25% speed: heavy, 55%
+    private const string MediumSuit = "ClothingOuterHardsuitSecurity"; // -15% speed: medium
+    private const string LightSuit = "ClothingOuterArmorBasic"; // no slowdown: light
+    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // -32.5% speed: heavy
     private const string ChestPlate = "ForgeArmorPlateSteelChestNormalT1"; // 225
     private const string Round = "Bullet9x19mmFMJ"; // 21 Piercing, AP 0.05
 
@@ -61,11 +61,6 @@ public sealed class ForgeArmorPlateTest : GameTest
                 Assert.That(plates.GetClass(light), Is.EqualTo(ForgeSuitClass.Light));
                 Assert.That(plates.GetClass(medium), Is.EqualTo(ForgeSuitClass.Medium));
                 Assert.That(plates.GetClass(heavy), Is.EqualTo(ForgeSuitClass.Heavy));
-                Assert.That(plates.GetPercent(light), Is.EqualTo(0.25f).Within(0.001f));
-                Assert.That(plates.GetPercent(medium), Is.EqualTo(MediumShare).Within(0.001f));
-                Assert.That(plates.GetPercent(heavy), Is.EqualTo(0.55f).Within(0.001f));
-                Assert.That(ForgeArmorPlateSystem.ClassPercent(ForgeSuitClass.Medium, 0.92f), Is.EqualTo(0.35f).Within(0.001f));
-                Assert.That(ForgeArmorPlateSystem.ClassPercent(ForgeSuitClass.Heavy, 0.65f), Is.EqualTo(0.65f).Within(0.001f));
                 Assert.That(plates.GetZones(light), Is.EquivalentTo(new[] { ForgePlateZone.Chest }));
                 Assert.That(plates.GetZones(heavy),
                     Is.EquivalentTo(new[] { ForgePlateZone.Chest, ForgePlateZone.Arms, ForgePlateZone.Legs }));
@@ -121,7 +116,7 @@ public sealed class ForgeArmorPlateTest : GameTest
         });
     }
 
-    /// <summary>The formula on its own: suit percentage, round multiplier, material, overflow and bypass.</summary>
+    /// <summary>The formula on its own: the plate's hold, round multiplier, material, overflow, bypass and Structural.</summary>
     [Test]
     public async Task FormulaTest()
     {
@@ -132,46 +127,50 @@ public sealed class ForgeArmorPlateTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            var suitUid = entities.SpawnEntity(MediumSuit, map.GridCoords);
-            var suit = (suitUid, entities.GetComponent<ForgePlateCarrierComponent>(suitUid));
-            suit.Item2.Percent = 0.40f; // a round share, so the numbers below stay readable
             var plateUid = entities.SpawnEntity(ChestPlate, map.GridCoords);
             var plate = (plateUid, entities.GetComponent<ForgeArmorPlateComponent>(plateUid));
             var ceramicUid = entities.SpawnEntity("ForgeArmorPlateCeramicChestNormalT1", map.GridCoords);
             var ceramic = (ceramicUid, entities.GetComponent<ForgeArmorPlateComponent>(ceramicUid));
 
-            // 30 Piercing through a 40% suit: 18 reaches the plate, which holds it all.
-            var held = plates.Resolve(suit, plate, Spec("Piercing", 30), 0f, null, null);
-            // The same hit against a plate with 5 left: 13 of the post-suit 18 goes through.
+            // 30 Piercing on a normal plate: it wears by all 30 and stops 80%.
+            var held = plates.Resolve(plate, Spec("Piercing", 30), 0f, null);
+            // The same hit against a plate with 5 left: it stops 80% of a sixth.
             plate.Item2.Durability = 5f;
-            var overflow = plates.Resolve(suit, plate, Spec("Piercing", 30), 0f, null, null);
+            var overflow = plates.Resolve(plate, Spec("Piercing", 30), 0f, null);
             plate.Item2.Durability = plate.Item2.MaxDurability;
             // AP 0.4 wears the plate x1.4; a laser wears ceramic x1.5.
-            var piercing = plates.Resolve(suit, plate, Spec("Piercing", 30), 0.4f, null, null);
-            var laser = plates.Resolve(suit, ceramic, Spec("Heat", 30), 0f, null, null);
+            var piercing = plates.Resolve(plate, Spec("Piercing", 30), 0.4f, null);
+            var laser = plates.Resolve(ceramic, Spec("Heat", 30), 0f, null);
             // A bypassing round: 25% straight to the body, the plate is asked for the rest.
             var apRound = entities.SpawnEntity("Bullet357_magnumAP", map.GridCoords);
-            var ap = plates.Resolve(suit, plate, Spec("Piercing", 40), 0f, apRound, null);
+            var ap = plates.Resolve(plate, Spec("Piercing", 40), 0f, apRound);
+
+            // An anti-materiel round: 25% bypasses, and (60 + 50 + 450 / 4) x 2 = 445 breaks a 225 plate at once.
+            var antiMateriel = plates.Resolve(plate, Spec("Piercing", 80), 1f, entities.SpawnEntity("Bullet145x114mm", map.GridCoords));
 
             Assert.Multiple(() =>
             {
-                Assert.That(held.PlateDamage, Is.EqualTo(18f).Within(0.01f));
-                Assert.That(held.Body.DamageDict.ContainsKey("Piercing"), Is.False, "an intact plate lets nothing through.");
-                Assert.That(held.Held, Is.EqualTo(18f).Within(0.01f));
+                Assert.That(held.PlateDamage, Is.EqualTo(30f).Within(0.01f));
+                Assert.That(held.Body.DamageDict["Piercing"].Float(), Is.EqualTo(6f).Within(0.05f));
+                Assert.That(held.Held, Is.EqualTo(24f).Within(0.01f));
+
+                Assert.That(plates.StructuralWear(500f), Is.EqualTo(162.5f).Within(0.01f));
+                Assert.That(antiMateriel.PlateDamage, Is.EqualTo(225f).Within(0.01f));
+                Assert.That(antiMateriel.Body.DamageDict["Piercing"].Float(), Is.EqualTo(80f - 60f * 0.8f * 225f / 445f).Within(0.05f));
 
                 Assert.That(overflow.PlateDamage, Is.EqualTo(5f).Within(0.01f));
-                Assert.That(overflow.Body.DamageDict["Piercing"].Float(), Is.EqualTo(13f).Within(0.05f));
+                Assert.That(overflow.Body.DamageDict["Piercing"].Float(), Is.EqualTo(26f).Within(0.05f));
 
-                Assert.That(piercing.PlateDamage, Is.EqualTo(18f * 1.4f).Within(0.01f));
-                Assert.That(laser.PlateDamage, Is.EqualTo(18f * 1.5f).Within(0.01f));
+                Assert.That(piercing.PlateDamage, Is.EqualTo(30f * 1.4f).Within(0.01f));
+                Assert.That(laser.PlateDamage, Is.EqualTo(30f * 1.5f).Within(0.01f));
 
-                Assert.That(ap.Body.DamageDict["Piercing"].Float(), Is.EqualTo(10f).Within(0.05f));
-                Assert.That(ap.PlateDamage, Is.EqualTo(30f * 0.60f).Within(0.01f));
+                Assert.That(ap.Body.DamageDict["Piercing"].Float(), Is.EqualTo(16f).Within(0.05f));
+                Assert.That(ap.PlateDamage, Is.EqualTo(30f).Within(0.01f));
             });
         });
     }
 
-    /// <summary>A real round: the plate holds it, the wearer only loses stamina, and the plate wears by the formula.</summary>
+    /// <summary>A real round: the plate wears by all of it and stops 80%, the suit cuts the rest, the wearer loses stamina.</summary>
     [Test]
     public async Task PlateHoldsARoundTest()
     {
@@ -199,11 +198,12 @@ public sealed class ForgeArmorPlateTest : GameTest
             {
                 Assert.That(Damage(entities, naked, "Piercing"), Is.GreaterThan(FixedPoint2.Zero));
                 Assert.That(Damage(entities, bare, "Piercing").Float(),
-                    Is.EqualTo(Damage(entities, naked, "Piercing").Float() * (1f - MediumShare)).Within(0.05f),
-                    "without a plate the medium suit still takes its share off the round.");
-                Assert.That(Damage(entities, plated, "Piercing"), Is.EqualTo(FixedPoint2.Zero),
-                    "an intact plate lets nothing through.");
-                Assert.That(plate.MaxDurability - plate.Durability, Is.EqualTo(21f * (1f - MediumShare) * 1.05f).Within(0.01f));
+                    Is.EqualTo(Damage(entities, naked, "Piercing").Float() * MathF.Pow(0.55f, 0.95f)).Within(0.1f),
+                    "without a plate the suit's own armour takes the round.");
+                Assert.That(Damage(entities, plated, "Piercing").Float(),
+                    Is.EqualTo(Damage(entities, bare, "Piercing").Float() * 0.2f).Within(0.1f),
+                    "an intact normal plate lets a fifth through to the suit.");
+                Assert.That(plate.MaxDurability - plate.Durability, Is.EqualTo(21f * 1.05f).Within(0.01f));
                 Assert.That(entities.GetComponent<StaminaComponent>(plated).StaminaDamage, Is.GreaterThan(0f),
                     "the plate's hold costs the wearer stamina.");
             });

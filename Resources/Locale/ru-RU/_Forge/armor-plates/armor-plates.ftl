@@ -27,12 +27,13 @@ forge-plate-popup-repaired = Вы залатали { $plate } до { $percent }%
 forge-plate-verb-remove = Вынуть плиту: { $zone }
 forge-plate-verb-remove-message = Займёт несколько секунд; попадание по вам прервёт действие.
 
-forge-plate-carrier-examine = [color=cyan]{ CAPITALIZE($class) }[/color] скафандр: снимает [color=cyan]{ $percent }%[/color] попадания до плиты. Без плиты снимает столько же, просто дальше идёт тело.
+forge-plate-carrier-examine = [color=cyan]{ CAPITALIZE($class) }[/color] скафандр. Удар целиком принимает плита, а то, что её прошло, режет сам скафандр. Без плиты защищает только он.
 forge-plate-carrier-examine-slot = - { CAPITALIZE($zone) }: { $plate }, [color={ $color }]{ $percent }%[/color]
 forge-plate-carrier-examine-empty = - { CAPITALIZE($zone) }: [color=red]нет плиты[/color]
 forge-plate-carrier-examine-emp = [color=yellow]Электроника отключена после ЭМИ: щит, сервоприводы и специализации не работают.[/color]
 
 forge-plate-examine = { CAPITALIZE($size) } пластина, вид: { $kind }, тир { $tier }.
+forge-plate-examine-hold = Пока цела, останавливает [color=cyan]{ $percent }%[/color] удара; остальное проходит к скафандру.
 forge-plate-examine-durability = Прочность: [color={ $color }]{ $current }/{ $max } ({ $percent }%)[/color]
 forge-plate-examine-material = Урон «{ $type }» изнашивает её [color=orange]×{ $multiplier }[/color].
 forge-plate-examine-melee = Удары в ближнем бою изнашивают её [color=orange]×{ $multiplier }[/color].
@@ -47,7 +48,7 @@ forge-plate-kit-unpacked = Вы распаковываете комплект: �
 forge-plate-ui-verb = Бронепластины
 forge-plate-ui-verb-message = Показать, какие плиты вставлены и насколько они изношены.
 forge-plate-ui-title = Бронепластины: { $suit }
-forge-plate-ui-class = Скафандр, класс «{ $class }»: снимает { $percent }% удара до плиты.
+forge-plate-ui-class = Скафандр, класс «{ $class }». Удар целиком принимает плита.
 forge-plate-ui-plate = { $current }/{ $max } ({ $percent }%)
 forge-plate-ui-empty = Слот пуст
 forge-plate-ui-no-slot = Слота нет
@@ -63,6 +64,7 @@ forge-plate-ui-swap = Заменить
 forge-plate-ui-remove = Снять
 forge-plate-ui-insert-tip-empty = Сначала возьмите плиту в активную руку.
 forge-plate-ui-insert-tip-wrong = Этот слот принимает: { $sizes }.
-forge-plate-armor-examine-plates = - [color=yellow]Ударный[/color], [color=yellow]режущий[/color], [color=yellow]колющий[/color] и [color=yellow]высокотемпературный[/color] урон от атак держат [color=lightblue]бронепластины[/color].
-forge-plate-armor-examine = - [color=yellow]Ударный[/color], [color=yellow]режущий[/color], [color=yellow]колющий[/color] и [color=yellow]высокотемпературный[/color] урон от атак держат [color=lightblue]бронепластины[/color]. От взрывов, огня и среды костюм снижает: { $list }.
-forge-plate-armor-examine-part = { $type } [color=lightblue]{ $value }%[/color]
+forge-plate-armor-examine = - Первой попадание принимает [color=lightblue]бронепластина[/color] этой части тела, показатели выше действуют на то, что её прошло.
+forge-plate-armor-examine-helmet = - Голова защищена, [color=yellow]только пока надет шлем[/color].
+forge-plate-armor-examine-no-head = - [color=yellow]Голову не защищает.[/color]
+forge-plate-armor-examine-part = - { $part }: [color=lightblue]{ $value }%[/color] от этих показателей.

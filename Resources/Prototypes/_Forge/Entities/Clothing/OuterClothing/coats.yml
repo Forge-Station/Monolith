@@ -316,10 +316,10 @@
     coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.45
-        Heat: 0.45
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.3
+        Heat: 0.3
         Radiation: 0.5
         Caustic: 0.5
   - type: FireProtection
@@ -341,10 +341,10 @@
     coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.45
-        Heat: 0.45
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.3
+        Heat: 0.3
         Cold: 0.3
         Radiation: 0.5
         Shock: 0.5

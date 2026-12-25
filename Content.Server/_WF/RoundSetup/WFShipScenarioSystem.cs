@@ -52,6 +52,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private ServerStationSystem _stations = default!;
     [Dependency] private ShipyardSystem _shipyard = default!;
+    [Dependency] private Content.Server._Forge.Shipyard.Demand.ShipDemandSystem _demand = default!; // Forge-Change
     [Dependency] private SharedIdCardSystem _cards = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private ShipRepairSystem _repair = default!;
@@ -73,6 +74,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         public string? PurchaseJob;
         public readonly List<PendingRefund> Receipts = new();
         public int Paid;
+        public int PurchaseAppraisal; // Forge-Change
         public bool Used;
     }
 
@@ -93,7 +95,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         return _prototypes.EnumeratePrototypes<VesselPrototype>()
             .Where(v => faction == WFCrewFaction.None ? IsEligible(v, job) : IsFactionVessel(v, faction, catalog))
             .OrderBy(v => v.Price).ThenBy(v => v.Name)
-            .Select(v => new WFRoundSetupVessel(v.ID, v.Name, v.Description, v.Price)).ToArray();
+            .Select(v => new WFRoundSetupVessel(v.ID, v.Name, v.Description, _demand.GetPrice(v))).ToArray(); // Forge-Change: demand-driven price
     }
 
     /// <summary>Requires a paid design in the civilian or selected faction catalog, including forged requests.</summary>
@@ -116,7 +118,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         if (GetBalance(host) is not { } balance)
             return false;
         reason = "wf-round-setup-ship-insufficient";
-        return balance >= vessel.Price;
+        return balance >= _demand.GetPrice(vessel); // Forge-Change: demand-driven price
     }
 
     /// <summary>Loads a selected ship on a clear part of the sector before any money is withdrawn.</summary>
@@ -251,7 +253,7 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
             card = found.Owner;
         else
         {
-            card = Spawn("IDCardStandard", Transform(body).Coordinates);
+            card = Spawn("PassengerIDCard", Transform(body).Coordinates); // Forge-Change: IDCardStandard is abstract
             _cards.TryChangeFullName(card, Name(body));
             _hands.TryPickupAnyHand(body, card);
         }
@@ -261,6 +263,9 @@ public sealed partial class WFShipScenarioSystem : EntitySystem
         if (!_shipyard.TryAssignDeed(scenario.Hull, card, host, vessel, string.IsNullOrWhiteSpace(shipName) ? Name(scenario.Station) : shipName, existingStation: scenario.Station))
             return false;
         scenario.Used = true;
+        // Forge-Change: hangar launches have no receipts and are not new purchases.
+        if (scenario.Receipts.Count > 0)
+            _demand.RecordDemand(vessel, scenario.PurchaseAppraisal);
         EnsureComp<ShipActivityComponent>(scenario.Hull);
         _repair.GenerateRepairData(scenario.Hull);
         return true;

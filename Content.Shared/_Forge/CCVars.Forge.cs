@@ -17,18 +17,23 @@ public sealed class ForgeCCVars
 
     #region Armor plates
     /// <summary>
-    ///     Plate armour model: a hit's suit percentage only lengthens the life of the plate on the struck zone,
-    ///     the plate takes the rest on its durability, and only the overflow reaches the body. False restores
-    ///     suit coefficients on the body.
+    ///     Plate armour model: a hit lands on the plate of the struck zone whole, and what gets past it goes on to the
+    ///     suit's own armour. False leaves every hit to the suit's armour alone.
     /// </summary>
     public static readonly CVarDef<bool> ArmorPlateModel =
         CVarDef.Create("forge.armor.plate_model", true, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
-    ///     Most Structural damage of a round that counts against a plate per hit.
+    ///     Structural damage of a round up to this much wears a plate in full.
     /// </summary>
     public static readonly CVarDef<float> ArmorPlateStructuralCap =
         CVarDef.Create("forge.armor.plate_structural_cap", 50f, CVar.SERVER | CVar.REPLICATED);
+
+    /// <summary>
+    ///     Share of a round's Structural damage past forge.armor.plate_structural_cap that wears a plate.
+    /// </summary>
+    public static readonly CVarDef<float> ArmorPlateStructuralRest =
+        CVarDef.Create("forge.armor.plate_structural_rest", 0.25f, CVar.SERVER | CVar.REPLICATED);
 
     /// <summary>
     ///     Whether a burning body takes its fire damage evenly on every part, rather than on one random part a tick.
@@ -513,6 +518,58 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.poi.snap_faction_to_hex", true, CVar.SERVERONLY);
     #endregion
 
+    #region Ship demand
+    /// <summary>
+    ///     Ship prices follow demand, and a bought ship sells for a share of what was paid for it.
+    ///     When false, prices are the prototype's and ships sell by appraisal alone.
+    /// </summary>
+    public static readonly CVarDef<bool> ShipDemandEnabled =
+        CVarDef.Create("forge.ship_demand.enabled", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     How much of the base price one purchase adds to the ship's price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandPurchaseStep =
+        CVarDef.Create("forge.ship_demand.purchase_step", 0.03f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     How much of the base price every ship loses at the end of a round.
+    ///     Equal to the purchase step, a ship bought once a round keeps its price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandRoundDecay =
+        CVarDef.Create("forge.ship_demand.round_decay", 0.03f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Shorter rounds do not lower the prices.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinRoundMinutes =
+        CVarDef.Create("forge.ship_demand.min_round_minutes", 30f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Lowest price of an unwanted ship, as a share of the base price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinMultiplier =
+        CVarDef.Create("forge.ship_demand.min_multiplier", 0.75f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Highest price of a popular ship, as a share of the base price.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMaxMultiplier =
+        CVarDef.Create("forge.ship_demand.max_multiplier", 1.5f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the purchase price lost when selling the most popular ships.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMinSaleLoss =
+        CVarDef.Create("forge.ship_demand.min_sale_loss", 0.15f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     Share of the purchase price lost when selling the least popular ships.
+    /// </summary>
+    public static readonly CVarDef<float> ShipDemandMaxSaleLoss =
+        CVarDef.Create("forge.ship_demand.max_sale_loss", 0.30f, CVar.SERVERONLY | CVar.ARCHIVE);
+    #endregion
+
     #region Hangar
     /// <summary>
     ///     Enables the account hangar on shipyard consoles: vessels stored there survive between rounds.
@@ -629,6 +686,17 @@ public sealed class ForgeCCVars
     /// <summary>Multiplies the money genetics consoles pay for ordered cassettes. 0 turns the orders off.</summary>
     public static readonly CVarDef<float> GeneOrderRewardScale =
         CVarDef.Create("forge.genetics.order_reward_scale", 1f, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     Pressure in kPa over which pipes start to give way: twice what a volume pump, the strongest one, can reach.
+    ///     Reactors and turbines fill pipes to 13500. 0 turns bursting off.
+    /// </summary>
+    public static readonly CVarDef<float> PipeBurstPressure =
+        CVarDef.Create("forge.atmos.pipe_burst_pressure", 18000f, CVar.SERVERONLY);
+
+    /// <summary>Seconds a pipe holds over <see cref="PipeBurstPressure"/> before it bursts.</summary>
+    public static readonly CVarDef<float> PipeBurstTime =
+        CVarDef.Create("forge.atmos.pipe_burst_time", 30f, CVar.SERVERONLY);
 
     #region Living NPCs
     /// <summary>

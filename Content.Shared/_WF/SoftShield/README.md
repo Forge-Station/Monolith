@@ -1,5 +1,8 @@
 # SoftShield
 
+> Forge: no shipped suit uses this module now. The shield suits have hard shields again, see
+> `Docs/_Forge/ArmorPlates/README.md`. `WFSoftShieldTest` runs on test suits of its own.
+
 Soft shields for the PDV CV-53 and TSFMC M92-X tacsuits. Where a hard personal shield blocks a hit outright, a soft
 shield lets it through: it soaks a fixed share (60%) of brute damage (Blunt, Slash, Piercing) from its charge, and
 burns and every other type reach the suit's armour untouched. While the field is up the wearer opens no new bleed and

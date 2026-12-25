@@ -112,7 +112,7 @@ public sealed partial class ShipyardPreviewSystem : SharedShipyardPreviewSystem
             // IconSmooth walls have no layerDatums — corners are added at Startup, which ran
             // before BaseRSI existed. Re-run corner setup now that BaseRSI is set.
             if (TryComp(uid, out IconSmoothComponent? smooth)
-                && smooth.States.Length > 0
+                // Forge-Change: no States check, StartupLayers also builds them for walls in the old base-only format
                 && sprite.BaseRSI != null)
             {
                 _iconSmooth.StartupLayers((uid, smooth));

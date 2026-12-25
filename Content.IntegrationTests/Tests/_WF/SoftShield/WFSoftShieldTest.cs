@@ -17,7 +17,24 @@ namespace Content.IntegrationTests.Tests._WF.SoftShield;
 [TestFixture]
 public sealed class WFSoftShieldTest
 {
-    private static readonly string[] Suits = ["ClothingOuterHardsuitAshenElite", "ClothingOuterHardsuitNfsdExperimental"];
+    // Forge-Change-Start: no shipped suit has a soft shield any more, so the module is tested on two of its own
+    [TestPrototypes]
+    private const string Prototypes = @"
+- type: entity
+  parent: ClothingOuterHardsuitAshenElite
+  id: WFSoftShieldTestAshen
+  components:
+  - type: WFSoftShield
+
+- type: entity
+  parent: ClothingOuterHardsuitNfsdExperimental
+  id: WFSoftShieldTestNfsd
+  components:
+  - type: WFSoftShield
+";
+
+    private static readonly string[] Suits = ["WFSoftShieldTestAshen", "WFSoftShieldTestNfsd"];
+    // Forge-Change-End
 
     [Test]
     [TestCaseSource(nameof(Suits))]
@@ -109,7 +126,7 @@ public sealed class WFSoftShieldTest
             maps.CreateMap(out var mapId);
             var coords = new MapCoordinates(0, 0, mapId);
             human = entities.SpawnEntity("MobHuman", coords);
-            var suit = entities.SpawnEntity("ClothingOuterHardsuitAshenElite", coords);
+            var suit = entities.SpawnEntity("WFSoftShieldTestAshen", coords);
             Assert.That(inventory.TryEquip(human, suit, "outerClothing", silent: true, force: true), Is.True);
             Assert.That(toggle.TryActivate(suit, human, predicted: false), Is.True);
         });

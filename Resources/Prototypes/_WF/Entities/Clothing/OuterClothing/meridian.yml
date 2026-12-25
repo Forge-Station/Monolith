@@ -2,6 +2,11 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitApronOveralls
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/apron_overalls.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#313C6E"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/apron_overalls.rsi
     clothingVisuals:
@@ -16,6 +21,13 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitApronOverallsLoneskirt
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/apron_overalls_loneskirt.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#252525"
+    - state: icon-2-c2
+      color: "#CCCED1"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/apron_overalls_loneskirt.rsi
     clothingVisuals:
@@ -33,6 +45,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitApronWaders
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/apron_waders.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/apron_waders.rsi
 
@@ -40,6 +54,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitAshwalkermantle
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle.rsi
 
@@ -47,6 +63,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitAshwalkermantleCape
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle_cape.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/ashwalkermantle_cape.rsi
 
@@ -54,6 +72,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitAutumn
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/autumn.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/autumn.rsi
   - type: Armor
@@ -71,6 +91,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitBigJacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/big_jacket.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#666633"
+    - state: icon-2-c2
+      color: "#333300"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/big_jacket.rsi
     clothingVisuals:
@@ -94,6 +121,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBlackfurrich
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/blackfurrich.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/blackfurrich.rsi
   - type: TemperatureProtection
@@ -104,6 +133,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBlastwave
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/blastwave.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/blastwave.rsi
 
@@ -111,6 +142,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBluetag
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/bluetag.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/bluetag.rsi
 
@@ -118,6 +151,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBritishOfficer
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/british_officer.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/british_officer.rsi
   - type: Armor
@@ -135,6 +170,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitBrownbattlecoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/brownbattlecoat.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/brownbattlecoat.rsi
   - type: TemperatureProtection
@@ -145,6 +182,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBrownfurrich
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/brownfurrich.rsi
   - type: Armor
@@ -162,6 +201,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBrownfurrichCream
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_cream.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_cream.rsi
   - type: Armor
@@ -179,6 +220,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitBrownfurrichWhite
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_white.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/brownfurrich_white.rsi
   - type: Armor
@@ -196,6 +239,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitCorgisuitEn
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/corgisuit_en.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/corgisuit_en.rsi
 
@@ -203,6 +248,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitCossack
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/cossack.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/cossack.rsi
 
@@ -210,6 +257,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
+    - state: icon-3-c3
+      color: "#292929"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket.rsi
     clothingVisuals:
@@ -230,6 +286,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacketLong
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_long.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
+    - state: icon-3-c3
+      color: "#292929"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_long.rsi
     clothingVisuals:
@@ -250,6 +315,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacketShortsleeve
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
+    - state: icon-3-c3
+      color: "#292929"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve.rsi
     clothingVisuals:
@@ -270,6 +344,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacketShortsleeveLong
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve_long.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
+    - state: icon-3-c3
+      color: "#292929"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_shortsleeve_long.rsi
     clothingVisuals:
@@ -290,6 +373,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacketSleeveless
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless.rsi
     clothingVisuals:
@@ -307,6 +397,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitCropJacketSleevelessLong
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless_long.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EBEBEB"
+    - state: icon-2-c2
+      color: "#A52F29"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/crop_jacket_sleeveless_long.rsi
     clothingVisuals:
@@ -324,6 +421,11 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitDaggerMantle
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/dagger_mantle.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#D6F7FF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/dagger_mantle.rsi
     clothingVisuals:
@@ -338,6 +440,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitDuster
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/duster.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#8F6349"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/duster.rsi
     clothingVisuals:
@@ -352,6 +459,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitDutchjacketsr
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/dutchjacketsr.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/dutchjacketsr.rsi
 
@@ -359,6 +468,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitFallsparka
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/fallsparka.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/fallsparka.rsi
   - type: TemperatureProtection
@@ -369,6 +480,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitFlakjack
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/flakjack.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/flakjack.rsi
 
@@ -376,6 +489,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitFrenchtrench
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/frenchtrench.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/frenchtrench.rsi
 
@@ -383,6 +498,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitHazardvest
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hazardvest.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hazardvest.rsi
 
@@ -390,6 +507,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitHazardvestPress
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hazardvest_press.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hazardvest_press.rsi
 
@@ -397,6 +516,13 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHeartSweater
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/heart_sweater.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#867361"
+    - state: icon-2-c2
+      color: "#8F3A3A"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/heart_sweater.rsi
     clothingVisuals:
@@ -414,6 +540,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedBeeCostume
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_bee_costume.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_bee_costume.rsi
 
@@ -421,6 +549,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitHoodedEtherealRaincoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_ethereal_raincoat.rsi
+    layers:
+    - state: icon-1
+    - state: icon-2-c1
+      color: "#4E7CC7"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_ethereal_raincoat.rsi
     clothingVisuals:
@@ -436,6 +570,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedFlashsuit
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_flashsuit.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_flashsuit.rsi
 
@@ -443,6 +579,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedIanCostume
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_ian_costume.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_ian_costume.rsi
 
@@ -450,6 +588,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedLeather
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_leather.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_leather.rsi
 
@@ -457,6 +597,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedSharkCostume
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_shark_costume.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_shark_costume.rsi
 
@@ -464,6 +606,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitHoodedShorkCostume
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/hooded_shork_costume.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/hooded_shork_costume.rsi
 
@@ -625,6 +769,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketBlazer
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_blazer.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#414344"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_blazer.rsi
     clothingVisuals:
@@ -642,6 +791,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketBomber
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_bomber.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#806253"
+    - state: icon-2-c2
+      color: "#D6C8B4"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_bomber.rsi
     clothingVisuals:
@@ -668,6 +824,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketCapjacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_capjacket.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_capjacket.rsi
   - type: TemperatureProtection
@@ -678,6 +836,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketCroptop
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_croptop.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#1D1B1B"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_croptop.rsi
     clothingVisuals:
@@ -695,6 +858,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketFancy
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_fancy.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EDE3DC"
+    - state: icon-2-c2
+      color: "#414344"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_fancy.rsi
     clothingVisuals:
@@ -715,6 +885,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketFrontierColonist
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist.rsi
   - type: Armor
@@ -732,6 +904,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketFrontierColonistShort
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist_short.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_frontier_colonist_short.rsi
   - type: Armor
@@ -749,6 +923,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketHaori
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_haori.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
+    - state: icon-2-c2
+      color: "#3B3B3B"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_haori.rsi
     clothingVisuals:
@@ -769,6 +950,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketHenchmenCoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_henchmen_coat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#201B1A"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_henchmen_coat.rsi
     clothingVisuals:
@@ -786,6 +972,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketLeatherColourable
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_leather_colourable.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_leather_colourable.rsi
     clothingVisuals:
@@ -809,6 +1000,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketLettermanSyndie
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_letterman_syndie.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_letterman_syndie.rsi
   - type: TemperatureProtection
@@ -819,6 +1012,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketLongRobe
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_long_robe.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_long_robe.rsi
     clothingVisuals:
@@ -839,6 +1037,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketMiljacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_miljacket.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_miljacket.rsi
   - type: TemperatureProtection
@@ -849,6 +1049,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketOversized
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_oversized.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#414344"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_oversized.rsi
     clothingVisuals:
@@ -866,6 +1071,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketPrimitiveCatgirlCoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_primitive_catgirl_coat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#594032"
+    - state: icon-2-c2
+      color: "#CEC8BF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_primitive_catgirl_coat.rsi
     clothingVisuals:
@@ -886,6 +1098,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketPuffer
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer.rsi
   - type: TemperatureProtection
@@ -896,6 +1110,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketPufferVest
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer_vest.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_puffer_vest.rsi
   - type: TemperatureProtection
@@ -906,6 +1122,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketStraightJacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_straight_jacket.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_straight_jacket.rsi
   - type: TemperatureProtection
@@ -916,6 +1134,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#39393F"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat.rsi
     clothingVisuals:
@@ -933,6 +1156,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoatBritish
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_british.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_british.rsi
   - type: TemperatureProtection
@@ -943,6 +1168,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoatCommunist
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_communist.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_communist.rsi
   - type: TemperatureProtection
@@ -953,6 +1180,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoatMagician
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_magician.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_magician.rsi
   - type: TemperatureProtection
@@ -963,6 +1192,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoatPlasmaman
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_plasmaman.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_plasmaman.rsi
   - type: TemperatureProtection
@@ -973,6 +1204,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitJacketTailcoatUsa
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_usa.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/jacket_tailcoat_usa.rsi
   - type: TemperatureProtection
@@ -983,6 +1216,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitKimjacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/kimjacket.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/kimjacket.rsi
 
@@ -990,6 +1225,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitKoreacoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/koreacoat.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/koreacoat.rsi
   - type: TemperatureProtection
@@ -1000,6 +1237,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitModernwintercoatthing
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/modernwintercoatthing.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/modernwintercoatthing.rsi
   - type: TemperatureProtection
@@ -1010,6 +1249,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitMothcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/mothcoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EAEAEA"
+    - state: icon-2
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/mothcoat.rsi
     clothingVisuals:
@@ -1025,6 +1270,14 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitMothcoatWinter
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/mothcoat_winter.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#557979"
+    - state: icon-2-c2
+      color: "#795E55"
+    - state: icon-3
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/mothcoat_winter.rsi
     clothingVisuals:
@@ -1046,6 +1299,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitMush
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/mush.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/mush.rsi
   - type: ClothingSpeedModifier
@@ -1056,6 +1311,17 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitNovaFurredTrenchcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/nova_furred_trenchcoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#EAEAEA"
+    - state: icon-2-c2
+      color: "#969696"
+    - state: icon-3-c3
+      color: "#4D4D4D"
+    - state: icon-4-c4
+      color: "#CCFFFF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/nova_furred_trenchcoat.rsi
     clothingVisuals:
@@ -1082,6 +1348,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitNovaOvercoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/nova_overcoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#2D3A46"
+    - state: icon-2-c2
+      color: "#FFCC66"
+    - state: icon-3-c3
+      color: "#EAEAEA"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/nova_overcoat.rsi
     clothingVisuals:
@@ -1102,6 +1377,11 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitNovaSweater
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/nova_sweater.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#2D3A46"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/nova_sweater.rsi
     clothingVisuals:
@@ -1116,6 +1396,13 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitNovaSweaterBow
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/nova_sweater_bow.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#2D3A46"
+    - state: icon-2-c2
+      color: "#FFCC66"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/nova_sweater_bow.rsi
     clothingVisuals:
@@ -1133,6 +1420,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitPillowSuit
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/pillow_suit.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/pillow_suit.rsi
 
@@ -1140,6 +1429,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitPizzaleader
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/pizzaleader.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/pizzaleader.rsi
 
@@ -1147,6 +1438,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitRedtag
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/redtag.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/redtag.rsi
 
@@ -1154,6 +1447,27 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitTailoredJacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#8C8C8C"
+    - state: icon-2-c2
+      color: "#8C8C8C"
+    - state: icon-3-c3
+      color: "#8C8C8C"
+    - state: icon-4-c4
+      color: "#BF9F78"
+    - state: icon-5-c5
+      color: "#8C8C8C"
+    - state: icon-6-c6
+      color: "#8C8C8C"
+    - state: icon-7-c7
+      color: "#8C8C8C"
+    - state: icon-8-c8
+      color: "#BF9F78"
+    - state: icon-9-c9
+      color: "#8C8C8C"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket.rsi
     clothingVisuals:
@@ -1192,6 +1506,25 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitTailoredJacketShort
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket_short.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#8C8C8C"
+    - state: icon-2-c2
+      color: "#8C8C8C"
+    - state: icon-3-c3
+      color: "#8C8C8C"
+    - state: icon-4-c4
+      color: "#BF9F78"
+    - state: icon-5-c5
+      color: "#8C8C8C"
+    - state: icon-6-c6
+      color: "#8C8C8C"
+    - state: icon-7-c7
+      color: "#BF9F78"
+    - state: icon-8-c8
+      color: "#8C8C8C"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/tailored_jacket_short.rsi
     clothingVisuals:
@@ -1227,6 +1560,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitTexas
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/texas.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/texas.rsi
 
@@ -1234,6 +1569,17 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketCroptopBomberJacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#227EFE"
+    - state: icon-2-c2
+      color: "#E5F0EA"
+    - state: icon-3-c3
+      color: "#B8BB59"
+    - state: icon-4-c4
+      color: "#FF0000"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket.rsi
     clothingVisuals:
@@ -1260,6 +1606,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketBadge
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_badge.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#227EFE"
+    - state: icon-2-c2
+      color: "#E5F0EA"
+    - state: icon-3-c3
+      color: "#B8BB59"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_badge.rsi
     clothingVisuals:
@@ -1283,6 +1638,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketPlain
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_plain.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#227EFE"
+    - state: icon-2-c2
+      color: "#E5F0EA"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_plain.rsi
     clothingVisuals:
@@ -1303,6 +1665,15 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketCroptopBomberJacketStripe
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_stripe.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#227EFE"
+    - state: icon-2-c2
+      color: "#E5F0EA"
+    - state: icon-3-c3
+      color: "#B8BB59"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_croptop_bomber_jacket_stripe.rsi
     clothingVisuals:
@@ -1326,6 +1697,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaCardigan
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_cardigan.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_cardigan.rsi
     clothingVisuals:
@@ -1343,6 +1719,17 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaColorableBomber
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#39393F"
+    - state: icon-2-c2
+      color: "#EAE3CE"
+    - state: icon-3-c3
+      color: "#17161F"
+    - state: icon-4-c4
+      color: "#39393F"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber.rsi
     clothingVisuals:
@@ -1369,6 +1756,19 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaColorableBomberTcomm
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber_tcomm.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#F8D860"
+    - state: icon-2-c2
+      color: "#EAE3CE"
+    - state: icon-3-c3
+      color: "#5C97E6"
+    - state: icon-4-c4
+      color: "#5C97E6"
+    - state: icon-5-c3
+      color: "#5C97E6"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_colorable_bomber_tcomm.rsi
     clothingVisuals:
@@ -1397,6 +1797,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaCorrectionsOfficer
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_corrections_officer.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_corrections_officer.rsi
   - type: Armor
@@ -1414,6 +1816,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaFlannel
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel.rsi
   - type: TemperatureProtection
@@ -1424,6 +1828,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaFlannelAqua
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_aqua.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_aqua.rsi
   - type: TemperatureProtection
@@ -1434,6 +1840,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaFlannelBrown
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_brown.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_brown.rsi
   - type: TemperatureProtection
@@ -1444,6 +1852,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaFlannelGags
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_gags.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#A61E1F"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_flannel_gags.rsi
     clothingVisuals:
@@ -1461,6 +1874,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodie
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie.rsi
     clothingVisuals:
@@ -1475,6 +1893,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieBranded
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#02519A"
+    - state: icon-2
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded.rsi
     clothingVisuals:
@@ -1490,6 +1914,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedCti
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_cti.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#313131"
+    - state: icon-2
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_cti.rsi
     clothingVisuals:
@@ -1505,6 +1935,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedMu
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_mu.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#747474"
+    - state: icon-2
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_mu.rsi
     clothingVisuals:
@@ -1520,6 +1956,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedNrti
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_nrti.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#747474"
+    - state: icon-2-c2
+      color: "#A83232"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_nrti.rsi
     clothingVisuals:
@@ -1538,6 +1981,12 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieBrandedSmw
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_smw.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#313131"
+    - state: icon-2
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_branded_smw.rsi
     clothingVisuals:
@@ -1553,6 +2002,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieTrim
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
+    - state: icon-2-c2
+      color: "#313131"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim.rsi
     clothingVisuals:
@@ -1570,6 +2026,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketNovaHoodieTrimAlt
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim_alt.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#FFFFFF"
+    - state: icon-2-c2
+      color: "#313131"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_nova_hoodie_trim_alt.rsi
     clothingVisuals:
@@ -1587,6 +2050,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketSweater
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_sweater.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#414344"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_sweater.rsi
     clothingVisuals:
@@ -1604,6 +2072,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleJacketTrenchcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_trenchcoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#414344"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_jacket_trenchcoat.rsi
     clothingVisuals:
@@ -1621,6 +2094,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleOwlwings
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings.rsi
 
@@ -1628,6 +2103,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleOwlwingsGriffinwings
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings_griffinwings.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_owlwings_griffinwings.rsi
 
@@ -1635,6 +2112,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitTogglePeacoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_peacoat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#61618A"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_peacoat.rsi
     clothingVisuals:
@@ -1649,6 +2131,11 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleSuspenders
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_suspenders.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#972A2A"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_suspenders.rsi
     clothingVisuals:
@@ -1663,6 +2150,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitToggleTrackjacket
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_trackjacket.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/toggle_trackjacket.rsi
 
@@ -1670,6 +2159,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitTrenchblack
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/trenchblack.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/trenchblack.rsi
 
@@ -1677,6 +2168,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitTrenchbrown
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/trenchbrown.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/trenchbrown.rsi
 
@@ -1684,6 +2177,15 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitUrban
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/urban.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#252E5A"
+    - state: icon-2-c2
+      color: "#938060"
+    - state: icon-3-c3
+      color: "#66562B"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/urban.rsi
     clothingVisuals:
@@ -1704,6 +2206,8 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitUtilityBeekeeperSuit
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/utility_beekeeper_suit.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/utility_beekeeper_suit.rsi
 
@@ -1711,6 +2215,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitUtilityFireCeTailcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/utility_fire_ce_tailcoat.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/utility_fire_ce_tailcoat.rsi
   - type: Armor
@@ -1725,6 +2231,13 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitVarsity
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/varsity.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#553022"
+    - state: icon-2-c2
+      color: "#A67A5B"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/varsity.rsi
     clothingVisuals:
@@ -1745,6 +2258,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitVictoriantailcoatbutler
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/victoriantailcoatbutler.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/victoriantailcoatbutler.rsi
 
@@ -1752,6 +2267,13 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitWarmCoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/warm_coat.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#7A5F4F"
+    - state: icon-2-c2
+      color: "#D9CEC7"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/warm_coat.rsi
     clothingVisuals:
@@ -1772,6 +2294,11 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitWarmSweater
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/warm_sweater.rsi
+    layers:
+    - state: icon-1-c1
+      color: "#867361"
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/warm_sweater.rsi
     clothingVisuals:
@@ -1786,6 +2313,8 @@
   parent: ClothingOuterStorageBase
   id: WFMeridianClothingSuitWoolcoat
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/woolcoat.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/woolcoat.rsi
 
@@ -1793,5 +2322,7 @@
   parent: ClothingOuterBase
   id: WFMeridianClothingSuitWornshirt
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _WF/MeridianClothing/OuterClothing/wornshirt.rsi
   - type: Clothing
     sprite: _WF/MeridianClothing/OuterClothing/wornshirt.rsi

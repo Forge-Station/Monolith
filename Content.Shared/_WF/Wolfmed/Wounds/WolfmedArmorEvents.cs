@@ -100,6 +100,11 @@ public static class WolfmedArmorCoverage
             !entities.TryGetComponent(part, out BodyPartComponent? bodyPart))
             return true;
 
+        // Forge-Change-Start: a suit guards the head only while its helmet is on
+        if (!entities.System<Content.Shared._Forge.ArmorPlates.ForgeSuitCoverageSystem>().Protects(item, bodyPart.PartType))
+            return false;
+        // Forge-Change-End
+
         return WolfmedPartArmorSystem.Covers(armor, bodyPart.PartType, bodyPart.Symmetry);
     }
 }

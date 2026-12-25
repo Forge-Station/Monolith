@@ -32,6 +32,7 @@ public sealed partial class CompanyManagementCartridgeSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private CompanyVaultSystem _vault = default!;
+    [Dependency] private Content.Server._Forge.Shipyard.Demand.ShipDemandSystem _demand = default!;
 
     /// <summary>
     /// Serializes personal↔company bank transfers per player to prevent double-spend races.

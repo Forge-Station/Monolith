@@ -27,7 +27,7 @@ public sealed partial class GeneFoundrySystem
         var sources = new List<(EntityUid Entity, string Solution)>
         {
             (uid, PcrCyclerComponent.SolutionName),
-            (vial, GeneSampleComponent.SolutionName),
+            (vial, sample.Solution),
         };
 
         if (Quantity(sources, TuningReagent) < one)

@@ -14,7 +14,7 @@ round deck built in code instead. Every station has the anchor core (a glyph obe
 to it, which the mapped station has and the plain deck does not) and a fortress shield
 (`WFLatticeAnchorShield`, which needs no power). The shield's field is drawn as a rooted Ward in the profile's
 `shieldTint` (purple): the Remade module's membrane and glyphs, tinted through `WFWardFieldComponent.Tint`. Hitting the
-core or its shield calls the drones still loyal to the Lattice (`MonoDroneSpawnerT1`, 300 m out towards the attacker,
+core or its shield calls the drones still loyal to the Lattice (`ForgeDroneSpawnerT1`, 300 m out towards the attacker,
 every 5 minutes at most). A core that is destroyed, or removed any other way mid-round (its station deleted or blown apart), is a breach: it
 stops holding, the delta alarm sounds, and a global announcement and chip say reality is coming loose in its direction. The field's `Integrity` (primaries left out of six) goes to clients. Each anchor
 (`WFLatticeAnchorComponent`) adds a hold that halves at the profile's `reach`; the bands' thresholds are the summed hold

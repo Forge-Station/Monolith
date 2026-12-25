@@ -4,22 +4,22 @@
   id: ForgeBeaconDrones
   stages:
   - drones:
-    - /SharedMaps/_Mono/Shuttles/World/mote.yml
-    - /SharedMaps/_Mono/Shuttles/World/dander.yml
+    - /Maps/_Forge/DroneVaults/Guards/attack_dryn_1.yml
+    - /Maps/_Forge/DroneVaults/Guards/defens_dryn_1.yml
   - drones:
-    - /SharedMaps/_Mono/Shuttles/World/ramdronesmall.yml
-    - /SharedMaps/_Mono/Shuttles/World/mpulsar.yml
-    - /SharedMaps/_Mono/Shuttles/World/lance.yml
+    - /Maps/_Forge/DroneVaults/Guards/attack_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/defens_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/taran_dryn_1.yml
   - drones:
-    - /SharedMaps/_Mono/Shuttles/World/ramdronemedium.yml
-    - /SharedMaps/_Mono/Shuttles/World/wasp.yml
-    - /SharedMaps/_Mono/Shuttles/World/crown.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/taran_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT1_1.yml
   - drones:
-    - /SharedMaps/_Mono/Shuttles/World/wasp.yml
-    - /SharedMaps/_Mono/Shuttles/World/crown.yml
-    - /SharedMaps/_Mono/Shuttles/World/gust.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/TarandrynT-1-2.yml
   - drones:
-    - /SharedMaps/_Mono/Shuttles/World/piercer.yml
-    - /SharedMaps/_Mono/Shuttles/World/gust.yml
-    - /SharedMaps/_Mono/Shuttles/World/crown.yml
-    - /SharedMaps/_Mono/Shuttles/World/ramdronemedium.yml
+    - /Maps/_Forge/DroneVaults/Guards/drynyT2/AttakaT2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/TarandrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT2_1.yml

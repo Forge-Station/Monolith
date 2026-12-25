@@ -1,0 +1,68 @@
+# The heated ones are heated so that they never form inside a patient who was given all three.
+
+- type: reaction
+  id: ForgeRegenerin
+  impact: Low
+  reactants:
+    Bicaridine:
+      amount: 1
+    Dermaline:
+      amount: 1
+    Silicon:
+      amount: 1
+  products:
+    ForgeRegenerin: 3
+
+- type: reaction
+  id: ForgeCoagulin
+  impact: Low
+  minTemp: 345
+  reactants:
+    TranexamicAcid:
+      amount: 1
+    Iron:
+      amount: 1
+    Saline:
+      amount: 1
+  products:
+    ForgeCoagulin: 3
+
+- type: reaction
+  id: ForgeOrganostat
+  impact: Low
+  reactants:
+    DexalinPlus:
+      amount: 1
+    Dylovene:
+      amount: 1
+    Phosphorus:
+      amount: 1
+  products:
+    ForgeOrganostat: 3
+
+- type: reaction
+  id: ForgeCerebrin
+  impact: Low
+  reactants:
+    Mannitol:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    Carbon:
+      amount: 1
+  products:
+    ForgeCerebrin: 3
+
+- type: reaction
+  id: ForgeSurgicalStabilizer
+  impact: Low
+  minTemp: 345
+  reactants:
+    Tramadol:
+      amount: 1
+    Saline:
+      amount: 1
+    Inaprovaline:
+      amount: 1
+  products:
+    ForgeSurgicalStabilizer: 3

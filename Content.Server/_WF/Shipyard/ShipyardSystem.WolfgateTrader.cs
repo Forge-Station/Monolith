@@ -169,7 +169,11 @@ public sealed partial class ShipyardSystem
     /// </summary>
     public int GetShipResaleValue(EntityUid console, EntityUid shuttle)
     {
-        return CalculateShipResaleValue(new Entity<ShipyardConsoleComponent?>(console, null), GetShipAppraisal(shuttle));
+        /// Forge-Change-Start: by the purchase price when it is on record
+        return TryComp<ShipyardConsoleComponent>(console, out var comp)
+            ? CalculateShipSaleValue((console, comp), shuttle)
+            : 0;
+        /// Forge-Change-End
     }
 
     #endregion

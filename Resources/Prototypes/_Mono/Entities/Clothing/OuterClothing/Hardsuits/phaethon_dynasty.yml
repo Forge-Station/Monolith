@@ -25,13 +25,12 @@
   - type: ExplosionResistance
     damageCoefficient: 0.45
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        # WOLFGATE(ArmorBalance): sidegrade pass.
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.65
-        Heat: 0.45
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.55
+        Heat: 0.7
         Radiation: 0.5
         Caustic: 0.9
   - type: StaminaDamageResistance # Mono - Stamres
@@ -84,13 +83,12 @@
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        # WOLFGATE(ArmorBalance): sidegrade pass.
-        Blunt: 0.75
-        Slash: 0.65
-        Piercing: 0.4
-        Heat: 0.7
+        Blunt: 0.7
+        Slash: 0.75
+        Piercing: 0.35
+        Heat: 0.75
         Radiation: 0.7
         Caustic: 0.9
   - type: ClothingSpeedModifier
@@ -134,13 +132,13 @@
   - type: ExplosionResistance
     damageCoefficient: 0.75
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        Blunt: 0.65
-        Slash: 0.6
-        Piercing: 0.6
-        Heat: 0.6
-        Radiation: 0.6
+        Blunt: 0.67
+        Slash: 0.34
+        Piercing: 0.625
+        Heat: 0.55
+        Radiation: 0.1
         Caustic: 0.1
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
@@ -198,7 +196,7 @@
   parent: [ ClothingOuterHardsuitBaseNoPlateholder, MonoEnergyShieldClothing ]
   id: ClothingOuterHardsuitAshenElite
   name: PDV CV-53 combat tacsuit
-  description: Originally based on the CV-32 hardsuit, the CV-53 tacsuit sacrifices conventional armor plating for environmental protection and a rechargeable soft shield. # WOLFGATE(SoftShield): soft shield
+  description: Originally based on the CV-32 hardsuit, the CV-53 tacsuit sacrifices conventional armor plating for environmental protection and a rechargeable energy shield. # Forge-Change: a hard shield again
   components:
   # Forge-Change-Start: a trait combination of its own
   - type: WFWoundWard
@@ -233,13 +231,12 @@
   - type: FireProtection
     reduction: 0.8
   - type: Armor # Mono - Armor Value Changes
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        # WOLFGATE(ArmorBalance): sidegrade pass.
         Blunt: 0.75
         Slash: 0.75
         Piercing: 0.7
-        Heat: 0.7
+        Heat: 0.2
         Radiation: 0.1
         Caustic: 0.5
   - type: Item
@@ -250,7 +247,7 @@
   - type: Tag
     tags:
     - RogueHardsuit
-  - type: WFSoftShield # WOLFGATE(SoftShield): brute damage bleeds through the field dampened.
+  # - type: WFSoftShield # WOLFGATE(SoftShield): brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
   # Shielding
   - type: PersonalShield
     visuals:
@@ -288,7 +285,7 @@
     - description: Alt-click or otherwise interact to toggle additional shielding.
       color: "#4f94ad"
       requireDetailRange: true
-    - description: The CV-53 soft-shield lets blows and rounds through but bleeds off much of their force, and keeps its wearer from bleeding while it holds. It does nothing against lasers or fire. # WOLFGATE(SoftShield): soft shield
+    - description: The CV-53 shield stops blows, rounds and beams outright until its charge runs out. Anti-materiel rounds pierce it. # Forge-Change: a hard shield again
       color: "#94768c"
       requireDetailRange: true
 
@@ -313,14 +310,14 @@
   - type: FireProtection
     reduction: 0.8
   - type: Armor
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        # WOLFGATE(ArmorBalance): sidegrade pass.
-        Blunt: 0.7
-        Slash: 0.65
-        Piercing: 0.6
+        Blunt: 0.55
+        Slash: 0.45
+        Piercing: 0.375
         Shock: 0.95
-        Heat: 0.75
+        Heat: 0.7
+        Poison: 0.825
         Radiation: 0.5
         Caustic: 0.6
   - type: ClothingSpeedModifier

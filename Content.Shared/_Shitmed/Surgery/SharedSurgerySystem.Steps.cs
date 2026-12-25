@@ -824,6 +824,8 @@ public abstract partial class SharedSurgerySystem
         if (TryComp(user, out SurgerySpeedModifierComponent? surgerySpeedMod))
             speed *= surgerySpeedMod.SpeedModifier;
 
+        speed *= ForgePatientSpeed(target); // Forge-Change: surgical stabilizer in the patient's blood
+
         return stepComp.Duration / speed;
     }
     

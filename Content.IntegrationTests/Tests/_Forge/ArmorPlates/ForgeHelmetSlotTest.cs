@@ -35,7 +35,7 @@ public sealed class ForgeHelmetSlotTest : GameTest
             .Where(p => p.TryGetComponent<ClothingComponent>(out var clothing, factory) &&
                         (clothing.Slots & SlotFlags.HEAD) != 0 && (clothing.Slots & SlotFlags.OUTERCLOTHING) == 0)
             .Where(p => p.TryGetComponent<ArmorComponent>(out var armor, factory) &&
-                        ForgeArmorPlateSystem.HelmetTakesPlate(armor.Modifiers.Coefficients))
+                        ForgeArmorPlateSystem.HelmetTakesPlate(armor.Modifiers))
             .Select(p => p.ID)
             .ToList();
 

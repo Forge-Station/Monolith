@@ -24,10 +24,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.425
-        Heat: 0.575
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.375
+        Heat: 0.525
         Radiation: 0.3
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -55,6 +55,7 @@
   name: HV-2c light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
   - type: WFWoundWard
     examine: wf-armor-spec-overseer-examine
     blocks:
@@ -78,10 +79,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.525
+        Blunt: 0.5
+        Slash: 0.5
+        Piercing: 0.375
+        Heat: 0.475
         Radiation: 0.25
         Caustic: 0.5
   - type: StaminaDamageResistance
@@ -147,7 +148,7 @@
       coefficients:
         Blunt: 0.55
         Slash: 0.55
-        Piercing: 0.425
+        Piercing: 0.4
         Heat: 0.55
         Radiation: 0.5
         Caustic: 0.5
@@ -264,10 +265,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.55
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.4
         Shock: 0.8
         Radiation: 0.4
         Caustic: 0.5
@@ -325,6 +326,7 @@
   suffix: Empire
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
+  - type: ForgeAutoHelmet
   - type: WFWoundWard
     examine: wf-armor-spec-commander-examine
     blocks:
@@ -340,10 +342,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.475
-        Heat: 0.55
+        Blunt: 0.4
+        Slash: 0.4
+        Piercing: 0.3
+        Heat: 0.4
         Shock: 0.8
         Radiation: 0.3
         Caustic: 0.7
@@ -372,6 +374,7 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
   - type: WFBlastLiner
   - type: WFArmorDeflect
   - type: WFLimbLock
@@ -389,10 +392,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.225
+        Heat: 0.375
         Shock: 0.6
         Radiation: 0.15
         Caustic: 0.6
@@ -421,6 +424,7 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
+  - type: ForgeAutoHelmet
   - type: WFWoundWard
     examine: wf-armor-spec-concussion-ward-examine
     blocks:
@@ -432,10 +436,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.375
+        Slash: 0.375
+        Piercing: 0.225
+        Heat: 0.35
         Shock: 0.6
         Radiation: 0.1
         Caustic: 0.6
@@ -496,11 +500,11 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.6
-        Slash: 0.6
-        Piercing: 0.45
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.4
         Shock: 0.75
-        Heat: 0.45
+        Heat: 0.4
         Radiation: 0.1
         Caustic: 0.4
   - type: StaminaDamageResistance
@@ -539,7 +543,6 @@
     blocks:
     - WFWolfmedLodgedRoundWound
     - WFWolfmedShrapnelWound
-  - type: WFSoftShield
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_militant.rsi
   - type: Clothing
@@ -680,10 +683,10 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.45
-        Heat: 0.55
+        Blunt: 0.45
+        Slash: 0.45
+        Piercing: 0.35
+        Heat: 0.475
         Radiation: 0.35
         Caustic: 0.3
   - type: StaminaDamageResistance

@@ -302,5 +302,7 @@
   parent: NFClothingBeltStorageBase
   description: Standard webbing for PD infantry.
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _Mono/Clothing/Belt/pdv_webbing.rsi
   - type: Clothing
     sprite: _Mono/Clothing/Belt/pdv_webbing.rsi

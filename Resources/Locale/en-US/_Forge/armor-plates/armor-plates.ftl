@@ -27,12 +27,13 @@ forge-plate-popup-repaired = You patch {THE($plate)} up to {$percent}%.
 forge-plate-verb-remove = Pull out the {$zone} plate
 forge-plate-verb-remove-message = Takes a few seconds; getting hit interrupts it.
 
-forge-plate-carrier-examine = A [color=cyan]{$class}[/color] suit: it takes [color=cyan]{$percent}%[/color] off a hit before the plate. Without a plate it still takes that much off on its own.
+forge-plate-carrier-examine = A [color=cyan]{$class}[/color] suit. The plate takes a hit whole, and the suit itself cuts what gets past it. Without a plate the suit is all there is.
 forge-plate-carrier-examine-slot = - {CAPITALIZE($zone)}: {$plate}, [color={$color}]{$percent}%[/color]
 forge-plate-carrier-examine-empty = - {CAPITALIZE($zone)}: [color=red]no plate[/color]
 forge-plate-carrier-examine-emp = [color=yellow]Its electronics are down after an EMP: no shield, servos or specialisations.[/color]
 
 forge-plate-examine = A {$kind} {$size} plate, tier {$tier}.
+forge-plate-examine-hold = While it lasts it stops [color=cyan]{$percent}%[/color] of a hit; the rest goes on to the suit.
 forge-plate-examine-durability = Durability: [color={$color}]{$current}/{$max} ({$percent}%)[/color]
 forge-plate-examine-material = {$type} damage wears it [color=orange]x{$multiplier}[/color].
 forge-plate-examine-melee = Melee blows wear it [color=orange]x{$multiplier}[/color].
@@ -47,7 +48,7 @@ forge-plate-kit-unpacked = You unpack the kit: {$count} plates.
 forge-plate-ui-verb = Plates
 forge-plate-ui-verb-message = Show which plates are fitted and how worn they are.
 forge-plate-ui-title = Plates: {$suit}
-forge-plate-ui-class = {CAPITALIZE($class)} suit: takes {$percent}% off a hit before the plate.
+forge-plate-ui-class = {CAPITALIZE($class)} suit. The plate takes a hit whole.
 forge-plate-ui-plate = {$current}/{$max} ({$percent}%)
 forge-plate-ui-empty = Empty slot
 forge-plate-ui-no-slot = No slot
@@ -63,6 +64,7 @@ forge-plate-ui-swap = Swap
 forge-plate-ui-remove = Remove
 forge-plate-ui-insert-tip-empty = Take a plate in your active hand first.
 forge-plate-ui-insert-tip-wrong = This slot takes: {$sizes}.
-forge-plate-armor-examine-plates = - [color=yellow]Blunt[/color], [color=yellow]slash[/color], [color=yellow]piercing[/color] and [color=yellow]heat[/color] damage from attacks is held by the [color=lightblue]plates[/color].
-forge-plate-armor-examine = - [color=yellow]Blunt[/color], [color=yellow]slash[/color], [color=yellow]piercing[/color] and [color=yellow]heat[/color] damage from attacks is held by the [color=lightblue]plates[/color]. Against blasts, fire and other surroundings the suit cuts: {$list}.
-forge-plate-armor-examine-part = {$type} [color=lightblue]{$value}%[/color]
+forge-plate-armor-examine = - The [color=lightblue]plate[/color] of the struck part takes a hit first; the values above cut what gets past it.
+forge-plate-armor-examine-helmet = - The head is protected [color=yellow]only while the helmet is on[/color].
+forge-plate-armor-examine-no-head = - [color=yellow]Does not protect the head.[/color]
+forge-plate-armor-examine-part = - {$part}: [color=lightblue]{$value}%[/color] of these values.

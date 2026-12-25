@@ -76,6 +76,12 @@ namespace Content.Server.Atmos.EntitySystems
 
                     // Update tile.IsSpace and tile.MapAtmosphere, and tile.AirtightData.
                     UpdateTileData(ent, mapAtmos, tile);
+
+                    /// Forge-Change-Start: move the gas out while the tile is still linked to its neighbours.
+                    /// UpdateAdjacentTiles cuts those links below, after which the gas could only be deleted.
+                    if (!tile.MapAtmosphere && tile.Air != null && IsAirless(tile.AirtightData))
+                        ShuntTileVolume(tile);
+                    /// Forge-Change-End
                 }
                 atmosphere.InvalidatedCoords.Clear();
 
@@ -255,10 +261,12 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             var data = tile.AirtightData;
-            var fullyBlocked = data.BlockedDirections == AtmosDirection.All;
 
-            if (fullyBlocked && data.NoAirWhenBlocked)
+            /// Forge-Change-Start: remember the tile gave its gas away, so unblocking takes gas back rather than makes it
+            if (IsAirless(data))
             {
+                tile.AirShunted = true;
+                /// Forge-Change-End
                 if (tile.Air == null)
                     return;
 
@@ -275,7 +283,16 @@ namespace Content.Server.Atmos.EntitySystems
                 GridFixTileVacuum(tile);
 
             WfFillTerrainTile(ent, tile, data); // WOLFGATE(Planets): a tile built on a planet starts with the air around it, not a vacuum
+            tile.AirShunted = false; /// Forge-Change
         }
+
+        /// Forge-Change-Start
+        /// <summary>Whether a tile is blocked on every side by something that leaves no room for air.</summary>
+        private static bool IsAirless(AirtightData data)
+        {
+            return data.BlockedDirections == AtmosDirection.All && data.NoAirWhenBlocked;
+        }
+        /// Forge-Change-End
 
         private void QueueRunTiles(
             Queue<TileAtmosphere> queue,

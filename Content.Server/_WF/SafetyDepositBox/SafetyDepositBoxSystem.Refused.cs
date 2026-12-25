@@ -13,6 +13,7 @@ public sealed partial class SafetyDepositBoxSystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Dependency] private Content.Server._Forge.Persistence.RoundPersistenceSystem _roundPersistence = default!; // Forge-Change
 
     /// <summary>
     /// Takes out anything the box refuses that is tucked inside a stored item, such as a cell in a device's slot,

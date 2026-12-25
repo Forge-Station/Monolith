@@ -61,6 +61,7 @@ public sealed class WolfmedLifeSystem : EntitySystem
     private static readonly TimeSpan TickInterval = TimeSpan.FromSeconds(1);
 
     [Dependency] private BloodstreamSystem _bloodstream = default!;
+    [Dependency] private Content.Shared._Forge.Medicine.ForgeMedicineSystem _forgeMedicine = default!; // Forge-Change: coagulin
 
     [Dependency] private Content.Server._WF.Dormancy.WFDormancySystem _dormancy = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
@@ -801,7 +802,7 @@ public sealed class WolfmedLifeSystem : EntitySystem
     /// </summary>
     public float GetBleedRate(EntityUid body)
     {
-        var rate = GetInternalBleedRate(body);
+        var rate = _forgeMedicine.HoldsInternalBleeding(body) ? 0f : GetInternalBleedRate(body); // Forge-Change: coagulin holds the bleed
         if (TryComp(body, out BloodstreamComponent? bloodstream) && bloodstream.UpdateInterval > TimeSpan.Zero)
             rate += bloodstream.BleedAmount / (float) bloodstream.UpdateInterval.TotalSeconds;
 

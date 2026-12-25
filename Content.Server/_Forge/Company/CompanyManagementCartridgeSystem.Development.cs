@@ -147,7 +147,8 @@ public sealed partial class CompanyManagementCartridgeSystem
             if (!_proto.TryIndex<VesselPrototype>(offer.Vessel, out var vessel) || vessel.Price <= 0)
                 continue;
 
-            var cost = _company.Priced(company, vessel.Price, CompanyProjectEffect.ShipDiscount);
+            var price = _demand.GetPrice(vessel);
+            var cost = _company.Priced(company, price, CompanyProjectEffect.ShipDiscount);
             state.Spends.Add(new CompanySpendEntry
             {
                 Id = offer.ID,
@@ -156,7 +157,7 @@ public sealed partial class CompanyManagementCartridgeSystem
                 Purpose = "company-spend-ship-purpose",
                 Cost = cost,
                 Arg1 = CompanyOrgLimits.ShipSaleRefundPercent,
-                Discounted = cost != vessel.Price,
+                Discounted = cost != price,
                 CanBuy = Can(CompanyPermission.OrderShips),
                 Detail = vessel.Description,
             });

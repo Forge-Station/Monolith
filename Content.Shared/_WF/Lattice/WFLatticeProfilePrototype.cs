@@ -64,7 +64,7 @@ public sealed partial class WFLatticeProfilePrototype : IPrototype
 
     /// <summary>What comes out to defend an anchor under attack.</summary>
     [DataField]
-    public EntProtoId DefenderPrototype = "MonoDroneSpawnerT1";
+    public EntProtoId DefenderPrototype = "ForgeDroneSpawnerT1"; // Forge-Change: was MonoDroneSpawnerT1
 
     /// <summary>Seconds between an anchor's defences, and how far off its drones arrive, in metres.</summary>
     [DataField]

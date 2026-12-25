@@ -33,7 +33,7 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
         }
         // Forge-Change-End
 
-        var damageDealt = _damage.TryChangeDamage(args.HitEntity, dmg, origin: args.Gun, armorPenetration: ent.Comp.ArmorPenetration, ignoreResistances: ent.Comp.IgnoreResistances); // Mono - AP
+        var damageDealt = _damage.TryChangeDamage(args.HitEntity, dmg, origin: args.Gun, armorPenetration: ent.Comp.ArmorPenetration, ignoreResistances: ent.Comp.IgnoreResistances, tool: ent.Owner); // Mono - AP // Forge-Change: the beam is the tool, for plates, shields and wounds
 
         if (damageDealt == null)
             return;

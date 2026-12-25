@@ -26,6 +26,7 @@ public sealed partial class WFRoundSetupSystem : EntitySystem
     [Dependency] private WFCrashScenarioSystem _crash = default!;
     [Dependency] private WFDoomedScenarioSystem _doomed = default!;
     [Dependency] private WFShipScenarioSystem _ships = default!;
+    [Dependency] private Content.Server._Forge.Shipyard.Demand.ShipDemandSystem _demand = default!; // Forge-Change
 
     private readonly Dictionary<int, Lobby> _lobbies = new();
     private readonly HashSet<NetUserId> _watchers = new();
@@ -80,6 +81,10 @@ public sealed partial class WFRoundSetupSystem : EntitySystem
         public string? Vessel;
         public int NextRoleId;
         public int PaymentRevision;
+        /// Forge-Change-Start: demand-driven price
+        public string? QuotedVessel;
+        public int QuotedPrice;
+        /// Forge-Change-End
         public bool Recruiting;
         public TimeSpan? NextPosting;
         public int? CompanyId;

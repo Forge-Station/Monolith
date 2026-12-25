@@ -630,6 +630,11 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
                         }
 
                         var itemEntity = entity.Value.Owner;
+                        /// Forge-Change-Start: disks and gas do not carry over between rounds
+                        if (!_roundPersistence.CleanItem(itemEntity))
+                            continue;
+                        /// Forge-Change-End
+
                         // Mark item as having been stored in a deposit box
                         EnsureComp<SafetyDepositStoredComponent>(itemEntity);
                         ClearSavedCooldowns(itemEntity);

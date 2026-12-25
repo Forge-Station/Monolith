@@ -696,6 +696,8 @@
   name: TSFMC type-47F combat uniform
   description: A combat uniform in TSF Type-47F forest camouflage. Its outfitted with a blue TSF flag armband.
   components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _Mono/Clothing/Uniforms/Jumpsuit/tsfmc_digital_forest.rsi
   - type: Clothing
     sprite: _Mono/Clothing/Uniforms/Jumpsuit/tsfmc_digital_forest.rsi
   - type: SuitSensor

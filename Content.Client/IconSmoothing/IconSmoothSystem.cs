@@ -193,6 +193,10 @@ public sealed partial class IconSmoothSystem : EntitySystem
             return;
         }
 
+        /// Forge-Change-Start: ported walls without states would be invisible
+        EnsureLegacyStates(entity, sprite);
+        /// Forge-Change-End
+
         foreach (var state in entity.Comp.States)
         {
             state.Initialize((entity, sprite), _sprite);

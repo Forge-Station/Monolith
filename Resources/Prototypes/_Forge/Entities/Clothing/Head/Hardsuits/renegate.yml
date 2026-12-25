@@ -46,11 +46,10 @@
   - type: Armor
     coverage: [Head]
     modifiers:
-      coefficients:
-        Blunt: 0.9
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.9
+      flatReductions:
+        Blunt: 10
+        Slash: 10
+        Piercing: 10
   - type: HideLayerClothing
     slots:
     - Hair
@@ -136,11 +135,10 @@
   - type: Armor
     coverage: [Head]
     modifiers:
-      coefficients:
-        Blunt: 0.85
-        Slash: 0.85
-        Piercing: 0.85
-        Heat: 0.9
+      flatReductions:
+        Blunt: 15
+        Slash: 15
+        Piercing: 15
   - type: HideLayerClothing
     slots:
     - Hair
@@ -267,10 +265,11 @@
     coverage: [Head]
     modifiers:
       coefficients:
-        Heat: 0.9
         Blunt: 0.9
         Slash: 0.9
         Piercing: 0.9
+      flatReductions:
+        Heat: 10
   - type: HideLayerClothing
     slots:
     - Hair

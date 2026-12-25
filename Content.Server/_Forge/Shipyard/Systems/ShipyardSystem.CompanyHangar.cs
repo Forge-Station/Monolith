@@ -327,6 +327,7 @@ public sealed partial class ShipyardSystem
         var hull = loaded.Value;
         StripForResale(hull, sameOwner: true);
         _hangarReinit.ReinitLoadedShip(hull);
+        _roundPersistence.CleanShip(hull);
 
         if (HasComp<ShuttleDeedComponent>(targetId))
             RemComp<ShuttleDeedComponent>(targetId);

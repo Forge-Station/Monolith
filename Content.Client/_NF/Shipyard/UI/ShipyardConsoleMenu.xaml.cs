@@ -38,6 +38,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     private List<string> _lastUnavailableProtos = new();
     private bool _freeListings = false;
     private bool _validId = false;
+    private Dictionary<string, int> _prices = new(); // Forge-Change: demand-driven prices
 
     public ShipyardConsoleMenu(ShipyardConsoleBoundUserInterface owner)
     {
@@ -216,7 +217,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             else if (prototype != null && !prototype.Purchasable) // Mono
                 priceText = Loc.GetString("shipyard-console-menu-listing-voucher");
             else
-                priceText = BankSystemExtensions.ToSpesoString(prototype!.Price);
+                priceText = GetPriceText(prototype!); // Forge-Change: demand-driven prices
 
             var vesselEntry = new VesselRow
             {
@@ -232,6 +233,19 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             Vessels.AddChild(vesselEntry);
         }
     }
+
+    // Forge-Change-Start: demand-driven prices
+    private string GetPriceText(VesselPrototype vessel)
+    {
+        if (!_prices.TryGetValue(vessel.ID, out var price) || vessel.Price <= 0)
+            return BankSystemExtensions.ToSpesoString(vessel.Price);
+
+        var percent = (int) Math.Round((price - vessel.Price) * 100.0 / vessel.Price);
+        return Loc.GetString(price > vessel.Price ? "shipyard-console-price-raised" : "shipyard-console-price-lowered",
+            ("price", BankSystemExtensions.ToSpesoString(price)),
+            ("percent", Math.Abs(percent)));
+    }
+    // Forge-Change-End
 
     /// <summary>
     ///     Populates the list categories that will actually be shown, using the current filters.
@@ -387,6 +401,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         {
             DeedTitle.Text = Loc.GetString("shipyard-console-registered-none"); // Forge-Change: add locale for vessel names
         }
+        _prices = state.Prices; // Forge-Change
         _freeListings = state.FreeListings;
         _validId = state.IsTargetIdPresent;
         PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);

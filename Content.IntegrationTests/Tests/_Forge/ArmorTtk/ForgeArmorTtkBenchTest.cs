@@ -72,7 +72,7 @@ public sealed class ForgeArmorTtkBenchTest : GameTest
 
     private const string LightSuit = "ClothingOuterArmorBasic"; // no slowdown: light
     private const string MediumSuit = "ClothingOuterHardsuitSecurity"; // -15%: medium
-    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // -25%: heavy
+    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // -32.5%: heavy
 
     /// <summary>A label, the outer suit (null for none), and the plates put into its zone slots.</summary>
     private static readonly (string Name, string? Suit, (ForgePlateZone Zone, string Plate)[] Plates)[] Setups =

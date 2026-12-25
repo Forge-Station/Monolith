@@ -1,4 +1,5 @@
 using Content.Shared._Forge.Genetics;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Containers;
 
 namespace Content.Server._Forge.Genetics.Components;
@@ -45,7 +46,24 @@ public sealed partial class GeneFragment
 [RegisterComponent]
 public sealed partial class GeneSampleComponent : Component
 {
+    /// <summary>
+    /// Solution of the printed tube and the carrier.
+    /// </summary>
     public const string SolutionName = "sample";
+
+    /// <summary>
+    /// Solution of an ordinary vial.
+    /// </summary>
+    public const string VialSolutionName = "beaker";
+
+    [DataField]
+    public string Solution = SolutionName;
+
+    /// <summary>
+    /// Blood was drawn into an ordinary vial. Once the glass is emptied it turns back into a plain vial.
+    /// </summary>
+    [DataField]
+    public bool Drawn;
 
     [ViewVariables]
     public string Donor = string.Empty;
@@ -87,8 +105,16 @@ public sealed partial class GeneSampleComponent : Component
 [RegisterComponent]
 public sealed partial class GeneSamplerComponent : Component
 {
+    public const string VialSlot = "vial";
+
     [DataField]
     public float Delay = 4f;
+
+    /// <summary>
+    /// How much blood one draw takes.
+    /// </summary>
+    [DataField]
+    public FixedPoint2 Amount = FixedPoint2.New(10);
 }
 
 [RegisterComponent]

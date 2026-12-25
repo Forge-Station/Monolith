@@ -101,7 +101,8 @@ wolfmed-treatment-step-systemic-bleeding-wound-mechanical-1 = Open the chassis a
 wolfmed-treatment-step-systemic-bleeding-wound-mechanical-2 = Check every part for an unsealed breach afterwards.
 
 wolfmed-treatment-short-internal-bleeding-wound = Bleeding inside the part. No dressing reaches it; it comes out on the table.
-wolfmed-treatment-step-internal-bleeding-wound-1 = Note the part. The bleeding is invisible from outside and only the analyzer shows it.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-internal-bleeding-wound-1 = Note the part. The bleeding is invisible from outside and only the analyzer shows it. Coagulin holds it on the way to the table.
 wolfmed-treatment-step-internal-bleeding-wound-2 = Open an incision on that part.
 wolfmed-treatment-step-internal-bleeding-wound-3 = Run the Stop Internal Bleeding surgery.
 wolfmed-treatment-step-internal-bleeding-wound-4 = Check the organs tab. A destroyed organ or a crushing blow is the usual cause.
@@ -257,7 +258,8 @@ wolfmed-treatment-step-wolfmed-crush-injury-wound-1 = Apply a bruise pack to the
 wolfmed-treatment-step-wolfmed-crush-injury-wound-2 = Scan again for internal bleeding, a fracture and a dislocated joint. One heavy hit can leave all three.
 
 wolfmed-treatment-short-wolfmed-concussion-wound = A concussion. Knockdowns, blurred sight and slurred speech until it fades.
-wolfmed-treatment-step-wolfmed-concussion-wound-1 = There is no treatment. It fades on its own.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-concussion-wound-1 = Cerebrin speeds the recovery. Without it a concussion fades on its own.
 wolfmed-treatment-step-wolfmed-concussion-wound-2 = It fades four times faster while the patient sleeps or lies buckled in a medical bed. Put them in one.
 wolfmed-treatment-step-wolfmed-concussion-wound-3 = Check the head for a fracture while you are there.
 wolfmed-treatment-avoid-wolfmed-concussion-wound-1 = Painkillers hide what it hurts and do nothing for the concussion itself.
@@ -272,7 +274,8 @@ wolfmed-treatment-avoid-wolfmed-dislocation-wound-1 = No item sets a joint. A sp
 wolfmed-treatment-short-wolfmed-organ-contusion-wound = A bruised organ under the bruising. The wound and the organ are treated separately.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-1 = Apply a bruise pack to the chest for the wound itself.
 wolfmed-treatment-step-wolfmed-organ-contusion-wound-2 = Read the organ's condition on the organs tab.
-wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Restore the organ with its own surgery. A bruise pack does nothing for what is under the ribs.
+# Forge-Change: surgical medicines
+wolfmed-treatment-step-wolfmed-organ-contusion-wound-3 = Restore the organ with its own surgery. A bruise pack does nothing for what is under the ribs. Organostat brings it to half without one.
 
 # W4 burns --------------------------------------------------------------------
 

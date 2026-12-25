@@ -11,6 +11,10 @@
     blacklist:
       components:
       - CompanyVault
+      # Nothing here carries over between rounds, see RoundPersistenceSystem
+      - DisciplinesDisk
+      - ResearchDisk
+      - TechnologyDisk
   - type: ContainerContainer
     containers:
       storagebase: !type:Container
@@ -18,4 +22,4 @@
   - type: UserInterface
     interfaces:
       enum.SlotStorageUiKey.Key:
-        type: SlotStorageBoundUserInterface
+        type: SlotStorageListBoundUserInterface

@@ -113,7 +113,7 @@ public sealed partial class ShipyardSystem
             ownerName: ownerName,
             entityUid: GetNetEntity(shuttleUid),
             purchasedWithVoucher: false,
-            purchasePrice: (uint)(vessel?.Price ?? 0)));
+            purchasePrice: (uint)(_demand.GetPaidPrice(shuttleUid) ?? vessel?.Price ?? 0)));
 
         if (ownerEntity != null)
         {

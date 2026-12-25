@@ -20,6 +20,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private Content.Shared._Forge.ArmorPlates.ForgeSuitEmpSystem _forgeEmp = default!; // Forge-Change: an EMP knocks the shield out
 
     [Dependency] private EntityQuery<ItemToggleComponent> _itemToggleQuery = default!;
     [Dependency] private EntityQuery<BatteryComponent> _batteryQuery = default!;
@@ -47,6 +48,12 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             return;
 
         ref var args = ref ev.Args;
+        /// Forge-Change-Start: anti-materiel rounds pierce the field, what is no hit (poison, blood loss) never meets it,
+        /// and an EMP knocks it out with the rest of the suit's electronics
+        if (args.IgnoreResistances || args.ArmorPenetration >= 1f || _forgeEmp.IsOffline(ent))
+            return;
+        /// Forge-Change-End
+
         var shield = ent.Comp;
         if (args.Cancelled || !args.Damage.AnyPositive() || !shield.IsUp ||
             shield.Runtime.Charge <= 0f || !_inventory.InSlotWithFlags(ent.Owner, shield.Shield.RequiredSlot))

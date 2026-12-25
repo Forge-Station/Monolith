@@ -43,13 +43,12 @@
     lowPressureMultiplier: 1000
   - type: Armor
     coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
-        # WOLFGATE(ArmorBalance): helmet tier rule, T2 0.9 and T3 0.85.
-        Blunt: 0.85
-        Slash: 0.85
-        Piercing: 0.85
-        Heat: 0.85
+        Blunt: 0.95
+        Slash: 0.95
+        Piercing: 0.95
+        Heat: 0.95
   - type: HideLayerClothing
     slots:
     - Hair
@@ -109,12 +108,13 @@
   # WOLFGATE(ArmorBalance): helmet tier rule, T2 0.9 and T3 0.85.
   - type: Armor
     coverage: [Head]
-    modifiers:
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.9
         Slash: 0.9
-        Piercing: 0.9
+        Piercing: 0.95
         Heat: 0.9
+        Radiation: 0.25
   - type: Sprite
     sprite: _Mono/Clothing/Head/Hardsuits/basilisk.rsi
   - type: Clothing

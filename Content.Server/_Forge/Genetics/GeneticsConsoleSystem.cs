@@ -175,7 +175,12 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
     private void ReadTube(Entity<GeneticsConsoleComponent> ent)
     {
         if (!TryGetTube(ent, out var sample))
+        {
+            ent.Comp.TubeVerdict = _itemSlots.GetItemOrNull(ent, GeneticsConsoleComponent.TubeSlot) == null
+                ? string.Empty
+                : Loc.GetString("genetics-sequence-empty");
             return;
+        }
 
         ent.Comp.TubeVerdict = _power.IsPowered(ent)
             ? _foundry.ReadSample(ent, sample)

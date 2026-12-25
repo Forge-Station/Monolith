@@ -105,7 +105,8 @@ public sealed partial class PoiTreasurySystem : EntitySystem
         }
     }
 
-    private bool IsGridOwned(EntityUid gridUid)
+    /// <summary>Whether a company holds the POI on this grid.</summary>
+    public bool IsGridOwned(EntityUid gridUid)
     {
         return TryComp<PoiCaptureComponent>(gridUid, out var capture)
                && capture.CurrentOwnerCompanyId != "None";
@@ -367,9 +368,9 @@ public sealed partial class PoiTreasurySystem : EntitySystem
 
     /// <summary>
     /// Convenience: deposit a stack of credits into the treasury for the given grid.
-    /// Used by sales-tax hooks. No-op if there is no treasury or the POI is unowned.
+    /// Used by sales-tax hooks and energy income. No-op if there is no treasury or the POI is unowned.
     /// </summary>
-    public bool TryDepositCash(EntityUid sellerEntity, int amount, string? cashType = null)
+    public bool TryDepositCash(EntityUid sellerEntity, int amount, string? cashType = null, string reason = "sales tax")
     {
         if (amount <= 0)
             return false;
@@ -390,7 +391,7 @@ public sealed partial class PoiTreasurySystem : EntitySystem
             && TryPayCompany(capture.CurrentOwnerCompanyId, amount))
         {
             _adminLogger.Add(LogType.Action, LogImpact.Low,
-                $"POI {ToPrettyString(gridUid)} paid {amount} spesos sales tax from {ToPrettyString(sellerEntity)} to company {capture.CurrentOwnerCompanyId} bank.");
+                $"POI {ToPrettyString(gridUid)} paid {amount} spesos {reason} from {ToPrettyString(sellerEntity)} to company {capture.CurrentOwnerCompanyId} bank.");
             return true;
         }
 
@@ -403,7 +404,7 @@ public sealed partial class PoiTreasurySystem : EntitySystem
             return true; // landed on the floor at the treasury, still counts.
 
         _adminLogger.Add(LogType.Action, LogImpact.Low,
-            $"POI treasury {ToPrettyString(treasuryUid)} received {amount} {stackProto} sales tax from {ToPrettyString(sellerEntity)}.");
+            $"POI treasury {ToPrettyString(treasuryUid)} received {amount} {stackProto} {reason} from {ToPrettyString(sellerEntity)}.");
         return true;
     }
 

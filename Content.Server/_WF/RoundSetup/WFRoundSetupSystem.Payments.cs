@@ -8,7 +8,19 @@ namespace Content.Server._WF.RoundSetup;
 
 public sealed partial class WFRoundSetupSystem
 {
-    private int VesselPrice(Lobby lobby) => lobby.HangarLicence == null && lobby.Vessel != null && _prototypes.TryIndex<VesselPrototype>(lobby.Vessel, out var vessel) ? vessel.Price : 0;
+    /// Forge-Change-Start: the price follows demand, so a crew keeps the quote it got when it picked the ship
+    private int VesselPrice(Lobby lobby)
+    {
+        if (lobby.HangarLicence != null || lobby.Vessel == null || !_prototypes.TryIndex<VesselPrototype>(lobby.Vessel, out var vessel))
+            return 0;
+        if (lobby.QuotedVessel != lobby.Vessel)
+        {
+            lobby.QuotedVessel = lobby.Vessel;
+            lobby.QuotedPrice = _demand.GetPrice(vessel);
+        }
+        return lobby.QuotedPrice;
+    }
+    /// Forge-Change-End
 
     private string? EligiblePurchaseJob(Lobby lobby, ICommonSession host) =>
         lobby.Members[host.UserId].Job is { } job && IsJobAllowed(host, job) ? job : null;
@@ -106,6 +118,6 @@ public sealed partial class WFRoundSetupSystem
         var contributions = lobby.Members.Where(pair => pair.Value.Contribution > 0).Select(pair =>
             new WFShipScenarioSystem.Contribution(_players.GetSessionById(pair.Key), pair.Value.PurchaseCharacterSlot!.Value,
                 pair.Value.Contribution)).ToArray();
-        return _ships.TryCharge(lobby.Id, host, contributions, out error);
+        return _ships.TryCharge(lobby.Id, host, contributions, out error, VesselPrice(lobby)); // Forge-Change
     }
 }

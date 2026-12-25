@@ -37,8 +37,8 @@ namespace Content.IntegrationTests.Tests._Forge.ArmorPlates;
 [TestOf(typeof(ForgeArmorPlateSystem))]
 public sealed class ForgeSpecialAmmoTest : GameTest
 {
-    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // heavy, 55%
-    private const string MediumSuit = "ClothingOuterHardsuitSecurity"; // medium, 25%
+    private const string HeavySuit = "ClothingOuterHardsuitViperGroupJuggernaut"; // heavy
+    private const string MediumSuit = "ClothingOuterHardsuitSecurity"; // medium
     private const string HeavyPlate = "ForgeArmorPlateSteelChestHeavyT1"; // 240
     private const string Laser = "ForgeBulletLaserLow"; // 20 Heat, AP 0.1
 
@@ -62,7 +62,7 @@ public sealed class ForgeSpecialAmmoTest : GameTest
             ForgeArmorTtkBenchTest.Dress(entities, target, HeavySuit, [(ForgePlateZone.Chest, HeavyPlate)]);
             var plate = PlateOf(entities, target);
 
-            // 20 Heat x (1 - 0.55) x 1.1 for AP 0.1 = 9.9 on a cool plate.
+            // 20 Heat x 1.1 for AP 0.1 = 22 on a cool plate.
             var before = plate.Durability;
             Fire(entities, map.GridCoords, target, Laser);
             var first = before - plate.Durability;
@@ -75,8 +75,8 @@ public sealed class ForgeSpecialAmmoTest : GameTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(first, Is.EqualTo(9.9f).Within(0.01f));
-                Assert.That(second, Is.EqualTo(9.9f * 1.15f).Within(0.01f), "the second hit did not burn harder.");
+                Assert.That(first, Is.EqualTo(22f).Within(0.01f));
+                Assert.That(second, Is.EqualTo(22f * 1.15f).Within(0.01f), "the second hit did not burn harder.");
                 Assert.That(plates.BurnFactor(plate), Is.EqualTo(ForgeArmorPlateSystem.BurnMax).Within(0.001f));
                 Assert.That(plate.Durability, Is.GreaterThan(0f), "the heavy plate should still stand.");
                 Assert.That(Damage(entities, target, "Heat"), Is.GreaterThan(FixedPoint2.Zero),
@@ -148,8 +148,8 @@ public sealed class ForgeSpecialAmmoTest : GameTest
 
             var nakedStamina = entities.GetComponent<StaminaComponent>(naked).StaminaDamage;
             var platedStamina = entities.GetComponent<StaminaComponent>(plated).StaminaDamage;
-            // 4 Blunt x 0.75 held, x0.3 for a normal plate, x2 for rubber.
-            Assert.That(platedStamina - nakedStamina, Is.EqualTo(4f * 0.75f * 0.3f * 2f).Within(0.05f));
+            // 4 Blunt x 0.8 stopped, x0.3 for a normal plate, x2 for rubber.
+            Assert.That(platedStamina - nakedStamina, Is.EqualTo(4f * 0.8f * 0.3f * 2f).Within(0.05f));
         });
     }
 

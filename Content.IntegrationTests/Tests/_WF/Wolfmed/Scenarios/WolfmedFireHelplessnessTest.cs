@@ -61,6 +61,8 @@ public sealed class WolfmedFireHelplessnessTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.BurnFluidRate, 1f);
         await OverrideCVar(Side.Server, WolfmedCVars.CharEscalation, 1f);
         await OverrideCVar(Side.Server, WolfmedCVars.PainkillerAbsorbSeconds, 4f);
+        // Forge-Change: a burning body must stay Downed here; traumatic shock would knock it out (it has its own test).
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
     }
 
     private bool HasCallAction(EntityUid body) =>

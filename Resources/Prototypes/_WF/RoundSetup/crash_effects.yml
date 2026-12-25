@@ -17,11 +17,12 @@
   components:
   - type: Sprite
     sprite: Effects/fire.rsi
-    state: "1"
     scale: 0.65, 0.65
     drawdepth: Effects
     noRot: true
-    shader: unshaded
+    layers:
+    - state: "1"
+      shader: unshaded
   - type: TimedDespawn
     lifetime: 5
   - type: PointLight

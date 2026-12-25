@@ -67,7 +67,7 @@ public sealed class TraderShipTest
     /// </summary>
     private const int BuyShipOption = 0;
     private const string MarkerProto = "Wrench";
-    private const string VesselProto = "Guppy";
+    private const string VesselProto = "Noble"; // Forge-Change: Forge has no Guppy hull
     private const string BorgProto = "BorgChassisGeneric";
     private const string ShipName = "Test Barge";
     private const string MarkerName = "Wolfgate resale marker";

@@ -3858,8 +3858,6 @@
   - type: IconSmooth
     key: fence
     base: fence
-    allowedVerbs:
-    - Rattle
 
 - type: entity
   abstract: true

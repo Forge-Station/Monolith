@@ -1,11 +1,11 @@
 meta:
   format: 7
   category: Grid
-  engineVersion: 290.0.0
+  engineVersion: 291.0.2
   forkId: ""
   forkVersion: ""
-  time: 11/07/2026 08:42:39
-  entityCount: 739
+  time: 12/04/2026 14:54:18
+  entityCount: 747
 maps: []
 grids:
 - 1
@@ -100,10 +100,10 @@ entities:
     - type: OccluderTree
     - type: SpreaderGrid
       spreadQueues:
+        Smoke: []
         Kudzu: []
         MetalFoam: []
         Puddle: []
-        Smoke: []
     - type: Shuttle
       dampingModifier: 0.25
     - type: GridPathfinding
@@ -113,7 +113,7 @@ entities:
     - type: IFF
       flags: HideLabel, AlwaysShowColor
       color: '#00CCFFFF'
-      address: ' 25EB-0438'
+      address: ' 558E-D2A7'
     - type: DecalGrid
       chunkCollection:
         version: 3
@@ -720,6 +720,43 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,-5.5
+- proto: BoardingBluespaceScrambler
+  entities:
+  - uid: 350
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,13.5
+- proto: BoardingTeleportEngineExperimental
+  entities:
+  - uid: 288
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,4.5
+- proto: BoardingTeleportPlatformExperimental
+  entities:
+  - uid: 716
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,5.5
+    - type: LinkedDeviceNetwork
+      deviceLists:
+      - 715
+      configurators: []
+- proto: BoardingTeleportRemote
+  entities:
+  - uid: 693
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.8772612,5.446281
+    - type: DeviceLinkSource
+      linkedPorts:
+        716:
+        - source: Pressed
+          sink: BoardingTeleport
 - proto: CableApcExtension
   entities:
   - uid: 87
@@ -1294,21 +1331,26 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,3.5
-  - uid: 201
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,4.5
-  - uid: 202
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,5.5
   - uid: 203
     components:
     - type: Transform
       parent: 1
       pos: 1.5,0.5
+  - uid: 744
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,4.5
+  - uid: 745
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,3.5
+  - uid: 746
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,3.5
 - proto: CableMV
   entities:
   - uid: 204
@@ -1432,6 +1474,18 @@ entities:
       pos: 0.5,8.5
 - proto: Catwalk
   entities:
+  - uid: 201
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -2.5,5.5
+  - uid: 202
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -2.5,4.5
   - uid: 227
     components:
     - type: Transform
@@ -1632,6 +1686,24 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -1.5,-1.5
+  - uid: 291
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -2.5,6.5
+  - uid: 740
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -2.5,11.5
+  - uid: 741
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 3.5,11.5
 - proto: ChairPilotSeat
   entities:
   - uid: 264
@@ -1702,6 +1774,20 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 6.5,2.5
+- proto: ComputerBoardingTeleport
+  entities:
+  - uid: 715
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,6.5
+    - type: DeviceList
+      devices:
+      - 716
+    - type: ApcPowerReceiver
+      powerLoad: 5
+    - type: Battery
+      startingCharge: 0
 - proto: ComputerGunneryConsole
   entities:
   - uid: 275
@@ -1802,11 +1888,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 3.5,4.5
-  - uid: 288
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,4.5
   - uid: 289
     components:
     - type: Transform
@@ -1817,16 +1898,21 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,3.5
-  - uid: 291
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,5.5
   - uid: 292
     components:
     - type: Transform
       parent: 1
       pos: 3.5,5.5
+  - uid: 742
+    components:
+    - type: Transform
+      parent: 1
+      pos: -2.5,3.5
+  - uid: 743
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,4.5
 - proto: GravityGeneratorMini
   entities:
   - uid: 293
@@ -2055,6 +2141,15 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,0.5
+- proto: Multitool
+  entities:
+  - uid: 747
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.9298975,6.539964
+    - type: NetworkConfigurator
+      linkModeActive: False
 - proto: OrganicDesintegratorMini
   entities:
   - uid: 330
@@ -2193,12 +2288,6 @@ entities:
       pos: -5.5,4.5
 - proto: PoweredWarmSmallLight
   entities:
-  - uid: 350
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -1.5,5.5
   - uid: 351
     components:
     - type: Transform
@@ -3841,7 +3930,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -2.5,6.5
+      rot: 3.141592653589793 rad
+      pos: -3.5,5.5
   - uid: 632
     components:
     - type: Transform
@@ -4046,7 +4136,8 @@ entities:
     components:
     - type: Transform
       parent: 1
-      pos: -2.5,5.5
+      rot: 3.141592653589793 rad
+      pos: -3.5,4.5
   - uid: 673
     components:
     - type: Transform
@@ -4147,11 +4238,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,-0.5
-  - uid: 693
-    components:
-    - type: Transform
-      parent: 1
-      pos: -2.5,4.5
   - uid: 694
     components:
     - type: Transform
@@ -4258,16 +4344,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 0.5,-3.5
-  - uid: 715
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,5.5
-  - uid: 716
-    components:
-    - type: Transform
-      parent: 1
-      pos: -3.5,4.5
   - uid: 717
     components:
     - type: Transform
@@ -4365,26 +4441,34 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,16.5
-- proto: WeaponTurretTorpedoEntropy
+- proto: WeaponTurretSunder
   entities:
   - uid: 733
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: -5.5,4.5
+      pos: 6.5,4.5
   - uid: 734
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: 6.5,4.5
+      pos: 3.5,11.5
   - uid: 735
     components:
     - type: Transform
       parent: 1
       rot: 3.141592653589793 rad
-      pos: 3.5,11.5
+      pos: -2.5,11.5
+  - uid: 738
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -5.5,4.5
+- proto: WeaponTurretTorpedoEntropy
+  entities:
   - uid: 736
     components:
     - type: Transform
@@ -4397,12 +4481,6 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -1.5,15.5
-  - uid: 738
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -2.5,11.5
 - proto: WindoorSecurePlasma
   entities:
   - uid: 739

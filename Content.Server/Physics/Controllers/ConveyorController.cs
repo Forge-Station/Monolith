@@ -1,6 +1,7 @@
 using Content.Server.Materials;
 using Content.Shared.Conveyor;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Destructible;
 using Content.Shared.DeviceLinking.Systems;
 using Content.Shared.Maps;
@@ -29,6 +30,7 @@ public sealed partial class ConveyorController : SharedConveyorController
         SubscribeLocalEvent<ConveyorComponent, BreakageEventArgs>(OnBreakage);
 
         SubscribeLocalEvent<ConveyorComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<ConveyorComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
         SubscribeLocalEvent<ConveyorComponent, PowerChangedEvent>(OnPowerChanged);
 
         base.Initialize();
@@ -92,6 +94,12 @@ public sealed partial class ConveyorController : SharedConveyorController
         {
             SetState(uid, ConveyorState.Reverse, component);
         }
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, ConveyorComponent component, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        SignalReceivedEvent ev = args;
+        OnSignalReceived(uid, component, ref ev);
     }
 
     private void SetState(EntityUid uid, ConveyorState state, ConveyorComponent? component = null)

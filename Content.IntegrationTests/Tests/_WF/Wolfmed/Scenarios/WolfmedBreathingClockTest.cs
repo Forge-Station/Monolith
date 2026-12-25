@@ -858,7 +858,9 @@ public sealed class WolfmedBreathingClockTest : GameTest
 
             Assert.Multiple(() =>
             {
-                Assert.That(SEntMan.HasComponent<StunnedComponent>(body), Is.True, "no pain shock fired at 45% blood.");
+                // The arrest puts the body out, and going out lifts the shock's stun; the "shock" cause proves it fired.
+                Assert.That(SEntMan.GetComponent<WolfmedConsciousnessComponent>(body).State,
+                    Is.EqualTo(WolfmedConsciousness.Unconscious), "an arrested body is still up.");
                 Assert.That(SEntMan.TryGetComponent<WolfmedCardiacArrestComponent>(body, out var arrest), Is.True,
                     "a pain shock at 45% blood did not stop the heart.");
                 Assert.That(arrest?.Cause, Is.EqualTo("shock"));

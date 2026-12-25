@@ -495,6 +495,11 @@ public sealed partial class ServerStationJobsSystem : StationJobsSystem
 
         while (query.MoveNext(out var station, out var comp))
         {
+            // WOLFGATE(RoundSetup) START: private scenario stations stay out of the late-join job list
+            if (!EntityManager.System<Content.Server._WF.RoundSetup.WFRoundSetupSystem>().IsStandardStation(station))
+                continue;
+            // WOLFGATE END
+
             var netStation = GetNetEntity(station);
             var list = comp.JobList.ToDictionary(x => x.Key, x => x.Value);
             if (TryComp<ExtraShuttleInformationComponent>(station, out var hiddenCheck)

@@ -3,6 +3,8 @@
   name: species-name-synth
   roundStart: false # Forge-Change: hidden from lobby species selection for now
   prototype: MobSynth
+  # WOLFGATE(Biotype): a machine by default
+  biotype: Synthetic
   sprites: MobSynthSprites
   defaultSkinTone: "#ffffff"
   markingLimits: MobSynthMarkingLimits

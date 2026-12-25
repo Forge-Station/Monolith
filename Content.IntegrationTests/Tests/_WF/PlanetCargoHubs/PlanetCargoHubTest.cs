@@ -32,6 +32,7 @@ using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Stacks;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
@@ -206,7 +207,9 @@ public sealed class PlanetCargoHubTest
             maps.CreateMap(out var mapId);
             server.System<PointOfInterestSystem>().GenerateDepots(mapId, depotProtos, out var depots);
             var names = depots.Select(depot => entMan.GetComponent<MetaDataComponent>(depot).EntityName).ToList();
-            Assert.That(names, Is.EquivalentTo(new[] { "Cargo Depot B" }));
+            // Forge-Change: the server runs in ru-RU, so compare against the localized name.
+            var expected = server.ResolveDependency<ILocalizationManager>().GetString("wf-planet-cargo-hub-b");
+            Assert.That(names, Is.EquivalentTo(new[] { expected }));
             var stations = server.System<StationSystem>();
             foreach (var depot in depots)
             {

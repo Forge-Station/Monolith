@@ -495,7 +495,7 @@ public sealed class WFReaverFightTest : WFReaverTestBase
             FoundAt(Home);
             State().Retaken = 3;
             var text = new RoundEndTextAppendEvent();
-            SEntMan.EventBus.RaiseEvent(EventSource.Local, text);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref text); // Forge-Change: the event is a by-ref struct here
             Assert.That(text.Text, Does.Contain("Players retook 3 cells"));
         });
     }

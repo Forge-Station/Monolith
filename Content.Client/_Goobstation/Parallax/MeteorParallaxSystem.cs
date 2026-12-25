@@ -67,8 +67,11 @@ public sealed partial class MeteorParallaxSystem : EntitySystem
         if (mapId == MapId.Nullspace)
             return;
 
-        if (HasComp<BiomeComponent>(_map.GetMapOrInvalid(mapId)))
+        // Forge-Change-Start: the eye can sit on a map the client doesn't have (yet, or any more), and GetParallax throws on it
+        // if (HasComp<BiomeComponent>(_map.GetMapOrInvalid(mapId)))
+        if (!_map.TryGetMap(mapId, out var mapUid) || HasComp<BiomeComponent>(mapUid.Value))
             return;
+        // Forge-Change-End
 
         var name = _parallax.GetParallax(mapId);
         if (!_proto.TryIndex<ParallaxPrototype>(name, out var proto) || proto.Meteors is not { } cfg)

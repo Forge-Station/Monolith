@@ -97,6 +97,11 @@ public sealed class ClientMessageValidationTest
             Assert.That(ui.TryOpenUi(ghost, RadarConsoleUiKey.Key, ghost), Is.True));
         await pair.RunTicksSync(10);
 
+        // The open window asks for its own blips on a timer, which would hide what each request below answers.
+        // Taking it off the screen stops that; the server still counts the radar as open.
+        await client.WaitPost(() =>
+            client.ResolveDependency<Robust.Client.UserInterface.IUserInterfaceManager>().WindowRoot.RemoveAllChildren());
+
         Assert.That(await RequestBlips(otherRadar), Is.Zero, "Someone else's radar must not answer.");
         Assert.That(await RequestBlips(ghost), Is.GreaterThan(0), "The ghost's own open radar must work.");
         await pair.CleanReturnAsync();

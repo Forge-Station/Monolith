@@ -6,6 +6,10 @@
     species:
     - SlimePerson
     - Vox
+# WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
+  - !type:WFBiotypeLoadoutEffect
+    biotypes:
+    - Organic
 
 - type: loadoutEffectGroup
   id: OxygenBreatherNF
@@ -34,6 +38,10 @@
     - Tajaran # Goob
     - Hydrakin # Mono
     - Ariral # Forge-Change wega ariral
+# WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
+  - !type:WFBiotypeLoadoutEffect
+    biotypes:
+    - Organic
 
 - type: loadoutEffectGroup
   id: ShoesCapableNF

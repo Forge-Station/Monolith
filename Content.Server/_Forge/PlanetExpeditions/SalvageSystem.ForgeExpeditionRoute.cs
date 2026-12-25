@@ -6,6 +6,7 @@ using Content.Server._WF.PlanetPois;
 using Content.Server._WF.Planets.Hop;
 using Content.Server.NPC.HTN;
 using Content.Server.Shuttles.Components;
+using Content.Shared.CCVar;
 using Content.Shared._Forge.PlanetExpeditions;
 using Content.Shared._WF.Planets;
 using Content.Shared.Shuttles.Components;
@@ -242,6 +243,13 @@ public sealed partial class SalvageSystem
     /// <summary>A helm on the hull with the Mono autopilot.</summary>
     private bool ForgeTryGetAutopilot(EntityUid hull, out Entity<HTNComponent> helm)
     {
+        // The autopilot is an NPC: with NPCs off it would never move, so fall back to FTL.
+        if (!_cfgManager.GetCVar(CCVars.NPCEnabled))
+        {
+            helm = default;
+            return false;
+        }
+
         var query = EntityQueryEnumerator<ShuttleConsoleComponent, HTNComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var htn, out var xform))
         {

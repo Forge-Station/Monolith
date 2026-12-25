@@ -116,6 +116,9 @@ public sealed class CargoSetTest
             }
 
             CargoDeck.Dock(entMan, tugPort, bargePort);
+            // Forge-Change: here only a grid with its FTL lock switched on rides along, so lock the pair explicitly.
+            entMan.System<ShuttleConsoleSystem>().SetFTLLock(tug, true);
+            entMan.System<ShuttleConsoleSystem>().SetFTLLock(barge, true);
         });
 
         await pair.RunTicksSync(90);

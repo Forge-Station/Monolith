@@ -66,7 +66,7 @@ public sealed partial class WFCrashScenarioSystem : EntitySystem
     /// <summary>Existing civilian hulls with enclosed crew spaces and room for wreck survivors.</summary>
     public static readonly string[] VesselIds =
     {
-        "Guppy", "Peregrine", "Rosetta", "Pillbox",
+        "Peregrine", "Rosetta", "Pillbox", // Forge-Change: Forge has no Guppy hull
         "Arribane", "Noble", "Sakuratsu", "Shuilian",
         "Spessbite", "Takeaway", "Tiger", "Zhuangzi",
     };

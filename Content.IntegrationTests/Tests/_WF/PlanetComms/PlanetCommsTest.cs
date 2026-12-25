@@ -30,7 +30,7 @@ namespace Content.IntegrationTests.Tests._WF.PlanetComms;
 public sealed class PlanetCommsTest
 {
     /// <summary>A long-range channel, so no telecom server is needed and only the transceiver gates it.</summary>
-    private const string Channel = "CentCom";
+    private const string Channel = "WFAsf"; // Forge-Change: this fork has no CentCom channel
     private const string Handheld = "WFPlanetCommsTestHandheld";
     private const string Headset = "ClothingHeadsetGrey";
     private const string Mob = "MobHuman";
@@ -48,7 +48,7 @@ public sealed class PlanetCommsTest
   - type: TelecomExempt
   - type: RadioSpeaker
     channels:
-    - CentCom
+    - WFAsf
 ";
 
     /// <summary>Headset radio to and from a world follows its transceiver; the crew channel and handhelds ignore it.</summary>

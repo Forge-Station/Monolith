@@ -64,6 +64,8 @@ public sealed class WolfmedBurnScenarioTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.BurnDressedFluidFactor, 0.25f);
         await OverrideCVar(Side.Server, WolfmedCVars.BurnTreatmentLostSeverity, 15f);
         await OverrideCVar(Side.Server, WolfmedCVars.CharEscalation, 1f);
+        // Forge-Change: these scenarios measure faints and burns; traumatic shock has its own test.
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
     }
 
     private WolfmedFluidLossSystem Fluid => SEntMan.System<WolfmedFluidLossSystem>();

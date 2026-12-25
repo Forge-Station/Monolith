@@ -462,7 +462,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
     private void OnAnchorChanged(Entity<PuddleComponent> entity, ref AnchorStateChangedEvent args)
     {
-        if (!args.Anchored)
+        if (!args.Anchored && !args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
         // Forge-change-start
         {
             UpdateFlammability((entity.Owner, entity.Comp), null);

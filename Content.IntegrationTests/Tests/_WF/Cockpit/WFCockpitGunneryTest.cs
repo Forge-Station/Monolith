@@ -653,7 +653,8 @@ public sealed class WFCockpitGunneryTest
     {
         foreach (var (type, count) in new[]
         {
-            (typeof(FireControlConsoleBoundInterfaceState), 4), (typeof(FireControllableEntry), 6),
+            // Forge-Change: the fork's gunnery state also carries MaxActiveWeapons and WeaponPresets.
+            (typeof(FireControlConsoleBoundInterfaceState), 6), (typeof(FireControllableEntry), 6),
             (typeof(WFCombatConsoleState), 9), (typeof(NavInterfaceState), 8), (typeof(DockingPortState), 10),
         })
         {
@@ -688,6 +689,11 @@ public sealed class WFCockpitGunneryTest
         var mutations = new (string Name, Action<FireControlConsoleBoundInterfaceState> Change)[]
         {
             ("connected", state => state.Connected = false),
+            // Forge-Change-Start: firing cap and weapon presets.
+            ("active weapon cap", state => state.MaxActiveWeapons = 1),
+            ("weapon presets", state => state.WeaponPresets =
+                new[] { new GunneryWeaponPresetState("preset", Array.Empty<GunneryWeaponPresetWeaponState>()) }),
+            // Forge-Change-End
             ("entry entity", state => state.FireControllables[0].NetEntity = new NetEntity(6)),
             ("entry coordinates", state => state.FireControllables[0].Coordinates = new NetCoordinates(new NetEntity(5), 3, 4)),
             ("entry name", state => state.FireControllables[0].Name = "other"),

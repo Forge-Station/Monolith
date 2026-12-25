@@ -303,7 +303,7 @@ public sealed class WFAdsDreadnoughtTest : WFAdsTestBase
             Assert.That(state.TierAnnounced, Is.EqualTo(announced), "No rise is announced once finished.");
 
             var summary = new RoundEndTextAppendEvent();
-            SEntMan.EventBus.RaiseEvent(EventSource.Local, summary);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref summary); // Forge-Change: the event is a by-ref struct here
             Assert.That(summary.Text, Does.Contain("The ADS went dormant for good when its dreadnought was destroyed."));
             Assert.That(summary.Text, Does.Contain("The ADS activated 1 dreadnought: 1 destroyed"));
         });

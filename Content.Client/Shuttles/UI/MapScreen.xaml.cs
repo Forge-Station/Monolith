@@ -342,7 +342,9 @@ public sealed partial class MapScreen : BoxContainer
 
         while (mapComps.MoveNext(out var mapUid, out var mapComp, out var mapXform, out var mapMetadata))
         {
-            if (_console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
+            // Forge-Change-Start: our own map stays listed so it can be navigated and autopiloted even though it can't be FTLed to
+            if (mapComp.MapId != ourMap && _console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
+            // Forge-Change-End
             {
                 continue;
             }

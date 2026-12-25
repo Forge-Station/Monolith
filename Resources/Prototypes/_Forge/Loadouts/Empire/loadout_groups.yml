@@ -316,6 +316,8 @@
   loadouts:
   - EmpireBoxSurvivalMonoOxygenExtended
   - EmpireBoxSurvivalMonoNitrogenExtended
+  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   fallbacks:
   - EmpireBoxSurvivalMonoOxygenExtended
   - EmpireBoxSurvivalMonoNitrogenExtended
+  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones

@@ -12,6 +12,7 @@ using Content.Shared.Research.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
+using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._Forge.Persistence;
 
@@ -37,7 +38,12 @@ public sealed class RoundPersistenceTest
         await server.WaitPost(() =>
         {
             entMan.EnsureComponent<GridAtmosphereComponent>(map.Grid);
-            entMan.SpawnEntity("PlasmaCanister", map.GridCoords);
+
+            // The canister gets a tile of its own: on the server's it is pushed off the grid and not saved.
+            var mapSystem = server.System<SharedMapSystem>();
+            for (var x = 1; x <= 2; x++)
+                mapSystem.SetTile(map.Grid, map.Grid, new Vector2i(x, 0), map.Tile.Tile);
+            entMan.SpawnEntity("PlasmaCanister", map.GridCoords.Offset(new System.Numerics.Vector2(2f, 0f)));
             entMan.SpawnEntity("OxygenTankFilled", map.GridCoords);
             foreach (var id in Disks)
                 entMan.SpawnEntity(id, map.GridCoords);

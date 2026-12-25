@@ -773,7 +773,10 @@ public sealed partial class CompanyProfileTab : BoxContainer
         if (company.Icon is not { } iconId || !_proto.TryIndex(iconId, out var icon))
             return null;
 
-        return _entities.System<SpriteSystem>().Frame0(icon.Icon);
+        // The catalog can arrive while the client is between sessions, when entity systems are down.
+        return _entities.EntitySysManager.TryGetEntitySystem<SpriteSystem>(out var sprites)
+            ? sprites.Frame0(icon.Icon)
+            : null;
     }
 
     private Control Emblem(CompanyPrototype company, int size)

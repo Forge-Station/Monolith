@@ -80,6 +80,10 @@ public sealed partial class FireControlSystem
     private void WfUpdateCombatState(EntityUid uid, FireControlConsoleComponent console,
         FireControlConsoleBoundInterfaceState state)
     {
+        // Component shutdown unregisters the console and refreshes its UI; nothing may be added to it then.
+        if (TerminatingOrDeleted(uid))
+            return;
+
         var settings = EnsureComp<WFCombatConsoleComponent>(uid);
         settings.NextTelemetry = _timing.CurTime + TimeSpan.FromSeconds(0.25);
         settings.NextRadarTelemetry = _timing.CurTime + TimeSpan.FromSeconds(1);

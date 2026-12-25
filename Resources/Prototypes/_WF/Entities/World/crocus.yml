@@ -125,6 +125,12 @@
   parent: BaseRock
   id: FloraBoulderCrocus
   components:
+  # Forge-Change: the sprite RandomSprite picks its states from
+  - type: Sprite
+    sprite: _Mono/Objects/Flora/flora_rocks_crocus.rsi
+    layers:
+    - state: basalt_5
+      map: ["random"]
   - type: Drain
   - type: RandomSprite
     available:

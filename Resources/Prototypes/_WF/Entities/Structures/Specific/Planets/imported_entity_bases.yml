@@ -48,11 +48,6 @@
   id: RMCPropVehicleBase
   abstract: true
   categories: [ HideSpawnMenu ]
-- type: entity
-  parent: BaseStructure
-  id: RMCContainerBase
-  abstract: true
-  categories: [ HideSpawnMenu ]
 # parent: BaseItem
 - type: entity
   parent: BaseItem

@@ -615,8 +615,8 @@
     state: tray
   - type: IconSmooth
     key: ParaTableTray
-    base: state
     mode: NoSprite
+    states: [] # Forge-Change: a single state, not the corner states of TableBase
   - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
@@ -990,8 +990,8 @@
     state: surgery_table
   - type: IconSmooth
     key: TgTableOptable
-    base: state
     mode: NoSprite
+    states: [] # Forge-Change: a single state, not the corner states of TableBase
   - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible

@@ -3,6 +3,8 @@
   name: species-name-ipc
   roundStart: true
   prototype: MobIPC
+  # WOLFGATE(Biotype): a machine by default
+  biotype: Synthetic
   sprites: MobIPCSprites
   markingLimits: MobIPCMarkingLimits
   dollPrototype: MobIPCDummy

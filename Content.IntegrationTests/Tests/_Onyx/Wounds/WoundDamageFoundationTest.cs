@@ -516,7 +516,10 @@ public sealed class WoundDamageFoundationTest : GameTest
             Assert.That(inventory.TryEquip(body, armor, "outerClothing"), Is.True);
             Assert.That(routing.TryApplyPartDamage(body, head, Spec("Blunt", 10)));
             Assert.That(routing.TryApplyPartDamage(body, torso, Spec("Blunt", 10)));
-            Assert.That(damage.GetAllDamage(head).GetTotal(), Is.EqualTo(FixedPoint2.New(5)));
+            // Forge-Change-Start: outer armour without a helmet guards the head only when its coverage names it
+            // Assert.That(damage.GetAllDamage(head).GetTotal(), Is.EqualTo(FixedPoint2.New(5)));
+            Assert.That(damage.GetAllDamage(head).GetTotal(), Is.EqualTo(FixedPoint2.New(10)));
+            // Forge-Change-End
             Assert.That(damage.GetAllDamage(torso).GetTotal(), Is.EqualTo(FixedPoint2.New(5)));
         });
     }

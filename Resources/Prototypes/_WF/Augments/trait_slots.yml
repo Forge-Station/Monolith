@@ -9,14 +9,15 @@
   id: BionicLegs
   slots: [ LeftLeg, RightLeg ]
 
-# The tumor replaces the heart.
-- type: wfAugmentTraitSlots
-  id: WFHemophagia
-  slots: [ Heart ]
-
-- type: wfAugmentTraitSlots
-  id: WFHemophagiaMasquerade
-  slots: [ Heart ]
+# Forge-Change: the MeridianTraits module (hemophagia) isn't ported, so its claims are off until the traits exist.
+# # The tumor replaces the heart.
+# - type: wfAugmentTraitSlots
+#   id: WFHemophagia
+#   slots: [ Heart ]
+#
+# - type: wfAugmentTraitSlots
+#   id: WFHemophagiaMasquerade
+#   slots: [ Heart ]
 
 # The dwarf liver replaces the liver.
 - type: wfAugmentTraitSlots

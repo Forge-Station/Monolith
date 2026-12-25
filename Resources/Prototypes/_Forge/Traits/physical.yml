@@ -4,8 +4,9 @@
   description: trait-chronicpain-desc
   category: Physical
   cost: -5
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis

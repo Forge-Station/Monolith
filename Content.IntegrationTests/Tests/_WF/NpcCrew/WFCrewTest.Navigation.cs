@@ -20,6 +20,25 @@ namespace Content.IntegrationTests.Tests._WF.NpcCrew;
 
 public sealed partial class WFCrewTest
 {
+    // Flight hardware that works without an APC or open space.
+    [TestPrototypes]
+    private const string NavigationPrototypes = @"
+- type: entity
+  parent: Thruster
+  id: WFTestCrewThruster
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: Thruster
+    requireSpace: false
+- type: entity
+  parent: Gyroscope
+  id: WFTestCrewGyroscope
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+";
+
     private async Task<(EntityUid Grid, EntityUid Pilot, EntityUid Helm)> PoweredNavigationShip(Vector2 origin)
     {
         var grid = await CreateDeck(origin, 7, true);

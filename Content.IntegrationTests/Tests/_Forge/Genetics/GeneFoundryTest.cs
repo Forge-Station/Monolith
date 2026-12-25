@@ -444,7 +444,7 @@ public sealed class GeneFoundryTest
     [Test]
     public async Task HybridRecipesChangeTest()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true, DummyTicker = false }); // a dummy ticker never restarts the round
         var server = pair.Server;
         var genetics = server.System<GeneticsSystem>();
         var hybrids = server.ResolveDependency<IPrototypeManager>().EnumeratePrototypes<GenePrototype>()

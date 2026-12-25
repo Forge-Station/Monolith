@@ -22,6 +22,7 @@ public sealed class ForgePlateWindowTest : GameTest
     {
         var map = await Pair.CreateTestMap();
         NetEntity suitNet = default;
+        NetEntity vestNet = default;
 
         await Server.WaitAssertion(() =>
         {
@@ -34,6 +35,7 @@ public sealed class ForgePlateWindowTest : GameTest
             Assert.That(entities.System<SharedContainerSystem>().Insert(plate, container), Is.True);
             entities.Dirty(plate, entities.GetComponent<ForgeArmorPlateComponent>(plate));
             suitNet = entities.GetNetEntity(suit);
+            vestNet = entities.GetNetEntity(entities.SpawnEntity("ClothingOuterArmorBasic", map.GridCoords)); // chest only
         });
         await RunTicksSync(10);
 
@@ -54,9 +56,25 @@ public sealed class ForgePlateWindowTest : GameTest
                 Assert.That(lines[ForgePlateZone.Chest].Text, Does.Contain("113/225").And.Contain("50%"));
                 Assert.That(lines[ForgePlateZone.Arms].Text,
                     Is.EqualTo(Loc.GetString("forge-plate-ui-empty", ("zone", Loc.GetString("forge-plate-zone-arms")))));
+                // The head slot is on the suit's own helmet.
                 Assert.That(lines[ForgePlateZone.Head].Text,
-                    Is.EqualTo(Loc.GetString("forge-plate-ui-no-slot", ("zone", Loc.GetString("forge-plate-zone-head")))));
+                    Is.EqualTo(Loc.GetString("forge-plate-ui-empty", ("zone", Loc.GetString("forge-plate-zone-head")))));
             });
+        });
+
+        await Client.WaitPost(() =>
+        {
+            window!.Dispose();
+            window = new ForgePlateWindow(Client.EntMan, Client.ResolveDependency<Robust.Client.Player.IPlayerManager>(),
+                Client.EntMan.GetEntity(vestNet));
+            window.OpenCentered();
+        });
+        await RunTicksSync(3);
+
+        await Client.WaitAssertion(() =>
+        {
+            Assert.That(window!.Lines[ForgePlateZone.Head].Text,
+                Is.EqualTo(Loc.GetString("forge-plate-ui-no-slot", ("zone", Loc.GetString("forge-plate-zone-head")))));
         });
 
         await Client.WaitPost(() => window!.Dispose());

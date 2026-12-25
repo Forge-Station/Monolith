@@ -149,7 +149,7 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
 
     private void OnWeedsAnchorChanged(Entity<XenoWeedsComponent> weeds, ref AnchorStateChangedEvent args)
     {
-        if (_net.IsServer && !args.Anchored)
+        if (_net.IsServer && !args.Anchored && !args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
             QueueDel(weeds);
     }
 
@@ -254,7 +254,7 @@ public abstract partial class SharedXenoWeedsSystem : EntitySystem
 
     private void OnWeedableAnchorStateChanged(Entity<XenoWeedableComponent> weedable, ref AnchorStateChangedEvent args)
     {
-        if (_net.IsServer && !args.Anchored)
+        if (_net.IsServer && !args.Anchored && !args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
             QueueDel(weedable.Comp.Entity);
     }
 

@@ -20,6 +20,7 @@
     - SuitStorage
   - type: Jetpack
     acceleration: 1.15
+    flightMaxSpeed: 0.5 # Forge-Change: climbs half a level a second
     weightlessModifier: 2.4
     toggleAction: WFActionToggleJetpackAtmospheric
   - type: WFAtmosphericJetpack

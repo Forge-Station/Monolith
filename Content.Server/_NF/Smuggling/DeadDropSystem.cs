@@ -171,7 +171,7 @@ public sealed partial class DeadDropSystem : EntitySystem
     // When a dead drop is unanchored, consider it compromised (we don't want people stealing the dead drop generators, these need to exist in public places)
     private void OnDeadDropUnanchored(EntityUid uid, DeadDropComponent comp, AnchorStateChangedEvent args)
     {
-        if (args.Anchored)
+        if (args.Anchored || args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
             return;
 
         CompromiseDeadDrop(uid, comp);

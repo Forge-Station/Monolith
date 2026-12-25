@@ -335,6 +335,8 @@ public sealed class WolfmedCauseScenarioTest : GameTest
     {
         await PinPain();
         await OverrideCVar(Side.Server, WolfmedCVars.PainFaintCooldown, ShippedCooldown);
+        // Forge-Change: the budget is for pain faints; fire would otherwise hold the patient under by traumatic shock.
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
         var map = await Pair.CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;

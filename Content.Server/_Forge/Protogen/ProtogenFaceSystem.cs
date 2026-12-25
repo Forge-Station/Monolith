@@ -120,11 +120,22 @@ public sealed class ProtogenFaceSystem : EntitySystem
 
         ent.Comp.Picked = args.State;
 
-        // A visor that is off or crashed comes back with the new mood later.
-        if (ent.Comp.Resting != ProtogenFaceState.Off && ent.Comp.State != ProtogenFaceState.Crash)
-            SetResting(ent, args.State);
-        else
+        // A visor that is off takes the picked mood when it wakes.
+        if (ent.Comp.Resting == ProtogenFaceState.Off)
+        {
             Dirty(ent);
+            return;
+        }
+
+        // A crashed one keeps showing the crash and comes back with the new mood.
+        if (ent.Comp.State == ProtogenFaceState.Crash)
+        {
+            ent.Comp.Resting = args.State;
+            Dirty(ent);
+            return;
+        }
+
+        SetResting(ent, args.State);
     }
 
     private void OnSpoke(Entity<ProtogenFaceComponent> ent, ref EntitySpokeEvent args)

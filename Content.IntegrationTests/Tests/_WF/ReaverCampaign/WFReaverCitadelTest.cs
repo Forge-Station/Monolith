@@ -151,7 +151,7 @@ public sealed class WFReaverCitadelTest : WFReaverTestBase
             Assert.That(Server.System<WFSectorSyncSystem>().BuildStatus().Lines.Single().Line, Does.EndWith($", citadel at {callsign}"),
                 "The legend names the citadel.");
             var summary = new RoundEndTextAppendEvent();
-            SEntMan.EventBus.RaiseEvent(EventSource.Local, summary);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref summary); // Forge-Change: the event is a by-ref struct here
             Assert.That(summary.Text, Does.Contain("raids were sent. They raised 1 citadel and 0 fell. Players retook"));
 
             // The tier's cap is 4; the citadel grows two past it, reusing the last reinforcement.
@@ -290,7 +290,7 @@ public sealed class WFReaverCitadelTest : WFReaverTestBase
             Assert.That(state.TierAnnounced, Is.EqualTo(announced), "No rise is announced once finished.");
 
             var summary = new RoundEndTextAppendEvent();
-            SEntMan.EventBus.RaiseEvent(EventSource.Local, summary);
+            SEntMan.EventBus.RaiseEvent(EventSource.Local, ref summary); // Forge-Change: the event is a by-ref struct here
             Assert.That(summary.Text, Does.Contain("The Reavers were finished when their citadel fell."));
         });
 

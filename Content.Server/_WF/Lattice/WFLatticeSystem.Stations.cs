@@ -207,7 +207,8 @@ public sealed partial class WFLatticeSystem
     /// <summary>A primary core knocked loose, as when the deck under it is blown out, is lost too.</summary>
     private void OnAnchorUnbolted(Entity<WFLatticeAnchorComponent> ent, ref AnchorStateChangedEvent args)
     {
-        if (args.Anchored || TerminatingOrDeleted(ent.Owner) || Transform(ent.Owner).MapUid is not { } map || TerminatingOrDeleted(map))
+        // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
+        if (args.Anchored || args.Reanchoring || TerminatingOrDeleted(ent.Owner) || Transform(ent.Owner).MapUid is not { } map || TerminatingOrDeleted(map))
             return;
 
         Breach(ent);

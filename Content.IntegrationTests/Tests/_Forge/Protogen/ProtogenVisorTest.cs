@@ -61,7 +61,8 @@ public sealed class ProtogenVisorTest
                 }
             });
 
-            server.System<ChatSystem>().TrySendInGameICMessage(bodies["Protogen"], "a line that takes a while to say out loud, so the mouth moves", InGameICChatType.Speak, false);
+            // Only a frame with an LED face by default has a stock mouth; the plain Protogen does not.
+            server.System<ChatSystem>().TrySendInGameICMessage(bodies["ProtoVulp"], "a line that takes a while to say out loud, so the mouth moves", InGameICChatType.Speak, false);
         });
 
         // Both turns of the mouth go by in this time.
@@ -69,7 +70,7 @@ public sealed class ProtogenVisorTest
         for (var i = 0; i < 20; i++)
         {
             await pair.RunTicksSync(2);
-            await client.WaitPost(() => mouthSeen |= Visible(client.EntMan, pair.ToClientUid(bodies["Protogen"]), StockMouth));
+            await client.WaitPost(() => mouthSeen |= Visible(client.EntMan, pair.ToClientUid(bodies["ProtoVulp"]), StockMouth));
         }
 
         Assert.That(mouthSeen, "the mouth never opened");

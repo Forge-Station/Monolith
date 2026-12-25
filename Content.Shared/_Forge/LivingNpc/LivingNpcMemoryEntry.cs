@@ -16,6 +16,9 @@ public sealed partial class LivingNpcMemoryEntry
     public float Reputation;
 
     [ViewVariables]
+    public TimeSpan FirstSeen;
+
+    [ViewVariables]
     public TimeSpan LastSeen;
 
     [ViewVariables]
@@ -28,7 +31,13 @@ public sealed partial class LivingNpcMemoryEntry
     public bool HurtMe;
 
     [ViewVariables]
+    public TimeSpan LastHurt;
+
+    [ViewVariables]
     public bool HelpedMe;
+
+    [ViewVariables]
+    public TimeSpan LastHelped;
 
     [ViewVariables]
     public string? RememberedName;

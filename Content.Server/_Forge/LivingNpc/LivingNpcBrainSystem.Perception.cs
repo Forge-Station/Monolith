@@ -1,6 +1,7 @@
-using Content.Server.Nutrition.Components;
 using Content.Shared._Forge.LivingNpc;
 using Content.Shared._Forge.LivingNpc.Components;
+using Content.Shared.Damage;
+using Content.Shared.Examine;
 using Content.Shared.Ghost;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -12,16 +13,15 @@ namespace Content.Server._Forge.LivingNpc;
 public sealed partial class LivingNpcBrainSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private ExamineSystemShared _examine = default!;
+    [Dependency] private LivingNpcItemSystem _items = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
 
     private LivingNpcWorld Perceive(EntityUid uid, LivingNpcComponent npc, TimeSpan now)
     {
         var world = new LivingNpcWorld();
-        if (!TryComp(uid, out TransformComponent? xform))
-            return world;
-
         TryComp<LivingNpcMemoryComponent>(uid, out var memory);
-        var origin = _transform.GetWorldPosition(xform);
+        (world.Hunger, world.Thirst) = _items.GetNeeds(uid);
         var range = npc.VisionRange;
 
         foreach (var other in _lookup.GetEntitiesInRange(uid, range, LookupFlags.Dynamic | LookupFlags.Sundries))
@@ -29,26 +29,28 @@ public sealed partial class LivingNpcBrainSystem
             if (other == uid || TerminatingOrDeleted(other) || HasComp<GhostComponent>(other))
                 continue;
 
-            var dist = (_transform.GetWorldPosition(other) - origin).Length();
+            if (other == npc.AvoidTarget && now < npc.AvoidUntil)
+                continue;
+
+            var dist = _movement.Distance(uid, other);
             ConsiderPerson(uid, npc, memory, ref world, other, dist, now);
-            ConsiderSpot(npc, ref world, other, dist);
-            ConsiderFood(ref world, other, dist);
+            ConsiderMeal(uid, npc, ref world, other, dist);
         }
 
         foreach (var hostile in _factions.GetNearbyHostiles(uid, range))
         {
-            if (hostile == uid || !_mobState.IsAlive(hostile))
+            if (hostile == uid || !_mobState.IsAlive(hostile) || !CanSee(uid, hostile, range))
                 continue;
 
-            var dist = _movement.Distance(uid, hostile);
-            if (world.Threat == null || dist < world.ThreatDist)
-            {
-                world.Threat = hostile;
-                world.ThreatDist = dist;
-            }
+            ConsiderThreat(ref world, hostile, _movement.Distance(uid, hostile));
         }
 
         return world;
+    }
+
+    private bool CanSee(EntityUid uid, EntityUid other, float range)
+    {
+        return _examine.InRangeUnOccluded(uid, other, range);
     }
 
     private void ConsiderPerson(
@@ -61,125 +63,140 @@ public sealed partial class LivingNpcBrainSystem
         TimeSpan now)
     {
         var isPlayer = HasComp<ActorComponent>(other);
-        var isNpc = HasComp<LivingNpcComponent>(other);
+        TryComp<LivingNpcComponent>(other, out var otherNpc);
         var isMob = TryComp<MobStateComponent>(other, out var mob);
 
-        if (!isPlayer && !isNpc && !isMob)
+        if (!isPlayer && otherNpc == null && !isMob)
             return;
 
-        if (isPlayer)
-            world.HasPlayersNearby = true;
+        var grudge = memory != null && _memory.HasGrudge(memory, other);
+        var needsHelp = !grudge
+                        && isMob
+                        && (world.Injured == null || dist < world.InjuredDist)
+                        && NeedsHelp(npc, other, mob!, isPlayer || otherNpc != null);
+        // Checked for bodies without a player too, or logging off would shake off the law.
+        var security = HasComp<LivingNpcSecurityComponent>(uid) && _mobState.IsAlive(other);
+        var offender = security && _arrest.IsOffender(uid, other, grudge);
+        // Workmates seem closer than they are.
+        var affinity = otherNpc?.Group != null && otherNpc.Group == npc.Group ? dist * 0.5f : dist;
 
-        if (isMob && mob!.CurrentState == MobState.Critical)
+        // Looking for walls in between is the dear part, so it is spared for those who would change nothing.
+        if (!isPlayer && !grudge && !needsHelp && !offender
+            && (otherNpc == null
+                || world.NearbyPerson != null && (world.NearbyPersonIsPlayer || affinity >= world.NearbyPersonDist)))
+            return;
+
+        if (!CanSee(uid, other, npc.VisionRange))
+            return;
+
+        if (needsHelp)
         {
-            if (world.Injured == null || dist < world.InjuredDist)
+            world.Injured = other;
+            world.InjuredDist = dist;
+        }
+
+        if (security)
+        {
+            if (offender)
             {
-                world.Injured = other;
-                world.InjuredDist = dist;
+                if (world.Offender == null || dist < world.OffenderDist)
+                {
+                    world.Offender = other;
+                    world.OffenderDist = dist;
+                }
+
+                return;
+            }
+
+            // Whoever a colleague is dealing with is no threat, grudge or not.
+            grudge = false;
+        }
+
+        if (!isPlayer && otherNpc == null || !_mobState.IsAlive(other))
+            return;
+
+        if (memory != null)
+        {
+            _memory.NoteSeen(uid, memory, other);
+
+            if (isPlayer && !grudge && _memory.IsStranger(memory, other)
+                && (world.Stranger == null || dist < world.StrangerDist))
+            {
+                world.Stranger = other;
+                world.StrangerDist = dist;
             }
         }
 
-        if ((!isPlayer && !isNpc) || !_mobState.IsAlive(other))
+        if (grudge)
+        {
+            ConsiderThreat(ref world, other, dist);
             return;
-
-        var known = memory != null && _memory.IsKnown(memory, other);
-        if (memory != null)
-            _memory.NoteSeen(uid, memory, other);
-
-        if (!known && isPlayer)
-        {
-            world.Stranger = other;
-            world.StrangerDist = dist;
         }
 
-        var reputation = memory != null ? _memory.GetReputation(memory, other) : 0f;
-        if (reputation <= -0.4f && (world.Threat == null || dist < world.ThreatDist))
-        {
-            world.Threat = other;
-            world.ThreatDist = dist;
-        }
-
-        var prefer = isPlayer || other == npc.ConversationPartner;
-        if (world.NearbyPerson == null ||
-            (prefer && !world.NearbyPersonIsPlayer) ||
-            dist < world.NearbyPersonDist)
+        if (world.NearbyPerson == null
+            || isPlayer && !world.NearbyPersonIsPlayer
+            || isPlayer == world.NearbyPersonIsPlayer && affinity < world.NearbyPersonDist)
         {
             world.NearbyPerson = other;
-            world.NearbyPersonDist = dist;
+            world.NearbyPersonDist = affinity;
             world.NearbyPersonIsPlayer = isPlayer;
         }
-
-        if (isNpc && (world.NearbyNpc == null || dist < world.NearbyNpcDist))
-        {
-            world.NearbyNpc = other;
-            world.NearbyNpcDist = dist;
-        }
     }
 
-    private void ConsiderSpot(LivingNpcComponent npc, ref LivingNpcWorld world, EntityUid other, float dist)
+    /// <summary>Anyone in crit needs help; those who can treat wounds also look after the walking hurt.</summary>
+    private bool NeedsHelp(LivingNpcComponent npc, EntityUid other, MobStateComponent mob, bool person)
     {
-        if (!TryComp<LivingNpcSpotComponent>(other, out var spot))
-            return;
+        if (mob.CurrentState == MobState.Critical)
+            return true;
 
-        if (spot.Group != null && spot.Group != npc.Group)
-            return;
-
-        switch (spot.Kind)
-        {
-            case LivingNpcSpotKind.Work when world.WorkSpot == null || dist < world.WorkDist:
-                world.WorkSpot = other;
-                world.WorkDist = dist;
-                break;
-            case LivingNpcSpotKind.Rest when world.RestSpot == null || dist < world.RestDist:
-                world.RestSpot = other;
-                world.RestDist = dist;
-                break;
-            case LivingNpcSpotKind.Social when world.SocialSpot == null || dist < world.SocialDist:
-                world.SocialSpot = other;
-                world.SocialDist = dist;
-                break;
-            case LivingNpcSpotKind.Patrol when world.PatrolSpot == null || dist < world.PatrolDist:
-                world.PatrolSpot = other;
-                world.PatrolDist = dist;
-                break;
-        }
+        return npc.CanTreat
+               && person
+               && mob.CurrentState == MobState.Alive
+               && TryComp<DamageableComponent>(other, out var damageable)
+               && damageable.TotalDamage >= npc.TreatThreshold;
     }
 
-    private void ConsiderFood(ref LivingNpcWorld world, EntityUid other, float dist)
+    private static void ConsiderThreat(ref LivingNpcWorld world, EntityUid other, float dist)
     {
-        if (!HasComp<FoodComponent>(other))
+        if (world.Threat != null && dist >= world.ThreatDist)
             return;
 
-        if (world.Food == null || dist < world.FoodDist)
-        {
-            world.Food = other;
-            world.FoodDist = dist;
-        }
+        world.Threat = other;
+        world.ThreatDist = dist;
+    }
+
+    private void ConsiderMeal(EntityUid uid, LivingNpcComponent npc, ref LivingNpcWorld world, EntityUid other, float dist)
+    {
+        if (world.Meal != null && dist >= world.MealDist)
+            return;
+
+        if (!(world.Hunger > 0 && _items.IsEdible(uid, other) || world.Thirst > 0 && _items.IsDrinkable(other)))
+            return;
+
+        if (!CanSee(uid, other, npc.VisionRange))
+            return;
+
+        world.Meal = other;
+        world.MealDist = dist;
     }
 }
 
+/// <summary>What the NPC notices around it during one thought.</summary>
 public struct LivingNpcWorld
 {
     public EntityUid? NearbyPerson;
     public float NearbyPersonDist;
     public bool NearbyPersonIsPlayer;
-    public EntityUid? NearbyNpc;
-    public float NearbyNpcDist;
     public EntityUid? Threat;
     public float ThreatDist;
+    public EntityUid? Offender;
+    public float OffenderDist;
     public EntityUid? Injured;
     public float InjuredDist;
-    public EntityUid? WorkSpot;
-    public float WorkDist;
-    public EntityUid? RestSpot;
-    public float RestDist;
-    public EntityUid? SocialSpot;
-    public float SocialDist;
-    public EntityUid? PatrolSpot;
-    public float PatrolDist;
-    public EntityUid? Food;
-    public float FoodDist;
+    public EntityUid? Meal;
+    public float MealDist;
     public EntityUid? Stranger;
     public float StrangerDist;
-    public bool HasPlayersNearby;
+    public int Hunger;
+    public int Thirst;
 }

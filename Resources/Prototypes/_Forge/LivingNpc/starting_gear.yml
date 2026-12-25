@@ -44,7 +44,11 @@
     shoes: ClothingShoesBootsJack
     id: SecurityPDA
     head: ClothingHeadHelmetBasic
+    outerClothing: ClothingOuterArmorBasic
+    suitstorage: WeaponPistolMk58
     belt: ClothingBeltSecurityFilled
+    pocket1: WeaponTaser
+    pocket2: Magazine45_ACPPistolFMJ
 
 - type: startingGear
   id: LivingNpcScientistGear

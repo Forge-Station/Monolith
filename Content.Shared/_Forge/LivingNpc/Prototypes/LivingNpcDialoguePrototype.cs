@@ -49,4 +49,50 @@ public sealed partial class LivingNpcDialoguePrototype : IPrototype
 
     [DataField]
     public List<string> NpcChat { get; private set; } = new();
+
+    // Arrest lines get the suspect's name and the reason; the sentence also gets the minutes.
+
+    /// <summary>Telling the wanted to stop.</summary>
+    [DataField]
+    public List<string> ArrestOrder { get; private set; } = new();
+
+    /// <summary>The suspect did not stop.</summary>
+    [DataField]
+    public List<string> ArrestFlee { get; private set; } = new();
+
+    /// <summary>The suspect hit back.</summary>
+    [DataField]
+    public List<string> ArrestResist { get; private set; } = new();
+
+    /// <summary>Locking them up.</summary>
+    [DataField]
+    public List<string> ArrestSentence { get; private set; } = new();
+
+    /// <summary>Answering what the arrest is for.</summary>
+    [DataField]
+    public List<string> ArrestReason { get; private set; } = new();
+
+    /// <summary>The suspect got away.</summary>
+    [DataField]
+    public List<string> ArrestLost { get; private set; } = new();
+
+    /// <summary>There is no free cell.</summary>
+    [DataField]
+    public List<string> ArrestNoCell { get; private set; } = new();
+
+    /// <summary>Whatever else a suspect says during the arrest.</summary>
+    [DataField]
+    public List<string> ArrestHush { get; private set; } = new();
+
+    /// <summary>Coming for a prisoner whose time is up.</summary>
+    [DataField]
+    public List<string> Release { get; private set; } = new();
+
+    /// <summary>Parting with a released prisoner at the exit.</summary>
+    [DataField]
+    public List<string> ReleaseBye { get; private set; } = new();
+
+    /// <summary>Answering their name or something they did not make out. Small talk when empty.</summary>
+    [DataField]
+    public List<string> Replies { get; private set; } = new();
 }

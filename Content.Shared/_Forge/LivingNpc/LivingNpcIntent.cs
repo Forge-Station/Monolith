@@ -17,4 +17,5 @@ public enum LivingNpcIntent : byte
     Help,
     Flee,
     Fight,
+    Arrest,
 }

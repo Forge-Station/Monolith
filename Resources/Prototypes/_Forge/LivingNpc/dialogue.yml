@@ -195,6 +195,10 @@
   - living-npc-sec-thanks-1
   insults:
   - living-npc-sec-insult-1
+  - living-npc-sec-insult-2
+  - living-npc-sec-insult-3
+  - living-npc-sec-insult-4
+  - living-npc-sec-insult-5
   help:
   - living-npc-sec-help-1
   smallTalk:
@@ -203,6 +207,43 @@
   - living-npc-sec-howareyou-1
   npcChat:
   - living-npc-sec-npc-1
+  arrestOrder:
+  - living-npc-sec-arrest-order-1
+  - living-npc-sec-arrest-order-2
+  - living-npc-sec-arrest-order-3
+  arrestFlee:
+  - living-npc-sec-arrest-flee-1
+  - living-npc-sec-arrest-flee-2
+  arrestResist:
+  - living-npc-sec-arrest-resist-1
+  - living-npc-sec-arrest-resist-2
+  arrestSentence:
+  - living-npc-sec-arrest-sentence-1
+  - living-npc-sec-arrest-sentence-2
+  - living-npc-sec-arrest-sentence-3
+  arrestReason:
+  - living-npc-sec-arrest-reason-1
+  - living-npc-sec-arrest-reason-2
+  arrestLost:
+  - living-npc-sec-arrest-lost-1
+  - living-npc-sec-arrest-lost-2
+  arrestNoCell:
+  - living-npc-sec-arrest-nocell-1
+  arrestHush:
+  - living-npc-sec-arrest-hush-1
+  - living-npc-sec-arrest-hush-2
+  - living-npc-sec-arrest-hush-3
+  release:
+  - living-npc-sec-release-1
+  - living-npc-sec-release-2
+  releaseBye:
+  - living-npc-sec-release-bye-1
+  - living-npc-sec-release-bye-2
+  replies:
+  - living-npc-sec-reply-1
+  - living-npc-sec-reply-2
+  - living-npc-sec-reply-3
+  - living-npc-sec-reply-4
 
 - type: livingNpcDialogue
   id: LivingNpcDialogueScientist

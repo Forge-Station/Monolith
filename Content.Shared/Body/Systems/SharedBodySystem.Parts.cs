@@ -390,7 +390,10 @@ public partial class SharedBodySystem
             bodyEnt.Comp.LegEntities.Remove(legEnt);
             UpdateMovementSpeed(bodyEnt);
             Dirty(bodyEnt, bodyEnt.Comp);
-            if (bodyEnt.Comp.LegEntities.Count == 0 && bodyEnt.Comp.RequiredLegs > 0) // Mono
+            /// Forge-Change-Start: a client detaches the legs of every body that leaves its view. Laid down then, the body
+            /// lies on that screen for good, as the server never resends a standing state that has not changed.
+            if (!_timing.ApplyingState && bodyEnt.Comp.LegEntities.Count == 0 && bodyEnt.Comp.RequiredLegs > 0) // Mono
+            /// Forge-Change-End
                 Standing.Down(bodyEnt); // Shitmed Change
         }
     }

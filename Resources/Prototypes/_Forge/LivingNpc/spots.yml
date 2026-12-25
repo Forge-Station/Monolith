@@ -39,7 +39,7 @@
   suffix: Social
   components:
   - type: Sprite
-    state: yellow
+    state: ai
   - type: LivingNpcSpot
     kind: Social
 
@@ -53,6 +53,29 @@
     state: red
   - type: LivingNpcSpot
     kind: Patrol
+
+- type: entity
+  id: LivingNpcSpotCell
+  parent: MarkerBase
+  name: living NPC brig cell
+  description: Living security officers lock offenders up here. Needs a brig timer nearby.
+  suffix: Cell
+  components:
+  - type: Sprite
+    state: red
+  - type: LivingNpcCell
+
+- type: entity
+  id: LivingNpcSpotExit
+  parent: LivingNpcSpotBase
+  name: living NPC brig exit
+  description: Living security officers see prisoners off to here when their time is up.
+  suffix: Exit
+  components:
+  - type: Sprite
+    state: green
+  - type: LivingNpcSpot
+    kind: Exit
 
 - type: entity
   id: LivingNpcAnchor

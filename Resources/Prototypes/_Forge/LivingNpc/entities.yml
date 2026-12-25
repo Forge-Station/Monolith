@@ -120,6 +120,15 @@
     visionRange: 10
     homeRadius: 20
     wanderRange: 9
+  - type: LivingNpcSecurity
+  - type: LivingNpcRoutine
+    patrolRange: 150
+    patrolDuration: 300
+  # The ID of a security officer opens no brig on Forge, the job was stripped of its access.
+  - type: Access
+    tags:
+    - Security
+    - Brig
 
 - type: entity
   id: MobLivingNpcScientist
@@ -149,6 +158,7 @@
     personalityId: LivingNpcPersonalityMedic
     dialogueId: LivingNpcDialogueMedic
     jobTitle: living-npc-job-medic
+    canTreat: true
     group: medical
     homeRadius: 12
 

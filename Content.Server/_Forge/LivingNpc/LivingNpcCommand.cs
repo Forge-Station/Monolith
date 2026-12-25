@@ -2,20 +2,20 @@ using Content.Server.Administration;
 using Content.Shared._Forge.LivingNpc.Components;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
-using Robust.Shared.Player;
 
 namespace Content.Server._Forge.LivingNpc;
 
+/// <summary>Prints what living NPCs are up to: those nearby, or one by its net entity.</summary>
 [AdminCommand(AdminFlags.Debug)]
-public sealed partial class LivingNpcCommand : IConsoleCommand
+public sealed partial class LivingNpcCommand : LocalizedEntityCommands
 {
-    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    public string Command => "livingnpc";
-    public string Description => "Inspect a Forge living NPC.";
-    public string Help => "livingnpc [info] [netEntity]";
+    private const float Range = 24f;
 
-    public void Execute(IConsoleShell shell, string argStr, string[] args)
+    public override string Command => "livingnpc";
+
+    public override void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length == 0)
         {
@@ -23,21 +23,17 @@ public sealed partial class LivingNpcCommand : IConsoleCommand
             return;
         }
 
-        if (args[0] is not ("info" or "dump") || args.Length < 2)
+        if (args.Length > 1)
         {
             shell.WriteLine(Help);
             return;
         }
 
-        if (!NetEntity.TryParse(args[1], out var net) || !_entities.TryGetEntity(net, out var uid) || uid == null)
+        if (!NetEntity.TryParse(args[0], out var net)
+            || !EntityManager.TryGetEntity(net, out var uid)
+            || !EntityManager.TryGetComponent(uid, out LivingNpcComponent? npc))
         {
-            shell.WriteError("Unknown entity.");
-            return;
-        }
-
-        if (!_entities.TryGetComponent(uid.Value, out LivingNpcComponent? npc))
-        {
-            shell.WriteError("That entity is not a living NPC.");
+            shell.WriteError(Loc.GetString("cmd-livingnpc-not-npc", ("entity", args[0])));
             return;
         }
 
@@ -46,36 +42,36 @@ public sealed partial class LivingNpcCommand : IConsoleCommand
 
     private void DumpNearby(IConsoleShell shell)
     {
-        if (shell.Player is not { AttachedEntity: { Valid: true } player })
+        if (shell.Player?.AttachedEntity is not { } player)
         {
-            shell.WriteError("Run this from a player session, or pass a net entity.");
+            shell.WriteError(Loc.GetString("cmd-livingnpc-no-body"));
             return;
         }
 
-        var count = 0;
-        var query = _entities.EntityQueryEnumerator<LivingNpcComponent, TransformComponent>();
-        var origin = _entities.System<SharedTransformSystem>().GetWorldPosition(player);
-        while (query.MoveNext(out var uid, out var npc, out var xform))
+        var found = false;
+        var origin = _transform.GetMapCoordinates(player);
+        var query = EntityManager.EntityQueryEnumerator<LivingNpcComponent>();
+        while (query.MoveNext(out var uid, out var npc))
         {
-            var dist = (_entities.System<SharedTransformSystem>().GetWorldPosition(xform) - origin).Length();
-            if (dist > 24f)
+            if (!_transform.GetMapCoordinates(uid).InRange(origin, Range))
                 continue;
 
-            shell.WriteLine($"{uid} ({dist:F1}m) {Describe(uid, npc)}");
-            count++;
+            shell.WriteLine(Describe(uid, npc));
+            found = true;
         }
 
-        if (count == 0)
-            shell.WriteLine("No living NPCs nearby.");
+        if (!found)
+            shell.WriteLine(Loc.GetString("cmd-livingnpc-none"));
     }
 
     private string Describe(EntityUid uid, LivingNpcComponent npc)
     {
-        var name = _entities.GetComponent<MetaDataComponent>(uid).EntityName;
         var mood = npc.Mood;
-        return
-            $"{name} intent={npc.CurrentIntent} asleep={npc.Asleep} " +
-            $"mood(h={mood.Happiness:F2} f={mood.Fear:F2} a={mood.Anger:F2} e={mood.Energy:F2} s={mood.SocialNeed:F2}) " +
-            $"speech={npc.QueuedSpeech ?? "-"}";
+        var shift = EntityManager.TryGetComponent(uid, out LivingNpcRoutineComponent? routine)
+            ? routine.PreferredSpot.ToString()
+            : "-";
+        return $"{EntityManager.ToPrettyString(uid)} intent={npc.CurrentIntent} shift={shift} asleep={npc.Asleep} " +
+               $"mood(h={mood.Happiness:F2} f={mood.Fear:F2} a={mood.Anger:F2} e={mood.Energy:F2} s={mood.SocialNeed:F2}) " +
+               $"speech={npc.QueuedSpeech ?? "-"}";
     }
 }

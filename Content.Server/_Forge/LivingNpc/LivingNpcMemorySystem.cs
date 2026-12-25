@@ -9,6 +9,15 @@ public sealed partial class LivingNpcMemorySystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
 
+    /// <summary>How long a blow is held against someone.</summary>
+    private static readonly TimeSpan GrudgeTime = TimeSpan.FromMinutes(5);
+
+    /// <summary>How long a new face stays interesting.</summary>
+    private static readonly TimeSpan StrangerTime = TimeSpan.FromSeconds(20);
+
+    /// <summary>Treatment comes in many small ticks, which count as one good deed.</summary>
+    private static readonly TimeSpan HelpCooldown = TimeSpan.FromSeconds(30);
+
     public LivingNpcMemoryEntry GetOrCreate(LivingNpcMemoryComponent memory, EntityUid other)
     {
         if (memory.Entries.TryGetValue(other, out var entry))
@@ -20,6 +29,7 @@ public sealed partial class LivingNpcMemorySystem : EntitySystem
         entry = new LivingNpcMemoryEntry
         {
             Entity = other,
+            FirstSeen = _timing.CurTime,
             LastSeen = _timing.CurTime,
         };
         memory.Entries[other] = entry;
@@ -47,17 +57,28 @@ public sealed partial class LivingNpcMemorySystem : EntitySystem
             entry.Reputation = Math.Clamp(entry.Reputation + 0.04f, -1f, 1f);
     }
 
-    public void NoteHurt(EntityUid npc, LivingNpcMemoryComponent memory, EntityUid other)
+    public void NoteHurt(LivingNpcMemoryComponent memory, EntityUid other)
     {
         var entry = GetOrCreate(memory, other);
         entry.HurtMe = true;
+        entry.LastHurt = _timing.CurTime;
         entry.LastSeen = _timing.CurTime;
         entry.Reputation = Math.Clamp(entry.Reputation - 0.45f, -1f, 1f);
     }
 
-    public void NoteHelp(EntityUid npc, LivingNpcMemoryComponent memory, EntityUid other)
+    public void ForgiveHurt(LivingNpcMemoryComponent memory, EntityUid other)
+    {
+        if (memory.Entries.TryGetValue(other, out var entry))
+            entry.HurtMe = false;
+    }
+
+    public void NoteHelp(LivingNpcMemoryComponent memory, EntityUid other)
     {
         var entry = GetOrCreate(memory, other);
+        if (entry.HelpedMe && _timing.CurTime < entry.LastHelped + HelpCooldown)
+            return;
+
+        entry.LastHelped = _timing.CurTime;
         entry.HelpedMe = true;
         entry.Reputation = Math.Clamp(entry.Reputation + 0.35f, -1f, 1f);
     }
@@ -67,9 +88,19 @@ public sealed partial class LivingNpcMemorySystem : EntitySystem
         return memory.Entries.TryGetValue(other, out var entry) ? entry.Reputation : 0f;
     }
 
-    public bool IsKnown(LivingNpcMemoryComponent memory, EntityUid other)
+    /// <summary>Whether they hurt this NPC recently. Mere rudeness is no reason to run or fight.</summary>
+    public bool HasGrudge(LivingNpcMemoryComponent memory, EntityUid other)
     {
-        return memory.Entries.ContainsKey(other);
+        return memory.Entries.TryGetValue(other, out var entry)
+               && entry.HurtMe
+               && _timing.CurTime < entry.LastHurt + GrudgeTime;
+    }
+
+    /// <summary>Whether this is somebody they have only just laid eyes on.</summary>
+    public bool IsStranger(LivingNpcMemoryComponent memory, EntityUid other)
+    {
+        return !memory.Entries.TryGetValue(other, out var entry)
+               || entry.TimesTalked == 0 && _timing.CurTime < entry.FirstSeen + StrangerTime;
     }
 
     private static void EvictOldest(LivingNpcMemoryComponent memory)

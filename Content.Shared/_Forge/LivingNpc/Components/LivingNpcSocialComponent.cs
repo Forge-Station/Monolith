@@ -24,6 +24,11 @@ public sealed partial class LivingNpcSocialComponent : Component
     [AutoPausedField]
     public TimeSpan NextIdleChat;
 
+    /// <summary>When someone busy with an arrest may talk back again.</summary>
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [AutoPausedField]
+    public TimeSpan NextRetort;
+
     [ViewVariables]
     public HashSet<EntityUid> Greeted { get; } = new();
 }

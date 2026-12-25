@@ -56,6 +56,18 @@ public sealed partial class LivingNpcComponent : Component
     [DataField]
     public bool WillFight;
 
+    /// <summary>
+    /// Treats the hurt with the medicine they carry. Others only stand by those in crit and call for help.
+    /// </summary>
+    [DataField]
+    public bool CanTreat;
+
+    /// <summary>
+    /// Damage from which a conscious person is worth treating.
+    /// </summary>
+    [DataField]
+    public float TreatThreshold = 10f;
+
     [DataField]
     public bool Enabled = true;
 
@@ -90,15 +102,21 @@ public sealed partial class LivingNpcComponent : Component
     [AutoPausedField]
     public TimeSpan NextEmote;
 
+    /// <summary>When to pick the next place to stroll to.</summary>
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
     [AutoPausedField]
-    public TimeSpan LastSocialAt;
+    public TimeSpan NextWander;
+
+    /// <summary>Something they could not reach or use, left alone until <see cref="AvoidUntil"/>.</summary>
+    [ViewVariables]
+    public EntityUid? AvoidTarget;
+
+    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
+    [AutoPausedField]
+    public TimeSpan AvoidUntil;
 
     [ViewVariables]
     public string? QueuedSpeech;
-
-    [ViewVariables]
-    public string? QueuedEmoteId;
 
     [ViewVariables]
     public EntityUid? ConversationPartner;

@@ -1,4 +1,4 @@
-# Weapons for autonomous drones. They recharge from ship power, need no ammo or crew,
+# Weapons for autonomous drones. They recharge by themselves, need no ship power, ammo or crew,
 # and only fire on the grid they were mapped on (ShipWeaponHomeGrid).
 
 - type: entity
@@ -12,7 +12,6 @@
   - type: ExaminableBattery
   - type: WirelessNetwork
     range: 500
-  - type: ExtensionCableReceiver
   - type: Actions
 
 - type: entity
@@ -51,8 +50,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1000
-  - type: ApcPowerReceiver
-    powerLoad: 1000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneStaticProjectile
     fireCost: 4000
@@ -100,8 +97,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1500
-  - type: ApcPowerReceiver
-    powerLoad: 1500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneBlackoutProjectile
     fireCost: 12000
@@ -153,8 +148,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1000
-  - type: ApcPowerReceiver
-    powerLoad: 1000
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneMissileSliver
     fireCost: 1000
@@ -201,8 +194,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1500
-  - type: ApcPowerReceiver
-    powerLoad: 1500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneMissileStalactite
     fireCost: 12000
@@ -250,8 +241,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1500
-  - type: ApcPowerReceiver
-    powerLoad: 1500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneEmberProjectile
     fireCost: 5000
@@ -298,8 +287,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1000
-  - type: ApcPowerReceiver
-    powerLoad: 1000
   - type: HitscanBatteryAmmoProvider
     proto: DroneGlintLaser
     fireCost: 400
@@ -352,8 +339,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1500
-  - type: ApcPowerReceiver
-    powerLoad: 1500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneGritProjectile
     fireCost: 250
@@ -401,8 +386,6 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 1500
-  - type: ApcPowerReceiver
-    powerLoad: 1500
   - type: ProjectileBatteryAmmoProvider
     proto: ShipDroneGravelSpread
     fireCost: 2500

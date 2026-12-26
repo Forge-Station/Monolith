@@ -1,0 +1,159 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMC
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmc.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmc.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMCRecon
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcrecon.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcrecon.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchPDV
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdv.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdv.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchPDVAlt
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdvalt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdvalt.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFFlag
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfflag.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfflag.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFFlagSquare
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfflag_square.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfflag_square.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMCSenior
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcsenior.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcsenior.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMCDevils
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcdevils.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcdevils.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMCFalcons
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcfalcons.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcfalcons.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchTSFMCFalconsLarge
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcfalcons_large.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_tsfmcfalcons_large.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchPDVMedical
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdvmedical.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_pdvmedical.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchMerc
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_merc.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_merc.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchMercAlt
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_merc_alt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_merc_alt.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchMedic
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_medic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_medic.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchOlive
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_olive.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_olive.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCPatchPeace
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_peace.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/patch_peace.rsi

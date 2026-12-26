@@ -1,0 +1,99 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: stack
+  id: FloorTileAuroraFloorSidewalkAssunzioneFlat
+  name: tiles-wf-aurora-floor-sidewalk-assunzione-flat
+  spawn: FloorTileItemAuroraFloorSidewalkAssunzioneFlat
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemWoodLight
+  name: light-wood-floor
+  icon: { sprite: /Textures/Objects/Tiles/tile.rsi, state: steel }
+  spawn: FloorTileItemWoodLight
+  maxCount: 30
+
+- type: stack
+  id: FloorTileItemWoodDark
+  name: dark-wood-floor
+  icon: { sprite: /Textures/Objects/Tiles/tile.rsi, state: steel }
+  spawn: FloorTileItemWoodDark
+  maxCount: 30
+
+- type: stack
+  id: FloorTileFrontierFloorPlasmaMarble
+  name: tiles-wf-frontier-floor-plasma-marble
+  spawn: FloorTileItemFrontierFloorPlasmaMarble
+  maxCount: 30
+
+- type: stack
+  id: FloorTileFrontierFloorWhiteMarble
+  name: tiles-wf-frontier-floor-white-marble
+  spawn: FloorTileItemFrontierFloorWhiteMarble
+  maxCount: 30
+
+- type: stack
+  id: FloorTileFulpFloorWoodDark
+  name: tiles-wf-fulp-floor-wood-dark
+  spawn: FloorTileItemFulpFloorWoodDark
+  maxCount: 30
+
+- type: stack
+  id: FloorTileGoonFloorGrasstodirtEast
+  name: tiles-wf-goon-floor-grasstodirt-east
+  spawn: FloorTileItemGoonFloorGrasstodirtEast
+  maxCount: 30
+
+- type: stack
+  id: FloorTileGoonFloorGrasstodirtNorth
+  name: tiles-wf-goon-floor-grasstodirt-north
+  spawn: FloorTileItemGoonFloorGrasstodirtNorth
+  maxCount: 30
+
+- type: stack
+  id: FloorTileGoonFloorGrasstodirtWest
+  name: tiles-wf-goon-floor-grasstodirt-west
+  spawn: FloorTileItemGoonFloorGrasstodirtWest
+  maxCount: 30
+
+- type: stack
+  id: FloorTileGoonFloorSand
+  name: tiles-wf-goon-floor-sand
+  spawn: FloorTileItemGoonFloorSand
+  maxCount: 30
+
+- type: stack
+  id: FloorTileNebulaFloorPathHerringbone
+  name: tiles-wf-nebula-floor-path-herringbone
+  spawn: FloorTileItemNebulaFloorPathHerringbone
+  maxCount: 30
+
+- type: stack
+  id: FloorTileNebulaFloorPathRunningBond
+  name: tiles-wf-nebula-floor-path-running-bond
+  spawn: FloorTileItemNebulaFloorPathRunningBond
+  maxCount: 30
+
+- type: stack
+  id: FloorTileNovaFloorConcreteTiles
+  name: tiles-wf-nova-floor-concrete-tiles
+  spawn: FloorTileItemNovaFloorConcreteTiles
+  maxCount: 30
+
+- type: stack
+  id: FloorTileSkyratFloorIronKitchenSmall
+  name: tiles-wf-skyrat-floor-iron-kitchen-small
+  spawn: FloorTileItemSkyratFloorIronKitchenSmall
+  maxCount: 30
+
+- type: stack
+  id: FloorTileTgFloorConcreteSlab1
+  name: tiles-wf-tg-floor-concrete-slab1
+  spawn: FloorTileItemTgFloorConcreteSlab1
+  maxCount: 30
+
+- type: stack
+  id: FloorTileVoreFloorWoodHardwood
+  name: tiles-wf-vore-floor-wood-hardwood
+  spawn: FloorTileItemVoreFloorWoodHardwood
+  maxCount: 30

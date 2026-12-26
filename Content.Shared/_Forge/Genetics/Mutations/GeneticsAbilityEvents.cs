@@ -14,3 +14,5 @@ public sealed partial class GeneticTelepathyActionEvent : EntityTargetActionEven
 public sealed partial class GeneticSlimeTransformActionEvent : InstantActionEvent;
 
 public sealed partial class GeneticBoneWeaponActionEvent : InstantActionEvent;
+
+public sealed partial class GeneticBoneArmorActionEvent : InstantActionEvent;

@@ -38,3 +38,19 @@
     stackRequirements:
       Glass: 2
       Cable: 2
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: PcrCyclerMachineCircuitboard
+  name: ent-PcrCyclerMachineCircuitboard
+  description: ent-PcrCyclerMachineCircuitboard.desc
+  components:
+  - type: Sprite
+    state: medical
+  - type: MachineBoard
+    prototype: PcrCycler
+    requirements:
+      Capacitor: 1
+    stackRequirements:
+      Glass: 2
+      Cable: 2

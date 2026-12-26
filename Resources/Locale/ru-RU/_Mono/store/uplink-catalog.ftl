@@ -1,10 +1,14 @@
 uplink-hardsuit-syndie-medic-name = Медицинский скафандр Горлекса
 uplink-hardsuit-syndie-medic-desc = Медицинский кроваво-красный скафандр Горлекса. Более маневренный, чем классическая модель, а так же оснащен встроенным медицинским HUD.
 
-uplink-Cash10000-name = 10 000 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-Cash10000-name = 10 000 талеров
+# Forge-Change-End
 uplink-Cash10000-desc = Щедрая выплата от Горлекса.
 
-uplink-Cash100000-name = 100 000 кредитов
+# Forge-Change-Start: credits are called thalers
+uplink-Cash100000-name = 100 000 талеров
+# Forge-Change-End
 uplink-Cash100000-desc = Крупная выплата от Горлекса, одним платежом.
 
 uplink-faction-server-name = Диск РНД технологий фракции

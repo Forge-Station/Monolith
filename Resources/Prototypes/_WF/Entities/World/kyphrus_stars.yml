@@ -1,0 +1,18 @@
+# The star-system spawner looks these up by id. The registry names them and pins them to the sector map.
+- type: entity
+  id: StarEntity
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+- type: entity
+  id: PlanetEntity
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+- type: entity
+  id: StarSystemKyphrus
+  parent: BaseGameRule
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StarSystemRule
+    system: SystemKyphrus

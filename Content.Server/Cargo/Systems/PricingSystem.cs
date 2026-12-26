@@ -18,6 +18,9 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using Content.Server.Materials.Components; // Frontier
 using Content.Server._Mono.VendingMachine; // Mono
+using Content.Server._Forge.Pricing.Systems; // Forge-Change
+using Content.Server.Station.Systems; // Forge-Change
+using Content.Shared._Forge.Pricing; // Forge-Change
 using System.Linq;
 using Content.Shared.Research.Prototypes;
 
@@ -34,6 +37,8 @@ public sealed partial class PricingSystem : EntitySystem
     [Dependency] private MobStateSystem _mobStateSystem = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private VendingMachinePurchaseSystem _vendingPurchase = default!; // Mono
+    [Dependency] private ForgeDynamicPricingSystem _dynamicPricing = default!; // Forge-Change
+    [Dependency] private ServerStationSystem _station = default!; // Forge-Change
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -112,6 +117,12 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetSolutionPrice(EntityUid entity)
     {
+        return GetSolutionPrice(entity, PricingContext.Appraise);
+    }
+
+    // Forge-Change-Start: route resource pricing through ForgeDynamicPricingSystem
+    private double GetSolutionPrice(EntityUid entity, in PricingContext context)
+    {
         var price = 0.0;
 
         foreach (var (_, soln) in _solutionContainerSystem.EnumerateSolutions(entity))
@@ -119,11 +130,11 @@ public sealed partial class PricingSystem : EntitySystem
             var solution = soln.Comp.Solution;
             foreach (var (reagent, quantity) in solution.Contents)
             {
-                if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
+                if (!_prototypeManager.HasIndex<ReagentPrototype>(reagent.Prototype))
                     continue;
 
                 // TODO check ReagentData for price information?
-                price += (float) quantity * reagentProto.PricePerUnit;
+                price += (float) quantity * _dynamicPricing.GetReagentUnitPrice(reagent.Prototype, context);
             }
         }
 
@@ -132,13 +143,19 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetMaterialPrice(PhysicalCompositionComponent component)
     {
+        return GetMaterialPrice(component, PricingContext.Appraise);
+    }
+
+    private double GetMaterialPrice(PhysicalCompositionComponent component, in PricingContext context)
+    {
         double price = 0;
         foreach (var (id, quantity) in component.MaterialComposition)
         {
-            price += _prototypeManager.Index<MaterialPrototype>(id).Price * quantity;
+            price += _dynamicPricing.GetMaterialUnitPrice(id, context) * quantity;
         }
         return price;
     }
+    // Forge-Change-End
 
     public double GetLatheRecipePrice(LatheRecipePrototype recipe)
     {
@@ -153,7 +170,7 @@ public sealed partial class PricingSystem : EntitySystem
         {
             foreach (var (reagent, amount) in resultReagents)
             {
-                price += (_prototypeManager.Index(reagent).PricePerUnit * amount).Double();
+                price += (_dynamicPricing.GetReagentUnitPrice(reagent, PricingContext.Appraise) * amount.Double()); // Forge-Change
             }
         }
 
@@ -164,6 +181,15 @@ public sealed partial class PricingSystem : EntitySystem
     /// Get a rough price for an entityprototype. Does not consider contained entities.
     /// </summary>
     public double GetEstimatedPrice(EntityPrototype prototype)
+    {
+        return GetEstimatedPrice(prototype, PricingContext.Appraise);
+    }
+
+    // Forge-Change-Start: context-aware prototype estimation
+    /// <summary>
+    /// Get a rough price for an entityprototype within an explicit <see cref="PricingContext"/>.
+    /// </summary>
+    public double GetEstimatedPrice(EntityPrototype prototype, in PricingContext context)
     {
         var ev = new EstimatedPriceCalculationEvent()
         {
@@ -176,21 +202,22 @@ public sealed partial class PricingSystem : EntitySystem
             return ev.Price;
 
         var price = ev.Price;
-        price += GetMaterialsPrice(prototype);
-        price += GetSolutionsPrice(prototype);
+        price += GetMaterialsPrice(prototype, context);
+        price += GetSolutionsPrice(prototype, context);
         // Can't use static price with stackprice
         var oldPrice = price;
         price += GetStackPrice(prototype);
 
         if (oldPrice.Equals(price))
         {
-            price += GetStaticPrice(prototype);
+            price += GetStaticPrice(prototype, context);
         }
 
         // TODO: Proper container support.
 
         return price;
     }
+    // Forge-Change-End
 
     /// <summary>
     /// Add a hardcoded price for an item to set how much it will cost to buy it from a vending machine, while allowing staticPrice to set its sell price.
@@ -226,6 +253,12 @@ public sealed partial class PricingSystem : EntitySystem
     /// </remarks>
     public double GetPrice(EntityUid uid, bool includeContents = true)
     {
+        return GetPrice(uid, includeContents, PricingContext.Appraise);
+    }
+
+    // Forge-Change-Start: context-aware entity pricing
+    public double GetPrice(EntityUid uid, bool includeContents, in PricingContext context)
+    {
         var ev = new PriceCalculationEvent();
         ev.Price = 0; // Structs doesnt initialize doubles when called by constructor.
         RaiseLocalEvent(uid, ref ev);
@@ -236,8 +269,8 @@ public sealed partial class PricingSystem : EntitySystem
         var price = ev.Price;
         //TODO: Add an OpaqueToAppraisal component or similar for blocking the recursive descent into containers, or preventing material pricing.
         // DO NOT FORGET TO UPDATE ESTIMATED PRICING
-        price += GetMaterialsPrice(uid);
-        price += GetSolutionsPrice(uid);
+        price += GetMaterialsPrice(uid, context);
+        price += GetSolutionsPrice(uid, context);
 
         // Can't use static price with stackprice
         var oldPrice = price;
@@ -245,7 +278,7 @@ public sealed partial class PricingSystem : EntitySystem
 
         if (oldPrice.Equals(price))
         {
-            price += GetStaticPrice(uid);
+            price += GetStaticPrice(uid, context);
         }
 
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
@@ -254,13 +287,14 @@ public sealed partial class PricingSystem : EntitySystem
             {
                 foreach (var ent in container.ContainedEntities)
                 {
-                    price += GetPrice(ent);
+                    price += GetPrice(ent, true, context);
                 }
             }
         }
 
         return price;
     }
+    // Forge-Change-End
 
     /// <summary>
     /// Mono: Appraises an entity with vending machine discounts applied if applicable.
@@ -272,6 +306,13 @@ public sealed partial class PricingSystem : EntitySystem
     /// <returns>The price with vending machine discount applied if applicable</returns>
     public double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, bool includeContents = true)
     {
+        var context = PricingContext.ForSell(currentGrid, _station.GetOwningStation(currentGrid)); // Forge-Change
+        return GetPriceWithVendingDiscount(uid, currentGrid, includeContents, context); // Forge-Change
+    }
+
+    // Forge-Change-Start: context-aware sell pricing with vending discount
+    private double GetPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, bool includeContents, in PricingContext context)
+    {
         var ev = new PriceCalculationEvent();
         ev.Price = 0;
         RaiseLocalEvent(uid, ref ev);
@@ -280,8 +321,8 @@ public sealed partial class PricingSystem : EntitySystem
             return ev.Price;
 
         var price = ev.Price;
-        price += GetMaterialsPrice(uid);
-        price += GetSolutionsPrice(uid);
+        price += GetMaterialsPrice(uid, context);
+        price += GetSolutionsPrice(uid, context);
 
         // Can't use static price with stackprice
         var oldPrice = price;
@@ -290,7 +331,7 @@ public sealed partial class PricingSystem : EntitySystem
         if (oldPrice.Equals(price))
         {
             // Use the vending machine discount version of static price
-            price += GetStaticPriceWithVendingDiscount(uid, currentGrid);
+            price += GetStaticPriceWithVendingDiscount(uid, currentGrid, context);
         }
 
         if (includeContents && TryComp<ContainerManagerComponent>(uid, out var containers))
@@ -299,13 +340,14 @@ public sealed partial class PricingSystem : EntitySystem
             {
                 foreach (var ent in container.ContainedEntities)
                 {
-                    price += GetPriceWithVendingDiscount(ent, currentGrid);
+                    price += GetPriceWithVendingDiscount(ent, currentGrid, true, context);
                 }
             }
         }
 
         return price;
     }
+    // Forge-Change-End
 
     // Begin Frontier - GetPrice variant that uses predicate
     /// <summary>
@@ -338,12 +380,18 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetMaterialsPrice(EntityUid uid)
     {
+        return GetMaterialsPrice(uid, PricingContext.Appraise);
+    }
+
+    // Forge-Change-Start: context-aware material & solution pricing
+    private double GetMaterialsPrice(EntityUid uid, in PricingContext context)
+    {
         double price = 0;
 
         if (HasComp<MaterialComponent>(uid) &&
             TryComp<PhysicalCompositionComponent>(uid, out var composition))
         {
-            var matPrice = GetMaterialPrice(composition);
+            var matPrice = GetMaterialPrice(composition, context);
             if (TryComp<StackComponent>(uid, out var stack))
                 matPrice *= stack.Count;
 
@@ -355,13 +403,18 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetMaterialsPrice(EntityPrototype prototype)
     {
+        return GetMaterialsPrice(prototype, PricingContext.Appraise);
+    }
+
+    private double GetMaterialsPrice(EntityPrototype prototype, in PricingContext context)
+    {
         double price = 0;
 
         if (prototype.Components.ContainsKey(Factory.GetComponentName<MaterialComponent>()) &&
             prototype.Components.TryGetValue(Factory.GetComponentName<PhysicalCompositionComponent>(), out var composition))
         {
             var compositionComp = (PhysicalCompositionComponent) composition.Component;
-            var matPrice = GetMaterialPrice(compositionComp);
+            var matPrice = GetMaterialPrice(compositionComp, context);
 
             if (prototype.Components.TryGetValue(Factory.GetComponentName<StackComponent>(), out var stackProto))
             {
@@ -376,22 +429,27 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetSolutionsPrice(EntityUid uid)
     {
+        return GetSolutionsPrice(uid, PricingContext.Appraise);
+    }
+
+    private double GetSolutionsPrice(EntityUid uid, in PricingContext context)
+    {
         var price = 0.0;
 
         var meta = MetaData(uid);
         if (meta.EntityLifeStage < EntityLifeStage.MapInitialized)
-            return GetSolutionsPrice(meta.EntityPrototype);
+            return GetSolutionsPrice(meta.EntityPrototype, context);
 
         foreach (var (_, soln) in _solutionContainerSystem.EnumerateSolutions(uid))
         {
             var solution = soln.Comp.Solution;
             foreach (var (reagent, quantity) in solution.Contents)
             {
-                if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
+                if (!_prototypeManager.HasIndex<ReagentPrototype>(reagent.Prototype))
                     continue;
 
                 // TODO check ReagentData for price information?
-                price += (float) quantity * reagentProto.PricePerUnit;
+                price += (float) quantity * _dynamicPricing.GetReagentUnitPrice(reagent.Prototype, context);
             }
         }
 
@@ -400,25 +458,53 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetSolutionsPrice(EntityPrototype? prototype)
     {
+        return GetSolutionsPrice(prototype, PricingContext.Appraise);
+    }
+
+    private double GetSolutionsPrice(EntityPrototype? prototype, in PricingContext context)
+    {
         var price = 0.0;
 
         if (prototype == null)
             return price;
 
-        foreach (var (_, solution) in _solutionContainerSystem.EnumerateSolutions(prototype))
+        var seenSolutions = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (solId, solution) in _solutionContainerSystem.EnumerateSolutions(prototype))
         {
+            seenSolutions.Add(solId);
             foreach (var (reagent, quantity) in solution.Contents)
             {
-                if (!_prototypeManager.TryIndex<ReagentPrototype>(reagent.Prototype, out var reagentProto))
+                if (!_prototypeManager.HasIndex<ReagentPrototype>(reagent.Prototype))
                     continue;
 
                 // TODO check ReagentData for price information?
-                price += (float) quantity * reagentProto.PricePerUnit;
+                price += (float) quantity * _dynamicPricing.GetReagentUnitPrice(reagent.Prototype, context);
             }
         }
 
+#pragma warning disable CS0612
+        if (prototype.TryComp<SolutionContainerManagerComponent>(out var legacyMgr, Factory) &&
+            legacyMgr.Solutions != null)
+        {
+            foreach (var (solId, solution) in legacyMgr.Solutions)
+            {
+                if (!seenSolutions.Add(solId))
+                    continue;
+
+                foreach (var (reagent, quantity) in solution.Contents)
+                {
+                    if (!_prototypeManager.HasIndex<ReagentPrototype>(reagent.Prototype))
+                        continue;
+
+                    price += (float) quantity * _dynamicPricing.GetReagentUnitPrice(reagent.Prototype, context);
+                }
+            }
+        }
+#pragma warning restore CS0612
+
         return price;
     }
+    // Forge-Change-End
 
     private double GetStackPrice(EntityUid uid)
     {
@@ -452,14 +538,13 @@ public sealed partial class PricingSystem : EntitySystem
 
     private double GetStaticPrice(EntityUid uid)
     {
-        var price = 0.0;
+        return GetStaticPrice(uid, PricingContext.Appraise);
+    }
 
-        if (TryComp<StaticPriceComponent>(uid, out var staticPrice))
-        {
-            price += staticPrice.Price;
-        }
-
-        return price;
+    // Forge-Change-Start: delegate StaticPrice slot resolution to ForgeDynamicPricingSystem
+    private double GetStaticPrice(EntityUid uid, in PricingContext context)
+    {
+        return _dynamicPricing.ResolveBasePrice(uid, context);
     }
 
     /// <summary>
@@ -471,29 +556,29 @@ public sealed partial class PricingSystem : EntitySystem
     /// <returns>The price with vending machine discount applied if applicable</returns>
     public double GetStaticPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid)
     {
-        // Check if this entity has a vending machine discount
-        var discountPrice = _vendingPurchase.GetVendingMachineDiscountPrice(uid, currentGrid);
-        if (discountPrice.HasValue)
-        {
-            return discountPrice.Value;
-        }
+        var context = PricingContext.ForSell(currentGrid, _station.GetOwningStation(currentGrid));
+        return GetStaticPriceWithVendingDiscount(uid, currentGrid, context);
+    }
 
-        // Fall back to normal static price
-        return GetStaticPrice(uid);
+    private double GetStaticPriceWithVendingDiscount(EntityUid uid, EntityUid currentGrid, in PricingContext context)
+    {
+        var basePrice = GetStaticPrice(uid, context);
+        if (_vendingPurchase.WasPurchasedOnGrid(uid, currentGrid))
+            return basePrice * 0.5;
+
+        return basePrice;
     }
 
     private double GetStaticPrice(EntityPrototype prototype)
     {
-        var price = 0.0;
-
-        if (prototype.Components.TryGetValue(Factory.GetComponentName<StaticPriceComponent>(), out var staticProto))
-        {
-            var staticPrice = (StaticPriceComponent) staticProto.Component;
-            price += staticPrice.Price;
-        }
-
-        return price;
+        return GetStaticPrice(prototype, PricingContext.Appraise);
     }
+
+    private double GetStaticPrice(EntityPrototype prototype, in PricingContext context)
+    {
+        return _dynamicPricing.ResolveBasePrice(prototype, context);
+    }
+    // Forge-Change-End
 
     // New Frontiers - Stack Vendor Prices - Gets overwrite values for vendor prices.
     // This code is licensed under AGPLv3. See AGPLv3.txt
@@ -540,6 +625,12 @@ public sealed partial class PricingSystem : EntitySystem
                 afterPredicate?.Invoke(child, subPrice);
             }
         }
+
+        /// Forge-Change-Start: a claimed hulk is worth a fraction of its parts
+        var wfAppraised = new Content.Server._WF.Encounters.Systems.WFGridAppraisedEvent(grid, price);
+        RaiseLocalEvent(grid, ref wfAppraised);
+        price = wfAppraised.Price;
+        /// Forge-Change-End
 
         return price;
     }

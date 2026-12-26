@@ -38,6 +38,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     private List<string> _lastUnavailableProtos = new();
     private bool _freeListings = false;
     private bool _validId = false;
+    private Dictionary<string, int> _prices = new(); // Forge-Change: demand-driven prices
 
     public ShipyardConsoleMenu(ShipyardConsoleBoundUserInterface owner)
     {
@@ -53,6 +54,15 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         UnassignDeedButton.OnPressed += (args) => { OnUnassignDeed?.Invoke(args); };
         RenameButton.OnPressed += OnRenameButtonPressed;
         ShipWikiButton.OnPressed += OnShipWikiButtonPressed; //Forge-Change: wiki redirect button
+        ReadyTabButton.OnPressed += _ => SelectTab(false); // Forge-Change: self-build tab
+        SelfBuildTabButton.OnPressed += _ => SelectTab(true); // Forge-Change: self-build tab
+    }
+
+    // WOLFGATE - an NPC dealer only sells ships; the server refuses these two anyway.
+    public void HideSellControls()
+    {
+        SellShipButton.Visible = false;
+        UnassignDeedButton.Visible = false;
     }
 
 
@@ -118,6 +128,16 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         _engine = id == 0 ? null : _engineStrings[id];
         Engines.SelectId(id);
     }
+    // Forge-Change-Start: self-build tab
+    private bool _selfBuildTab;
+
+    private void SelectTab(bool selfBuild)
+    {
+        _selfBuildTab = selfBuild;
+        PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);
+    }
+    // Forge-Change-End
+
     /// <summary>
     ///     Populates the list of products that will actually be shown, using the current filters.
     /// </summary>
@@ -127,7 +147,20 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
 
         var search = SearchBar.Text.Trim().ToLowerInvariant();
 
+        // Forge-Change-Start: the tabs only matter where both kinds are on sale
         var newVessels = GetVesselPrototypesFromIds(availablePrototypes);
+        var all = newVessels.Concat(GetVesselPrototypesFromIds(unavailablePrototypes)).ToList();
+        var hasSelfBuild = all.Any(v => v!.SelfBuild);
+        var hasReady = all.Any(v => !v!.SelfBuild);
+        TabsContainer.Visible = hasSelfBuild && hasReady;
+        if (!hasSelfBuild)
+            _selfBuildTab = false;
+        else if (!hasReady)
+            _selfBuildTab = true;
+        ReadyTabButton.Disabled = !_selfBuildTab;
+        SelfBuildTabButton.Disabled = _selfBuildTab;
+        // Forge-Change-End
+
         AddVesselsToControls(newVessels, search, free, canPurchase);
 
         var newUnavailableVessels = GetVesselPrototypesFromIds(unavailablePrototypes);
@@ -158,6 +191,9 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     {
         foreach (var prototype in vessels)
         {
+            // Forge-Change: ready ships and bare hulls live on separate tabs
+            if (prototype!.SelfBuild != _selfBuildTab)
+                continue;
             // Filter any ships
             if (_category != null && !prototype!.Category.Equals(_category))
                 continue;
@@ -181,7 +217,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             else if (prototype != null && !prototype.Purchasable) // Mono
                 priceText = Loc.GetString("shipyard-console-menu-listing-voucher");
             else
-                priceText = BankSystemExtensions.ToSpesoString(prototype!.Price);
+                priceText = GetPriceText(prototype!); // Forge-Change: demand-driven prices
 
             var vesselEntry = new VesselRow
             {
@@ -197,6 +233,19 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             Vessels.AddChild(vesselEntry);
         }
     }
+
+    // Forge-Change-Start: demand-driven prices
+    private string GetPriceText(VesselPrototype vessel)
+    {
+        if (!_prices.TryGetValue(vessel.ID, out var price) || vessel.Price <= 0)
+            return BankSystemExtensions.ToSpesoString(vessel.Price);
+
+        var percent = (int) Math.Round((price - vessel.Price) * 100.0 / vessel.Price);
+        return Loc.GetString(price > vessel.Price ? "shipyard-console-price-raised" : "shipyard-console-price-lowered",
+            ("price", BankSystemExtensions.ToSpesoString(price)),
+            ("percent", Math.Abs(percent)));
+    }
+    // Forge-Change-End
 
     /// <summary>
     ///     Populates the list categories that will actually be shown, using the current filters.
@@ -352,6 +401,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         {
             DeedTitle.Text = Loc.GetString("shipyard-console-registered-none"); // Forge-Change: add locale for vessel names
         }
+        _prices = state.Prices; // Forge-Change
         _freeListings = state.FreeListings;
         _validId = state.IsTargetIdPresent;
         PopulateProducts(_lastAvailableProtos, _lastUnavailableProtos, _freeListings, _validId);

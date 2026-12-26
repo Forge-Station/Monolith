@@ -74,9 +74,13 @@
             TsfExecutiveOfficer: [ 1, 1 ]
             TsfSeniorOfficer: [ 1, 1 ]
             TsfSeniorAide: [ 2, 2 ]
-            TsfAmbassador: [ 1, 1 ]
             TsfRanger: [ -1, -1 ]
             TsfRecruit: [ -1, -1 ]
+            TsfSl: [ 2, 2 ]
+            TsfMedic: [ 2, 2 ]
+            TsfEngineer: [ 2, 2 ]
+            TsfCrewOfficer: [ 1, 1 ]
+            TsfCrew: [ 4, 4 ]
           tags:
           - HeadOfPersonnel
           - HeadOfSecurity
@@ -133,12 +137,13 @@
           lobbySortOrder: 2
         - type: StationJobs
           availableJobs:
-            Sheriff: [ 1, 1 ]
-            TsfMarsoc: [ 3, 3 ]
-            Bailiff: [ 3, 3 ]
-            SeniorOfficer: [ 6, 6 ] # Mono
-            Brigmedic: [ 4, 4 ] # Mono
-            Deputy: [ -1, -1 ] # Mono
+            TsfCommandingOfficer: [ 1, 1 ]
+            TsfSl: [ 3, 3 ]
+            TsfCrewOfficer: [ 3, 3 ]
+            TsfSeniorOfficer: [ 6, 6 ]
+            TsfMedic: [ 4, 4 ]
+            TsfRanger: [ -1, -1 ]
+            TsfRecruit: [ -1, -1 ]
             TsfEngineer: [ 4, 4 ]
             TsfBorg: [ 2, 2 ]
           tags:

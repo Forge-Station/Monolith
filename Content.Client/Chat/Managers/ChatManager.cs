@@ -54,6 +54,16 @@ internal sealed partial class ChatManager : IChatManager
                 _consoleHost.ExecuteCommand($"asay \"{CommandParsing.Escape(str)}\"");
                 break;
 
+            // WOLFGATE(Subtle) START: subtle emote channel
+            case ChatSelectChannel.Subtle:
+                _consoleHost.ExecuteCommand($"subtle \"{CommandParsing.Escape(str)}\"");
+                break;
+
+            case ChatSelectChannel.SubtleOOC:
+                _consoleHost.ExecuteCommand($"sooc \"{CommandParsing.Escape(str)}\"");
+                break;
+            // WOLFGATE END
+
             case ChatSelectChannel.Emotes:
                 _consoleHost.ExecuteCommand($"me \"{CommandParsing.Escape(str)}\"");
                 break;

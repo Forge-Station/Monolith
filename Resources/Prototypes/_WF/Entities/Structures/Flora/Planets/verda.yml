@@ -1,0 +1,107 @@
+# Verda's living plants: things to pick, eat and cook, one that heals, one that whips and one that irradiates.
+# Each is a child of a Decor Import flora prototype, so it keeps that plant's sprite and is walk-through; only the
+# tints and the LivingWorld components are new. Names and descriptions are in Locale/_WF/Planets/life_verda.ftl.
+
+# ---- Produce ----
+
+# Forest mushrooms: cook two with water in a big bowl.
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFVerdaMushroom
+  components:
+  - type: Sprite
+    color: "#c9a46a"
+- type: entity
+  parent: FoodSoupMushroom
+  id: WFFoodSoupVerdaMushroom
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 8
+        - ReagentId: Vitamin
+          Quantity: 6
+        - ReagentId: Water
+          Quantity: 6
+# Eat it for bicaridine and kelotane, or cut it into a poultice (WFHealingHerbBase).
+- type: entity
+  parent: WFHealingHerbBase
+  id: WFVerdaShoreSage
+  components:
+  - type: Sprite
+    color: "#9fdcc0"
+# Eaten, a lotus heals a little of everything.
+- type: entity
+  parent: WFWildProduceBase
+  id: WFVerdaLotusBlossom
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/lily.rsi
+    color: "#f2b6d8"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+    - leafy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: Tricordrazine
+          Quantity: 3
+  - type: Tag
+    tags:
+    - Fruit
+# A root that soaks up the soil: grind it for uranium, or eat it and regret it.
+- type: entity
+  parent: WFWildProduceBase
+  id: WFVerdaGlowroot
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/chilly.rsi
+    color: "#9dff8a"
+  - type: PointLight
+    radius: 1.2
+    energy: 0.8
+    color: "#8aff6a"
+  - type: FlavorProfile
+    flavors:
+    - metallic
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Uranium
+          Quantity: 3
+        - ReagentId: Nutriment
+          Quantity: 1
+# Forest floor, 1 to 2 per cent of it: pick for mushrooms.
+- type: entity
+  parent: [ GoonMushroomsType1, WFVerdaSoftPlant ]
+  id: WFVerdaPlantMushroom
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    layers:
+    - state: mushroom1
+      map: [ "plant" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.55,0.55", color: "#9a8a78" }
+          False: { scale: "1,1", color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    regrowTime: 600
+    harvestTime: 1
+    table: !type:AllSelector
+      children:
+      - id: WFVerdaMushroom
+        amount: !type:RangeNumberSelector
+          range: 1, 3

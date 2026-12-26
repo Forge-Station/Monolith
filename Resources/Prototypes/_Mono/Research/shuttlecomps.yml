@@ -13,7 +13,6 @@
   - GCSMediumUpgradeCircuitboard # Forge-Change
   - AdvancedRadarConsoleCircuitboard
   - ComputerIFFCircuitboard
-  - MachineDriveCTLA25Circuitboard
   - LargeThrusterMachineCircuitboard
   - LargeAPCLightElectronics
   - LargeAPCMediumElectronics
@@ -31,9 +30,7 @@
   discipline: Experimental
   tier: 3
   cost: 45000
-  recipeUnlocks:
-  - MachineDriveCTLA25sCircuitboard
-  - MachineDriveCTLA50Circuitboard
+  recipeUnlocks: [] # Forge: FTL drive boards removed
   technologyPrerequisites:
   - ShuttleAdvancedComponents
   - PortableFission

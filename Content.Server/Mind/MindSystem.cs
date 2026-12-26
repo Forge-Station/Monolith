@@ -3,6 +3,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Server.Ghost;
 using Content.Server.Mind.Commands;
+using Content.Shared._Forge.Leviathans.Components; // Forge-Change
 using Content.Shared.Database;
 using Content.Shared.Ghost;
 using Content.Shared.Mind;
@@ -196,6 +197,11 @@ public sealed partial class MindSystem : SharedMindSystem
         if (entity == mind.OwnedEntity)
             return;
 
+        /// Forge-Change-Start: leviathans are AI only, whatever tries to put a mind in one
+        if (HasComp<LeviathanSectorHabitatComponent>(entity))
+            return;
+        /// Forge-Change-End
+
         Dirty(mindId, mind);
         MindContainerComponent? component = null;
         var alreadyAttached = false;
@@ -368,6 +374,11 @@ public sealed partial class MindSystem : SharedMindSystem
 
     public override void ControlMob(NetUserId user, EntityUid target)
     {
+        /// Forge-Change-Start: leviathans are AI only
+        if (HasComp<LeviathanSectorHabitatComponent>(target))
+            return;
+        /// Forge-Change-End
+
         var (mindId, mind) = GetOrCreateMind(user);
 
         if (mind.CurrentEntity == target)

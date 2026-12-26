@@ -1,0 +1,26 @@
+- type: entity
+  id: WFAsfSuitStoragePathfinder
+  parent: SuitStorageBase
+  suffix: ASF, Pathfinder modsuit
+  components:
+  - type: AccessReader
+    access: [["WFAsfSecurity"]]
+  - type: StorageFill
+    contents:
+    - id: WFAsfClothingModsuitFieldPowerCell
+    - id: ClothingMaskBreath
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled
+
+- type: entity
+  id: WFAsfSuitStorageEVA
+  parent: SuitStorageBase
+  suffix: ASF, EVA suit
+  components:
+  - type: StorageFill
+    contents:
+    - id: WFAsfClothingOuterEVA
+    - id: WFAsfClothingHeadEVA
+    - id: ClothingMaskBreath
+    - id: OxygenTankFilled
+    - id: NitrogenTankFilled

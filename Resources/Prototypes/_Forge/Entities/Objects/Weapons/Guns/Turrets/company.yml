@@ -1,0 +1,230 @@
+#region USSP
+- type: entity
+  abstract: true
+  id: WeaponTurretUSSPBase
+  name: USSP turret
+  suffix: USSP
+  components:
+  - type: NpcFactionMember
+    factions:
+    - USSPTurret
+  - type: TurretCommandLink
+    faction: USSP
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPShotgun
+  name: USSP shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPShotgunPackingGraph
+    node: WeaponTurretUSSPShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPSniper
+  name: USSP sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPSniperPackingGraph
+    node: WeaponTurretUSSPSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretUSSPBase]
+  id: WeaponTurretUSSPMachinegun
+  name: USSP machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretUSSPMachinegunPackingGraph
+    node: WeaponTurretUSSPMachinegunPacked
+
+#region PDV
+- type: entity
+  absstract: true
+  id: WeaponTurretPDVBase
+  name: PDV turret
+  suffix: PDV
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PirateNF
+  - type: TurretCommandLink
+    faction: PDV
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretPDVBase]
+  id: WeaponTurretPDVShotgun
+  name: PDV shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretPDVShotgunPackingGraph
+    node: WeaponTurretPDVShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretPDVBase]
+  id: WeaponTurretPDVSniper
+  name: PDV sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretPDVSniperPackingGraph
+    node: WeaponTurretPDVSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretPDVBase]
+  id: WeaponTurretPDVMachinegun
+  name: PDV machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretPDVMachinegunPackingGraph
+    node: WeaponTurretPDVMachinegunPacked
+
+#region VG
+- type: entity
+  abstract: true
+  id: WeaponTurretVGBase
+  name: Viper Group turret
+  suffix: VG
+  components:
+  - type: NpcFactionMember
+    factions:
+    - VGTurret
+  - type: TurretCommandLink
+    faction: VG
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGShotgun
+  name: Viper Group shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGShotgunPackingGraph
+    node: WeaponTurretVGShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGSniper
+  name: Viper Group sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGSniperPackingGraph
+    node: WeaponTurretVGSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretVGBase]
+  id: WeaponTurretVGMachinegun
+  name: Viper Group machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretVGMachinegunPackingGraph
+    node: WeaponTurretVGMachinegunPacked
+
+#Ship
+- type: entity
+  abstract: true
+  id: WeaponTurretShipBase
+  name: ship turret
+  description: A ship turret. It obeys this ship's turret command console.
+  suffix: Mercenary
+  components:
+  - type: NpcFactionMember
+    factions:
+    - ShipTurret
+  - type: TurretCommandLink
+    faction: Ship
+
+#region Mercenary
+- type: entity
+  parent: [BaseWeaponCommandBallisticTurret, WeaponTurretShipBase]
+  id: WeaponTurretMercenary
+  name: mercenary ballistic turret
+  components:
+  - type: NpcFactionMember
+    factions:
+    - ShipTurret
+  - type: TurretCommandLink
+    faction: Ship
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretMercenaryPackingGraph
+    node: WeaponTurretMercenaryPacked
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretShipBase]
+  id: WeaponTurretMercenaryShotgun
+  name: mercenary shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretMercenaryShotgunPackingGraph
+    node: packed
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretShipBase]
+  id: WeaponTurretMercenarySniper
+  name: mercenary sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretMercenarySniperPackingGraph
+    node: packed
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretShipBase]
+  id: WeaponTurretMercenaryMachinegun
+  name: mercenary machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretMercenaryMachinegunPackingGraph
+    node: packed
+
+
+#region Adventure
+- type: entity
+  parent: [BaseWeaponCommandBallisticTurret, WeaponTurretShipBase]
+  id: WeaponTurretAdventurer
+  name: adventurer ballistic turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretAdventurerPackingGraph
+    node: WeaponTurretAdventurerPacked
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretShipBase]
+  id: WeaponTurretAdventurerShotgun
+  name: adventurer shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretAdventurerShotgunPackingGraph
+    node: packed
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretShipBase]
+  id: WeaponTurretAdventurerSniper
+  name: adventurer sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretAdventurerSniperPackingGraph
+    node: packed
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretShipBase]
+  id: WeaponTurretAdventurerMachinegun
+  name: adventurer machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretAdventurerMachinegunPackingGraph
+    node: packed

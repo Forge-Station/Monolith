@@ -147,6 +147,9 @@ public abstract partial class SharedReactorPartSystem : EntitySystem
             }
 
             var burncomp = EnsureComp<DamageOnInteractComponent>(uid);
+            // Forge-Change: a freshly added component has no damage until the part heats up; a null required
+            // field cannot be serialized and made every grid with a cold reactor part unsavable
+            burncomp.Damage ??= new();
 
             if (component.Temperature == Atmospherics.T20C)
             {

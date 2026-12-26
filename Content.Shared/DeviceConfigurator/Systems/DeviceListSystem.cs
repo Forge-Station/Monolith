@@ -35,6 +35,23 @@ public sealed partial class DeviceListSystem : EntitySystem
         ent.Comp.Devices.Clear();
     }
 
+    /// Forge-Change-Start: a list loaded from a map may have devices with no back-reference, so deleting one left
+    /// its uid in the list and every state sent to a client logged a resolve error.
+    [SubscribeLocalEvent]
+    private void OnListStartup(Entity<DeviceListComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Devices.RemoveWhere(device => TerminatingOrDeleted(device)) > 0)
+            Dirty(ent);
+
+        foreach (var device in ent.Comp.Devices)
+        {
+            var linked = EnsureComp<LinkedDeviceNetworkComponent>(device);
+            if (linked.DeviceLists.Add(ent))
+                DirtyField(device, linked, nameof(LinkedDeviceNetworkComponent.DeviceLists));
+        }
+    }
+    /// Forge-Change-End
+
     public IEnumerable<EntityUid> GetAllDevices(Entity<DeviceListComponent?> ent)
     {
         return !_deviceListQuery.Resolve(ent.Owner, ref ent.Comp) ? [] : ent.Comp.Devices;
@@ -62,7 +79,10 @@ public sealed partial class DeviceListSystem : EntitySystem
                 ? DeviceLocalizationHelpers.GetAddressFromId(deviceNet)
                 : $"UID: {deviceUid.ToString()}";
 
-            devices.Add(new LocDeviceAddress(deviceNet.Address, deviceNet.Prefix), (deviceUid, address));
+            // Forge-Change: devices that have not been given a network address yet all share 0000-0000.
+            // The second insert threw and the atmos alerts computer died on every tick.
+            if (!devices.TryAdd(new LocDeviceAddress(deviceNet.Address, deviceNet.Prefix), (deviceUid, address)))
+                continue;
         }
 
         return devices;

@@ -1,0 +1,15 @@
+# Forge-Change: restored from Wolfgate, lost when the _WF prototypes were reorganised
+- type: construction
+  name: tether anchor eye
+  id: WFTetherAnchorEye
+  graph: WFTetherAnchorEye
+  startNode: start
+  targetNode: eye
+  category: construction-category-utilities
+  description: A padeye rope or cable can be tied off to. Bolts to any deck tile.
+  icon:
+    sprite: _WF/Tether/anchor_eye.rsi
+    state: icon
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true

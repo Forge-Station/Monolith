@@ -4,8 +4,10 @@
 
 using System.Linq;
 using Content.Server._Mono.AmmoLoader;
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Shared._Lua.AmmoLoader;
 using Content.Shared._Mono.AmmoLoader;
+using Content.Shared._Mono.ShipGuns; // Forge-Change
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Weapons.Ranged;
@@ -22,6 +24,26 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
     [Dependency] private readonly SharedContainerSystem _containers = default!;
     [Dependency] private readonly UserInterfaceSystem _ui = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+
+    private float _uiAccumulator;
+
+    public override void Update(float frameTime)
+    {
+        // Forge-Change: keep an open loader window on the guns of this ship.
+        _uiAccumulator += frameTime;
+        if (_uiAccumulator < 1f)
+            return;
+
+        _uiAccumulator = 0f;
+        var query = EntityQueryEnumerator<AmmoLoaderComponent>();
+        while (query.MoveNext(out var uid, out var comp))
+        {
+            if (!_ui.IsUiOpen(uid, AmmoLoaderUiKey.Key))
+                continue;
+
+            UpdateUi((uid, comp));
+        }
+    }
 
     public override void Initialize()
     {
@@ -40,11 +62,13 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             subs.Event<AmmoLoaderEjectAllMessage>(OnEjectAll);
             subs.Event<AmmoLoaderLoadTurretMessage>(OnLoadTurret);
             subs.Event<AmmoLoaderUnloadTurretMessage>(OnUnloadTurret);
+            subs.Event<AmmoLoaderReplenishMessage>(OnReplenish); // Forge-Change
         });
     }
 
     private void OnUiOpened(Entity<AmmoLoaderComponent> ent, ref BoundUIOpenedEvent args)
     {
+        _ammoLoader.RefreshGridGuns(ent); // Forge-Change
         _ammoLoader.EjectEmptyContainers(ent, args.Actor);
         UpdateUi(ent);
     }
@@ -86,7 +110,8 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             return;
 
         if (AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, ent.Comp) +
-            AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, args.EntityUid) > ent.Comp.MaxCapacity)
+            AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, args.EntityUid) > ent.Comp.MaxCapacity ||
+            !ShipAmmoStorage.CanFit(EntityManager, ent.Comp, args.EntityUid, out _)) // Forge-Change: class caps
         {
             args.Cancel();
             return;
@@ -159,6 +184,14 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             UpdateUi(ent);
     }
 
+    // Forge-Change
+    private void OnReplenish(Entity<AmmoLoaderComponent> ent, ref AmmoLoaderReplenishMessage args)
+    {
+        _ammoLoader.RefreshGridGuns(ent);
+        _ammoLoader.TryReplenish(ent, args.Actor, force: true); // Forge-Change: the button forces a refill
+        UpdateUi(ent);
+    }
+
     private void OnUnloadTurret(Entity<AmmoLoaderComponent> ent, ref AmmoLoaderUnloadTurretMessage args)
     {
         if (!TryGetEntity(args.Turret, out var turret) || turret == null)
@@ -168,10 +201,17 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             UpdateUi(ent);
     }
 
-    private void UpdateUi(Entity<AmmoLoaderComponent> ent)
+    public void UpdateUi(Entity<AmmoLoaderComponent> ent)
+    {
+        _ui.SetUiState(ent.Owner, AmmoLoaderUiKey.Key, BuildState(ent));
+    }
+
+    // Forge-Change: the state is built apart so a gunnery console can show it too.
+    public AmmoLoaderBoundUserInterfaceState BuildState(Entity<AmmoLoaderComponent> ent)
     {
         var filledGroups = new Dictionary<string, int>();
         var emptyGroups = new Dictionary<string, int>();
+        var kinds = new Dictionary<string, ShipAmmoKind>(); // Forge-Change
         var currentCount = 0;
 
         foreach (var contained in ent.Comp.Container.ContainedEntities)
@@ -179,6 +219,8 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             var protoId = MetaData(contained).EntityPrototype?.ID;
             if (protoId == null)
                 continue;
+
+            kinds[protoId] = ShipAmmoStorage.GetKind(EntityManager, contained); // Forge-Change
 
             if (AmmoLoaderCapacity.IsEmptyAmmoContainer(EntityManager, contained))
             {
@@ -196,10 +238,10 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
 
         var groupList = filledGroups
             .OrderBy(kvp => kvp.Key)
-            .Select(kvp => new AmmoLoaderInventoryGroup(kvp.Key, kvp.Value))
+            .Select(kvp => new AmmoLoaderInventoryGroup(kvp.Key, kvp.Value) { Kind = kinds[kvp.Key] })
             .Concat(emptyGroups
                 .OrderBy(kvp => kvp.Key)
-                .Select(kvp => new AmmoLoaderInventoryGroup(kvp.Key, kvp.Value, isEmpty: true)))
+                .Select(kvp => new AmmoLoaderInventoryGroup(kvp.Key, kvp.Value, isEmpty: true) { Kind = kinds[kvp.Key] }))
             .ToList();
 
         var linkedTurrets = new List<AmmoLoaderLinkedTurret>();
@@ -217,6 +259,7 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
                 out var ammoCapacity,
                 out var canModifyAmmo);
 
+            // Forge-Change-Start: feed profile and status for the gun table.
             linkedTurrets.Add(new AmmoLoaderLinkedTurret(
                 GetNetEntity(turret),
                 turretProto,
@@ -224,7 +267,16 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
                 loadedAmmo,
                 ammoCount,
                 ammoCapacity,
-                canModifyAmmo));
+                canModifyAmmo)
+            {
+                FeedMode = _ammoLoader.GetFeedMode(turret),
+                PreferredAmmo = _ammoLoader.GetPreferredAmmo(turret),
+                Status = _ammoLoader.GetGunStatus(ent, turret),
+                CompatibleAmmo = _ammoLoader.GetCompatibleAmmo(ent, turret),
+                LocalPosition = Transform(turret).LocalPosition,
+                GunType = CompOrNull<ShipGunTypeComponent>(turret)?.Type ?? ShipGunType.Other,
+            });
+            // Forge-Change-End
         }
 
         var state = new AmmoLoaderBoundUserInterfaceState(
@@ -233,6 +285,8 @@ public sealed class AmmoLoaderUiSystem : EntitySystem
             currentCount,
             ent.Comp.MaxCapacity,
             ent.Comp.MaxConnections);
-        _ui.SetUiState(ent.Owner, AmmoLoaderUiKey.Key, state);
+        state.ClassUsage = ShipAmmoStorage.BuildUsage(EntityManager, ent.Comp); // Forge-Change
+        state.LoaderPosition = Transform(ent).LocalPosition; // Forge-Change
+        return state;
     }
 }

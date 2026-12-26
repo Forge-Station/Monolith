@@ -1,0 +1,7 @@
+# One scavenged augment, picked from augments.yml by price: the bare part or organ, or the autosurgeon for an
+# upgrade. Found only on the floors of wrecks (the spawner is in the wreck debris floor list). The spawner marks
+# it as worth what the augment sells back for, so it is rare.
+
+- type: entityTable
+  id: WFAugmentScavengeTable
+  table: !type:WFAugmentSelector {}

@@ -352,7 +352,91 @@
 
   timerNormal: "#6098d0"
 
+# НаноТразен — насыщенный тёмно-синий (глубже ТСФ), лого/футер NT
 
+- type: secApUiTheme
+
+  id: SecApUiThemeTrauma
+
+  showLogo: true
+
+  showFooter: true
+
+  showOsStripe: true
+
+  logoTexture: /Textures/Interface/Nano/ntlogo.svg.png
+
+  windowBackground: "#1d392d"
+
+  windowBorder: "#44635a"
+
+  contentBackground: "#11271a"
+
+  contentBorder: "#094823"
+
+  closeButton: "#44635a"
+
+  divider: "#3f1329"
+
+  listPanelBackground: "#0a1e12"
+
+  listPanelBorder: "#2f4e47"
+
+  createSquadPanelBackground: "#081438"
+
+  createSquadPanelBorder: "#2f4e47"
+
+  cardBackground: "#11271a"
+
+  cardBorder: "#1d392d"
+
+  entryBackground: "#1d392d"
+
+  entryBorder: "#2f4e47"
+
+  memberAliveBackground: "#1d392d"
+
+  memberAliveBorder: "#4a7367"
+
+  memberDeadBackground: "#1d392d"
+
+  memberDeadBorder: "#09361b"
+
+  memberDeadText: "#4b8c79"
+
+  tabActive: "#3d7165"
+
+  tabInactive: "#166b58"
+
+  heading: "#166b58"
+
+  text: "#2f5747"
+
+  subText: "#37735b"
+
+  placeholder: "#2f4e47"
+
+  buttonBackground: "#094823"
+
+  buttonBorder: "#66867d"
+
+  lineEditBackground: "#1d392d"
+
+  optionBackground: "#081438"
+
+  tabActiveBackground: "#094823"
+
+  tabInactiveBackground: "#0a1e12"
+
+  panelBackground: "#1d392d"
+
+  timerOverdue: "#a04848"
+
+  timerCritical: "#a05848"
+
+  timerWarning: "#a06848"
+
+  timerNormal: "#b8a080"
 
 # СИВ / Империя — античное золото
 

@@ -1,0 +1,31 @@
+- type: entity
+  parent: WFCrashBurst
+  id: WFCrashCountdownBurst
+  name: ent-WFCrashCountdownBurst
+  components:
+  - type: Sprite
+    scale: 0.65, 0.65
+  - type: PointLight
+    radius: 2
+    energy: 1
+
+# Visual only: no fire stacks, atmosphere, damage or explosion component.
+- type: entity
+  id: WFCrashCountdownFlame
+  categories: [ HideSpawnMenu ]
+  name: ent-WFCrashCountdownFlame
+  components:
+  - type: Sprite
+    sprite: Effects/fire.rsi
+    scale: 0.65, 0.65
+    drawdepth: Effects
+    noRot: true
+    layers:
+    - state: "1"
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 5
+  - type: PointLight
+    color: "#ff9e42"
+    radius: 1.5
+    energy: 0.6

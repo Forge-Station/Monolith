@@ -1,0 +1,49 @@
+- type: cargoProduct
+  id: ForgeForgePlateKitPolymerT1
+  icon:
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  product: ForgePlateKitPolymerT1
+  cost: 600
+  category: cargoproduct-category-name-armorplate
+  group: market
+
+- type: cargoProduct
+  id: ForgeForgePlateKitSteelT1
+  icon:
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  product: ForgePlateKitSteelT1
+  cost: 1000
+  category: cargoproduct-category-name-armorplate
+  group: market
+
+- type: cargoProduct
+  id: ForgeForgePlateKitCeramicT1
+  icon:
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  product: ForgePlateKitCeramicT1
+  cost: 2000
+  category: cargoproduct-category-name-armorplate
+  group: market
+
+- type: cargoProduct
+  id: ForgeForgePlateKitAblativeT1
+  icon:
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  product: ForgePlateKitAblativeT1
+  cost: 2000
+  category: cargoproduct-category-name-armorplate
+  group: market
+
+- type: cargoProduct
+  id: ForgeForgePlateKitSteelT2
+  icon:
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  product: ForgePlateKitSteelT2
+  cost: 6000
+  category: cargoproduct-category-name-armorplate
+  group: market

@@ -6,6 +6,7 @@ using Content.Shared.Examine;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Storage;
 using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
 
 namespace Content.Server._Forge.Xenomorphs;
 
@@ -24,6 +25,7 @@ public sealed partial class ForgeXenoOrganSystem : EntitySystem
     [Dependency] private ActionContainerSystem _actionContainer = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
 
     public override void Initialize()
     {
@@ -41,6 +43,12 @@ public sealed partial class ForgeXenoOrganSystem : EntitySystem
 
     private void OnHostInit(Entity<ForgeXenoOrganHostComponent> ent, ref MapInitEvent args)
     {
+        if (!ent.Comp.Harvestable)
+        {
+            GrantInnateActions(ent);
+            return;
+        }
+
         _containers.EnsureContainer<Container>(ent, ForgeXenoOrganHostComponent.ContainerId);
 
         foreach (var organ in ent.Comp.Organs)
@@ -60,6 +68,21 @@ public sealed partial class ForgeXenoOrganSystem : EntitySystem
                 Amount = 1,
                 MaxAmount = 1,
             });
+        }
+    }
+
+    /// <summary>
+    /// Gives the host the actions its glands would carry, without spawning the glands.
+    /// </summary>
+    private void GrantInnateActions(Entity<ForgeXenoOrganHostComponent> ent)
+    {
+        foreach (var organ in ent.Comp.Organs)
+        {
+            if (!_prototypes.Index(organ).TryGetComponent<ForgeXenoOrganComponent>(out var gland, EntityManager.ComponentFactory))
+                continue;
+
+            foreach (var action in gland.Actions)
+                _actions.AddAction(ent, action);
         }
     }
 

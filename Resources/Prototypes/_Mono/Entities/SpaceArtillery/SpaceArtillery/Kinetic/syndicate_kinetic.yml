@@ -13,7 +13,7 @@
   description: A large, twin-barrelled scatter cannon, firing bursts of canister shot to shred any incoming missiles or potential boarders. Uses a self loading mechanism similar to the anaconda handgun.
   components:
   - type: StaticPrice
-    price: 250
+    price: 2000 # Forge-Change: ship rebalance B
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/adder.rsi
     layers:
@@ -32,7 +32,7 @@
     ports:
     - Toggle
   - type: Gun
-    fireRate: 5
+    fireRate: 1.25 # Forge-Change: ship rebalance B
     recoil: 10 # 2/5x
     projectileSpeed: 230
     minAngle: 0
@@ -79,7 +79,7 @@
   description: A heavy 90mm autocannon of syndicate design, created during the corporate war. Made for shattering opponent destroyers. Uses a self loading mechanism similar to the anaconda handgun.
   components:
   - type: StaticPrice
-    price: 2000
+    price: 4000 # Forge-Change: ship rebalance B
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/fang.rsi
     layers:
@@ -99,7 +99,7 @@
     projectileSpeed: 240
     minAngle: 0
     maxAngle: 4
-    burstCooldown: 2
+    burstCooldown: 5.78 # Forge-Change: ship rebalance B
     burstFireRate: 5
     shotsPerBurst: 5
     selectedMode: Burst
@@ -190,7 +190,7 @@
     minAngle: 0
     maxAngle: 3
     fireRate: 0.3
-    burstCooldown: 10
+    burstCooldown: 14.6 # Forge-Change: ship rebalance B
     burstFireRate: 2
     shotsPerBurst: 3
     selectedMode: Burst

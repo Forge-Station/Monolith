@@ -1,0 +1,133 @@
+# Vaults appear in the far worldgen rings (see _Mono/Entities/World/Biome/basic.yml), harder guards further out.
+
+- type: entity
+  parent: MarkerBase
+  id: ForgeDroneVaultLootMarker
+  name: drone vault loot
+  description: Gets loot of the kind the vault stores, as good as the drones that guard it.
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _NF/Markers/general.rsi
+      state: questionmark
+      color: red
+  - type: DroneVaultLootMarker
+
+- type: entity
+  abstract: true
+  parent: MarkerBase
+  id: ForgeDroneVaultSpawnerBase
+  name: drone vault spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: DroneVaultSpawner
+    vaults:
+      ForgeDroneVaultArmory: 1
+      ForgeDroneVaultResearch: 1
+      ForgeDroneVaultCargo: 1
+
+- type: entity
+  parent: ForgeDroneVaultSpawnerBase
+  id: ForgeDroneVaultSpawnerT1
+  suffix: T1
+  categories: [ Spawner ]
+  components:
+  - type: DroneVaultSpawner
+    droneCount: 3
+    drones:
+      ForgeDroneAttackT1A: 2
+      ForgeDroneAttackT1B: 2
+      ForgeDroneDefenseT1A: 2
+      ForgeDroneDefenseT1B: 2
+      ForgeDroneRamT1A: 2
+      ForgeDroneRamT1B: 2
+      ForgeDroneEmpT1: 2
+
+- type: entity
+  parent: ForgeDroneVaultSpawnerBase
+  id: ForgeDroneVaultSpawnerT12
+  suffix: T1-T2
+  categories: [ Spawner ]
+  components:
+  - type: DroneVaultSpawner
+    droneCount: 3
+    drones:
+      ForgeDroneAttackT12: 3
+      ForgeDroneDefenseT12: 3
+      ForgeDroneRamT12: 3
+      ForgeDroneEmpT12: 2
+
+- type: entity
+  parent: ForgeDroneVaultSpawnerBase
+  id: ForgeDroneVaultSpawnerT2
+  suffix: T2
+  categories: [ Spawner ]
+  components:
+  - type: DroneVaultSpawner
+    droneCount: 2
+    drones:
+      ForgeDroneAttackT2: 3
+      ForgeDroneDefenseT2: 3
+      ForgeDroneRamT2: 3
+      ForgeDroneEmpT2: 2
+
+- type: entity
+  parent: ForgeDroneVaultSpawnerT2
+  id: ForgeDroneVaultSpawnerT2Far
+  suffix: T2, Far
+  categories: [ Spawner ]
+  components:
+  - type: DroneVaultSpawner
+    droneCount: 3
+
+# A lone drone with no vault, for systems that call drones in.
+- type: entity
+  parent: MarkerBase
+  id: ForgeDroneSpawnerT1
+  name: drone spawner
+  suffix: T1
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: DroneVaultSpawner
+    drones:
+      ForgeDroneAttackT1A: 1
+      ForgeDroneAttackT1B: 1
+      ForgeDroneDefenseT1A: 1
+      ForgeDroneDefenseT1B: 1
+      ForgeDroneRamT1A: 1
+      ForgeDroneRamT1B: 1
+
+# The drones waiting for the crew of the round start scenario in which they go down with their ship.
+- type: entity
+  parent: MarkerBase
+  id: ForgeDroneSpawnerAmbush
+  name: drone ambush spawner
+  suffix: T2
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+  - type: DroneVaultSpawner
+    droneCount: 3
+    distance: 800
+    drones:
+      ForgeDroneAttackT2: 3
+      ForgeDroneDefenseT2: 3
+      ForgeDroneRamT2: 3
+      ForgeDroneEmpT2: 2
+
+# No vaults in space a faction holds.
+- type: wfDroneSources
+  id: ForgeDroneVaults
+  spawners:
+  - ForgeDroneVaultSpawnerT1
+  - ForgeDroneVaultSpawnerT12
+  - ForgeDroneVaultSpawnerT2
+  - ForgeDroneVaultSpawnerT2Far

@@ -112,6 +112,7 @@ ui-bs-transmitter-total-money-received-label = Получено:
 ui-bs-transmitter-history-total-money-transfer-label = Всего заработано:
 ui-bs-transmitter-history-total-energy-received-label = Всего Передано:
 ui-bs-transmitter-automatic-energy-sales = Автоматическая продажа энергии
+ui-bs-transmitter-automatic-energy-sales-treasury = Автоматическая продажа энергии (в казну владельца POI)
 ui-bs-transmitter-password = Пароль:
 
 ui-bs-authentication-title = Аутентификация

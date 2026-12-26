@@ -37,6 +37,12 @@
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
+  # WOLFGATE(Xenonids): RMC's wall rule, sharp xeno claws break it in 20 hits and blunter ones not at all
+  - type: ReceiverXenoClaws
+    maxHealth: 1300
+    hitsToDestroy: 20
+  # WOLFGATE(Xenonids): walls hold up resin doors and membranes, as RMC's walls do
+  - type: XenoConstructionSupport
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -130,9 +136,9 @@
       Brute:
         collection: WolfgateBulletImpactConcrete
   - type: Sprite
-    sprite: Structures/Walls/brick.rsi
+    sprite: _Forge/Structures/Walls/brick.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/brick.rsi
+    sprite: _Forge/Structures/Walls/brick.rsi # Forge-Change
   - type: RCDDeconstructable
     cost: 6
     delay: 8
@@ -170,9 +176,9 @@
   name: brass wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/brass.rsi
+    sprite: _Forge/Structures/Walls/brass.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/brass.rsi
+    sprite: _Forge/Structures/Walls/brass.rsi # Forge-Change
   - type: Construction
     graph: Girder
     node: brassWall
@@ -319,9 +325,9 @@
   name: gold wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/gold.rsi
+    sprite: _Forge/Structures/Walls/gold.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/gold.rsi
+    sprite: _Forge/Structures/Walls/gold.rsi # Forge-Change
   - type: Construction
     graph: Girder
     node: goldWall
@@ -373,9 +379,9 @@
   name: plasma wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/plasma.rsi
+    sprite: _Forge/Structures/Walls/plasma.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/plasma.rsi
+    sprite: _Forge/Structures/Walls/plasma.rsi # Forge-Change
   - type: Construction
     graph: Girder
     node: plasmaWall
@@ -420,10 +426,10 @@
   suffix: indestructible
   components:
   - type: Sprite
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi # Forge-Change
   - type: PaintableWall # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/plastitanium.rsi
+    sprite: _Forge/Structures/Walls/plastitanium.rsi # Forge-Change
   - type: IconSmooth
     key: walls-plastitanium
     states:
@@ -551,9 +557,9 @@
     - Diagonal
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/plastitanium-diagonal.rsi
+    sprite: _Forge/Structures/Walls/plastitanium-diagonal.rsi # Forge-Change
     state: state0
   - type: IconSmooth
     key: walls-plastitanium
@@ -590,9 +596,9 @@
   name: reinforced wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid-reinforced.rsi
+    sprite: _Forge/Structures/Walls/solid-reinforced.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/solid-reinforced.rsi
+    sprite: _Forge/Structures/Walls/solid-reinforced.rsi # Forge-Change
     state: full
   - type: Construction
     graph: Girder
@@ -663,9 +669,9 @@
   suffix: rusted
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid-reinforced-rust.rsi
+    sprite: _Forge/Structures/Walls/solid-reinforced-rust.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/solid-reinforced-rust.rsi
+    sprite: _Forge/Structures/Walls/solid-reinforced-rust.rsi # Forge-Change
     state: full
   - type: Construction
     graph: Girder
@@ -704,9 +710,9 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/reinforced-diagonal.rsi
+    sprite: _Forge/Structures/Walls/reinforced-diagonal.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/reinforced-diagonal.rsi
+    sprite: _Forge/Structures/Walls/reinforced-diagonal.rsi # Forge-Change
     state: state0
   - type: IconSmooth
     key: walls
@@ -755,9 +761,9 @@
   suffix: indestructible
   components:
   - type: Sprite
-    sprite: Structures/Walls/marble.rsi
+    sprite: _Forge/Structures/Walls/marble.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/marble.rsi
+    sprite: _Forge/Structures/Walls/marble.rsi # Forge-Change
   - type: IconSmooth
     key: walls-marble
     states:
@@ -814,9 +820,9 @@
   name: silver wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/silver.rsi
+    sprite: _Forge/Structures/Walls/silver.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/silver.rsi
+    sprite: _Forge/Structures/Walls/silver.rsi # Forge-Change
   - type: Construction
     graph: Girder
     node: silverWall
@@ -859,9 +865,9 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/shuttle-diagonal.rsi
+    sprite: _Forge/Structures/Walls/shuttle-diagonal.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/shuttle-diagonal.rsi
+    sprite: _Forge/Structures/Walls/shuttle-diagonal.rsi # Forge-Change
     state: state0
 #  - type: Reflect - Mono
 #    reflectProb: 1
@@ -935,10 +941,10 @@
   - type: RadiationBlocker
     resistance: 5
   - type: Sprite
-    sprite: Structures/Walls/shuttle.rsi
+    sprite: _Forge/Structures/Walls/shuttle.rsi # Forge-Change
   - type: PaintableWall # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/shuttle.rsi
+    sprite: _Forge/Structures/Walls/shuttle.rsi # Forge-Change
     state: full
   - type: Construction
     graph: Girder
@@ -1006,13 +1012,13 @@
   name: solid wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid.rsi
+    sprite: _Forge/Structures/Walls/solid.rsi # Forge-Change
   - type: WallReplacementMarker
   - type: Construction
     graph: Girder
     node: wall
   - type: Icon
-    sprite: Structures/Walls/solid.rsi
+    sprite: _Forge/Structures/Walls/solid.rsi # Forge-Change
   - type: RCDDeconstructable
     cost: 6
     delay: 8
@@ -1052,9 +1058,9 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/solid-diagonal.rsi
+    sprite: _Forge/Structures/Walls/solid-diagonal.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/solid-diagonal.rsi
+    sprite: _Forge/Structures/Walls/solid-diagonal.rsi # Forge-Change
     state: state0
   - type: ShipRepairable
     repairTime: 2
@@ -1073,9 +1079,9 @@
   suffix: rusted
   components:
   - type: Sprite
-    sprite: Structures/Walls/solid-rust.rsi
+    sprite: _Forge/Structures/Walls/solid-rust.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/solid-rust.rsi
+    sprite: _Forge/Structures/Walls/solid-rust.rsi # Forge-Change
     state: full
   - type: Construction
     graph: Girder
@@ -1114,9 +1120,9 @@
   name: exodermis wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/exo.rsi
+    sprite: _Forge/Structures/Walls/exo.rsi # Forge-Change
   - type: IconSmooth
     key: walls-exo
     states:
@@ -1156,9 +1162,9 @@
   name: reinforced exodermis
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo-reinforced.rsi
+    sprite: _Forge/Structures/Walls/exo-reinforced.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/exo-reinforced.rsi
+    sprite: _Forge/Structures/Walls/exo-reinforced.rsi # Forge-Change
     state: full
   - type: Appearance
   - type: GenericVisualizer
@@ -1212,9 +1218,9 @@
   name: xenoborg wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/exo-borg.rsi
+    sprite: _Forge/Structures/Walls/exo-borg.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/exo-borg.rsi
+    sprite: _Forge/Structures/Walls/exo-borg.rsi # Forge-Change
   - type: IconSmooth
     key: walls-exo-borg
     states:
@@ -1234,10 +1240,10 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/exo-borg-diagonal.rsi
+    sprite: _Forge/Structures/Walls/exo-borg-diagonal.rsi # Forge-Change
     state: state0
   - type: Icon
-    sprite: Structures/Walls/exo-borg-diagonal.rsi
+    sprite: _Forge/Structures/Walls/exo-borg-diagonal.rsi # Forge-Change
     state: state0
   - type: IconSmooth
     key: walls-exo-borg
@@ -1256,9 +1262,9 @@
   name: uranium wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/uranium.rsi
+    sprite: _Forge/Structures/Walls/uranium.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/uranium.rsi
+    sprite: _Forge/Structures/Walls/uranium.rsi # Forge-Change
   - type: Construction
     graph: Girder
     node: uraniumWall
@@ -1317,9 +1323,9 @@
       Brute:
         collection: WolfgateBulletImpactWood
   - type: Sprite
-    sprite: Structures/Walls/wood.rsi
+    sprite: _Forge/Structures/Walls/wood.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/wood.rsi
+    sprite: _Forge/Structures/Walls/wood.rsi # Forge-Change
   - type: Construction
     graph: Barricade
     node: woodWall
@@ -1376,9 +1382,9 @@
     tags:
     - Wall
   - type: Sprite
-    sprite: Structures/Walls/web.rsi
+    sprite: _Forge/Structures/Walls/web.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/web.rsi
+    sprite: _Forge/Structures/Walls/web.rsi # Forge-Change
   - type: Destructible
     thresholds:
     - trigger:
@@ -1446,9 +1452,9 @@
     tags:
     - Wall
   - type: Sprite
-    sprite: Structures/Walls/mining.rsi
+    sprite: _Forge/Structures/Walls/mining.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/mining.rsi
+    sprite: _Forge/Structures/Walls/mining.rsi # Forge-Change
   - type: IconSmooth
     key: walls
     states:
@@ -1493,9 +1499,9 @@
   components:
   - type: Sprite
     drawdepth: Walls
-    sprite: Structures/Walls/mining-diagonal.rsi
+    sprite: _Forge/Structures/Walls/mining-diagonal.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/mining-diagonal.rsi
+    sprite: _Forge/Structures/Walls/mining-diagonal.rsi # Forge-Change
     state: state0
   # Forge-Change-Start
   - type: RCDDeconstructable # Frontier
@@ -1599,9 +1605,9 @@
   name: concrete wall
   components:
   - type: Sprite
-    sprite: Structures/Walls/concrete.rsi
+    sprite: _Forge/Structures/Walls/concrete.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/concrete.rsi
+    sprite: _Forge/Structures/Walls/concrete.rsi # Forge-Change
   - type: RCDDeconstructable
     cost: 6
     delay: 8
@@ -1657,9 +1663,9 @@
     - Wall
   - type: Sprite
     drawdepth: SmallObjects #so bullets pass 'through'
-    sprite: Structures/Walls/card.rsi
+    sprite: _Forge/Structures/Walls/card.rsi # Forge-Change
   - type: Icon
-    sprite: Structures/Walls/card.rsi
+    sprite: _Forge/Structures/Walls/card.rsi # Forge-Change
     state: full
   # - type: Construction
   #   graph: Cardwall

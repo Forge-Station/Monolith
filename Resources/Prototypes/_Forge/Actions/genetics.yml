@@ -48,26 +48,39 @@
 
 - type: entity
   id: ActionGeneticSlimeTransform
-  name: Slime transformation
-  description: Shift between a flesh blob and a slimeperson body. Tears tissue for 5 slash.
+  name: Flesh collapse
+  description: Collapse into a clot of flesh or stand up again. Tears tissue for 5 slash.
   components:
   - type: InstantAction
     itemIconStyle: NoItem
     icon:
-      sprite: Mobs/Aliens/slimes.rsi
-      state: blue_adult_slime
+      sprite: _Forge/Genetics/flesh.rsi
+      state: blob
     event: !type:GeneticSlimeTransformActionEvent
     useDelay: 5
 
 - type: entity
   id: ActionGeneticBoneWeapon
-  name: Grow bone blade
-  description: Grow or retract a bone blade. Growing costs 15 slash.
+  name: Pull out a bone
+  description: Pull a bone spear out of the body, or put it back. Pulling costs 15 slash.
   components:
   - type: InstantAction
     itemIconStyle: NoItem
     icon:
-      sprite: Objects/Weapons/Melee/armblade.rsi
+      sprite: _Forge/Genetics/bone_spear.rsi
       state: icon
     event: !type:GeneticBoneWeaponActionEvent
     useDelay: 8
+
+- type: entity
+  id: ActionGeneticBoneArmor
+  name: Bone armor
+  description: Grow bone armor over the body, or draw it back in. Growing costs 20 slash. Needs free head and outer clothing slots.
+  components:
+  - type: InstantAction
+    itemIconStyle: NoItem
+    icon:
+      sprite: _Forge/Genetics/bone_armor.rsi
+      state: icon
+    event: !type:GeneticBoneArmorActionEvent
+    useDelay: 30

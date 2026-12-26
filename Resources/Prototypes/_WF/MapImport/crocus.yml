@@ -1,0 +1,4357 @@
+# Imported from Wolfgate: the Crocus city maps (Resources/Maps/_Mono/Crocus) use these prototypes.
+# Construction components are left out; the RKR/40 and QLG-20 underbarrel launchers need systems this fork lacks.
+
+# _CE/Entities/Structures/water.yml
+
+- type: entity
+  parent: CEWater
+  id: CEWaterCrocus
+  suffix: Crocus
+  components:
+  - type: SpeedModifierContacts
+    walkSpeedModifier: 0.2
+    sprintSpeedModifier: 0.2
+  - type: DamageContacts
+    damage:
+      types:
+        Asphyxiation: 5 # Dont leave me yo
+
+# _Goobstation/Catalog/Fills/Crates/service.yml
+
+- type: entity
+  id: CrateRadioStationVinyls
+  parent: CrateGenericSteel
+  name: vinyls crate
+  description: A crate with 12 vinyls so you'll NEVER play the same song twice, they come in sleeves!
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: RandomVinylSleeve
+        rolls: !type:ConstantNumberSelector
+          value: 12
+
+# _Goobstation/Entities/Objects/Fun/vinyls.yml
+
+- type: entity
+  name: "vinyl disk: Also sprach Zarathustra"
+  id: VinylDiskAlsoSprach
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: white-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Goobstation/RadioStation/music/PMMUSIC/Also-Sprach-Zarathustra-PM-Music.ogg
+
+# _Mono/Catalogs/Fills/Crates/misc.yml
+
+- type: entity
+  id: CrateVinylsDeltarisk
+  name: vinyls crate 'deltarisk'
+  parent: CrateGenericSteel
+  description: A faded crate from some bygone era. It's a miracle the contents still play.
+  components:
+  - type: StorageFill
+    contents:
+      - id: VinylDiskNulbBallsfish
+        amount: 1
+      - id: VinylDiskNulbChronograph
+        amount: 1
+      - id: VinylDiskNulbCrueltyEngines
+        amount: 1
+      - id: VinylDiskNulbDueTime
+        amount: 1
+      - id: VinylDiskNulbInterloc
+        amount: 1
+      - id: VinylDiskNulbReRecalled
+        amount: 1
+      - id: VinylDiskNulbSeige
+        amount: 1
+      - id: VinylDiskNulbTimeout
+        amount: 1
+
+- type: entity
+  id: CrateVinylsNulb
+  name: vinyls crate 'nulb'
+  parent: CrateGenericSteel
+  description: A faded crate from some bygone era. It's a miracle the contents still play.
+  components:
+  - type: StorageFill
+    contents:
+      - id: VinylDiskNulbEmulator
+        amount: 1
+      - id: VinylDiskNulbEruption
+        amount: 1
+      - id: VinylDiskNulbEverpresence
+        amount: 1
+      - id: VinylDiskNulbHakonechloa
+        amount: 1
+      - id: VinylDiskNulbHyperacusis
+        amount: 1
+      - id: VinylDiskNulbImDown
+        amount: 1
+      - id: VinylDiskNulbRecalled
+        amount: 1
+      - id: VinylDiskNulbTakeYourTime
+        amount: 1
+
+# _Mono/Catalogs/VendingMachines/Inventories/ground_war.yml
+
+- type: vendingMachineInventory
+  id: CrocusPDVArmory
+  startingInventory:
+    Magazine556x45mmFMJ: 4294967295
+    AmmoBox556x45mmFMJ: 4294967295
+    Magazine9x19mmSubMachineGunFMJ: 4294967295
+    AmmoBox9x19mmFMJ: 4294967295
+    # GEAR
+    #MapJianghui: 4294967295
+    PinpointerSyndicateCrocusBeacon: 4294967295
+    FlashlightSeclite: 4294967295
+    WeaponFlareGun: 4294967295
+    Flare: 4294967295
+    Floodlight: 4294967295
+    PowerCellMedium: 4294967295
+    ExtendedEmergencyNitrogenTankFilled: 4294967295 # cuz voxes
+    # ATTACHMENTS
+    GunAttachmentGripErebusLight: 4294967295
+    GunAttachmentGripErebusLAM: 4294967295
+    # MEDS
+    Tourniquet: 4294967295
+
+- type: vendingMachineInventory
+  id: CrocusTSFArmory
+  startingInventory:
+    Magazine68x52mmCaseless: 4294967295
+    AmmoBox68x52mmCaseless: 4294967295
+    Magazine45_ACPSubMachineGunFMJ: 4294967295
+    AmmoBox45_ACPFMJ: 4294967295
+    # GEAR
+    #MapJianghui: 4294967295
+    PinpointerSyndicateCrocusBeacon: 4294967295
+    FlashlightSeclite: 4294967295
+    WeaponFlareGun: 4294967295
+    Flare: 4294967295
+    Floodlight: 4294967295
+    PowerCellMedium: 4294967295
+    ExtendedEmergencyNitrogenTankFilled: 4294967295 # cuz voxes
+    # ATTACHMENTS
+    GunAttachmentGripErebusLight: 4294967295
+    GunAttachmentGripErebusLAM: 4294967295
+    # MEDS
+    Tourniquet: 4294967295
+
+# _Mono/Entities/Clothing/Eyes/glasses.yml
+
+- type: entity
+  parent: ClothingEyesBase
+  id: ClothingEyesBallisticGogglesRedCrocus
+  name: anti-flash goggles
+  description: A pair of ballistic goggles with red lenses to block intense light. Works for welding eye protection too.
+  suffix: Crocus
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/Eyes/Glasses/ballistic_goggles_red.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Eyes/Glasses/ballistic_goggles_red.rsi
+  - type: GroupExamine
+  - type: IdentityBlocker
+    coverage: EYES
+
+# _Mono/Entities/Markers/Spawners/jobs.yml
+
+- type: entity
+  id: SpawnPointCrocusDockworker
+  parent: SpawnPointJobBase
+  name: Jianghui Dockworker
+  suffix: Crocus
+  components:
+  - type: SpawnPoint
+    job_id: CrocusDockworker
+  - type: Sprite
+    sprite: _NF/Markers/jobs.rsi
+    layers:
+    - state: green
+
+- type: entity
+  id: SpawnPointTsfInfantry
+  parent: SpawnPointJobBase
+  name: TSF Infantry
+  components:
+  - type: SpawnPoint
+    job_id: TsfInfantry
+  - type: Sprite
+    sprite: _NF/Markers/jobs.rsi
+    layers:
+    - state: green
+
+- type: entity
+  id: SpawnPointPDVInfantry
+  parent: SpawnPointJobBase
+  name: PDV Infantry
+  components:
+  - type: SpawnPoint
+    job_id: PdvInfantry
+  - type: Sprite
+    sprite: Structures/Decoration/banner.rsi
+    state: banner-red
+
+# _Mono/Entities/Objects/Fun/vinyls.yml
+
+- type: entity
+  name: "vinyl disk: Timeout!"
+  id: VinylDiskNulbTimeout
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: pink-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/timeout.ogg
+
+- type: entity
+  name: "vinyl disk: SEIGE!" # not a typo
+  id: VinylDiskNulbSeige
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: yellow-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/seige.ogg
+
+- type: entity
+  name: "vinyl disk: RE-Recalled"
+  id: VinylDiskNulbReRecalled
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: lightishred-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/rerecalled.ogg
+
+- type: entity
+  name: "vinyl disk: Interloc"
+  id: VinylDiskNulbInterloc
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: purple-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/interloc.ogg
+
+- type: entity
+  name: "vinyl disk: Due Time"
+  id: VinylDiskNulbDueTime
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: green-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/duetime.ogg
+
+- type: entity
+  name: "vinyl disk: Cruelty Engines"
+  id: VinylDiskNulbCrueltyEngines
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: forgotten-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/crueltyengines.ogg
+
+- type: entity
+  name: "vinyl disk: Chronograph"
+  id: VinylDiskNulbChronograph
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: glossy-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/chronograph.ogg
+
+- type: entity
+  name: "vinyl disk: Ballsfish"
+  id: VinylDiskNulbBallsfish
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: cyan-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/ballsfish.ogg
+
+- type: entity
+  name: "vinyl disk: Take Your TIME"
+  id: VinylDiskNulbTakeYourTime
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: darkblue-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/takeyourtime.ogg
+
+- type: entity
+  name: "vinyl disk: Recalled"
+  id: VinylDiskNulbRecalled
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: lightishred-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/recalled.ogg
+
+- type: entity
+  name: "vinyl disk: I'm Down"
+  id: VinylDiskNulbImDown
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: green-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/imdown.ogg
+
+- type: entity
+  name: "vinyl disk: Hyperacusis"
+  id: VinylDiskNulbHyperacusis
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: lightblue-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/hyperacusis.ogg
+
+- type: entity
+  name: "vinyl disk: Hakonechloa"
+  id: VinylDiskNulbHakonechloa
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: purple-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/hakonechloa.ogg
+
+- type: entity
+  name: "vinyl disk: Everpresence"
+  id: VinylDiskNulbEverpresence
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: orange-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/everpresence.ogg
+
+- type: entity
+  name: "vinyl disk: Eruption"
+  id: VinylDiskNulbEruption
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: red-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/eruption.ogg
+
+- type: entity
+  name: "vinyl disk: EMULATOR"
+  id: VinylDiskNulbEmulator
+  parent: BaseVinylDisk
+  components:
+  - type: Sprite
+    state: blue-vinyl-disk
+  - type: Vinyl
+    song:
+      path: /Audio/_Mono/RadioStation/music/nulb/emulator.ogg
+
+# _Mono/Entities/Objects/Specific/Crocus/tracker.yml
+
+- type: entity
+  id: PinpointerSyndicateCrocusBeacon
+  parent: PinpointerSyndicateNuclear
+  name: radio-uplink beacon pinpointer
+  description: Points to the nearest radio uplink beacon for TSF/PDV objectives. Only works on the current level of the user, so you might be missing some under/above you.
+  suffix: Crocus Beacons
+  components:
+  - type: Pinpointer
+    component: SyndicateFOB # I'm not making another nothingburger component for this. LPB & uplink beacons are mutually exclusive anyways.
+    targetName: radio uplink beacon
+
+# _Mono/Entities/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.yml
+
+- type: entity
+  name: shotgun shell box (12 gauge blanks)
+  parent: AmmoProvider12_gaugeShotgunShell
+  id: AmmoBox12_gaugeBlank
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeBlank
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+
+# _Mono/Entities/Objects/Weapons/Guns/Ammunition/Cartridges/12_gauge.yml
+
+- type: entity
+  id: ShellShotgun12_gaugeBlank
+  name: shotgun shell (12 gauge blank)
+  description: Someone forgot the gunpowder.
+  parent: BaseShellShotgun12_gauge
+  components:
+  - type: Sprite
+    layers:
+    - state: blank
+      map: [ "enum.AmmoVisualLayers.Base" ]
+  - type: CartridgeAmmo
+    proto: Pellet12_gaugeBlank
+    muzzleFlash: null
+    soundGunshot:
+      path: /Audio/Weapons/click.ogg
+  - type: SpentAmmoVisuals
+    state: "blank"
+
+# _Mono/Entities/Objects/Weapons/Guns/Ammunition/Projectiles/Explosive.yml
+
+- type: entity
+  id: MyokoRocket
+  name: myoko rocket
+  description: くそ!
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Weapons/Guns/Launchers/myoko_inhands_32x.rsi
+    layers:
+    - state: projectile
+  - type: ExplodeOnTrigger
+  - type: TimedDespawn
+    lifetime: 7
+  - type: Explosive
+    explosionType: MicroBomb
+    maxIntensity: 10 # 180 brute dmg/tile
+    intensitySlope: 6
+    totalIntensity: 35
+    canCreateVacuum: false
+  - type: PointLight
+    radius: 4
+    color: orange
+    energy: 1
+  - type: Projectile
+    damage:
+      types:
+        Structural: 2000
+
+# _Mono/Entities/Objects/Weapons/Guns/Ammunition/Projectiles/roulette.yml
+
+- type: entity
+  id: Pellet12_gaugeBlank
+  name: blank discharge
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  components:
+  - type: Sprite
+    layers:
+    - state: bullet
+      color: "#ffffff00"
+  - type: Projectile
+    impactEffect: null
+    damage: {}
+    soundHit: null
+
+# _Mono/Entities/Objects/Weapons/Guns/LMGs/pdv.yml
+
+- type: entity
+  name: PD-VI PKMS (5.56x45mm)
+  parent: [BaseWeaponLightMachineGun, BaseGunWieldable]
+  id: WeaponLMGPKMS
+  description: A light machine gun chambered in 5.56x45mm, accepts both box and standard magazines. The weight of the machine gun make it hard to wield easily.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-icon.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: GunWieldBonus
+    minAngle: -1
+    maxAngle: 0
+  - type: Gun
+    minAngle: 1 # forcewield anyways
+    maxAngle: 12
+    angleIncrease: 1
+    angleDecay: 12
+    fireRate: 8 # same as L6, but more accurate and heavier
+    selectedMode: FullAuto
+    damageModifier: 1.1 # Don't walk in front of a MG.
+    availableModes:
+    - SemiAuto
+    - FullAuto
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/heavy_rifle_1.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/lmg_cock.ogg
+    soundBoltClosed:
+      path: /Audio/Weapons/Guns/Bolt/lmg_bolt_closed.ogg
+    soundBoltOpened:
+      path: /Audio/Weapons/Guns/Bolt/lmg_bolt_open.ogg
+  - type: Item
+    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-inhands.rsi
+    shape:
+    - 0,0,6,3
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: AmmoBox556x45mmFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/lmg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/lmg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine556x45mmBox
+          - Magazine556x45mmAmmoBox
+          - Magazine556x45mmFMJ
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge556x45mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge556x45mmFMJ
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Clothing
+    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-inhands.rsi
+  - type: StaticPrice
+    price: 2500
+  - type: GunRequiresWield
+  - type: HeldSpeedModifier
+  - type: ClothingSpeedModifier
+    sprintModifier: 1
+    walkModifier: 1
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.6
+    sprintModifier: 0.5
+  - type: WieldDelay
+    baseDelay: 1.2
+    modifiedDelay: 1.2
+    preventFiring: true
+
+# _Mono/Entities/Objects/Weapons/Guns/Launchers/launchers.yml
+
+- type: entity
+  name: MMC F/87 "Myoko" LAW
+  parent: [ BaseItem ]
+  id: WeaponLauncherMyoko
+  description: A diposable light anti-tank launcher produced by MMC. Due to the (obvious) security concerns of having these available to employees, acquisition is limited to company kiosks for special use cases, and blueprints are not distributed.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Weapons/Guns/Launchers/myoko.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Clothing
+    sprite: _Mono/Objects/Weapons/Guns/Launchers/myoko_inhands_32x.rsi
+    slots:
+    - Back
+    - suitStorage
+  - type: Gun
+    minAngle: 0
+    maxAngle: 4
+    projectileSpeed: 80
+    fireRate: 0.5
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/launcher.ogg
+  - type: BallisticAmmoProvider
+    proto: MyokoRocket
+    capacity: 1
+    cycleable: false
+  - type: MagazineVisuals
+    magState: mag
+    steps: 2
+    zeroVisible: true
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  - type: Wieldable
+  - type: GunRequiresWield
+  - type: WieldDelay
+    baseDelay: 1.1
+    modifiedDelay: 1.1
+    preventFiring: true
+  - type: Appearance
+  - type: Item
+    sprite: _Mono/Objects/Weapons/Guns/Launchers/myoko_inhands_32x.rsi
+    storedRotation: -90
+    size: Normal
+    shape:
+    - 0,0,0,3
+  - type: StaticPrice
+    price: 500
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+  - type: WieldedCrosshair
+    rsi:
+      sprite: _RMC14/Interface/MousePointer/explosive_mouse.rsi
+      state: all
+
+# _Mono/Entities/Objects/Weapons/Guns/Shotguns/shotguns.yml
+
+- type: entity
+  name: roulette shotgun
+  parent: [BaseWeaponShotgun, BaseGunWieldable]
+  id: WeaponShotgunBuckshot
+  description: Smells like despair, greed, and fear. Careful, now...
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Shotguns/pump.rsi
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,4,1
+    sprite: Objects/Weapons/Guns/Shotguns/pump_inhands_64x.rsi
+  - type: Clothing
+    sprite: Objects/Weapons/Guns/Shotguns/pump.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 1.5
+  - type: BallisticAmmoProvider
+    capacity: 10
+    proto: null
+    autoCycle: true
+    fireInLoadOrder: true
+    whitelist:
+      tags:
+      - ShellShotgun12_gaugeBuckshot
+  - type: RouletteShotgun
+
+# _Mono/Entities/Structures/Architecture/Ladders/stairs.yml
+
+- type: entity
+  id: MonoCEZLevelLadderRMCKutjevoRightCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_kutjevo_right_cap
+
+- type: entity
+  id: MonoCEZLevelsLadderRMCBase
+  name: stairs
+  abstract: true
+  suffix: ZLEVELS
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/stairs.rsi
+
+- type: entity
+  id: MonoCEZLevelLadderRMCKutjevoFull
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_kutjevo_full
+
+- type: entity
+  id: MonoCEZLevelLadderRMCFull
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_full
+
+- type: entity
+  id: MonoCEZLevelLadderRMCLeftCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_left_cap
+
+- type: entity
+  id: MonoCEZLevelLadderRMCFullSoloCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_solo_cap
+
+- type: entity
+  id: MonoCEZLevelLadderRMCKutjevoCorner
+  suffix: Corner
+  parent:
+  - CEZLevelLadderCornerBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_kutjevo_full_corner
+
+- type: entity
+  id: MonoCEZLevelLadderRMCKutjevoLeftCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_kutjevo_left_cap
+
+- type: entity
+  id: MonoCEZLevelLadderRMCRightCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_right_cap
+
+- type: entity
+  id: MonoCEZLevelLadderRMCKutjevoFullSoloCap
+  parent:
+  - CEZLevelLadderBase
+  - MonoCEZLevelsLadderRMCBase
+  components:
+  - type: Sprite
+    state: p_stair_kutjevo_solo_cap
+
+# _Mono/Entities/Structures/Machines/CrocusVendors/bundles.yml
+
+- type: entity
+  id: CMVendorBundleSurgery
+  name: surgical kit
+  description: A full set of surgical tools & a sterile mask.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: CMVendorBundle
+    bundle:
+    - Hemostat
+    - SawElectric
+    - Drill
+    - Cautery
+    - Retractor
+    - Scalpel
+    - BoneGel
+    - ClothingMaskSterile
+
+- type: entity
+  id: CMVendorBundleNightvision
+  name: NODs kit
+  description: Helmet-attached night vision goggles and their mount.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/HelmetAttachment/basic_optoelectronics_nvgs.rsi
+    state: icon
+  - type: CMVendorBundle
+    bundle:
+    - ClothingHelmetAttachmentNVGsBasic
+    - ClothingHelmetCoverHelmetMount
+
+# _Mono/Entities/Structures/Machines/CrocusVendors/crocus_vendors.yml
+
+- type: entity
+  parent: ColMarTechBase
+  id: ColMarTechEquipmentPDV
+  name: PDV automated infantry equipment rack
+  description: An automated rack hooked up to a colossal storage of standard-issue equipment.
+  suffix: Crocus
+  components:
+  - type: Sprite
+    sprite: _Crescent/Structures/armoryPF.rsi
+    layers:
+    - state: off
+    - state: normal-unshaded
+      shader: unshaded
+  - type: CMAutomatedVendor
+    pointsType: CrocusPoints
+    sections:
+    - name: Longarm
+      choices: { Longarm: 1 }
+      entries:
+      - id: WeaponRifleVympel
+        name: M-32 Vympel (5.56x45mm)
+        recommended: true
+        points: 1
+      - id: WeaponSubMachineGunC20r
+        name: C-20r (9x19mm)
+        recommended: true
+      - id: WeaponSubMachineGunMla73
+        name: MlA-73 (6.35x40mm caseless)
+        points: 2
+      - id: WeaponLMGPKMS
+        name: PKMS (5.56x45mm)
+        points: 2
+      - id: WeaponShotgunKammerer
+        name: Kammerer (12 gauge)
+    - name: Longarm Ammo
+      choices: { LongarmAmmo: 8 }
+      entries:
+      - id: Magazine556x45mmFMJ
+        name: 30-round magazine (5.56x45mm)
+      - id: AmmoBox556x45mmFMJ
+        name: 80-round ammo box (5.56x45mm)
+      - id: Magazine9x19mmSubMachineGunFMJ
+        name: 30-round magazine (9x19mm)
+      - id: AmmoBox9x19mmFMJ
+        name: 80-round ammo box (9x19mm)
+      - id: Magazine635x40mmCaseless
+        name: 30-round magazine (6.35x40mm caseless)
+      - id: AmmoBox635x40mmCaseless
+        name: 80-round magazine (6.35x40mm caseless)
+      - id: AmmoBox12_gaugeBuckshot
+        name: 32-round shell box (12 gauge buckshot)
+      - id: AmmoBox12_gaugeSlug
+        name: 32-round shell box (12 gauge slug)
+      - id: AmmoBox12_gaugeFlare
+        name: 32-round shell box (12 gauge flare)
+      - id: 40mmGrenadeFragmentation
+        name: 40mm fragmentation grenade
+        recommended: true
+      - id: 40mmGrenadeThermobaric
+        name: 40mm thermobaric grenade
+        recommended: true
+      - id: 40mmGrenadeBaton
+        name: 40mm baton grenade
+      - id: 40mmGrenadeFlash
+        name: 40mm flash grenade
+    - name: Sidearm
+      choices: { Sidearm: 1 }
+      entries:
+      - id: WeaponPistolViper
+        name: PT-45A Viper (9x19mm)
+      - id: WeaponRevolverPython
+        name: Python (.357 magnum)
+    - name: Sidearm Ammo
+      choices: { SidearmAmmo: 4 }
+      entries:
+      # NO AMMO BOX FOR THE SIDEARM!! It gets it from primary ammo anyways.
+      - id: Magazine9x19mmPistolFMJ
+        name: 19-round magazine (9x19mm)
+      - id: SpeedLoader357_magnumFMJ
+        name: 6-round speedloader (.357 magnum)
+      - id: AmmoBox357_magnumFMJ
+        name: 32-round ammo box (.357 magnum)
+    - name: Attachments
+      choices: { Attachments: 1 }
+      entries:
+      - id: GunAttachmentSuppressorMulticalRifle
+        name: MULTI-CAL rifle suppressor
+        points: 1
+      - id: GunAttachmentSuppressorMulticalPistol
+        name: MULTI-CAL pistol suppressor
+      - id: GunAttachmentGripErebusLAM
+        name: Zenit-PRL LAM
+      - id: GunAttachmentGripPistolLAM
+        name: Soyuz-PRL LAM
+      - id: GunAttachmentGripErebusLight
+        name: LM-300 Light
+    - name: Utilities
+      choices: { Utilities: 3 }
+      entries:
+      - id: CMVendorBundleNightvision
+        name: NODs kit
+        points: 1
+        recommended: true
+      - id: ExGrenade
+        name: explosive grenade
+        recommended: true
+        points: 1
+      - id: GrenadeFlashBang
+        name: flashbang
+        recommended: true
+      - id: SmokeGrenade
+        name: smoke grenade
+        recommended: true
+      - id: BreachingCharge
+        name: breaching charge
+      - id: Floodlight
+        name: floodlight
+      - id: PinpointerSyndicateCrocusBeacon
+        name: radio-uplink beacon pinpointer
+      - id: RemoteSignallerAdvanced
+        name: remote signaller
+      - id: DefibrillatorCompact
+        name: compact defibrillator
+        points: 1
+      - id: HandheldHealthAnalyzer
+        name: handheld health analyzer
+      - id: CMVendorBundleSurgery
+        name: surgical kit
+        points: 1
+      - id: SecBreachingHammer
+        name: breaching hammer
+        points: 1
+      - id: Machete
+        name: machete
+        points: 1
+      - id: WeaponShotgunHelepolis
+        name: UW12-B Helepolis breaching shotgun
+        points: 1
+      - id: WeaponLauncherMyoko
+        name: F/87 "Myoko" LAW
+        points: 2
+    - name: Eyewear
+      choices: { Eyewear: 1 }
+      entries:
+      - id: ClothingEyesHudMedSec
+        name: med-sec HUD
+        recommended: true
+        points: 1
+      - id: ClothingEyesHudSecurity
+        name: security HUD
+        recommended: true
+      - id: ClothingEyesHudMedical
+        name: medical HUD
+      - id: ClothingEyesHudDiagnostic
+        name: diagnostic HUD
+      - id: ClothingEyesBallisticGogglesRedCrocus
+        name: anti-flash goggles
+    - name: Medical Supplies
+      choices: { Meds: 4 }
+      entries:
+      - id: Tourniquet
+        name: tourniquet
+        recommended: true
+      - id: Gauze
+        name: gauze
+        recommended: true
+        points: 1
+      - id: Brutepack
+        name: bruise pack
+      - id: Bloodpack
+        name: blood pack
+      - id: Ointment
+        name: ointment
+    - name: Species Specific
+      choices: { SpeciesSpecific: 2 }
+      entries:
+      - id: ExtendedEmergencyNitrogenTankFilled
+        name: nitrogen air tank
+      - id: PowerCellMedium
+        name: power cell
+
+- type: entity
+  parent: ColMarTechBase
+  id: ColMarTechEquipmentTSF
+  name: TSF automated infantry equipment rack
+  description: An automated rack hooked up to a colossal storage of standard-issue equipment.
+  suffix: Crocus
+  components:
+  - type: Sprite
+    sprite: _Crescent/Structures/armoryPF.rsi
+    layers:
+    - state: off
+    - state: normal-unshaded
+      shader: unshaded
+  - type: CMAutomatedVendor
+    pointsType: CrocusPoints
+    sections:
+    - name: Longarm
+      choices: { Longarm: 1 }
+      entries:
+      - id: WeaponRifleLecter
+        name: QBZ-410 Lecter (6.8x52mm caseless)
+        recommended: true
+        points: 1
+      - id: WeaponSubMachineGunDrozd
+        name: CS/LR-8 Drozd (.45 ACP)
+        recommended: true
+      - id: WeaponLMGGrizzly
+        name: QJY-68 Grizzly (6.8x52mm caseless)
+        points: 2
+      - id: WeaponShotgunKammerer
+        name: Kammerer (12 gauge)
+      - id: WeaponShotgunEnforcer
+        name: Enforcer (12 gauge)
+        points: 1
+    - name: Longarm Ammo
+      choices: { LongarmAmmo: 8 }
+      entries:
+      - id: Magazine68x52mmCaseless
+        name: 30-round magazine (6.8x52mm caseless)
+      - id: AmmoBox68x52mmCaseless
+        name: 80-round ammo box (6.8x52mm caseless)
+      - id: Magazine45_ACPSubMachineGunFMJ
+        name: 30-round magazine (.45 ACP)
+      - id: AmmoBox45_ACPFMJ
+        name: 80-round ammo box (.45 ACP)
+      - id: AmmoBox12_gaugeBuckshot
+        name: 32-round shell box (12 gauge buckshot)
+      - id: AmmoBox12_gaugeSlug
+        name: 32-round shell box (12 gauge slug)
+      - id: AmmoBox12_gaugeFlare
+        name: 32-round shell box (12 gauge flare)
+      - id: 40mmGrenadeFragmentation
+        name: 40mm fragmentation grenade
+        recommended: true
+      - id: 40mmGrenadeThermobaric
+        name: 40mm thermobaric grenade
+        recommended: true
+      - id: 40mmGrenadeBaton
+        name: 40mm baton grenade
+      - id: 40mmGrenadeFlash
+        name: 40mm flash grenade
+    - name: Sidearm
+      choices: { Sidearm: 1 }
+      entries:
+      - id: WeaponPistolMk58
+        name: Mk-58 (.45 ACP)
+      - id: WeaponRevolverMateba
+        name: Mateba (.357 magnum)
+      - id: WeaponPistolViper
+        name: PT-45A Viper (9x19mm)
+    - name: Sidearm Ammo
+      choices: { SidearmAmmo: 4 }
+      entries:
+      # NO AMMO BOX FOR THE SIDEARM!! It gets it from primary ammo anyways.
+      - id: Magazine45_ACPPistolFMJ
+        name: 17-round magazine (.45 ACP)
+      - id: Magazine9x19mmPistolFMJ
+        name: 19-round magazine (9x19mm)
+      - id: SpeedLoader357_magnumFMJ
+        name: 6-round speedloader (.357 magnum)
+      - id: AmmoBox357_magnumFMJ
+        name: 32-round ammo box (.357 magnum)
+    - name: Attachments
+      choices: { Attachments: 1 }
+      entries:
+      - id: GunAttachmentSuppressorMulticalRifle
+        name: MULTI-CAL rifle suppressor
+        points: 1
+      - id: GunAttachmentSuppressorMulticalPistol
+        name: MULTI-CAL pistol suppressor
+      - id: GunAttachmentGripErebusLAM
+        name: Zenit-PRL LAM
+      - id: GunAttachmentGripPistolLAM
+        name: Soyuz-PRL LAM
+      - id: GunAttachmentGripErebusLight
+        name: LM-300 Light
+    - name: Utilities
+      choices: { Utilities: 3 }
+      entries:
+      - id: CMVendorBundleNightvision
+        name: NODs kit
+        points: 1
+        recommended: true
+      - id: ExGrenade
+        name: explosive grenade
+        recommended: true
+        points: 1
+      - id: GrenadeFlashBang
+        name: flashbang
+        recommended: true
+      - id: SmokeGrenade
+        name: smoke grenade
+        recommended: true
+      - id: BreachingCharge
+        name: breaching charge
+      - id: Floodlight
+        name: floodlight
+      - id: PinpointerSyndicateCrocusBeacon
+        name: radio-uplink beacon pinpointer
+      - id: RemoteSignallerAdvanced
+        name: remote signaller
+      - id: DefibrillatorCompact
+        name: compact defibrillator
+        points: 1
+      - id: HandheldHealthAnalyzer
+        name: handheld health analyzer
+      - id: CMVendorBundleSurgery
+        name: surgical kit
+        points: 1
+      - id: SecBreachingHammer
+        name: breaching hammer
+        points: 1
+      - id: CaptainSabre
+        name: captain's sabre # WOLFGATE: label matches the item's name
+        points: 1
+      - id: WeaponShotgunHelepolis
+        name: UW12-B Helepolis breaching shotgun
+        points: 1
+      - id: WeaponLauncherMyoko
+        name: F/87 "Myoko" LAW
+        points: 2
+    - name: Eyewear
+      choices: { Eyewear: 1 }
+      entries:
+      - id: ClothingEyesHudMedSec
+        name: med-sec HUD
+        recommended: true
+        points: 1
+      - id: ClothingEyesHudSecurity
+        name: security HUD
+        recommended: true
+      - id: ClothingEyesHudMedical
+        name: medical HUD
+      - id: ClothingEyesHudDiagnostic
+        name: diagnostic HUD
+      - id: ClothingEyesBallisticGogglesRedCrocus
+        name: anti-flash goggles
+    - name: Medical Supplies
+      choices: { Meds: 4 }
+      entries:
+      - id: Tourniquet
+        name: tourniquet
+        recommended: true
+      - id: Gauze
+        name: gauze
+        recommended: true
+        points: 1
+      - id: Brutepack
+        name: bruise pack
+      - id: Bloodpack
+        name: blood pack
+      - id: Ointment
+        name: ointment
+    - name: Species Specific
+      choices: { SpeciesSpecific: 2 }
+      entries:
+      - id: ExtendedEmergencyNitrogenTankFilled
+        name: nitrogen air tank
+      - id: PowerCellMedium
+        name: power cell
+
+# _Mono/Entities/Structures/Machines/vending_machines.yml
+
+- type: entity
+  parent: VendingMachineTSFGear
+  id: VendingMachinePDVGear
+  name: PDV infantry gear vendor
+  description: Dispenses basic armaments for a PDV platoon.
+  components:
+  - type: VendingMachine
+    pack: CrocusPDVArmory
+
+- type: entity
+  parent: VendingMachineAstroVend
+  id: VendingMachineTSFGear
+  name: TSF infantry armaments vendor
+  description: Dispenses basic armaments for a TSF platoon.
+  suffix: Crocus, DO NOT MAP
+  components:
+  - type: VendingMachine
+    pack: CrocusTSFArmory
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+  - type: MarketModifier
+    mod: 0
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/VendingMachines/drivevend.rsi
+    layers:
+    - state: "off"
+      map: [ "enum.VendingMachineVisualLayers.Base" ]
+    - state: "off"
+      map: [ "enum.VendingMachineVisualLayers.BaseUnshaded" ]
+      shader: unshaded
+    - state: panel
+      map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+
+# _Mono/Entities/Structures/Storage/reagents.yml
+
+- type: entity
+  id: FuelTankHugeFuelFilled
+  parent: FuelTankHugeOil
+  suffix: Full, Welding Fuel
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 20000
+
+- type: entity
+  id: FuelTankHugeOil
+  name: fuel storage tanker
+  description: A large reinforced fuel tank, rated to contain 20ku of reagents.
+  parent: BaseStructure
+  suffix: Empty
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      tank:
+        maxVol: 20000
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 500
+      behaviors:
+      - !type:SolutionExplosionBehavior
+        solution: tank
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ScrapSteel:
+            min: 1
+            max: 3
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Piercing
+        damage: 1000
+      behaviors:
+      - !type:SolutionExplosionBehavior
+        solution: tank
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ScrapSteel:
+            min: 1
+            max: 3
+    - trigger:
+        !type:DamageTrigger
+        damage: 5000
+      behaviors:
+      - !type:SpillBehavior
+        solution: tank
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ScrapSteel:
+            min: 1
+            max: 5
+  - type: Sprite
+    noRot: true
+    sprite: _Crescent/Structures/fueltank.rsi
+    layers:
+    - state: fueltank
+  - type: Occluder
+    enabled: true
+    polygon:
+    - "-1.1,1.1"
+    - "1.1,1.1"
+    - "1.1,-1.1"
+    - "-1.1,-1.1"
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.1,-1.1,1.1,1.1"
+        density: 10000
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+  - type: Animateable
+  - type: InteractionOutline
+  - type: Physics
+  - type: Clickable
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: DrainableSolution
+    solution: tank
+  - type: ReagentTank
+    tankType: Fuel
+  - type: Transform
+    noRot: true
+  - type: PacifismDangerousAttack
+  - type: Explosive
+    explosionType: HardBombShipGun
+    totalIntensity: 6000
+    maxIntensity: 400
+    intensitySlope: 4
+
+# _Mono/Turf/planet.yml
+
+- type: tile
+  id: FloorConcreteSmoothCrocus
+  name: tiles-concrete-smooth-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete-smooth.png
+  variants: 2
+  placementVariants:
+  - 1
+  - 1
+  footstepSounds:
+    collection: FootstepTile
+  heatCapacity: 10000
+  isSubfloor: false
+  indestructible: true
+  # ES START
+  flammability: 0.2
+
+- type: tile
+  id: FloorConcreteMonoCrocus
+  name: tiles-concrete-mono-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Concrete/concrete-mono.png
+  variants: 2
+  placementVariants:
+  - 1
+  - 1
+  footstepSounds:
+    collection: FootstepTile
+  heatCapacity: 10000
+  isSubfloor: false
+  indestructible: true
+  # ES START
+  flammability: 0.2
+
+- type: tile
+  id: FloorPlanetCrocusBedrock
+  parent: BaseFloorPlanet
+  name: tiles-bedrock-crocus
+  sprite: /Textures/_Mono/Tiles/planet/bedrock.png
+  variants: 1
+  isSubfloor: false
+  weather: false
+  footstepSounds:
+    collection: FootstepTile
+  indestructible: true
+
+- type: tile
+  id: FloorPlanetDirtCrocusNoEdge
+  parent: BaseFloorPlanet
+  name: tiles-dirt-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/Dirt/dirt.png
+  variants: 5
+  placementVariants:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  isSubfloor: true
+  weather: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+  indestructible: true
+
+# _Mono/tags.yml
+
+- type: Tag
+  id: Magazine556x45mmAmmoBox
+
+# _Nuclear14/Entities/Structures/Decoration/barrels.yml
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleGreyBarrels2
+  name: three grey barrels
+  description: Three closed grey barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_grey_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleRedBarrels3
+  name: three muted red barrels
+  description: Three closed red barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: quad_red_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14GreyBarrelPartial
+  name: grey barrel
+  description: A slightly open grey barrel. Seems empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: grey_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14DoubleMutedRedBarrels2
+  name: two muted red barrels
+  description: Two closed red barrels. Both appears empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: double_red_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14WarningBarrel
+  name: explosive barrel
+  description: A closed barrel marked with an explosive warning sign.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: warning_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14QuadRedBarrels
+  name: four muted red barrels
+  description: Four closed muted red barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: quad_red_2
+
+- type: entity
+  parent: N14BlackBarrelOpen
+  id: N14BlackBarrelFull
+  suffix: full
+  description: A worn out black barrel. This one looks full of some dark liquid.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: black-full
+    # TODO - fill with some sort of waste product? Maybe just dirty water.
+
+- type: entity
+  parent: N14BaseBarrelOpen
+  id: N14BlackBarrelOpen
+  suffix: open
+  name: black barrel
+  description: A worn out black barrel. The label is torn off. The lid is off and you can see inside.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: black-open
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14BaseBarrelOpen
+  suffix: open
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SolutionContainerManager
+    solutions:
+      barrel:
+        maxVol: 500
+  - type: DrainableSolution
+    solution: barrel
+  - type: ReagentTank
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14DoubleGreyBarrels1
+  name: two grey barrels
+  description: Two closed grey barrels. Both seem empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: double_grey_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14MutedRedBarrelPartial
+  name: muted red barrel
+  description: A slightly open muted red barrel. It seems empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: red_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14LabeledBarrel
+  name: labeled barrel
+  description: A closed labeled barrel. You can't decipher what the label means.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: label_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14WarningBarrelPartial
+  name: explosive barrel
+  description: A slightly open barrel marked with an explosive warning sign.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: warning_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleRedBarrels1
+  name: three muted red barrels
+  description: Three closed red barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_red_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleRedBarrels2
+  name: three muted red barrels
+  description: Three closed red barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_red_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14DoubleGreyBarrels2
+  name: two grey barrels
+  description: Two closed grey barrels. Both seem empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: double_grey_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14QuadGreyBarrels
+  name: four grey barrels
+  description: Four closed grey barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: quad_grey_1
+
+- type: entity
+  parent: N14BurningBarrel
+  id: N14BurningBarrelLit
+  name: burning barrel
+  description: This barrel is smoldering. Toasty
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/burningbarrel.rsi
+    state: burnbarrel_lit
+    netsync: false
+  - type: PointLight
+    color: "#E25822"
+    radius: 1.0
+    energy: 5.0
+    netsync: false
+  - type: LightBehaviour
+    behaviours:
+    - !type:RandomizeBehaviour # immediately make it bright and flickery
+      id: N14burnbarrel_lit
+      interpolate: Nearest
+      minDuration: 0.02
+      maxDuration: 0.06
+      startValue: 6.0
+      endValue: 9.0
+      property: Energy
+      isLooped: true
+  # WOLFGATE(Warmth): a burning barrel warms whoever stands by it
+  - type: EntityRadiusHeater
+    radius: 2.5
+    thermalEnergy: 20000
+    limit: 311
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: N14BurningBarrel
+  name: burnt barrel
+  description: This barrel looks like it once contained a fire.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/burningbarrel.rsi
+    state: burnbarrel
+    netsync: false
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleYellowBarrels3
+  name: three yellow barrels
+  description: Three closed yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_yellow_3
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14WarningBarrelOpen
+  name: explosive barrel
+  description: An open barrel marked with an explosive warning sign.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: warning_3
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleYellowBarrels1
+  name: three yellow barrels
+  description: Three closed yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_yellow_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14GreyBarrel
+  name: grey barrel
+  description: A closed grey barrel. Seems empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: grey_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14BlackBarrel
+  name: black barrel
+  description: A worn out black barrel. The label is torn off.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: black-closed
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleGreyBarrels1
+  name: three grey barrels
+  description: Three closed grey barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_grey_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14HazardBarrel
+  name: hazardous barrel
+  description: A closed hazardous barrel. You can't decipher the hazard diamond.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: hazard_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14MutedRedBarrelP
+  name: marked red barrel
+  description: A closed muted red barrel. It is marked with the letter 'P'.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: red_alt_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14BlueBarrel
+  name: blue barrel
+  description: A blue barrel with a warning sign of. Maybe it contains water?
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: blue-closed
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14DoubleYellowBarrels1
+  name: two yellow barrels
+  description: Two closed yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: double_yellow_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14DoubleYellowBarrels2
+  name: two yellow barrels
+  description: Two closed yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: double_yellow_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleGreyBarrels3
+  name: three grey barrels
+  description: Three closed grey barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_grey_3
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14QuadYellowBarrels
+  name: four muted yellow barrels
+  description: Four closed muted yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: quad_yellow_1
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14MutedRedBarrelOpenP
+  name: marked red barrel
+  description: An open muted red barrel. It is marked with the letter 'P'.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: red_alt_3
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14LabeledBarrelPartial
+  name: labeled barrel
+  description: A slight open labeled barrel. You can't decipher what the label means.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: label_2
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14MutedRedBarrelOpen
+  name: muted red barrel
+  description: An open muted red barrel. It seems empty.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: red_3
+
+# _Nuclear14/Entities/Structures/Decoration/floordecor.yml
+
+- type: entity
+  parent: N14DecorFloorTrashbags1
+  id: N14DecorFloorTrashbags3
+  components:
+  - type: Sprite
+    state: trashbags_3
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorTrashbags1
+  name: trash bags
+  description: some old trash bags
+  components:
+  - type: Sprite
+    state: trashbags_1
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+            radius: 0.20
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard22
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-4
+
+- type: entity
+  parent: N14DecorFloorFood1
+  id: N14DecorFloorFood6
+  components:
+  - type: Sprite
+    state: foodstuff_6
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorFood1
+  name: food stuff
+  description: some old food stuff
+  components:
+  - type: Sprite
+    state: foodstuff_1
+
+- type: entity
+  parent: N14DecorFloorTrashbags1
+  id: N14DecorFloorTrashbags4
+  components:
+  - type: Sprite
+    state: trashbags_4
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile2
+  components:
+  - type: Sprite
+    state: bookpile_2
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorBookPile1
+  name: book pile
+  description: a pile of books
+  components:
+  - type: Sprite
+    state: bookpile_1
+        # add destruction drop for materials
+
+- type: entity
+  parent: N14DecorFloorGlass1
+  id: N14DecorFloorGlass5
+  components:
+  - type: Sprite
+    state: glass_5
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard11
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_we-5
+
+- type: entity
+  parent: N14DecorFloorFood1
+  id: N14DecorFloorFood3
+  components:
+  - type: Sprite
+    state: foodstuff_3
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard17
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-5
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard5
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_ns-5
+
+- type: entity
+  parent: N14DecorFloorPalletStack
+  id: N14DecorFloorBrickStack
+  name: brick stack
+  description: a neat stack of bricks
+  components:
+  - type: Sprite
+    state: brickpile
+  - type: RangedDamageSound # WOLFGATE(Weapons): material bullet impacts
+    soundGroups:
+      Brute:
+        collection: WFBulletImpactConcrete # WOLFGATE(Weapons)
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 800
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+        - BulletImpassable
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: true
+    passthroughdistance: 0.5
+    blocking: 95
+
+- type: entity
+  parent: BaseStructure
+  id: N14DecorFloorPalletStack
+  name: pallet stack
+  description: a stack of wooden pallets
+  suffix: "2 states"
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: pallet_stack
+    netsync: false
+    noRot: true
+  - type: RangedDamageSound # WOLFGATE(Weapons): material bullet impacts
+    soundGroups:
+      Brute:
+        collection: WFBulletImpactWood # WOLFGATE(Weapons)
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+        # add destruction drop for materials
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+        - BulletImpassable
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: true
+    passthroughdistance: 0.5
+    blocking: 20
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false
+
+- type: entity
+  parent: N14DecorFloorFood1
+  id: N14DecorFloorFood2
+  components:
+  - type: Sprite
+    state: foodstuff_2
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard13
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-1
+
+- type: entity
+  parent: N14DecorFloorTrashbags1
+  id: N14DecorFloorTrashbags2
+  components:
+  - type: Sprite
+    state: trashbags_2
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile6
+  components:
+  - type: Sprite
+    state: bookpile_6
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard14
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-2
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorBookstack1
+  name: book stack
+  description: a stack of books
+  components:
+  - type: Sprite
+    state: bookstack_1
+        # add destruction drop for materials
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard3
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_ns-3
+
+- type: entity
+  parent: N14DecorFloorPaper1
+  id: N14DecorFloorPaper3
+  components:
+  - type: Sprite
+    state: papers_3
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorPaper1
+  suffix: 4 states
+  name: scattered paper
+  description: A mess of papers
+  components:
+  - type: Sprite
+    state: papers_1
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard8
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_we-2
+
+- type: entity
+  parent: N14DecorFloorPaper1
+  id: N14DecorFloorPaper2
+  components:
+  - type: Sprite
+    state: papers_2
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard7
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_we-1
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard18
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-6
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard4
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_ns-4
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorPaper
+  name: scattered paper
+  description: A mess of papers
+  suffix: 8 states
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: scattered_papers
+    # add destruction drop for materials
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard21
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-3
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard1
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_ns-1
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile5
+  components:
+  - type: Sprite
+    state: bookpile_5
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard19
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-1
+
+- type: entity
+  parent: N14DecorFloorSkeleton
+  id: N14DecorFloorSkeletonOver
+  suffix: draws over objects
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+
+- type: entity
+  parent: N14DecorFloorFood1
+  id: N14DecorFloorFood4
+  components:
+  - type: Sprite
+    state: foodstuff_4
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorCardboard
+  name: cardboard boxes
+  description: cardboard scrap boxes
+  suffix: "6 states"
+  components:
+  - type: Sprite
+    state: cardboard
+    # add destruction drop for materials
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard24
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-6
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard20
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-2
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard9
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_we-3
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile3
+  components:
+  - type: Sprite
+    state: bookpile_3
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard10
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_drought_we-4
+
+- type: entity
+  parent: N14DecorFloorBookPile1
+  id: N14DecorFloorBookPile4
+  components:
+  - type: Sprite
+    state: bookpile_4
+
+- type: entity
+  parent: N14DecorFloorTrashbags1
+  id: N14DecorFloorTrashbags5
+  components:
+  - type: Sprite
+    state: trashbags_5
+
+- type: entity
+  parent: N14DecorFloorGlass1
+  id: N14DecorFloorGlass2
+  components:
+  - type: Sprite
+    state: glass_2
+
+- type: entity
+  parent: N14DecorFloorBookstack1
+  id: N14DecorFloorBookstack2
+  components:
+  - type: Sprite
+    state: bookstack_2
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorScrapwood
+  name: wood scraps
+  description: wood scraps
+  suffix: 6 states
+  components:
+  - type: Sprite
+    state: woodscrap
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorBarrels
+  name: barrels
+  description: a bunch of old rusty barrels.
+  components:
+  - type: Sprite
+    layers:
+    - state: barrels1
+      map: [ "body" ]
+  - type: RandomSprite
+    available:
+      - body:
+          barrels1: ""
+          barrels2: ""
+          barrels3: ""
+          barrels4: ""
+          barrels5: ""
+          barrels6: ""
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+            radius: 0.3
+        density: 1000
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  parent: N14DecorFloorFood1
+  id: N14DecorFloorFood5
+  components:
+  - type: Sprite
+    state: foodstuff_5
+
+- type: entity
+  parent: N14DecorFloorBookstack1
+  id: N14DecorFloorBookstack3
+  components:
+  - type: Sprite
+    state: bookstack_3
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard15
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-3
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorBrickrubble
+  name: brick rubble
+  description: brick rubble
+  suffix: "6 states"
+  components:
+  - type: Sprite
+    state: brickrubble
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard16
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_ns-4
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorPallet
+  name: pallet
+  description: a wooden pallet.
+  suffix: "2 states"
+  components:
+  - type: Sprite
+    state: pallet
+        # add destruction drop for materials
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorBoard23
+  name: floor board
+  description: Keep the mud off your feet.
+  components:
+  - type: Sprite
+    state: boards_mammoth_we-5
+
+# _Nuclear14/Entities/Structures/Decoration/rails.yml
+
+- type: entity
+  parent: N14Rails
+  id: N14RailsTurnWS
+  suffix: turn west-south
+  components:
+  - type: Sprite
+    state: turn-WS
+
+- type: entity
+  id: N14Rails
+  name: railway
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/rails64.rsi
+    state: rails
+    snapCardinals: false
+    netsync: false
+    drawdepth: FloorObjects
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Transform
+    anchored: true
+  - type: Physics
+    canCollide: False
+    bodyType: Static
+  - type: Clickable
+
+- type: entity
+  parent: N14Rails
+  id: N14RailsTurnSE
+  suffix: turn south-east
+  components:
+  - type: Sprite
+    state: turn-SE
+
+- type: entity
+  parent: N14Rails
+  id: N14RailsJunctionRightBottom
+  suffix: junction right bottom
+  components:
+  - type: Sprite
+    state: junction-right-bottom
+
+- type: entity
+  parent: N14Rails
+  id: N14RailsJunctionLeftBottom
+  suffix: junction left bottom
+  components:
+  - type: Sprite
+    state: junction-left-bottom
+
+# _Nuclear14/Entities/Structures/Doors/doors.yml
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorWoodInterior
+  name: wooden door
+  description: A door used inside pre-war buildings.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/interiordoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: BaseMaterialDoor
+  id: N14DoorTentflap
+  name: tent flap
+  suffix: smoothed tent
+  description: A door for a tent.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/tentflap.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    bumpOpen: false
+    clickOpen: true
+    canCrush: false
+    closeTimeOne: 0.2
+    closeTimeTwo: 0.2
+    openTimeOne: 0.2
+    openTimeTwo: 0.2
+    openingAnimationTime: 0.2
+    closingAnimationTime: 0.2
+    openSound:
+      path: /Audio/Effects/rustle5.ogg
+    closeSound:
+      path: /Audio/Items/zip.ogg
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Web
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialCloth1:
+            min: 0
+            max: 2
+
+- type: entity
+  parent: N14DoorGlass
+  id: N14DoorGlassStore
+  name: store door
+  description: It's a glass door found at pre-war stores. Hey, that rhymes!
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/storedoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          N14DoorGlassStoreBroken:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+
+- type: entity
+  parent: N14DoorGlassBroken
+  id: N14DoorGlassStoreBroken
+  name: broken glass door
+  description: Shattered, just like your marriage.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/brokenstoredoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14DoorGlass
+  id: N14DoorGlassBroken
+  name: broken glass door
+  description: Shattered, just like your marriage.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/brokenglassdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: FlimsyMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorGlass
+  name: glass door
+  description: It's a door with panels made of clean glass.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/glassdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    occludes: false
+  - type: Occluder
+    enabled: false
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WindowShatter
+      - !type:SpawnEntitiesBehavior
+        offset: 0
+        spawn:
+          N14DoorGlassBroken:
+            min: 1
+            max: 1
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorWoodRoom
+  name: wooden door
+  description: A door used inside pre-war buildigs that section off rooms.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/roomdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14DoorMetalReinforced
+  id: N14DoorMetalSecureBrotherhood
+  name: secure door
+  description: It's secure, AND branded! What more could you want?
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/bosdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14DoorGlass
+  id: N14DoorGlassDirty
+  name: dirty glass door
+  description: It's a glass door. You can barely make out what's behind it...
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/dirtyglassdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    occludes: true
+  - type: Occluder
+    enabled: true
+
+- type: entity
+  parent: N14DoorMetalReinforced
+  id: N14DoorMetalSecure
+  name: secure door
+  description: A secure door made from steel.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/securesteeldoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: BaseMaterialDoor
+  id: N14DoorRoomRepaired
+  name: door
+  suffix: repaired
+  description: This door looks worse for wear, but fixed up a little.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/roomdoor_repaired.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorWoodSecure
+  name: secure door
+  description: It's a secure door, made out of wood. Hope you brought bobby pins.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/securedoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: N14DoorCellMetal
+  id: N14DoorMetalBar
+  name: barred door
+  description: A door made from metal bars.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/barreddoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14BaseDoor
+  id: N14DoorCellMetal
+  name: cell door
+  description: A door that bad guys are locked behind.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/celldoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    occludes: false
+    openSound:
+      path: /Audio/Effects/squeak3.ogg
+    closeSound:
+      path: /Audio/Effects/squeak3.ogg
+  - type: Occluder
+    enabled: false
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+
+# _Nuclear14/Entities/Structures/Doors/gates.yml
+
+- type: entity
+  parent: BaseStructure
+  id: N14FenceChainGate
+  name: fence gate
+  description: A gate in the fence to allow access.
+  components:
+  - type: InteractionOutline
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: IconSmooth
+    key: fence
+    mode: NoSprite
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/chaingate.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Door
+    bumpOpen: false
+    clickOpen: true
+    canCrush: false
+    closeTimeOne: 0.2
+    closeTimeTwo: 0.6
+    openTimeOne: 0.6
+    openTimeTwo: 0.2
+    openingAnimationTime: 1.2
+    closingAnimationTime: 1.2
+    openSound:
+      path: /Audio/Effects/door_open.ogg
+    closeSound:
+      path: /Audio/Effects/door_close.ogg
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: AnimationPlayer
+  - type: Appearance
+
+# _Nuclear14/Entities/Structures/Furniture/barricades.yml
+
+- type: entity
+  parent: N14BarricadeSandbagSingle
+  id: N14BarricadeMetal
+  name: metal barricade
+  description: A metal fortification.
+  suffix: black
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/ms13_barricades.rsi
+    state: black
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: Inorganic
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: false
+    passthroughdistance: 0.5
+    blocking: 100
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false
+
+# _Nuclear14/Entities/Structures/Furniture/beds.yml
+
+- type: entity
+  parent: N14Bed
+  id: N14BedDirty
+  name: "Dirty Bed"
+  description: A bed that looks like it's seen better days.
+  components:
+  - type: Sprite
+    state: bed_dirty
+    snapCardinals: true
+
+- type: entity
+  parent: N14BedMattressDirty1
+  id: N14BedMattressDirty3
+  name: Mattress
+  description: A mattress on the floor. Is that blood?
+  components:
+  - type: Sprite
+    state: mattress3
+
+- type: entity
+  parent: N14Bed
+  id: N14BedMattressDirty1
+  name: Mattress
+  description: A mattress on the floor. A little rough.
+  components:
+  - type: Sprite
+    state: mattress1
+    snapCardinals: true
+
+- type: entity
+  parent: N14BedMattressDirty1
+  id: N14BedMattressDirty5
+  suffix: mouldy
+  name: Mattress
+  description: A mattress on the floor. I'm not sleeping on that.
+  components:
+  - type: Sprite
+    state: mattress5
+
+- type: entity
+  id: N14Bedroll
+  parent: RollerBed
+  name: bedroll
+  description: A bedroll for sleeping on the road. Not very comfy.
+  components:
+    - type: HealOnBuckle
+      damage:
+        types:
+          Poison: -0.05
+          Blunt: -0.05
+    - type: Sprite
+      sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+      noRot: true
+      layers:
+      - state: bedroll_unrolled
+        map: ["unfoldedLayer"]
+      - state: bedroll_rolled
+        map: ["foldedLayer"]
+      - state: bedroll_unrolled
+        map: ["buckledLayer"]
+        visible: false
+    - type: Appearance
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeCircle
+            radius: 0.2
+          density: 100
+          mask:
+          - TableMask
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 50
+          behaviors:
+            - !type:DoActsBehavior
+              acts: ["Destruction"]
+            - !type:SpawnEntitiesBehavior
+              spawn:
+                MaterialCloth1:
+                  min: 0
+                  max: 2
+    - type: Strap
+      enabled: True
+      position: Down
+      rotation: -90
+      buckleOffset: "0.05,-0.10"
+
+- type: entity
+  parent: N14BedMattressDirty1
+  id: N14BedMattressDirty2
+  name: Mattress
+  description: A mattress on the floor. Filthy.
+  components:
+  - type: Sprite
+    state: mattress2
+
+# _Nuclear14/Entities/Structures/Furniture/chairs.yml
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalGreenBroken
+  suffix: broken
+  components:
+  - type: Sprite
+    state: metal_chair_broken
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalRed
+  suffix: red
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: metal_chair_red
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairDinerBench
+  name: diner chair
+  description: An American Diner bench.
+  components:
+  - type: Sprite
+    state: diner_chair
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalRedBroken
+  suffix: red, broken
+  components:
+  - type: Sprite
+    state: metal_chair_red_broken
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairOfficeBlue
+  name: office chair
+  suffix: blue
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: office_chair_blue
+
+- type: entity
+  parent: N14ChairOfficeRed
+  id: N14ChairOfficeBlueBroken
+  suffix: blue, broken
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: office_chair_blue_broken
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairOfficeRed
+  name: office chair
+  suffix: red
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: office_chair
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairOfficeGreen
+  name: office chair
+  suffix: green
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: office_chair_green
+
+- type: entity
+  parent: ChairWood
+  id: N14ChairWood1
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: wood_chair
+
+- type: entity
+  parent: StoolBase
+  id: N14ChairStoolBarRed
+  description: A red bar stool.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: barstool
+
+- type: entity
+  parent: OfficeChairBase
+  id: N14ChairOfficeErgonomic
+  suffix: ergo
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: ergo_chair
+
+# _Nuclear14/Entities/Structures/Furniture/fitness.yml
+
+- type: entity
+  parent: SeatBase
+  id: N14FitnessWeightsBench1
+  name: weights bench
+  description: A bench for pumping iron.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: Rotatable
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    state: fitnessweight
+
+- type: entity
+  parent: N14FitnessWeightsBench1
+  id: N14FitnessWeightLifter
+  name: weight lifter
+  components:
+  - type: Sprite
+    state: fitnesslifter
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.1"
+
+- type: entity
+  id: N14FitnessPunchingBag
+  parent: BaseStructure
+  name: punching bag
+  description: A punching bag. Let's get big!
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    state: punchingbag
+
+# _Nuclear14/Entities/Structures/Furniture/junk.yml
+
+- type: entity
+  parent: N14JunkMetalBase #for the moment
+  id: N14JunkTire1
+  name: stack of tires
+  description: A stack of old, unusable tires.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    state: junktire1
+    snapCardinals: false
+
+- type: entity
+  parent: N14JunkMetalBase #for the moment
+  id: N14JunkTire2
+  name: a pile of tires
+  description: A pile of old, unusable tires spread on the ground.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    state: junktire2
+    snapCardinals: false
+
+- type: entity
+  parent: N14JunkMetalBase #for the moment
+  id: N14JunkTire5
+  name: a pile of tires
+  description: A pile of old, unusable tires spread on the ground.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    state: junktire5
+    snapCardinals: false
+
+- type: entity
+  parent: N14JunkMachine
+  id: N14JunkTV
+  name: broken TV
+  description: An old television. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_tv
+
+- type: entity
+  parent: N14JunkMachine
+  id: N14JunkMicrowave
+  name: broken microwave
+  description: Dirty old microwave. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_micro
+
+- type: entity
+  parent: N14JunkMetalBase #for the moment
+  id: N14JunkTire4
+  name: a pile of tires
+  description: A pile of old, unusable tires spread on the ground.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    state: junktire4
+    snapCardinals: false
+
+# _Nuclear14/Entities/Structures/Furniture/rugs_carpets.yml
+
+- type: entity
+  parent: N14RugMat
+  id: N14RugMatRubberSingle
+  name: rubber mat
+  description: A rubber protective floor mat.
+  components:
+  - type: Sprite
+    state: rubber_single
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber2
+  components:
+  - type: Sprite
+    state: rubber_2
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugMatRubberLarge
+  name: rubber mat
+  description: A large rubber mat.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_rubber
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugBlueShag
+  suffix: shag
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_blue_shag
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber3
+  components:
+  - type: Sprite
+    state: rubber_3
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugYellow
+  description: A patterned yellow rug.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_yellow
+
+- type: entity
+  parent: N14RugMatRubberSingle
+  id: N14RugMatRubber1
+  components:
+  - type: Sprite
+    state: rubber_1
+
+# _Nuclear14/Entities/Structures/Furniture/table.yml
+
+- type: entity
+  parent: N14TableWoodSquare
+  id: N14TableWoodLow
+  name: wooden table
+  description: A low wooden square table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_low
+
+- type: entity
+  parent: N14TableCounter
+  id: N14TableCounterCraft
+  description: This counter looks like scrap.
+  suffix: craft full
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/counters.rsi
+    state: craft_counter
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableCounter
+  name: wooden counter
+  suffix: full
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/counters.rsi
+    state: wood_counter
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14TableWoodSquare
+  id: N14TableWoodCabledrum
+  name: cable drum
+  description: A convenient table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: cable_reel
+
+- type: entity
+  parent: N14TableCasinoCards
+  id: N14TableWoodenSquareWide
+  name: wooden table
+  description: A wide square table made from wood.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: table_wood_wide_square
+
+- type: entity
+  parent: N14TableDeskWood
+  id: N14TableCasinoCards
+  name: cards table
+  description: A fancy table for playing cards at.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: table_cards
+
+- type: entity
+  parent: N14FreeTableBase
+  id: N14TableCounterMetal
+  name: metal counter
+  description: A cold, hard metal counter.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/counters.rsi
+    state: metal_counter
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableWoodEnd
+  name: end table
+  description: A wooden end table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_end
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.15,-0.25,0.25,0.25"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14FreeTableBase
+  id: N14TableDeskMetalSmall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: desk_metal_small
+
+- type: entity
+  parent: N14TableCounter
+  id: N14TableCounterBend
+  suffix: corner
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/counters.rsi
+    state: wood_counter_bend
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableDeskWoodSmall
+  suffix: small
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: desk_wood_small
+
+- type: entity
+  parent: N14TableCasinoCards
+  id: N14TableWoodenOvalWide
+  name: wooden table
+  description: An oval table made from wood.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: table_wood_wide_oval
+
+- type: entity
+  parent: N14TableCounterMetal
+  id: N14TableCounterMetalBend
+  suffix: corner
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/counters.rsi
+    state: metal_counter_bend
+
+- type: entity
+  parent: N14FreeTableBase
+  id: N14TableDeskMetal
+  name: metal desk
+  description: A metal desk for working at. Sturdy.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/desks.rsi
+    state: desk_metal
+    offset: 0.5, 0
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.35,0,1.35,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+# _Nuclear14/Entities/Structures/Misc/magazinerack.yml
+
+- type: entity
+  id: N14MagazineRack
+  name: magazine rack
+  description: Wireframe rack to store magazines.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Misc/magazinerack.rsi
+    layers:
+      - state: magazinerack
+      - state: magazine-0
+      - map: ["enum.StorageFillLayers.Fill"]
+  - type: StorageFillVisualizer
+    maxFillLevels: 6
+    fillBaseName: magazine
+  - type: Appearance
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Transform
+    anchored: true
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Storage
+    grid:
+    - 0,0,4,3
+    maxItemSize: Small
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+
+# _Nuclear14/Entities/Structures/Storage/closets.yml
+
+- type: entity
+  parent: [ N14ClosetGeneric ]
+  id: N14LootClosetGeneric
+  suffix: Loot,Generic,Random
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetGunCabinet
+  name: gun cabinet
+  description: A secure cabinet for storing guns.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/guncabinet.rsi
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetDouble
+  name: double closet
+  description: A double closet for holding twice the things.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/doublecloset.rsi
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.15,-0.45,0.45,0.45"
+        density: 145
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+
+- type: entity
+  id: N14ClosetGrey2
+  parent: N14ClosetBaseW
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closetgrey2.rsi
+
+- type: entity
+  parent: N14ClosetBase
+  id: N14ClosetCabinetWood
+  name: cabinet
+  description: An old pre-war wooden cabinet.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/cabinet.rsi
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wooden
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetRusty
+  name: rusty closet
+  description: A rusty old closet for storing things.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closetold.rsi
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetGrey1
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closetgrey.rsi
+  - type: Weldable
+
+# _Nuclear14/Entities/Structures/Storage/crates.yml
+
+- type: entity
+  parent: N14CrateFootlocker
+  id: N14CrateTrashcart
+  name: trash cart
+  description: A trash cart for transporting waste.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/trashcart.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/trashcart.rsi
+  - type: TileFrictionModifier
+    modifier: 0.4
+
+- type: entity
+  parent: CrateGenericSteel
+  id: N14CrateFootlocker
+  name: footlocker
+  description: A footlocker for someones equipment.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/footlocker.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/footlocker.rsi
+  - type: Reflect
+    reflects:
+    - Energy
+    reflectProb: 0.2
+    spread: 90
+
+- type: entity
+  parent: CrateGenericSteel
+  id: N14CrateAluminium
+  name: aluminium crate
+  description: An aluminium crate for storing stuff.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/aluminiumcrate.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/aluminiumcrate.rsi
+
+- type: entity
+  parent: CrateGeneric
+  id: N14CrateFreezer
+  name: freezer
+  description: A freezer for keeping things cool.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/freezer.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/freezer.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: AntiRottingContainer
+
+- type: entity
+  parent: N14CrateBreakBase
+  id: N14CrateBreakPlain
+  suffix: plain
+  components:
+  - type: Sprite
+    state: plain_crate
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: N14CrateBreakBase
+  name: wooden crate
+  description: Might have to break it to see whats inside.
+  abstract: true
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 0
+            max: 1
+      - !type:EmptyAllContainersBehaviour
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/woodencrates.rsi
+  - type: Storage
+    grid:
+    - 0,0,6,3
+    maxItemSize: Huge
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+    # TODO: Add crate deconstruction
+
+- type: entity
+  parent: N14CrateBreakBase
+  id: N14CrateBreakWood
+  suffix: wood
+  components:
+  - type: Sprite
+    state: wood_crate
+
+- type: entity
+  parent: N14CrateBreakBase
+  id: N14CrateBreakPlainDamaged
+  suffix: plain damaged
+  components:
+  - type: Sprite
+    state: plain_crate-1 # TODO: Make this random between states -1, -2 and -3
+
+- type: entity
+  parent: CrateGenericSteel
+  id: N14CrateRed
+  name: red crate
+  description: A faded red crate for storing stuff.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/redcrate.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/redcrate.rsi
+
+- type: entity
+  parent: CrateGeneric
+  id: N14Trashbin
+  name: trash bin
+  description: A trash bin for putting rubbish in.
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/trashbin.rsi
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/trashbin.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+
+- type: entity
+  parent: CrateGeneric
+  id: N14CrateWooden
+  name: wooden crate
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/cratewooden.rsi
+    state: icon
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Crates/cratewooden.rsi
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 50
+        mask:
+        - SmallMobMask #this is so they can go under plastic flaps
+        layer:
+        - MachineLayer
+
+# _Nuclear14/Entities/Structures/Storage/register.yml
+
+- type: entity
+  parent: BaseStructure
+  id: N14CashRegister
+  name: cash register
+  description: An instrument for storing means for material transactions.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Icon
+    sprite: _Nuclear14/Structures/Storage/Crates/cashregister.rsi
+    state: closed
+  - type: Rotatable
+  - type: Sprite
+    drawdepth: SmallObjects
+    sprite: _Nuclear14/Structures/Storage/Crates/cashregister.rsi
+    state: closed
+  - type: Transform
+    noRot: false
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.3,0.4,0.3"
+        density: 190
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Anchorable
+  - type: Pullable
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: RequireProjectileTarget
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+
+# _Nuclear14/Entities/Structures/Wallmount/signs.yml
+
+- type: entity
+  parent: N14SignOpen1
+  id: N14SignOpenOn2
+  components:
+  - type: Sprite
+    state: open_bar_on
+
+- type: entity
+  parent: N14SignBar
+  id: N14SignOpen1
+  name: open sign
+  description: Open for business. Maybe.
+  components:
+  - type: Sprite
+    state: open
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: '#ff0000'
+
+- type: entity
+  parent: N14SignBase
+  id: N14SignBar
+  name: bar sign
+  description: Bar! Get drunk here.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_32x32.rsi
+    state: bar
+
+- type: entity
+  parent: N14SignBazaarOn
+  id: N14SignOpenBig
+  name: open sign
+  description: We are open sign. I hope so.
+  components:
+  - type: Sprite
+    state: we_open_open
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: '#ff0000'
+
+- type: entity
+  parent: N14SignBar
+  id: N14SignBazaarOn
+  name: bazaar sign
+  description: A sign for a bazaar. How bizarre.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/signs_64x32.rsi
+    state: bazaar_on
+  - type: PointLight
+    radius: 2
+    energy: 1
+    color: '#ff8000'
+
+- type: entity
+  parent: N14SignBar
+  id: N14SignClinic
+  name: clinic sign
+  description: A clinic sign. Hopefully they have meds.
+  components:
+  - type: Sprite
+    state: clinic
+  - type: PointLight
+    radius: 3
+    energy: 1
+    color: '#00ff00'
+
+- type: entity
+  parent: N14SignNotice
+  id: N14SignDanger
+  name: danger sign
+  description: Danger.
+  components:
+  - type: Sprite
+    state: danger_sign
+
+- type: entity
+  parent: N14SignBase
+  id: N14SignNotice
+  name: notice sign
+  description: NOTICE!
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    state: notice_sign
+
+- type: entity
+  parent: N14SignOpen1
+  id: N14SignOpenOn1
+  components:
+  - type: Sprite
+    state: open_on
+
+# _Nuclear14/Entities/Structures/Wallmount/walldecor.yml
+
+- type: entity
+  parent: N14WallDecorClock
+  id: N14WallDecorWallscreen
+  name: wall screen
+  description: A cluster of monitors hung on the wall.
+  components:
+  - type: Sprite
+    state: wallscreen
+
+# _Nuclear14/Entities/Structures/Walls/fences.yml
+
+- type: entity
+  parent: N14BaseFence
+  id: N14WallFenceChain
+  name: chainlink fence
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/nc14/fencechain.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/nc14/fencechain.rsi
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 300
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          PartRodMetal1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: fence
+    base: fence
+
+- type: entity
+  abstract: true
+  parent: BaseStructure
+  id: N14BaseFence
+  name: fence
+  description: Helps keep trespassers out.
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wall
+  components:
+  - type: Sprite
+    netsync: false
+    drawdepth: Walls
+  - type: Icon
+    state: full
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+        density: 100
+
+# _Nuclear14/Entities/Structures/Walls/slantedwalls.yml
+
+- type: entity
+  id: N14WallRebar
+  parent: BaseStructure
+  name: rebar
+  description: Some rebar ready for construction.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/girder.rsi
+    netsync: false
+    state: rebar
+    snapCardinals: true
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+
+# _Nuclear14/Entities/Structures/Walls/walls.yml
+
+- type: entity
+  parent: BaseWall
+  id: N14WallTent
+  name: tent wall
+  description: A tent made from cloth. Keeps the weather out at least.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/nc14/tent.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/nc14/tent.rsi
+  - type: Damageable
+    damageModifierSet: Web
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: IconSmooth
+    key: tent
+    base: tent
+
+# _Nuclear14/Entities/Structures/Windows/windowcovers.yml
+
+- type: entity
+  id: N14WindowBars2
+  parent: N14WindowBars
+  components:
+    - type: Sprite
+      netsync: false
+      drawdepth: Overdoors
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: bars
+    - type: Icon
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: bars
+
+- type: entity
+  id: N14WindowBars
+  parent: BaseStructure
+  name: window bars
+  description: Sturdy looking bars blocking access.
+  components:
+    - type: MeleeSound
+      soundGroups:
+        Brute:
+          path:
+            "/Audio/Weapons/grille_hit.ogg"
+    - type: Sprite
+      sprite: _Nuclear14/Structures/Windows/windowbars.rsi
+      state: icon
+    - type: Icon
+      sprite: _Nuclear14/Structures/Windows/windowbars.rsi
+      state: icon
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Metallic
+    - type: PowerConsumer
+    - type: Electrified
+      requirePower: true
+      noWindowInTile: true
+      highVoltageNode: high
+      mediumVoltageNode: medium
+      lowVoltageNode: low
+    - type: NodeContainer
+      nodes:
+        high:
+          !type:CableDeviceNode
+          nodeGroupID: HVPower
+        medium:
+          !type:CableDeviceNode
+          nodeGroupID: MVPower
+        low:
+          !type:CableDeviceNode
+          nodeGroupID: Apc
+
+- type: entity
+  parent: N14BarricadeWindow
+  id: N14BarricadeDoor
+  name: locked door
+  description: A locked door. Might have to break it down.
+  components:
+    - type: Sprite
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: locked
+    - type: Icon
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: locked
+
+- type: entity
+  id: N14BarricadeWindow
+  parent: BaseStructure
+  name: barricade
+  description: A makeshift barricade.
+  components:
+    - type: CanBuildWindowOnTop
+    - type: Sprite
+      netsync: false
+      drawdepth: Overdoors
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: boarded
+    - type: Icon
+      sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+      state: boarded
+    - type: Damageable
+      damageContainer: Inorganic
+      damageModifierSet: Wood
+    - type: Physics
+      bodyType: Static
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+              bounds: "-0.5,-0.5,0.5,0.5"
+          layer:
+          - GlassLayer
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 100
+          behaviors:
+            - !type:DoActsBehavior
+              acts: ["Destruction"]
+
+# _Nuclear14/Entities/Structures/Windows/windows.yml
+
+- type: entity
+  parent: N14WindowBaseAirtight
+  id: N14WindowRuinsVertical
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowvertical
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowvertical
+
+- type: entity
+  parent: N14WindowStoreLeft
+  id: N14WindowStoreTop
+  suffix: top
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowtop
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowtop
+
+- type: entity
+  parent: N14WindowBaseAirtight
+  id: N14WindowStoreLeft
+  suffix: left
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowleft
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowleft
+
+- type: entity
+  parent: N14WindowBase
+  id: N14WindowRuinsBroken
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowbroken
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowbroken
+
+- type: entity
+  parent: N14WindowBase
+  id: N14WindowRuinsVerticalBroken
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowbrokenvertical
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowbrokenvertical
+
+- type: entity
+  parent: N14WindowBase
+  id: N14WindowRuinsDestroyed
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowdestroyed
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindowdestroyed
+
+- type: entity
+  parent: N14WindowStoreLeft
+  id: N14WindowStoreMiddleHorizontal
+  suffix: middle horizontal
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowhorizontal
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowhorizontal
+
+- type: entity
+  parent: N14WindowStoreLeft
+  id: N14WindowStoreBottom
+  suffix: bottom
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowbottom
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowbottom
+
+- type: entity
+  parent: N14WindowStoreLeft
+  id: N14WindowStoreMiddleVertical
+  suffix: middle vertical
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowvertical
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowvertical
+
+- type: entity
+  parent: N14WindowStoreLeft
+  id: N14WindowStoreRight
+  suffix: right
+  name: store window
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowright
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: storewindowright
+
+- type: entity
+  parent: N14WindowBaseAirtight
+  id: N14WindowRuins
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindow
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: ruinswindow
+
+# _RMC14/Entities/Structures/Machines/Vending/base.yml
+
+- type: entity
+  id: ColMarTechBase
+  name: ColMarTech vendor
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Tag
+    tags:
+    - Structure
+  - type: Sprite
+    noRot: true
+    snapCardinals: true
+    sprite: _Crescent/Structures/armoryPF.rsi
+    layers:
+    - state: off
+    - state: normal-unshaded
+      shader: unshaded
+  - type: UserInterface
+    interfaces:
+      enum.CMAutomatedVendorUI.Key:
+        type: CMAutomatedVendorBui
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 3
+    enabled: false
+    sound:
+      path: /Audio/Ambience/Objects/vending_machine_hum.ogg
+  - type: ActivatableUI
+    key: enum.CMAutomatedVendorUI.Key
+  - type: ActivatableUIRequiresAccess
+  - type: WallMount
+    arc: 360
+
+# _RMC14/Entities/Structures/containers.yml
+
+- type: entity
+  abstract: true
+  id: RMCContainerBase
+  name: cargo container
+  description: A huge industrial shipping container.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,1.5"
+        density: 190
+        layer:
+        - MobMask
+  - type: Sprite
+    sprite: _RMC14/Structures/containers.rsi
+    offset: 0, 0.5
+  - type: Clickable
+  - type: Occluder
+  - type: SunShadowCast
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerGreenMiddle
+  suffix: Green, Middle
+  components:
+  - type: Sprite
+    state: greencontainermiddle
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerRedRight
+  suffix: Red, Right
+  components:
+  - type: Sprite
+    state: redcontainerright
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerGreenRight
+  suffix: Green, Right
+  components:
+  - type: Sprite
+    state: greencontainerright
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerBlueLeft
+  suffix: Blue, Left
+  components:
+  - type: Sprite
+    state: bluecontainerleft
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerBlueRight
+  suffix: Blue, Right
+  components:
+  - type: Sprite
+    state: bluecontainerright
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerRedLeft
+  suffix: Red, Left
+  components:
+  - type: Sprite
+    state: redcontainerleft
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerGreenLeft
+  suffix: Green, Left
+  components:
+  - type: Sprite
+    state: greencontainerleft
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerRedMiddle
+  suffix: Red, Middle
+  components:
+  - type: Sprite
+    state: redcontainercenter
+
+- type: entity
+  parent: RMCContainerBase
+  id: RMCContainerBlueMiddle
+  suffix: Blue, Middle
+  components:
+  - type: Sprite
+    state: bluecontainermiddle

@@ -13,16 +13,16 @@ using Robust.Shared.Random;
 
 namespace Content.Client._Goobstation.Parallax;
 
-public sealed class MeteorParallaxSystem : EntitySystem
+public sealed partial class MeteorParallaxSystem : EntitySystem
 {
-    [Dependency] private readonly IEyeManager _eye = default!;
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IConfigurationManager _cfg = default!;
-    [Dependency] private readonly IPrototypeManager _proto = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly SpriteSystem _sprite = default!;
-    [Dependency] private readonly SharedMapSystem _map = default!;
-    [Dependency] private readonly ParallaxSystem _parallax = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private ParallaxSystem _parallax = default!;
 
     public readonly Dictionary<string, MeteorField> Fields = new();
 
@@ -67,8 +67,11 @@ public sealed class MeteorParallaxSystem : EntitySystem
         if (mapId == MapId.Nullspace)
             return;
 
-        if (HasComp<BiomeComponent>(_map.GetMapOrInvalid(mapId)))
+        // Forge-Change-Start: the eye can sit on a map the client doesn't have (yet, or any more), and GetParallax throws on it
+        // if (HasComp<BiomeComponent>(_map.GetMapOrInvalid(mapId)))
+        if (!_map.TryGetMap(mapId, out var mapUid) || HasComp<BiomeComponent>(mapUid.Value))
             return;
+        // Forge-Change-End
 
         var name = _parallax.GetParallax(mapId);
         if (!_proto.TryIndex<ParallaxPrototype>(name, out var proto) || proto.Meteors is not { } cfg)

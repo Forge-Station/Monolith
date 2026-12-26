@@ -28,7 +28,8 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <param name="amount">The amount of spesos to remove from the account.</param>
     /// <returns>true if the transaction was successful, false if it was not.</returns>
     [PublicAPI]
-    public bool TrySectorWithdraw(SectorBankAccount account, int amount, LedgerEntryType reason, SectorBankComponent? bank = null)
+    public bool TrySectorWithdraw(SectorBankAccount account, int amount, LedgerEntryType reason, SectorBankComponent? bank = null,
+        bool ignoreWarFreeze = false) // Forge-Change: payroll keeps going while a company treasury is frozen by war
     {
         if (amount <= 0)
         {
@@ -48,6 +49,17 @@ public sealed partial class BankSystem : SharedBankSystem
             _log.Info($"TryBankWithdraw: invalid account");
             return false;
         }
+
+        /// Forge-Change-Start: accounts linked to a company draw on its treasury
+        if (TryGetAccountCompany(bank, account, out var company))
+        {
+            if (!_forgeCompanies.TryStationAccountWithdraw(company.Value, amount, ignoreWarFreeze))
+                return false;
+
+            AddLedgerEntry(account, reason, amount);
+            return true;
+        }
+        /// Forge-Change-End
 
         var bankAccount = CollectionsMarshal.GetValueRefOrNullRef(bank.Accounts, account);
         if (bankAccount.Balance < amount)
@@ -90,6 +102,17 @@ public sealed partial class BankSystem : SharedBankSystem
             return false;
         }
 
+        /// Forge-Change-Start: accounts linked to a company pay into its treasury
+        if (TryGetAccountCompany(bank, account, out var company))
+        {
+            if (!_forgeCompanies.TryStationAccountDeposit(company.Value, amount))
+                return false;
+
+            AddLedgerEntry(account, reason, amount);
+            return true;
+        }
+        /// Forge-Change-End
+
         var bankAccount = CollectionsMarshal.GetValueRefOrNullRef(bank.Accounts, account);
         bankAccount.Balance += amount;
         AddLedgerEntry(account, reason, amount);
@@ -119,6 +142,14 @@ public sealed partial class BankSystem : SharedBankSystem
             balance = 0;
             return false;
         }
+
+        /// Forge-Change-Start: accounts linked to a company show its spendable treasury
+        if (TryGetAccountCompany(bank, account, out var company))
+        {
+            balance = _forgeCompanies.GetStationAccountBalance(company.Value);
+            return true;
+        }
+        /// Forge-Change-End
 
         balance = bank.Accounts[account].Balance;
         return true;

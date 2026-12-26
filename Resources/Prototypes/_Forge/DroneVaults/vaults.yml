@@ -1,0 +1,28 @@
+# The kind of vault sets the kind of loot, the tier of its guards how good it is.
+
+- type: forgeDroneVault
+  id: ForgeDroneVaultArmory
+  path: /Maps/_Forge/DroneVaults/Vaults/betanaimnew.yml
+  name: forge-drone-vault-armory
+  loot:
+    T1: ForgeDroneVaultCaseWeaponsT1
+    T12: ForgeDroneVaultCaseWeaponsT21
+    T2: ForgeDroneVaultCaseWeaponsT22
+
+- type: forgeDroneVault
+  id: ForgeDroneVaultResearch
+  path: /Maps/_Forge/DroneVaults/Vaults/sciensenew.yml
+  name: forge-drone-vault-research
+  loot:
+    T1: ForgeDroneVaultCaseElectronicsT1
+    T12: ForgeDroneVaultCaseElectronicsT21
+    T2: ForgeDroneVaultCaseElectronicsT22
+
+- type: forgeDroneVault
+  id: ForgeDroneVaultCargo
+  path: /Maps/_Forge/DroneVaults/Vaults/cargofairnew.yml
+  name: forge-drone-vault-cargo
+  loot:
+    T1: ForgeDroneVaultCaseMaterialsT1
+    T12: ForgeDroneVaultCaseMaterialsT21
+    T2: ForgeDroneVaultCaseMaterialsT22

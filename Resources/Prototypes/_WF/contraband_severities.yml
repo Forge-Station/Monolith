@@ -1,0 +1,5 @@
+# systems
+# Unlawful material under Article I of the Common Writ. Shown on examine like other contraband.
+- type: contrabandSeverity
+  id: WFUnlawful
+  examineText: contraband-examine-text-WFUnlawful

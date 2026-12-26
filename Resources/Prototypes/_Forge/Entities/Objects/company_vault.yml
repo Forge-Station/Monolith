@@ -1,0 +1,25 @@
+- type: entity
+  id: CompanyVault
+  name: company-vault-name
+  description: company-vault-desc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: CompanyVault
+  - type: SlotStorage
+    slots: 3
+    clickInsert: false
+    blacklist:
+      components:
+      - CompanyVault
+      # Nothing here carries over between rounds, see RoundPersistenceSystem
+      - DisciplinesDisk
+      - ResearchDisk
+      - TechnologyDisk
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.SlotStorageUiKey.Key:
+        type: SlotStorageListBoundUserInterface

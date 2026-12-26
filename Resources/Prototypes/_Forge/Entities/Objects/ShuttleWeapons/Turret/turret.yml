@@ -7,7 +7,7 @@
   description: The 40 mm CT40 gun is probably the most modern in terms of design of all existing medium-caliber guns. Having an impressive caliber of 40 mm for its class, the design itself is quite compact. The main benefit of this gun is the so-called telescopic ammunition., and can be remotely activated or linked up to a GCS.
   components:
   - type: StaticPrice
-    price: 670
+    price: 4000
   - type: Sprite
     offset: -0.03,0
     sprite: _Forge/WeapTurret/zic420.rsi
@@ -28,7 +28,7 @@
     projectileSpeed: 255
     minAngle: 3
     maxAngle: 10
-    burstCooldown: 0.4
+    burstCooldown: 0.893
     burstFireRate: 3
     shotsPerBurst: 3
     selectedMode: Burst
@@ -111,7 +111,7 @@
     projectileSpeed: 275
     minAngle: 0
     maxAngle: 1
-    fireRate: 0.1
+    fireRate: 0.0779
     recoil: 25
     shootThermalSignature: 48000000 # ~7km after firing
     soundGunshot:
@@ -135,7 +135,7 @@
       rotate: true
       bounds: "-1.5,-1.5,1.5,1.5"
   - type: BallisticAmmoProvider
-    infiniteUnspawned: true
+    infiniteUnspawned: false # Forge-Change: finite ship ammo; Infinite prototypes stay unlimited
     whitelist:
       tags:
       - 220mmCartridge
@@ -181,6 +181,9 @@
   - type: DrakeHitscanGathering
     collectToGun: true
     teleportOre: false
+  # Forge-Change: mining beams deal 0.3x damage to ships (shield pool and hull)
+  - type: HitscanShipDamageMultiplier
+    multiplier: 0.3
 
 - type: entity
   id: WeaponTurretDrakeApolloMk2

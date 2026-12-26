@@ -1,15 +1,16 @@
 using Content.Server.Atmos.Components;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
+using Content.Server.Body.Systems;
 using Content.Shared._Forge.Genetics.Mutations;
+using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.FixedPoint;
-using Content.Shared.Inventory;
 using Content.Shared.Popups;
-using Content.Shared.Storage.EntitySystems;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 
@@ -19,13 +20,13 @@ public sealed partial class GeneticOrganAdaptSystem : EntitySystem
 {
     public const string AirSacContainerId = "genetic-air-sac";
 
-    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedGasTankSystem _gasTank = default!;
     [Dependency] private SharedInternalsSystem _internals = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedSolutionContainerSystem _solutions = default!;
-    [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
 
     public override void Initialize()
@@ -46,57 +47,59 @@ public sealed partial class GeneticOrganAdaptSystem : EntitySystem
         if (TryComp<BloodstreamComponent>(ent.Owner, out var blood))
         {
             ent.Comp.OriginalBloodMaxVolume = blood.BloodMaxVolume;
-            var newMax = FixedPoint2.New((float) blood.BloodMaxVolume * ent.Comp.BloodVolumeFactor);
-            blood.BloodMaxVolume = newMax;
-
-            if (_solutions.ResolveSolution(ent.Owner, blood.BloodSolutionName, ref blood.BloodSolution))
-                _solutions.SetCapacity(blood.BloodSolution.Value, newMax);
+            ScaleBlood((ent.Owner, blood), FixedPoint2.New(blood.BloodMaxVolume.Float() * ent.Comp.BloodVolumeFactor));
         }
 
+        // The internals only see a tank held directly by the body, so the sac never goes into a bag.
         var sac = Spawn(ent.Comp.AirSacPrototype, Transform(ent.Owner).Coordinates);
-        ent.Comp.AirSacEntity = sac;
-
-        // Prefer nesting inside the backpack (same slot UI) without replacing it.
-        var placed = false;
-        if (_inventory.TryGetSlotEntity(ent.Owner, "back", out var backpack) &&
-            _storage.Insert(backpack.Value, sac, out _, user: ent.Owner, playSound: false))
-        {
-            placed = true;
-        }
-        else
-        {
-            var container = _containers.EnsureContainer<ContainerSlot>(ent.Owner, AirSacContainerId);
-            placed = _containers.Insert(sac, container);
-        }
-
-        if (!placed)
+        var container = _containers.EnsureContainer<ContainerSlot>(ent.Owner, AirSacContainerId);
+        if (!_containers.Insert(sac, container))
         {
             QueueDel(sac);
-            ent.Comp.AirSacEntity = null;
             _popup.PopupEntity(Loc.GetString("gene-organ-adapt-sac-fail"), ent.Owner, ent.Owner, PopupType.SmallCaution);
-        }
-        else
-        {
-            TryConnectAirSac(ent.Owner, sac);
-            _popup.PopupEntity(Loc.GetString("gene-organ-adapt-activate"), ent.Owner, ent.Owner);
-            ent.Comp.NextInternalsAttempt = _timing.CurTime + TimeSpan.FromSeconds(0.5);
+            return;
         }
 
-        Dirty(ent);
+        ent.Comp.AirSacEntity = sac;
+        ent.Comp.FullMoles = CompOrNull<GasTankComponent>(sac)?.Air.GetMoles(Gas.Oxygen) ?? 0f;
+        _popup.PopupEntity(Loc.GetString("gene-organ-adapt-activate"), ent.Owner, ent.Owner);
+    }
+
+    /// <summary>
+    /// Changes how much blood the body holds and keeps how full it is.
+    /// </summary>
+    private void ScaleBlood(Entity<BloodstreamComponent> ent, FixedPoint2 volume)
+    {
+        if (!_solutions.ResolveSolution(ent.Owner, ent.Comp.BloodSolutionName, ref ent.Comp.BloodSolution, out var solution))
+        {
+            ent.Comp.BloodMaxVolume = volume;
+            return;
+        }
+
+        var old = ent.Comp.BloodMaxVolume.Float();
+        var target = old <= 0f ? solution.Volume : FixedPoint2.New(solution.Volume.Float() / old * volume.Float());
+        ent.Comp.BloodMaxVolume = volume;
+
+        if (target < solution.Volume)
+            _solutions.SplitSolution(ent.Comp.BloodSolution.Value, solution.Volume - target);
+
+        _solutions.SetCapacity(ent.Comp.BloodSolution.Value, volume);
+
+        if (target > solution.Volume)
+            _bloodstream.TryModifyBloodLevel(ent.Owner, target - solution.Volume, ent.Comp);
     }
 
     private void OnShutdown(Entity<GeneticOrganAdaptComponent> ent, ref ComponentShutdown args)
     {
+        if (TerminatingOrDeleted(ent))
+            return;
+
         if (ent.Comp.AddedPressureImmunity)
             RemComp<PressureImmunityComponent>(ent.Owner);
 
         if (ent.Comp.OriginalBloodMaxVolume is { } original &&
             TryComp<BloodstreamComponent>(ent.Owner, out var blood))
-        {
-            blood.BloodMaxVolume = original;
-            if (_solutions.ResolveSolution(ent.Owner, blood.BloodSolutionName, ref blood.BloodSolution))
-                _solutions.SetCapacity(blood.BloodSolution.Value, original);
-        }
+            ScaleBlood((ent.Owner, blood), original);
 
         if (ent.Comp.AirSacEntity is { } sac && Exists(sac))
         {
@@ -114,30 +117,44 @@ public sealed partial class GeneticOrganAdaptSystem : EntitySystem
         var query = EntityQueryEnumerator<GeneticOrganAdaptComponent>();
         while (query.MoveNext(out var uid, out var adapt))
         {
-            if (adapt.ConnectedInternals || adapt.AirSacEntity is not { } sac || !Exists(sac))
+            if (adapt.NextCheck > _timing.CurTime)
                 continue;
 
-            if (adapt.NextInternalsAttempt > _timing.CurTime)
-                continue;
-
-            adapt.NextInternalsAttempt = _timing.CurTime + TimeSpan.FromSeconds(2);
-            if (TryConnectAirSac(uid, sac))
-            {
-                adapt.ConnectedInternals = true;
-                Dirty(uid, adapt);
-            }
+            adapt.NextCheck = _timing.CurTime + adapt.CheckInterval;
+            if (adapt.AirSacEntity is { } sac
+                && TryComp<InternalsComponent>(uid, out var internals)
+                && TryComp<GasTankComponent>(sac, out var tank))
+                UpdateSac((uid, adapt), (sac, tank), internals);
         }
     }
 
-    private bool TryConnectAirSac(EntityUid owner, EntityUid sac)
+    /// <summary>
+    /// Opens the sac where there is nothing to breathe, unless the owner already breathes from a tank of their own.
+    /// </summary>
+    private void UpdateSac(Entity<GeneticOrganAdaptComponent> ent, Entity<GasTankComponent> sac, InternalsComponent internals)
     {
-        if (!TryComp<InternalsComponent>(owner, out var internals) ||
-            !TryComp<GasTankComponent>(sac, out var tank))
-            return false;
+        var pressure = _atmosphere.GetContainingMixture(ent.Owner)?.Pressure ?? 0f;
+        if (pressure < ent.Comp.OpenPressure)
+        {
+            if (sac.Comp.IsConnected || internals.GasTankEntity != null)
+                return;
 
-        if (TryComp<BreathToolComponent>(sac, out var breath) && breath.ConnectedInternalsEntity != owner)
-            _internals.ConnectBreathTool((owner, internals), sac);
+            _internals.ConnectBreathTool((ent.Owner, internals), sac);
+            _gasTank.ConnectToInternals(sac, ent.Owner);
+            return;
+        }
 
-        return _gasTank.ConnectToInternals((sac, tank), user: owner);
+        if (sac.Comp.IsConnected)
+            _gasTank.DisconnectFromInternals(sac, ent.Owner, forced: true);
+
+        // Out of the way of a real mask while there is air around.
+        _internals.DisconnectBreathTool((ent.Owner, internals), sac, forced: true);
+
+        var missing = ent.Comp.FullMoles - sac.Comp.Air.GetMoles(Gas.Oxygen);
+        if (missing <= 0f)
+            return;
+
+        var portion = ent.Comp.FullMoles * (float) (ent.Comp.CheckInterval.TotalSeconds / ent.Comp.RefillTime);
+        sac.Comp.Air.AdjustMoles(Gas.Oxygen, MathF.Min(missing, portion));
     }
 }

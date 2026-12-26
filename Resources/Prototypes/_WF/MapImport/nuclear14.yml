@@ -1,0 +1,1582 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  id: N14BarricadeSandbagSingle
+  parent: BaseStructure
+  name: sandbags
+  description: A sandbag fortification.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    netsync: false
+    state: sandbag_single
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,-0.25"
+        density: 1000
+        mask:
+        - FullTileMask
+        layer:
+        - TableLayer
+        - LowImpassable
+        - BulletImpassable
+  - type: Climbable
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: false
+    passthroughdistance: 0.5
+    blocking: 80
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false
+
+- type: entity
+  id: N14BarricadeTanktrap
+  parent: N14BarricadeSandbagSingle
+  name: tank trap
+  description: A metal fabricated spike for blocking vehicles.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    netsync: false
+    state: iron_barricade
+    snapCardinals: true
+  - type: Damageable
+    damageModifierSet: Metallic
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 1000
+        mask:
+        - TableMask
+        layer:
+        - TableLayer
+        - BulletImpassable
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: false
+    passthroughdistance: 0.5
+    blocking: 10
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false
+
+- type: entity
+  id: N14BarricadeTanktrapRusty
+  parent: N14BarricadeTanktrap
+  name: tank trap
+  description: A rusty metal fabricated spike for blocking vehicles.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/barricades.rsi
+    netsync: false
+    state: iron_barricadeA
+
+- type: entity
+  parent: Bed
+  id: N14Bed
+  name: Bed
+  description: A clean mattress for sleeping on.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    state: bed
+
+- type: entity
+  parent: N14Bed
+  id: N14BedWood
+  name: "Wooden Bed"
+  description: A bed with a wooden frame.
+  components:
+  - type: Sprite
+    state: bed_wood
+
+- type: entity
+  id: N14BookshelfDirty
+  parent: BaseStructure
+  name: "bookshelf"
+  description: A dusty old shelf.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bookshelf.rsi
+    snapCardinals: true
+    netsync: false
+    layers:
+      - state: bookshelf_2
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: Pullable
+  - type: Storage
+    grid:
+    - 0,0,9,3
+    maxItemSize: Huge
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: InteractionOutline
+  - type: Occluder
+
+- type: entity
+  id: N14Bookshelf
+  parent: N14BookshelfDirty
+  name: "bookshelf"
+  description: Dusty old books.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bookshelf.rsi
+    layers:
+      - state: bookshelf_1
+      - state: book-0
+        map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          book-0: ""
+      - enum.DamageStateVisualLayers.Base:
+          book-1: ""
+      - enum.DamageStateVisualLayers.Base:
+          book-2: ""
+      - enum.DamageStateVisualLayers.Base:
+          book-3: ""
+      - enum.DamageStateVisualLayers.Base:
+          book-4: ""
+      - enum.DamageStateVisualLayers.Base:
+          book-5: ""
+
+- type: entity
+  id: N14BookshelfDestroyed
+  parent: N14BookshelfDirty
+  name: "bookshelf"
+  description: A broken old shelf.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bookshelf.rsi
+    layers:
+      - state: bookshelf_3
+
+- type: entity
+  parent: ChairWood
+  id: N14ChairWood
+  name: wooden chair
+  description: A wooden chair suitable for sitting on.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/bedsandchairs.rsi
+    state: wooden_chair
+
+- type: entity
+  parent: N14ChairWood
+  id: N14ChairArmchair
+  name: armchair
+  description: A padded armchair.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: armchair
+
+- type: entity
+  parent: Chair
+  id: N14ChairMetalGreen
+  description: A metal chair for sitting on.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/chairs.rsi
+    state: metal_chair
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalFolding
+  name: folding chair
+  suffix: folding
+  components:
+  - type: Sprite
+    state: metal_chair_folding
+
+- type: entity
+  parent: N14ChairMetalGreen
+  id: N14ChairMetalGreenUnfinished
+  suffix: unfinished
+  components:
+  - type: Sprite
+    state: metal_chair_unfinished
+
+- type: entity
+  parent: N14ChairWood
+  id: N14ChairWoodSettler
+  name: wooden chair
+  description: A wooden chair claimed by some settlers.
+  components:
+  - type: Sprite
+    state: wooden_chair_settler
+
+- type: entity
+  parent: ClosetBase
+  id: N14ClosetBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closet.rsi
+    layers:
+    - state: closet
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closet_door
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: Physics
+    bodyType: Static
+  - type: EntityStorageVisuals
+    stateBaseClosed: closet
+    stateDoorOpen: closet_open
+    stateDoorClosed: closet_door
+  - type: Transform
+    anchored: true
+  - type: Anchorable # Makes the anchoring near impossible due to high time requirement
+    delay: 3600
+
+- type: entity
+  parent: N14ClosetBase
+  id: N14ClosetBaseW
+  name: closet
+  description: A basic closet for storing things.
+  components:
+  - type: Weldable
+  - type: Sprite
+    noRot: true
+    netsync: false
+    sprite: _Nuclear14/Structures/Storage/Closets/closet.rsi
+    layers:
+    - state: closet
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closet_door
+      map: ["enum.StorageVisualLayers.Door"]
+    - state: welded
+      visible: false
+      map: ["enum.WeldableLayers.BaseWelded"]
+  - type: EntityStorageVisuals
+    stateBaseClosed: closet
+    stateDoorOpen: closet_open
+    stateDoorClosed: closet_door
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetFridgeDirty
+  name: fridge
+  description: A dirty old fridge for keeping food fresh
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/fridgedirty.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: AntiRottingContainer
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetFridgeWideDirty
+  name: fridge
+  description: A dirty old fridge for keeping food fresh
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/fridgewidedirty.rsi
+  - type: ExplosionResistance
+    damageCoefficient: 0.90
+  - type: AntiRottingContainer
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetGeneric
+  suffix: generic roller
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Closets/closetgeneric.rsi
+
+- type: entity
+  parent: N14ClosetBaseW
+  id: N14ClosetSafe
+  name: safe
+  description: Might be filled with valuables.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/Furniture/safe.rsi
+
+- type: entity
+  id: N14DecorFloorBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/cave_decor.rsi
+    netsync: false
+    noRot: true
+    drawdepth: FloorObjects
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Clickable
+  - type: InteractionOutline
+
+- type: entity
+  parent: N14DecorFloorBase
+  id: N14DecorFloorWorldBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorGlass1
+  name: glass bottles
+  description: some old glass scraps
+  components:
+  - type: Sprite
+    state: glass_1
+    # add glass shard destruction
+
+- type: entity
+  parent: N14DecorFloorGlass1
+  id: N14DecorFloorGlass3
+  components:
+  - type: Sprite
+    state: glass_3
+
+- type: entity
+  parent: N14DecorFloorGlass1
+  id: N14DecorFloorGlass4
+  components:
+  - type: Sprite
+    state: glass_4
+
+- type: entity
+  parent: N14DecorFloorGlass1
+  id: N14DecorFloorGlass6
+  components:
+  - type: Sprite
+    state: glass_6
+
+- type: entity
+  parent: N14DecorFloorWorldBase
+  id: N14DecorFloorSkeleton
+  name: skeleton
+  description: looks a little worse for wear
+  components:
+  - type: Sprite
+    state: skeleton
+
+- type: entity
+  id: N14BaseDoor # Metal Base
+  parent: BaseStructure
+  name: door
+  abstract: true
+  description: A door, where will it lead?
+  components:
+  - type: InteractionOutline
+  - type: Sprite
+    netsync: false
+    noRot: true
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/wooddoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: AnimationPlayer
+  - type: Physics
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Door
+    bumpOpen: false
+    clickOpen: true
+    closeTimeOne: 0.2
+    closeTimeTwo: 0.6
+    openTimeOne: 0.6
+    openTimeTwo: 0.2
+    openSound:
+      path: /Audio/Effects/door_open.ogg
+    closeSound:
+      path: /Audio/Effects/door_close.ogg
+  - type: Appearance
+  - type: Airtight
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 500
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Occluder
+  - type: BlockWeather
+
+- type: entity
+  parent: N14BaseDoor
+  id: N14DoorMetalReinforced
+  name: metal reinforced door
+  description: It's a door, reinforced with metal. Hope you brought you bobby pins.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/metaldoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: N14DoorMetalReinforced
+  id: N14DoorMetalIron
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/irondoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: BaseMaterialDoor
+  id: N14DoorShutterFramedRoller
+  name: shutter
+  description: A lightweight airtight roller shutter door.
+  components:
+  - type: Door
+    bumpOpen: false
+    crushDamage:
+      types:
+        Blunt: 5
+    openSound:
+      path: /Audio/Machines/airlock_ext_open.ogg
+    closeSound:
+      path: /Audio/Machines/airlock_ext_close.ogg
+    denySound:
+      path: /Audio/Machines/airlock_deny.ogg
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/RollerDoors/framedshutter.rsi
+
+- type: entity
+  parent: BaseMaterialDoor
+  id: N14DoorShutterRoller
+  name: garage shutter
+  suffix: frameless
+  description: A lightweight airtight roller shutter door.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/RollerDoors/garageshutter.rsi
+
+- type: entity
+  parent: N14BaseDoor
+  id: N14DoorMakeshift # Base Door Wood
+  name: makeshift door
+  description: It's a wooden door. It looks dirty and handmade.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/wooddoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 250
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorWoodHousePainted
+  name: wooden door
+  suffix: painted
+  description: It's a painted door.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/housedoorpainted.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: paint
+      map: [ "enum.DamageStateVisualLayers.Base" ]
+  - type: RandomSprite
+    available:
+      - enum.DamageStateVisualLayers.Base:
+          paint: Rainbow
+
+- type: entity
+  parent: N14DoorMakeshift
+  id: N14DoorWoodRoomDamaged
+  suffix: damaged
+  name: wooden door
+  description: A door used inside pre-war houses. Unsuprisingly, it looks like it'll fall apart at any moment.
+  components:
+  - type: Sprite
+    netsync: false
+    sprite: _Nuclear14/Structures/Doors/FalloutDoors/room_ddoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+
+- type: entity
+  parent: BaseStructure
+  id: N14GrandfatherClock
+  name: grandfather clock
+  description: An old pre-war clock. Looks grand.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    state: grand_clock
+
+- type: entity
+  id: N14JunkWoodBase
+  abstract: true
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/junk.rsi
+    snapCardinals: true
+    netsync: false
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Anchorable
+  - type: Pullable
+  - type: InteractionOutline
+  - type: Clickable
+
+- type: entity
+  parent: N14JunkWoodBase
+  id: N14JunkMetalBase
+  abstract: true
+  components:
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: Physics
+    canCollide: False
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 75
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Metal
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkBed1
+  name: broken bed
+  description: An old bed with a holey mattress. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_bed1
+
+- type: entity
+  parent: N14JunkWoodBase
+  id: N14JunkDresser
+  name: broken dresser
+  description: Once held underwear. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_dresser
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: N14JunkDresser
+  id: N14JunkCabinet
+  name: broken cabinet
+  description: Once held clothes. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_cabinet
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkClock
+  name: broken clock
+  description: Out of time!
+  components:
+  - type: Sprite
+    state: junk_clock
+    drawdepth: Overdoors
+  - type: WallMount
+
+- type: entity
+  parent: N14JunkMetalBase
+  id: N14JunkMachine
+  name: broken machine
+  description: Rusty old machine. Now it's junk.
+  components:
+  - type: Sprite
+    state: junk_machine
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+
+- type: entity
+  parent: N14JunkDresser
+  id: N14JunkTable
+  name: broken table
+  description: Ate without table, now I'm angry. Junk.
+  components:
+  - type: Sprite
+    state: junk_table
+
+- type: entity
+  parent: N14JunkMetalBase #for the moment
+  id: N14JunkTire3
+  name: a pile of tires
+  description: A pile of old, unusable tires spread on the ground.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/tires.rsi
+    state: junktire3
+    snapCardinals: false
+
+- type: entity
+  parent: PoweredSmallLight
+  id: N14LightSmall
+  suffix: ""
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/lightbulbcaged.rsi
+    state: base
+    offset: 0, 1
+  - type: WallMount
+
+- type: entity
+  parent: PoweredSmallLightEmpty
+  id: N14LightSmallEmpty
+  name: small light
+  description: "A light fixture. Draws power and produces light when equipped with a light bulb."
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/lightbulbcaged.rsi
+    state: empty
+    offset: 0, 1
+  - type: WallMount
+
+- type: entity
+  id: N14ShelfWood1
+  parent: BaseStructure
+  name: wooden shelf
+  description: A dusty old shelf.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/np13_misc.rsi
+    netsync: false
+    state: shelf_wood
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: Tag
+    tags:
+    - Wooden
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Pullable
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.05,0.3,0.7"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: Storage
+    grid:
+    - 0,0,9,3
+    maxItemSize: Huge
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: InteractionOutline
+
+- type: entity
+  parent: N14ShelfWood1
+  id: N14LootShelfWood1
+  suffix: Loot, RandomDomestic
+
+- type: entity
+  parent: PottedPlantBase
+  id: N14Plantpot
+  name: plant pot
+  abstract: true
+  components:
+  - type: Fixtures
+  - type: Physics
+    canCollide: False
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/plantpots.rsi
+    noRot: true
+
+- type: entity
+  parent: N14Plantpot
+  id: N14PlantpotDirty1
+  suffix: dirty
+  components:
+  - type: Sprite
+    state: pot-1-dirty
+
+- type: entity
+  parent: N14PlantpotDirty1
+  id: N14PlantpotBroken1
+  description: A broken plant pot.
+  suffix: broken
+  components:
+  - type: Sprite
+    state: pot-1-broken
+
+- type: entity
+  parent: N14PlantpotBroken1
+  id: N14PlantpotBroken5
+  components:
+  - type: Sprite
+    state: pot-5-broken
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: N14BaseBarrel
+  name: barrel
+  description: This barrel looks like it could contain something.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Storage/barrels.rsi
+    state: blue-closed
+    netsync: false
+    noRot: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.2,-0.2,0.2,0.35"
+        density: 50
+        mask:
+        - MachineMask
+        layer:
+        - WallLayer
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 5
+      behaviors:
+      - !type:SolutionExplosionBehavior
+        solution: barrel
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Piercing
+        damage: 5
+      behaviors:
+      - !type:SolutionExplosionBehavior
+        solution: barrel
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:SpillBehavior
+        solution: barrel
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14QuadWasteBarrels
+  name: four waste barrels
+  description: Four closed Waste barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: quad_waste_1
+
+- type: entity
+  id: N14CarpetSingleBase
+  parent: BaseStructure
+  description: Better than the floor.
+  abstract: true
+  components:
+  - type: Sprite
+    drawdepth: FloorTiles
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 10
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+
+- type: entity
+  parent: N14CarpetSingleBase
+  id: N14RugBlue
+  name: rug
+  description: A modern looking blue rug.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_blue
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugBrownFancy
+  description: A fancy looking rug.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_fancy
+
+- type: entity
+  parent: N14CarpetSingleBase
+  id: N14RugMat
+  name: mat
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs.rsi
+    state: mat_blank
+
+- type: entity
+  parent: N14RugMat
+  id: N14RugMatVulgar1
+  suffix: get f
+  description: A charming floor mat.
+  components:
+  - type: Sprite
+    state: mat_vulgar
+
+- type: entity
+  parent: N14RugMatVulgar1
+  id: N14RugMatVulgar2
+  suffix: f off
+  components:
+  - type: Sprite
+    state: mat_vulgar_2
+
+- type: entity
+  parent: N14RugMat
+  id: N14RugMatWelcome
+  suffix: welcome
+  components:
+  - type: Sprite
+    state: mat_welcome
+
+- type: entity
+  parent: N14RugBlue
+  id: N14RugRed
+  description: A patterned red rug.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/rugs64x64.rsi
+    state: rug_red
+
+- type: entity
+  parent: TableWood
+  id: N14TableCounterBar
+  name: bar counter
+  description: An alcohol stained bartop.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/barcounter.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/barcounter.rsi
+
+- type: entity
+  id: N14FreeTableBase # Base off this for metal tables
+  parent: BaseStructure
+  name: table
+  description: A square piece of metal standing on four metal legs.
+  abstract: true
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: PlaceableSurface
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+  - type: Sprite
+    netsync: false
+  - type: Climbable
+  - type: Bonkable
+    bonkDamage:
+      types:
+        Blunt: 4
+  - type: Clickable
+
+- type: entity
+  parent: N14FreeTableBase
+  id: N14TableDeskSchool
+  name: end table
+  description: A wooden end table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_end
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.15,-0.25,0.25,0.25"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableDeskWood
+  name: wooden desk
+  description: A wooden desk for working at.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/desks.rsi
+    state: desk_wood
+    offset: 0.5, 0
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0,0,1,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14TableDeskWood
+  id: N14TableDeskWood2
+  suffix: alt
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/64x64_furniture.rsi
+    state: desk_wood
+
+- type: entity
+  id: N14TableMetalGrate
+  parent: Table
+  name: metal table
+  description: A cold handmade metal table made from grating.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/metalgrate.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Furniture/Tables/metalgrate.rsi
+
+- type: entity
+  parent: N14TableDeskSchool
+  id: N14TableWoodSquare
+  name: wooden table
+  description: A wooden square table.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_square
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+            bounds: "-0.35,-0.15,0.35,0.45"
+        density: 55
+        mask: # tables should collide with other tables
+        - TableMask
+        layer:
+        - TableLayer
+
+- type: entity
+  parent: N14TableWoodSquare
+  id: N14TableWoodStand
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/Tables/tables.rsi
+    state: table_wood_stand
+
+- type: entity
+  parent: BaseStructure
+  id: N14Television
+  name: television
+  description: An old pre-war television.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Furniture/televisions.rsi
+    state: wood_tv
+
+- type: entity
+  parent: N14Television
+  id: N14TelevisionSmall
+  description: A television in a small case.
+  components:
+  - type: Sprite
+    state: small_tv
+    drawdepth: SmallObjects
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.10,-0.10,0.10,0.10"
+        density: 100
+        mask:
+          - TabletopMachineMask
+
+- type: entity
+  parent: N14TelevisionSmall
+  id: N14TelevisionTiny
+  description: A tiny television.
+  components:
+  - type: Sprite
+    state: tiny_tv
+
+- type: entity
+  id: N14Torch
+  name: torch
+  suffix: floor
+  description: A flaming torch for lighting an area.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+    canCollide: False
+  - type: Sprite
+    netsync: false
+    noRot: true
+    sprite: _Nuclear14/Structures/Decoration/torches.rsi
+    state: torch_unlit
+  - type: Appearance
+  - type: Reactive
+    groups:
+      Flammable: [ Touch ]
+      Extinguish: [ Touch ]
+  - type: ExtinguishOnInteract
+    extinguishAttemptSound:
+      path: /Audio/Items/candle_blowing.ogg
+      params:
+        variation: 0.05
+        volume: 10
+  - type: UseDelay
+  - type: Flammable
+    fireSpread: false
+    canResistFire: false
+    alwaysCombustible: true
+    canExtinguish: true
+    firestacksOnIgnite: 3.0
+    firestackFade: -0.01
+    damage:
+      types:
+        Heat: 0.1
+  - type: FireVisuals
+    sprite: _Nuclear14/Structures/Decoration/torches.rsi
+    normalState: torch_lit
+  - type: Damageable
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PointLight
+    color: "#e39c40"
+    radius: 5
+    power: 16
+
+- type: entity
+  parent: N14Torch
+  id: N14TorchWall
+  suffix: wall
+  components:
+  - type: Sprite
+    noRot: false
+    state: wall_torch_unlit
+  - type: FireVisuals
+    sprite: _Nuclear14/Structures/Decoration/torches.rsi
+    normalState: wall_torch_lit
+
+- type: entity
+  parent: N14BaseBarrel
+  id: N14TripleYellowBarrels2
+  name: three yellow barrels
+  description: Three closed yellow barrels.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Decoration/barrels.rsi
+    state: triple_yellow_2
+
+- type: entity
+  parent: BaseSign
+  id: N14SignBase # for non directional signs otherwise remove snapCardinals: true
+  abstract: true
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: Overdoors
+    sprite: _Nuclear14/Structures/Wallmounts/adverts.rsi
+    snapCardinals: true # one direction
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  parent: N14SignBase
+  id: N14WallDecorClock
+  name: clock
+  description: A clock. Don't think it works.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Wallmounts/walldecor.rsi
+    snapCardinals: false
+    state: clock
+
+- type: entity
+  parent: N14WallDecorClock
+  id: N14WallDecorCalendar
+  name: calendar
+  description: A calendar for some forgotten year.
+  components:
+  - type: Sprite
+    state: calendar
+
+- type: entity
+  parent: N14WallDecorClock
+  id: N14WallDecorCalendar1
+  name: calendar
+  description: A blank calendar for some forgotten year.
+  components:
+  - type: Sprite
+    state: calendar_blank
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallSidingGreenSlantedIndestructible
+  name: green siding wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/sidinggreen.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/sidinggreen.rsi
+  - type: IconSmooth
+    key: wallsn14
+    base: slantedsiding
+
+- type: entity
+  parent: N14BaseWallSlanted
+  id: N14BaseWallSlantedWood
+  abstract: true
+  components:
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 2
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroyHeavy
+
+- type: entity
+  parent: [ N14WallSidingGreenSlantedIndestructible, N14BaseWallSlantedWood ]
+  id: N14WallSidingGreenSlanted
+  name: green siding wall
+  suffix: slanted
+
+- type: entity
+  parent: BaseWallIndestructible
+  id: N14WallWoodAltSlantedIndestructible
+  name: wood wall
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/woodalt.rsi
+  - type: Icon
+    sprite: _Nuclear14/Structures/Walls/ms13/slanted/woodalt.rsi
+  - type: IconSmooth
+    key: wallsn14
+    base: slantedwood
+
+- type: entity
+  parent: [ N14WallWoodAltSlantedIndestructible, N14BaseWallSlantedWood ]
+  id: N14WallWoodAltSlanted
+  name: wood wall
+  suffix: slanted
+
+- type: entity
+  parent: BaseStructure
+  id: N14WindowBase # use for single tile / standalone windows & broken windows
+  description: A window for seeing into places.
+  abstract: true
+  name: window
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Window
+  components:
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: GlassSmash
+  - type: WallMount
+    arc: 360 # interact despite grilles
+  - type: Tag
+    tags:
+      - ForceFixRotations
+      - Window
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb {}
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+  - type: Damageable
+    damageContainer: Inorganic
+    damageModifierSet: Glass
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150 #excess damage (nuke?). avoid computational cost of spawning entities.
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardGlass:
+            min: 1
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Appearance
+
+- type: entity
+  parent: N14WindowBase
+  id: N14WindowBaseAirtight # use for single tile / standalone windows that are intact
+  description: A window for seeing into places.
+  abstract: true
+  components:
+  - type: Airtight
+  - type: DamageVisuals
+    thresholds: [4, 8, 12]
+    damageDivisor: 2
+    trackAllDamage: true
+    damageOverlay:
+      sprite: _Nuclear14/Structures/Windows/slanted/cracks.rsi
+
+- type: entity
+  parent: N14WindowBaseAirtight
+  id: N14WindowHouse
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: housewindow
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: housewindow
+
+- type: entity
+  parent: N14WindowBaseAirtight
+  id: N14WindowHouseWood
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: woodwindow
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: woodwindow
+
+- type: entity
+  parent: N14WindowBase
+  id: N14WindowHouseWoodBroken
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: woodwindowbroken
+  - type: Icon
+    sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
+    state: woodwindowbroken

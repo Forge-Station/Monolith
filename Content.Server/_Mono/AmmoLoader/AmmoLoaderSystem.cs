@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared._Lua.AmmoLoader;
@@ -9,6 +10,7 @@ using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
+using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged;
@@ -37,6 +39,7 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         SubscribeLocalEvent<AmmoLoaderComponent, ComponentInit>(OnComponentInit);
         SubscribeLocalEvent<AmmoLoaderComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
         SubscribeLocalEvent<AmmoLoaderComponent, LinkAttemptEvent>(OnLinkAttempt);
+        SubscribeLocalEvent<AmmoLoaderComponent, ExaminedEvent>(OnExamined); // Forge-Change
     }
 
     private void OnLinkAttempt(Entity<AmmoLoaderComponent> ent, ref LinkAttemptEvent args)
@@ -72,7 +75,17 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         }
 
         if (!CanInsert(ent, ent.Comp, args.Used))
+        {
+            // Forge-Change-Start: say why when a class cap or reserve is the reason.
+            if (IsBlockedByClassRules(ent, args.Used))
+            {
+                _popup.PopupEntity(Loc.GetString("ammo-loader-class-full"), ent, args.User);
+                args.Handled = true;
+            }
+            // Forge-Change-End
+
             return;
+        }
 
         if (_containers.Insert(args.Used, ent.Comp.Container))
         {
@@ -94,6 +107,10 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
             return false;
 
         if (AmmoLoaderCapacity.IsEmptyAmmoContainer(EntityManager, entity))
+            return false;
+
+        // Forge-Change: per-class caps and reserves.
+        if (!ShipAmmoStorage.CanFit(EntityManager, component, entity, out _))
             return false;
 
         if (!HasComp<BallisticAmmoProviderComponent>(entity) &&
@@ -145,6 +162,18 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
     public IReadOnlyList<EntityUid> GetLinkedArtillery(Entity<AmmoLoaderComponent> loader)
     {
         var linkedArtillery = new List<EntityUid>();
+
+        // Forge-Change: guns on this ship are assigned without a multitool.
+        if (loader.Comp.AutoAssign)
+        {
+            foreach (var gun in loader.Comp.GridGuns)
+            {
+                if (!Exists(gun) || linkedArtillery.Contains(gun))
+                    continue;
+
+                linkedArtillery.Add(gun);
+            }
+        }
 
         if (!TryComp<DeviceLinkSourceComponent>(loader, out var sourceComponent))
             return linkedArtillery;
@@ -405,7 +434,8 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         var incomingUnits = AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, item);
         var currentUnits = AmmoLoaderCapacity.GetStoredAmmoUnitCount(EntityManager, loader.Comp);
 
-        if (currentUnits + incomingUnits > loader.Comp.MaxCapacity)
+        if (currentUnits + incomingUnits > loader.Comp.MaxCapacity ||
+            !ShipAmmoStorage.CanFit(EntityManager, loader.Comp, item, out _)) // Forge-Change: class caps
         {
             if (user != null)
                 _popup.PopupEntity(Loc.GetString("ammo-loader-insert-fail"), loader, user.Value);
@@ -463,7 +493,7 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         return false;
     }
 
-    private bool IsAmmoCompatible(Entity<AmmoLoaderComponent> loader, EntityUid artillery, EntityUid ammoEntity)
+    public bool IsAmmoCompatible(Entity<AmmoLoaderComponent> loader, EntityUid artillery, EntityUid ammoEntity)
     {
         if (!_gun.TryGetGun(artillery, out var gunUid, out _))
             return false;

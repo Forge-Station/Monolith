@@ -17,7 +17,7 @@
   displayWeight: 45
   assignedCompany: TSF
   canBeAntag: false
-  setPreference: true
+  setPreference: false # Forge-Change: replaced by TSF rank jobs
   accessGroups:
   - AllAccess
   access:

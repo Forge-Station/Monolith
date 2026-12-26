@@ -32,8 +32,8 @@
         - type: StationJobs
           availableJobs:
             Contractor: [ -1, -1 ]
-            Pilot: [ -1, -1 ]
-            Mercenary: [ -1, -1 ]
+            # Pilot: [ -1, -1 ] # Forge-Change: job disabled
+            # Mercenary: [ -1, -1 ] # Forge-Change: job disabled
             Borg: [ -1, -1]
             StationRepresentative: [ -1, -1 ]
             StationTrafficController: [ -1, -1 ]
@@ -62,7 +62,7 @@
             # Forge-change-start
             # Empire
             Praefect: [ -1, -1 ]
-            Consul: [ -1, -1 ]
+            # Forge-Change: job removed
             Inquisitor: [ -1, -1 ]
             Arbiter: [ -1, -1 ]
             Cardinal: [ -1, -1 ]
@@ -82,7 +82,7 @@
             TsfExecutiveOfficer: [ -1, -1]
             TsfSeniorOfficer: [ -1, -1]
             TsfSeniorAide: [ -1, -1]
-            TsfAmbassador: [ -1, -1]
+            # Forge-Change: job removed
             TsfRanger: [ -1, -1]
             TsfRecruit: [ -1, -1]
             # Forge-change-end

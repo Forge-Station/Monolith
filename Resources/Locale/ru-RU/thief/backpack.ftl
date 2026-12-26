@@ -189,11 +189,13 @@ thief-backpack-category-sleeper-description =
     В комплект входят: баллон с оксидом азота,
     два бутылочки ноктюрина и гипоручка.
 thief-backpack-category-communicator-name = Набор переговорщика
+# Forge-Change-Start: credits are called thalers
 thief-backpack-category-communicator-description =
     Богатство - это власть, а секреты - это богатство.
     Используйте своё красноречие и богатство, чтобы покорить станцию.
     В комплект входят: мастер-ключ шифрования от всех каналов станции, ручка Gorlex,
-    голосовая маска-хамелеон, а также 20 тысяч космокредитов в чемоданчике.
+    голосовая маска-хамелеон, а также 20 тысяч талеров в чемоданчике.
+# Forge-Change-End
 thief-backpack-category-smuggler-name = Набор контрабандиста
 thief-backpack-category-smuggler-description =
     Всем ворам нужно где-то прятать свои вещи.

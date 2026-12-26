@@ -20,11 +20,17 @@ public sealed partial class TargetingSystem : SharedTargetingSystem
 
     private void OnTargetChange(TargetChangeEvent message, EntitySessionEventArgs args)
     {
-        if (!TryComp<TargetingComponent>(GetEntity(message.Uid), out var target))
+        /// Forge-Change-Start: a client may only change its own target, never another player's.
+        if (!TryGetEntity(message.Uid, out var uid) ||
+            uid != args.SenderSession.AttachedEntity ||
+            !TryComp<TargetingComponent>(uid, out var target))
+        {
             return;
+        }
 
         target.Target = message.BodyPart;
-        Dirty(GetEntity(message.Uid), target);
+        Dirty(uid.Value, target);
+        /// Forge-Change-End
     }
 
     private void OnMobStateChange(EntityUid uid, TargetingComponent component, MobStateChangedEvent args)

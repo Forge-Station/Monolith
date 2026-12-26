@@ -1,0 +1,43 @@
+# ---- Wildlife ----
+# Reskins of the surface and space animals; their sprites are made by Tools/_WF/Caverns/gen_life_karst_cinder_sandstone.py.
+
+- type: entity
+  parent: MobCobraSpace
+  id: WFMobPallidSandviper
+  components:
+  - type: Sprite
+    sprite: _WF/Caverns/Life/merak/pallid_viper.rsi
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: spacecobra
+    - map: [ "enum.DamageStateVisualLayers.BaseUnshaded" ]
+      state: glow
+      shader: unshaded
+- type: entity
+  parent: MobBat
+  id: WFMobDustBat
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: bat
+      sprite: _WF/Caverns/Life/merak/dust_bat.rsi
+- type: entity
+  parent: MobCrab
+  id: WFMobGalleryCrab
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base", "movement" ]
+      state: crab
+      sprite: _WF/Caverns/Life/merak/gallery_crab.rsi
+- type: entity
+  parent: MobTick
+  id: WFMobCryptTick
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.DamageStateVisualLayers.Base" ]
+      state: alive
+      sprite: _WF/Caverns/Life/merak/crypt_tick.rsi
+      scale: 0.8, 0.8

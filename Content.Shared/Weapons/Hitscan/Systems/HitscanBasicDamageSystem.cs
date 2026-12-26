@@ -1,4 +1,6 @@
+using Content.Shared._Forge.Weapons; // Forge-Change
 using Content.Shared.Damage;
+using Content.Shared.Shuttles.Components; // Forge-Change
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
 
@@ -17,22 +19,36 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
 
     private void OnHitscanHit(Entity<HitscanBasicDamageComponent> ent, ref HitscanRaycastFiredEvent args)
     {
-        if (args.Canceled || args.HitEntity == null)
+        if (args.Canceled) // Mono
             return;
 
-        var dmg = ent.Comp.Damage * _damage.UniversalHitscanDamageModifier;
-
-        var damageDealt = _damage.TryChangeDamage(args.HitEntity, dmg, origin: args.Gun, armorPenetration: ent.Comp.ArmorPenetration, ignoreResistances: ent.Comp.IgnoreResistances); // Mono - AP
-
-        if (damageDealt == null)
-            return;
-
-        var damageEvent = new HitscanDamageDealtEvent
+        // Forge-Change-Start: damage every struck entity again, so piercing beams, dodges and mining pulses work
+        foreach (var hitEntity in args.HitEntities)
         {
-            Target = args.HitEntity.Value,
-            DamageDealt = damageDealt,
-        };
+            var dmg = ent.Comp.Damage * _damage.UniversalHitscanDamageModifier;
 
-        RaiseLocalEvent(ent, ref damageEvent);
+            // mining beams deal reduced damage to ships (hull/armor on shuttle grids)
+            if (TryComp<HitscanShipDamageMultiplierComponent>(ent, out var shipMult)
+                && Transform(hitEntity).GridUid is { } hitGrid
+                && HasComp<ShuttleComponent>(hitGrid))
+            {
+                dmg *= shipMult.Multiplier;
+            }
+
+            // The beam is the tool, for plates, shields and wounds
+            var damageDealt = _damage.TryChangeDamage(hitEntity, dmg, origin: args.Gun, armorPenetration: ent.Comp.ArmorPenetration, ignoreResistances: ent.Comp.IgnoreResistances, tool: ent.Owner); // Mono - AP
+
+            if (damageDealt == null)
+                continue;
+
+            var damageEvent = new HitscanDamageDealtEvent
+            {
+                Target = hitEntity,
+                DamageDealt = damageDealt,
+            };
+
+            RaiseLocalEvent(ent, ref damageEvent);
+        }
+        // Forge-Change-End
     }
 }

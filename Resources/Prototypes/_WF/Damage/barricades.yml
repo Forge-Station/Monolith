@@ -1,0 +1,56 @@
+# Ported from RMC-14 (MIT); sprites and sounds from cmss13 (CC-BY-SA-3.0).
+
+- type: examinableDamage
+  id: RMCBarricadeMessages
+  messages:
+  - rmc-barricade-damaged-1
+  - rmc-barricade-damaged-2
+  - rmc-barricade-damaged-3
+  - rmc-barricade-damaged-4
+
+- type: damageModifierSet
+  id: CMBarricade
+  coefficients:
+    Heat: 1.15
+    Shock: 1.15
+    Cold: 1.15
+    Caustic: 1.15
+
+- type: damageModifierSet
+  id: CMFoldingBarricade
+  coefficients:
+    Heat: 0.85
+    Shock: 0.85
+    Cold: 0.85
+    Caustic: 0.85
+
+- type: damageModifierSet
+  id: CMBurnBarricade
+  coefficients:
+    Heat: 0.75
+    Shock: 0.75
+    Cold: 0.75
+    Caustic: 0.75
+
+- type: damageModifierSet
+  id: CMBruteBarricade
+  coefficients:
+    Blunt: 0.75
+    Slash: 0.75
+    Piercing: 0.75
+
+- type: damageModifierSet
+  id: CMSandbag
+  coefficients:
+    Heat: 1.15
+    Shock: 1.15
+    Cold: 1.15
+    Caustic: 1.15
+
+- type: damageModifierSet
+  id: CMHescoBarricade
+  coefficients:
+    Heat: 1.5
+    Shock: 1.15
+    Cold: 1.15
+    Caustic: 1.15

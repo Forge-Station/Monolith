@@ -1,0 +1,73 @@
+# Imperial and Renegade analogues of the PDV research server and the faction fabricator, as flatpacks for the uplinks.
+
+- type: entity
+  id: EmpireTechFab
+  parent: FactionLathe
+  name: imperial techfab
+  description: Military-grade fabricator of the Sacred Vermillion Empire.
+  suffix: СИВ
+  components:
+  - type: Lathe
+    staticPacks:
+    - StaticAmmoRecipePack
+    dynamicPacks:
+    - HardsuitEmpirePack
+    - WeaponEmpirePack
+    - ClothingEmpirePack
+    - EmpireVoucherRecipePack
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: EmpireTechFabFlatpack
+  name: imperial techfab flatpack
+  description: A flatpack used for constructing an imperial techfab.
+  components:
+  - type: Flatpack
+    entity: EmpireTechFab
+  - type: StaticPrice
+    price: 1500
+  - type: Sprite
+    layers:
+    - state: science_server
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: RenegateTechFabFlatpack
+  name: renegade techfab flatpack
+  description: A flatpack used for constructing a renegade techfab.
+  components:
+  - type: Flatpack
+    entity: RenegateTechFab
+  - type: StaticPrice
+    price: 1500
+  - type: Sprite
+    layers:
+    - state: science_server
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: EmpireRnDServerFlatpack
+  name: imperial research and development server flatpack
+  description: A flatpack used for constructing an imperial research and development server.
+  components:
+  - type: Flatpack
+    entity: ResearchAndDevelopmentServerEmpire
+  - type: StaticPrice
+    price: 1500
+  - type: Sprite
+    layers:
+    - state: science_server
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: RenegateRnDServerFlatpack
+  name: renegade research and development server flatpack
+  description: A flatpack used for constructing an renegade research and development server.
+  components:
+  - type: Flatpack
+    entity: ForgeRnDRenegateServer
+  - type: StaticPrice
+    price: 1500
+  - type: Sprite
+    layers:
+    - state: science_server

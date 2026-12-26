@@ -1,7 +1,11 @@
 ﻿#nullable enable
 using System.Collections.Generic;
+using System.Globalization; // Forge-Change
+using System.Reflection; // Forge-Change
+using System.Threading; // WOLFGATE: AsyncLocal for the returned-pair guard
 using Content.Client.IoC;
 using Content.Client.Parallax.Managers;
+//using Content.IntegrationTests.Tests._WF.Vehicles;
 using Content.Client.Sprite;
 using Content.IntegrationTests.Tests.Destructible;
 using Content.IntegrationTests.Tests.DeviceNetwork;
@@ -11,6 +15,7 @@ using Content.Shared.Players;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
+using Robust.Shared.Localization; // Forge-Change
 using Robust.Shared.Log;
 using Robust.Shared.Network;
 using Robust.UnitTesting;
@@ -20,9 +25,37 @@ namespace Content.IntegrationTests.Pair;
 /// <summary>
 /// This object wraps a pooled server+client pair.
 /// </summary>
-public sealed partial class TestPair : RobustIntegrationTest.TestPair
+public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDisposable // WOLFGATE: dispose skips a pair the test already returned
 {
     private List<NetUserId> _modifiedProfiles = new();
+
+    // WOLFGATE START: a returned pair can be borrowed by another test before this test's `await using` disposes it
+    // The engine's DisposeAsync then sees InUse and kills the other test's pair, so remember the clean return per test.
+    private static readonly AsyncLocal<(TestPair Pair, int Borrows, string Test)?> Returned = new();
+
+    /// <summary>Returns the pair to the pool and remembers, for this test only, that it did.</summary>
+    public new ValueTask CleanReturnAsync()
+    {
+        // Set outside an async method, so the caller's flow keeps it.
+        var history = ExtendedTestHistory;
+        Returned.Value = (this, history.Count, history.Count > 0 ? history[^1].TestName : string.Empty);
+        return base.CleanReturnAsync();
+    }
+
+    /// <summary>Dirty-disposes the pair unless this test returned it and it has since gone to another test.</summary>
+    public new async ValueTask DisposeAsync()
+    {
+        var history = ExtendedTestHistory;
+        if (Returned.Value is { } returned
+            && returned.Pair == this
+            && (history.Count == returned.Borrows || history[^1]?.TestName != returned.Test))
+        {
+            return;
+        }
+
+        await base.DisposeAsync();
+    }
+    // WOLFGATE END
 
     public ContentPlayerData? PlayerData => Player?.Data.ContentData();
 
@@ -58,6 +91,8 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
         var cfg = instance.CfgMan;
         await instance.WaitPost(() =>
         {
+            ApplyTestCulture(instance.Resolve<ILocalizationManager>()); // Forge-Change
+
             if (cfg.IsCVarRegistered(CCVars.GameDummyTicker.Name))
                 cfg.SetCVar(CCVars.GameDummyTicker, next.DummyTicker);
 
@@ -71,6 +106,34 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
                 cfg.SetCVar(CCVars.AdminLogsEnabled, next.AdminLogsEnabled);
         });
     }
+
+    // Forge-Change-Start: Wolfgate tests assert English text, everything else runs in the game's own Russian
+    private static readonly CultureInfo GameCulture = new("ru-RU");
+    private static readonly CultureInfo WolfgateCulture = new("en-US");
+
+    private static void ApplyTestCulture(ILocalizationManager loc)
+    {
+        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WF.") == true;
+        var culture = wolfgate ? WolfgateCulture : GameCulture;
+        if (!loc.HasCulture(culture) || loc.DefaultCulture?.Name == culture.Name)
+            return;
+
+        loc.SetCulture(culture);
+        loc.SetFallbackCulture(wolfgate ? GameCulture : WolfgateCulture);
+
+        // Prototype names are cached in the culture they were first read in, and the engine has no public flush.
+        for (var type = loc.GetType(); type != null; type = type.BaseType)
+        {
+            if (type.GetMethod("FlushEntityCache", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) is not { } flush)
+                continue;
+
+            flush.Invoke(loc, null);
+            return;
+        }
+
+        throw new MissingMethodException(loc.GetType().Name, "FlushEntityCache");
+    }
+    // Forge-Change-End
 
     protected override RobustIntegrationTest.ClientIntegrationOptions ClientOptions()
     {
@@ -121,6 +184,7 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
             // There's probably a better way to do this.
             var entSysMan = IoCManager.Resolve<IEntitySystemManager>();
             entSysMan.LoadExtraSystemType<DeviceNetworkTestSystem>();
+            //entSysMan.LoadExtraSystemType<VehicleEventProbeSystem>();
             entSysMan.LoadExtraSystemType<TestDestructibleListenerSystem>();
         };
         return opts;

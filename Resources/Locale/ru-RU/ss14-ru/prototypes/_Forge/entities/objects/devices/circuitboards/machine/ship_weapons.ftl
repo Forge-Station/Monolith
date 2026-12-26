@@ -68,3 +68,9 @@ ent-WeaponLaserTurretApolloCircuitboard = плата добывающей лаз
 
 ent-WeaponTurretDrakeApolloMk2Circuitboard = плата добывающей лазерной пушки D-20 «Аполлон MK2»
     .desc = Улучшенная печатная плата для сборки добывающей лазерной пушки D-20 «Аполлон MK2» на корабельном фабрикаторе орудий.
+ent-WeaponTurretForgeStarfireCircuitboard = плата накопительного излучателя VL-90 «Зенит»
+    .desc = T5-плата корабельного орудия. Для печати нужна звёздная железа пустотного дрейка.
+ent-WeaponTurretForgeVoidMawCircuitboard = плата масс-драйвера M500 «Стикс»
+    .desc = T5-плата корабельного орудия. Для печати нужно варп-ядро пустотного червя.
+ent-WeaponTurretForgeIonHarpoonCircuitboard = плата отталкивающей пушки VR-70 «Импульс»
+    .desc = T5-плата корабельного орудия. Для печати нужен ионный орган пустотной медузы.

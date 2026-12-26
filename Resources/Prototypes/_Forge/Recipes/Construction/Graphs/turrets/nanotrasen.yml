@@ -1,0 +1,76 @@
+#region Ballistic turret
+- type: constructionGraph
+  id: WeaponTurretNanoTrasenPackingGraph
+  start: WeaponTurretNanoTrasenPacked
+  graph:
+  - node: WeaponTurretNanoTrasenPacked
+    entity: WeaponTurretNanoTrasen
+    edges:
+    - to: WeaponTurretNanoTrasenPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretNanoTrasenPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Shotgun
+- type: constructionGraph
+  id: WeaponTurretNTShotgunPackingGraph
+  start: WeaponTurretNTShotgunPacked
+  graph:
+  - node: WeaponTurretNTShotgunPacked
+    entity: WeaponTurretNTShotgun
+    edges:
+    - to: WeaponTurretNTShotgunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretNTShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+
+#region Sniper
+- type: constructionGraph
+  id: WeaponTurretNTSniperPackingGraph
+  start: WeaponTurretNTSniperPacked
+  graph:
+  - node: WeaponTurretNTSniperPacked
+    entity: WeaponTurretNTSniper
+    edges:
+    - to: WeaponTurretNTSniperPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretNTSniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Machine
+- type: constructionGraph
+  id: WeaponTurretNTMachinegunPackingGraph
+  start: WeaponTurretNTMachinegunPacked
+  graph:
+  - node: WeaponTurretNTMachinegunPacked
+    entity: WeaponTurretNTMachinegun
+    edges:
+    - to: WeaponTurretNTMachinegunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretNTMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14

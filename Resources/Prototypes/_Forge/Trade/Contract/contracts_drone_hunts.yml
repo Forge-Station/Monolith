@@ -2,14 +2,14 @@
   id: ForgeDroneHuntLight
   name: "Лёгкий перехват дрона"
   description: "В ближнем секторе замечен малый автономный боевой дрон. Найдите цель, заберите контрактное ядро-доказательство и верните его торговцу."
-  icon: NpcDroneAiMPulsar
+  icon: NpcStationAiAttackerSmart
   activeTimeLimitSeconds: 1800
   gridNames:
-  - "дрон-перехватчик «Искра»"
-  - "беспилотник «Пульсар-3»"
-  - "автономный разведчик «Ланцет»"
-  - "патрульный дрон «Стриж»"
-  - "малый боевой дрон «Вектор»"
+  - "ЮНИТ 0xA5CD68"
+  - "ЭКЗЕМПЛЯР 0x4D3C1A"
+  - "ЮНИТ 0xCA264E"
+  - "ЭКЗЕМПЛЯР 0x18B8FF"
+  - "ЮНИТ 0x25165E"
   targetGroup: ForgeDroneHuntGroupCores
   completion:
     proof: ForgeTradeContractProofDroneCore
@@ -21,18 +21,18 @@
     safetyRadius: 512
     placementAttempts: 16
     grids:
-    - path: /SharedMaps/_Mono/Shuttles/World/mpulsar.yml
+    - path: /Maps/_Forge/DroneVaults/Guards/attack_dryn_1.yml
       weight: 1
       gridNames:
-      - "дрон-перехватчик «М-пульсар»"
-      - "малый боевой дрон «Пульсар-3»"
-      - "патрульный дрон «Искра»"
-    - path: /SharedMaps/_Mono/Shuttles/World/lance.yml
+      - "ЮНИТ 0x3031D0"
+      - "ЭКЗЕМПЛЯР 0xBB3B93"
+      - "ЮНИТ 0x1DB208"
+    - path: /Maps/_Forge/DroneVaults/Guards/defens_dryn_1.yml
       weight: 1
       gridNames:
-      - "автономный разведчик «Ланцет»"
-      - "малый ударный дрон «Ланс»"
-      - "дрон-перехватчик «Стриж»"
+      - "ЮНИТ 0x6DECEB"
+      - "ЭКЗЕМПЛЯР 0x1332A1"
+      - "ЮНИТ 0x2C0146"
   reward:
   - type: Currency
     currency: BankCredit
@@ -45,14 +45,14 @@
   id: ForgeDroneHuntMedium
   name: "Средний перехват дрона"
   description: "Автономный T2 боевой дрон мешает маршрутам экспедиций. Найдите его по пеленгу, заберите контрактное ядро и верните доказательство торговцу."
-  icon: NpcDroneAiMedusa
+  icon: NpcStationAiAttackerSmart
   activeTimeLimitSeconds: 1800
   gridNames:
-  - "ударный дрон «Медуза»"
-  - "беспилотный корабль «Сборщик»"
-  - "автономный перехватчик «Гарпун»"
-  - "патрульная платформа «Омега»"
-  - "боевой дрон «Каскад»"
+  - "ЮНИТ 0xDE06CE"
+  - "ЭКЗЕМПЛЯР 0xD61AA9"
+  - "ЮНИТ 0x23C417"
+  - "ЭКЗЕМПЛЯР 0x7B382E"
+  - "ЮНИТ 0x2E71EF"
   targetGroup: ForgeDroneHuntGroupCores
   completion:
     proof: ForgeTradeContractProofDroneCore
@@ -64,18 +64,18 @@
     safetyRadius: 768
     placementAttempts: 16
     grids:
-    - path: /SharedMaps/_Mono/Shuttles/World/medusa.yml
+    - path: /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
       weight: 1
       gridNames:
-      - "ударный дрон «Медуза»"
-      - "патрульная платформа «Медуза-2»"
-      - "боевой дрон «Горгона»"
-    - path: /SharedMaps/_Mono/Shuttles/World/assembly.yml
+      - "ЮНИТ 0xD95A94"
+      - "ЭКЗЕМПЛЯР 0x1E43BB"
+      - "ЮНИТ 0x3F62F8"
+    - path: /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
       weight: 1
       gridNames:
-      - "беспилотный корабль «Сборщик»"
-      - "автономный перехватчик «Ассемблер»"
-      - "боевой дрон «Каскад»"
+      - "ЮНИТ 0x724C60"
+      - "ЭКЗЕМПЛЯР 0x1FAC61"
+      - "ЮНИТ 0xCB19B4"
   reward:
   - type: Currency
     currency: BankCredit
@@ -88,14 +88,14 @@
   id: ForgeDroneHuntHeavy
   name: "Тяжёлый перехват дрона"
   description: "В дальнем секторе обнаружен тяжёлый T2 боевой дрон. Перехватите его на безопасном удалении, заберите контрактное ядро-доказательство и доставьте его торговцу."
-  icon: NpcDroneAiQuake
+  icon: NpcStationAiAttackerSmart
   activeTimeLimitSeconds: 1800
   gridNames:
-  - "тяжёлый дрон «Кувалда»"
-  - "осадная платформа «Квейк»"
-  - "беспилотный крейсер «Молот»"
-  - "автономный разрушитель «Маулер»"
-  - "дрон-носитель «Гром»"
+  - "ЮНИТ 0x1963C5"
+  - "ЭКЗЕМПЛЯР 0x7131A3"
+  - "ЮНИТ 0x17D9AF"
+  - "ЭКЗЕМПЛЯР 0x442F7D"
+  - "ЮНИТ 0x9447AB"
   targetGroup: ForgeDroneHuntGroupCores
   completion:
     proof: ForgeTradeContractProofDroneCore
@@ -107,18 +107,18 @@
     safetyRadius: 1024
     placementAttempts: 20
     grids:
-    - path: /SharedMaps/_Mono/Shuttles/World/mauler.yml
+    - path: /Maps/_Forge/DroneVaults/Guards/drynyT2/AttakaT2.yml
       weight: 1
       gridNames:
-      - "автономный разрушитель «Маулер»"
-      - "осадный дрон «Кувалда»"
-      - "беспилотный крейсер «Молот»"
-    - path: /SharedMaps/_Mono/Shuttles/World/quake.yml
+      - "ЮНИТ 0xD69964"
+      - "ЭКЗЕМПЛЯР 0x49DBCD"
+      - "ЮНИТ 0x3C4F43"
+    - path: /Maps/_Forge/DroneVaults/Guards/drynyT2/deffensdrynT2.yml
       weight: 1
       gridNames:
-      - "осадная платформа «Квейк»"
-      - "тяжёлый боевой дрон «Гром»"
-      - "дрон-носитель «Разлом»"
+      - "ЮНИТ 0x9DF154"
+      - "ЭКЗЕМПЛЯР 0x5C882B"
+      - "ЮНИТ 0x34C3B7"
   reward:
   - type: Currency
     currency: BankCredit

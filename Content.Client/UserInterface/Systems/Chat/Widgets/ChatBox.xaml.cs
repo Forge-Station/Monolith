@@ -134,6 +134,10 @@ public partial class ChatBox : UIWidget
     public void Repopulate()
     {
         Contents.Clear();
+        // WOLFGATE START: Replay seeks and filter changes rebuild the output from scratch.
+        _lastLine = null;
+        _lastLineRepeatCount = 0;
+        // WOLFGATE END
 
         foreach (var message in _controller.History)
         {
@@ -144,6 +148,10 @@ public partial class ChatBox : UIWidget
     private void OnChannelFilter(ChatChannel channel, bool active)
     {
         Contents.Clear();
+        // WOLFGATE START: Replay seeks and filter changes rebuild the output from scratch.
+        _lastLine = null;
+        _lastLineRepeatCount = 0;
+        // WOLFGATE END
 
         foreach (var message in _controller.History)
         {
@@ -175,7 +183,10 @@ public partial class ChatBox : UIWidget
     {
         var formatted = new FormattedMessage(4); // WD EDIT // specifying size beforehand smells like a useless microoptimisation, but i'll give them the benefit of doubt
         formatted.PushColor(color);
-        formatted.AddMarkupOrThrow(ForgeUiSizing.ApplyChatFontSize(message)); // Forge-Change
+        // WOLFGATE(ChatTabs) START: a line whose markup does not parse is shown as text instead of throwing out of a refill
+        // formatted.AddMarkupOrThrow(message);
+        WfAddMarkup(formatted, ForgeUiSizing.ApplyChatFontSize(message)); // Forge-Change: chat font size
+        // WOLFGATE END
         formatted.Pop();
         if(repeat != 0) // WD EDIT START
         {
@@ -187,7 +198,10 @@ public partial class ChatBox : UIWidget
                 ("size", counterSize)
             ));
         } // WD EDIT END
-        Contents.AddMessage(formatted, tagsAllowed: null); // Forge-Change
+        // WOLFGATE(ChatTabs) START: a line whose tags fail to lay out is shown as text instead of throwing out of a refill
+        // Contents.AddMessage(formatted, tagsAllowed: null);
+        WfAddEntry(formatted, message, color);
+        // WOLFGATE END
         while (Contents.EntryCount > ChatUIController.MaxChatHistory)
             Contents.RemoveEntry(0);
     }

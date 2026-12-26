@@ -1,1 +1,1 @@
-auto-salary-popup = Вам начислена зарплата: { $salary } кредитов
+auto-salary-popup = Вам начислена зарплата: { $salary } талеров

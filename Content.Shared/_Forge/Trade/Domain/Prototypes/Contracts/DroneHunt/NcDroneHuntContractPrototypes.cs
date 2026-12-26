@@ -7,7 +7,7 @@ namespace Content.Shared._Forge.Trade;
 public sealed partial class NcDroneHuntGridEntry
 {
     [DataField("path", required: true)]
-    public ResPath Path { get; set; } = new("/Maps/_Mono/Shuttles/World/mpulsar.yml");
+    public ResPath Path { get; set; } = new("/Maps/_Forge/DroneVaults/Guards/attack_dryn_1.yml");
 
     [DataField("weight")]
     public int Weight { get; set; } = 1;
@@ -45,7 +45,7 @@ public sealed partial class NcDroneHuntCompletionData
     public string Proof { get; set; } = string.Empty;
 }
 
-[Prototype("ncDroneHuntContract")]
+[Prototype]
 public sealed partial class NcDroneHuntContractPrototype : IPrototype
 {
     [DataField("name", required: true)]

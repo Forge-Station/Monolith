@@ -1,0 +1,9 @@
+# The wandering trader: a spacer selling a small, random, discounted stock out of a hold. Unlike the
+# station traders this one can be hurt and killed, and when the stock is gone it is gone.
+- type: startingGear
+  id: WFTraderWandererGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterCoatJensen
+    shoes: ClothingShoesBootsJack
+    gloves: ClothingHandsGlovesFingerless

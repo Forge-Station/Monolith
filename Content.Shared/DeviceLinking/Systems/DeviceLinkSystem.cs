@@ -148,7 +148,7 @@ public sealed partial class DeviceLinkSystem : EntitySystem
         {
             if (_deviceLinkSinkQuery.TryGetComponent(sinkUid, out var sink))
                 RemoveSinkFromSourceInternal(source, (sinkUid, sink));
-            else
+            else if (_net.IsServer) // Forge-Change: a client may not have the sinks in view
                 Log.Error($"Device source {ToPrettyString(source)} links to invalid entity: {ToPrettyString(sinkUid)}");
         }
     }

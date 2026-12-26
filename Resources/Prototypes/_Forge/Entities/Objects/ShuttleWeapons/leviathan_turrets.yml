@@ -1,0 +1,178 @@
+# T5 portable ship weapons — crafted via organ-gated boards.
+
+# Charges for three seconds, then burns a one-second beam. The battery holds exactly one beam.
+- type: entity
+  id: WeaponTurretForgeStarfirePortable
+  name: VL-90 ZENITH accumulator beam
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: T5, НЕ МАППИТЬ
+  description: A capital beam cannon that spends three seconds winding up its capacitor banks, then dumps all of it through one lens. The glow gives it away.
+  components:
+  - type: StaticPrice
+    price: 75000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_starfire.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 100000
+    startingCharge: 100000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    selectedMode: Burst
+    availableModes:
+    - Burst
+    fireRate: 10
+    burstFireRate: 10
+    shotsPerBurst: 10
+    burstCooldown: 1
+    minAngle: 0
+    maxAngle: 0
+    shootThermalSignature: 8000000 # per pulse
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/laserfire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 6000
+  - type: SpaceArtillery
+    powerChargeRate: 6000
+    powerUsePassive: 4000
+    powerUseActive: 0
+  - type: Actions
+  - type: HitscanBatteryAmmoProvider
+    proto: ForgeAccumulatorBeam
+    fireCost: 10000
+  - type: ChargedBeamGun
+  - type: PointLight
+    enabled: false
+    color: "#8000ff"
+    radius: 6
+  - type: RadarBlip
+    radarColor: "#8000ff"
+    scale: 2.2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 400
+
+# Two shells stored, one more every six seconds.
+- type: entity
+  id: WeaponTurretForgeIonHarpoonPortable
+  name: VR-70 IMPULSE repulsor cannon
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: T5, НЕ МАППИТЬ
+  description: Fires EMP shells with a gravitic charge. A hit kills electronics, breaches plating and shoves the whole ship away from you. Shields stop the shove, not the pulse.
+  components:
+  - type: StaticPrice
+    price: 72000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_ionharpoon.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: Battery
+    maxCharge: 60000
+    startingCharge: 60000
+  - type: ExaminableBattery
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: Gun
+    fireRate: 1
+    projectileSpeed: 300
+    shootThermalSignature: 50000000
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/bigshot.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 5000
+  - type: SpaceArtillery
+    powerChargeRate: 5000
+    powerUsePassive: 3800
+    powerUseActive: 0
+  - type: Actions
+  - type: ProjectileBatteryAmmoProvider
+    proto: ForgeRepulsorShell
+    fireCost: 30000
+  - type: RadarBlip
+    radarColor: "#0095e9"
+    scale: 2.2
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Energy
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 390
+
+# One slug in the breech, loaded by hand or by an ammo loader. Takes only its own slugs.
+- type: entity
+  id: WeaponTurretForgeVoidMawPortable
+  name: M500 STYX mass driver
+  parent:
+  - BallisticArtilleryUnanchorable
+  - BallisticArtilleryTier5HP
+  suffix: T5, НЕ МАППИТЬ
+  description: An overbuilt descendant of the CHARON. It takes a single 340mm nuclear slug at a time, each packing more than anything its predecessor was fed.
+  components:
+  - type: StaticPrice
+    price: 70000
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/leviathan_voidmaw.rsi
+    layers:
+    - state: space_artillery
+  - type: Appearance
+  - type: AmmoCounter
+  - type: FireControlRotate
+  - type: WirelessNetwork
+    range: 500
+  - type: GunSignalControl
+  - type: Gun
+    fireRate: 0.05 # three shots a minute
+    recoil: 2500
+    minAngle: 0
+    maxAngle: 0
+    projectileSpeed: 700 # same as the CHARON
+    shootThermalSignature: 60000000
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/leviathan_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
+  - type: Actions
+  - type: BallisticAmmoProvider
+    whitelist:
+      tags:
+      - ForgeStyxSlug
+    capacity: 1
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  - type: RadarBlip
+    radarColor: "#f29705"
+    scale: 3
+    visibleFromOtherGrids: true
+  - type: ShipGunType
+    shipType: Ballistic
+  - type: ShipGunClass
+    shipClass: Superheavy
+  - type: ShipRepairable
+    repairTime: 50
+    repairCost: 380

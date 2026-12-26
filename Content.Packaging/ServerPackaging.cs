@@ -76,7 +76,11 @@ public static class ServerPackaging
         "zh-Hans",
         "zh-Hant"
     };
-    private static readonly bool UseSecrets = File.Exists(Path.Combine("MonolithSecrets", "MonolithSecrets.sln")); // Forge-Secrets
+    // Forge-Secrets-Start
+    private const string SecretsAssembly = "Content.Secrets.Server";
+    private static readonly string SecretsProject = Path.Combine("MonolithSecrets", "Secrets.Server", "Secrets.Server.csproj");
+    private static readonly bool UseSecrets = File.Exists(SecretsProject);
+    // Forge-Secrets-End
     public static async Task PackageServer(bool skipBuild, bool hybridAcz, IPackageLogger logger, string configuration, List<string>? platforms = null)
     {
         if (platforms == null)
@@ -135,13 +139,14 @@ public static class ServerPackaging
                     ArgumentList =
                     {
                         "build",
-                        Path.Combine("MonolithSecrets","Secrets.Server", "Secrets.Server.csproj"),
-                        "-c", "Release",
+                        SecretsProject,
+                        "-c", configuration,
                         "--nologo",
                         "/v:m",
                         $"/p:TargetOs={platform.TargetOs}",
                         "/t:Rebuild",
                         "/p:FullRelease=true",
+                        "/p:BuildProjectReferences=false", // Built just above.
                         "/m"
                     }
                 });
@@ -226,6 +231,18 @@ public static class ServerPackaging
             contentAssemblies,
             cancel: cancel);
 
+        // Forge-Secrets-Start
+        if (UseSecrets)
+        {
+            await RobustSharedPackaging.WriteContentAssemblies(
+                inputPassResources,
+                Path.Combine(contentDir, "MonolithSecrets"),
+                "Secrets.Server",
+                new[] { SecretsAssembly },
+                cancel: cancel);
+        }
+        // Forge-Secrets-End
+
         await RobustServerPackaging.WriteServerResources(
             contentDir,
             inputPassResources,
@@ -251,14 +268,6 @@ public static class ServerPackaging
 
         // Remove .dll suffix and apply filtering.
         var names = depsContentExclusive.Select(p => p[..^4]).Where(p => !ServerNotExtraAssemblies.Any(p.StartsWith)).ToList();
-
-        // Corvax-Secrets-Start
-        if (UseSecrets)
-        {
-            names.Add("Secrets.Shared");
-            names.Add("Secrets.Server");
-        }
-        // Corvax-Secrets-End
 
         return names;
 

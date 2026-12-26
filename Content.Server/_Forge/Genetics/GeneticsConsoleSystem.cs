@@ -1,18 +1,20 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Server._Forge.Genetics.Components;
 using Content.Server.DeviceLinking.Systems;
 using Content.Server.Power.EntitySystems;
-using Content.Server.Stack;
 using Content.Shared._Forge.Genetics;
 using Content.Shared._Forge.Genetics.Components;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceLinking;
 using Content.Shared.DeviceLinking.Events;
-using Content.Shared.FixedPoint;
+using Content.Shared.Hands.EntitySystems;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.UserInterface;
 using Robust.Server.GameObjects;
-using Robust.Shared.Prototypes;
+using Robust.Shared.Containers;
 
 namespace Content.Server._Forge.Genetics;
 
@@ -20,11 +22,13 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 {
     [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private DnaModifierScannerSystem _scanner = default!;
+    [Dependency] private GeneFoundrySystem _foundry = default!;
+    [Dependency] private GeneOrderSystem _orders = default!;
     [Dependency] private GeneticsSystem _genetics = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!;
-    [Dependency] private PowerReceiverSystem _power = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private StackSystem _stack = default!;
+    [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
     public override void Initialize()
@@ -38,6 +42,26 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         SubscribeLocalEvent<GeneticsConsoleComponent, AfterActivatableUIOpenEvent>(OnUiOpen);
         SubscribeLocalEvent<GeneticsConsoleComponent, GeneticsConsoleActionMessage>(OnAction);
         SubscribeLocalEvent<GeneticsConsoleComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<GeneticsConsoleComponent, EntInsertedIntoContainerMessage>(OnTubeInserted);
+        SubscribeLocalEvent<GeneticsConsoleComponent, EntRemovedFromContainerMessage>(OnTubeRemoved);
+        SubscribeLocalEvent<GeneticsConsoleComponent, InteractUsingEvent>(OnInteractUsing);
+    }
+
+    private void OnInteractUsing(Entity<GeneticsConsoleComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<GeneCassetteComponent>(args.Used, out var cassette))
+            return;
+
+        args.Handled = true;
+        if (!_power.IsPowered(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-sequence-power"), ent, args.User);
+            return;
+        }
+
+        _orders.TrySell(ent, (args.Used, cassette), out var message);
+        _popup.PopupEntity(message, ent, args.User);
+        UpdateUserInterface(ent);
     }
 
     private void OnInit(Entity<GeneticsConsoleComponent> ent, ref ComponentInit args)
@@ -118,7 +142,71 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
     private void OnPowerChanged(Entity<GeneticsConsoleComponent> ent, ref PowerChangedEvent args)
     {
+        ReadTube(ent);
         UpdateUserInterface(ent);
+    }
+
+    private void OnTubeInserted(Entity<GeneticsConsoleComponent> ent, ref EntInsertedIntoContainerMessage args)
+    {
+        if (args.Container.ID != GeneticsConsoleComponent.TubeSlot)
+            return;
+
+        ReadTube(ent);
+        _popup.PopupEntity(ent.Comp.TubeVerdict, ent);
+        UpdateUserInterface(ent);
+    }
+
+    private void OnTubeRemoved(Entity<GeneticsConsoleComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID != GeneticsConsoleComponent.TubeSlot || TerminatingOrDeleted(ent))
+            return;
+
+        ent.Comp.TubeVerdict = string.Empty;
+        UpdateUserInterface(ent);
+    }
+
+    private bool TryGetTube(EntityUid uid, [NotNullWhen(true)] out GeneSampleComponent? sample)
+    {
+        sample = null;
+        return _itemSlots.GetItemOrNull(uid, GeneticsConsoleComponent.TubeSlot) is { } tube
+               && TryComp(tube, out sample);
+    }
+
+    private void ReadTube(Entity<GeneticsConsoleComponent> ent)
+    {
+        if (!TryGetTube(ent, out var sample))
+        {
+            ent.Comp.TubeVerdict = _itemSlots.GetItemOrNull(ent, GeneticsConsoleComponent.TubeSlot) == null
+                ? string.Empty
+                : Loc.GetString("genetics-sequence-empty");
+            return;
+        }
+
+        ent.Comp.TubeVerdict = _power.IsPowered(ent)
+            ? _foundry.ReadSample(ent, sample)
+            : Loc.GetString("genetics-sequence-power");
+    }
+
+    private void PrintFragment(Entity<GeneticsConsoleComponent> ent, string geneId, EntityUid user)
+    {
+        if (!_genetics.IsGeneInRound(geneId) || !_genetics.IsDiscovered(ent, geneId))
+            return;
+
+        RecheckRange(ent);
+        if (ent.Comp.Scanner is not { } scanner || !ent.Comp.ScannerInRange)
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-console-print-no-scanner"), ent, user);
+            return;
+        }
+
+        if (!_scanner.TryConsumeMutagen(scanner, ent.Comp.PrintCost))
+        {
+            _popup.PopupEntity(Loc.GetString("genetics-console-print-no-mutagen", ("cost", ent.Comp.PrintCost)), ent, user);
+            return;
+        }
+
+        _hands.TryPickupAnyHand(user, _foundry.SpawnFragment(ent, geneId));
+        _popup.PopupEntity(Loc.GetString("genetics-console-print-done"), ent, user);
     }
 
     private void OnAction(Entity<GeneticsConsoleComponent> ent, ref GeneticsConsoleActionMessage args)
@@ -126,85 +214,21 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
         if (!_power.IsPowered(ent))
             return;
 
-        var hasOccupant = TryGetOccupant(ent, out var occupant);
-        var journalPrint = args.Action is GeneticsConsoleAction.Isolate or GeneticsConsoleAction.Clean
-                           && args.GeneId != null
-                           && _prototypes.HasIndex<GenePrototype>(args.GeneId);
-
-        if (!hasOccupant && args.Action != GeneticsConsoleAction.Eject && !journalPrint)
-        {
-            UpdateUserInterface(ent);
-            return;
-        }
-
         switch (args.Action)
         {
             case GeneticsConsoleAction.Eject:
                 if (ent.Comp.Scanner is { } scanner)
                     _scanner.EjectBody(scanner);
                 break;
-            case GeneticsConsoleAction.Irradiate:
-                if (!hasOccupant || ent.Comp.Scanner is not { } irradiateScanner)
-                    break;
-                if (!_genetics.TryEnsureCanModifyGenes(occupant))
-                    break;
-                if (!TryComp<DnaModifierScannerComponent>(irradiateScanner, out var irradiateComp) ||
-                    !_scanner.TryConsumeMutagen(irradiateScanner, irradiateComp.IrradiateCost, irradiateComp))
-                {
-                    _popup.PopupEntity(Loc.GetString("genetics-irradiate-no-mutagen"), ent, args.Actor);
-                    break;
-                }
-
-                _genetics.IrradiateSubject(occupant);
-                break;
-            case GeneticsConsoleAction.Activate:
-                if (!hasOccupant || !_genetics.TryEnsureCanModifyGenes(occupant))
-                    break;
-                if (args.GeneId != null && Enum.TryParse(args.GeneId, out GeneBranch expressBranch))
-                    _genetics.TryExpressBranch(occupant, expressBranch);
-                else if (args.GeneId != null)
-                    _genetics.TryActivateGene(occupant, args.GeneId);
-                break;
             case GeneticsConsoleAction.Deactivate:
-                if (!hasOccupant || !_genetics.TryEnsureCanModifyGenes(occupant))
+                if (!TryGetOccupant(ent, out var occupant) || !_genetics.TryEnsureCanModifyGenes(occupant))
                     break;
-                if (args.GeneId != null && Enum.TryParse(args.GeneId, out GeneBranch dropBranch))
-                    _genetics.TryDeactivateBranch(occupant, dropBranch, requireAssembled: true);
-                else if (args.GeneId != null)
-                    _genetics.TryDeactivateGene(occupant, args.GeneId, requireAssembled: true);
+                if (args.GeneId != null)
+                    _genetics.TryDeactivateGene(occupant, args.GeneId);
                 break;
-            case GeneticsConsoleAction.Isolate:
-                if (args.GeneId != null && Enum.TryParse(args.GeneId, out GeneBranch isolateBranch))
-                {
-                    if (hasOccupant && TryResolvePrintGene(occupant, isolateBranch.ToString(), requireAssembled: true, out var isolateId))
-                        TryPrintInjector(ent, isolateId, activate: true, requireAssembled: true);
-                }
-                else if (args.GeneId != null)
-                    TryPrintInjector(ent, args.GeneId, activate: true, requireAssembled: false);
-                break;
-            case GeneticsConsoleAction.Clean:
-                if (args.GeneId != null && Enum.TryParse(args.GeneId, out GeneBranch cleanBranch))
-                {
-                    if (hasOccupant && TryResolvePrintGene(occupant, cleanBranch.ToString(), requireAssembled: false, out var cleanId))
-                        TryPrintInjector(ent, cleanId, activate: false, requireAssembled: false);
-                }
-                else if (args.GeneId != null)
-                    TryPrintInjector(ent, args.GeneId, activate: false, requireAssembled: false);
-                break;
-            case GeneticsConsoleAction.PulseBlock:
-                if (!hasOccupant || args.GeneId == null || args.BlockIndex is not { } block)
-                    break;
-                if (!_genetics.TryEnsureCanModifyGenes(occupant))
-                    break;
-                if (ent.Comp.Scanner is not { } pulseScanner ||
-                    !TryComp<DnaModifierScannerComponent>(pulseScanner, out var pulseComp) ||
-                    !_scanner.TryConsumeMutagen(pulseScanner, pulseComp.PulseCost, pulseComp))
-                {
-                    _popup.PopupEntity(Loc.GetString("genetics-pulse-no-mutagen"), ent, args.Actor);
-                    break;
-                }
-
-                _genetics.PulseBranchBlock(occupant, args.GeneId, block);
+            case GeneticsConsoleAction.Print:
+                if (args.GeneId != null)
+                    PrintFragment(ent, args.GeneId, args.Actor);
                 break;
         }
 
@@ -227,41 +251,6 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
 
         occupant = contained.Value;
         return true;
-    }
-
-    private void TryPrintInjector(Entity<GeneticsConsoleComponent> ent, string geneId, bool activate, bool requireAssembled)
-    {
-        if (!_prototypes.TryIndex<GenePrototype>(geneId, out var proto))
-            return;
-
-        if (!_genetics.IsDiscovered(ent, geneId))
-            return;
-
-        if (requireAssembled)
-        {
-            if (!TryGetOccupant(ent, out var occupant) || !TryComp<GenomeComponent>(occupant, out var genome))
-                return;
-
-            if (activate && !_genetics.IsAssembled(genome, proto))
-                return;
-        }
-
-        var injector = Spawn(ent.Comp.InjectorPrototype, Transform(ent).Coordinates);
-        var comp = EnsureComp<DnaInjectorComponent>(injector);
-        comp.Genes = new() { geneId };
-        comp.Activate = activate;
-        comp.Used = false;
-        Dirty(injector, comp);
-        _stack.TryMergeToContacts(injector);
-    }
-
-    private bool TryResolvePrintGene(EntityUid occupant, string selectedId, bool requireAssembled, out string geneId)
-    {
-        if (Enum.TryParse(selectedId, out GeneBranch branch))
-            return _genetics.TryGetPrintableGene(occupant, branch, requireAssembled, out geneId);
-
-        geneId = selectedId;
-        return _prototypes.HasIndex<GenePrototype>(selectedId) && _genetics.IsDiscovered(occupant, selectedId);
     }
 
     public void RecheckRange(EntityUid uid, GeneticsConsoleComponent? console = null)
@@ -298,103 +287,40 @@ public sealed partial class GeneticsConsoleSystem : EntitySystem
             Powered = _power.IsPowered(uid),
             ScannerConnected = console.Scanner != null,
             ScannerInRange = console.ScannerInRange,
+            ServerConnected = console.Servers.Count > 0,
         };
-
-        if (console.Scanner is { } linkedScanner && TryComp<DnaModifierScannerComponent>(linkedScanner, out var mutagenScanner))
-        {
-            state.IrradiateCost = mutagenScanner.IrradiateCost.Float();
-            state.PulseCost = mutagenScanner.PulseCost.Float();
-            if (_scanner.TryGetMutagen(linkedScanner, out var mutagen, out var mutagenMax, mutagenScanner))
-            {
-                state.Mutagen = mutagen.Float();
-                state.MutagenMax = mutagenMax.Float();
-            }
-        }
 
         if (TryGetOccupant((uid, console), out var occupant))
         {
             state.OccupantPresent = true;
+            state.Occupant = GetNetEntity(occupant);
             state.OccupantCritical = !_genetics.CanModifyGenes(occupant);
             state.OccupantName = Identity.Name(occupant, EntityManager);
             state.UniqueDna = _genetics.GetUniqueDna(occupant);
 
             if (TryComp<GenomeComponent>(occupant, out var genome))
             {
-                _genetics.EnsureBranches(genome);
                 _genetics.RecalculateInstability(genome);
                 state.Instability = genome.Instability;
                 state.InstabilityThreshold = genome.InstabilityThreshold;
-                foreach (GeneBranch branch in Enum.GetValues<GeneBranch>())
-                {
-                    var strand = _genetics.GetBranchSequence(genome, branch);
-                    var expressed = false;
-                    var discovered = false;
-                    var canIsolate = false;
-                    var canDeactivate = false;
-                    GenePrototype? known = null;
-
-                    foreach (var geneId in _genetics.EnumerateRoundGenes(branch))
-                    {
-                        if (!_prototypes.TryIndex<GenePrototype>(geneId, out var proto))
-                            continue;
-
-                        var assembled = _genetics.IsAssembled(genome, proto);
-                        var active = genome.Genes.TryGetValue(geneId, out var geneState) && geneState.Active;
-                        expressed |= active;
-
-                        if (!_genetics.IsDiscovered(uid, geneId))
-                            continue;
-
-                        discovered = true;
-                        known ??= proto;
-                        if (active || assembled)
-                            known = proto;
-
-                        canIsolate |= assembled;
-                        canDeactivate |= active && assembled;
-                    }
-
-                    string description;
-                    if (expressed && known != null && canDeactivate)
-                        description = Loc.GetString(known.Description);
-                    else if (expressed && known != null)
-                        description = Loc.GetString("genetics-console-phenotype-locked");
-                    else if (expressed)
-                        description = Loc.GetString("genetics-console-phenotype-unknown");
-                    else if (discovered)
-                        description = Loc.GetString("genetics-console-phenotype-known-idle");
-                    else
-                        description = Loc.GetString("genetics-console-phenotype-blind");
-
-                    var title = Loc.GetString($"genetics-branch-{branch.ToString().ToLowerInvariant()}");
-                    if (expressed && known != null)
-                        title = Loc.GetString("genetics-console-branch-known",
-                            ("branch", title),
-                            ("name", Loc.GetString(known.Name)));
-                    else if (expressed)
-                        title = Loc.GetString("genetics-console-branch-expressed", ("branch", title));
-
-                    state.Branches.Add(new GeneticsConsoleBranchEntry
-                    {
-                        Id = branch.ToString(),
-                        Branch = branch,
-                        Sequence = new List<string>(strand),
-                        Expressed = expressed,
-                        Discovered = discovered,
-                        CanIsolate = canIsolate,
-                        CanClean = discovered,
-                        CanDeactivate = canDeactivate,
-                        Title = title,
-                        Description = description,
-                        BlockHints = genome.AssemblyHints.TryGetValue(branch, out var hints)
-                            ? new List<byte>(hints)
-                            : new(),
-                    });
-                }
             }
         }
 
+        if (console.Scanner is { } scanner && _scanner.TryGetMutagen(scanner, out var mutagen, out var mutagenMax))
+        {
+            state.Mutagen = mutagen.Float();
+            state.MutagenMax = mutagenMax.Float();
+        }
+
+        state.PrintCost = console.PrintCost.Float();
+        state.TubeVerdict = console.TubeVerdict;
+        if (TryGetTube(uid, out var sample))
+            state.Sample = _foundry.DescribeSample(uid, sample);
+
+        state.Progress = _genetics.GetBranchProgress(uid);
+        state.HybridHints = _genetics.GetHybridHints(uid);
         state.Discoveries = _genetics.GetDiscoveryJournal(uid);
+        state.Orders = _orders.DescribeOrders();
 
         _ui.SetUiState(uid, GeneticsConsoleUiKey.Key, state);
     }

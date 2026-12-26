@@ -48,7 +48,7 @@ loadout-tsfmc-commander-headset = { ent-ClothingHeadsetAltTsfmcCommanderTsf }
 loadout-tsfmc-colonel-cloak = { ent-ClothingNeckColonelCloak }
 loadout-tsfmc-captain-cloak = { ent-ClothingNeckCaptainCloak }
 loadout-tsfmc-officer-mantle = офицерская мантия
-loadout-tsfmc-headset-ambassador = { ent-ClothingHeadsetAltTsfmcAmbassador }
+# Forge-Change: ambassador removed
 loadout-tsfmc-weapon-frost = EN-5 «Фрост»
 loadout-tsfmc-weapon-energy-gun = энергетическая винтовка
 loadout-tsfmc-weapon-drozd = Дрозд (.45 ACP)

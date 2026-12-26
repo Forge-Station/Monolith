@@ -44,6 +44,10 @@ fov_color = "#000000FF"
 [salvage]
 expedition_cooldown = 300.0
 
+# Planet expedition consoles need networks: sites on worlds, orbit/descent, no FTL claim jump.
+[wf]
+planet_networks = true
+
 [audio]
 attenuation = 16
 z_offset = -5.0
@@ -114,5 +118,9 @@ maxtime = 10800.0
 [tippy]
 entity = "TippyClippy"
 
-[voice]
-barks_enabled = true
+# Armour rework: bullets land where aimed, so the time to kill depends on armour and ammo, not a roll.
+[wolfmed]
+aim_scatter = false
+# Armour rework: about two minutes from a stopped heart to brain death (60 s to drain the brain, 60 s to kill it).
+brain_arrest_seconds = 60.0
+brain_damage_rate = 0.25

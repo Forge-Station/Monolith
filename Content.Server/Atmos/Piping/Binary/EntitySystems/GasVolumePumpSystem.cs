@@ -129,10 +129,14 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
                 }
             }
 
-            pump.LastMolesTransferred = removed.TotalMoles;
+            /// Forge-Change-Start: the thresholds were only checked before pumping, so one stroke could go far past them
+            var maxPressure = pump.Overclocked
+                ? inputStartingPressure + pump.OverclockThreshold
+                : pump.HigherThreshold;
 
-            _atmosphereSystem.Merge(outlet.Air, removed);
-            _ambientSoundSystem.SetAmbience(uid, removed.TotalMoles > 0f);
+            pump.LastMolesTransferred = _atmosphereSystem.MergeUpToPressure(outlet.Air, removed, inlet.Air, maxPressure);
+            _ambientSoundSystem.SetAmbience(uid, pump.LastMolesTransferred > 0f);
+            /// Forge-Change-End
         }
 
         private void OnVolumePumpLeaveAtmosphere(EntityUid uid, GasVolumePumpComponent pump, ref AtmosDeviceDisabledEvent args)

@@ -157,7 +157,11 @@
     damage:
       types:
         Piercing: 8
-    ignoreResistances: true
+    # Forge-Change-Start: plate model - armour-piercing drives a share through the plate instead of ignoring armour
+    armorPenetration: 0.3
+  - type: ForgePlateBypass
+    fraction: 0.25
+    # Forge-Change-End
 
 #region AntiMateriel
 - type: entity

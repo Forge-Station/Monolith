@@ -1,4 +1,6 @@
 shipyard-console-appraisal-voucher-label = Added Value Payout (Taxed):{" "}
+shipyard-console-price-raised = {$price} (+{$percent}%)
+shipyard-console-price-lowered = {$price} (-{$percent}%)
 
 shipyard-voucher-examine-recyclable = Can be recycled in a material reclaimer.
 shipyard-voucher-examine-reclaimable = Returns [color=green]100%[/color] of its crafting materials while unused.

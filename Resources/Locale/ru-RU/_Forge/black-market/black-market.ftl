@@ -14,7 +14,7 @@ black-market-console-purchase-limit-label = [color=gray]Осталось: {$rema
 black-market-console-timer-label = [color=gray]Обновление: {$time}[/color]
 black-market-console-timer-soon-label = [color=gray]Скоро обновление...[/color]
 black-market-console-refreshing-label = [color=gray]Пополнение...[/color]
-black-market-insufficient-funds = Недостаточно средств. Требуется: {$cost} кредитов.
+black-market-insufficient-funds = Недостаточно средств. Требуется: {$cost} талеров.
 black-market-no-crate-machine = Грузовой лифт занят или недоступен. Попробуйте позже.
 black-market-purchase-limit-reached = Лимит покупок этого контракта на данной консоли исчерпан.
 black-market-contract-stub-name = [color=gray]Нет доступных контрактов[/color]
@@ -139,7 +139,7 @@ black-market-contract-disciplines-disk-nanotrasen = Диск технологи�
 black-market-contract-disciplines-disk-nanotrasen-desc = После интеграции в ваш сервер НИОКР - автоматически создаёт контракт за вашу голову.
 black-market-contract-disciplines-disk-HME = Диск технологий HME.
 black-market-contract-disciplines-disk-HME-desc = При покупке автоматически включает радарную сигнатуру и датчики в режим отслеживания позиции.
-black-market-contract-space-cash-counterfeit = Ящик фальшивых кредитов.
+black-market-contract-space-cash-counterfeit = Ящик фальшивых талеров.
 black-market-contract-space-cash-counterfeit-desc = Без экспертизы отличить от настоящих невозможно. В ящике 300000 свежих, чистеньких купюр. Рекомендуется разделить и перемешать для более правдоподобного вида.
 black-market-contract-pill-space-drugs = Ящик космонаркотиков.
 black-market-contract-pill-space-drugs-desc = Раньше и трава была зеленее, и небо голубее, и ящик полнее.

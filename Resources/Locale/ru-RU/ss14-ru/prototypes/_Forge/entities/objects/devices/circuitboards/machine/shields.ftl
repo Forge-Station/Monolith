@@ -89,3 +89,10 @@ ent-MachineShieldForgeUllmanCollisionCircuitboard = плата щита Ullman �
     .desc = Плата машины для генератора щита UIS SGD-600C «Кинетический эскроу-таран».
 ent-MachineShieldForgeUllmanLockboxCircuitboard = плата щита Ullman UIS SGD-435 «Сейф»
     .desc = Плата машины для генератора щита UIS SGD-435 «Сейф».
+
+ent-MachineShieldForgeDrakeMantleCircuitboard = плата щита V-D «Мантия дрейка»
+    .desc = T5-плата щита. Для печати нужна звёздная железа пустотного дрейка.
+ent-MachineShieldForgeWormCoilCircuitboard = плата щита V-W «Катушка червя»
+    .desc = T5-плата щита. Для печати нужно варп-ядро пустотного червя.
+ent-MachineShieldForgeMedusaVeilCircuitboard = плата щита V-M «Вуаль медузы»
+    .desc = T5-плата щита. Для печати нужен ионный орган пустотной медузы.

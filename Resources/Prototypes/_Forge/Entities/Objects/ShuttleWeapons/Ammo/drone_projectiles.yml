@@ -1,0 +1,181 @@
+# EMP
+
+- type: entity
+  id: ShipDroneStaticProjectile
+  parent: ShipRubiconProjectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 1.5
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 5
+  - type: EmpOnTrigger
+    range: 2.5
+    energyConsumption: 1200000
+    disableDuration: 5
+
+- type: entity
+  id: ShipDroneBlackoutProjectile
+  parent: ShipRubiconProjectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 15000 # drains shields, hull is immune
+        Structural: 400
+        Heat: 50
+  - type: Sprite
+    scale: 1.5, 1.5
+  - type: RadarBlip
+    radarColor: "#035EFC"
+    scale: 3.5
+    shape: circle
+  - type: TimedDespawn
+    lifetime: 7
+  - type: EmpOnTrigger
+    range: 7
+    energyConsumption: 2700000
+    disableDuration: 15
+
+# Missiles
+
+- type: entity
+  id: ShipDroneMissileSliver
+  name: drone micromissile
+  parent: MissileProjectile50mmHE
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 250
+        Blunt: 60
+        Heat: 40
+  - type: TimedDespawn
+    lifetime: 6
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 35
+    intensitySlope: 3
+    maxIntensity: 5
+    maxTileBreak: 1
+  - type: TargetSeeking
+    acceleration: 140
+    detectionRange: 900
+    scanArc: 25
+    launchSpeed: 80
+    maxSpeed: 280
+    trackDelay: 0.2
+
+- type: entity
+  id: ShipDroneMissileStalactite
+  name: drone torpedo
+  parent: ShipMissileSerpent
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 4500
+        Blunt: 250
+        Heat: 100
+  - type: Sprite
+    scale: 1.5, 1.5
+  - type: TimedDespawn
+    lifetime: 20
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 450
+    intensitySlope: 6
+    maxIntensity: 30
+    maxTileBreak: 3
+  - type: TargetSeeking
+    acceleration: 70
+    detectionRange: 1500
+    scanArc: 20
+    launchSpeed: 30
+    maxSpeed: 220
+    trackDelay: 0.7
+    trackingAlgorithm: AdvancedPredictive
+
+# Plasma
+
+- type: entity
+  id: ShipDroneEmberProjectile
+  parent: ShipCerberusPlasma
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 1000 # drains shields, hull is immune
+        Structural: 1500
+        Heat: 120
+  - type: TimedDespawn
+    lifetime: 5
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 60
+    intensitySlope: 6
+    maxIntensity: 8
+    maxTileBreak: 2
+
+# Beam
+
+- type: entity
+  id: DroneGlintLaser
+  parent: PhalanxLaser
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Heat: 90
+        Radiation: 200 # drains shields, hull is immune
+        Structural: 160
+  - type: HitscanBasicRaycast
+    maxDistance: 700
+
+# Ballistic
+
+- type: entity
+  id: ShipDroneGritProjectile
+  parent: 20mmBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 90 # drains shields, hull is immune
+        Structural: 70
+        Piercing: 60
+  - type: TimedDespawn
+    lifetime: 2.5
+
+- type: entity
+  id: ShipDroneGravelProjectile
+  parent: 20mmBullet
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 100 # drains shields, hull is immune
+        Structural: 120
+        Blunt: 45
+        Piercing: 45
+  - type: TimedDespawn
+    lifetime: 1.6
+
+- type: entity
+  id: ShipDroneGravelSpread
+  parent: ShipDroneGravelProjectile
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ProjectileSpread
+    proto: ShipDroneGravelProjectile
+    count: 8
+    spread: 10

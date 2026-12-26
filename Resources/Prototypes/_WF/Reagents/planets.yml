@@ -1,0 +1,52 @@
+# Sap in a pod that gives off its own light; drink it for the sweet glow.
+- type: reagent
+  id: WFGlowSap
+  name: reagent-name-wf-glow-sap
+  parent: BaseJuice
+  desc: reagent-desc-wf-glow-sap
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: sweet
+  color: "#5de8ff"
+# ---- Reagents ---------------------------------------------------------------------------------------------------
+
+# Frostbelle sap numbs the body but slows it: a few seconds of walking at three quarters speed.
+- type: reagent
+  id: WFFrostbelleChill
+  name: reagent-name-wf-frostbelle-chill
+  group: Medicine
+  desc: reagent-desc-wf-frostbelle-chill
+  physicalDesc: reagent-physical-desc-cold
+  flavor: cold
+  color: "#bfe6ff"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.4
+      effects:
+      - !type:MovespeedModifier
+        walkSpeedModifier: 0.75
+        sprintSpeedModifier: 0.75
+# The warmth in fungus soup: heats a cold body back up and eases cold damage.
+- type: reagent
+  id: WFWarmBroth
+  name: reagent-name-wf-warm-broth
+  group: Foods
+  desc: reagent-desc-wf-warm-broth
+  physicalDesc: reagent-physical-desc-soothing
+  flavor: savory
+  color: "#d9c29a"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.3
+      effects:
+      - !type:AdjustTemperature
+        conditions:
+        - !type:Temperature
+          max: 308
+        amount: 4000
+      - !type:HealthChange
+        conditions:
+        - !type:Temperature
+          max: 308
+        damage:
+          types:
+            Cold: -0.5

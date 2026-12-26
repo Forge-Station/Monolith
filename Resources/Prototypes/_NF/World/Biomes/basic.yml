@@ -362,6 +362,4 @@
     - id: NFWreckDebrisBrassExtraLarge
       prob: 0.1
       orGroup: wreck
-    - id: MonoDroneSpawnerT1 # Mono
-      prob: 0.15
-      orGroup: wreck
+    # Forge-Change: no drones here, they are deleted within 18 km of the centre anyway

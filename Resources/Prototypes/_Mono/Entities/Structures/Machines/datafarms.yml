@@ -112,6 +112,13 @@
   - type: ApcPowerReceiver
     powerLoad: 10000
 
+# Forge-Change-Start: used by maps brought in with the Wolfgate port
+- type: entity
+  id: DatafarmResearchFaction200
+  parent: DatafarmResearchFaction
+  suffix: 200 PPS
+# Forge-Change-End
+
 - type: entity
   id: DatafarmResearch
   parent: [BaseDataFarmResearch, ConstructibleMachine]

@@ -60,17 +60,19 @@ public sealed partial class GeneticsSystem
             return;
         }
 
-        foreach (var proto in Prototypes.EnumeratePrototypes<GenePrototype>())
-        {
-            if (proto.Quality != GeneQuality.Bad || !IsGeneInRound(proto.ID))
-                continue;
-
-            if (genome.Genes.TryGetValue(proto.ID, out var existing) && existing.Active)
-                continue;
-
-            TryInjectGene(uid, proto.ID, genome);
-            _popup.PopupEntity(Loc.GetString("genetics-instability-collapse"), uid);
+        if (!TryPickWeighted(proto =>
+                proto.Quality == GeneQuality.Bad
+                && IsGeneInRound(proto.ID)
+                && !(genome.Genes.TryGetValue(proto.ID, out var existing) && existing.Active),
+            out var geneId))
             return;
-        }
+
+        if (!TryActivateGene(uid, geneId, genome, requireComplete: false))
+            return;
+
+        if (genome.Genes.TryGetValue(geneId, out var forced))
+            forced.Forced = true;
+
+        _popup.PopupEntity(Loc.GetString("genetics-instability-collapse"), uid);
     }
 }

@@ -1,0 +1,85 @@
+- type: entity
+  id: WFCavernFaunaCarcinomaStomach
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaCarcinomaStomach
+- type: entity
+  id: WFCavernFaunaCarcinomaNerve
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaCarcinomaNerve
+- type: entity
+  id: WFCavernFaunaCarcinomaOssuary
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaCarcinomaOssuary
+- type: entity
+  id: WFCavernFaunaCarcinomaBlood
+  parent: MarkerBase
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaCarcinomaBlood
+# A cream-coloured mushroom feeding on the bone dust; pick it and cook it.
+- type: entity
+  parent: NebulaFloraPlantMushroom
+  id: WFCavernMarrowCapPlant
+  components:
+  - type: Sprite
+    layers:
+    - state: s_mushroom1
+      color: "#f6e8d0"
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6" }
+          False: { scale: "1,1" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1.5
+    regrowTime: 600
+    table: !type:AllSelector
+      children:
+      - id: WFMarrowCap
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# A bundle of raw nerve that fires at anything that touches it: a shock, and a fall.
+- type: entity
+  parent: WFCarcinomaTendons
+  id: WFCavernNerveWhip
+  components:
+  - type: Sprite
+    layers:
+    - state: kudzu_11
+      color: "#f4a0d4"
+      map: ["nerve"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        nerve:
+          Idle: { scale: "1,1", color: "#f4a0d4" }
+          Armed: { scale: "1.2,1.2", color: "#ffe0f4" }
+          Spent: { scale: "1,1", color: "#f4a0d4" }
+  - type: WFReactiveFlora
+    behaviour: Lash
+    range: 1.4
+    cooldown: 5
+    checkInterval: 0.5
+    activeTime: 0.8
+    sound:
+      collection: WFFloraLash
+    popup: wf-cavern-nerve-whip-lashes
+    damage:
+      types:
+        Shock: 6
+    knockdownTime: 1.5
+    ignoreFactions: [Chimera, AberrantFleshExpeditionNF]

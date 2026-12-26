@@ -1,0 +1,25 @@
+# Forge: the drones that besiege a far hex held by a beacon. The siege system loads each stage's drone maps a few km from
+# the beacon's grid; the drones have their own ship AI and go for what they find. Each wave beaten moves the hex one stage on.
+- type: companyHexWave
+  id: ForgeBeaconDrones
+  stages:
+  - drones:
+    - /Maps/_Forge/DroneVaults/Guards/attack_dryn_1.yml
+    - /Maps/_Forge/DroneVaults/Guards/defens_dryn_1.yml
+  - drones:
+    - /Maps/_Forge/DroneVaults/Guards/attack_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/defens_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/taran_dryn_1.yml
+  - drones:
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/taran_dryn_2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT1_1.yml
+  - drones:
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/AttakdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/TarandrynT-1-2.yml
+  - drones:
+    - /Maps/_Forge/DroneVaults/Guards/drynyT2/AttakaT2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/DeffensdrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynT1-2/TarandrynT-1-2.yml
+    - /Maps/_Forge/DroneVaults/Guards/DrynyEMI/DrynT2_1.yml

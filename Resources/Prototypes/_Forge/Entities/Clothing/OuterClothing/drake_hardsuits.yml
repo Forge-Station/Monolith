@@ -35,6 +35,11 @@
   id: ClothingOuterHardsuitDrakeMk4
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk4.rsi
   - type: Clothing
@@ -79,6 +84,12 @@
   id: ClothingOuterHardsuitDrakeMk8
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
+  - type: WFWildlifePadding
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk8.rsi
   - type: Clothing
@@ -95,8 +106,8 @@
         Radiation: 0.9
         Caustic: 0.75
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.92
+    sprintModifier: 0.92
   - type: SubdermalImplant
     pullingAssistSlowdownPenaltyModifier: 0.25
     pullingAssistMassPenaltyModifier: 0.25
@@ -134,6 +145,12 @@
   id: ClothingOuterHardsuitDrakeMk16
   suffix: Drake
   components:
+  - type: WFWoundWard
+    examine: wf-armor-spec-mining-examine
+    hardens:
+      WFWolfmedCrushInjuryWound: 2
+      WFWolfmedOrganContusionWound: 2
+  - type: WFHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk16.rsi
   - type: Clothing
@@ -150,8 +167,8 @@
         Radiation: 1
         Caustic: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
+    walkModifier: 0.90
+    sprintModifier: 0.90
   - type: SubdermalImplant
     pullingAssistSlowdownPenaltyModifier: 0.1
     pullingAssistMassPenaltyModifier: 0.1

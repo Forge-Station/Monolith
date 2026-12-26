@@ -1,0 +1,17 @@
+wolfmed-cause-traumaticshock = traumatic shock
+wolfmed-cause-traumaticshock-title = Downed: traumatic shock
+wolfmed-cause-traumaticshock-title-out = Unconscious: traumatic shock
+wolfmed-cause-traumaticshock-symptom = Your chest and head are badly hurt. Your body is shutting down to survive.
+wolfmed-cause-traumaticshock-help = Treat the wounds on the torso and head: brute and burn medicine, sutures, gauze.
+wolfmed-cause-traumaticshock-help-blocked = Treating the torso and head, and the rest, gets you up.
+wolfmed-cause-traumaticshock-help-out = You wake once the wounds on your torso and head are treated.
+wolfmed-cause-traumaticshock-help-out-blocked = You will not wake until the torso and head are treated and the rest is too.
+wolfmed-cause-traumaticshock-down = The hits to your body drop you to the floor.
+wolfmed-cause-traumaticshock-out = Your body gives out and everything goes dark.
+wolfmed-cause-traumaticshock-wake = You come round, aching all over.
+wolfmed-cause-traumaticshock-stand = The shock eases enough to stand.
+wolfmed-vitals-cause-traumaticshock = traumatic shock
+alerts-wolfmed-downed-traumaticshock-name = Downed: traumatic shock
+alerts-wolfmed-downed-traumaticshock-desc = Your torso and head are badly hurt. Treat those wounds to get up. You can crawl.
+alerts-wolfmed-out-traumaticshock-name = Unconscious: traumatic shock
+alerts-wolfmed-out-traumaticshock-desc = You wake once the wounds on your torso and head are treated.

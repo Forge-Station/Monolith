@@ -2,7 +2,7 @@
   id: DnaModifierScanner
   parent: BaseMachinePowered
   name: DNA modifier scanner
-  description: A bulky scanner that exposes a subject's genome for irradiation and isolation. Pour unstable mutagen into it to fuel the emitter.
+  description: A glass capsule that holds one body upright. Unstable mutagen poured into it feeds the genetics console.
   components:
   - type: DnaModifierScanner
   - type: SolutionContainerManager
@@ -20,31 +20,43 @@
   - type: DeviceLinkSink
     ports:
     - GeneticsScannerReceiver
+  - type: DnaModifierBack
   - type: Sprite
-    sprite: Structures/Machines/scanner.rsi
-    snapCardinals: true
+    sprite: _Forge/Genetics/dna_modifier.rsi
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.5
     layers:
     - state: open
-      map: [machineLayer]
-    - state: idle_unlit
-      map: [terminalLayer]
+      map: ["machineLayer"]
+    - state: light-idle
+      map: ["terminalLayer"]
+      shader: unshaded
+      visible: false
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      visible: false
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: WiresVisuals
   - type: GenericVisualizer
     visuals:
       enum.MedicalScannerVisuals.Status:
         machineLayer:
-          Off: {state: "closed"}
-          Open: {state: "open"}
-          Red: {state: "occupied"}
-          Death: {state: "occupied"}
-          Green: {state: "occupied"}
-          Yellow: {state: "occupied"}
+          Off: { state: "closed" }
+          Open: { state: "open" }
+          Red: { state: "occupied" }
+          Death: { state: "occupied" }
+          Green: { state: "occupied" }
+          Yellow: { state: "occupied" }
         terminalLayer:
-          Off: {state: "off_unlit"}
-          Open: {state: "idle_unlit"}
-          Red: {state: "red_unlit"}
-          Death: {state: "off_unlit"}
-          Green: {state: "idle_unlit"}
-          Yellow: {state: "maint_unlit"}
+          Off: { visible: false }
+          Open: { state: "light-idle", visible: true }
+          Red: { state: "light-critical", visible: true }
+          Death: { state: "light-dead", visible: true }
+          Green: { state: "light-ok", visible: true }
+          Yellow: { state: "light-warn", visible: true }
   - type: Physics
     bodyType: Static
   - type: Construction
@@ -56,6 +68,7 @@
   - type: ContainerContainer
     containers:
       scanner-bodyContainer: !type:ContainerSlot
+        showEnts: true
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: Damageable
@@ -92,9 +105,21 @@
   parent: BaseComputerAiAccess
   id: ComputerGeneticsConsole
   name: genetics console
-  description: Isolates, activates, and prints DNA injectors from a linked DNA modifier scanner.
+  description: Reads sample tubes, says what to do with them next, and prints journaled fragments.
   components:
   - type: GeneticsConsole
+  - type: ItemSlots
+    slots:
+      tube:
+        name: genetics-console-tube-slot
+        ejectOnBreak: true
+        whitelist:
+          tags:
+          - GeneSampleVial
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      tube: !type:ContainerSlot
   - type: DeviceList
   - type: DeviceNetwork
     deviceNetId: Wired

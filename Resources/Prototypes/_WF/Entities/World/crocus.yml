@@ -1,0 +1,161 @@
+- type: entity
+  id: CrocusStump
+  name: crocus stump
+  description: Yep, it's not a tree.
+  components:
+  - type: SpriteFade
+  - type: Drain
+  - type: RangedDamageSound # WOLFGATE(Weapons): material bullet impacts
+    soundGroups:
+      Brute:
+        collection: WFBulletImpactWood # WOLFGATE(Weapons)
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Generic_mob_burning
+  - type: Animateable
+  - type: Appearance
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/Effects/chop.ogg
+        params:
+          variation: 0.05
+
+- type: entity
+  parent: CrocusStrippedTree
+  id: FloraTreeCrocusDead
+  name: crocus dead tree
+  components:
+  - type: RandomSprite
+    available:
+    - random:
+        tree_1: ""
+        tree_2: ""
+        tree_3: ""
+
+- type: entity
+  id: CrocusStrippedTree
+  name: crocus tree
+  description: Yep, it's a tree.
+  components:
+  - type: SpriteFade
+  - type: Drain
+  - type: RangedDamageSound # WOLFGATE(Weapons): material bullet impacts
+    soundGroups:
+      Brute:
+        collection: WFBulletImpactWood # WOLFGATE(Weapons)
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Generic_mob_burning
+  - type: Animateable
+  - type: Appearance
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/Effects/chop.ogg
+        params:
+          variation: 0.05
+
+- type: entity
+  parent: FloraTreeCrocusPine
+  id: FloraTreeCrocusPineRed
+  components:
+  - type: RandomSprite
+    available:
+    - random:
+        pine_1_red: ""
+        pine_2_red: ""
+
+- type: entity
+  parent: BaseTreeCrocus
+  id: FloraTreeCrocusPine
+  name: crocus pine tree
+  components:
+  - type: RandomSprite
+    available:
+    - random:
+        pine_1: ""
+        pine_2: ""
+
+- type: entity
+  id: BaseTreeCrocus
+  name: crocus tree
+  description: Yep, it's a tree.
+  abstract: true
+  components:
+  - type: SpriteFade
+  - type: Drain
+  - type: RangedDamageSound # WOLFGATE(Weapons): material bullet impacts
+    soundGroups:
+      Brute:
+        collection: WFBulletImpactWood # WOLFGATE(Weapons)
+  - type: FireVisuals
+    sprite: Mobs/Effects/onfire.rsi
+    normalState: Generic_mob_burning
+  - type: Animateable
+  - type: Appearance
+  - type: Clickable
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: true
+    passthroughdistance: 0.4
+    blocking: 40
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false
+  - type: Physics
+    bodyType: Static
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        path: /Audio/Effects/chop.ogg
+        params:
+          variation: 0.05
+
+- type: entity
+  name: crocus boulder
+  parent: BaseRock
+  id: FloraBoulderCrocus
+  components:
+  # Forge-Change: the sprite RandomSprite picks its states from
+  - type: Sprite
+    sprite: _Mono/Objects/Flora/flora_rocks_crocus.rsi
+    layers:
+    - state: basalt_5
+      map: ["random"]
+  - type: Drain
+  - type: RandomSprite
+    available:
+    - random:
+        basalt_5: ""
+        basalt_6: ""
+        basalt_7: ""
+        basalt_8: ""
+        basalt_10: ""
+        basalt_13: ""
+        basalt_14: ""
+        basalt_15: ""
+        basalt_16: ""
+        basalt_17: ""
+        basalt_18: ""
+        basalt_20: ""
+        basalt_21: ""
+        basalt_23: ""
+  - type: BarricadeBlock
+    bidirectional: true
+    omnidirectional: true
+    passthroughdistance: 0.7
+    blocking: 60
+  - type: ExtendDescription
+    descriptionList:
+    - description: You can fire over this if you stand near it.
+      color: "#4f94ad"
+      requireDetailRange: false

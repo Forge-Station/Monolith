@@ -40,6 +40,7 @@
   #       type: RadarConsoleBoundUserInterface
   # Forge-change-end
   - type: Armor
+    coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -100,7 +101,8 @@
   #      type: RadarConsoleBoundUserInterface
   # Forge-change-end
   - type: Armor
-    modifiers:
+    coverage: [Head] # WOLFGATE(Wolfmed): P6, P3-D6: locational armour coverage
+    modifiers: # Forge-Change: values of the main branch
       coefficients:
         Blunt: 0.9
         Slash: 0.9

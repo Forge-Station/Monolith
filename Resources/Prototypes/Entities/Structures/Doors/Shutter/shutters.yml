@@ -67,6 +67,7 @@
       enum.WiresUiKey.Key:
         type: WiresBoundUserInterface
   - type: Airtight
+    noAirWhenFullyAirBlocked: false # Forge-Change: a closed shutter traps its tile's gas, like an airlock
   - type: RadiationBlocker
     resistance: 2
   - type: Damageable

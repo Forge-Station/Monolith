@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using Content.Server._Forge.Shuttles.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Power.Components;
 using Content.Server.Stack;
@@ -25,13 +26,17 @@ public sealed partial class BsTransmitterEnergySystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private PoiTreasurySystem _poiTreasury = default!;
 
     private const int KvtConst = BsEnergySettings.KvtConst;
-    private const int PassiveIncome = BsEnergySettings.PassiveIncome;
     private const float UpdateInterval = BsEnergySettings.UpdateInterval;
     private const float GeneratorLossFactor = BsEnergySettings.GeneratorLossFactor;
     private readonly Dictionary<EntityUid, Dictionary<NetEntity, UpdateReceiversData>> _cachedReceiversData = [];
     private float _updateTimer;
+
+    /// <summary>Seconds between payments of passive income to the company holding the POI.</summary>
+    private const float TreasuryPayoutInterval = 60f;
+    private float _treasuryTimer;
 
     public override void Initialize()
     {
@@ -108,9 +113,17 @@ public sealed partial class BsTransmitterEnergySystem : EntitySystem
 
     private void UpdatePower()
     {
+        _treasuryTimer += UpdateInterval;
+        var payTreasuries = _treasuryTimer >= TreasuryPayoutInterval;
+        if (payTreasuries)
+            _treasuryTimer = 0f;
+
         var query = _entityManager.AllEntityQueryEnumerator<BsTransmitterEnergyComponent, PowerConsumerComponent>();
         while (query.MoveNext(out var transmitterUid, out var bsTransmitterEnergyComponent, out var powerConsumerComponent))
         {
+            if (payTreasuries)
+                PayTreasury(transmitterUid, bsTransmitterEnergyComponent);
+
             if (!bsTransmitterEnergyComponent.Enabled)
             {
                 bsTransmitterEnergyComponent.AvailablePower = 0;
@@ -195,13 +208,15 @@ public sealed partial class BsTransmitterEnergySystem : EntitySystem
 
             if (bsTransmitterEnergyComponent.EnablePassiveIncome && remainingBudget > 0f)
             {
-                var passiveIncome = remainingBudget / KvtConst * (PassiveIncome / 60f) * UpdateInterval;
-                bsTransmitterEnergyComponent.Money += passiveIncome;
+                var passiveIncome = BsEnergySettings.GetPassiveIncomePerMinute(remainingBudget) / 60f * UpdateInterval;
+                if (!TryCreditPassiveIncome(transmitterUid, bsTransmitterEnergyComponent, passiveIncome))
+                    passiveIncome = 0f;
+
                 totalIncome += passiveIncome;
                 AddHistory(
                     bsTransmitterEnergyComponent,
                     EntityUid.Invalid,
-                    Loc.GetString("ui-bs-transmitter-automatic-energy-sales"),
+                    GetPassiveSaleName(transmitterUid),
                     (int)Math.Floor(remainingBudget),
                     passiveIncome);
             }
@@ -225,6 +240,44 @@ public sealed partial class BsTransmitterEnergySystem : EntitySystem
             return (requested, cost);
 
         return ((int)Math.Floor(remainingBudget * GeneratorLossFactor), remainingBudget);
+    }
+
+    /// <summary>
+    /// Credits passive income. On a POI with a treasury it is set aside for the company holding the POI, and nobody
+    /// earns it while the POI is unowned. Anywhere else it goes to the transmitter's own balance.
+    /// </summary>
+    private bool TryCreditPassiveIncome(EntityUid uid, BsTransmitterEnergyComponent transmitter, float amount)
+    {
+        if (Transform(uid).GridUid is not { } grid || !_poiTreasury.TryGetTreasuryForGrid(grid, out _, out _))
+        {
+            transmitter.Money += amount;
+            return true;
+        }
+
+        if (!_poiTreasury.IsGridOwned(grid))
+            return false;
+
+        transmitter.TreasuryMoney += amount;
+        return true;
+    }
+
+    /// <summary>Pays the whole credits set aside so far to the POI's owner, and drops them if it no longer has one.</summary>
+    private void PayTreasury(EntityUid uid, BsTransmitterEnergyComponent transmitter)
+    {
+        var amount = (int) transmitter.TreasuryMoney;
+        if (amount <= 0)
+            return;
+
+        transmitter.TreasuryMoney = _poiTreasury.TryDepositCash(uid, amount, reason: "passive energy income")
+            ? transmitter.TreasuryMoney - amount
+            : 0f;
+    }
+
+    private string GetPassiveSaleName(EntityUid uid)
+    {
+        return Transform(uid).GridUid is { } grid && _poiTreasury.TryGetTreasuryForGrid(grid, out _, out _)
+            ? Loc.GetString("ui-bs-transmitter-automatic-energy-sales-treasury")
+            : Loc.GetString("ui-bs-transmitter-automatic-energy-sales");
     }
 
     private void AddHistory(BsTransmitterEnergyComponent transmitter, EntityUid receiverUid, string gridName, int energy, float money)
@@ -513,7 +566,7 @@ public sealed partial class BsTransmitterEnergySystem : EntitySystem
 
         _cachedReceiversData[transmitterUid][NetEntity.Invalid] = new UpdateReceiversData
         {
-            GridReceiverName = Loc.GetString("ui-bs-transmitter-automatic-energy-sales"),
+            GridReceiverName = GetPassiveSaleName(transmitterUid),
             Priority = int.MaxValue,
             RequestedPower = float.PositiveInfinity,
             ReceivedPower = bsTransmitterEnergyComponent.AvailablePower,

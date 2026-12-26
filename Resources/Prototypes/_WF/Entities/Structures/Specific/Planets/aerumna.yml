@@ -1,0 +1,174 @@
+- type: entity
+  id: WFFaunaAerumnaForest
+  parent: MarkerBase
+  name: aerumna forest wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaAerumnaForest
+- type: entity
+  id: WFFaunaAerumnaBoulders
+  parent: MarkerBase
+  name: aerumna boulder field wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaAerumnaBoulders
+- type: entity
+  id: WFFaunaAerumnaSpires
+  parent: MarkerBase
+  name: aerumna crystal spire wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaAerumnaSpires
+# ---- Plants ----
+
+# A patch of glowshrooms. Pick the glowing caps by hand and carry one as a light; it regrows.
+- type: entity
+  parent: ShiptestFluffGlowshroom
+  id: WFAerumnaGlowshroom
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    noRot: true
+    layers:
+    - state: glowshroom
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { color: "#59604c" }
+          False: { color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    regrowTime: 600
+    harvestTime: 1.5
+    harvestSound:
+      collection: WFFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WFAerumnaGlowcap
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Bioluminescent sap pods on a thin stalk. Pick one for a drink that glows.
+- type: entity
+  parent: TgFloraAshFonarstolbe
+  id: WFAerumnaSapPlant
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    noRot: true
+    layers:
+    - state: lamppostfruit1
+      map: ["plant"]
+  - type: PointLight
+    radius: 2.2
+    energy: 1.0
+    color: "#66f0ff"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { color: "#4a5560" }
+          False: { color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    regrowTime: 600
+    harvestTime: 1.5
+    harvestSound:
+      collection: WFFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WFAerumnaSapPod
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# A pale bulb that bursts into a cloud of blinding spores when something walks up to it, then rests.
+- type: entity
+  parent: NovaFloraBiolumiMine
+  id: WFAerumnaSporePod
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    noRot: true
+    layers:
+    - state: mine
+      map: ["pod"]
+  - type: PointLight
+    radius: 2
+    energy: 0.8
+    color: "#e8f3ff"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        pod:
+          Idle: { scale: "1,1", color: "#ffffff" }
+          Armed: { scale: "1.3,1.3", color: "#fff6c8" }
+          Spent: { scale: "1,1", color: "#ffffff" }
+  - type: WFReactiveFlora
+    behaviour: Cloud
+    range: 1.1
+    checkInterval: 0.4
+    cooldown: 40
+    activeTime: 1.5
+    sound:
+      collection: WFFloraSporePuff
+    popup: wf-flora-sporepod-burst
+    solution:
+      reagents:
+      - ReagentId: TearGas
+        Quantity: 20
+    cloudDuration: 3
+    cloudSpread: 3
+# Luce-vine: it tends the xenonids that nest on Aerumna and lashes everything else that is not native to it.
+- type: entity
+  parent: AuroraAssunzioneBushLucevine
+  id: WFAerumnaLuceVine
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    noRot: true
+    layers:
+    - state: lvcluster_1
+      map: ["vine"]
+  # The parent picks its look on `base` and `glow` layers this sprite doesn't have.
+  - type: RandomSprite
+    available:
+    - vine:
+        lvcluster_1: ""
+    - vine:
+        lvcluster_2: ""
+    - vine:
+        lvcluster_3: ""
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        vine:
+          Idle: { scale: "1,1", color: "#ffffff" }
+          Armed: { scale: "1.15,1.15", color: "#b8d4ff" }
+          Spent: { scale: "1,1", color: "#ffffff" }
+  - type: WFReactiveFlora
+    behaviour: Lash
+    range: 1.3
+    checkInterval: 0.5
+    cooldown: 3
+    maxTargets: 2
+    sound:
+      collection: WFFloraLash
+    popup: wf-flora-lucevine-lash
+    damage:
+      types:
+        Slash: 5
+        Poison: 3
+    knockback: 0.6
+    ignoreFactions: [SimpleHostile, SimpleNeutral]
+    healInsteadFactions: [Xeno]
+    healDamage:
+      groups:
+        Brute: -10
+        Burn: -6
+    healSound:
+      collection: WFFloraHeal

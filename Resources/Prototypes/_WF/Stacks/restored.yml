@@ -1,0 +1,13 @@
+# Prototypes/_Mono/currency.yml stack MMCIndustrialCredit
+- type: stack
+  id: MMCIndustrialCredit
+  name: MMC industrial credits
+  icon: { sprite: _Mono/Objects/Specific/MMC/mmc_ticket.rsi, state: ticket }
+  spawn: MMCIndustrialCredit
+# Prototypes/_Mono/Stacks/Materials/Sheets/sheets.yml stack PdvComposite
+- type: stack
+  id: PdvComposite
+  name: adamantite
+  icon: { sprite: /Textures/Objects/Materials/Sheets/glass.rsi, state: plastitaniumglass }
+  spawn: SheetPdvComposite1
+  maxCount: 100

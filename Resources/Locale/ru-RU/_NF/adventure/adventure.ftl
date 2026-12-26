@@ -16,7 +16,9 @@ adventure-webhook-footer = Сервер: {$serverName}
 adventure-title = Исследование Фронтира
 adventure-description = Исследуйте неизведанные уголки космоса, проводите научные исследования, занимайтесь спасательными операциями или транспортировкой грузов и прокладывайте свой путь к богатству!
 
-currency = Кредиты
+# Forge-Change-Start: credits are called thalers
+currency = Талеры
+# Forge-Change-End
 
 shipyard-rules-default1 =
     Благодарим Вас за присоединение к ТСФ.

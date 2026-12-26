@@ -67,6 +67,11 @@ public sealed partial class CableSystem : EntitySystem
         if (args.Anchored)
             return; // huh? it wasn't anchored?
 
+        // Forge-Change-Start: RT 298 removed ReAnchorEvent; a grid merge unanchors and re-anchors, which is not a cut
+        if (args.Reanchoring)
+            return;
+        // Forge-Change-End
+
         // anchor state can change as a result of deletion (detach to null).
         // We don't want to spawn an entity when deleted.
         if (TerminatingOrDeleted(uid))

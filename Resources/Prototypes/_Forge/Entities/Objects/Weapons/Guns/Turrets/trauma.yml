@@ -1,0 +1,54 @@
+#region TTI
+- type: entity
+  abstract: true
+  id: WeaponTurretTraumaBase
+  name: TTI turret
+  suffix: TTI
+  components:
+  - type: NpcFactionMember
+    factions:
+    - MD
+  - type: TurretCommandLink
+    faction: MD
+
+- type: entity
+  parent: [BaseWeaponCommandBallisticTurret, WeaponTurretTraumaBase]
+  id: WeaponTurretTrauma
+  name: TTI ballistic turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTraumaPackingGraph
+    node: WeaponTurretTraumaPacked
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretTraumaBase]
+  id: WeaponTurretTraumaShotgun
+  name: TTI shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTraumaShotgunPackingGraph
+    node: WeaponTurretTraumaShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretTraumaBase]
+  id: WeaponTurretTraumaSniper
+  name: TTI sniper turret
+  suffix: TTI
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTraumaSniperPackingGraph
+    node: WeaponTurretTraumaSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretTraumaBase]
+  id: WeaponTurretTraumaMachinegun
+  name: TTI machine gun turret
+  suffix: TTI
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTraumaMachinegunPackingGraph
+    node: WeaponTurretTraumaMachinegunPacked

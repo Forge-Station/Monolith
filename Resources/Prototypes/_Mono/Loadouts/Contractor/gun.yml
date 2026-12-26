@@ -12,6 +12,9 @@
   - ContractorDoubleBarreledLoadout
   fallbacks:
   - ContractorMk32Loadout
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryPistol
+  # Forge-Change-End
 
 - type: loadoutGroup
   id: ContractorMag
@@ -21,3 +24,6 @@
   - Contractor9x19mmPistolAmmoLoadout #MK32 Universal
   - Contractor556x45mmAmmoLoadout #Argenti
   - ContractorBeanbagAmmoLoadout #Shotgun Beanbag
+  subgroups: # Forge-Change-Start: items of the disabled Mercenary
+  - MercenaryMag
+  # Forge-Change-End

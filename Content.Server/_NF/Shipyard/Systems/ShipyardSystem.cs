@@ -38,6 +38,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private MapSystem _map = default!;
+    [Dependency] private Content.Server._Mono.Company.CompanyManager _companyTreasury = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShipOwnershipSystem _shipOwnership = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -88,6 +89,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<ShipyardConsoleComponent, EntRemovedFromContainerMessage>(OnItemSlotChanged);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<StationDeedSpawnerComponent, MapInitEvent>(OnInitDeedSpawner);
+        InitializeDemand(); // Forge-Change: demand-driven prices
+        InitializeHangar(); // Forge-Change: account hangar, see _Forge/Shipyard/Systems/ShipyardSystem.Hangar.cs
     }
     public override void Shutdown()
     {
@@ -261,6 +264,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         bill = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
+
+        // WOLFGATE: last look at the grid, with its deed, before it goes. See _WF/Shipyard.
+        var soldEv = new _WF.Shipyard.ShipSoldEvent(shuttleUid, consoleUid, stationUid, bill);
+        RaiseLocalEvent(ref soldEv);
 
         QueueDel(shuttleUid);
         _sawmill.Info($"Sold shuttle {shuttleUid} for {bill}");

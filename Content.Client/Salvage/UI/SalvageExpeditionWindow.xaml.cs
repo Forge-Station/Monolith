@@ -43,6 +43,14 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         _timing = IoCManager.Resolve<IGameTiming>();
         _prototype = IoCManager.Resolve<IPrototypeManager>();
         _salvage = IoCManager.Resolve<IEntityManager>().EntitySysManager.GetEntitySystem<SharedSalvageSystem>();
+
+        // Forge-Change-Start: subscribe once; per state update it piled up one finish message each time
+        Finish.OnPressed += _ =>
+        {
+            Finish.Disabled = true;
+            FinishMission?.Invoke();
+        };
+        // Forge-Change-End
     }
 
     public void UpdateState(SalvageExpeditionConsoleState state)
@@ -50,13 +58,28 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         _claimed = state.Claimed;
         _cooldown = state.Cooldown;
         _nextOffer = state.NextOffer;
-        Container.DisposeAllChildren();
+        Container.RemoveAllChildren();
+
+        // WOLFGATE(PlanetExpeditions): empty board while worlds form, or when every site is taken.
+        if (state.Missions.Count == 0 && !state.Claimed)
+        {
+            Container.AddChild(new Label
+            {
+                Text = Loc.GetString("wf-expedition-window-waiting"),
+                HorizontalAlignment = HAlignment.Center,
+                VerticalAlignment = VAlignment.Center,
+                Align = Label.AlignMode.Center,
+                Margin = new Thickness(12f),
+            });
+        }
 
         for (var i = 0; i < state.Missions.Count; i++)
         {
             var missionParams = state.Missions[i];
             var config = missionParams.MissionType;
             var mission = _salvage.GetMission(missionParams.MissionType, missionParams.Difficulty, missionParams.Seed);
+            if (missionParams.WfSite != null) // Forge-Change: flat hour on every world
+                mission.Duration = Content.Shared._Forge.PlanetExpeditions.ForgePlanetExpeditions.MissionDuration;
 
             // Mission title
             var missionStripe = new StripeBack()
@@ -117,6 +140,24 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
             });
 
+            // WOLFGATE(PlanetExpeditions) START: a site mission names its site and world
+            if (missionParams.WfSite != null)
+            {
+                lBox.AddChild(new Label
+                {
+                    Text = Loc.GetString("wf-expedition-window-site")
+                });
+
+                lBox.AddChild(new Label
+                {
+                    Text = Loc.GetString("wf-expedition-window-site-value", ("site", Loc.GetString(missionParams.WfSite)), ("world", missionParams.WfWorld ?? string.Empty)),
+                    FontColorOverride = StyleNano.NanoGold,
+                    HorizontalAlignment = HAlignment.Left,
+                    Margin = new Thickness(0f, 0f, 0f, 5f),
+                });
+            }
+            // WOLFGATE END
+
             // Details
             var details = _salvage.GetMissionDescription(mission);
 
@@ -166,6 +207,10 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
             });
 
+            // WOLFGATE(PlanetExpeditions) START: a site has its world's biome and no modifiers to show
+            if (missionParams.WfSite == null)
+            {
+            // WOLFGATE END
             // Biome
             lBox.AddChild(new Label
             {
@@ -202,6 +247,9 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
                 HorizontalAlignment = HAlignment.Left,
                 Margin = new Thickness(0f, 0f, 0f, 5f),
             });
+            // WOLFGATE(PlanetExpeditions) START: end of the generated-map details
+            }
+            // WOLFGATE END
 
             // Frontier: only show rewards if enabled via cvar and not empty
             if (_cfgManager.GetCVar(NFCCVars.SalvageExpeditionRewardsEnabled) && mission.Rewards.Count > 0)
@@ -231,6 +279,7 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             }
 
             // Claim
+            var takenByOther = missionParams.WfTaken && state.ActiveMission != missionParams.Index;
             var claimButton = new Button()
             {
                 HorizontalExpand = true,
@@ -239,13 +288,16 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
                 Margin = new Thickness(0f, 8f, 0f, 0f), // Forge-Change
                 Pressed = state.ActiveMission == missionParams.Index,
                 ToggleMode = true,
-                Disabled = state.Claimed || state.Cooldown,
+                Disabled = state.Claimed || state.Cooldown || takenByOther,
             };
 
             claimButton.Label.Margin = new Thickness(0f, 5f);
 
             claimButton.OnPressed += _ =>
             {
+                if (takenByOther)
+                    return;
+
                 // Forge-Change-Start: extra-hard hive needs an explicit confirm.
                 if (missionParams.Difficulty != DifficultyRating.ExtraHard)
                 {
@@ -271,6 +323,11 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
             if (state.ActiveMission == missionParams.Index)
             {
                 claimButton.Text = Loc.GetString("salvage-expedition-window-claimed");
+                claimButton.AddStyleClass(StyleBase.ButtonCaution);
+            }
+            else if (takenByOther)
+            {
+                claimButton.Text = Loc.GetString("wf-expedition-window-taken");
                 claimButton.AddStyleClass(StyleBase.ButtonCaution);
             }
             else
@@ -317,12 +374,6 @@ public sealed partial class SalvageExpeditionWindow : FancyWindow,
         }
 
         // Frontier
-        Finish.OnPressed += _ =>
-        {
-            Finish.Disabled = true;
-            FinishMission?.Invoke();
-        };
-
         Finish.Disabled = !state.CanFinish;
         // Frontier
     }

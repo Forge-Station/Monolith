@@ -12,7 +12,6 @@ using Content.Server.Roles;
 using Content.Server.Station.Systems;
 using Content.Server._NF.Bank;
 using Content.Server._NF.GameRule;
-using Content.Server.Nutrition; // Forge-Change
 using Content.Shared.CCVar;
 using Content.Shared.Database;
 using Content.Shared.GameTicking;
@@ -31,7 +30,6 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Robust.Server.Player; // Forge-Change
 // Goob Station - End of Round Screen
 using Content.Shared._Goobstation.LastWords;
 using Content.Shared.Damage;
@@ -69,10 +67,6 @@ namespace Content.Server.GameTicking
         private RoundEndMessageEvent.RoundEndPlayerInfo[]? _replayRoundPlayerInfo;
 
         private string? _replayRoundText;
-        private readonly Dictionary<NetUserId, int> _roundPlayerTotalDeaths = new(); // Forge-Change
-        private readonly Dictionary<(NetUserId UserId, string Role), int> _roundPlayerRoleDeaths = new(); // Forge-Change
-        private FixedPoint2 _roundFoodConsumed = FixedPoint2.Zero; // Forge-Change
-        private FixedPoint2 _roundDrinkConsumed = FixedPoint2.Zero; // Forge-Change
 
         /// <summary>
         /// Returns true if the round's map is eligible to be updated.
@@ -83,67 +77,6 @@ namespace Content.Server.GameTicking
             return RunLevel == GameRunLevel.PreRoundLobby &&
                    _roundStartTime - RoundPreloadTime > _gameTiming.CurTime;
         }
-        // Forge-Change-start
-        private void InitializeRoundDeathTracking()
-        {
-            SubscribeLocalEvent<MobStateChangedEvent>(OnMobStateChangedForRoundDeathTracking);
-            SubscribeLocalEvent<IngestionTrackedEvent>(OnIngestionTracked);
-        }
-
-        private void OnMobStateChangedForRoundDeathTracking(MobStateChangedEvent args)
-        {
-            if (RunLevel != GameRunLevel.InRound)
-                return;
-
-            if (args.NewMobState != MobState.Dead || args.OldMobState == MobState.Dead)
-                return;
-
-            if (!TryComp<ActorComponent>(args.Target, out var actor))
-                return;
-
-            // Count only real players that currently have a valid game session.
-            var userId = actor.PlayerSession.UserId;
-            if (!_playerManager.ValidSessionId(userId))
-                return;
-
-            if (!_mind.TryGetMind(args.Target, out var mindId, out _))
-                return;
-
-            var roles = _roles.MindGetAllRoleInfo(mindId);
-            var antag = _roles.MindIsAntagonist(mindId);
-            var roleInfo = antag
-                ? roles.FirstOrDefault(role => role.Antagonist)
-                : roles.FirstOrDefault();
-            var role = string.IsNullOrEmpty(roleInfo.Name)
-                ? Loc.GetString("game-ticker-unknown-role")
-                : roleInfo.Name;
-
-            _roundPlayerTotalDeaths[userId] = _roundPlayerTotalDeaths.GetValueOrDefault(userId) + 1;
-
-            (NetUserId UserId, string Role) roleKey = (userId, role);
-            _roundPlayerRoleDeaths[roleKey] = _roundPlayerRoleDeaths.GetValueOrDefault(roleKey) + 1;
-        }
-
-        private void OnIngestionTracked(ref IngestionTrackedEvent args)
-        {
-            if (RunLevel != GameRunLevel.InRound)
-                return;
-
-            if (!TryComp<ActorComponent>(args.Consumer, out var actor))
-                return;
-
-            if (!_playerManager.ValidSessionId(actor.PlayerSession.UserId))
-                return;
-
-            if (args.Amount <= FixedPoint2.Zero)
-                return;
-
-            if (args.Type == IngestionTrackedType.Food)
-                _roundFoodConsumed += args.Amount;
-            else
-                _roundDrinkConsumed += args.Amount;
-        }
-        // Forge-Change-end
 
         /// <summary>
         ///     Loads all the maps for the given round.
@@ -154,6 +87,9 @@ namespace Content.Server.GameTicking
         private void LoadMaps()
         {
             if (_map.MapExists(DefaultMap))
+                return;
+
+            if (WFMappingBlocksRound(announce: false)) // WOLFGATE(MappingMode): mapping mode loads no game map or preset rule
                 return;
 
             AddGamePresetRules();
@@ -421,6 +357,12 @@ namespace Content.Server.GameTicking
             if (DummyTicker || _startingRound)
                 return;
 
+            if (WFMappingBlocksRound(announce: true)) // WOLFGATE(MappingMode): mapping mode never starts a round
+                return;
+
+            if (WFRoundStartHeld(force)) // WOLFGATE(Planets): round-start worlds still forming hold the start
+                return;
+
             _startingRound = true;
 
             if (RoundId == 0)
@@ -568,7 +510,7 @@ namespace Content.Server.GameTicking
 
             try
             {
-                SendCrewManifestDiscordMessage(_replayRoundPlayerInfo);
+                SendRoundSummaryDiscordMessage(_replayRoundPlayerInfo); // Forge-Change: compact round summary
             }
             catch (Exception e)
             {
@@ -654,11 +596,6 @@ namespace Content.Server.GameTicking
                 }
 
                 #endregion
-                // Forge-Change-start
-                var currentRole = antag
-                    ? roles.First(role => role.Antagonist).Name
-                    : roles.FirstOrDefault().Name ?? Loc.GetString("game-ticker-unknown-role");
-                // Forge-Change-end
 
                 var playerEndRoundInfo = new RoundEndMessageEvent.RoundEndPlayerInfo()
                 {
@@ -669,14 +606,14 @@ namespace Content.Server.GameTicking
                     PlayerICName = playerIcName,
                     PlayerGuid = userId,
                     PlayerNetEntity = GetNetEntity(entity),
-                    Role = currentRole, // Forge-Change
+                    Role = antag
+                        ? roles.First(role => role.Antagonist).Name
+                        : roles.FirstOrDefault().Name ?? Loc.GetString("game-ticker-unknown-role"),
                     Antag = antag,
                     JobPrototypes = roles.Where(role => !role.Antagonist).Select(role => role.Prototype).ToArray(),
                     AntagPrototypes = roles.Where(role => role.Antagonist).Select(role => role.Prototype).ToArray(),
                     Observer = observer,
                     Connected = connected,
-                    TotalDeaths = userId != null ? _roundPlayerTotalDeaths.GetValueOrDefault(userId.Value) : 0, // Forge-Change
-                    RoleDeaths = userId != null ? _roundPlayerRoleDeaths.GetValueOrDefault((userId.Value, currentRole)) : 0, // Forge-Change
                     // Goob Station - End of Round Screen
                     LastWords = lastWords,
                     EntMobState = mobState,
@@ -738,384 +675,13 @@ namespace Content.Server.GameTicking
             }
         }
 
-        private async void SendCrewManifestDiscordMessage(RoundEndMessageEvent.RoundEndPlayerInfo[]? playerInfo)
-        {
-            try
-            {
-                // Discord limits
-                const int MaxEmbedCharacters = 6000;
-                const int MaxFieldsPerEmbed = 25;
-                const int MaxFieldValueLength = 1024;
-                const int MaxFieldNameLength = 256;
-
-                var webhookUrl = _cfg.GetCVar(CCVars.DiscordCrewManifestWebhook);
-                if (string.IsNullOrEmpty(webhookUrl))
-                    return;
-
-                var webhookData = await _discord.GetWebhook(webhookUrl);
-                if (webhookData == null)
-                    return;
-
-                var webhookIdentifier = webhookData.Value.ToIdentifier();
-
-                if (playerInfo == null || playerInfo.Length == 0)
-                    return;
-
-                var serverName = _baseServer.ServerName;
-
-                // Filter out observers and sort by antag status (antags first), then by player name
-                var sortedPlayers = playerInfo
-                    .Where(p => !p.Observer && !string.IsNullOrEmpty(p.PlayerICName))
-                    .OrderBy(p => !p.Antag)
-                    .ThenBy(p => p.PlayerOOCName)
-                    .ToList();
-
-                if (sortedPlayers.Count == 0)
-                    return;
-
-                // Create the manifest text in the same format as the round end summary
-                var profitData = new List<BankData>();
-
-                var manifestLines = new List<string>();
-                var profitLines = new List<string>();
-
-                // Get the NFAdventureRuleSystem to access profit data
-                var adventureSystem = EntityManager.System<NFAdventureRuleSystem>();
-
-                // Use HashSets to track unique entries to avoid duplicates
-                var seenManifestEntries = new HashSet<string>();
-                var seenProfitEntries = new HashSet<string>();
-
-                foreach (var player in sortedPlayers)
-                {
-                    // Use localization to get the proper job name instead of the key
-                    var roleName = Loc.GetString(player.Role);
-                    // Forge-Change-start
-                    var playerLine = Loc.GetString("discord-round-manifest-player-entry",
-                        ("playerOOCName", player.PlayerOOCName),
-                        ("playerICName", player.PlayerICName ?? "Unknown"),
-                        ("roleName", roleName),
-                        ("roleDeaths", player.RoleDeaths),
-                        ("totalDeaths", player.TotalDeaths));
-                    // Forge-Change-end
-
-                    // Only add manifest line if we haven't seen this exact entry before
-                    if (seenManifestEntries.Add(playerLine))
-                    {
-                        manifestLines.Add(playerLine);
-                    }
-
-                    // Try to get profit information for this player
-                    if (player.PlayerGuid != null && !string.IsNullOrEmpty(player.PlayerICName))
-                    {
-                        var profitInfo = adventureSystem.GetBankDataInfo(player.PlayerGuid.Value, player.PlayerICName);
-
-                        if (profitInfo == null || profitData.Contains(profitInfo.Value))
-                        {
-                            continue;
-                        }
-
-                        profitData.Add(profitInfo.Value);
-                    }
-                }
-
-                var orderedData = profitData.OrderByDescending(p => p.Profit);
-
-                foreach (var data in orderedData)
-                {
-                    var dataString = adventureSystem.ConvertBankDataToString(data, true);
-
-                    if (seenProfitEntries.Add(dataString))
-                        profitLines.Add($"- {dataString}");
-                }
-
-                // Prepare base embed content
-                // Forge-Change-start
-                var orderedProfitData = orderedData.ToList();
-                var antagCount = sortedPlayers.Count(p => p.Antag);
-                var profitableCount = orderedProfitData.Count(p => p.Profit > 0);
-                var lossCount = orderedProfitData.Count(p => p.Profit < 0);
-                var roundDuration = RoundDuration();
-                var durationText = $"{(int) roundDuration.TotalHours:D2}:{roundDuration.Minutes:D2}:{roundDuration.Seconds:D2}";
-
-                var totalProfit = orderedProfitData.Sum(p => p.Profit);
-                var embedColor = totalProfit switch
-                {
-                    > 0 => 0x2ECC71,
-                    < 0 => 0xE74C3C,
-                    _ => 0x3498DB
-                };
-
-                var title = Loc.GetString("discord-round-manifest-title");
-                var description = Loc.GetString("discord-round-manifest-description",
-                    ("id", RoundId),
-                    ("duration", durationText),
-                    ("characters", manifestLines.Count));
-                var footerText = Loc.GetString("discord-round-manifest-footer",
-                    ("serverName", serverName),
-                    ("id", RoundId));
-                var embedTimestamp = DateTimeOffset.UtcNow.ToString("O");
-                // Forge-Change-end
-
-                // Calculate base embed character count (title + description + footer)
-                var baseCharacterCount = title.Length + description.Length + footerText.Length;
-
-                // Create embeds with proper limit handling
-                var embeds = new List<WebhookEmbed>();
-                var currentFields = new List<WebhookEmbedField>();
-                var currentEmbedCharacterCount = baseCharacterCount;
-                var embedCount = 0;
-
-                // Helper function to create and add an embed
-                void AddCurrentEmbed()
-                {
-                    if (currentFields.Count > 0)
-                    {
-                        embeds.Add(new WebhookEmbed
-                        {
-                            Title = embedCount == 0 ? title : title + " (continued)",
-                            Description = embedCount == 0 ? description : "",
-                            Color = embedColor, // Forge-Change
-                            Fields = new List<WebhookEmbedField>(currentFields),
-                            Footer = new WebhookEmbedFooter { Text = footerText }, // Forge-Change
-                            Timestamp = embedTimestamp // Forge-Change
-                        });
-                        embedCount++;
-                        currentFields.Clear();
-                        currentEmbedCharacterCount = baseCharacterCount;
-                    }
-                }
-
-                // Add compact summary fields for quick reading.
-                // Forge-Change-start
-                var statsLines = new List<string>
-                {
-                    Loc.GetString("discord-round-manifest-stats-antags", ("count", antagCount)),
-                    Loc.GetString("discord-round-manifest-stats-profit-entries", ("count", orderedProfitData.Count)),
-                    Loc.GetString("discord-round-manifest-stats-positive", ("count", profitableCount)),
-                    Loc.GetString("discord-round-manifest-stats-negative", ("count", lossCount)),
-                    Loc.GetString("discord-round-manifest-stats-net", ("amount", totalProfit)),
-                    Loc.GetString("discord-round-manifest-stats-food-consumed", ("amount", _roundFoodConsumed)),
-                    Loc.GetString("discord-round-manifest-stats-water-consumed", ("amount", _roundDrinkConsumed))
-                };
-
-                var overviewName = Loc.GetString("discord-round-manifest-overview");
-                currentFields.Add(new WebhookEmbedField
-                {
-                    Name = overviewName,
-                    Value = string.Join("\n", statsLines),
-                    Inline = true
-                });
-                currentEmbedCharacterCount += overviewName.Length + string.Join("\n", statsLines).Length;
-
-                if (orderedProfitData.Count > 0)
-                {
-                    var topProfitEntries = orderedProfitData
-                        .Where(p => p.Profit > 0)
-                        .Take(3)
-                        .ToList();
-
-                    var topLossEntries = orderedProfitData
-                        .Where(p => p.Profit < 0)
-                        .OrderBy(p => p.Profit)
-                        .Take(3)
-                        .ToList();
-
-                    if (topProfitEntries.Count > 0)
-                    {
-                        var topProfitLines = topProfitEntries
-                            .Select((data, i) => $"{i + 1}. {adventureSystem.ConvertBankDataToString(data, true)}")
-                            .ToList();
-                        var topProfitName = Loc.GetString("discord-round-manifest-top-profit");
-
-                        currentFields.Add(new WebhookEmbedField
-                        {
-                            Name = topProfitName,
-                            Value = string.Join("\n", topProfitLines),
-                            Inline = true
-                        });
-                        currentEmbedCharacterCount += topProfitName.Length + string.Join("\n", topProfitLines).Length;
-                    }
-
-                    if (topLossEntries.Count > 0)
-                    {
-                        var topLossLines = topLossEntries
-                            .Select((data, i) => $"{i + 1}. {adventureSystem.ConvertBankDataToString(data, true)}")
-                            .ToList();
-                        var topLossName = Loc.GetString("discord-round-manifest-top-loss");
-
-                        currentFields.Add(new WebhookEmbedField
-                        {
-                            Name = topLossName,
-                            Value = string.Join("\n", topLossLines),
-                            Inline = true
-                        });
-                        currentEmbedCharacterCount += topLossName.Length + string.Join("\n", topLossLines).Length;
-                    }
-                }
-
-                var manifestFieldName = Loc.GetString("discord-round-manifest-players");
-                var manifestFieldNameContinued = Loc.GetString("discord-round-manifest-players-continued");
-                var bankFieldName = Loc.GetString("discord-round-manifest-bank");
-                var bankFieldNameContinued = Loc.GetString("discord-round-manifest-bank-continued");
-                // Forge-Change-end
-                // Process manifest lines
-                var currentFieldLines = new List<string>();
-                var currentFieldLength = 0;
-                var manifestFieldCount = 0;
-
-                foreach (var line in manifestLines)
-                {
-                    // Check if adding this line would exceed field value limit
-                    if (currentFieldLength + line.Length + 1 > MaxFieldValueLength - 20 && currentFieldLines.Count > 0)
-                    {
-                        var fieldName = manifestFieldCount == 0 ? manifestFieldName : manifestFieldNameContinued; // Forge-Change
-                        var fieldValue = string.Join("\n", currentFieldLines);
-                        var fieldCharacterCount = fieldName.Length + fieldValue.Length;
-
-                        // Check if adding this field would exceed embed limits
-                        if (currentFields.Count >= MaxFieldsPerEmbed - 1 ||
-                            currentEmbedCharacterCount + fieldCharacterCount > MaxEmbedCharacters - 500)
-                        {
-                            AddCurrentEmbed();
-                        }
-
-                        currentFields.Add(new WebhookEmbedField
-                        {
-                            Name = fieldName,
-                            Value = fieldValue,
-                            Inline = false
-                        });
-                        currentEmbedCharacterCount += fieldCharacterCount;
-                        manifestFieldCount++;
-                        currentFieldLines.Clear();
-                        currentFieldLength = 0;
-                    }
-
-                    currentFieldLines.Add(line);
-                    currentFieldLength += line.Length + 1; // +1 for newline
-                }
-
-                // Add remaining manifest lines
-                if (currentFieldLines.Count > 0)
-                {
-                    var fieldName = manifestFieldCount == 0 ? manifestFieldName : manifestFieldNameContinued; // Forge-Change
-                    var fieldValue = string.Join("\n", currentFieldLines);
-                    var fieldCharacterCount = fieldName.Length + fieldValue.Length;
-
-                    // Check if adding this field would exceed embed limits
-                    if (currentFields.Count >= MaxFieldsPerEmbed - 1 ||
-                        currentEmbedCharacterCount + fieldCharacterCount > MaxEmbedCharacters - 500)
-                    {
-                        AddCurrentEmbed();
-                    }
-
-                    currentFields.Add(new WebhookEmbedField
-                    {
-                        Name = fieldName,
-                        Value = fieldValue,
-                        Inline = false
-                    });
-                    currentEmbedCharacterCount += fieldCharacterCount;
-                }
-
-                // Process profit lines if available
-                if (profitLines.Count > 0)
-                {
-                    var currentProfitLines = new List<string>();
-                    var currentProfitLength = 0;
-                    var profitFieldCount = 0;
-
-                    foreach (var line in profitLines)
-                    {
-                        // Check if adding this line would exceed field value limit
-                        if (currentProfitLength + line.Length + 1 > MaxFieldValueLength - 20 && currentProfitLines.Count > 0)
-                        {
-                            var fieldName = profitFieldCount == 0 ? bankFieldName : bankFieldNameContinued; // Forge-Change
-                            var fieldValue = string.Join("\n", currentProfitLines);
-                            var fieldCharacterCount = fieldName.Length + fieldValue.Length;
-
-                            // Check if adding this field would exceed embed limits
-                            if (currentFields.Count >= MaxFieldsPerEmbed - 1 ||
-                                currentEmbedCharacterCount + fieldCharacterCount > MaxEmbedCharacters - 500)
-                            {
-                                AddCurrentEmbed();
-                            }
-
-                            currentFields.Add(new WebhookEmbedField
-                            {
-                                Name = fieldName,
-                                Value = fieldValue,
-                                Inline = false
-                            });
-                            currentEmbedCharacterCount += fieldCharacterCount;
-                            profitFieldCount++;
-                            currentProfitLines.Clear();
-                            currentProfitLength = 0;
-                        }
-
-                        currentProfitLines.Add(line);
-                        currentProfitLength += line.Length + 1; // +1 for newline
-                    }
-
-                    // Add remaining profit lines
-                    if (currentProfitLines.Count > 0)
-                    {
-                        var fieldName = profitFieldCount == 0 ? bankFieldName : bankFieldNameContinued; // Forge-Change
-                        var fieldValue = string.Join("\n", currentProfitLines);
-                        var fieldCharacterCount = fieldName.Length + fieldValue.Length;
-
-                        // Check if adding this field would exceed embed limits
-                        if (currentFields.Count >= MaxFieldsPerEmbed - 1 ||
-                            currentEmbedCharacterCount + fieldCharacterCount > MaxEmbedCharacters - 500)
-                        {
-                            AddCurrentEmbed();
-                        }
-
-                        currentFields.Add(new WebhookEmbedField
-                        {
-                            Name = fieldName,
-                            Value = fieldValue,
-                            Inline = false
-                        });
-                        currentEmbedCharacterCount += fieldCharacterCount;
-                    }
-                }
-
-                // Add any remaining fields to the final embed
-                AddCurrentEmbed();
-
-                // Send embeds (split into multiple messages if needed)
-                foreach (var embed in embeds)
-                {
-                    var payload = new WebhookPayload
-                    {
-                        Embeds = new List<WebhookEmbed> { embed }
-                    };
-
-                    await _discord.CreateMessage(webhookIdentifier, payload);
-
-                    // Small delay between messages to avoid rate limiting
-                    if (embeds.Count > 1)
-                        await Task.Delay(100);
-                }
-            }
-            catch (Exception e)
-            {
-                Log.Error($"Error while sending crew manifest discord message:\n{e}");
-            }
-        }
-
         public override void RestartRound()
         {
             // If this game ticker is a dummy, do nothing!
             if (DummyTicker)
                 return;
 
-            _roundPlayerTotalDeaths.Clear(); // Forge-Change
-            _roundPlayerRoleDeaths.Clear(); // Forge-Change
-            _roundFoodConsumed = FixedPoint2.Zero; // Forge-Change
-            _roundDrinkConsumed = FixedPoint2.Zero; // Forge-Change
+            ResetRoundSummary(); // Forge-Change
 
             ReplayEndRound();
 

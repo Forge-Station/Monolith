@@ -8,7 +8,6 @@ using Content.Shared.Clothing.Components; // Forge-Change
 using Content.Shared._Goobstation.Construction;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Clothing;
-using Content.Shared.Clothing.Components;
 using Content.Shared.Construction;
 using Content.Shared.Construction.Prototypes;
 using Content.Shared.Construction.Steps;
@@ -125,6 +124,9 @@ namespace Content.Server.Construction
                     if (!containerSlot.ContainedEntity.HasValue)
                         continue;
 
+                    if (containerSlot.ID == "jumpsuit") // WOLFGATE(Wolfmed): crafting tore the jumpsuit off the crafter's back
+                        continue;
+
                     if (EntityManager.TryGetComponent(containerSlot.ContainedEntity.Value, out StorageComponent? storage))
                     {
                         foreach (var storedEntity in storage.Container.ContainedEntities)
@@ -145,6 +147,8 @@ namespace Content.Server.Construction
             foreach (var near in _lookupSystem.GetEntitiesInRange(pos, ConstructGrabRange, LookupFlags.Contained | LookupFlags.Dynamic | LookupFlags.Sundries | LookupFlags.Approximate))
             {
                 if (near == user)
+                    continue;
+                if (_inventorySystem.TryGetSlotEntity(user, "jumpsuit", out var wornJumpsuit) && near == wornJumpsuit) // WOLFGATE(Wolfmed): crafting tore the jumpsuit off the crafter's back
                     continue;
                 if (_interactionSystem.InRangeUnobstructed(pos, near, ConstructGrabRange) && _container.IsInSameOrParentContainer(user, near) && IsCraftingIngredient(near))
                     yield return near;

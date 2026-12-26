@@ -96,22 +96,23 @@ public sealed class NFCCVars
         CVarDef.Create("nf14.worldgen.optional_stations", 6, CVar.SERVERONLY);
 
     /// <summary>
-    /// The multiplier to add to distance spawning calculations for a smidge of server setting variance
+    /// How far points of interest spawn, relative to the distances in their prototypes. 2 puts them twice as far out,
+    /// across the doubled sector.
     /// </summary>
     public static readonly CVarDef<float> POIDistanceModifier =
-        CVarDef.Create("nf14.worldgen.distance_modifier", 1f, CVar.SERVERONLY);
+        CVarDef.Create("nf14.worldgen.distance_modifier", 2f, CVar.SERVERONLY);
 
     /// <summary>
     /// The rough minimum distance between POIs in meters.
     /// </summary>
     public static readonly CVarDef<float> MinPOIDistance =
-        CVarDef.Create("nf14.worldgen.min_poi_distance", 400f, CVar.SERVERONLY);
+        CVarDef.Create("nf14.worldgen.min_poi_distance", 1250f, CVar.SERVERONLY); // Forge-Change: 400 -> 1250, 2.5 km at the default spread
 
     /// <summary>
     /// The maximum number of times to retry POI placement during world generation.
     /// </summary>
     public static readonly CVarDef<int> POIPlacementRetries =
-        CVarDef.Create("nf14.worldgen.poi_placement_retries", 10, CVar.SERVERONLY);
+        CVarDef.Create("nf14.worldgen.poi_placement_retries", 100, CVar.SERVERONLY); // Forge-Change: 10 -> 100
 
     /*
     * Shipyard
@@ -275,12 +276,12 @@ public sealed class NFCCVars
     /// The shortest distance that a smuggling pod will spawn away from Colonial Outpost.
     /// </summary>
     public static readonly CVarDef<int> DeadDropMinDistance =
-        CVarDef.Create("nf14.smuggling.min_distance", 6500, CVar.REPLICATED);
+        CVarDef.Create("nf14.smuggling.min_distance", 10000, CVar.REPLICATED); // Forge-Change: 6500 -> 10000, doubled sector
     /// <summary>
     /// The longest distance that a smuggling pod will spawn away from Colonial Outpost.
     /// </summary>
     public static readonly CVarDef<int> DeadDropMaxDistance =
-        CVarDef.Create("nf14.smuggling.max_distance", 8000, CVar.REPLICATED);
+        CVarDef.Create("nf14.smuggling.max_distance", 16000, CVar.REPLICATED); // Forge-Change: 8000 -> 16000, doubled sector
     /// <summary>
     /// The smallest number of dead drop hints (paper clues to dead drop locations) at round start.
     /// </summary>
@@ -336,4 +337,16 @@ public sealed class NFCCVars
     /// </summary>
     public static readonly CVarDef<float> CrateGenerationGridBoundsScale =
         CVarDef.Create("nf14.events.crate_generation_grid_bounds_scale", 0.6f, CVar.SERVERONLY);
+
+    // WOLFGATE(Xenoarch) START: Frontier's xenoarch cvar, ported with the rework
+    /*
+     * Xenoarchaeology
+     */
+
+    /// <summary>
+    /// If true, every artifact node can only be activated once.
+    /// </summary>
+    public static readonly CVarDef<bool> XenoarchSingleUseNodes =
+        CVarDef.Create("nf14.xenoarch.single_use_nodes", true, CVar.REPLICATED);
+    // WOLFGATE END
 }

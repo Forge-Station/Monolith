@@ -1,0 +1,111 @@
+- type: storeCategory
+  id: WFAsfGrantVouchers
+  name: wf-asf-grant-category-vouchers
+  priority: 0
+- type: storeCategory
+  id: WFAsfGrantArms
+  name: wf-asf-grant-category-arms
+  priority: 1
+- type: storeCategory
+  id: WFAsfGrantGear
+  name: wf-asf-grant-category-gear
+  priority: 2
+- type: storeCategory
+  id: WFAsfGrantResearch
+  name: wf-asf-grant-category-research
+  priority: 3
+# Vouchers: priced near a hull's cost at 1 ARG to 1,000 spesos, a little under it for the civilian hulls.
+- type: listing
+  id: WFAsfGrantVoucherCivilian
+  productEntity: WFAsfVoucherCivilian
+  cost:
+    WFAsfRewardGrant: 30
+  categories:
+  - WFAsfGrantVouchers
+- type: listing
+  id: WFAsfGrantVoucherEscort
+  productEntity: WFAsfVoucherEscort
+  cost:
+    WFAsfRewardGrant: 60
+  categories:
+  - WFAsfGrantVouchers
+- type: listing
+  id: WFAsfGrantVoucherLodestar
+  productEntity: WFAsfVoucherLodestar
+  cost:
+    WFAsfRewardGrant: 250
+  categories:
+  - WFAsfGrantVouchers
+# Arms
+- type: listing
+  id: WFAsfGrantPistolCoil
+  productEntity: WFAsfWeaponPistolCoil
+  cost:
+    WFAsfRewardGrant: 8
+  categories:
+  - WFAsfGrantArms
+- type: listing
+  id: WFAsfGrantRifleCoil
+  productEntity: WFAsfWeaponRifleCoil
+  cost:
+    WFAsfRewardGrant: 15
+  categories:
+  - WFAsfGrantArms
+- type: listing
+  id: WFAsfGrantMagazinePistolCoil
+  productEntity: WFAsfMagazinePistolCoil
+  cost:
+    WFAsfRewardGrant: 1
+  categories:
+  - WFAsfGrantArms
+- type: listing
+  id: WFAsfGrantMagazineRifleCoil
+  productEntity: WFAsfMagazineRifleCoil
+  cost:
+    WFAsfRewardGrant: 2
+  categories:
+  - WFAsfGrantArms
+- type: listing
+  id: WFAsfGrantBoxCoilSlug
+  productEntity: WFAsfBoxCoilSlug
+  cost:
+    WFAsfRewardGrant: 2
+  categories:
+  - WFAsfGrantArms
+# Gear
+- type: listing
+  id: WFAsfGrantModsuitField
+  productEntity: WFAsfClothingModsuitFieldPowerCell
+  cost:
+    WFAsfRewardGrant: 30
+  categories:
+  - WFAsfGrantGear
+- type: listing
+  id: WFAsfGrantModsuitAegis
+  productEntity: WFAsfClothingModsuitAegisPowerCell
+  cost:
+    WFAsfRewardGrant: 60
+  categories:
+  - WFAsfGrantGear
+# Research: tools for the work the bounties pay for
+- type: listing
+  id: WFAsfGrantArtifactContainer
+  productEntity: CrateArtifactContainer
+  cost:
+    WFAsfRewardGrant: 3
+  categories:
+  - WFAsfGrantResearch
+- type: listing
+  id: WFAsfGrantNodeScanner
+  productEntity: NodeScanner
+  cost:
+    WFAsfRewardGrant: 2
+  categories:
+  - WFAsfGrantResearch
+- type: listing
+  id: WFAsfGrantAnomalyScanner
+  productEntity: AnomalyScanner
+  cost:
+    WFAsfRewardGrant: 2
+  categories:
+  - WFAsfGrantResearch

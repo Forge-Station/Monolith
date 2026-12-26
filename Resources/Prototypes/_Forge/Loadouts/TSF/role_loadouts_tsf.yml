@@ -166,33 +166,6 @@
   - FactionArmorPlates
   canCustomizeName: true
 
-- type: roleLoadout
-  id: JobTsfAmbassador
-  groups:
-  - TsfmcHead
-  - TsfmcNeckOfficer
-  - TsfmcJumpsuit
-  - TsfmcGloves
-  - TsfmcBackpack
-  - TsfmcOuterClothingSoldiers
-  - TsfmcShoes
-  - TsfmcFace
-  - TsfmcBalaclava
-  - TsfmcGlasses
-  - TsfmcBelt
-  - TsfmcEarsAmbassador
-  - NfsdBoxSurvival
-  - TsfAmbassadorPDA
-  - ContractorWallet
-  - ContractorCartridge
-  - ContractorEncryptionKey
-  - ContractorFun
-  - ContractorTrinkets
-  - ContractorBureaucracy
-  - NfsdSpeciesSpecific
-  - FactionArmorPlates
-  canCustomizeName: true
-
 # Forge-Change: без берета — только шлем
 - type: loadoutGroup
   id: TsfmcHeadGrunt

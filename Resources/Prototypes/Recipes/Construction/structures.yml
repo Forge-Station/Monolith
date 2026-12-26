@@ -7,7 +7,7 @@
   category: construction-category-structures
   description: A large structural assembly made out of metal.
   icon:
-    sprite: /Textures/Structures/Walls/solid.rsi
+    sprite: /Textures/_Forge/Structures/Walls/solid.rsi # Forge-Change
     state: wall_girder
   objectType: Structure
   placementMode: SnapgridCenter
@@ -25,7 +25,7 @@
   category: construction-category-structures
   description: A large structural assembly made out of metal and plasteel.
   icon:
-    sprite: /Textures/Structures/Walls/solid-reinforced.rsi
+    sprite: /Textures/_Forge/Structures/Walls/solid-reinforced.rsi # Forge-Change
     state: reinforced_wall_girder
   objectType: Structure
   placementMode: SnapgridCenter
@@ -97,7 +97,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/wood.rsi
+    sprite: _Forge/Structures/Walls/wood.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -115,7 +115,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/uranium.rsi
+    sprite: _Forge/Structures/Walls/uranium.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -133,7 +133,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/silver.rsi
+    sprite: _Forge/Structures/Walls/silver.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -151,7 +151,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/plasma.rsi
+    sprite: _Forge/Structures/Walls/plasma.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -169,7 +169,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/gold.rsi
+    sprite: _Forge/Structures/Walls/gold.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -187,7 +187,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/shuttle.rsi
+    sprite: _Forge/Structures/Walls/shuttle.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter
@@ -205,7 +205,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: Structures/Walls/shuttle-diagonal.rsi
+    sprite: _Forge/Structures/Walls/shuttle-diagonal.rsi # Forge-Change
     state: state0
   objectType: Structure
   placementMode: SnapgridCenter

@@ -148,6 +148,10 @@ public sealed partial class NPCSteeringComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)] public PathFlags Flags = PathFlags.None;
 
+    /// Forge-Change-Start: how many nodes a path search may expand; long walks need more than the default
+    [ViewVariables(VVAccess.ReadWrite)] public int PathNodeLimit = PathfindingSystem.NodeLimit;
+    /// Forge-Change-End
+
     /// <summary>
     /// If the NPC is using a do_after to clear an obstacle.
     /// </summary>

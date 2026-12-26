@@ -1,0 +1,16 @@
+- type: dynamicPricingProfile
+  id: ForgeDefaultPricingProfile
+  baseRecipeMultiplier: 1.0
+  buyMultiplier: 1.0
+  sellMultiplier: 1.0
+  appraiseMultiplier: 1.0
+  respectZeroStaticPrice: true
+  deductEmbeddedSolutionReagents: true
+  ensureCompositionFloor: true
+  minPrice: 0.0
+  maxRecursionDepth: 8
+  blacklist:
+    recipeCategories:
+    - TradeCrates
+    components:
+    - WFTradeOrigin

@@ -1,0 +1,48 @@
+# Forge-Change: restored from Wolfgate, lost when the _WF prototypes were reorganised
+# Lathe recipes for the rope coils and the tether installer. Cargo-free: craftable from cloth,
+# plastic and steel. Registered onto the autolathe via the WFTetherStatic pack (lathe_pack.yml)
+# and a WOLFGATE-marked addition to its staticPacks list.
+- type: latheRecipe
+  id: WFRopeHempCoil
+  result: WFRopeHempCoil1
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Cloth: 30
+
+- type: latheRecipe
+  id: WFRopeSyntheticCoil
+  result: WFRopeSyntheticCoil1
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Plastic: 40
+
+- type: latheRecipe
+  id: WFRopeBungeeCoil
+  result: WFRopeBungeeCoil1
+  categories:
+  - Tools
+  completetime: 2
+  materials:
+    Plastic: 50
+
+- type: latheRecipe
+  id: WFRopeSteelCableCoil
+  result: WFRopeSteelCableCoil1
+  categories:
+  - Tools
+  completetime: 3
+  materials:
+    Steel: 50
+
+- type: latheRecipe
+  id: WFRopeTowCableCoil
+  result: WFRopeTowCableCoil1
+  categories:
+  - Tools
+  completetime: 4
+  materials:
+    Steel: 100

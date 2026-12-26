@@ -8,6 +8,10 @@
     snap:
     - Wall
   components:
+  # WOLFGATE(Xenonids): xeno weeds do not grow on liquid or chasm tiles
+  - type: BlockWeeds
+  # WOLFGATE(Xenonids): resin, nodes and tunnels do not go on liquid or chasm tiles
+  - type: BlockXenoConstruction
   - type: FloorOccluder
   - type: Transform
     anchored: true
@@ -21,15 +25,11 @@
   - type: Solution
     id: pool
     solution:
+      maxVol: 9999999 # WOLFGATE(Performance): bottomless
       reagents:
       - ReagentId: Water
-        Quantity: 7680
-  - type: SolutionRegeneration
-    solution: pool
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 100
+        Quantity: 9999999
+  # WOLFGATE(Performance): bottomless pools never need refilling
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -73,6 +73,10 @@
     snap:
     - Wall
   components:
+  # WOLFGATE(Xenonids): xeno weeds do not grow on liquid or chasm tiles
+  - type: BlockWeeds
+  # WOLFGATE(Xenonids): resin, nodes and tunnels do not go on liquid or chasm tiles
+  - type: BlockXenoConstruction
   - type: FloorOccluder
   - type: Transform
     anchored: true
@@ -99,12 +103,7 @@
         reagents:
         - ReagentId: Water
           Quantity: 9999999
-  - type: SolutionRegeneration
-    solution: pool
-    generated:
-      reagents:
-      - ReagentId: Water
-        Quantity: 100
+  # WOLFGATE(Performance): bottomless pools never need refilling
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -138,3 +137,5 @@
   - type: TileEntityEffect
     effects:
     - !type:ExtinguishReaction
+  # WOLFGATE(GroundCover): lakes and ponds freeze over in cold air
+  - type: WFFreezableWater

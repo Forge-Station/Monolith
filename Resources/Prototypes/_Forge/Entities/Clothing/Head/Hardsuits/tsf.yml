@@ -15,6 +15,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -45,6 +46,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -75,6 +77,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -106,6 +109,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       flatReductions:
         Blunt: 10
@@ -142,6 +146,7 @@
   - type: EyeProtection
     protectionTime: 15
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -168,6 +173,7 @@
   - type: EyeProtection
     protectionTime: 15
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -192,6 +198,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -259,6 +266,7 @@
     isEquipment: true
     toggleAction: PulseThermalVision
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.9
@@ -290,6 +298,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.95
@@ -320,6 +329,7 @@
     highPressureMultiplier: 0.08
     lowPressureMultiplier: 1000
   - type: Armor
+    coverage: [Head]
     modifiers:
       flatReductions:
         Blunt: 15

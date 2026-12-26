@@ -7,6 +7,7 @@ using Content.Server.Storage.Components; // Frontier
 using Content.Server.Cargo.Systems; // Frontier
 using Content.Server.Power.Components;
 using Content.Server.Stack;
+using Content.Server._WF.Remade.Gifts; // WOLFGATE(Remade)
 using Content.Shared.ActionBlocker;
 using Content.Shared.Construction;
 using Content.Shared.Database;
@@ -106,7 +107,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
 
         if (material.StackEntity != null)
         {
-            if (!_prototypeManager.Index<EntityPrototype>(material.StackEntity).TryGetComponent<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
+            if (!_prototypeManager.Index<EntityPrototype>(material.StackEntity).TryComp<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
                 return;
 
             var volumePerSheet = composition.MaterialComposition.FirstOrDefault(kvp => kvp.Key == msg.Material).Value;
@@ -114,6 +115,13 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
 
             volume = sheetsToExtract * volumePerSheet;
         }
+
+        // WOLFGATE(Remade) START: Monolith-made material stays in the silo, or it would sell as sheets
+        var matterEv = new WFMatterEjectAttemptEvent(player, uid, msg.Material, volume);
+        RaiseLocalEvent(ref matterEv);
+        if (matterEv.Cancelled)
+            return;
+        // WOLFGATE END
 
         if (volume <= 0 || !TryChangeMaterialAmount(uid, msg.Material, -volume))
             return;
@@ -254,7 +262,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
             return new List<EntityUid>();
 
         var entProto = _prototypeManager.Index<EntityPrototype>(materialProto.StackEntity);
-        if (!entProto.TryGetComponent<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
+        if (!entProto.TryComp<PhysicalCompositionComponent>(out var composition, EntityManager.ComponentFactory))
             return new List<EntityUid>();
 
         var materialPerStack = composition.MaterialComposition[materialProto.ID];

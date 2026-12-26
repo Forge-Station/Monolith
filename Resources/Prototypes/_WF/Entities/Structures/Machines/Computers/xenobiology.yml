@@ -1,0 +1,38 @@
+- type: entity
+  id: ComputerScienceXenobiologyBounty
+  parent: BaseComputer
+  name: xenobiological bounty console
+  description: Lists bounties for xenobiological goods. Bring them here to earn research points for the linked research server.
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "computerLayerBody" ]
+      state: computer
+    - map: [ "computerLayerKeyboard" ]
+      state: generic_keyboard
+    - map: [ "computerLayerScreen" ]
+      sprite: _WF/Xenobiology/bounty_computer.rsi
+      state: xenobiology
+    - map: [ "computerLayerKeys" ]
+      state: tech_key
+    - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      state: generic_panel_open
+  - type: ResearchClient
+  - type: XenobiologyBountyConsole
+  - type: ActivatableUI
+    key: enum.XenobiologyBountyUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.XenobiologyBountyUiKey.Key:
+        type: XenobiologyBountyConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: Computer
+    board: XenobiologyBountyComputerCircuitboard
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#b89f25"
+  - type: GuideHelp
+    guides:
+    - Xenobiology

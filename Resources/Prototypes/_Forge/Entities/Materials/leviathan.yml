@@ -1,0 +1,271 @@
+# Forge leviathan harvest materials — sellable and used for T5 craft.
+
+- type: material
+  id: VoidHide
+  stackEntity: MaterialForgeVoidHide1
+  name: materials-void-hide
+  unit: materials-unit-piece
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: void_hide }
+  color: "#5a4a70"
+  price: 25
+
+- type: material
+  id: StarfireGland
+  stackEntity: MaterialForgeStarfireGland1
+  name: materials-starfire-gland
+  unit: materials-unit-piece
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: starfire_gland }
+  color: "#C44DFF"
+  price: 350
+
+- type: material
+  id: WarpCore
+  stackEntity: MaterialForgeWarpCore1
+  name: materials-warp-core
+  unit: materials-unit-piece
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: warp_core }
+  color: "#5DFFC8"
+  price: 400
+
+- type: material
+  id: IonOrgan
+  stackEntity: MaterialForgeIonOrgan1
+  name: materials-ion-organ
+  unit: materials-unit-piece
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: ion_organ }
+  color: "#88a0ff"
+  price: 380
+
+- type: material
+  id: VoidPlating
+  stackEntity: SheetVoidPlating1
+  name: materials-void-plating
+  unit: materials-unit-sheet
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: void_plating }
+  color: "#6b5b8c"
+  price: 45
+
+- type: stack
+  id: VoidHide
+  name: void hide
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: void_hide }
+  spawn: MaterialForgeVoidHide1
+  maxCount: 20
+
+- type: stack
+  id: StarfireGland
+  name: starfire gland
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: starfire_gland }
+  spawn: MaterialForgeStarfireGland1
+  maxCount: 5
+
+- type: stack
+  id: WarpCore
+  name: warp core
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: warp_core }
+  spawn: MaterialForgeWarpCore1
+  maxCount: 5
+
+- type: stack
+  id: IonOrgan
+  name: ion organ
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: ion_organ }
+  spawn: MaterialForgeIonOrgan1
+  maxCount: 5
+
+- type: stack
+  id: VoidPlating
+  name: void plating
+  icon: { sprite: _Forge/Objects/Materials/leviathan.rsi, state: void_plating }
+  spawn: SheetVoidPlating1
+  maxCount: 30
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialForgeVoidHide
+  name: void hide
+  description: Raw leviathan hide, still stiff with vacuum. Process it in a lathe into void plating — you cannot slap the raw skin on a hull.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/leviathan.rsi
+    state: void_hide
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: VoidHide
+    count: 1
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      VoidHide: 100
+  - type: StaticPrice
+    price: 2500
+  - type: Tag
+    tags:
+    - RawMaterial
+
+- type: entity
+  parent: MaterialForgeVoidHide
+  id: MaterialForgeVoidHide1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialForgeVoidHide
+  id: MaterialForgeVoidHide5
+  suffix: 5
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialForgeStarfireGland
+  name: starfire gland
+  description: A void drake's starfire organ. Still warm with dying starlight. Extremely valuable — and required for T5 starfire armaments.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/leviathan.rsi
+    state: starfire_gland
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: StarfireGland
+    count: 1
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      StarfireGland: 100
+  - type: StaticPrice
+    price: 35000
+  - type: Tag
+    tags:
+    - Ore
+    - RawMaterial
+
+- type: entity
+  parent: MaterialForgeStarfireGland
+  id: MaterialForgeStarfireGland1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialForgeWarpCore
+  name: warp core
+  description: A folded nodule of void-worm spacetime. Sells for a fortune and powers void-maw T5 weaponry and coil shields.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/leviathan.rsi
+    state: warp_core
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: WarpCore
+    count: 1
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      WarpCore: 100
+  - type: StaticPrice
+    price: 40000
+  - type: Tag
+    tags:
+    - Ore
+    - RawMaterial
+
+- type: entity
+  parent: MaterialForgeWarpCore
+  id: MaterialForgeWarpCore1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MaterialBase
+  id: MaterialForgeIonOrgan
+  name: ion organ
+  description: A living capacitor torn from a void medusa. EMP in a jar — and the key to T5 ion arms, veil shields, and EMP lattice walls.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/leviathan.rsi
+    state: ion_organ
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: IonOrgan
+    count: 1
+  - type: Material
+  - type: PhysicalComposition
+    materialComposition:
+      IonOrgan: 100
+  - type: StaticPrice
+    price: 38000
+  - type: Tag
+    tags:
+    - Ore
+    - RawMaterial
+
+- type: entity
+  parent: MaterialForgeIonOrgan
+  id: MaterialForgeIonOrgan1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: SheetMetalBase
+  id: SheetVoidPlating
+  name: void plating
+  description: Hull plating grown from leviathan hide. Four times tougher than plastitanium once installed at a drydock.
+  suffix: Full
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Materials/leviathan.rsi
+    state: void_plating_3
+    layers:
+    - state: void_plating_3
+      map: [ "base" ]
+  - type: Item
+    size: Normal
+  - type: Stack
+    stackType: VoidPlating
+    count: 30
+    baseLayer: base
+    layerStates:
+    - void_plating
+    - void_plating_2
+    - void_plating_3
+  - type: Material
+  - type: Appearance
+  - type: PhysicalComposition
+    materialComposition:
+      VoidPlating: 100
+  - type: StaticPrice
+    price: 4500
+
+- type: entity
+  parent: SheetVoidPlating
+  id: SheetVoidPlating1
+  suffix: 1
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: SheetVoidPlating
+  id: SheetVoidPlating10
+  suffix: 10
+  components:
+  - type: Stack
+    count: 10

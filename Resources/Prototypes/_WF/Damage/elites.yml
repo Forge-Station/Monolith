@@ -1,0 +1,13 @@
+- type: damageModifierSet
+  id: WFRemadeTwitcher
+  coefficients:
+    Blunt: 0.55
+    Piercing: 0.45
+    Slash: 0.7
+    Heat: 1
+    Caustic: 0.2
+    Cold: 0
+    Poison: 0
+    Radiation: 0
+    Asphyxiation: 0
+    Bloodloss: 0

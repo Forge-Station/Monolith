@@ -7,7 +7,7 @@ namespace Content.Server.Speech.EntitySystems;
 
 public sealed partial class ParrotAccentSystem : EntitySystem
 {
-    private static readonly Regex WordCleanupRegex = new Regex("[^A-Za-z0-9 -]");
+    private static readonly Regex WordCleanupRegex = new Regex(@"[^\p{L}\p{Nd} -]"); // Forge-Change: keep Cyrillic words
 
     [Dependency] private IRobustRandom _random = default!;
 

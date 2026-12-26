@@ -1,0 +1,27 @@
+- type: entity
+  parent: BaseNFFlatpack
+  id: WFSlimeGrinderFlatpack
+  name: slime grinder flatpack
+  description: A flatpack used for constructing a slime grinder.
+  components:
+  - type: Flatpack
+    entity: SlimeGrinder
+  - type: Sprite
+    layers:
+    - state: science_lathe
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: WFXenobiologyBountyConsoleFlatpack
+  name: xenobiological bounty console flatpack
+  description: A flatpack used for constructing a xenobiological bounty console.
+  components:
+  - type: Flatpack
+    entity: ComputerScienceXenobiologyBounty
+  - type: Sprite
+    layers:
+    - state: science_console
+  - type: StaticPrice
+    price: 1000

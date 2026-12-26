@@ -129,7 +129,7 @@ JobTsfCommandingOfficer = Commanding Officer
 JobTsfExecutiveOfficer = Executive Officer
 JobTsfSeniorOfficer = Senior Officer
 JobTsfSeniorAide = Senior Aide
-JobTsfAmbassador = Federation Ambassador
+# Forge-Change: ambassador removed
 JobTsfRanger = Ranger
 JobTsfRecruit = Recruit
 
@@ -139,6 +139,6 @@ job-name-tsf-commanding-officer = Commanding Officer
 job-name-tsf-senior-officer = Senior Officer
 job-name-tsf-executive-officer = Executive Officer
 job-name-tsf-senior-aide = Senior Aide
-job-name-tsf-ambassador = Federation Ambassador
+# Forge-Change: ambassador removed
 job-name-tsf-ranger = Ranger
 job-name-tsf-recruit = Recruit

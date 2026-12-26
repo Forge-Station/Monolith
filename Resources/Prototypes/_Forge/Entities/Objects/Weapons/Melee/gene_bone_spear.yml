@@ -1,0 +1,45 @@
+- type: entity
+  name: bone spear
+  parent: BaseItem
+  id: GeneBoneSpear
+  description: A long bone pulled out of a living body. It stabs like a spear and flies like one.
+  components:
+  - type: Sharp
+  - type: Sprite
+    sprite: _Forge/Genetics/bone_spear.rsi
+    state: icon
+  - type: Item
+    size: Huge
+    sprite: _Forge/Genetics/bone_spear.rsi
+  - type: EmbeddableProjectile
+    offset: 0,0.15
+  - type: ThrowingAngle
+    angle: 180
+  - type: LandAtCursor
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PolygonShape
+          vertices:
+          - -0.10,-0.42
+          - 0.10,-0.42
+          - 0.10,0.42
+          - -0.10,0.42
+        density: 20
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+  - type: MeleeWeapon
+    wideAnimationRotation: 180
+    damage:
+      types:
+        Piercing: 15
+    angle: 0
+    animation: WeaponArcThrust
+    soundHit:
+      path: /Audio/Weapons/bladeslice.ogg
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Piercing: 25

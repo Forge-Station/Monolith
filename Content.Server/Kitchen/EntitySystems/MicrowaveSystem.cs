@@ -30,7 +30,6 @@ using Robust.Shared.Audio;
 using Content.Server.Lightning;
 using Content.Shared.Item;
 using Content.Shared.Kitchen;
-using Content.Shared.Kitchen.Components;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Tag;
@@ -480,7 +479,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
         private void OnAnchorChanged(EntityUid uid, MicrowaveComponent component, ref AnchorStateChangedEvent args)
         {
-            if (!args.Anchored)
+            if (!args.Anchored && !args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
                 _container.EmptyContainer(component.Storage);
         }
 

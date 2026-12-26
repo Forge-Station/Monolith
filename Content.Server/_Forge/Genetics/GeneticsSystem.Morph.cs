@@ -150,6 +150,33 @@ public sealed partial class GeneticsSystem
         }
 
         ApplyLimbReplacement(uid, geneId, payload, morph);
+        ApplyBodySprites(uid, geneId, morph);
+    }
+
+    /// <summary>
+    /// Lays the gene's own body over every layer the species draws. RestoreLimb puts the old layers back.
+    /// </summary>
+    private void ApplyBodySprites(EntityUid uid, string geneId, GeneticMorphComponent morph)
+    {
+        if (morph.LimbLayers.ContainsKey(geneId)
+            || !Prototypes.TryIndex<GenePrototype>(geneId, out var gene)
+            || gene.BodySprites.Count == 0
+            || !TryComp<HumanoidAppearanceComponent>(uid, out var humanoid)
+            || !Prototypes.TryIndex<SpeciesPrototype>(humanoid.Species, out var species)
+            || !Prototypes.TryIndex<HumanoidSpeciesBaseSpritesPrototype>(species.SpriteSet, out var sprites))
+            return;
+
+        var previous = new Dictionary<HumanoidVisualLayers, CustomBaseLayerInfo?>();
+        foreach (var layer in sprites.Sprites.Keys)
+        {
+            previous[layer] = humanoid.CustomBaseLayers.TryGetValue(layer, out var info) ? info : null;
+            var sprite = gene.BodySprites.TryGetValue(layer, out var own) ? own : gene.HiddenSprite;
+            _humanoid.SetBaseLayerId(uid, layer, sprite.Id, false, humanoid);
+            _humanoid.SetBaseLayerColor(uid, layer, Color.White, false, humanoid);
+        }
+
+        morph.LimbLayers[geneId] = previous;
+        Dirty(uid, humanoid);
     }
 
     private void ApplySpeciesForm(EntityUid uid, string geneId, GeneRoundPayload payload, GeneticMorphComponent morph)
@@ -163,8 +190,25 @@ public sealed partial class GeneticsSystem
         var target = payload.SpeciesForm.Value;
         if (IsSteelSpecies(target))
             return;
+        var lockedAlready = TryComp<GenomeComponent>(uid, out var genome)
+                            && genome.Genes.TryGetValue(geneId, out var geneState)
+                            && geneState.SpeciesLocked;
+
         if (humanoid.Species == target)
+        {
+            if (lockedAlready && !morph.Species.ContainsKey(geneId))
+            {
+                morph.Species[geneId] = new GeneticSpeciesSnapshot
+                {
+                    Species = humanoid.Species,
+                    SkinColor = humanoid.SkinColor,
+                    Markings = new MarkingSet(humanoid.MarkingSet),
+                    Locked = true,
+                };
+            }
+
             return;
+        }
 
         if (!Prototypes.TryIndex(target, out SpeciesPrototype? species))
             return;
@@ -181,8 +225,15 @@ public sealed partial class GeneticsSystem
         var snapshot = morph.Species[geneId];
         ApplySpeciesResistances(uid, species, snapshot);
 
-        snapshot.Locked = _random.Prob(PermanentSpeciesChance);
-        if (snapshot.Locked)
+        var stick = lockedAlready || _random.Prob(PermanentSpeciesChance);
+        snapshot.Locked = stick;
+        if (stick && TryComp<GenomeComponent>(uid, out var lockedGenome) && lockedGenome.Genes.TryGetValue(geneId, out var lockedState))
+        {
+            lockedState.SpeciesLocked = true;
+            Dirty(uid, lockedGenome);
+        }
+
+        if (snapshot.Locked && !lockedAlready)
             _popup.PopupEntity(Loc.GetString("genetics-species-locked"), uid);
     }
 
@@ -238,9 +289,10 @@ public sealed partial class GeneticsSystem
         if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
             return;
 
-        humanoid.Species = snapshot.Species;
+        _humanoid.SetSpecies(uid, snapshot.Species, sync: false, humanoid: humanoid);
         humanoid.MarkingSet = new MarkingSet(snapshot.Markings);
         _humanoid.SetSkinColor(uid, snapshot.SkinColor, verify: false, humanoid: humanoid);
+        Dirty(uid, humanoid);
 
         if (snapshot.RevertDamageModifier)
             _damageable.SetDamageModifierSetId(uid, snapshot.DamageModifierSet);
@@ -319,6 +371,9 @@ public sealed partial class GeneticsSystem
         dest.InstabilityThreshold = source.InstabilityThreshold;
         dest.RadiationAccumulated = source.RadiationAccumulated;
         dest.RadiationThreshold = source.RadiationThreshold;
+        dest.Editing = source.Editing;
+        dest.EditBranch = source.EditBranch;
+        dest.EditIndex = source.EditIndex;
 
         if (!reapplyComponents)
         {
@@ -329,6 +384,9 @@ public sealed partial class GeneticsSystem
         foreach (var state in dest.Genes.Values)
         {
             state.AppliedComponents.Clear();
+            state.ProtectionKeys.Clear();
+            state.StackedCough = false;
+            state.StackedDamage = false;
         }
 
         foreach (var (id, state) in dest.Genes)
@@ -354,6 +412,12 @@ public sealed partial class GeneticsSystem
                 Identified = state.Identified,
                 Completion = state.Completion,
                 SequenceLength = state.SequenceLength,
+                Forced = state.Forced,
+                SpeciesLocked = state.SpeciesLocked,
+                InstabilityBonus = state.InstabilityBonus,
+                StackedCough = state.StackedCough,
+                StackedDamage = state.StackedDamage,
+                ProtectionKeys = new List<string>(state.ProtectionKeys),
                 AppliedComponents = new List<string>(state.AppliedComponents),
             };
         }

@@ -11,9 +11,6 @@
   id: JobInquisitor
 
 - type: playTimeTracker
-  id: JobConsul
-
-- type: playTimeTracker
   id: JobTessarian
 
 - type: playTimeTracker
@@ -79,9 +76,6 @@
 
 - type: playTimeTracker
   id: JobTsfRecruit
-
-- type: playTimeTracker
-  id: JobTsfAmbassador
 
 - type: playTimeTracker
   id: JobTsfMedic

@@ -1,0 +1,92 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadHelmetCombatPDV
+  name: PD-VI STZ-H helmet
+  description: Part of the STZ armor system for PD infantry. Keeps your crunchy head safe.
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Helmets/pdv.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Head/Helmets/pdv.rsi
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleRadiator1
+  name: radiator
+  description: A large and delicate heat-dispersing array found on the outside of ships. Useful for cooling down reactors, but there are usually failsafe internal heat sinks.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    offset: 0,-2
+    sprite: _Mono/Structures/Decoration/Greeble/32x96.rsi
+    layers:
+    - state: radiator1
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleRadiator2
+  name: radiator
+  description: A large and delicate heat-dispersing array found on the outside of ships. Useful for cooling down reactors, but there are usually failsafe internal heat sinks.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    offset: 0,-2
+    sprite: _Mono/Structures/Decoration/Greeble/32x96.rsi
+    layers:
+    - state: radiator2
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleSideLabel1
+  name: warning label
+  description: A generic hazard label. Something dangerous is probably nearby.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Structures/Decoration/Greeble/32x32.rsi
+    layers:
+    - state: warn1
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleSideLabel2
+  name: warning label
+  description: A generic hazard label. This one seems to be related to thrust plumes.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Structures/Decoration/Greeble/32x32.rsi
+    layers:
+    - state: warn2
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleSideLabel3
+  name: warning label
+  description: A generic hazard label. Something dangerous is probably nearby.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Structures/Decoration/Greeble/32x32.rsi
+    layers:
+    - state: warn3
+
+- type: entity
+  parent: BaseGreeble
+  id: GreebleSideLabel4
+  name: warning label
+  description: A generic hazard label. Something dangerous is probably nearby.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Structures/Decoration/Greeble/32x32.rsi
+    layers:
+    - state: warn4

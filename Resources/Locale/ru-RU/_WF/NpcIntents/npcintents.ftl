@@ -1,0 +1,26 @@
+# Forge-Change: Russian translation of the Wolfgate NPC dialogue and encounter strings.
+wf-npc-intent-demand-1 = Стоять. Талеры на бочку: {$amount}, и свободен.
+wf-npc-intent-demand-2 = Тихо-тихо. Гони талеры: {$amount}.
+wf-npc-intent-demand-3 = Талеры: {$amount}. Живо. Не усложняй.
+wf-npc-intent-paid-1 = Приятно иметь дело. А теперь проваливай.
+wf-npc-intent-paid-2 = Умно. Мы закончили.
+wf-npc-intent-short-1 = Этого мало. Я сказал: ещё {$amount}.
+wf-npc-intent-short-2 = Не хватает. Ещё {$amount}.
+wf-npc-intent-refused-1 = Неверный ответ.
+wf-npc-intent-refused-2 = Как хочешь.
+wf-npc-intent-mug-1 = Спасибо за пожертвование.
+wf-npc-intent-mug-2 = Тебе это больше не понадобится.
+wf-npc-intent-beat-1 = Не суйся на нашу территорию.
+wf-npc-intent-beat-2 = Запомни это на будущее.
+wf-npc-intent-harvest-1 = Это я заберу.
+wf-npc-intent-harvest-2 = Не переживай, у тебя есть запасной.
+wf-npc-intent-warn-1 = Это моя земля. Проходи мимо.
+wf-npc-intent-warn-2 = Последнее предупреждение. Убирайся.
+wf-npc-intent-warn-off-1 = И чтоб духу твоего не было.
+wf-npc-intent-warn-off-2 = Вот так. Шагай дальше.
+wf-npc-intent-reaver-harvest-1 = Свежее мясцо. Не накапай на палубу.
+wf-npc-intent-reaver-harvest-2 = Добро не должно пропадать.
+wf-npc-intent-reaver-mug-1 = Тогда выворачивай карманы.
+wf-npc-intent-cultist-harvest-1 = Кровь берёт своё.
+wf-npc-intent-cultist-harvest-2 = Трофей для алтаря.
+wf-npc-intent-verb-pay = Заплатить талеры со счёта: {$amount}

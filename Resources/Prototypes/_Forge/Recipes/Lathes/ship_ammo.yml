@@ -1,0 +1,11 @@
+# Printed wherever CHARON slugs are, unlocked with the subnuclear one. About a quarter dearer than it.
+- type: latheRecipe
+  parent: BaseRailgunSlugRecipe
+  id: ForgeStyxSlugUniversal
+  result: ForgeStyxSlugAmmo
+  materials:
+    WFMunitions: 2000
+    Steel: 3500
+    Plasteel: 5000
+    Plasma: 3500
+    UraniumFissile: 250

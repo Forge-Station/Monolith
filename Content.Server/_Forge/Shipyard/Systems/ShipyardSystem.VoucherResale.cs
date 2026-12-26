@@ -87,9 +87,10 @@ public sealed partial class ShipyardSystem
         foreach (var (account, taxCoeff) in component.TaxAccounts)
         {
             var tax = CalculateSalesTax(originalBill, taxCoeff);
-            _bank.TrySectorDeposit(account, tax, LedgerEntryType.ShipyardTax);
+            _bank.TrySectorDeposit(_bank.ResolveTaxAccount(consoleUid, account), tax, LedgerEntryType.ShipyardTax);
             bill -= tax;
         }
+        bill -= _bank.PayLocalTax(consoleUid, Content.Server._Forge.Bank.LocalTaxKind.Shipyard, originalBill);
 
         bill = int.Max(0, bill);
         _bank.TryBankDeposit(player, bill);

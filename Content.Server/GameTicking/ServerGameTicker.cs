@@ -92,7 +92,7 @@ namespace Content.Server.GameTicking
                 "Overflow role does not have the correct name!");
             InitializeGameRules();
             InitializeReplays();
-            InitializeRoundDeathTracking();
+            InitializeRoundSummary(); // Forge-Change
             _initialized = true;
         }
 

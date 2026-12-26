@@ -1,0 +1,91 @@
+# Ranks of the Vermillion Empire: the leader hands them out, each opens its jobs.
+# The leader of the company has every job of every rank.
+
+- type: companyRank
+  id: EmpireRankNeophyte
+  job: Neophyte
+  company: Imperial
+  name: forge-job-name-neophyte
+  order: 0
+  entry: true
+  jobs: [ Neophyte ]
+
+- type: companyRank
+  id: EmpireRankAuxilia
+  job: Auxilia
+  company: Imperial
+  name: forge-job-name-auxilia
+  order: 10
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Auxilia ]
+
+- type: companyRank
+  id: EmpireRankApotek
+  job: EmpireApotek
+  company: Imperial
+  name: forge-job-name-apotek
+  order: 15
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Auxilia, EmpireApotek ]
+
+- type: companyRank
+  id: EmpireRankTechnican
+  job: EmpireTechnican
+  company: Imperial
+  name: forge-job-name-technican
+  order: 15
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Auxilia, EmpireTechnican ]
+
+- type: companyRank
+  id: EmpireRankSmallInquisitor
+  job: EmpireSmallInquisitor
+  company: Imperial
+  name: forge-job-name-smallinq
+  order: 25
+  maxHolders: 2
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Auxilia, EmpireSmallInquisitor ]
+
+- type: companyRank
+  id: EmpireRankPraetorian
+  job: Praetorian
+  company: Imperial
+  name: forge-job-name-praetorian
+  order: 20
+  maxHolders: 12
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Auxilia, Praetorian ]
+
+- type: companyRank
+  id: EmpireRankArbiter
+  job: Arbiter
+  company: Imperial
+  name: forge-job-name-arbiter
+  order: 30
+  maxHolders: 2
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ Auxilia, Praetorian, Arbiter ]
+
+- type: companyRank
+  id: EmpireRankCardinal
+  job: Cardinal
+  company: Imperial
+  name: forge-job-name-cardinal
+  order: 30
+  maxHolders: 2
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ Auxilia, Praetorian, Cardinal ]
+
+- type: companyRank
+  id: EmpireRankPraefect
+  job: Praefect
+  company: Imperial
+  name: forge-job-name-praefect
+  order: 50
+  maxHolders: 1
+  tier: High
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess, EditBulletin, ConfigureDoors ]
+  jobs: [ Auxilia, EmpireApotek, EmpireTechnican, EmpireSmallInquisitor, Praetorian, Arbiter, Cardinal, Praefect ]

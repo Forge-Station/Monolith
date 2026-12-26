@@ -1,0 +1,27 @@
+- type: currency
+  id: ImperialMark
+  displayName: store-currency-display-imperial-mark
+  cash:
+    1: ImperialMark1
+  canWithdraw: true
+
+- type: stack
+  id: ImperialMark
+  name: imperial mark
+  icon: { sprite: /Textures/_Forge/Objects/Materials/ttiuplinkcoin.rsi, state: coin }
+  spawn: ImperialMark1
+  maxCount: 100
+
+- type: currency
+  id: RenegadeScrip
+  displayName: store-currency-display-renegade-scrip
+  cash:
+    1: RenegadeScrip1
+  canWithdraw: true
+
+- type: stack
+  id: RenegadeScrip
+  name: renegade scrip
+  icon: { sprite: /Textures/_Forge/Objects/Materials/ttiuplinkcoin.rsi, state: coin }
+  spawn: RenegadeScrip1
+  maxCount: 100

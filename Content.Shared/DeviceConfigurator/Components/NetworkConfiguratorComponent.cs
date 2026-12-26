@@ -55,6 +55,15 @@ public sealed partial class NetworkConfiguratorComponent : Component
     [DataField, AutoNetworkedField]
     public Dictionary<DeviceAddress, (LocId? AddressPrefix, string Name)> NamedDevices = new();
 
+    /// Forge-Change-Start: the configuration window has to show the target's device list, not the configurator's buffer
+    /// <summary>
+    /// Devices stored in the <see cref="ActiveDeviceList"/>, displayed in the configuration UI.
+    /// Filled in by the server, because the client may not know about devices outside of its PVS range.
+    /// </summary>
+    [ViewVariables, AutoNetworkedField]
+    public Dictionary<DeviceAddress, (LocId? AddressPrefix, string Name)> ActiveListDevices = new();
+    /// Forge-Change-End
+
     /// <summary>
     /// Sound played when the user lacks access to perform a configurator action.
     /// </summary>

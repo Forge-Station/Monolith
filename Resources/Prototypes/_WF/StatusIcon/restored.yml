@@ -1,0 +1,39 @@
+# Prototypes/_Mono/StatusIcon/job.yml jobIcon JobIconFugitive
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconFugitive
+  icon: 
+    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    state: fugitive
+  jobName: job-name-fugitive
+# Prototypes/_Mono/StatusIcon/job.yml jobIcon JobIconGodfather
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconGodfather
+  icon: 
+    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    state: godfather
+  jobName: job-name-godfather
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTSFCiv
+  icon:
+    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    state: TSFCiv
+  jobName: job-name-tsf-civilian
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMMCEmployee
+  icon:
+    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    state: MMCEmployee
+  jobName: job-name-mmc-employee
+- type: securityIcon
+  id: MindShieldIconPDV
+  priority: 2
+  locationPreference: Right
+  layer: Mod
+  isShaded: true
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: MindShieldPDV

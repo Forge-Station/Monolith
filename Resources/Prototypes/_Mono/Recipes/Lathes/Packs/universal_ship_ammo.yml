@@ -41,6 +41,7 @@
 - type: latheRecipePack
   id: UniversalMissileAmmo
   recipes:
+  - SandboxHEMissileUniversal # Forge-Change: unlocked by research
   - ASM220TorpedoHEUniversal
   - ASM220TorpedoHESACLOSUniversal
   - ASM220TorpedoECMUniversal
@@ -53,6 +54,9 @@
   - CharonApheSlugUniversal
   - CharonEmpSlugUniversal
   - CharonSubnuclearSlugUniversal
+  # Forge-Change-Start: STYX slug
+  - ForgeStyxSlugUniversal
+  # Forge-Change-End
 
 - type: latheRecipePack
   id: UniversalShellAmmo

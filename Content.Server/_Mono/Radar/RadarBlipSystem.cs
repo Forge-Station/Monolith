@@ -24,6 +24,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!; // Forge-Change
     [Dependency] private IGameTiming _timing = default!; // Forge-Change
     [Dependency] private IPlayerManager _playerManager = default!; // Forge-Change
+    [Dependency] private SharedUserInterfaceSystem _ui = default!; // Forge-Change
 
     // Pooled collections to avoid per-request heap churn
     private readonly List<BlipNetData> _tempBlipsCache = new();
@@ -83,6 +84,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         // Forge-Change-end
         if (!TryGetEntity(ev.Radar, out var radarUid)
             || !TryComp<RadarConsoleComponent>(radarUid, out var radar)
+            || !HasRadarOpen(args.SenderSession, radarUid.Value) // Forge-Change
         )
             return;
 
@@ -117,6 +119,26 @@ public sealed partial class RadarBlipSystem : EntitySystem
         _paletteIndex.Clear();
         _gridFrameCache.Clear();
     }
+
+    /// Forge-Change-Start: only answer players who are actually looking at this radar.
+    /// <summary>
+    /// Whether the player has any window of this radar open. The key is not checked because shuttle, gunnery, drone and
+    /// boarding consoles all draw blips in their own windows. Ghosts and admin ghosts carry the radar on themselves.
+    /// </summary>
+    private bool HasRadarOpen(ICommonSession session, EntityUid radar)
+    {
+        if (session.AttachedEntity is not { } user)
+            return false;
+
+        foreach (var (entity, _) in _ui.GetActorUis(user))
+        {
+            if (entity == radar)
+                return true;
+        }
+
+        return false;
+    }
+    /// Forge-Change-End
 
     private void OnBlipShutdown(EntityUid blipUid, RadarBlipComponent component, ComponentShutdown args)
     {
@@ -217,6 +239,10 @@ public sealed partial class RadarBlipSystem : EntitySystem
                     (float)(seeker.CurrentSpeed * 0.2),
                     0));
         }
+
+        /// Forge-Change-Start: void-worm trail as velocity-matched blips (smooth client extrapolation)
+        AssembleVoidWormTrails(sourcePositions, component!);
+        /// Forge-Change-End
     }
 
     private GridFrameCache GetGridFrame(EntityUid grid)

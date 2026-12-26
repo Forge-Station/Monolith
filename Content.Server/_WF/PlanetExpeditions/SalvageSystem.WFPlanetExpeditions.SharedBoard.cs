@@ -54,6 +54,7 @@ public sealed partial class SalvageSystem
         _wfBoardNextOffer = TimeSpan.Zero;
         _wfBoardNextIndex = 1;
         _wfBoardSpawnCount = 0;
+        ForgeClearLingeringWorlds(); // Forge-Change
     }
 
     /// <summary>
@@ -299,7 +300,8 @@ public sealed partial class SalvageSystem
     // Forge-Change-Start
     /// <summary>
     /// The sector's own world with this surface, preferring one on the station's map. Worlds spawned for an earlier
-    /// claim are skipped, so their teardown never takes a crew's mission with it.
+    /// claim, running or finished but not yet deleted, are skipped, so their teardown never takes a crew's mission
+    /// with it.
     /// </summary>
     private bool WfTryFindSectorWorld(EntityUid station, string surfaceId, out Entity<WFSectorPlanetComponent> world)
     {
@@ -345,7 +347,7 @@ public sealed partial class SalvageSystem
                 return true;
         }
 
-        return false;
+        return ForgeWorldDoomed(body);
     }
     // Forge-Change-End
 

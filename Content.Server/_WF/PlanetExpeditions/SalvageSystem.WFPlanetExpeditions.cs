@@ -478,11 +478,16 @@ public sealed partial class SalvageSystem
         ForgeClearExpeditionTarget(station); // Forge-Change
         RemCompDeferred<ForgeExpeditionRouteComponent>(station); // Forge-Change
 
-        // Forge-Change-Start: a completed world stays until the mission clock runs out
-        if (completed && active.OwnsWorld)
+        // Forge-Change-Start: a completed world stays until the mission clock runs out, and so does one whose
+        // objectives died while the crew was still on the way; an occupied world is never deleted
+        var lostOnTheWay = !active.PendingArm && !active.Arrived && active.Objectives.Count == 0;
+        if (lostOnTheWay)
+            active.EndTime = _timing.CurTime + active.Mission.Duration;
+
+        if ((completed || lostOnTheWay) && active.OwnsWorld)
             ForgeKeepWorld(station, active);
         else
-            ForgeDeleteWorld(active);
+            ForgeDisposeWorld(station, active);
         // Forge-Change-End
 
         if (completed)
@@ -544,12 +549,8 @@ public sealed partial class SalvageSystem
         WfRelease(active, false);
         _wfBoard.Remove(active.Params.Index);
 
-        // Forge-Change: only a world spawned for this claim is torn down; a borrowed sector world stays.
-        if (active.OwnsWorld && active.Network != default && !TerminatingOrDeleted(active.Network))
-            _wfNetworks.DeleteNetwork(active.Network);
-
-        if (active.OwnsWorld && active.Body != default && !TerminatingOrDeleted(active.Body)) // Forge-Change
-            QueueDel(active.Body);
+        // Forge-Change: only a world spawned for this claim is torn down, and only once nobody is on it
+        ForgeDisposeWorld(station, active);
 
         WfUpdateAllExpeditionConsoles();
     }

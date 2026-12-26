@@ -5,7 +5,7 @@ meta:
   forkId: frontier_mapping
   forkVersion: 048fe95085596c462092142ac955e9d02198e6b7
   time: 12/24/2026 09:40:25
-  entityCount: 7045
+  entityCount: 7051
 maps: []
 grids:
 - 1
@@ -21113,6 +21113,40 @@ entities:
     - type: Transform
       parent: 1
       pos: 21.5,-2.5
+- proto: ForgeSpawnPointRenegateMilitia
+  entities:
+  - uid: 7046
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-2.5
+  - uid: 7047
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-1.5
+  - uid: 7048
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-0.5
+  - uid: 7049
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,0.5
+- proto: ForgeSpawnPointRenegateWatchman
+  entities:
+  - uid: 7050
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,-2.5
+  - uid: 7051
+    components:
+    - type: Transform
+      parent: 1
+      pos: 7.5,-1.5
 - proto: FuelDispenser
   entities:
   - uid: 3186

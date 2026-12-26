@@ -130,6 +130,24 @@
   - type: SpawnPoint
     job_id: Baron
 
+- type: entity
+  id: ForgeSpawnPointRenegateMilitia
+  parent: ForgeSpawnPointRenegateFlunky
+  name: spawn point Militia
+  suffix: Ренегаты
+  components:
+  - type: SpawnPoint
+    job_id: Militia
+
+- type: entity
+  id: ForgeSpawnPointRenegateWatchman
+  parent: ForgeSpawnPointRenegateFlunky
+  name: spawn point Watchman
+  suffix: Ренегаты
+  components:
+  - type: SpawnPoint
+    job_id: Watchman
+
 # region SolFederation
 - type: entity
   id: ForgeSpawnPointTsfCommandingOfficer

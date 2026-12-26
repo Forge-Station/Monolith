@@ -25,7 +25,7 @@ jobs:
         cp -R MonolithSecrets/Resources/Audio Resources/Audio/_Forge/MonolithSecrets
         cp -R MonolithSecrets/Resources/Maps Resources/Maps/_Forge/MonolithSecrets
         # The secret prototype also declares Icarus, so drop the public one to avoid a duplicate ID.
-        rm Resources/Prototypes/_Forge/Outpost/CentralOutpost.yml
+        rm -f Resources/Prototypes/_Forge/Outpost/CentralOutpost.yml
 # Forge-Secrets end
 
     - name: Setup .NET Core

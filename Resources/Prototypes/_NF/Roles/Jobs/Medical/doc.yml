@@ -25,6 +25,8 @@
   # - AllAccessMono #Mono
   - GeneralTraumaAccess #Forge-Change
   - CommandTraumaAccess #Forge-Change
+  - Medical # Forge-Change: rank-and-file medical doors and buttons
+  - Service # Forge-Change: botany, kitchen, bar and cleaning on the TTI base
   # access:
   # - ChiefMedicalOfficer #Mono
   # - NtSecApartment

@@ -17,11 +17,11 @@ public sealed class SpeechVoiceTtsModeTest
     }
 
     [Test]
-    public void BarksAreTheDefault()
+    public void TtsIsTheDefault()
     {
         var voice = new SpeechVoice().Clamped();
 
-        Assert.That(voice.Enabled, Is.True);
-        Assert.That(voice.Tts, Is.False);
+        Assert.That(voice.Enabled, Is.False);
+        Assert.That(voice.Tts, Is.True);
     }
 }

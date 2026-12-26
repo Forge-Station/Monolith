@@ -179,8 +179,10 @@ public sealed partial class TraderUsedShipsSystem : EntitySystem
         if (unsavable.Count == 0)
             return true;
 
-        _trader.SayAndShow(trader, Loc.GetString("trader-used-unsavable-aboard",
-            ("thing", Name(unsavable[0]))));
+        // Forge-Change-Start: name everything that blocks the sale, not just the first thing
+        var things = string.Join(", ", unsavable.Select(uid => Name(uid)).Distinct().Take(5));
+        _trader.SayAndShow(trader, Loc.GetString("trader-used-unsavable-aboard", ("things", things)));
+        // Forge-Change-End
         return false;
     }
 

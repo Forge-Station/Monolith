@@ -272,6 +272,7 @@ public sealed partial class SalvageSystem
                     HasComp<FTLComponent>(grid))
             {
                 state.Cooldown = true; //Hack: disable buttons
+                _forgeFtlLocked.Add(stationUid); // Forge-Change: send the board again once FTL ends
             }
             // End Frontier
 
@@ -299,6 +300,8 @@ public sealed partial class SalvageSystem
                 HasComp<FTLComponent>(grid))
         {
             state.Cooldown = true; //Hack: disable buttons
+            if (station != null)
+                _forgeFtlLocked.Add(station.Value); // Forge-Change: send the board again once FTL ends
         }
         // End Frontier
 

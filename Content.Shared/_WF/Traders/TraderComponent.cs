@@ -67,6 +67,14 @@ public sealed partial class TraderComponent : Component
     [DataField]
     public TimeSpan ReplyDelay = TimeSpan.FromSeconds(0.25);
 
+    // Forge-Change-Start: receipts only littered the floor around traders
+    /// <summary>
+    /// Whether the trader prints a paper receipt after a deal.
+    /// </summary>
+    [DataField]
+    public bool PrintReceipts;
+    // Forge-Change-End
+
     /// <summary>
     /// Paper used for receipts.
     /// </summary>

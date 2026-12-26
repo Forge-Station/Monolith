@@ -670,7 +670,7 @@
     requiredCompanies:
     - MD
   - type: AccessReader
-    access: [["ChiefMedicalOfficer"]]
+    access: [["ChiefMedicalOfficer"], ["TraumaCommand"], ["Paramedic"]] # Forge-Change: TTI director and paramedics
 
 - type: entity
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerContrabandPalletConsole]

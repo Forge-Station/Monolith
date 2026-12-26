@@ -15,12 +15,8 @@ void fragment() {
         discard;
     }
 
-    lowp float alpha;
-    if (visibility>0.0)
-      alpha = sprite.a * visibility;
-    else
-      alpha = 0.0;
-
-    COLOR.xyz = sprite.xyz;
-    COLOR.a = alpha;
+    // Forge-Change-Start: the post-shader target is composited with premultiplied blending, so colour has to fade
+    // together with alpha. Scaling alpha alone added the full colour on top and left bright parts visible.
+    COLOR = sprite * clamp(visibility, 0.0, 1.0);
+    // Forge-Change-End
 }

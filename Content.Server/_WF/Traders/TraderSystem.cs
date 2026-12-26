@@ -1139,10 +1139,15 @@ public sealed partial class TraderSystem : EntitySystem
     #region Receipts
 
     /// <summary>
-    /// Drops a stamped paper receipt at the output spot.
+    /// Drops a stamped paper receipt at the output spot, if the trader prints them.
     /// </summary>
     public EntityUid PrintReceipt(Entity<TraderComponent> ent, string name, string content)
     {
+        // Forge-Change-Start
+        if (!ent.Comp.PrintReceipts)
+            return EntityUid.Invalid;
+        // Forge-Change-End
+
         var paper = Spawn(ent.Comp.ReceiptPrototype, GetOutputCoordinates(ent));
         _metaData.SetEntityName(paper, name);
 

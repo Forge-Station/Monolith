@@ -222,6 +222,8 @@ public sealed partial class ShipyardSystem
     {
         data = null;
 
+        RemoveShipPdas(grid); // Forge-Change: PDAs are not saved with a ship
+
         using var writer = new StringWriter();
 
         // Ignore: a docked ship points at the station's docks, and none of that comes with it.
@@ -271,6 +273,7 @@ public sealed partial class ShipyardSystem
 
             _shuttleIndex += grid.Value.Comp.LocalAABB.Width + ShuttleSpawnBuffer;
             shuttleGrid = grid.Value.Owner;
+            RemoveShipPdas(shuttleGrid.Value); // Forge-Change: ships saved before PDAs were stripped
             return true;
         }
         catch (Exception e)

@@ -78,6 +78,7 @@ namespace Content.Server.Salvage
         public override void Update(float frameTime)
         {
             UpdateExpeditions();
+            ForgeUpdateFtlLockedBoards(); // Forge-Change
             UpdateMagnet();
             UpdateRunner();
             WfUpdatePlanetExpeditions(); // WOLFGATE(PlanetExpeditions)

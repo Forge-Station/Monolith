@@ -107,6 +107,10 @@ trader-used-empty = Nothing on the lot right now. Come back when somebody trades
 trader-used-buy = Buy
 trader-used-row-detail = { $design } - one owner: { $seller }
 trader-used-no-ship = I don't see a ship on that ID.
+# Forge-Change
+trader-used-unsavable-aboard = Can't take her: something aboard would be lost when she's saved ({ $things }). Get it off the ship and come back.
+trader-used-unknown-design = Unknown design
+trader-used-unknown-seller = Unknown owner
 trader-used-quote = I can give you { $amount } for the { $ship }.
 trader-used-sale-refused = Can't take her like that, I'm afraid.
 trader-used-sale-refused-reason = Can't take her like that, I'm afraid. { $reason }

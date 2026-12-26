@@ -154,6 +154,7 @@ public sealed class TraderTest
             mapSys.SetTile(gridUid, map.Grid.Comp, new Vector2i(0, -1), map.Tile.Tile);
 
             trader = entMan.SpawnEntity(TraderProto, new EntityCoordinates(gridUid, 0.5f, 0.5f));
+            entMan.GetComponent<TraderComponent>(trader).PrintReceipts = true; // Forge-Change: off by default
             customer = entMan.SpawnEntity(CustomerProto, new EntityCoordinates(gridUid, 1.5f, 0.5f));
 
             Assert.That(entMan.HasComponent<GodmodeComponent>(trader), Is.True, "The trader should be invulnerable.");

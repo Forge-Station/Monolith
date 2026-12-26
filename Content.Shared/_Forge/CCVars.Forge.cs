@@ -380,7 +380,7 @@ public sealed class ForgeCCVars
     /// Default volume setting of TTS sound
     /// </summary>
     public static readonly CVarDef<float> TTSVolume =
-        CVarDef.Create("tts.volume", 0f, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("tts.volume", 2.5f, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /// <summary>
     /// Default volume setting of radio TTS sound

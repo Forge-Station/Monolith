@@ -226,7 +226,7 @@ public sealed partial class TraderShopSystem : EntitySystem
                 packed++;
         }
 
-        if (first is { } box)
+        if (first is { } box && receipt.IsValid()) // Forge-Change: receipts may be off
             _parcel.Insert(box, receipt);
     }
 

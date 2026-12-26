@@ -160,6 +160,10 @@ trader-used-empty = Ничего на лотах сейчас нет. Верни
 trader-used-buy = Купить
 trader-used-row-detail = { $design } - один владелец: { $seller }
 trader-used-no-ship = Я не вижу корабля по этому ID.
+# Forge-Change
+trader-used-unsavable-aboard = Не могу принять корабль: на борту есть то, что пропадёт при сохранении ({ $things }). Уберите это и приходите снова.
+trader-used-unknown-design = Неизвестный проект
+trader-used-unknown-seller = Неизвестный владелец
 trader-used-quote = Я могу дать вам { $amount } за { $ship }.
 trader-used-sale-refused = Не могу принять его так, боюсь.
 trader-used-sale-refused-reason = Не могу принять его так, боюсь. { $reason }

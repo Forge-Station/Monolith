@@ -52,12 +52,12 @@ public sealed partial class SpeechVoice : IEquatable<SpeechVoice>
 
     /// <summary>Whether the character speaks with this voice. Off, they use the message sound instead.</summary>
     [DataField]
-    public bool Enabled = true;
+    public bool Enabled; // Forge-Change: off, TTS is the default way to speak
 
     // Forge-Change-Start: TTS as a third way to speak
     /// <summary>Whether the character speaks through TTS. Only with <see cref="Enabled"/> off.</summary>
     [DataField]
-    public bool Tts;
+    public bool Tts = true;
     // Forge-Change-End
 
     /// <summary>Voice pitch as a multiple of the base pitch. Formants rise with it, more slowly.</summary>

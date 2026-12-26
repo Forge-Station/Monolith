@@ -20,4 +20,5 @@
   name: loadout-special-sabre-vkr
   price: 0
   equipment:
-    belt: BrigadeCommanderSheathFilled
+    belt: BrigadeCommanderSheathFilled 
+

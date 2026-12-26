@@ -92,7 +92,6 @@
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
   - ContractorClothingBeltSheathFilled
-  - SpecialSabreTsf
   fallbacks:
   - TsfmcCombatWebbing
 

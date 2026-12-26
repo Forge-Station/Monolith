@@ -879,6 +879,7 @@
         whitelist:
           tags:
           - MagazineHEVRifle
+          - LargeMilitaryPowerCellUni
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/Rifles/union.rsi
     layers:

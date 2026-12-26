@@ -237,6 +237,7 @@
         whitelist:
           tags:
           - MagazineHEVLMG
+          - LargeMilitaryPowerCellHev
   - type: Sprite
     sprite: _Forge/Objects/Weapons/Guns/LMGs/heavion.rsi
     layers:

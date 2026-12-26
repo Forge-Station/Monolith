@@ -68,7 +68,6 @@
   - MagazineHEVRifleXRay
   - MagazineHEVRifleOverpressureXRay
   - MagazineHEVRifleDisabler
-  - MagazineHEVRifleOverpressureDisabler
   - MagazineHEVLMG
   - MagazineHEVShotgun
   - AmmoBoxHEVRifle
@@ -76,7 +75,6 @@
   - AmmoBoxHEVRifleDisabler
   - AmmoBoxHEVRifleOverpressure
   - AmmoBoxHEVRifleOverpressureXRay
-  - AmmoBoxHEVRifleOverpressureDisabler
   - AmmoBoxHEVLMG
   - AmmoBoxHEVShotgun
   - WeaponRifleSeraphim

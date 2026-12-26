@@ -21,7 +21,12 @@ public sealed partial class MapScreen
             _shuttleEntity == null || _state == FTLState.Invalid ? null : FTLBar.Value * 100, 0, 100, "wf-gauge-unit-percent"), true),
             lease.Take(MapFTLButton), lease.Take(MapAutopilotButton), lease.Take(MapRebuildButton),
             lease.Take(MapBeaconsButton), markerEntry ?? new Control(), lease.Take(MapMarkerCountLabel), lease.Take(MapMarkerList),
-            lease.Take(DestinationSearch), lease.Take(HyperspaceDestinations));
+            lease.Take(DestinationSearch), lease.Take(HyperspaceDestinations),
+            // Forge-Change-Start: BioScan, cloaking and IFF search. The console state drives their visibility.
+            lease.Take(MapBioScanState, false), lease.Take(BioScanBar, false), lease.Take(MapBioScanButton, false),
+            lease.Take(MapCloakingState, false), lease.Take(CloakingBar, false), lease.Take(MapCloakButton, false),
+            lease.Take(MapToggleModButton, false), lease.Take(MapIffSearchBox));
+            // Forge-Change-End
         // The drive notice sits above the plot, outside the scrolling details, so it can't be scrolled out of sight.
         AddChild(lease.Take(_wfDriveNotice, restoreVisibility: false));
         AddChild(WFCockpitMfdLayout.Split(plot, WFCockpitMfdLayout.Details(details)));

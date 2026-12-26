@@ -14,8 +14,13 @@ public sealed partial class MapScreen
         var progress = new WFGlassGauge("wf-gauge-ftl", () => WFGaugeReading.Number(
             _shuttleEntity == null || _state == FTLState.Invalid ? null : FTLBar.Value * 100, 0, 100, "wf-gauge-unit-percent"), true);
         var jump = Panel("wf-console-drive", Column(_wfDriveNotice, new WFGlassReadout(MapFTLState), progress, FTLBar,
-            MapFTLButton, MapAutopilotButton, MapRebuildButton, MapBeaconsButton));
-        var destinations = Panel("wf-console-destinations", Column(DestinationSearch, Scroll(HyperspaceDestinations)), true);
+            MapFTLButton, MapAutopilotButton, MapRebuildButton, MapBeaconsButton,
+            // Forge-Change-Start: BioScan and cloaking controls, which were disposed with the old tree
+            MapBioScanState, BioScanBar, MapBioScanButton,
+            MapCloakingState, CloakingBar, MapCloakButton, MapToggleModButton));
+            // Forge-Change-End
+        var destinations = Panel("wf-console-destinations",
+            Column(DestinationSearch, MapIffSearchBox, Scroll(HyperspaceDestinations)), true); // Forge-Change: IFF search
         // Forge-Change-Start: the Forge marker register (centre the map on a marker, autopilot to it, remove it) stays on
         // the deck. It was left in the old tree, which is disposed below, and nothing filled it any more.
         MapMarkerCountLabel.Align = Robust.Client.UserInterface.Controls.Label.AlignMode.Right;

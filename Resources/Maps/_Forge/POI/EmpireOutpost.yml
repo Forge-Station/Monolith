@@ -40154,8 +40154,7 @@ entities:
       parent: 1
       pos: 27.5,8.5
     - type: ItemPlacer
-      placedEntities:
-      - invalid
+      placedEntities: []
 - proto: MachineCentrifuge
   entities:
   - uid: 5201

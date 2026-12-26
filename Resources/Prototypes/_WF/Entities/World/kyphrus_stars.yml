@@ -4,11 +4,13 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Transform
+
 - type: entity
   id: PlanetEntity
   categories: [ HideSpawnMenu ]
   components:
   - type: Transform
+
 - type: entity
   id: StarSystemKyphrus
   parent: BaseGameRule

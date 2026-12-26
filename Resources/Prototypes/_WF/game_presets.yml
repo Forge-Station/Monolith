@@ -7,7 +7,7 @@
     - monoashfall
   name: wf-reaver-preset-title
   description: wf-reaver-preset-description
-  showInVote: true
+  showInVote: false #Forge-Change false <= true
   rules:
   - NFAdventure
   - MaxTimeRestart # Forge-Change: 8 hour shift, as in MonoStandard
@@ -30,7 +30,7 @@
   - monocrocus
   name: mono-crocus-title
   description: mono-crocus-description
-  showInVote: true
+  showInVote: false #Forge-Change false <= true
   weight: 0.25 # 80% majority needed
   respawnMultiplier: 0.25
   autobalancerEnabled: true

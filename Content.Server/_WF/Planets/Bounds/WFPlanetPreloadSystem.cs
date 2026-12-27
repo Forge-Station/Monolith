@@ -228,6 +228,10 @@ public sealed partial class WFPlanetPreloadSystem : EntitySystem
                 await task;
                 preload.WorkDone++;
             }
+            catch (OperationCanceledException)
+            {
+                throw;
+            }
             catch (Exception error)
             {
                 Log.Error($"Work after the preload of {ToPrettyString(ground)} failed. {error}");

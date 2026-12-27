@@ -198,10 +198,10 @@ trader-shipyard-prompt-expedition = Есть ли что-нибудь, пред�
 trader-shipyard-response-expedition = Длинные корпуса, вот они.
 trader-shipyard-prompt-sr = Я слышал о колониальных кораблях - есть в наличии?
 # Forge-Change-Start: credits are called thalers
-trader-shipyard-response-sr = Список сотрудников. Талеры говорят сами за себя.
+trader-shipyard-response-sr = Список сотрудников. Кредиты говорят сами за себя.
 # Forge-Change-End
 trader-shipyard-prompt-who = Что вы делаете?
-trader-shipyard-response-who = Агент Судоверфи, прямые продажи с завода. Каждый корпус в моих списках приходит с линии без изменений, передаётся вам сразу. Я не покупаю обратно - если вы закончили с одним, Бенни в конце коридора занимается обменами.
+trader-shipyard-response-who = Агент Судоверфи, прямые продажи с завода. Каждый корпус в моих списках приходит с линии без изменений, передаётся вам сразу. Я не покупаю обратно - если вы закончили с одним, Соколовы занимаются обменами.
 
 ## Benny Sokolov - used ship salesman (used_ship_salesman.yml)
 trader-used-greeting = Подходите - посмотреть лоты или подписать документы на продажу?

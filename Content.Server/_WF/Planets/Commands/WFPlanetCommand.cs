@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server._FarHorizons.StarSystem;
+using Content.Server._WF.Planets.Bounds;
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Shared._FarHorizons.StarSystem;
@@ -24,6 +25,7 @@ public sealed partial class WFPlanetCommand : LocalizedEntityCommands
 {
     [Dependency] private WFPlanetRegistrySystem _registry = default!;
     [Dependency] private WFPlanetNetworkSystem _networks = default!;
+    [Dependency] private WFPlanetPreloadSystem _preload = default!;
     [Dependency] private StarSystemMapSystem _starSystem = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -36,8 +38,26 @@ public sealed partial class WFPlanetCommand : LocalizedEntityCommands
     private const string SubSpawn = "spawn";
     private const string SubSystem = "system";
     private const string SubTp = "tp";
+    private const string SubQueue = "queue";
+    private const string SubFreeze = "freeze";
+    private const string SubUnfreeze = "unfreeze";
+    private const string SubClearQueue = "clearqueue";
 
-    private static readonly string[] Subcommands = { SubList, SubBuild, SubDelete, SubSpawn, SubSystem, SubTp };
+    private static readonly string[] Subcommands =
+    {
+        SubList,
+        SubBuild,
+        SubDelete,
+        SubSpawn,
+        SubSystem,
+        SubTp,
+        SubQueue,
+        SubFreeze,
+        SubUnfreeze,
+        SubClearQueue,
+    };
+
+    private static readonly string[] SingleArgSubcommands = { SubList, SubQueue, SubFreeze, SubUnfreeze, SubClearQueue };
 
     /// <inheritdoc/>
     public override string Command => WolfgateAdminCommands.Planet;
@@ -52,14 +72,17 @@ public sealed partial class WFPlanetCommand : LocalizedEntityCommands
             return;
         }
 
-        // Everything but the read-only listing needs the feature switched on.
-        if (args[0] != SubList && !_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        var singleArg = SingleArgSubcommands.Contains(args[0]);
+
+        // Queue controls and read-only listing work even when planet networks are switched off.
+        if (!singleArg && !_cfg.GetCVar(PlanetCVars.PlanetNetworks))
         {
             shell.WriteError(Loc.GetString("cmd-wfplanet-disabled"));
             return;
         }
 
-        if (args[0] != SubList && args.Length != 2)
+        var expectedLength = singleArg ? 1 : 2;
+        if (args.Length != expectedLength)
         {
             shell.WriteError(Loc.GetString("cmd-wfplanet-invalid-args"));
             shell.WriteLine(Help);
@@ -85,6 +108,18 @@ public sealed partial class WFPlanetCommand : LocalizedEntityCommands
                 break;
             case SubTp:
                 ExecuteTp(shell, args[1]);
+                break;
+            case SubQueue:
+                ExecuteQueue(shell);
+                break;
+            case SubFreeze:
+                ExecuteFreeze(shell, true);
+                break;
+            case SubUnfreeze:
+                ExecuteFreeze(shell, false);
+                break;
+            case SubClearQueue:
+                ExecuteClearQueue(shell);
                 break;
         }
     }
@@ -257,6 +292,57 @@ public sealed partial class WFPlanetCommand : LocalizedEntityCommands
 
         _adminLogger.Add(LogType.AdminCommands, LogImpact.High,
             $"{shell.Player?.Name ?? "Server"} teleported to the orbit layer of {EntityManager.ToPrettyString(planet.Owner)}");
+    }
+
+    /// <summary>Prints the current planet generation queue and whether it is frozen.</summary>
+    private void ExecuteQueue(IConsoleShell shell)
+    {
+        var state = Loc.GetString(_preload.Frozen ? "cmd-wfplanet-queue-frozen" : "cmd-wfplanet-queue-running");
+        var entries = _preload.Forming().ToList();
+
+        shell.WriteLine(Loc.GetString("cmd-wfplanet-queue-status",
+            ("state", state),
+            ("count", entries.Count)));
+
+        for (var i = 0; i < entries.Count; i++)
+        {
+            var (ground, stage, progress) = entries[i];
+            var name = EntityManager.TryGetComponent<MetaDataComponent>(ground, out var meta)
+                ? meta.EntityName
+                : ground.ToString();
+
+            shell.WriteLine(Loc.GetString("cmd-wfplanet-queue-row",
+                ("index", i + 1),
+                ("planet", name),
+                ("stage", stage.ToString()),
+                ("percent", (int) MathF.Round(progress * 100f))));
+        }
+    }
+
+    /// <summary>Freezes or resumes the planet generation queue.</summary>
+    private void ExecuteFreeze(IConsoleShell shell, bool freeze)
+    {
+        if (!_preload.SetFrozen(freeze))
+        {
+            shell.WriteLine(Loc.GetString(freeze ? "cmd-wfplanet-already-frozen" : "cmd-wfplanet-already-unfrozen"));
+            return;
+        }
+
+        shell.WriteLine(Loc.GetString(freeze ? "cmd-wfplanet-frozen" : "cmd-wfplanet-unfrozen",
+            ("count", _preload.QueueCount)));
+
+        _adminLogger.Add(LogType.AdminCommands, LogImpact.High,
+            $"{shell.Player?.Name ?? "Server"} {(freeze ? "froze" : "unfroze")} the planet generation queue ({_preload.QueueCount} queued)");
+    }
+
+    /// <summary>Clears every queued and active planet generation job.</summary>
+    private void ExecuteClearQueue(IConsoleShell shell)
+    {
+        var cleared = _preload.ClearQueue();
+        shell.WriteLine(Loc.GetString("cmd-wfplanet-queue-cleared", ("count", cleared)));
+
+        _adminLogger.Add(LogType.AdminCommands, LogImpact.High,
+            $"{shell.Player?.Name ?? "Server"} cleared the planet generation queue ({cleared} removed)");
     }
 
     /// <summary>Writes the "built N layers" line for a freshly built network.</summary>

@@ -43,7 +43,7 @@ public sealed class WFPlanetRoundHoldSystem : EntitySystem
     /// <summary>Whether a round-start world built in the lobby is still generating.</summary>
     public bool WorldsForming()
     {
-        if (!_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        if (!_cfg.GetCVar(PlanetCVars.PlanetNetworks) || _preload.Frozen)
             return false;
 
         foreach (var ground in _networks.PrebuiltGrounds())

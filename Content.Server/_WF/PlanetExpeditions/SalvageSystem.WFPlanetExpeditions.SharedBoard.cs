@@ -220,15 +220,25 @@ public sealed partial class SalvageSystem
             body = existing.Owner;
             worldName = Name(body);
 
-            if (existing.Comp.Network is { } builtNet && TryGetEntity(builtNet, out var built))
+            if (existing.Comp.Network is { } builtNet
+                && TryGetEntity(builtNet, out var built)
+                && TryComp<WFPlanetNetworkComponent>(built, out var builtComp)
+                && !TerminatingOrDeleted(builtComp.GroundMap))
             {
                 network = built.Value;
             }
-            else if (!_wfNetworks.TryBuildNetwork(existing, out network))
+            else
             {
-                PlayDenySound(console, component);
-                _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
-                return true;
+                // If the world's ground map was deleted while its network remained, clean up the broken network first.
+                if (existing.Comp.Network is { } brokenNet && TryGetEntity(brokenNet, out var broken) && !TerminatingOrDeleted(broken))
+                    _wfNetworks.DeleteNetwork(broken.Value);
+
+                if (!_wfNetworks.TryBuildNetwork(existing, out network))
+                {
+                    PlayDenySound(console, component);
+                    _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
+                    return true;
+                }
             }
         }
         else
@@ -237,6 +247,15 @@ public sealed partial class SalvageSystem
             {
                 PlayDenySound(console, component);
                 _popupSystem.PopupEntity(Loc.GetString("wf-expedition-no-sector-map"), console, PopupType.MediumCaution);
+                return true;
+            }
+
+            // If this sector already has a configured star system and the target planet is missing (e.g. deleted by an admin),
+            // do not spawn fresh planets on every claim.
+            if (TryComp<StarSystemMapComponent>(sectorMap, out var starSystem) && starSystem.System != null)
+            {
+                PlayDenySound(console, component);
+                _popupSystem.PopupEntity(Loc.GetString("wf-expedition-planet-failed"), console, PopupType.MediumCaution);
                 return true;
             }
 

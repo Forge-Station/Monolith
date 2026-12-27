@@ -26,12 +26,18 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         if (!_map.TryGetMap(ev.Map, out var mapUid)) return;
         var comp = EnsureComp<StarSystemMapComponent>(mapUid.Value);
 
-        if (comp.System is { } system)
+        if (comp.System is { } system && comp.StarSystem == null)
             SetSystem((mapUid.Value, comp), system);
     }
 
     public void SetSystem(Entity<StarSystemMapComponent> ent, ProtoId<StarSystemPrototype> system)
     {
+        if (ent.Comp.StarSystem != null)
+        {
+            Log.Warning($"Star system \"{ent.Comp.System}\" is already set on map {ToPrettyString(ent)}; ignoring duplicate SetSystem(\"{system}\").");
+            return;
+        }
+
         ent.Comp.System = system;
         ent.Comp.StarSystem = BuildPlanetarySystem(system);
         Dirty(ent);

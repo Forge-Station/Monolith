@@ -31,10 +31,42 @@ public sealed partial class WFPlanetPreloadSystem : EntitySystem
     private readonly List<Preload> _queue = new();
     private readonly Stopwatch _watch = new();
 
+    /// <summary>Whether the preload queue is paused by an admin.</summary>
+    public bool Frozen { get; private set; }
+
+    /// <summary>Number of worlds currently queued or forming.</summary>
+    public int QueueCount => _queue.Count;
+
     public override void Initialize()
     {
         base.Initialize();
         SubscribeLocalEvent<WFPlanetNetworkBuiltEvent>(OnNetworkBuilt);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
+    }
+
+    private void OnRoundRestart(RoundRestartCleanupEvent ev)
+    {
+        Frozen = false;
+        ClearQueue();
+    }
+
+    /// <summary>Freezes or unfreezes processing of the planet generation queue.</summary>
+    public bool SetFrozen(bool frozen)
+    {
+        if (Frozen == frozen)
+            return false;
+
+        Frozen = frozen;
+        return true;
+    }
+
+    /// <summary>Clears every queued and active planet generation job and cancels pending tick waits.</summary>
+    public int ClearQueue()
+    {
+        var count = _queue.Count;
+        _queue.Clear();
+        CancelWaiting();
+        return count;
     }
 
     /// <summary>Whether a ground is queued or in the middle of its preload.</summary>
@@ -62,6 +94,10 @@ public sealed partial class WFPlanetPreloadSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        if (Frozen)
+            return;
+
         ResumeWaiting();
 
         while (_queue.Count > 0)
@@ -74,6 +110,10 @@ public sealed partial class WFPlanetPreloadSystem : EntitySystem
                 || !TryComp<WFPlanetBoundsComponent>(preload.Ground, out var bounds)
                 || bounds.Radius <= 0f)
             {
+                // Cancel any pending async waits belonging to the dropped active preload so they don't run alongside the next world.
+                if (preload.Holds != null || preload.Finishing != null)
+                    CancelWaiting();
+
                 _queue.RemoveAt(0);
                 continue;
             }

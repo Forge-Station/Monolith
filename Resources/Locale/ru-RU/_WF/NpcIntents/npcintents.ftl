@@ -1,7 +1,7 @@
 # Forge-Change: Russian translation of the Wolfgate NPC dialogue and encounter strings.
-wf-npc-intent-demand-1 = Стоять. Талеры на бочку: {$amount}, и свободен.
-wf-npc-intent-demand-2 = Тихо-тихо. Гони талеры: {$amount}.
-wf-npc-intent-demand-3 = Талеры: {$amount}. Живо. Не усложняй.
+wf-npc-intent-demand-1 = Стоять. Кредиты на бочку: {$amount}, и свободен.
+wf-npc-intent-demand-2 = Тихо-тихо. Гони кредиты: {$amount}.
+wf-npc-intent-demand-3 = Кредиты: {$amount}. Живо. Не усложняй.
 wf-npc-intent-paid-1 = Приятно иметь дело. А теперь проваливай.
 wf-npc-intent-paid-2 = Умно. Мы закончили.
 wf-npc-intent-short-1 = Этого мало. Я сказал: ещё {$amount}.
@@ -23,4 +23,4 @@ wf-npc-intent-reaver-harvest-2 = Добро не должно пропадать
 wf-npc-intent-reaver-mug-1 = Тогда выворачивай карманы.
 wf-npc-intent-cultist-harvest-1 = Кровь берёт своё.
 wf-npc-intent-cultist-harvest-2 = Трофей для алтаря.
-wf-npc-intent-verb-pay = Заплатить талеры со счёта: {$amount}
+wf-npc-intent-verb-pay = Заплатить кредиты со счёта: {$amount}

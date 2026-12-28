@@ -28,9 +28,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2
@@ -255,9 +255,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2
@@ -421,9 +421,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2
@@ -503,9 +503,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2
@@ -581,9 +581,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2
@@ -676,9 +676,9 @@
   - camp: WFCampReavers
     minCount: 1
     maxCount: 1
-  - camp: WFCampAds
-    minCount: 1
-    maxCount: 1
+  # - camp: WFCampAds #Forge-Change-delete
+  #   minCount: 1
+  #   maxCount: 1
   - camp: WFCampCrazies
     minCount: 1
     maxCount: 2

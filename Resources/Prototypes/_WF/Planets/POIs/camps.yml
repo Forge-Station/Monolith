@@ -31,6 +31,7 @@
     distance: 4
   loot: !type:NestedSelector
     tableId: WFWreckLoot
+
 # An ADS control site: a node or picket hull set down to hold ground, its automatons standing sentry behind plasteel.
 - type: wfPlanetCamp
   id: WFCampAds
@@ -56,6 +57,7 @@
     distance: 4
   loot: !type:NestedSelector
     tableId: WFWreckGunneryChips
+
 # A crazy camp: no ship, just a few tents round a fire, and whoever's odd enough to live out here (_WF/Strangers).
 - type: wfPlanetCamp
   id: WFCampCrazies

@@ -39,7 +39,7 @@
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     notificationsEnabled: false
-    diskSpace: 10 # DeltaV
+    #diskSpace: 10 #Forge-Change
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge

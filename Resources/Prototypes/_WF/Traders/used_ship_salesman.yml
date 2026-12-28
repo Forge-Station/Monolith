@@ -15,6 +15,7 @@
       facialHairColor: "#171310"
       eyeColor: "#6B5340"
       skinColor: "#E0B38C"
+
 - type: traderDialogue
   id: WFTraderUsedShipsDialogue
   greeting: trader-used-greeting

@@ -43,6 +43,7 @@
       enum.TraderUiKey.UsedShips:
         type: TraderBoundUserInterface
         interactionRange: 3.5
+
 # A trader that fronts shipyard console listings hosts the console's own UI, so it has to declare
 # every shipyard key up front - the interfaces dictionary cannot be added to at runtime. Carries
 # WFBaseTrader's entries forward, same reason as above.
@@ -111,6 +112,7 @@
       enum.ShipyardConsoleUiKey.Custom:
         type: ShipyardConsoleBoundUserInterface
         interactionRange: 3.5
+
 - type: entity
   id: WFTraderBarterZone
   name: barter zone

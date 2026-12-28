@@ -115,7 +115,7 @@
   components:
   - type: Trader
     dialogue: WFTraderSurplusDialogue
-    killable: true
+    killable: false #Forge-Change
   - type: TraderShop
     vendors:
     - WFTraderStockSurplus
@@ -192,7 +192,7 @@
   components:
   - type: Trader
     dialogue: WFTraderFenceDialogue
-    killable: true
+    killable: false #Forge-Change
   - type: TraderShop
     vendors:
     - WFTraderStockFence

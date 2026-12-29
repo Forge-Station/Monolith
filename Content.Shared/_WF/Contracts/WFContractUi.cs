@@ -11,6 +11,12 @@ public enum WFContractBoardUiKey : byte
 }
 
 [Serializable, NetSerializable]
+public enum WFContractPickupUiKey : byte
+{
+    Key,
+}
+
+[Serializable, NetSerializable]
 public enum WFContractStatus : byte
 {
     Offered,
@@ -150,6 +156,50 @@ public sealed class WFContractCartridgeUiState(WFContractBoardState state) : Bou
 
 [Serializable, NetSerializable]
 public sealed class WFContractCartridgeAbandonMessage(int id) : CartridgeMessageEvent
+{
+    public readonly int Id = id;
+}
+
+/// <summary>One courier contract waiting to be picked up at a pickup console.</summary>
+[Serializable, NetSerializable]
+public sealed class WFContractPickupEntry
+{
+    public int Id;
+    public string Title = string.Empty;
+    public string Contractor = string.Empty;
+    public Color ContractorColor = Color.White;
+    public string Destination = string.Empty;
+    public string PackageName = string.Empty;
+    public int Count;
+    public TimeSpan Deadline;
+
+    /// <summary>Who holds it, if taken by a crewmate rather than the viewer.</summary>
+    public string? Holder;
+}
+
+/// <summary>Everything a pickup console shows one viewer on its station.</summary>
+[Serializable, NetSerializable]
+public sealed class WFContractPickupState
+{
+    public string StationName = string.Empty;
+    public bool CanHold;
+    public List<WFContractPickupEntry> Contracts = new();
+}
+
+/// <summary>The pickup console's state for one viewer, sent to them alone.</summary>
+[Serializable, NetSerializable]
+public sealed class WFContractPickupStateMessage(WFContractPickupState state) : BoundUserInterfaceMessage
+{
+    public readonly WFContractPickupState State = state;
+}
+
+/// <summary>Sent by the pickup console window once open so it receives its first state.</summary>
+[Serializable, NetSerializable]
+public sealed class WFContractPickupRefreshMessage : BoundUserInterfaceMessage;
+
+/// <summary>Requests spawning all pending cargo for one contract at the pickup console.</summary>
+[Serializable, NetSerializable]
+public sealed class WFContractPickupClaimMessage(int id) : BoundUserInterfaceMessage
 {
     public readonly int Id = id;
 }

@@ -13,6 +13,10 @@ public sealed partial class WFContractBoardComponent : Component
 [RegisterComponent]
 public sealed partial class WFContractDropComponent : Component;
 
+/// <summary>A pickup terminal where crews claim courier cargo originating on this station.</summary>
+[RegisterComponent]
+public sealed partial class WFContractPickupConsoleComponent : Component;
+
 /// <summary>A package, crate or recovered item that belongs to a live contract.</summary>
 [RegisterComponent]
 public sealed partial class WFContractItemComponent : Component

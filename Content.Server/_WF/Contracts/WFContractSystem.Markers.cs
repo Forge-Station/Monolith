@@ -63,6 +63,9 @@ public sealed partial class WFContractSystem
             case WFContractTow:
                 return contract.WreckGrid is { } wreck && !TerminatingOrDeleted(wreck) ? _transform.GetMapCoordinates(wreck) : contract.Site;
             case WFContractCourier when contract.Origin is { } pickup:
+                if (contract.PendingPickup)
+                    return PickupConsolePosition(pickup);
+
                 return contract.Items.FirstOrDefault(i => !TerminatingOrDeleted(i) && OnStation(i, pickup)) is { Valid: true } waiting
                     ? _transform.GetMapCoordinates(waiting)
                     : null;

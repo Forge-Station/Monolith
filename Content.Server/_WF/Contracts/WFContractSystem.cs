@@ -89,6 +89,7 @@ public sealed partial class WFContractSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         InitializeObjectives();
         InitializeUi();
+        InitializePickup();
         InitializePersistence();
     }
 

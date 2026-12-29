@@ -71,10 +71,10 @@ public sealed partial class WFContractSystem
     /// <summary>How far, in tiles walked, cargo may be placed from where it was meant to go.</summary>
     private const int DropSearchTiles = 400;
 
-    /// <summary>Where a board hands out cargo: its nearest drop, else the floor in front of it.</summary>
-    private EntityCoordinates? BoardDrop(EntityUid board)
+    /// <summary>Where a board or pickup console hands out cargo: its nearest drop, else the floor in front of it.</summary>
+    private EntityCoordinates? ConsoleDrop(EntityUid console)
     {
-        if (TerminatingOrDeleted(board) || Transform(board) is not { GridUid: { } grid } xform
+        if (TerminatingOrDeleted(console) || Transform(console) is not { GridUid: { } grid } xform
             || !TryComp<MapGridComponent>(grid, out var gridComp))
             return null;
 
@@ -84,6 +84,9 @@ public sealed partial class WFContractSystem
         var front = xform.LocalRotation.RotateVec(new System.Numerics.Vector2(0f, -1f));
         return ClearTileNear(grid, gridComp, xform.Coordinates, front, skipStart: true);
     }
+
+    /// <summary>Where a board hands out cargo: its nearest drop, else the floor in front of it.</summary>
+    private EntityCoordinates? BoardDrop(EntityUid board) => ConsoleDrop(board);
 
     /// <summary>Where a station hands out cargo: its central drop, else its warp point, else its centre.</summary>
     private EntityCoordinates? Anchor(EntityUid station)

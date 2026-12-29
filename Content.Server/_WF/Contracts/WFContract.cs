@@ -59,6 +59,12 @@ public sealed class WFContract
     /// <summary>Packages, crate or recovered item in play.</summary>
     public List<EntityUid> Items = new();
 
+    /// <summary>True while a remote courier contract's cargo is waiting at a pickup console on its origin station.</summary>
+    public bool PendingPickup;
+
+    /// <summary>True if the contract started with pickup console delivery rather than immediate Anchor spawn.</summary>
+    public bool UsedPickupConsole;
+
     public int Delivered;
     public EntityUid? EncounterEntity;
     public EntityUid? WreckGrid;

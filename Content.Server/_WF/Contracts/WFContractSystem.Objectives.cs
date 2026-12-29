@@ -295,19 +295,14 @@ public sealed partial class WFContractSystem
         {
             case WFContractCourier courier:
             {
-                // Parcels share a tile; each freight crate takes the next clear one.
-                for (var i = 0; i < contract.Count; i++)
+                if (contract.Origin is { } origin && HasPickupConsole(origin))
                 {
-                    if ((contract.Origin is { } origin ? Anchor(origin) : BoardDrop(board)) is not { } coords)
-                        return false;
-
-                    var package = Spawn(courier.Package, coords);
-                    Track(contract, package);
-                    _meta.SetEntityName(package, Loc.GetString("wf-contract-package-name", ("name", Name(package)),
-                        ("destination", StationName(contract.Destination))));
+                    contract.PendingPickup = true;
+                    contract.UsedPickupConsole = true;
+                    return true;
                 }
 
-                return true;
+                return TrySpawnCourierCargo(contract, courier, () => contract.Origin is { } start ? Anchor(start) : ConsoleDrop(board));
             }
             case WFContractSupply supply:
             {
@@ -415,6 +410,38 @@ public sealed partial class WFContractSystem
         contract.Items.Add(item);
     }
 
+    /// <summary>Spawns all packages of a courier contract atomically; deletes any partial spawns if the floor runs out of space.</summary>
+    private bool TrySpawnCourierCargo(WFContract contract, WFContractCourier courier, Func<EntityCoordinates?> getCoords)
+    {
+        // Parcels share a tile; each freight crate takes the next clear one.
+        // Spawn untracked first so rolling back a full floor never triggers OnItemShutdown.
+        var spawned = new List<EntityUid>(contract.Count);
+        for (var i = 0; i < contract.Count; i++)
+        {
+            if (getCoords() is not { } coords)
+            {
+                foreach (var item in spawned)
+                {
+                    QueueDel(item);
+                }
+
+                return false;
+            }
+
+            spawned.Add(Spawn(courier.Package, coords));
+        }
+
+        var destination = StationName(contract.Destination);
+        foreach (var package in spawned)
+        {
+            Track(contract, package);
+            _meta.SetEntityName(package, Loc.GetString("wf-contract-package-name", ("name", Name(package)),
+                ("destination", destination)));
+        }
+
+        return true;
+    }
+
     /// <summary>Loads a contract's wreck in open space near its contractor, named for the contract.</summary>
     private Entity<MapGridComponent>? LoadWreck(WFContract contract, float min, float max, float clearance)
     {
@@ -499,6 +526,13 @@ public sealed partial class WFContractSystem
         switch (proto.Objective)
         {
             case WFContractCourier:
+                if (contract.PendingPickup)
+                {
+                    if (contract.Origin is not { } origin || TerminatingOrDeleted(origin) || !HasPickupConsole(origin))
+                        FallbackPickupFromLostConsole(contract);
+                    break;
+                }
+
                 foreach (var item in contract.Items)
                 {
                     if (TerminatingOrDeleted(item) || !TryComp<WFContractItemComponent>(item, out var comp) || comp.Delivered
@@ -604,6 +638,7 @@ public sealed partial class WFContractSystem
             QueueDel(item);
         }
 
+        contract.PendingPickup = false;
         contract.Items.Clear();
         contract.Anomalies.Clear();
         ClearMarkers(contract);

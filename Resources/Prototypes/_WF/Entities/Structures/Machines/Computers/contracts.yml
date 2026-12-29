@@ -165,6 +165,69 @@
   - type: PointLight
     color: "#d4a83a"
 
+- type: entity
+  parent: BaseStructure
+  id: WFContractPickupConsole
+  name: contract cargo pickup terminal
+  description: Dispenses contract cargo waiting for pickup on this station onto a nearby pickup pad or clear floor in front of the terminal.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Machines/computers.rsi
+    layers:
+    - state: computer
+    - state: generic_keyboard
+    - state: supply
+      shader: unshaded
+    - state: tech_key
+      shader: unshaded
+  - type: Icon
+    sprite: Structures/Machines/computers.rsi
+    state: computer
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: ActivatableUI
+    key: enum.WFContractPickupUiKey.Key
+    requireActiveHand: false
+  - type: UserInterface
+    interfaces:
+      enum.WFContractPickupUiKey.Key:
+        type: WFContractPickupBoundUserInterface
+  - type: WFContractPickupConsole
+  - type: GuideHelp
+    guides:
+    - WFContracts
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#5fc3e4"
+    lightMask: ConeSingle
+    autoRot: true
+    offset: "0, 0.4"
+    castShadows: false
+  - type: EmitSoundOnUIOpen
+    sound:
+      collection: Keyboard
+      params:
+        volume: -1
+        variation: 0.10
+        pitch: 1.10
+
 # Devices and targets placed aboard derelicts by contracts.
 
 # Repair: weld it whole and fit a power cell. Starts damaged.

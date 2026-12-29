@@ -297,3 +297,20 @@ wf-contract-follow-up = Новая зацепка: заказ «{$title}» за�
 wf-contract-inspect-verb = Осмотреть груз
 wf-contract-inspect-done = Вы сверяете содержимое ящика с накладной и фиксируете, что там находится на самом деле.
 wf-contract-reason-device-lost = цель на борту заброшенного судна была уничтожена.
+
+## Cargo pickup terminal
+
+wf-contract-pickup-title = Выдача контрактного груза
+wf-contract-pickup-station = Станция: {$station}
+wf-contract-pickup-ready-count = Ожидает выдачи: {$count}
+wf-contract-pickup-empty = На этой станции нет грузов вашего экипажа к выдаче.
+wf-contract-pickup-destination = Доставить на {$destination}
+wf-contract-pickup-cargo = {$package} × {$count}
+wf-contract-pickup-claim = Забрать груз ({$count} шт.)
+wf-contract-pickup-claimed = Контрактный груз выдан.
+wf-contract-pickup-error-unavailable = Этот терминал выдачи не привязан к станции.
+wf-contract-pickup-error-gone = Этот груз больше не ожидает выдачи вашему экипажу здесь.
+wf-contract-pickup-error-space = Недостаточно свободного места вокруг терминала или площадки выдачи.
+wf-contract-pickup-fallback = «{$title}»: терминал выдачи на {$origin} недоступен — груз размещён на стандартной точке выдачи станции.
+wf-contract-reason-pickup-unavailable = станция отправления больше не может выдать груз.
+wf-contract-objective-courier-pickup = Забрать груз в терминале выдачи на {$origin}

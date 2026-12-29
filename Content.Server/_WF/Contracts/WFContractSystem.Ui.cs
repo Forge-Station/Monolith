@@ -113,6 +113,8 @@ public sealed partial class WFContractSystem
             _cartridgeLoader.UpdateCartridgeUiState(loader,
                 new WFContractCartridgeUiState(State(Transform(loader).ParentUid, homes: homes ??= ContractorHomes())), loader: loaderComp);
         }
+
+        PushPickupAll();
     }
 
     /// <summary>A viewer's board state: offers (one board's, or all), crew contracts, history and standing.</summary>
@@ -216,12 +218,23 @@ public sealed partial class WFContractSystem
                 view.Location = Loc.GetString("wf-contract-location-courier",
                     ("origin", contract.Origin is { } origin ? StationName(origin) : Loc.GetString("wf-contract-board-name")),
                     ("destination", StationName(contract.Destination)), ("km", Km(contract.Distance)));
+                if (active && contract.Origin is { } pickupOrigin && (contract.PendingPickup || contract.UsedPickupConsole))
+                {
+                    view.Objectives.Add(new WFContractObjectiveView(Loc.GetString("wf-contract-objective-courier-pickup",
+                        ("origin", StationName(pickupOrigin))), !contract.PendingPickup));
+                }
+
                 view.Objectives.Add(new WFContractObjectiveView(Loc.GetString("wf-contract-objective-courier",
                     ("done", contract.Delivered), ("count", contract.Count), ("destination", StationName(contract.Destination))),
                     contract.Delivered >= contract.Count));
-                if (active && contract.Origin is { } pickup
-                    && contract.Items.FirstOrDefault(i => !TerminatingOrDeleted(i) && OnStation(i, pickup)) is { Valid: true } waiting)
-                    view.Coordinates = _transform.GetWorldPosition(waiting);
+                if (active && contract.Origin is { } pickup)
+                {
+                    if (contract.PendingPickup)
+                        view.Coordinates = PickupConsolePosition(pickup)?.Position;
+                    else if (contract.Items.FirstOrDefault(i => !TerminatingOrDeleted(i) && OnStation(i, pickup)) is { Valid: true } waiting)
+                        view.Coordinates = _transform.GetWorldPosition(waiting);
+                }
+
                 break;
             case WFContractSupply supply:
             {

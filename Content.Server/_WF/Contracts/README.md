@@ -64,8 +64,12 @@ escort encounters), `factions.yml` (sides) and `entities.yml` (boards, cartridge
 
 ## Objectives
 
-- **Cargo placement**: a board leaves cargo on the nearest `WFContractCargoPad` (a `WFContractDrop`) within 8 m on its
-  grid, else in front of it. A station start end uses its drop, else its warp point, else its centre. From there the
+- **Cargo placement**: a board or pickup console (`WFContractPickupConsole`) leaves cargo on the nearest `WFContractCargoPad` (a `WFContractDrop`) within 8 m on its
+  grid, else in front of it. For remote courier runs (`from: Contractor` or `Other`), if the origin station has a
+  `WFContractPickupConsole`, cargo is held pending pickup until a crewmate claims the full batch at the console (waypoints
+  and PDA coordinates point to the console in the meantime; if the station loses its last console, cargo falls back to
+  the station anchor or voids the contract). If the origin station has no pickup console, it falls back to its drop, else
+  its warp point, else its centre. From there the
   cargo goes on the nearest clear floor, walking out tile by tile without crossing walls in a fixed order, so the same
   place always gives the same tile; tables, machines, racks and crates count as blocked. All of a contract's packages
   share one tile. Wreck contents (finds, anomalies, mobs) go on random clear floor of the wreck.

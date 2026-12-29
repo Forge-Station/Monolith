@@ -8,7 +8,7 @@
   minimumDistance: 2000
   maximumDistance: 8000
   spawnGroup: Required
-  gridPath: /Maps/_Mono/POI/hokkaido.yml
+  gridPath: /Maps/_Forge/POI/hokkaido.yml #Forge-Change
   addComponents:
   - type: IFF
     color: "#EEEEEE"
@@ -24,7 +24,7 @@
 - type: gameMap
   id: Hokkaido
   mapName: 'MMC Hokkaido'
-  mapPath: /Maps/_Mono/POI/hokkaido.yml
+  mapPath: /Maps/_Forge/POI/hokkaido.yml #Forge-Change
   minPlayers: 0
   stations:
     Hokkaido:
@@ -33,7 +33,7 @@
         - type: DeleteNearbyDrones
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'MMC Hokkaido'
+          mapNameTemplate: 'MMC Хоккайдо' #Forge-Change
         - type: ExtraStationInformation
           icon: /Textures/_Mono/Interface/Misc/LateJoin/lathe.png
           stationSubtext: 'frontier-lobby-hokkaido-subtext'

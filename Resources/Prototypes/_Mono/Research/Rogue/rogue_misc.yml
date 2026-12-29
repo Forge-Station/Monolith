@@ -138,5 +138,6 @@
   recipeUnlocks:
   - AdvancedBorgCombatModulePDV
   technologyPrerequisites:
+  - UniversalMaterialResearchT3 # Forge-change
   - PDVBasicBorgModule
   position: -4, -12

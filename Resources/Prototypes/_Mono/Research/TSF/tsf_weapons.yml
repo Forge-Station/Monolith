@@ -7,7 +7,9 @@
   cost: 25000
   recipeUnlocks:
   - WeaponRifleLecterTSF
+  - WeaponRifleVulcanTSF
   - WeaponSubMachineGunDrozdTSF
+  - WeaponRifleMR3CTSF
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: 2, -12
@@ -23,7 +25,6 @@
   - WeaponRifleAnnieTSF
   - WeaponLMGGrizzlyTSF
   - WeaponRifleMR8CTSF
-  #- WeaponLauncherTSFOsiris
   - WeaponLauncherTSFAnubis
   - WeaponRifleRiversongTSF
   - WeaponRifleDragonfangTSF
@@ -46,11 +47,12 @@
   tier: 3
   cost: 30000
   recipeUnlocks:
-  - WeaponAMRShenzhenTSF # WOLFGATE(ArmorBalance): reverts Monolith#4845.
+  # - WeaponAMRShenzhenTSF # Forge-change
   - WeaponDEWSmilodon
+  - WeaponLauncherTSFOsiris
   - LargePowerCell400Thz # For smilodon
   - LargePowerCell700Thz # For smilodon
-  - AmmoBoxShenzhenBig # WOLFGATE(ArmorBalance): reverts Monolith#4845.
+  # - AmmoBoxShenzhenBig # Forge-change
   technologyPrerequisites:
   - TsfAdvancedWeapons
   - UniversalMaterialResearchT3

@@ -16,6 +16,20 @@
   position: 2, -11
 
 - type: technology
+  id: TsfmcMopp
+  name: research-technology-tsfmc-mopp-equipment
+  entityIcon: ClothingUniformTsfmcMopp
+  discipline: TsfmcEquipment
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - ClothingUniformTsfmcMoppTsf
+  - ClothingHandsGlovesMoppTsf
+  technologyPrerequisites:
+  - TsfmcAdvancedEquipment
+  position: 3, -23
+
+- type: technology
   id: TsfEshield
   name: research-technology-tsfmc-eshield
   entityIcon: EnergyShield
@@ -141,6 +155,7 @@
   recipeUnlocks:
   - AdvancedBorgCombatModuleTSF
   technologyPrerequisites:
+  - UniversalMaterialResearchT3 # Forge-change
   - TSFBasicBorgModule
   position: 4, -12
 

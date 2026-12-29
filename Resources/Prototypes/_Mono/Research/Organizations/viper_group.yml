@@ -6,11 +6,14 @@
   entityIcon: ClothingNeckViperGroupMantle
   discipline: ViperGroup
   tier: 1
-  cost: 5000
+  cost: 10000 # Forge-change
   recipeUnlocks:
   - ClothingNeckViperGroupMantle
   - ClothingUniformJumpsuitViperGroupUniform
   - ClothingUniformJumpsuitViperGroupTurtleneck
+  - ClothingUniformJumpsuitViperGroupTankTop # Forge-change
+  - ClothingOuterHardsuitViperGroupInitiate # Forge-change
+  - ClothingShoesBootsMagViperGroup # Forge-change
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: 7, -8
@@ -23,9 +26,9 @@
   entityIcon: ClothingOuterHardsuitViperGroupStandard
   discipline: ViperGroup
   tier: 2
-  cost: 40000
+  cost: 25000 # Forge-change
   recipeUnlocks:
-  - ClothingOuterHardsuitViperGroupInitiate
+# - ClothingOuterHardsuitViperGroupInitiate # Forge-change
   - ClothingOuterHardsuitViperGroupStandard
   - ClothingOuterHardsuitViperGroupMedic
   technologyPrerequisites:
@@ -39,12 +42,13 @@
   entityIcon: ClothingOuterHardsuitViperGroupJuggernaut
   discipline: ViperGroup
   tier: 3
-  cost: 25000
+  cost: 40000 # Forge-change
   recipeUnlocks:
   - ClothingOuterHardsuitViperGroupJuggernaut
   - ClothingOuterHardsuitViperGroupShield
   technologyPrerequisites:
   - ViperGroupHardsuitBasic
+  - UniversalMaterialResearchT3 # Forge-change
   position: 8, -17
 
 - type: technology
@@ -53,7 +57,7 @@
   entityIcon: ShipVoucherVGWolf
   discipline: ViperGroup
   tier: 2
-  cost: 50000
+  cost: 60000 # Forge-change
   recipeUnlocks:
   - ShipVoucherVGWolf
   - ShipVoucherVGLance # Forge-change

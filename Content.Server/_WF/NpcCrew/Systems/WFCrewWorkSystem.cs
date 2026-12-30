@@ -420,7 +420,7 @@ public sealed partial class WFCrewWorkSystem : EntitySystem
             : -1;
         var newWaypoint = job.Waypoint is not { } last || !SamePlace(last, waypoint);
         // At the leg's end and able to act on it: working, not stuck.
-        var working = waypoint.Equals(leg) && distance <= Reach + 0.1f && CanAct(worker, job, leg);
+        var working = waypoint.Equals(leg) && (distance <= Reach + 0.1f || job.Returning && job.Deliver != null) && CanAct(worker, job, leg); // Forge-Change
         if (newWaypoint || working || distance < job.Best - 0.5f
             || steps >= 0 && job.Steps >= 0 && steps < job.Steps)
         {
@@ -444,7 +444,14 @@ public sealed partial class WFCrewWorkSystem : EntitySystem
     private EntityCoordinates? LegTarget(EntityUid worker, Job job)
     {
         if (job.Returning)
+        {
+            // Forge-Change-Start: track the delivery machine instead of Home so CheckProgress doesn't trip NoProgress.
+            if (job.Deliver is { } machine)
+                return TerminatingOrDeleted(machine) ? null : Transform(machine).Coordinates;
+            // Forge-Change-End
+
             return job.Home;
+        }
         if (job.SrdCoordinates is { } repair)
             return repair;
         var target = job.Tool is { } tool && tool != worker && !_hands.IsHolding(worker, tool, out _) ? tool : job.Target;
@@ -454,6 +461,10 @@ public sealed partial class WFCrewWorkSystem : EntitySystem
     /// <summary>Whether a worker at the end of a leg can act there, as <see cref="Perform"/> requires.</summary>
     private bool CanAct(EntityUid worker, Job job, EntityCoordinates leg)
     {
+        // Forge-Change-Start: check entity reach so multi-tile machines (e.g. 1x2 generators) are reachable from either end.
+        if (job.Returning && job.Deliver is { } machine)
+            return !TerminatingOrDeleted(machine) && _interaction.InRangeUnobstructed(worker, machine, range: Reach);
+        // Forge-Change-End
         if (job.SrdCoordinates != null || job.Returning)
             return _interaction.InRangeUnobstructed(worker, leg, range: Reach);
         var target = job.Tool is { } tool && tool != worker && !_hands.IsHolding(worker, tool, out _) ? tool : job.Target;
@@ -625,6 +636,15 @@ public sealed partial class WFCrewWorkSystem : EntitySystem
             return true;
         EntityManager.System<WFCrewSpeechSystem>().Say(mob,
             job.SrdCoordinates != null || job.Tool != null ? "repair" : job.Returning ? "return-cargo" : "collect");
+        // Forge-Change-Start: use entity AABB reach for delivery machines (e.g. 1x2 generators) instead of origin distance.
+        if (job.Deliver is { } machine && job.Returning)
+        {
+            if (!_interaction.InRangeUnobstructed(mob, machine, range: Reach))
+                return true;
+
+            return Tend(mob, job, machine);
+        }
+        // Forge-Change-End
         if (!Transform(mob).Coordinates.InRange(EntityManager, destination, 1.5f))
             return true;
         if (job.SrdCoordinates != null || job.Returning)
@@ -638,8 +658,6 @@ public sealed partial class WFCrewWorkSystem : EntitySystem
             if (!_interaction.InRangeUnobstructed(mob, Holder(target, mob) ?? target, range: 1.5f))
                 return true;
         }
-        if (job.Deliver is { } machine && job.Returning)
-            return Tend(mob, job, machine);
         if (job.SrdCoordinates is { } repairCoordinates)
         {
             if (_timing.CurTime >= job.NextUse)

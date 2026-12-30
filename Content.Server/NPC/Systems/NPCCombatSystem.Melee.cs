@@ -227,8 +227,11 @@ public sealed partial class NPCCombatSystem
     private CoverHit ClassifyCover(EntityUid uid, EntityUid target, out EntityUid obstacle)
     {
         obstacle = default;
-        var origin = _transform.GetMapCoordinates(uid);
-        var destination = _transform.GetMapCoordinates(target);
+        if (!TryComp<TransformComponent>(uid, out var uidXform) || !TryComp<TransformComponent>(target, out var targetXform)) // Forge-Change
+            return CoverHit.Heavy;
+
+        var origin = _transform.GetMapCoordinates(uid, uidXform);
+        var destination = _transform.GetMapCoordinates(target, targetXform);
 
         if (origin.MapId != destination.MapId)
             return CoverHit.Heavy;

@@ -91,7 +91,7 @@ public sealed partial class SpaceCleanupSystem : BaseCleanupSystem<PhysicsCompon
         var price = 0f;
 
         return !_gridQuery.HasComp(uid)
-            && (xform.ParentUid == xform.MapUid // don't delete if on grid
+            && (xform.GridUid == null && xform.ParentUid == xform.MapUid // don't delete if on grid (Forge-Change: planet/cavern map grids have ParentUid == MapUid)
                 || (isStuck |= GetWallStuck((uid, xform)))) // or wall-stuck
             && !_htnQuery.HasComp(uid) // handled by MobCleanupSystem
             && !_immuneQuery.HasComp(uid) // handled by GridCleanupSystem

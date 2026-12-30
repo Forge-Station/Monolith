@@ -127,7 +127,10 @@ public sealed class TurretCommandSystem : EntitySystem
     /// </summary>
     public void AddForcedTargets(EntityUid turret, float range, HashSet<EntityUid> into)
     {
-        if (TryComp<TurretCommandLinkComponent>(turret, out var link) && link.Managed && (!link.Enabled || link.Jammed))
+        if (!TryComp<TurretCommandLinkComponent>(turret, out var link))
+            return;
+
+        if (link.Managed && (!link.Enabled || link.Jammed))
             return;
 
         var map = _transform.GetMapCoordinates(turret);

@@ -21,7 +21,7 @@
     rootTask:
       task: SimpleRangedHostileCompound
   - type: Temperature
-    heatDamageThreshold: 800
+    heatDamageThreshold: 500
     coldDamageThreshold: 0
     currentTemperature: 373.15
   - type: Sprite

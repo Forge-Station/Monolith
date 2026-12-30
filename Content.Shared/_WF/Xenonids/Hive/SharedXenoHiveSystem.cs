@@ -17,6 +17,7 @@ using Content.Shared.Stunnable;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
+using Robust.Shared.Physics.Components; // Forge-Change
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
@@ -73,8 +74,11 @@ public abstract partial class SharedXenoHiveSystem : EntitySystem
 
     private void OnStunned<T>(Entity<HumanoidAppearanceComponent> marine, ref T ev)
     {
+        if (!TryComp<PhysicsComponent>(marine.Owner, out var physics)) // Forge-Change
+            return;
+
         _contacting.Clear();
-        _physics.GetContactingEntities(marine.Owner, _contacting);
+        _physics.GetContactingEntities((marine.Owner, physics), _contacting); // Forge-Change
 
         foreach (var contacting in _contacting)
         {

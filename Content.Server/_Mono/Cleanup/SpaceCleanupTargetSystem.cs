@@ -62,7 +62,7 @@ public sealed class SpaceCleanupTargetSystem : EntitySystem
     /// </summary>
     private bool IsCandidate(EntityUid uid, TransformComponent xform)
     {
-        if (xform.MapUid == null || xform.ParentUid != xform.MapUid)
+        if (xform.GridUid != null || xform.MapUid == null || xform.ParentUid != xform.MapUid)
             return false;
 
         return !_gridQuery.HasComp(uid)

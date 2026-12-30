@@ -107,6 +107,7 @@ language-ForgeAshen-description =
     чем чётким произношением.
 
 language-ForgeSibera-name = Сибера
+chat-language-ForgeSibera-name = Сибера
 language-ForgeSibera-description =
     Ответвившийся диалект Соларного, со временем ставший языком Союза Советских Социалистических Планет.
     Внутри он воспринимается как естественная речь, но для постороннего звучит грубо и отстранённо.

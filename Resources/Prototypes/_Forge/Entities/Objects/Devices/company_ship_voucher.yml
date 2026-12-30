@@ -8,3 +8,6 @@
     consoleType: Shipyard
     destroyOnEmpty: true
     redemptionsLeft: 1
+  - type: Sprite
+    layers:
+      state: nfsd

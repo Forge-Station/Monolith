@@ -93,6 +93,8 @@ jobs:
         - forge-rest-a
         - forge-rest-b
         - forge-rest-c
+        - forge-xenobiology # Forge-Change: was only in include, so it had no os and broke the matrix
+        - core-presets # Forge-Change: same
         - core-a
         - core-b
         include:

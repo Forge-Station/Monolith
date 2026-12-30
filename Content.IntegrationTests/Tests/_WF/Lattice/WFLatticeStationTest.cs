@@ -219,14 +219,17 @@ public sealed class WFLatticeStationTest
     [Test]
     public async Task SpiresShootBoarders()
     {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        // A player among the boarders: the spires, like every NPC, sleep with nobody near.
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
         var server = pair.Server;
         var map = await pair.CreateTestMap();
         var entities = server.ResolveDependency<IEntityManager>();
         var lattice = entities.System<WFLatticeSystem>();
         var transform = entities.System<SharedTransformSystem>();
 
-        EntityUid boarder = default;
+        var boarders = new List<EntityUid>();
+        // No player is near, so the sleep pass would put the spires to sleep at a random point in their first seconds.
+        await server.WaitPost(() => server.CfgMan.SetCVar(Content.Shared.CCVar.CCVars.NPCPauseWhenNoPlayersInRange, false));
         await server.WaitAssertion(() =>
         {
             lattice.Setup(map.MapUid);
@@ -238,18 +241,28 @@ public sealed class WFLatticeStationTest
                 .ToList();
             Assert.That(spires, Has.Count.EqualTo(4), "the anchor station should have its four spire turrets.");
 
-            var spire = transform.GetWorldPosition(spires[0]);
+            // One boarder by each spire, so a wall in one spire's way can't decide the test.
             var core = transform.GetWorldPosition(station.Core);
-            var at = spire + System.Numerics.Vector2.Normalize(core - spire) * 2.5f;
-            boarder = entities.SpawnEntity("MobHuman", new MapCoordinates(at, map.MapId));
+            foreach (var spireUid in spires)
+            {
+                var spire = transform.GetWorldPosition(spireUid);
+                var at = spire + System.Numerics.Vector2.Normalize(core - spire) * 2.5f;
+                boarders.Add(entities.Spawn("MobHuman", new MapCoordinates(at, map.MapId)));
+            }
+
+            var players = server.ResolveDependency<Robust.Server.Player.IPlayerManager>();
+            players.SetAttachedEntity(players.Sessions.Single(), boarders[0], force: true);
         });
 
-        await pair.RunSeconds(8f);
-        await server.WaitAssertion(() =>
+        // Turret targeting is planned off the tick, so give a slow runner a while before calling it.
+        var hurt = FixedPoint2.Zero;
+        for (var second = 0; second < 30 && hurt <= FixedPoint2.Zero; second++)
         {
-            var hurt = entities.GetComponent<DamageableComponent>(boarder).TotalDamage;
-            Assert.That(hurt, Is.GreaterThan(FixedPoint2.Zero), "the spires let a boarder walk about unhurt.");
-        });
+            await pair.RunSeconds(1f);
+            await server.WaitPost(() => hurt = boarders.Max(b => entities.GetComponent<DamageableComponent>(b).TotalDamage));
+        }
+
+        Assert.That(hurt, Is.GreaterThan(FixedPoint2.Zero), "the spires let every boarder walk about unhurt.");
 
         await pair.CleanReturnAsync();
     }

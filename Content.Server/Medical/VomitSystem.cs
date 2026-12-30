@@ -4,6 +4,7 @@ using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics;
 using Content.Server.Popups;
 using Content.Server.Stunnable;
+using Content.Shared.Body.Components; // Forge-Change
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
@@ -40,8 +41,12 @@ namespace Content.Server.Medical
         /// </summary>
         public void Vomit(EntityUid uid, float thirstAdded = -40f, float hungerAdded = -40f)
         {
+            // Forge-Change: entities without a body (e.g. expedition dinosaurs hit by hairballs) cannot vomit.
+            if (!TryComp<BodyComponent>(uid, out var body))
+                return;
+
             // Main requirement: You have a stomach
-            var stomachList = _body.GetBodyOrganEntityComps<StomachComponent>(uid);
+            var stomachList = _body.GetBodyOrganEntityComps<StomachComponent>((uid, body));
             if (stomachList.Count == 0)
                 return;
 

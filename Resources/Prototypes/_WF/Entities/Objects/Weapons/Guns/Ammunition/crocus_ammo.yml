@@ -9,6 +9,9 @@
     - Magazine35mm
   - type: Item
     size: Small
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
   - type: BallisticAmmoProvider
     infiniteUnspawned: true
     proto: 35mmCartridge
@@ -47,6 +50,9 @@
   parent: BaseBulletTrigger
   categories: [ HideSpawnMenu ]
   components:
+  - type: ContainerContainer
+    containers:
+      cluster-payload: !type:Container
   - type: ProjectileGrenade
     fillPrototype: PelletClusterRubber
     capacity: 30

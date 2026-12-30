@@ -45,6 +45,7 @@
   - DiseaseSwab
   - BodyBag
   - WhiteCane
+  - AvaliAutoInjector # WOLFGATE(Species)
 
 - type: latheRecipePack
   id: RollerBedsStatic

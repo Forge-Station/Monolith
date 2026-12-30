@@ -10,6 +10,7 @@ namespace Content.Shared._Forge.ArmorPlates;
 public sealed class ForgePlateActionSystem : EntitySystem
 {
     [Dependency] private ActionContainerSystem _actionContainer = default!;
+    [Dependency] private ForgeArmorPlateSystem _plates = default!;
     [Dependency] private InventorySystem _inventory = default!;
 
     public override void Initialize()
@@ -21,6 +22,7 @@ public sealed class ForgePlateActionSystem : EntitySystem
 
     private void OnMapInit(Entity<ForgePlateCarrierComponent> ent, ref MapInitEvent args)
     {
+        _plates.EnsureCarrierContainers(ent);
         _actionContainer.EnsureAction(ent, ref ent.Comp.ActionEntity, ent.Comp.Action);
         Dirty(ent);
     }

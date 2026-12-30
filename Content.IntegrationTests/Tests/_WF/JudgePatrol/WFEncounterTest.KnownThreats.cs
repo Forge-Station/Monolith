@@ -35,7 +35,7 @@ public sealed partial class WFEncounterTest
 
 - type: wfEncounter
   id: WFTestEncounterKnownThreatGuard
-  name: wf-encounter-name-judge-patrol
+  name: wf-encounter-name-patrol
   start: Manual
   ships:
   - key: guard

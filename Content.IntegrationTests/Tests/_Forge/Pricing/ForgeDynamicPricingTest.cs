@@ -50,18 +50,20 @@ public sealed class ForgeDynamicPricingTest
 - type: material
   id: ForgeTestMatA
   name: forge test mat a
+  icon: { sprite: Objects/Materials/Sheets/metal.rsi, state: steel }
   price: 2.0
 
 - type: material
   id: ForgeTestMatB
   name: forge test mat b
+  icon: { sprite: Objects/Materials/Sheets/metal.rsi, state: steel }
   price: 5.0
 
 - type: reagent
   id: ForgeTestReagA
-  name: forge-test-reag-a
-  desc: forge-test-reag-a-desc
-  physicalDesc: forge-test-reag-a-phys
+  name: reagent-name-iron
+  desc: reagent-desc-iron
+  physicalDesc: reagent-physical-desc-metallic
   pricePerUnit: 10.0
 
 - type: entity

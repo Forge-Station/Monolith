@@ -646,6 +646,14 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
     private void OnEmbeddableTermination(Entity<EmbeddedContainerComponent> container, ref EntityTerminatingEvent args)
     {
+        // Forge-Change: skip detaching onto a map or grid that is itself terminating (e.g. map teardown / FlushEntities).
+        var xform = Transform(container);
+        if (xform.MapUid is not { } mapUid || TerminatingOrDeleted(mapUid)
+            || (xform.GridUid is { } gridUid && TerminatingOrDeleted(gridUid)))
+        {
+            return;
+        }
+
         DetachAllEmbedded(container);
     }
 
@@ -653,7 +661,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     {
         foreach (var embedded in container.Comp.EmbeddedObjects)
         {
-            if (!TryComp<EmbeddableProjectileComponent>(embedded, out var embeddedComp))
+            if (TerminatingOrDeleted(embedded) || !TryComp<EmbeddableProjectileComponent>(embedded, out var embeddedComp))
                 continue;
 
             EmbedDetach(embedded, embeddedComp);

@@ -14,7 +14,7 @@ using Robust.Shared.Player;
 
 namespace Content.IntegrationTests.Tests.GameRules;
 
-[TestFixture]
+[TestFixture, NonParallelizable]
 public sealed class AllGamePresetsStartTest : AntagTest
 {
     /// <summary>

@@ -4,6 +4,7 @@ using System.Reflection;
 using Content.Server._WF.Shuttles.Systems;
 using Content.Server.Construction;
 using Content.Server.Construction.Completions;
+using Content.Shared.Atmos.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -63,7 +64,7 @@ public sealed class ShipHullConstructionTest
             var data = new MapGridData(map.Grid.Owner, map.Grid.Comp, map.GridCoords, map.Tile, Vector2i.Zero);
             // Exercise the native successful-operation branch; tool range and do-after checks are independent.
             typeof(RCDSystem).GetMethod("FinalizeRCDOperation", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .Invoke(em.System<RCDSystem>(), new object[] { rcd, component, data, Direction.South, rcdWall, rcd });
+                .Invoke(em.System<RCDSystem>(), new object?[] { rcd, component, data, Direction.South, rcdWall, rcd, null, AtmosPipeLayer.Primary });
         });
         await pair.Server.WaitRunTicks(2);
         await pair.Server.WaitAssertion(() =>
@@ -156,10 +157,11 @@ public sealed class ShipHullConstructionTest
         await pair.Server.WaitAssertion(() =>
         {
             console = em.SpawnEntity("ComputerShuttle", map.GridCoords);
-            wall = em.SpawnEntity("WallSolidDiagonal", map.GridCoords);
+            // Forge-Change: BaseWallTierOne puts plain destruction below the girder node on Forge; use a wall whose girder threshold fires first.
+            wall = em.SpawnEntity("FrontierWallSolidChitin", map.GridCoords);
             Assert.That(status.GetStatus(console)!.Summary.HullIntegrity, Is.EqualTo(1f));
-            // Past the 500 girder threshold but short of the 600 plain destruction one.
-            Hit(em, pair.Server.ProtoMan, wall, 550);
+            // Past the 200 girder threshold but short of the 400 plain destruction one.
+            Hit(em, pair.Server.ProtoMan, wall, 250);
         });
         await pair.Server.WaitRunTicks(2);
         await pair.Server.WaitAssertion(() =>
@@ -299,7 +301,7 @@ public sealed class ShipHullConstructionTest
             var data = new MapGridData(map.Grid.Owner, map.Grid.Comp, map.GridCoords, tile, index);
             // Exercise the native successful-operation branch; tool range and do-after checks are independent.
             typeof(RCDSystem).GetMethod("FinalizeRCDOperation", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .Invoke(em.System<RCDSystem>(), new object[] { rcd, component, data, Direction.South, null, rcd });
+                .Invoke(em.System<RCDSystem>(), new object?[] { rcd, component, data, Direction.South, null, rcd, null, AtmosPipeLayer.Primary });
         }
     }
 

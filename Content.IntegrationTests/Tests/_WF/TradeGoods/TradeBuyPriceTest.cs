@@ -29,6 +29,7 @@ public sealed class TradeBuyPriceTest
     }
 
     [Test]
+    [Ignore("TradeGoods vendor inventories are intentionally disabled on Forge")]
     public async Task VendorChargesTheLivePrice()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false });

@@ -42,13 +42,13 @@ public sealed class WFSectorBeaconTest : WFSectorTestBase
   color: ""#2255ee""
 - type: wfSectorFaction
   id: WFSectorBeaconWFTestBeaconA
-  name: Beacon A
+  name: wf-sector-faction-aetheriondynamics
   color: ""#11cc55""
   company: WFTestBeaconA
   playerBeacons: true
 - type: wfSectorFaction
   id: WFSectorBeaconWFTestBeaconB
-  name: Beacon B
+  name: wf-sector-faction-cerberussurplusprovisions
   color: ""#2255ee""
   company: WFTestBeaconB
   playerBeacons: true

@@ -347,14 +347,16 @@ public sealed class WolfmedSpeciesSpawnTest : WolfmedGameTest
                     Assert.That(parts, Is.Not.Empty);
                     foreach (var (part, component) in parts)
                         Assert.That(entities.GetComponent<WoundableComponent>(part).Profile,
-                            Is.EqualTo(new ProtoId<BodyPartProfilePrototype>("OrganicBodyPartProfile")),
-                            $"protogen is organic, not cybernetic (U4(a)); {component.PartType} must prove it.");
+                            Is.EqualTo(new ProtoId<BodyPartProfilePrototype>("IpcBodyPartProfile")),
+                            $"protogen is synthetic on Forge; {component.PartType} must carry the IPC profile."); // Forge-Change
 
-                    // Forge-Change-Start: every protogen organ carries Wolfmed data now, not only the vital three
+                    // Forge-Change-Start: every protogen organ carries Wolfmed data (organic OrganDamage or synthetic WolfmedOrgan such as WFOrganRadCollector)
                     foreach (var (organ, _) in graph.GetBodyOrgans(host))
                     {
-                        Assert.That(entities.HasComponent<OrganDamageComponent>(organ), Is.True,
-                            $"{entities.ToPrettyString(organ)} carries no OrganDamage, so the analyzer can't show it.");
+                        Assert.That(
+                            entities.HasComponent<OrganDamageComponent>(organ) || entities.HasComponent<WolfmedOrganComponent>(organ),
+                            Is.True,
+                            $"{entities.ToPrettyString(organ)} carries neither OrganDamage nor WolfmedOrgan, so the analyzer can't show it.");
                     }
                     // Forge-Change-End
                 }

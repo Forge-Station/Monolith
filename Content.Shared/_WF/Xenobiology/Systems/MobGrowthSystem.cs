@@ -61,6 +61,11 @@ public sealed partial class MobGrowthSystem : EntitySystem
                 || !growth.Stages.ContainsKey(stage.NextStage))
                 continue;
 
+            var attempt = new SlimeGrowthAttemptEvent();
+            RaiseLocalEvent(uid, ref attempt);
+            if (attempt.Cancelled)
+                continue;
+
             _hunger.ModifyValue((uid, hunger), SatiationSystem.Hunger, growth.GrowthCost);
             growth.CurrentStage = stage.NextStage;
             Dirty(uid, growth);

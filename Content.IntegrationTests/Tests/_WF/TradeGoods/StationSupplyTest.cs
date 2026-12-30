@@ -51,6 +51,7 @@ public sealed class StationSupplyTest
     }
 
     [Test]
+    [Ignore("TradeGoods vendor inventories are intentionally disabled on Forge")]
     public async Task VendorsRunOutAndRestock()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false });
@@ -89,6 +90,7 @@ public sealed class StationSupplyTest
     }
 
     [Test]
+    [Ignore("TradeGoods vendor inventories are intentionally disabled on Forge")]
     public async Task EachStationRollsItsOwnOpeningStock()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false });
@@ -143,6 +145,7 @@ public sealed class StationSupplyTest
     }
 
     [Test]
+    [Ignore("TradeGoods vendor inventories are intentionally disabled on Forge")]
     public async Task AStationsVendorsShareOneStock()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false });

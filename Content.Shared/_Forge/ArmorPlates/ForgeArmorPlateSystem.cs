@@ -96,7 +96,6 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         Subs.CVar(_config, ForgeCCVars.ArmorPlateStructuralCap, v => _structuralCap = v, true);
         Subs.CVar(_config, ForgeCCVars.ArmorPlateStructuralRest, v => _structuralRest = v, true);
 
-        SubscribeLocalEvent<ForgePlateCarrierComponent, ComponentInit>(OnCarrierInit);
         SubscribeLocalEvent<ArmorComponent, MapInitEvent>(OnArmorMapInit);
         SubscribeLocalEvent<ForgePlateCarrierComponent, ArmorExamineEvent>(OnArmorExamine);
         SubscribeLocalEvent<ForgePlateCarrierComponent, InventoryRelayedEvent<PartDamageModifyEvent>>(OnPartDamageModify,
@@ -113,7 +112,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateInsertDoAfterEvent>(OnInsertDoAfter);
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateRemoveDoAfterEvent>(OnRemoveDoAfter);
 
-        SubscribeLocalEvent<ForgeArmorPlateComponent, ComponentInit>(OnPlateInit);
+        SubscribeLocalEvent<ForgeArmorPlateComponent, MapInitEvent>(OnPlateMapInit);
         SubscribeLocalEvent<ForgeArmorPlateComponent, UseInHandEvent>(OnPlateUseInHand);
         SubscribeLocalEvent<ForgeArmorPlateComponent, InteractUsingEvent>(OnPlateInteractUsing);
         SubscribeLocalEvent<ForgeArmorPlateComponent, ForgePlateRepairDoAfterEvent>(OnRepairDoAfter);
@@ -470,7 +469,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
     #region Slots
 
-    private void OnCarrierInit(Entity<ForgePlateCarrierComponent> ent, ref ComponentInit args)
+    public void EnsureCarrierContainers(Entity<ForgePlateCarrierComponent> ent)
     {
         foreach (var zone in GetZones(ent))
             _container.EnsureContainer<ContainerSlot>(ent, ContainerId(zone));
@@ -542,8 +541,10 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
                 !HelmetTakesPlate(modifiers))
                 return;
 
-            // Zones set before the add, so its init makes only the head container.
-            AddComp(ent, new ForgePlateCarrierComponent { Zones = new List<ForgePlateZone> { ForgePlateZone.Head } }); // no [..]: sandbox
+            // Zones set before ensuring containers, so only the head container is created.
+            var headCarrier = new ForgePlateCarrierComponent { Zones = new List<ForgePlateZone> { ForgePlateZone.Head } }; // no [..]: sandbox
+            AddComp(ent, headCarrier);
+            EnsureCarrierContainers((ent, headCarrier));
             return;
         }
 
@@ -551,10 +552,11 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
             coefficients.GetValueOrDefault("Heat", 1f) >= CombatCoefficient)
             return;
 
-        AddComp<ForgePlateCarrierComponent>(ent);
+        var suitCarrier = AddComp<ForgePlateCarrierComponent>(ent);
+        EnsureCarrierContainers((ent, suitCarrier));
     }
 
-    private void OnPlateInit(Entity<ForgeArmorPlateComponent> ent, ref ComponentInit args)
+    private void OnPlateMapInit(Entity<ForgeArmorPlateComponent> ent, ref MapInitEvent args)
     {
         if (ent.Comp.Durability < 0f)
             ent.Comp.Durability = ent.Comp.MaxDurability;

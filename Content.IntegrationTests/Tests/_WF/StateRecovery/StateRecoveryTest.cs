@@ -121,8 +121,9 @@ public sealed class StateRecoveryTest
         {
             tree = cEntMan.GetComponent<BroadphaseComponent>(cEntMan.GetEntity(netMap)).SundriesTree;
             stale = cEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
-            tree.Add(stale, new Box2(5000f, 5000f, 5001f, 5001f));
+            // Forge-Change: delete before inserting so Forge's StaleBroadphaseSystem does not already scrub it on EntityDeleted.
             cEntMan.DeleteEntity(stale);
+            tree.Add(stale, new Box2(5000f, 5000f, 5001f, 5001f));
 
             for (var i = 0; i < 15; i++)
             {
@@ -177,8 +178,9 @@ public sealed class StateRecoveryTest
                 {
                     var tree = cEntMan.GetComponent<BroadphaseComponent>(cEntMan.GetEntity(netMap)).SundriesTree;
                     var stale = cEntMan.SpawnEntity(null, MapCoordinates.Nullspace);
-                    tree.Add(stale, new Box2(5000f, 5000f, 5001f, 5001f));
+                    // Forge-Change: delete before inserting so Forge's StaleBroadphaseSystem does not already scrub it on EntityDeleted.
                     cEntMan.DeleteEntity(stale);
+                    tree.Add(stale, new Box2(5000f, 5000f, 5001f, 5001f));
 
                     for (var i = 0; i < 5; i++)
                     {

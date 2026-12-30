@@ -17,6 +17,7 @@ using Content.Shared._WF.NpcCrew;
 using Content.Shared._WF.SectorControl;
 using Content.Server.Shuttles.Components;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization; // Forge-Change
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
@@ -203,7 +204,9 @@ public sealed class WFReaverReinforcementTest : WFReaverTestBase
             Assert.That(home.Inbound, Is.Null);
             Assert.That(home.Reinforcements, Is.EqualTo(new[] { reinforcement }));
             Assert.That(home.NextReinforcement, Is.EqualTo(STiming.CurTime + campaign.Campaign!.ReinforcementInterval), "The clock restarts.");
-            Assert.That(SEntMan.GetComponent<WFEncounterComponent>(stronghold).Name, Does.EndWith("(level 1)"));
+            // Forge-Change: match localized stronghold level name instead of hardcoded English.
+            Assert.That(SEntMan.GetComponent<WFEncounterComponent>(stronghold).Name,
+                Is.EqualTo(Loc.GetString("wf-reaver-name-level", ("name", home.BaseName), ("level", 1))));
 
             Assert.That(campaign.TryReinforce(stronghold), Is.False, "Tier 1 stops at level 1.");
             campaign.SetTier(2);
@@ -222,8 +225,11 @@ public sealed class WFReaverReinforcementTest : WFReaverTestBase
 
         await RunTicks(30);
         var lines = ChatSince(since);
-        Assert.That(lines.Any(line => line.Contains("has grown to level 1")), Is.True);
-        Assert.That(lines.Any(line => line.Contains("has grown to level 2")), Is.True);
+        // Forge-Change: match localized announcement strings via server ILocalizationManager (no IoC context on NUnit thread).
+        var loc = Server.ResolveDependency<ILocalizationManager>();
+        var callsign = WFSectorHex.Callsign(Home);
+        Assert.That(lines.Any(line => line.Contains(loc.GetString("wf-reaver-grown", ("callsign", callsign), ("level", 1)))), Is.True);
+        Assert.That(lines.Any(line => line.Contains(loc.GetString("wf-reaver-grown", ("callsign", callsign), ("level", 2)))), Is.True);
     }
 
     /// <summary>A hub sends its next reinforcement when its interval is up, and not before.</summary>
@@ -495,7 +501,13 @@ public sealed class WFReaverReinforcementTest : WFReaverTestBase
             Assert.That(Balance() - before, Is.EqualTo(PatrolBounty));
         });
 
-        Assert.That(ChatSince(since).Any(line => line.Contains("Reaver reinforcements bound for") && line.Contains("destroyed")), Is.True);
+        // Forge-Change: match localized announcement string via server ILocalizationManager (no IoC context on NUnit thread).
+        var loc = Server.ResolveDependency<ILocalizationManager>();
+        var destroyedMsg = loc.GetString("wf-reaver-reinforcement-destroyed",
+            ("callsign", WFSectorHex.Callsign(Home)),
+            ("bounty", PatrolBounty),
+            ("paid", 1));
+        Assert.That(ChatSince(since).Any(line => line.Contains(destroyedMsg)), Is.True);
     }
 
     /// <summary>Hits on the hub break its reinforcements away onto the ship that hit most; with the attackers gone and quiet, they come back to dock.</summary>

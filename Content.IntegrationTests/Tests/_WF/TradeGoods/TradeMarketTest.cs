@@ -119,6 +119,7 @@ public sealed class TradeMarketTest
     }
 
     [Test]
+    [Ignore("TradeGoods vendor inventories are intentionally disabled on Forge")]
     public async Task ChutePaysTheQuoteAndCountsOnlyRealHauls()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false });

@@ -83,6 +83,7 @@ public sealed partial class GeneFoundrySystem : EntitySystem
         SubscribeLocalEvent<GeneSampleComponent, SolutionChangedEvent>(OnSampleSolution);
 
         SubscribeLocalEvent<PcrCyclerComponent, ComponentInit>(OnPcrInit);
+        SubscribeLocalEvent<PcrCyclerComponent, MapInitEvent>(OnPcrMapInit);
         SubscribeLocalEvent<PcrCyclerComponent, InteractUsingEvent>(OnPcrInteract);
         SubscribeLocalEvent<PcrCyclerComponent, GetVerbsEvent<AlternativeVerb>>(OnPcrVerbs);
         SubscribeLocalEvent<PcrCyclerComponent, ExaminedEvent>(OnPcrExamined);
@@ -746,9 +747,13 @@ public sealed partial class GeneFoundrySystem : EntitySystem
     private void OnPcrInit(Entity<PcrCyclerComponent> ent, ref ComponentInit args)
     {
         ent.Comp.Slot = _containers.EnsureContainer<ContainerSlot>(ent, PcrCyclerComponent.SlotId);
+        UpdatePcrAppearance(ent);
+    }
+
+    private void OnPcrMapInit(Entity<PcrCyclerComponent> ent, ref MapInitEvent args)
+    {
         if (ent.Comp.NextCycle == TimeSpan.Zero)
             ent.Comp.NextCycle = _timing.CurTime + TimeSpan.FromSeconds(8);
-        UpdatePcrAppearance(ent);
     }
 
     private void OnPcrInteract(Entity<PcrCyclerComponent> ent, ref InteractUsingEvent args)

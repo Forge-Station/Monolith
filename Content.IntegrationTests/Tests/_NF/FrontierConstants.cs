@@ -6,6 +6,5 @@ public sealed class FrontierConstants
     {
         "Frontier",
         "NFDev",
-        "CrocusJianghuiIndustrial", // Forge-Change: planet map from the Wolfgate port
     };
 }

@@ -389,7 +389,8 @@ public sealed class MaterialMarketTest
     [TestCase("CargoDepot")]
     [TestCase("CargoDepotAlt")]
     [TestCase("WFAsfLantern")]
-    [TestCase("TSFMCIndustry")]
+    // Forge-Change: TSFMCIndustry cargo market / trade goods are intentionally disabled on Forge.
+    // [TestCase("TSFMCIndustry")]
     public async Task StationsWithPalletsHaveACargoMarket(string gameMap)
     {
         await using var pair = await PoolManager.GetServerClient();

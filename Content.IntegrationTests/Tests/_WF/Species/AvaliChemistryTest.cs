@@ -138,7 +138,8 @@ public sealed class AvaliChemistryTest
                 Assert.That(solution.GetTotalPrototypeQuantity("TranexamicAcid"), Is.EqualTo(FixedPoint2.New(5)));
             });
 
-            var pack = protoMan.Index(new ProtoId<LatheRecipePackPrototype>("MedicalAssemblerStatic"));
+            // Forge-Change: Forge uses MedicalStatic for the medical lathe pack.
+            var pack = protoMan.Index(new ProtoId<LatheRecipePackPrototype>("MedicalStatic"));
             Assert.That(pack.Recipes, Does.Contain(new ProtoId<LatheRecipePrototype>("AvaliAutoInjector")),
                 "The medical assembler can't make the Avali auto-injector.");
             Assert.That(protoMan.Index(new ProtoId<LatheRecipePrototype>("AvaliAutoInjector")).Result?.Id, Is.EqualTo("AvaliAutoInjector"));

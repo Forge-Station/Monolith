@@ -330,7 +330,8 @@ public sealed class StrangerTest
         await server.WaitPost(() =>
         {
             squatter = entMan.SpawnEntity("WFStrangerSquatter", new EntityCoordinates(map.Grid.Owner, 5.5f, 0.5f));
-            key = entMan.SpawnEntity("RMCVehicleKeyBlank", new EntityCoordinates(map.Grid.Owner, 5.5f, 0.5f));
+            // Forge-Change: vehicles (and RMCVehicleKeyBlank) were removed on Forge; use a regular droppable item.
+            key = entMan.SpawnEntity("Crowbar", new EntityCoordinates(map.Grid.Owner, 5.5f, 0.5f));
             Assert.That(server.System<SharedHandsSystem>().TryPickupAnyHand(squatter, key), Is.True);
         });
         await RunUntil(pair, () => entMan.GetComponent<WFStrangerComponent>(squatter).Hostile, 15);

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Linq;
+using Content.Server._Mono.Cleanup;
 using Content.Server._Mono.ShipRepair;
 using Content.Server._WF.Encounters.Components;
 using Content.Server._WF.NpcCrew;
@@ -262,6 +263,8 @@ public sealed partial class WFEncounterSystem
         var marker = AddComp<WFEncounterGridComponent>(grid);
         marker.Encounter = build.Encounter;
         marker.Key = build.Ship.Key;
+        // Forge-Change: GridCleanupSystem has GridCleanupIffProtects disabled on Forge; encounters manage their own grid lifecycle.
+        EnsureComp<CleanupImmuneComponent>(grid);
         Unload(grid);
         // A crew that is not allowed the hull's best plating gets it swapped out before anything else goes aboard.
         _setup.ApplyHullSwaps(grid, build.Ship.Profile);

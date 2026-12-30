@@ -112,14 +112,18 @@ jobs:
         - shard: forge-combat-b
           where: "test =~ 'Tests[.]_WF[.](ReaverCampaign|SectorControl)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-a
-          where: "test =~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-b
-          where: "test =~ 'Tests[.]_WF[.][N-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WF[.][N-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-c
-          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+        - shard: forge-xenobiology
+          where: "test =~ 'Tests[.]_WF[.](WildSlimes|Xenobiology)[.]' && test !~ ShipyardTest"
         # Upstream and other forks, plus RoundSetup; Content.Tests runs once on core-a.
+        - shard: core-presets
+          where: "test =~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
         - shard: core-a
-          where: "test !~ 'Tests[.]_WF[.]' && test =~ 'Tests[.][A-M]' && test !~ ShipyardTest"
+          where: "test !~ 'Tests[.]_WF[.]' && test =~ 'Tests[.][A-M]' && test !~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
           unit: true
         - shard: core-b
           where: "((test !~ 'Tests[.]_WF[.]' && test !~ 'Tests[.][A-M]') || test =~ 'Tests[.]_WF[.]RoundSetup[.]') && test !~ ShipyardTest"

@@ -58,6 +58,7 @@ public sealed class MerakHeatTest
             for (var i = 0; i < Mobs.Length; i++)
             {
                 var grid = testMaps[i].Grid;
+                em.EnsureComponent<Content.Server._Mono.Cleanup.CleanupImmuneComponent>(grid.Owner); // Forge-Change: prevent grid cleanup during 10-minute heat run
                 for (var x = -1; x <= 1; x++)
                 for (var y = -1; y <= 1; y++)
                     maps.SetTile(grid.Owner, grid.Comp, new Vector2i(x, y), plating);

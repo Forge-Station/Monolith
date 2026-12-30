@@ -17,6 +17,7 @@
   - type: Clickable
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -55,6 +56,7 @@
   - type: Clickable
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: MeleeSound
     soundGroups:
       Brute:
@@ -113,6 +115,7 @@
       requireDetailRange: false
   - type: Physics
     bodyType: Static
+    canCollide: false
   - type: MeleeSound
     soundGroups:
       Brute:

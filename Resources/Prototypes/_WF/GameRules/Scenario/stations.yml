@@ -6,6 +6,7 @@
   - BaseStationJobsSpawning
   - BaseStationRecords
   categories: [ HideSpawnMenu ]
+  save: false
   components:
   - type: StationJobs
     availableJobs:
@@ -38,6 +39,7 @@
   - BaseStationJobsSpawning
   - BaseStationRecords
   categories: [ HideSpawnMenu ]
+  save: false
   components:
   - type: StationJobs
     availableJobs:

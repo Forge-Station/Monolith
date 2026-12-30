@@ -75,6 +75,7 @@ public sealed partial class DungeonJob
             {
                 var newStart = remaining.First();
                 frontier.Enqueue(newStart, 0f);
+                costSoFar[newStart] = 0f; // Forge-Change: seed disconnected power island so gScore lookup does not throw
                 lastDirection[newStart] = Direction.Invalid;
             }
 

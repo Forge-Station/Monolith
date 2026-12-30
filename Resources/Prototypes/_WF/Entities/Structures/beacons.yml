@@ -2,10 +2,11 @@
 # The hex it stands in is painted in the company's colour until the beacon is destroyed.
 
 - type: entity
-  parent: BaseStructure
   id: WFSectorBeacon
   name: wf-sector-beacon-name
   description: wf-sector-beacon-desc
+  placement:
+    mode: SnapgridCenter
   components:
   # Forge-Change-Start: own beacon sprite, screen and lamps painted in the claiming company's colour
   - type: Sprite
@@ -22,6 +23,21 @@
       shader: unshaded
   - type: ForgeBeaconTint
   # Forge-Change-End
+  # BaseStructure components excluding Pullable, Corrodible, and XenoSlashable so nothing is removed on spawn.
+  - type: ExaminableDamage
+    messages: WindowMessages
+  - type: Transform
+    anchored: true
+  - type: Clickable
+  - type: GravityAffected
+  - type: Physics
+    bodyType: Static
+  - type: Tag
+    tags:
+    - Structure
+  - type: Repairable
+    qualities:
+    - Applicating
   - type: Fixtures
     fixtures:
       fix1:
@@ -36,11 +52,6 @@
   - type: Anchorable
     flags:
     - Anchorable
-  - type: RemoveComponents
-    components:
-    - type: Pullable
-    - type: Corrodible
-    - type: XenoSlashable
   - type: Damageable
     damageContainer: Inorganic
     damageModifierSet: Metallic

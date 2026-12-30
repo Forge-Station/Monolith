@@ -215,17 +215,19 @@ public sealed class WolfmedSynthRepairTest : WolfmedGameTest
         await Server.WaitAssertion(() =>
         {
             var body = SEntMan.SpawnEntity("MobIPC", map.GridCoords);
+            // Forge-Change: Forge disables self-surgery (surgery.can_operate_on_self = false); test opening surgery with a surgeon holding the coil.
+            var surgeon = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             var coil = SEntMan.SpawnEntity("CableApcStack", map.GridCoords);
-            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(body, coil, checkActionBlocker: false));
+            Assert.That(SEntMan.System<SharedHandsSystem>().TryPickupAnyHand(surgeon, coil, checkActionBlocker: false));
             Assert.That(SEntMan.System<StandingStateSystem>().Down(body, dropHeldItems: false), Is.True);
 
             var text = Loc.GetString("surgery-verb-text");
-            var verb = SEntMan.System<SharedVerbSystem>().GetLocalVerbs(body, body, typeof(UtilityVerb))
+            var verb = SEntMan.System<SharedVerbSystem>().GetLocalVerbs(body, surgeon, typeof(UtilityVerb))
                 .FirstOrDefault(v => v.Text == text);
-            Assert.That(verb, Is.Not.Null, "a coil in hand offers no surgery on a synth's own body.");
+            Assert.That(verb, Is.Not.Null, "a coil in hand offers no surgery on a synth's body.");
 
             verb!.Act!();
-            Assert.That(SEntMan.System<SharedUserInterfaceSystem>().IsUiOpen(body, SurgeryUIKey.Key, body), Is.True);
+            Assert.That(SEntMan.System<SharedUserInterfaceSystem>().IsUiOpen(body, SurgeryUIKey.Key, surgeon), Is.True);
         });
     }
 

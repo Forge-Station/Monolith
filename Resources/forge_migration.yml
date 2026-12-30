@@ -202,3 +202,8 @@ SurveillanceCameraRouterWirelessTSF: null
 TableBlack: null
 TableReinforcedGlassBlack: null
 WeaponCaseLongLightMachineGunL6: null
+
+# 2026-12-30: commented-out tape recorder prototypes still referenced by old maps
+CassetteTape: null
+TapeRecorder: null
+TapeRecorderFilled: null

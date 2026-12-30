@@ -87,7 +87,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
 
     private void OnMapInit(Entity<VoidMedusaComponent> ent, ref MapInitEvent args)
     {
-        LeviathanVitals.RollHealth(_thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
+        LeviathanVitals.RollHealth(EntityManager, _thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
     }
 
     private void OnLatch(Entity<VoidMedusaComponent> ent, ref VoidMedusaLatchEvent args)

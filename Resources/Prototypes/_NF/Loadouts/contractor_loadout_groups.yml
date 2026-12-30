@@ -849,7 +849,7 @@
   - ContractorBucket
   - ContractorGeigerCounter
   - ContractorBinoculars
-  - ContractorTapeRecorder # Mono - Moved from ContractorTrinkets.
+  # - ContractorTapeRecorder # Forge-Change-delete: TapeRecorder code not ported
   - ContractorWeaponProtoKineticAccelerator
   - ContractorPinpointerUniversal
   - ContractorShipyardRCD

@@ -260,12 +260,13 @@
   reagents:
     Amoxla: 15
     TranexamicAcid: 5
-- type: latheRecipe
-  id: TapeRecorder
-  result: TapeRecorder
-  categories:
-  - Tools
-  completetime: 3
-  materials:
-    Steel: 250
-    Plastic: 250
+# Forge-Change-delete: TapeRecorder code not ported
+#- type: latheRecipe
+#  id: TapeRecorder
+#  result: TapeRecorder
+#  categories:
+#  - Tools
+#  completetime: 3
+#  materials:
+#    Steel: 250
+#    Plastic: 250

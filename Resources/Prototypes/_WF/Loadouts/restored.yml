@@ -17,15 +17,16 @@
     back:
     - BoxSurvivalMonoVaporExtended
 # Prototypes/_Mono/Loadouts/Contractor/tools.yml loadout ContractorTapeRecorder
-- type: loadout
-  id: ContractorTapeRecorder
-  effects:
-  - !type:GroupLoadoutEffect
-    proto: ContractorT1
-  price: 0 # Mono - 0<600. Consistency with other loadout items.
-  storage:
-    back:
-    - TapeRecorderFilled # Mono - Other loadout items aren't useless by default.
+# Forge-Change-delete: TapeRecorder code not ported
+#- type: loadout
+#  id: ContractorTapeRecorder
+#  effects:
+#  - !type:GroupLoadoutEffect
+#    proto: ContractorT1
+#  price: 0 # Mono - 0<600. Consistency with other loadout items.
+#  storage:
+#    back:
+#    - TapeRecorderFilled # Mono - Other loadout items aren't useless by default.
 # Prototypes/_NF/Loadouts/Jobs/Nfsd/survival.yml loadout NfsdBoxSurvivalNfsdVapor
 - type: loadout
   id: NfsdBoxSurvivalNfsdVapor

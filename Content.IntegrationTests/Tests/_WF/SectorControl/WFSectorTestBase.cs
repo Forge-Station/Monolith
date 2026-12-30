@@ -50,7 +50,12 @@ public abstract class WFSectorTestBase : InteractionTest
     [SetUp]
     public async Task DisableRoomEcho()
     {
-        await Client.WaitPost(() => Client.ResolveDependency<IConfigurationManager>().SetCVar(MonoCVars.AreaEchoEnabled, false));
+        await Client.WaitPost(() =>
+        {
+            Client.ResolveDependency<IConfigurationManager>().SetCVar(MonoCVars.AreaEchoEnabled, false);
+            // Forge-Change: clear pooled chat history so MaxChatHistory (300) cannot truncate ChatSince(skip) after earlier tests.
+            Client.ResolveDependency<IUserInterfaceManager>().GetUIController<ChatUIController>().History.Clear();
+        });
     }
 
     [TearDown]

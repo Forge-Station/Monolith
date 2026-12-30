@@ -36,8 +36,12 @@ public sealed partial class SuicideSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        // WOLFGATE(EngineCompat) START: engine v299 orders components alphabetically, so the default ran before the held weapon
+        // Upstream's fix: one handler tries the environment, then the default.
+        // SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
+        // SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnSuicide);
+        // WOLFGATE END
         SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
     }
 
@@ -109,6 +113,16 @@ public sealed partial class SuicideSystem : EntitySystem
         if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent))
             args.Handled = true;
     }
+
+    // WOLFGATE(EngineCompat) START: upstream's single suicide handler, so the held weapon is tried before the default
+    private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
+    {
+        OnEnvironmentalSuicide(victim, ref args);
+
+        if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))
+            OnDamageableSuicide((victim, damageable), ref args);
+    }
+    // WOLFGATE END
 
     /// <summary>
     /// Raise event to attempt to use held item, or surrounding entities to attempt to commit suicide

@@ -1,4 +1,6 @@
+using Content.Shared.Damage;
 using Content.Shared.Mobs;
+using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Random;
 
@@ -21,20 +23,27 @@ internal static class LeviathanVitals
         return (int) (sum / 3);
     }
 
-    public static int RollHealth(MobThresholdSystem thresholds, IRobustRandom random, EntityUid uid, int min, int max)
+    public static int RollHealth(IEntityManager entMan, MobThresholdSystem thresholds, IRobustRandom random, EntityUid uid, int min, int max)
     {
         var hp = RollBell(random, min, max);
-        ApplyHealth(thresholds, uid, hp);
+        ApplyHealth(entMan, thresholds, uid, hp);
         return hp;
     }
 
-    public static void ApplyHealth(MobThresholdSystem thresholds, EntityUid uid, int hp)
+    public static void ApplyHealth(IEntityManager entMan, MobThresholdSystem thresholds, EntityUid uid, int hp)
     {
+        if (!entMan.TryGetComponent<MobThresholdsComponent>(uid, out var mobThresholds)
+            || !entMan.HasComponent<MobStateComponent>(uid)
+            || !entMan.HasComponent<DamageableComponent>(uid))
+        {
+            return;
+        }
+
         hp = Math.Max(1, hp);
         var crit = Math.Max(1, (int) (hp * 0.92f));
         if (crit >= hp)
             crit = hp;
-        thresholds.SetMobStateThreshold(uid, crit, MobState.Critical);
-        thresholds.SetMobStateThreshold(uid, hp, MobState.Dead);
+        thresholds.SetMobStateThreshold(uid, crit, MobState.Critical, mobThresholds);
+        thresholds.SetMobStateThreshold(uid, hp, MobState.Dead, mobThresholds);
     }
 }

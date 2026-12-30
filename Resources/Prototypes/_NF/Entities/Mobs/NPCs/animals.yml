@@ -80,4 +80,6 @@
     lifetime: 15
   - type: StaticPrice
     price: 0
+  - type: MobPrice # Forge-Change: override inherited MobBee MobPrice (50) to prevent BeeSeeds arbitrage
+    price: 0
 

@@ -120,9 +120,9 @@ public sealed partial class VoidWormSystem : EntitySystem
     {
         // Fragments keep the HP of the worm they were split from instead of re-rolling.
         if (ent.Comp.IsFragment && ent.Comp.FragmentHealth > 0)
-            LeviathanVitals.ApplyHealth(_thresholds, ent, ent.Comp.FragmentHealth);
+            LeviathanVitals.ApplyHealth(EntityManager, _thresholds, ent, ent.Comp.FragmentHealth);
         else
-            LeviathanVitals.RollHealth(_thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
+            LeviathanVitals.RollHealth(EntityManager, _thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
 
         if (ent.Comp.IsFragment)
         {

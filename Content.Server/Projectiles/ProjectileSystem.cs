@@ -180,7 +180,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             // do not process other grid velocity if we are gridded
             if (!ProcessHits(hits) && projectileComp.RaycastResetVelocity is { } resetVel)
             {
-                var parentVel = _physics.GetMapLinearVelocity(xform.ParentUid);
+                var parentVel = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
                 var resetTo = resetVel - parentVel;
                 _physics.SetLinearVelocity(uid, resetTo, body: physicsComp);
                 projectileComp.RaycastResetVelocity = null;
@@ -236,7 +236,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
                 if (projectileComp.RaycastResetVelocity == null)
                 {
-                    var parentVel = _physics.GetMapLinearVelocity(xform.ParentUid);
+                    var parentVel = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
                     projectileComp.RaycastResetVelocity = currentVelocity + parentVel; // record specifically world velocity
                     var curVel = physicsComp.LinearVelocity;
                     curVel.Normalize();
@@ -290,7 +290,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             return;
         }
 
-        var parentVelocity = _physics.GetMapLinearVelocity(xform.ParentUid);
+        var parentVelocity = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
         _physics.SetLinearVelocity(uid, dampedMapVelocity - parentVelocity, body: physics);
     }
 

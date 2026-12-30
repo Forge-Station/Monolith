@@ -103,7 +103,7 @@ public sealed partial class VoidDrakeSystem : EntitySystem
 
     private void OnMapInit(Entity<VoidDrakeComponent> ent, ref MapInitEvent args)
     {
-        LeviathanVitals.RollHealth(_thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
+        LeviathanVitals.RollHealth(EntityManager, _thresholds, _random, ent, ent.Comp.MinHealth, ent.Comp.MaxHealth);
     }
 
     private void OnRamCollide(Entity<VoidDrakeComponent> ent, ref StartCollideEvent args)

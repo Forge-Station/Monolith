@@ -63,6 +63,13 @@ public sealed partial class MindSystem : SharedMindSystem
         if (!TryGetMind(uid, out var mindId, out var mind, component))
             return;
 
+        // Forge-Change: the dying entity is only being visited (e.g. a ghost), the mind's real body is its OwnedEntity.
+        // VisitingMindComponent's own terminating handler (UnVisit) returns the player to that body. Which of the two
+        // handlers runs first depends on component index ordering, so without this the mind could be detached from its
+        // body whenever this handler happened to run first.
+        if (mind.VisitingEntity == uid)
+            return;
+
         // If the player is currently visiting some other entity, simply attach to that entity.
         if (mind.VisitingEntity is {Valid: true} visiting
             && visiting != uid

@@ -47,7 +47,6 @@ namespace Content.Server.Shuttles.Systems
             SubscribeLocalEvent<DockingComponent, ComponentStartup>(OnStartup);
             SubscribeLocalEvent<DockingComponent, ComponentShutdown>(OnShutdown);
             SubscribeLocalEvent<DockingComponent, AnchorStateChangedEvent>(OnAnchorChange);
-            SubscribeLocalEvent<DockingComponent, ReAnchorEvent>(OnDockingReAnchor);
 
             SubscribeLocalEvent<DockingComponent, BeforeDoorAutoCloseEvent>(OnAutoClose);
 
@@ -197,22 +196,6 @@ namespace Content.Server.Shuttles.Systems
             }
         }
 
-        private void OnDockingReAnchor(Entity<DockingComponent> entity, ref ReAnchorEvent args)
-        {
-            var uid = entity.Owner;
-            var component = entity.Comp;
-
-            if (!component.Docked)
-                return;
-
-            var otherDock = component.DockedWith;
-            var other = Comp<DockingComponent>(otherDock!.Value);
-
-            Undock(entity);
-            Dock((uid, component), (otherDock.Value, other));
-            _console.RefreshShuttleConsoles();
-        }
-
         /// <summary>
         /// Docks 2 ports together and assumes it is valid.
         /// </summary>
@@ -245,16 +228,18 @@ namespace Content.Server.Shuttles.Systems
             if (TryComp<PhysicsComponent>(gridA, out var bodyA) &&
                 TryComp<PhysicsComponent>(gridB, out var bodyB))
             {
+                // Flush ports share an edge. Polygon skin makes that edge overlap, and a
+                // soft weld cannot hold the pose against the contact solver: the shuttle
+                // oscillates and never sits on the port. A critically damped spring with
+                // collision disabled pulls the last fraction of a tile in and stays there.
                 SharedJointSystem.LinearStiffness(
-                    0.5f, // Mono: 2 -> 0.5
-                    2f, // Mono: 0.7 -> 2
+                    2f,
+                    1f,
                     bodyA.FixturesMass,
                     bodyB.FixturesMass,
                     out var stiffness,
                     out var damping);
 
-                // These need playing around with
-                // Could also potentially have collideconnected false and stiffness 0 but it was a bit more suss???
                 WeldJoint joint;
 
                 // Pre-existing joint so use that.
@@ -277,7 +262,7 @@ namespace Content.Server.Shuttles.Systems
                 joint.LocalAnchorA = anchorA;
                 joint.LocalAnchorB = anchorB;
                 joint.ReferenceAngle = (float)(_transform.GetWorldRotation(gridBXform) - _transform.GetWorldRotation(gridAXform));
-                joint.CollideConnected = true;
+                joint.CollideConnected = false;
                 joint.Stiffness = stiffness;
                 joint.Damping = damping;
 

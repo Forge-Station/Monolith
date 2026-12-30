@@ -65,14 +65,23 @@
   - WeaponEnergyRifleUnion
   - WeaponEnergyLMGHeavion
   - WeaponEnergyShotgunKiller
-  - MagazinePowerUnion
-  - MagazinePowerUnionOverpressure
-  - MagazinePowerUnionXRay
-  - MagazinePowerUnionOverpressureXRay
-  - MagazinePowerUnionDisabler
-  - MagazinePowerUnionOverpressureDisabler
-  - MagazinePowerHeavion
-  - MagazinePowerShotgun 
+  - MagazineHEVRifle
+  - MagazineHEVRifleOverpressure
+  - MagazineHEVRifleXRay
+  - MagazineHEVRifleOverpressureXRay
+  - MagazineHEVRifleDisabler
+  - MagazineHEVLMG
+  - MagazineHEVShotgun
+  - AmmoBoxHEVRifle
+  - AmmoBoxHEVRifleXRay
+  - AmmoBoxHEVRifleDisabler
+  - AmmoBoxHEVRifleOverpressure
+  - AmmoBoxHEVRifleOverpressureXRay
+  - AmmoBoxHEVLMG
+  - AmmoBoxHEVShotgun
+  - LargePowerCellEmpireHecs
+  - LargePowerCellEmpireHevion
+  - LargePowerCellEmpire
   technologyPrerequisites:
   - EmpireBasicGuns
   - UniversalMaterialResearchT2

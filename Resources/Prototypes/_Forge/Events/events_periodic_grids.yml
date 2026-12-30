@@ -20,7 +20,7 @@
     reoccurrenceDelay: 240
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-Cave
         minimumDistance: 5000
@@ -58,7 +58,7 @@
     reoccurrenceDelay: 360
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 6000
@@ -96,7 +96,7 @@
     reoccurrenceDelay: 340
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 5000
@@ -138,7 +138,7 @@
     reoccurrenceDelay: 360
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 7000
@@ -177,7 +177,7 @@
     reoccurrenceDelay: 360
   - type: BluespaceErrorRule
     groups:
-      grid: !type:GridSpawnGroup
+      grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
         minimumDistance: 5500

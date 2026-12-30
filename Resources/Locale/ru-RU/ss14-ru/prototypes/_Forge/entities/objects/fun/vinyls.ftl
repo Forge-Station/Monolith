@@ -239,3 +239,6 @@ ent-VinylDiskTomfooleryRequired = { ent-BaseVinylDisk } "Требуются кл
 
 
 
+
+ent-VinylDiskRuBiDust = { ent-BaseVinylDisk } "Ру-Би - Даст"
+    .desc = Тёмная виниловая пластинка с рубиновой этикеткой и россыпью золотистой пыли.

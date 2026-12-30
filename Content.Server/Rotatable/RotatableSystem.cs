@@ -21,6 +21,7 @@ namespace Content.Server.Rotatable
         [Dependency] private PopupSystem _popup = default!;
         [Dependency] private ActionBlockerSystem _actionBlocker = default!;
         [Dependency] private SharedInteractionSystem _interaction = default!;
+        [Dependency] private SharedTransformSystem _transform = default!; // Forge-Change: RT 298
 
         public override void Initialize()
         {
@@ -112,7 +113,7 @@ namespace Content.Server.Rotatable
             var entity = EntityManager.SpawnEntity(component.MirrorEntity, oldTransform.Coordinates);
             var newTransform = EntityManager.GetComponent<TransformComponent>(entity);
             newTransform.LocalRotation = oldTransform.LocalRotation;
-            newTransform.Anchored = false;
+            _transform.Unanchor(entity, newTransform); // Forge-Change: RT 298 Anchored is read-only
             EntityManager.DeleteEntity(uid);
         }
 

@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [ Publish ]
 
     steps:
     - uses: actions/checkout@v3.6.0

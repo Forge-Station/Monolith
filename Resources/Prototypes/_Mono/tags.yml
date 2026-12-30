@@ -424,6 +424,15 @@
 - type: Tag
   id: LargeMilitaryPowerCell
 
+- type: Tag
+  id: LargeMilitaryPowerCellUni
+
+- type: Tag
+  id: LargeMilitaryPowerCellHev
+
+- type: Tag
+  id: LargeMilitaryPowerCellHec
+
 # grenade tags
 
 - type: Tag

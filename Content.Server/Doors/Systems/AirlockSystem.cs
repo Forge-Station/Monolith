@@ -1,6 +1,7 @@
 using Content.Server.Power.Components;
 using Content.Server.Wires;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
 using Content.Shared.Interaction;
@@ -19,6 +20,7 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
         base.Initialize();
 
         SubscribeLocalEvent<AirlockComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<AirlockComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
 
         SubscribeLocalEvent<AirlockComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<AirlockComponent, ActivateInWorldEvent>(OnActivate, before: new[] { typeof(DoorSystem) });
@@ -31,6 +33,12 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
             component.AutoClose = false;
             Dirty(uid, component);
         }
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, AirlockComponent component, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        SignalReceivedEvent ev = args;
+        OnSignalReceived(uid, component, ref ev);
     }
 
     private void OnPowerChanged(EntityUid uid, AirlockComponent component, ref PowerChangedEvent args)

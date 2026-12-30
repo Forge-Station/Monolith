@@ -1,5 +1,6 @@
 using Content.Server.DeviceLinking.Systems;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.DeviceLinking.Payloads;
 
 namespace Content.Server.Disposal.Tube;
 
@@ -16,6 +17,7 @@ public sealed partial class DisposalSignalRouterSystem : EntitySystem
 
         SubscribeLocalEvent<DisposalSignalRouterComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<DisposalSignalRouterComponent, SignalReceivedEvent>(OnSignalReceived);
+        SubscribeLocalEvent<DisposalSignalRouterComponent, SignalReceivedEvent<LogicStatePayload>>(OnLogicSignalReceived);
         SubscribeLocalEvent<DisposalSignalRouterComponent, GetDisposalsNextDirectionEvent>(OnGetNextDirection, after: new[] { typeof(DisposalTubeSystem) });
     }
 
@@ -32,6 +34,12 @@ public sealed partial class DisposalSignalRouterSystem : EntitySystem
         comp.Routing = args.Port == comp.TogglePort
             ? !comp.Routing
             : args.Port == comp.OnPort;
+    }
+
+    private void OnLogicSignalReceived(EntityUid uid, DisposalSignalRouterComponent comp, ref SignalReceivedEvent<LogicStatePayload> args)
+    {
+        SignalReceivedEvent ev = args;
+        OnSignalReceived(uid, comp, ref ev);
     }
 
     private void OnGetNextDirection(EntityUid uid, DisposalSignalRouterComponent comp, ref GetDisposalsNextDirectionEvent args)

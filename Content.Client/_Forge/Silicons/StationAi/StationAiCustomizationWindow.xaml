@@ -10,12 +10,12 @@
             <LineEdit Name="NameEdit" HorizontalExpand="True" />
         </BoxContainer>
         <Label Name="ValidationLabel" FontColorOverride="Red" Visible="False" Margin="0 0 0 8" />
-        <Label Text="{Loc 'station-ai-customization-screen-label'}" />
+        <Label Name="ScreenLabel" Text="{Loc 'station-ai-customization-screen-label'}" />
         <AnimatedTextureRect Name="SelectedPreview" MinSize="0 128" HorizontalExpand="True" Margin="0 4 0 8" />
-        <ScrollContainer VerticalExpand="True" HorizontalExpand="True" MinSize="0 300" Margin="0 4 0 10">
+        <ScrollContainer Name="ScreenScroll" VerticalExpand="True" HorizontalExpand="True" MinSize="0 300" Margin="0 4 0 10">
             <GridContainer Name="ScreenGrid" Columns="5" HorizontalExpand="True" />
         </ScrollContainer>
-        <Label Text="{Loc 'station-ai-customization-color-label'}" />
+        <Label Name="ColorLabel" Text="{Loc 'station-ai-customization-color-label'}" />
         <ColorSelectorSliders Name="ColorSelector" HorizontalExpand="True" Margin="0 4 0 10" />
         <Label Name="CooldownLabel" HorizontalAlignment="Center" Margin="0 2 0 8" />
         <Button Name="ApplyButton" Text="{Loc 'station-ai-customization-apply'}" HorizontalExpand="True" />

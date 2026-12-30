@@ -27,7 +27,9 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentInit>(OnExplosionInit);
-        SubscribeLocalEvent<ExplosionVisualsComponent, ComponentRemove>(OnCompRemove);
+        /// Forge-Change-Start: engine 298 changed component teardown order and the light leaked; clean it up from the component that owns it
+        SubscribeLocalEvent<ExplosionVisualsTexturesComponent, ComponentShutdown>(OnTexturesShutdown);
+        /// Forge-Change-End
         SubscribeLocalEvent<ExplosionVisualsComponent, ComponentHandleState>(OnExplosionHandleState);
         _overlayMan.AddOverlay(new ExplosionOverlay(_appearance));
     }
@@ -52,11 +54,15 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
         component.SpaceTileSize = state.SpaceTileSize;
     }
 
-    private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, ComponentRemove args)
+    /// Forge-Change-Start: delete the light from the textures component itself instead of TryComp during ExplosionVisuals removal
+    private void OnTexturesShutdown(Entity<ExplosionVisualsTexturesComponent> ent, ref ComponentShutdown args)
     {
-        if (TryComp(uid, out ExplosionVisualsTexturesComponent? textures) && !Deleted(textures.LightEntity))
-            QueueDel(textures.LightEntity);
+        if (!Deleted(ent.Comp.LightEntity))
+            QueueDel(ent.Comp.LightEntity);
+
+        ent.Comp.LightEntity = EntityUid.Invalid;
     }
+    /// Forge-Change-End
 
     private void OnExplosionInit(EntityUid uid, ExplosionVisualsComponent component, ComponentInit args)
     {

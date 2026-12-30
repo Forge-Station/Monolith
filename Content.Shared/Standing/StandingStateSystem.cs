@@ -192,6 +192,10 @@ public sealed partial class StandingStateSystem : EntitySystem
         if (!TryComp<ProjectileComponent>(args.OtherEntity, out var projectile))
             return;
 
+        // Aimed shots (cursor on this entity) should not randomly pass through crawl/crit.
+        if (CompOrNull<TargetedProjectileComponent>(args.OtherEntity)?.Target == ent.Owner)
+            return;
+
         // Check distance between shooter and target, if too close, hit always.
         if (projectile.Shooter is { } shooter && _transform.InRange(shooter, ent.Owner, ent.Comp.HitRange))
             return;

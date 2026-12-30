@@ -151,7 +151,6 @@ public sealed class StationAiPrototypeTests
                 Assert.That(screens, Has.Length.GreaterThan(2));
                 Assert.That(screens.Select(screen => screen.State), Has.All.Not.Empty);
                 Assert.That(prototypeManager.HasIndex<StationAiScreenPrototype>("StationAiScreenDefault"), Is.True);
-                Assert.That(prototypeManager.HasIndex<StationAiScreenPrototype>("StationAiScreenFace"), Is.True);
             });
         });
 

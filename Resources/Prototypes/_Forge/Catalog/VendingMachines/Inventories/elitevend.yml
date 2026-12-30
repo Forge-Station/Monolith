@@ -1,0 +1,14 @@
+- type: vendingMachineInventory
+  id: MercEliteVendInventory
+  startingInventory:
+    ClothingUniformJumpsuitMercBlack: 3
+    ClothingUniformJumpsuitMercBlackElite: 3
+    ClothingUniformJumpsuitMercBlackPremium: 3
+    ClothingNeckMantleMercBlack: 3
+    ClothingOuterCoatMercBlack: 2
+    ClothingNeckMantleMercWhite: 3
+    ClothingOuterCoatMercWhite: 2
+    ClothingHeadHatBeretMercWhite: 3
+    ClothingHandsGlovesMercWhite: 3
+    ClothingBeltSheathWhiteFilled: 2
+    ClothingMaskGasMerc: 3

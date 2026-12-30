@@ -135,6 +135,8 @@
     #VinylDiskRevolution:                 4294967295 # Infinite  #moved to contraband
     VinylDiskTheStation:                  4294967295 # Infinite
     VinylDiskTomfooleryRequired:          4294967295 # Infinite
+    #region RU-BI
+    VinylDiskRuBiDust:                   4294967295 # Infinite
     #region CDS
     CdDiskDanitosBurritos:    4294967295 # Infinite
     CdDiskBillMovie:          4294967295 # Infinite

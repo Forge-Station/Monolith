@@ -26,9 +26,9 @@
     lightMask: ConeDouble
   - type: RotatingLight
     speed: 360
-    
+
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseSuitSiren ]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearOtherFactionT1, ClothingFlightProfileEasy, BaseSuitSiren] # Forge-change parent BaseFactionGearOtherFactionT1, add ForgeClothingOuterHardsuitBase, add ClothingFlightProfileEasy
   id: ClothingOuterHardsuitTrauma
   name: Armed Trauma Unit T-23 tacsuit # WOLFGATE(ArmorBalance): grammar pass.
   description: The standard combat suit for the Armed Trauma Unit. It has an integrated limited-range mass scanner in the helmet.
@@ -38,16 +38,16 @@
   - type: WFPlasmaReserve
   - type: WFAutoTourniquet
   - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/trauma.rsi
+    sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_hardsuit.rsi # Forge-change
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/trauma.rsi
+    sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_hardsuit.rsi # Forge-change
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.6
+    damageCoefficient: 0.8 # Forge-change 0.5-> 0.8
   - type: Armor
     modifiers: # Forge-Change: values of the main branch
       coefficients:
@@ -75,7 +75,7 @@
     vendPrice: 10000
 
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseSuitSiren ]
+  parent: [ForgeClothingOuterHardsuitBase, BaseFactionGearOtherFactionT1, ClothingFlightProfileEasy, BaseSuitSiren] # Forge-change parent BaseFactionGearOtherFactionT1, add ForgeClothingOuterHardsuitBase, add ClothingFlightProfileEasy
   id: ClothingOuterHardsuitTraumaLeader
   name: Armed Trauma Unit T-53 tacsuit # WOLFGATE(ArmorBalance): grammar pass.
   description: Developed for extracting mission-critical patients under heavy fire, this is the standard gear of the Armed Trauma Unit's captain, with heavy plating and an integrated long-range mass scanner to match.
@@ -89,16 +89,16 @@
     blocks:
     - WFWolfmedArterialBleedWound
   - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/trauma_leader.rsi
+    sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_commander_hardsuit.rsi # Forge-change
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/trauma_leader.rsi
+    sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_commander_hardsuit.rsi # Forge-change
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.6
+    damageCoefficient: 0.8 # Forge-change 0.5-> 0.8
   - type: Armor
     modifiers: # Forge-Change: values of the main branch
       coefficients:
@@ -110,10 +110,10 @@
         Caustic: 0.4
         Shock: 0.7
   - type: StaminaDamageResistance
-    coefficient: 0.55
+    coefficient: 0.3 # Forge-change 0.55-> 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 1.05
-    sprintModifier: 1.05
+    walkModifier: 1 # Forge-change 1.05-> 1
+    sprintModifier: 1 # Forge-change 1.05-> 1
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

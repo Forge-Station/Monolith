@@ -663,3 +663,10 @@ Entries:
   id: 58
   time: '2026-12-25T11:11:18.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/645
+- author: Arvestol
+  changes:
+    - type: Tweak
+      message: Заменены консоли заработных плат на разбитые консоли! --!>
+  id: 59
+  time: '2026-12-30T11:46:34.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/652

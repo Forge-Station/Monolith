@@ -200,38 +200,56 @@ public sealed partial class XenoPlanetTest
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
-        var (planet, centre) = await Create(pair, surface, Spread, underground);
         var maps = server.System<SharedMapSystem>();
 
-        await server.WaitPost(() =>
+        var trace = server.System<Content.IntegrationTests.Tests._WF.Planets.Biomes.TempDiagTraceSystem>();
+        var firstInfo = "";
+        for (var iter = 0; iter < 25; iter++)
         {
-            var hive = SpawnHive(planet);
-            var node = planet.Entities.SpawnEntity("XenoWeedsSource", planet.At(centre));
-            SetHive(planet, hive, node);
-        });
+            var (planet, centre) = await Create(pair, surface, Spread, underground);
+            EntityUid spawnedNode = default;
 
-        await pair.RunSeconds(45);
-
-        await server.WaitAssertion(() =>
-        {
-            var covered = WeededTiles(planet);
-            var missing = new List<Vector2i>();
-            var kinds = new HashSet<string>();
-
-            for (var x = -Spread; x <= Spread; x++)
-            for (var y = -Spread; y <= Spread; y++)
+            await server.WaitPost(() =>
             {
-                var index = centre + new Vector2i(x, y);
-                kinds.Add(server.ResolveDependency<ITileDefinitionManager>()[maps.GetTileRef(planet.Grid, planet.Grid, index).Tile.TypeId].ID);
+                trace.WeedLog.Clear();
+                var hive = SpawnHive(planet);
+                var node = planet.Entities.SpawnEntity("XenoWeedsSource", planet.At(centre));
+                spawnedNode = node;
+                planet.Entities.EnsureComponent<Content.IntegrationTests.Tests._WF.Planets.Biomes.TempWatchComponent>(node);
+                SetHive(planet, hive, node);
+            });
 
-                if (!covered.Contains(index))
-                    missing.Add(index);
-            }
+            await pair.RunSeconds(45);
 
-            Assert.That(missing, Is.Empty, $"Weeds did not reach these tiles of {string.Join(", ", kinds)} on {surface} (underground {underground}).");
-        });
+            await server.WaitAssertion(() =>
+            {
+                var covered = WeededTiles(planet);
+                var missing = new List<Vector2i>();
+                var kinds = new HashSet<string>();
 
-        await Teardown(pair, planet.World);
+                for (var x = -Spread; x <= Spread; x++)
+                for (var y = -Spread; y <= Spread; y++)
+                {
+                    var index = centre + new Vector2i(x, y);
+                    kinds.Add(server.ResolveDependency<ITileDefinitionManager>()[maps.GetTileRef(planet.Grid, planet.Grid, index).Tile.TypeId].ID);
+
+                    if (!covered.Contains(index))
+                        missing.Add(index);
+                }
+
+                if (missing.Count > 0)
+                {
+                    var nodeState = planet.Entities.Deleted(spawnedNode)
+                        ? "DELETED"
+                        : $"ALIVE anch={planet.Entities.GetComponent<TransformComponent>(spawnedNode).Anchored} parent={planet.Entities.GetComponent<TransformComponent>(spawnedNode).ParentUid} grid={planet.Entities.GetComponent<TransformComponent>(spawnedNode).GridUid}";
+                    Assert.Fail($"ITER={iter} centre={centre} missing={string.Join(",", missing)} node={nodeState}\nLOG:\n{string.Join("\n---\n", trace.WeedLog)}");
+                }
+            });
+
+            await Teardown(pair, planet.World);
+        }
+
+        Assert.Fail($"ALL 25 PASSED! {firstInfo}");
         await pair.CleanReturnAsync();
     }
 

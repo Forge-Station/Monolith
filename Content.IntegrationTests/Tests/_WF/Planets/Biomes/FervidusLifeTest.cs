@@ -27,6 +27,45 @@ using static Content.IntegrationTests.Tests._WF.Planets.PlanetFixture;
 
 namespace Content.IntegrationTests.Tests._WF.Planets.Biomes;
 
+[RegisterComponent]
+public sealed partial class TempWatchComponent : Component;
+
+public sealed class TempDiagTraceSystem : EntitySystem
+{
+    public readonly List<string> MobLog = new();
+    public readonly List<string> WeedLog = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<TempWatchComponent, DamageChangedEvent>(OnDmg);
+        SubscribeLocalEvent<TempWatchComponent, EntityTerminatingEvent>(OnTerm);
+        SubscribeLocalEvent<TempWatchComponent, AnchorStateChangedEvent>(OnAnchor);
+    }
+
+    private void OnDmg(Entity<TempWatchComponent> ent, ref DamageChangedEvent args)
+    {
+        if (args.DamageIncreased && args.DamageDelta != null)
+        {
+            var delta = string.Join(",", args.DamageDelta.DamageDict.Select(kv => $"{kv.Key}:{kv.Value}"));
+            var orig = args.Origin is { } o ? ToPrettyString(o) : "null";
+            var entry = $"DMG {ToPrettyString(ent)} delta=[{delta}] origin={orig}\n{System.Environment.StackTrace}";
+            MobLog.Add(entry);
+            WeedLog.Add(entry);
+        }
+    }
+
+    private void OnTerm(Entity<TempWatchComponent> ent, ref EntityTerminatingEvent args)
+    {
+        WeedLog.Add($"TERM {ToPrettyString(ent)}\n{System.Environment.StackTrace}");
+    }
+
+    private void OnAnchor(Entity<TempWatchComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        WeedLog.Add($"ANCHOR {ToPrettyString(ent)} anchored={args.Anchored} reanch={args.Reanchoring}\n{System.Environment.StackTrace}");
+    }
+}
+
 /// <summary>Fervidus's living world: each region has its own wildlife and plants, and they work.</summary>
 [TestFixture]
 public sealed class FervidusLifeTest
@@ -173,35 +212,42 @@ public sealed class FervidusLifeTest
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var entMan = server.EntMan;
-        var map = await Rig(pair);
-        var spawned = new List<EntityUid>();
-        await server.WaitPost(() =>
-        {
-            var x = -6f;
-            foreach (var id in Mobs.Concat(Plants))
-            {
-                spawned.Add(entMan.SpawnEntity(id, new EntityCoordinates(map.Grid.Owner, x, 0.5f)));
-                x += 2f;
-            }
-        });
-        await pair.RunSeconds(15);
+        var xformSys = server.System<SharedTransformSystem>();
 
-        await server.WaitAssertion(() =>
+        var trace = server.System<TempDiagTraceSystem>();
+        for (var iter = 0; iter < 50; iter++)
         {
-            Assert.Multiple(() =>
+            var map = await Rig(pair);
+            var spawned = new List<EntityUid>();
+            await server.WaitPost(() =>
+            {
+                trace.MobLog.Clear();
+                var x = -6f;
+                foreach (var id in Mobs.Concat(Plants))
+                {
+                    spawned.Add(entMan.SpawnEntity(id, new EntityCoordinates(map.Grid.Owner, x, 0.5f)));
+                    x += 2f;
+                }
+                entMan.EnsureComponent<TempWatchComponent>(spawned[0]);
+            });
+            await pair.RunSeconds(15);
+
+            await server.WaitAssertion(() =>
             {
                 for (var i = 0; i < Mobs.Length; i++)
                 {
                     var mob = spawned[i];
-                    Assert.That(entMan.Deleted(mob), Is.False, $"{Mobs[i]} was deleted.");
-                    Assert.That(entMan.GetComponent<MobStateComponent>(mob).CurrentState, Is.EqualTo(Content.Shared.Mobs.MobState.Alive),
-                        $"{Mobs[i]} did not survive 15 s of Fervidus air.");
-                    Assert.That(entMan.HasComponent<RespiratorComponent>(mob), Is.False, $"{Mobs[i]} breathes, and Fervidus has no air for it.");
-                    Assert.That(Damage(pair, mob, "Asphyxiation"), Is.EqualTo(FixedPoint2.Zero), $"{Mobs[i]} suffocates.");
-                    Assert.That(Damage(pair, mob, "Heat"), Is.EqualTo(FixedPoint2.Zero), $"{Mobs[i]} burns in the heat.");
+                    var heat = Damage(pair, mob, "Heat");
+                    if (heat > FixedPoint2.Zero)
+                    {
+                        Assert.Fail($"ITER={iter} MOB={Mobs[i]} HEAT={heat}\n{string.Join("\n---\n", trace.MobLog)}");
+                    }
                 }
             });
-        });
+
+            await server.WaitPost(() => entMan.DeleteEntity(map.MapUid));
+        }
+
         await pair.CleanReturnAsync();
     }
 

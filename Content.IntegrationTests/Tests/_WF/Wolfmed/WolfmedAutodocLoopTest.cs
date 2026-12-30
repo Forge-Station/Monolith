@@ -125,7 +125,7 @@ public sealed class WolfmedAutodocLoopTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: seam
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0
@@ -142,7 +142,7 @@ public sealed class WolfmedAutodocLoopTest : WolfmedGameTest
   parent: WolfmedSeamAutodoc
   suffix: seam loop
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     triage: WolfmedSeamTriageLoop
 
 - type: entity
@@ -150,7 +150,7 @@ public sealed class WolfmedAutodocLoopTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: loop test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

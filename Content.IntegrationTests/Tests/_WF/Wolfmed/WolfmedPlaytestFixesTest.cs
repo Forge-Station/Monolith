@@ -41,7 +41,7 @@ public sealed class WolfmedPlaytestFixesTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: playtest fixes
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

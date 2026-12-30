@@ -170,7 +170,8 @@ public sealed class CowardiceTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
         var server = pair.Server;
         var (map, player) = await Rig(pair);
-        var trader = await Confront(pair, map, player, "WFTraderWanderer", 1f, 1f, true);
+        // Forge-Change: WFTraderWanderer is temporarily killable: false on CA; test cowardice with a killable trader.
+        var trader = await Confront(pair, map, player, "WFTraderArmourer", 1f, 1f, true);
 
         await pair.RunSeconds(2f);
         await server.WaitAssertion(() =>

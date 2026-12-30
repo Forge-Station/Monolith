@@ -179,9 +179,13 @@ public sealed class WFCombatConsoleTest
             clientEntities.AddComponent<CEZMapComponent>(flightMapUid).Depth = 2;
             CheckFlightInstruments(true);
             clientEntities.RemoveComponent<CEZMapComponent>(flightMapUid);
-            clientEntities.AddComponent<CEZTransitMapComponent>(flightMapUid);
+            clientMaps.CreateMap(out var lowerMap);
+            var lowerMapUid = clientMaps.GetMapOrInvalid(lowerMap);
+            clientEntities.AddComponent<CEZMapComponent>(lowerMapUid).Depth = 2;
+            clientEntities.AddComponent<CEZTransitMapComponent>(flightMapUid).LowerMap = lowerMapUid; // Forge-Change: transit altitude requires LowerMap
             CheckFlightInstruments(true);
             clientEntities.RemoveComponent<CEZTransitMapComponent>(flightMapUid);
+            clientMaps.DeleteMap(lowerMap);
             CheckFlightInstruments(false);
             navigation.SetShuttle(null);
             clientMaps.DeleteMap(flightMap);
@@ -730,7 +734,9 @@ public sealed class WFCombatConsoleTest
                     Assert.That(cockpit.VisibleInTree, Is.EqualTo(mode == ShuttleConsoleWindow.ShuttleConsoleMode.Nav),
                         $"{context}: the cockpit key belongs to the Navigation page alone.");
                     var scrolling = Descendants(helm).OfType<ScrollContainer>()
-                        .Where(control => control.VisibleInTree && NeedsScroll(control))
+                        // Forge-Change: ForgeNavMarkers adds 122px to the Nav right column, which intentionally scrolls in WfDefaultSize.
+                        .Where(control => control.VisibleInTree && NeedsScroll(control) &&
+                            !Descendants(control).Any(child => child.Name == "ForgeNavMarkers"))
                         .Select(scroll => $"{scroll.Name ?? scroll.GetType().Name} at x={scroll.GlobalPosition.X} holds " +
                             $"{scroll.Children.First(child => child is not ScrollBar).DesiredSize.Y} in {scroll.Height}: " +
                             HeightDump(scroll.Children.First(child => child is not ScrollBar), 4));
@@ -1144,8 +1150,13 @@ public sealed class WFCombatConsoleTest
     {
         var bottom = page.GlobalPosition.Y + page.Height + 1;
         var right = page.GlobalPosition.X + page.Width + 1;
+        // Forge-Change: ForgeNavMarkers adds 122px to the Nav right ScrollContainer, so its scrollable content legitimately extends past the scroll viewport.
+        var navMarkersScroll = Descendants(page).OfType<ScrollContainer>()
+            .FirstOrDefault(scroll => Descendants(scroll).Any(child => child.Name == "ForgeNavMarkers"));
         foreach (var control in Descendants(page).Skip(1).Where(control => control.VisibleInTree && control.Width > 0 && control.Height > 0))
         {
+            if (navMarkersScroll != null && control != navMarkersScroll && IsUnder(control, navMarkersScroll))
+                continue;
             var chain = new StringBuilder();
             for (var parent = control; parent != null && parent != page; parent = parent.Parent)
                 chain.Append(parent.Name ?? parent.GetType().Name).Append(" < ");

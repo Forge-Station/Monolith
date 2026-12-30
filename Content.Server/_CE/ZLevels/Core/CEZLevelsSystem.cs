@@ -31,6 +31,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 
         InitView();
         InitializeTransit();
+        InitializeGroundFriction(); // WOLFGATE(Planets)
 
         SubscribeLocalEvent<CEStationZLevelsComponent, StationPostInitEvent>(OnStationPostInit);
     }
@@ -136,6 +137,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         base.Update(frameTime);
 
         UpdateGridGravity(frameTime);
+        UpdateGroundFriction(); // WOLFGATE(Planets)
         UpdateWallCollision();
         UpdateView(frameTime);
         CleanupOrphanedTransitMaps();

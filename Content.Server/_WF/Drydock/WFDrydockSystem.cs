@@ -598,7 +598,7 @@ public sealed partial class WFDrydockSystem : EntitySystem
             {
                 if (pay != null)
                 {
-                    AssignMaterials(berthed, comp, pay, items, working);
+                    AssignMaterials(pay, items, working);
                     state.RepairMaterials = SumBills(items);
                     state.RepairParts = SumParts(items);
                 }
@@ -777,7 +777,7 @@ public sealed partial class WFDrydockSystem : EntitySystem
         var pay = booked ? null : CompOrNull<WFDrydockMaterialPaymentComponent>(console);
         if (pay != null)
         {
-            AssignMaterials(ship, comp, pay, items, cranes);
+            AssignMaterials(pay, items, cranes);
 
             // A short repair does what the stock covers; a refit is all or nothing.
             if (upgrade == null && Affordable(items, Availability(cranes)) is { Count: > 0 } doable)

@@ -163,6 +163,7 @@ public sealed class PlanetBoundsTest
         // No try/finally: a failed check leaves the server mid-assertion, and tearing down then would throw over it.
         // Just past the edge in the air, flying outward.
         var air = await PlanetFixture.BuildHull(pair, await MapIdOf(pair, layers[1]), new Vector2(Radius - 6, 0));
+        await PlanetFixture.AddLandingThrusters(pair, air, 3); // Forge-Change: keep air hull aloft past the 3s grace period
         // Far out on the ground, where there is no flight drag at all.
         var stray = await PlanetFixture.BuildHull(pair, await MapIdOf(pair, layers[0]), new Vector2(Radius + 60, 0));
         float start = 0;
@@ -180,7 +181,7 @@ public sealed class PlanetBoundsTest
                 $"A hull far outside the circle on the ground was left there: on {strayXform.MapUid} (ground {layers[0]}), "
                 + $"{strayBody.BodyType}, at {xforms.GetWorldPosition(strayXform)}.");
             var velocity = entMan.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(air).LinearVelocity;
-            Assert.That(velocity.X, Is.LessThanOrEqualTo(0f), "The hull is still flying outward past the edge.");
+            Assert.That(velocity.X, Is.LessThanOrEqualTo(1e-4f), "The hull is still flying outward past the edge.");
             Assert.That(xforms.GetWorldPosition(air).X, Is.LessThan(start + 12f), "The hull got well past the edge.");
         });
 

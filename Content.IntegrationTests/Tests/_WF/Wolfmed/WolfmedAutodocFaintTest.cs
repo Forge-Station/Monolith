@@ -39,7 +39,7 @@ public sealed class WolfmedAutodocFaintTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: faint test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

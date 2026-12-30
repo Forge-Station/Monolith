@@ -11,28 +11,10 @@ namespace Content.Server._WF.Wolfmed.Life;
 // port made a burning body heat the air and not itself, which left a burning chassis unharmed.
 public sealed partial class WolfmedBurningChassisSystem : EntitySystem
 {
-    private static readonly TimeSpan Interval = TimeSpan.FromSeconds(1);
-
-    /// <summary>Heat a fire stack puts into the body each second: the figure upstream's fire used.</summary>
-    private const float HeatPerStack = 12500f;
-
-    [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private TemperatureSystem _temperature = default!;
-
-    private TimeSpan _next;
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        if (_timing.CurTime < _next)
-            return;
-
-        _next = _timing.CurTime + Interval;
-        var query = EntityQueryEnumerator<KillOnOverheatComponent, FlammableComponent, TemperatureComponent>();
-        while (query.MoveNext(out var uid, out _, out var flammable, out var temperature))
-        {
-            if (flammable.OnFire && flammable.FireStacks > 0)
-                _temperature.ChangeHeat(uid, HeatPerStack * flammable.FireStacks, false, temperature);
-        }
+        // Forge-Change: FlammableSystem.cs already applies 12500 * FireStacks heat/s (this fork does not have Monolith#4831).
+        // Heating again here doubles burning IPC heat gain and halves shutdown/death times.
     }
 }

@@ -76,10 +76,11 @@ public sealed class WolfmedAimScatterTest : WolfmedGameTest
             gunComp.CurrentAngle = Angle.FromDegrees(30);
             var hot = aim.HitChance(headshot, shooter, gun, head, headComp);
 
+            var headFactor = server.CfgMan.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.WolfmedAimHeadFactor); // Forge-Change
             Assert.Multiple(() =>
             {
-                Assert.That(tight, Is.EqualTo(0.75f).Within(0.001f));
-                Assert.That(hot, Is.EqualTo(0.1f).Within(0.001f));
+                Assert.That(tight, Is.EqualTo(0.75f * headFactor).Within(0.001f));
+                Assert.That(hot, Is.EqualTo(0.1f * headFactor).Within(0.001f));
             });
         });
         await server.WaitPost(() => aim.ForcedRoll = null);

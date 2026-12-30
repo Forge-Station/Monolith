@@ -60,7 +60,7 @@ public sealed class WolfmedHonestEndingTest : GameTest
   parent: WFMachineAutodoc
   suffix: honest ending
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

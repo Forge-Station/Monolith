@@ -79,8 +79,14 @@ public sealed partial class WFDrydockSystem
     /// <summary>Advances one job by a frame and returns how it ends, or None while it keeps running.</summary>
     private JobEnd TickJob(EntityUid console, WFDrydockConsoleComponent comp, WFDrydockJobComponent job, TimeSpan curTime, float frameTime)
     {
-        if (TerminatingOrDeleted(job.Ship))
+        if (job.HullGone || TerminatingOrDeleted(job.Ship))
             return job.HullGone ? JobEnd.Finished : JobEnd.Aborted;
+
+        if (job.Lifting.Count > 0 && curTime >= job.LiftAt)
+            LiftTiles(job);
+
+        job.LiftCheckBudget = LiftCheckBudget;
+        job.LiftChecksDeferred = false;
 
         if (curTime >= job.NextBerthCheck)
         {
@@ -127,7 +133,7 @@ public sealed partial class WFDrydockSystem
         }
 
         // No crane took a tile, so those left would split the hull if lifted; they stay.
-        if (job.Break && job.Pending.Count > 0 && job.Slots.All(s => s.Item == null))
+        if (job.Break && job.Pending.Count > 0 && job.Slots.All(s => s.Item == null) && !job.LiftChecksDeferred)
         {
             LeaveStanding(job);
             changed = true;
@@ -342,6 +348,7 @@ public sealed partial class WFDrydockSystem
 
         slot.Item = null;
         slot.Unreachable = false;
+        job.Unliftable.Clear();
 
         for (var i = job.Pending.Count - 1; i >= 0; i--)
         {
@@ -731,6 +738,7 @@ public sealed partial class WFDrydockSystem
     /// </summary>
     private void EndJob(EntityUid console, WFDrydockConsoleComponent comp, WFDrydockJobComponent job, JobEnd end)
     {
+        LiftTiles(job);
         if (job.Break)
             EndBreak(console, comp, job, end);
         else if (end == JobEnd.Finished)

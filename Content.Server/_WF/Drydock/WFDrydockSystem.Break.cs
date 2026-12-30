@@ -547,7 +547,8 @@ public sealed partial class WFDrydockSystem
     /// <summary>Whether a stripped entity comes off whole as salvaged hardware: a gun on a hardpoint.</summary>
     private bool IsSalvagedWhole(EntityUid uid)
     {
-        return HasComp<HardpointAnchorableOnlyComponent>(uid);
+        // Forge-Change: Monolith/Forge ship turrets use ShipGunTypeComponent instead of HardpointAnchorableOnlyComponent.
+        return HasComp<HardpointAnchorableOnlyComponent>(uid) || HasComp<Content.Shared._Mono.ShipGuns.ShipGunTypeComponent>(uid);
     }
 
     /// <summary>

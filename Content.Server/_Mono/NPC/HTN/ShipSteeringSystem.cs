@@ -574,7 +574,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         var relVel = ctx.ShipBody.LinearVelocity - ctx.TargetVel;
 
         // we're good
-        if (brake.LeftoverBrakePath < 0f && destDistance == 0f)
+        if (brake.LeftoverBrakePath <= 0f && destDistance == 0f) // Forge-Change: avoid 0/0 NaN tracking when stationary at destination
             return Vector2.Zero;
 
         var linVelDir = NormalizedOrZero(relVel);

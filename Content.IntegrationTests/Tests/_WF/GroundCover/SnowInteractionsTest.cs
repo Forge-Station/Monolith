@@ -47,8 +47,13 @@ public sealed class SnowInteractionsTest
             cover.SetDepth(map.Grid, near, Deep);
             cover.SetDepth(map.Grid, far, Deep);
             plank = server.EntMan.SpawnEntity("MaterialWoodPlank1", new EntityCoordinates(map.Grid, new Vector2(-1.5f, -0.5f)));
-            server.System<FlammableSystem>().Ignite(plank, plank);
-            Assert.That(server.EntMan.GetComponent<FlammableComponent>(plank).OnFire, "Precondition: the plank didn't catch.");
+            // Forge-Change: MaterialWoodPlank lacks Flammable (Monolith#4831 not ported); add it to test burning snow interaction.
+            var plankFlammable = server.EntMan.EnsureComponent<FlammableComponent>(plank);
+            plankFlammable.AlwaysCombustible = true;
+            plankFlammable.FirestacksOnIgnite = 5f;
+            plankFlammable.FirestackFade = 0f;
+            server.System<FlammableSystem>().Ignite(plank, plank, plankFlammable);
+            Assert.That(plankFlammable.OnFire, "Precondition: the plank didn't catch.");
         });
 
         await server.WaitRunTicks(pair.SecondsToTicks(12));

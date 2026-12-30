@@ -24,6 +24,7 @@ public sealed partial class LivingNpcCombatSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private WFCrewSystem _crew = default!;
+    [Dependency] private WoundDamageRoutingSystem _wounds = default!;
     [Dependency] private IRobustRandom _random = default!;
 
     private const float ShootingRange = 6f;
@@ -31,19 +32,16 @@ public sealed partial class LivingNpcCombatSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<LivingNpcComponent, DamageChangedEvent>(OnDamage);
-        SubscribeLocalEvent<LivingNpcComponent, PartDamageModifyEvent>(OnPartDamage);
+        SubscribeLocalEvent<LivingNpcComponent, BeforeDamageChangedEvent>(OnBeforeDamage,
+            before: [typeof(WoundDamageRoutingSystem)]);
     }
 
-    private void OnDamage(Entity<LivingNpcComponent> ent, ref DamageChangedEvent args)
+    private void OnBeforeDamage(Entity<LivingNpcComponent> ent, ref BeforeDamageChangedEvent args)
     {
-        if (args.DamageIncreased)
-            OnAttacked(ent, args.Origin);
-    }
+        // The wound system's routed pass raises this again for the same hit.
+        if (args.Cancelled || _wounds.IsRouting(ent) || !args.Damage.AnyPositive())
+            return;
 
-    /// <summary>Bodies with wounds take hits on their parts, and only this event says who dealt them.</summary>
-    private void OnPartDamage(Entity<LivingNpcComponent> ent, ref PartDamageModifyEvent args)
-    {
         OnAttacked(ent, args.Origin);
     }
 

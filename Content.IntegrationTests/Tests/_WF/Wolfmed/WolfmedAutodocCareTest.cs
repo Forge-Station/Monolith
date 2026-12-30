@@ -38,7 +38,7 @@ public sealed class WolfmedAutodocCareTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: care test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

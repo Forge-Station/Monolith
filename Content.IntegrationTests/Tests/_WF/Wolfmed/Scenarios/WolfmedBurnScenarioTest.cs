@@ -193,7 +193,8 @@ public sealed class WolfmedBurnScenarioTest : WolfmedGameTest
 
         Assert.Multiple(() =>
         {
-            Assert.That(totalHeat, Is.InRange(150f, 500f), "the fire landed far from the Heat measured (252).");
+            // Forge-Change: this fork does not have Monolith#4831 (pre-#4831 fire heats the body directly and lands ~1600-1800 Heat).
+            Assert.That(totalHeat, Is.InRange(1200f, 2200f), "the fire landed far from the pre-#4831 Heat measured (~1750).");
             Assert.That(fireOut, Is.GreaterThan(0), "the fire never went out.");
             Assert.That(downed, Is.True, "the fire never put the patient down.");
         });

@@ -60,8 +60,11 @@ public sealed class MobileDrydockBerthTest
         track.Parents.Add(em.GetComponent<TransformComponent>(uid).ParentUid);
         if (em.TryGetComponent(uid, out MapGridComponent grid))
             track.GridTicks.Add(grid.LastModifiedTick.Value);
-        // The grid settle marker and the cargo load are server-only and come and go on their own once-a-second scans.
-        track.ComponentSets.Add(string.Join(",", em.GetComponents(uid).Where(c => c is not (WFGridSettleComponent or WFCargoLoadComponent))
+        // The grid settle marker, cargo load, and Mono/Forge cleanup trackers come and go on their own periodic scans.
+        track.ComponentSets.Add(string.Join(",", em.GetComponents(uid)
+            .Where(c => c is not (WFGridSettleComponent or WFCargoLoadComponent
+                or Content.Server._Mono.Cleanup.ShuttleIdleCleanupComponent
+                or Content.Server._Mono.Cleanup.GridCleanupGridComponent))
             .Select(c => c.GetType().Name).OrderBy(n => n)));
     }
 

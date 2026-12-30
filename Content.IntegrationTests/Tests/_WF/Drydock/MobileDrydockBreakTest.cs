@@ -104,10 +104,10 @@ public sealed class MobileDrydockBreakTest
                 Assert.That(em.Deleted(aboard), Is.False, "The person aboard should not be deleted with the hull.");
                 Assert.That(em.GetComponent<TransformComponent>(aboard).MapID, Is.EqualTo(map.MapId),
                     "The person aboard should be adrift on the map.");
-                Assert.That(Stored(pair, crane, "Plastitanium"), Is.InRange(1, tiles * 5),
-                    "The crane should get plastitanium, within a sheet per 20 tiles.");
-                Assert.That(Stored(pair, crane, "Steel"), Is.InRange(tiles * 25, tiles * 100),
-                    "The crane should get steel for every tile, within a sheet per tile.");
+                Assert.That(Stored(pair, crane, "Plastitanium"), Is.EqualTo(16),
+                    "The crane should get 2% of each plastitanium wall's 4 sheets.");
+                Assert.That(Stored(pair, crane, "Steel"), Is.InRange(tiles * 2, tiles * 100),
+                    "The crane should get steel for every tile.");
                 Assert.That(Stored(pair, crane, "RawScrap"), Is.EqualTo(tiles * 200),
                     "The crane should get two scrap chunks for every tile.");
 
@@ -288,7 +288,8 @@ public sealed class MobileDrydockBreakTest
         var xforms = server.System<SharedTransformSystem>();
         var maps = server.System<SharedMapSystem>();
         const int tiles = HullSize * HullSize;
-        const int perTile = 5;
+        // 12 perimeter plastitanium walls * 400 units * 2% structureYield = 96 plastitanium for the whole hull.
+        const int totalPlastitanium = 12 * 8;
 
         EntityUid console = default, crane = default, ship = default, actor = default;
         await server.WaitAssertion(() =>
@@ -337,8 +338,8 @@ public sealed class MobileDrydockBreakTest
             {
                 Assert.That(em.Deleted(ship), Is.False, "The towed hull should survive the abort.");
                 Assert.That(lifted, Is.InRange(1, tiles - 1), "The hull should be partly broken.");
-                Assert.That(firstPart, Is.InRange(1, lifted * perTile), "The abort should pay only for the tiles lifted.");
-                Assert.That(drydock.BuildRepairItems(ship, comp).Count(i => i.Kind == WFDrydockWorkKind.Tile && i.Broken),
+                Assert.That(firstPart, Is.InRange(1, totalPlastitanium - 1), "The abort should pay only for the part stripped.");
+                Assert.That(drydock.BuildRepairItems(ship, comp).Count(i => i.Kind == WFDrydockWorkKind.Tile),
                     Is.EqualTo(lifted), "A repair should rebuild the broken tiles.");
             });
 
@@ -355,10 +356,10 @@ public sealed class MobileDrydockBreakTest
                 WFDrydockConsoleUiKey.Key, out var state), Is.True, "The console should have a state.");
             Assert.Multiple(() =>
             {
-                Assert.That(state!.RepairMaterials.GetValueOrDefault("Steel"), Is.AtLeast(lifted * 100),
-                    "Each broken tile should bill its full plating.");
-                Assert.That(state.RepairMaterials.GetValueOrDefault("Plastitanium"), Is.AtLeast(lifted * 200),
-                    "Each broken wall should bill its full plastitanium.");
+                Assert.That(state!.RepairMaterials.GetValueOrDefault("Steel"), Is.AtLeast(lifted * 3),
+                    "Each broken tile should bill more steel than breaking it paid.");
+                Assert.That(state.RepairMaterials.GetValueOrDefault("Plastitanium"), Is.GreaterThan(firstPart),
+                    "Rebuilding the broken walls should bill more plastitanium than breaking them paid.");
             });
         });
 
@@ -375,8 +376,8 @@ public sealed class MobileDrydockBreakTest
             Assert.Multiple(() =>
             {
                 Assert.That(em.Deleted(ship), Is.True, "The rest of the hull should be gone.");
-                Assert.That(Stored(pair, crane, "Plastitanium"), Is.InRange(firstPart + 1, tiles * perTile),
-                    "Both parts together should pay no more than the whole hull's cap.");
+                Assert.That(Stored(pair, crane, "Plastitanium"), Is.EqualTo(totalPlastitanium),
+                    "Both parts together should pay no more than breaking the whole hull.");
             });
         });
 

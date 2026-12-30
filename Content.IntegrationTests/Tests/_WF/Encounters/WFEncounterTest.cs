@@ -551,7 +551,9 @@ public sealed partial class WFEncounterTest : InteractionTest
             var grid = Server.System<SharedMapSystem>().CreateGridEntity(MapData.MapId);
             Server.System<SharedMapSystem>().SetTile(grid, Vector2i.Zero, new Tile(1));
             var trader = SEntMan.SpawnAtPosition("WFTraderWanderer", new EntityCoordinates(grid.Owner, new Vector2(0.5f)));
-            Assert.That(SEntMan.HasComponent<Content.Shared.Damage.Components.GodmodeComponent>(trader), Is.False, "This trader can be killed.");
+            var killable = SEntMan.GetComponent<Content.Shared._WF.Traders.TraderComponent>(trader).Killable;
+            Assert.That(SEntMan.HasComponent<Content.Shared.Damage.Components.GodmodeComponent>(trader), Is.EqualTo(!killable),
+                "Trader godmode must match its Killable setting."); // Forge-Change: WFTraderWanderer is temporarily unkillable on CA
 
             var shops = Server.System<Content.Server._WF.Traders.TraderShopSystem>();
             var shop = SEntMan.GetComponent<Content.Shared._WF.Traders.TraderShopComponent>(trader);

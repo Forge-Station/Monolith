@@ -200,6 +200,10 @@ public sealed partial class WFPlanetPoiSystem
                     record.Sites.Add(site);
                     created.Add(site.Signal);
                 }
+                catch (OperationCanceledException)
+                {
+                    throw;
+                }
                 catch (Exception error) when (!TerminatingOrDeleted(ground))
                 {
                     Log.Error($"{entry.Name} on {ToPrettyString(ground)} failed and is skipped: {error}");
@@ -284,6 +288,10 @@ public sealed partial class WFPlanetPoiSystem
             record.RoamerRadius = radius - table.EdgeMargin;
             record.RoamerInner = table.CentreClear + RoamerClearance;
             record.NetworkReady = true;
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
         }
         catch (Exception error)
         {

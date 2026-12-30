@@ -36,7 +36,7 @@ public sealed class PodBloodTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: test blood
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

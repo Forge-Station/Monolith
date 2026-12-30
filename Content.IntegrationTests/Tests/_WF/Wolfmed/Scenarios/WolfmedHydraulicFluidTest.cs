@@ -64,7 +64,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
   parent: WFMachineAutodoc
   suffix: hydraulic test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

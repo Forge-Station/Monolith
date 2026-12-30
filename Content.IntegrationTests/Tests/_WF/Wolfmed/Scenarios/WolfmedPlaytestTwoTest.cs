@@ -45,6 +45,7 @@ public sealed class WolfmedPlaytestTwoTest : WolfmedGameTest
         await OverrideCVar(Side.Server, WolfmedCVars.PainFaintCooldown, 50f);
         await OverrideCVar(Side.Server, WolfmedCVars.AmbientPartCapFraction, 0.8f);
         await OverrideCVar(Side.Server, WolfmedCVars.CrawlFloor, CrawlFloor);
+        await OverrideCVar(Side.Server, WolfmedCVars.ArrestShockBlood, 0f); // Forge-Change: pin Wolfgate default (Forge raises it to 0.5)
     }
 
     private WolfmedConsciousnessComponent Consc(EntityUid body) => SEntMan.GetComponent<WolfmedConsciousnessComponent>(body);

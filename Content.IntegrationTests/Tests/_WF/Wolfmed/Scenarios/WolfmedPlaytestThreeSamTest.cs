@@ -44,7 +44,7 @@ public sealed class WolfmedPlaytestThreeSamTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: playtest 3 sam
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

@@ -76,9 +76,9 @@ public sealed class StructuralCrashTest
     }
 
     // Three sizes of shipyard hull.
-    [TestCase("/SharedMaps/_Mono/Shuttles/Civilian/autumn.yml")]
+    [TestCase("/SharedMaps/_Mono/Shuttles/autumn.yml")]
     [TestCase("/SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml")]
-    [TestCase("/SharedMaps/_Mono/Shuttles/Scrapyard/mudskipper.yml")]
+    [TestCase("/SharedMaps/_Mono/Shuttles/Scrap/mudskipper.yml")]
     public async Task RealHullLayoutsHaveBoundedFractures(string path)
     {
         await using var pair = await PoolManager.GetServerClient();
@@ -112,10 +112,14 @@ public sealed class StructuralCrashTest
         var hull = await BuildHull(pair, em.GetComponent<MapComponent>(ground).MapId);
         await MapInitHull(pair, hull);
         var originalTiles = 0;
+        var sectionOffsets = new Dictionary<EntityUid, Vector2i>();
         await server.WaitAssertion(() =>
         {
-            server.System<SharedTransformSystem>().SetWorldRotation(hull, Angle.FromDegrees(rotation));
+            var xforms = server.System<SharedTransformSystem>();
+            xforms.SetWorldRotation(hull, Angle.FromDegrees(rotation));
             var grid = em.GetComponent<MapGridComponent>(hull);
+            Matrix3x2.Invert(xforms.GetWorldMatrix(hull), out var invHullMatrix);
+            var origTileSize = grid.TileSize;
             var maps = server.System<SharedMapSystem>();
             var tiles = maps.GetAllTilesEnumerator(hull, grid);
             while (tiles.MoveNext(out _)) originalTiles++;
@@ -138,6 +142,19 @@ public sealed class StructuralCrashTest
             Assert.That(em.HasComponent<KnockedDownComponent>(standing), Is.True);
             flight.StructuralCrash((hull, grid), 1f);
             Assert.That(em.GetComponent<DamageableComponent>(standing).TotalDamage, Is.EqualTo(standingDamage));
+
+            // Forge-Change: RobustToolbox recenters split fragment grids; record each section's offset back to the hull's frame before they drift.
+            var secQuery = em.EntityQueryEnumerator<MapGridComponent, WFSkidComponent>();
+            while (secQuery.MoveNext(out var secUid, out var secGrid, out _))
+            {
+                if (em.GetComponent<TransformComponent>(secUid).MapUid != ground) continue;
+                var secTiles = maps.GetAllTilesEnumerator(secUid, secGrid);
+                if (!secTiles.MoveNext(out var first)) continue;
+                var worldCentre = maps.GridTileToWorldPos(secUid, secGrid, first.Value.GridIndices);
+                var local = Vector2.Transform(worldCentre, invHullMatrix);
+                var origIndices = new Vector2i((int) MathF.Floor(local.X / origTileSize), (int) MathF.Floor(local.Y / origTileSize));
+                sectionOffsets[secUid] = origIndices - first.Value.GridIndices;
+            }
         });
         await server.WaitRunTicks(12);
         await server.WaitAssertion(() =>
@@ -165,11 +182,12 @@ public sealed class StructuralCrashTest
                 var grind = em.GetComponent<AudioComponent>(skid.Loop!.Value);
                 Assert.That(grind.FileName, Is.EqualTo("/Audio/_WF/Planets/Flight/ground_grind_loop.ogg"));
                 Assert.That(grind.Params.MaxDistance, Is.GreaterThanOrEqualTo(80f));
+                var offset = sectionOffsets[uid];
                 var tiles = server.System<SharedMapSystem>().GetAllTilesEnumerator(uid, grid);
                 while (tiles.MoveNext(out var tile))
                 {
                     remaining++;
-                    Assert.That(ownedTiles.Add(tile.Value.GridIndices), Is.True, "Each original seam cell must belong to exactly one section.");
+                    Assert.That(ownedTiles.Add(tile.Value.GridIndices + offset), Is.True, "Each original seam cell must belong to exactly one section.");
                     if (tile.Value.Tile.TypeId == latticeType) latticeTiles++;
                 }
             }

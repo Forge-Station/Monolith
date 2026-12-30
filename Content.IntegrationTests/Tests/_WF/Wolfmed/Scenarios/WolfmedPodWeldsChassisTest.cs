@@ -42,7 +42,7 @@ public sealed class WolfmedPodWeldsChassisTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: weld test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

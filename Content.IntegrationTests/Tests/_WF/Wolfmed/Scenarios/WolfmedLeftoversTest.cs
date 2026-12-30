@@ -45,7 +45,7 @@ public sealed class WolfmedLeftoversTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: leftovers test
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

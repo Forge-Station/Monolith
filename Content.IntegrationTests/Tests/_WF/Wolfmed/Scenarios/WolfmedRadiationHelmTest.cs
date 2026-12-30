@@ -33,12 +33,14 @@ public sealed class WolfmedRadiationHelmTest : WolfmedGameTest
             s.SetAir(map.MapUid, true);
             s.KeepGrid(map.Grid);
             var consoles = SEntMan.System<ShuttleConsoleSystem>();
-            pilot = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
+            // Forge-Change: spawn at tile centre (0.5, 0.5) so distance to snapped anchored helm (1.5, 0.5) is 1.0 m <= DownedReach (1.5 m).
+            var pilotCoords = map.GridCoords.Offset(new Vector2(0.5f, 0.5f));
+            pilot = SEntMan.SpawnEntity("MobHuman", pilotCoords);
             helm = SEntMan.SpawnEntity("ComputerShuttle", map.GridCoords.Offset(new Vector2(1f, 0f)));
             SEntMan.EnsureComponent<PilotComponent>(pilot);
             consoles.AddPilot(helm, pilot, SEntMan.GetComponent<ShuttleConsoleComponent>(helm));
 
-            bleeder = SEntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0f, 3f)));
+            bleeder = SEntMan.SpawnEntity("MobHuman", pilotCoords.Offset(new Vector2(0f, 3f)));
             otherHelm = SEntMan.SpawnEntity("ComputerShuttle", map.GridCoords.Offset(new Vector2(1f, 3f)));
             SEntMan.EnsureComponent<PilotComponent>(bleeder);
             consoles.AddPilot(otherHelm, bleeder, SEntMan.GetComponent<ShuttleConsoleComponent>(otherHelm));

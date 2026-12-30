@@ -55,7 +55,7 @@ public sealed class PlanetCampTest
             foreach (var (name, camp, faction) in new[]
                      {
                          ("wf-poi-reaver-encampment", "WFCampReavers", "PirateNF"),
-                         ("wf-poi-ads-control-site", "WFCampAds", "WFAds"),
+                         // Forge-Change: WFCampAds is removed from planet tables (#Forge-Change-delete in tables.yml).
                      })
             {
                 Assert.That(record.Sites.Count(site => site.Name == name), Is.EqualTo(1), $"Merak has no {name}.");
@@ -87,7 +87,8 @@ public sealed class PlanetCampTest
             int Count(string id) => entities.EntityQuery<MetaDataComponent>()
                 .Count(meta => meta.EntityPrototype?.ID == id && entities.GetComponent<TransformComponent>(meta.Owner).MapID == map);
             Assert.That(Count("Bonfire"), Is.GreaterThanOrEqualTo(1), "The Reavers have no campfire.");
-            Assert.That(Count("AU14TallFloodlight"), Is.GreaterThanOrEqualTo(3), "The camps aren't lit.");
+            // Forge-Change: without WFCampAds, WFCampReavers spawns 2-3 working/broken floodlights.
+            Assert.That(Count("AU14TallFloodlight") + Count("AU14FloodlightBroken"), Is.GreaterThanOrEqualTo(2), "The camps aren't lit.");
 
             // No two tents, fires or other footprinted props of a camp lie on each other.
             var footprints = prototypes.EnumeratePrototypes<WFPlanetCampPrototype>()

@@ -119,7 +119,11 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
             return;
 
         loc.SetCulture(culture);
-        loc.SetFallbackCulture(wolfgate ? GameCulture : WolfgateCulture);
+        // Wolfgate en-US tests must not fall back to ru-RU, or ss14-ru ent-* overrides replace YAML English names.
+        if (wolfgate)
+            loc.SetFallbackCulture();
+        else
+            loc.SetFallbackCulture(WolfgateCulture);
 
         // Prototype names are cached in the culture they were first read in, and the engine has no public flush.
         for (var type = loc.GetType(); type != null; type = type.BaseType)

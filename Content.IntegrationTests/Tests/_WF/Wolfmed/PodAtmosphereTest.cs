@@ -53,7 +53,7 @@ public sealed class PodAtmosphereTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: test air
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

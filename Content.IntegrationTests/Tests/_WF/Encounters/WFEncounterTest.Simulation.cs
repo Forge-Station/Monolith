@@ -345,12 +345,15 @@ public sealed partial class WFEncounterTest
             await Until(() =>
             {
                 var ship = Ship(encounter);
-                if (!ship.Virtual)
+                if (!ship.Virtual && !ship.Building) // Forge-Change: wait until staged crew build finishes and fires WFEncounterShipSpawnedEvent
                     return true;
 
-                markWhenSpawned = ship.Extort!.Mark;
-                spawnedAt = (Server.System<SharedTransformSystem>().GetWorldPosition(ship.Grid)
-                             - Server.System<SharedTransformSystem>().GetWorldPosition(grid)).Length();
+                if (ship.Virtual)
+                {
+                    markWhenSpawned = ship.Extort!.Mark;
+                    spawnedAt = (Server.System<SharedTransformSystem>().GetWorldPosition(ship.Grid)
+                                 - Server.System<SharedTransformSystem>().GetWorldPosition(grid)).Length();
+                }
                 return false;
             }, 120, "It closes on its mark and is spawned on the way.");
             await Server.WaitAssertion(() =>

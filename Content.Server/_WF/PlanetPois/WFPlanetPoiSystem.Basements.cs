@@ -135,6 +135,10 @@ public sealed partial class WFPlanetPoiSystem
 
             return shafts;
         }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
         catch (Exception error) when (!TerminatingOrDeleted(ground))
         {
             Log.Warning($"Basement of {entry.Name} on {ToPrettyString(ground)} was left out: {error.Message}");

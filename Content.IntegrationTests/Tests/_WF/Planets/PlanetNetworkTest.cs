@@ -314,9 +314,23 @@ public sealed class PlanetNetworkTest
 
         await MoveTo(pair, ship, sector.Stack.Orbit, Vector2.Zero);
 
+        // Forge-Change: Forge disables same-map FTL jumps by default (ForgeCCVars.FtlSameMapJumps = false).
         await server.WaitAssertion(() =>
-            Assert.That(shuttles.CanFTLTo(ship, orbitMapId, EntityUid.Invalid), Is.True,
-                "A hull already on the orbit layer must still be able to target its own map."));
+        {
+            var sameMap = server.CfgMan.GetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.FtlSameMapJumps);
+            Assert.That(shuttles.CanFTLTo(ship, orbitMapId, EntityUid.Invalid), Is.EqualTo(sameMap),
+                "Same-map orbit FTL must follow ForgeCCVars.FtlSameMapJumps.");
+            server.CfgMan.SetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.FtlSameMapJumps, true);
+            try
+            {
+                Assert.That(shuttles.CanFTLTo(ship, orbitMapId, EntityUid.Invalid), Is.True,
+                    "A hull already on the orbit layer must still be able to target its own map when same-map FTL is enabled.");
+            }
+            finally
+            {
+                server.CfgMan.SetCVar(Content.Shared._Forge.CCVars.ForgeCCVars.FtlSameMapJumps, sameMap);
+            }
+        });
 
         await Teardown(pair, sector.Stack.Network);
         await pair.CleanReturnAsync();

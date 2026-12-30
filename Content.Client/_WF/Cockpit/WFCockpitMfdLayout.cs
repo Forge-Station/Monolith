@@ -30,7 +30,7 @@ public static class WFCockpitMfdLayout
 public sealed class WFCockpitMfdSplit : BoxContainer
 {
     /// <summary>Pages shorter than this give the plot <see cref="ShortShare"/> of their height.</summary>
-    public const float ShortHeight = 320;
+    public const float ShortHeight = 380; // Forge-Change: keep 1366x768 swapped dock plot >= 50% of MFD height
     public const float ShortShare = 0.85f;
 
     private readonly Control _plot;

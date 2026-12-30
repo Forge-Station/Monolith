@@ -715,7 +715,7 @@
           Bloodloss: 1
       bloodlossHealDamage:
         types:
-          Bloodloss: -0.25
+          Bloodloss: -1 # WOLFGATE(Wolfmed): matches MobBloodstream / BaseMobShadekin so bloodloss recovers.
     - type: Flammable
       damage:
         types:

@@ -51,7 +51,7 @@ internal static class WFWeaponListChecks
     {
         var tree = Tree(root).ToArray();
         var grid = tree.OfType<WFWeaponGrid>().Single();
-        var scroll = tree.OfType<ScrollContainer>().Single();
+        var scroll = tree.OfType<ScrollContainer>().Where(c => c.VisibleInTree).Single(); // Forge-Change: ignore hidden ShipAmmoPanelHost scroll containers
         Assert.That(scroll.Name, Is.EqualTo("WfWeaponScroll"), $"{context}: the weapon list is the only scrolling region.");
         Assert.That(grid.Parent, Is.SameAs(scroll), context);
         Assert.That(scroll.HScrollEnabled, Is.False, $"{context}: the list scrolls vertically only.");

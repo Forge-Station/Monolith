@@ -111,6 +111,8 @@ public sealed class SiteStashTest
             var damage = 0f;
             await server.WaitPost(() =>
             {
+                // Forge-Change: WFPoiMechanic has killable: false (enables Godmode), temporarily disable it to verify sleep preserves damage.
+                server.System<Content.Shared.Damage.Systems.SharedGodmodeSystem>().DisableGodmode(keeper);
                 var hurt = new DamageSpecifier { DamageDict = { ["Blunt"] = 7 } };
                 server.System<DamageableSystem>().TryChangeDamage(keeper, hurt, true);
                 damage = entMan.GetComponent<DamageableComponent>(keeper).TotalDamage.Float();

@@ -1,15 +1,31 @@
 # The star-system spawner looks these up by id. The registry names them and pins them to the sector map.
 - type: entity
   id: StarEntity
+  name: Star # Renamed at spawn
   categories: [ HideSpawnMenu ]
   components:
+  - type: WarpPoint
+  - type: FTLSmashImmune
+  - type: FTLBeacon
+  - type: IFF
+    color: '#FFD27F'
+  # WOLFGATE(Planets): a hull that passes over it would carry it along
   - type: Transform
+    gridTraversal: false
 
 - type: entity
   id: PlanetEntity
+  name: Planet # Renamed at spawn
   categories: [ HideSpawnMenu ]
   components:
+  - type: WarpPoint
+  - type: FTLSmashImmune
+  - type: FTLBeacon
+  - type: IFF
+    color: '#7FB2FF'
+  # WOLFGATE(Planets): a hull that passes over it would carry it along
   - type: Transform
+    gridTraversal: false
 
 - type: entity
   id: StarSystemKyphrus

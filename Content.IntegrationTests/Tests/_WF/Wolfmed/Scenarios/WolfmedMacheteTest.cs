@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
+using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server._WF.Wolfmed.Consciousness;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._WF.Wolfmed.Body;
@@ -30,6 +31,7 @@ public sealed class WolfmedMacheteTest : WolfmedGameTest
     [TestCase("RMCMobSkrell", 32f)]
     public async Task MacheteHitsToTheChestTest(string proto, float slash)
     {
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f); // Forge-Change: tests organ-reach survival, not Forge traumatic shock
         var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default, attacker = default;

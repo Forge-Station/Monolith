@@ -44,7 +44,7 @@ public sealed class PodAntibioticsTest : WolfmedGameTest
   parent: WFMachineAutodoc
   suffix: test antibiotics
   components:
-  - type: Autodoc
+  - type: WolfmedAutodoc
     stepTime: 0.02
     bestStepTime: 0.02
     malfunctionChance: 0

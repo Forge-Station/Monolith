@@ -48,7 +48,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </remarks>
 [TestFixture]
 [TestOf(typeof(WolfmedConsciousnessSystem))]
-public sealed class WolfmedCauseScenarioTest : GameTest
+public sealed class WolfmedCauseScenarioTest : WolfmedGameTest
 {
     private const float Band = 0.2f;
     private const float FaintSeconds = 20f;
@@ -131,7 +131,7 @@ public sealed class WolfmedCauseScenarioTest : GameTest
     public async Task PainScenarioTest()
     {
         await PinPain();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var alerts = SEntMan.System<WolfmedConditionAlertSystem>();
         EntityUid a = default;
@@ -337,7 +337,7 @@ public sealed class WolfmedCauseScenarioTest : GameTest
         await OverrideCVar(Side.Server, WolfmedCVars.PainFaintCooldown, ShippedCooldown);
         // Forge-Change: the budget is for pain faints; fire would otherwise hold the patient under by traumatic shock.
         await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         EntityUid a = default;
 
@@ -456,7 +456,7 @@ public sealed class WolfmedCauseScenarioTest : GameTest
         // Revival pass: P13's plain-sum arithmetic; the falloff that now weights the parts has its own test.
         await OverrideCVar(Side.Server, WolfmedCVars.PainSpreadFalloff, 1f);
         await PinPain();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid a = default;
 
         await Server.WaitPost(() => a = SEntMan.SpawnEntity("MobHuman", map.GridCoords));
@@ -524,7 +524,7 @@ public sealed class WolfmedCauseScenarioTest : GameTest
     public async Task OverlappingCausesTest()
     {
         await PinPain();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var alerts = SEntMan.System<WolfmedConditionAlertSystem>();
         EntityUid a = default;
@@ -751,7 +751,7 @@ public sealed class WolfmedCauseScenarioTest : GameTest
     public async Task IpcShutdownScenarioTest()
     {
         await PinPain();
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var s = new WolfmedScenario(SEntMan);
         var alerts = SEntMan.System<WolfmedConditionAlertSystem>();
         var slots = SEntMan.System<ItemSlotsSystem>();

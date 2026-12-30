@@ -53,7 +53,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
 /// </summary>
 [TestFixture]
 [TestOf(typeof(WolfmedFluidPackSystem))]
-public sealed class WolfmedHydraulicFluidTest : GameTest
+public sealed class WolfmedHydraulicFluidTest : WolfmedGameTest
 {
     private static readonly ProtoId<AutodocReagentsPrototype> WFWolfmedAutodocReagentsProto = "WFWolfmedAutodocReagents";
 
@@ -298,7 +298,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
         });
 
         // The pod refuses the oil pack with its reagent-ignored line and uses a hydraulic pack.
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid human = default;
         Entity<AutodocComponent> pod = default, humanPod = default;
         var level = 0f;
@@ -430,7 +430,7 @@ public sealed class WolfmedHydraulicFluidTest : GameTest
     public async Task DryChassisShutsDownTest()
     {
         await OverrideCVar(Side.Server, WolfmedCVars.Consciousness, true);
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         EntityUid ipc = default;
 
         await Server.WaitAssertion(() =>

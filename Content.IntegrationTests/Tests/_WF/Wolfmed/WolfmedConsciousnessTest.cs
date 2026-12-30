@@ -101,6 +101,8 @@ public sealed class WolfmedConsciousnessTest : WolfmedGameTest
     [Test]
     public async Task DamageTotalsNeverCritAWoundHostTest()
     {
+        // Forge-Change: disable Forge traumatic shock (torso/head brute+burn knockout) while testing raw MobThresholds gating.
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();

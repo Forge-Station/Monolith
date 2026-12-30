@@ -68,7 +68,7 @@ public sealed partial class MindSystem : SharedMindSystem
         // VisitingMindComponent's own terminating handler (UnVisit) returns the player to that body. Which of the two
         // handlers runs first depends on component index ordering, so without this the mind could be detached from its
         // body whenever this handler happened to run first.
-        if (mind.VisitingEntity == uid)
+        if (mind.VisitingEntity == uid && mind.OwnedEntity != uid)
             return;
 
         // If the player is currently visiting some other entity, simply attach to that entity.
@@ -258,7 +258,7 @@ public sealed partial class MindSystem : SharedMindSystem
         }
 
         // Don't do the full deletion cleanup if we're transferring to our VisitingEntity
-        if (alreadyAttached)
+        if (alreadyAttached || entity != null && entity == mind.VisitingEntity) // Forge-Change: also detach VisitingMind when transferring a sessionless/SSD mind to its visited entity
         {
             // Set VisitingEntity null first so the removal of VisitingMind doesn't get through Unvisit() and delete what we're visiting.
             // Yes this control flow sucks.

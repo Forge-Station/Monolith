@@ -163,7 +163,7 @@ public sealed class WolfmedBallisticWoundTest : WolfmedGameTest
             var rules = entities.System<WolfmedWoundRuleSystem>();
             var body = entities.SpawnEntity("MobHuman", map.GridCoords);
             var gun = entities.SpawnEntity("MobHuman", map.GridCoords);
-            var slug = entities.SpawnEntity("Magnum45", map.GridCoords); // Piercing 35, railgun-class.
+            var slug = entities.SpawnEntity("Coilgun134x92mm", map.GridCoords); // Forge-Change: Magnum45 removed on Forge; Piercing 65 hitscan slug
             var beam = entities.SpawnEntity("RedLaser", map.GridCoords); // Heat 18.
 
             Assert.Multiple(() =>

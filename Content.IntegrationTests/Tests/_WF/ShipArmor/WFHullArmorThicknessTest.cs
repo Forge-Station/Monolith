@@ -15,10 +15,10 @@ public sealed class WFHullArmorThicknessTest
 {
     private static readonly (string Id, int Thickness)[] Expected =
     {
-        ("WallPlastitanium", 10),
-        ("WallPlastitaniumDiagonal", 10),
-        ("WallPlastitaniumOutpost", 10),
-        ("WallPlastitaniumDiagonalOutpost", 10),
+        ("WallPlastitanium", 3), // Forge-Change: Forge plastitanium wall thickness
+        ("WallPlastitaniumDiagonal", 5), // Forge-Change: Forge diagonal plastitanium wall thickness
+        ("WallPlastitaniumOutpost", 3), // Forge-Change: inherits WallPlastitanium on Forge
+        ("WallPlastitaniumDiagonalOutpost", 5), // Forge-Change: inherits WallPlastitaniumDiagonal on Forge
         ("WFWallDurasteel", 13),
         ("WFWallDurasteelDiagonal", 13),
         ("WFWallDurasteelCapital", 15),

@@ -10,6 +10,7 @@
   name: subspecies-name-protovulp
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoVulp
@@ -176,6 +177,7 @@
   name: subspecies-name-protovox
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoVox
@@ -262,6 +264,7 @@
   name: subspecies-name-protothaven
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoThaven
@@ -345,6 +348,7 @@
   name: subspecies-name-protoslimeperson
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoSlimePerson
@@ -420,6 +424,7 @@
   name: subspecies-name-protokin
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoKin
@@ -505,6 +510,7 @@
   name: subspecies-name-protoresomi
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoResomi
@@ -593,6 +599,7 @@
   name: subspecies-name-protoreptile
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoReptile
@@ -673,6 +680,7 @@
   name: subspecies-name-protomoth
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoMoth
@@ -753,6 +761,7 @@
   name: subspecies-name-protohumie
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoHumie
@@ -828,6 +837,7 @@
   name: subspecies-name-protofeline
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoFeline
@@ -908,6 +918,7 @@
   name: subspecies-name-protodawi
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoDawi
@@ -959,6 +970,7 @@
   name: subspecies-name-protodionae
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoDionae
@@ -1042,6 +1054,7 @@
   name: subspecies-name-protoavali
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoAvali
@@ -1131,6 +1144,7 @@
   name: subspecies-name-protoarachnid
   roundStart: true # Forge: stays playable (it is the body frame of the one Protogen), hidden from the species list by the picker filter
   subspeciesOf: Protogen # Wolfgate: groups it under Protogen in the creator
+  biotype: Synthetic # Forge: Protogens are synthetic
   biotypeLocked: true # Forge: no organic or synthetic choice
   traitsAs: IPC # Forge: IPC traits, not organic ones
   prototype: MobProtoArachnid

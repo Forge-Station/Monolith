@@ -80,7 +80,7 @@ public sealed class WolfmedSpeciesConformanceTest : WolfmedGameTest
             foreach (var species in protoManager.EnumeratePrototypes<SpeciesPrototype>()
                          .Where(species => species.RoundStart)
                          .OrderBy(species => species.ID))
-            foreach (var biotype in new[] { WFBiotype.Organic, WFBiotype.Synthetic })
+            foreach (var biotype in species.BiotypeLocked ? new[] { species.Biotype } : new[] { WFBiotype.Organic, WFBiotype.Synthetic }) // Forge-Change: locked species cannot spawn in the other biotype
             {
                 var id = (species.ID, biotype);
                 native[species.ID] = species.Biotype;

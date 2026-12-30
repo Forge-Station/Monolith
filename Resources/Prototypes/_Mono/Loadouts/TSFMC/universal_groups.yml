@@ -832,11 +832,13 @@
   - WFRMCLoadoutArmorM3Scout
   - WFRMCLoadoutArmorM70Flak
   - WFRMCLoadoutArmorM3Officer
+  - WFRMCLoadoutArmorM3CO # Forge-Change: Colonel armor in shared TsfmcOuterClothing group
   - WFRMCLoadoutCoatService
   - WFRMCLoadoutCoatTanker
   - WFRMCLoadoutCoatPilot
   - WFRMCLoadoutCoatDressEnlisted
   - WFRMCLoadoutCoatDressSenior
+  - WFRMCLoadoutCoatDressGeneral # Forge-Change: Colonel dress coat in shared TsfmcOuterClothing group
   - WFRMCLoadoutGhillie
   - WFRMCLoadoutGhillieUDEP
   - WFRMCLoadoutCoatSnow

@@ -2,6 +2,7 @@
 - type: guideEntry
   id: WFLoreChoir
   name: wf-lore-entry-choir
+  lore: true # Forge-Change: WFLoreForbidden parent was not ported
   text: "/ServerInfo/_WF/LoreBook/Threats/Choir.xml"
   unease: 0.35
 

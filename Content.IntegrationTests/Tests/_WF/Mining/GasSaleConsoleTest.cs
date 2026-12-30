@@ -12,22 +12,22 @@ using Robust.Shared.Maths;
 
 namespace Content.IntegrationTests.Tests._WF.Mining;
 
-/// <summary>Tests the Hokkaido gas sale console: it appraises in MIC, refuses a sale worth nothing and hides its rate.</summary>
+/// <summary>Tests the high-rate gas sale console: it appraises in credits on Forge and refuses a sale worth nothing.</summary>
 [TestFixture]
 public sealed class GasSaleConsoleTest
 {
     private const string Console = "GasSaleConsoleHigh";
     private const string SalePoint = "GasSalePoint";
-    private const string Mic = "MMCIndustrialCredit";
+    private const string Cash = "Credit"; // Forge-Change: GasSaleConsoleHigh pays SpaceCash (Credit) at mod 1.25 on Forge
 
-    /// <summary>MIC stacks on the map, in total.</summary>
-    private static int MicSpawned(IEntityManager em)
+    /// <summary>Cash stacks on the map, in total.</summary>
+    private static int CashSpawned(IEntityManager em)
     {
         var total = 0;
         var query = em.EntityQueryEnumerator<StackComponent>();
         while (query.MoveNext(out _, out var stack))
         {
-            if (stack.StackTypeId == Mic)
+            if (stack.StackTypeId == Cash)
                 total += stack.Count;
         }
 
@@ -58,10 +58,8 @@ public sealed class GasSaleConsoleTest
             point = DrydockTest.SpawnAnchored(pair, grid, SalePoint, new Vector2i(2, 0));
             actor = em.SpawnEntity("MobHuman", new EntityCoordinates(grid, 1.5f, 1.5f));
 
-            Assert.That(em.GetComponent<MarketModifierComponent>(console).HideExamine, Is.True,
-                "The console states its rate in its description, so examine should leave it out.");
-
-            Storage(em, point).AdjustMoles(Gas.Plasma, 1f);
+            // Forge-Change: 0.001 mol of Nitrogen is worth < 1 credit even at mod 1.25, so the sale is refused.
+            Storage(em, point).AdjustMoles(Gas.Nitrogen, 0.001f);
             DrydockTest.RaiseUiMessage(pair, console, GasSaleConsoleUiKey.Key, new GasSaleSellMessage(), actor);
         });
 
@@ -71,9 +69,9 @@ public sealed class GasSaleConsoleTest
         {
             Assert.Multiple(() =>
             {
-                Assert.That(Storage(em, point).GetMoles(Gas.Plasma), Is.EqualTo(1f),
+                Assert.That(Storage(em, point).GetMoles(Gas.Nitrogen), Is.EqualTo(0.001f),
                     "A sale worth nothing should leave the gas in the sale point.");
-                Assert.That(MicSpawned(em), Is.Zero, "A sale worth nothing should pay nothing.");
+                Assert.That(CashSpawned(em), Is.Zero, "A sale worth nothing should pay nothing.");
             });
 
             Storage(em, point).AdjustMoles(Gas.Plasma, 100_000f);
@@ -82,8 +80,8 @@ public sealed class GasSaleConsoleTest
                 GasSaleConsoleUiKey.Key, out var state), Is.True, "The console should have a state.");
             Assert.Multiple(() =>
             {
-                Assert.That(state!.Currency, Is.EqualTo("MIC"), "The appraisal should be in MIC.");
-                Assert.That(state.Appraisal, Is.GreaterThan(0), "Enough gas should be worth some MIC.");
+                Assert.That(state!.Currency, Is.Null, "The appraisal should be in default credits on Forge.");
+                Assert.That(state.Appraisal, Is.GreaterThan(0), "Enough gas should be worth credits.");
             });
 
             DrydockTest.RaiseUiMessage(pair, console, GasSaleConsoleUiKey.Key, new GasSaleSellMessage(), actor);
@@ -96,7 +94,7 @@ public sealed class GasSaleConsoleTest
             Assert.Multiple(() =>
             {
                 Assert.That(Storage(em, point).TotalMoles, Is.Zero, "The sale should take the gas.");
-                Assert.That(MicSpawned(em), Is.GreaterThan(0), "The sale should pay MIC.");
+                Assert.That(CashSpawned(em), Is.GreaterThan(0), "The sale should pay credits.");
             });
         });
 

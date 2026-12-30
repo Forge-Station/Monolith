@@ -8,3 +8,4 @@
   - type: Physics
     bodyType: Static
   - type: XenoEgg
+    planted: true

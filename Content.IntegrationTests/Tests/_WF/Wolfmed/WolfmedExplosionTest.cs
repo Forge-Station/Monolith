@@ -39,18 +39,55 @@ public sealed class WolfmedExplosionTest : WolfmedGameTest
     // the abstract ClothingArmorPlate gives exactly the holder, the storage and the container and nothing else.
     // ArmorPlateBlunt_Slash absorbs Blunt at ratio 1 (armor_plates.yml), i.e. a full block, and has
     // maxDurability 150, comfortably above the 40 this test throws at it.
+    // Forge-Change: self-contained ArmorPlateHolder carrier since Forge replaced ClothingArmorPlate with ForgePlateCarrier (which skips explosions).
     [TestPrototypes]
     private const string Prototypes = @"
 - type: entity
   id: WolfmedPlateVest
-  parent: ClothingArmorPlate
   name: ""wolfmed test plate carrier""
   components:
+  - type: ArmorPlateHolder
+  - type: Storage
+    maxItemSize: Normal
+    grid:
+    - 0,0,1,1
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        showEnts: False
+        occludes: True
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
   - type: Clothing
     slots: [outerClothing]
   - type: StorageFill
     contents:
-    - id: ArmorPlateBlunt_Slash
+    - id: WolfmedTestBluntPlate
+
+- type: entity
+  parent: BaseItem
+  id: WolfmedTestBluntPlate
+  name: ""wolfmed test blunt plate""
+  components:
+  - type: Item
+    size: Normal
+  - type: ArmorPlateItem
+    maxDurability: 150
+    damageToPlate:
+      Blunt: 1
+      Slash: 1
+      Piercing: 1
+      Heat: 1
+    absorptionRatios:
+      Blunt: 1
+      Slash: 1
+      Piercing: 0
+      Heat: 0
+  - type: Damageable
+    damageContainer: Inorganic
 ";
 
     /// <summary>

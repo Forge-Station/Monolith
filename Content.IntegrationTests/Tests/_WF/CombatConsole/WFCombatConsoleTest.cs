@@ -1108,7 +1108,7 @@ public sealed class WFCombatConsoleTest
         var nearby = (System.Collections.IList) Activator.CreateInstance(nearbyType)!;
         var personType = nearbyType.GenericTypeArguments[0];
         for (var index = 0; index < 12; index++)
-            nearby.Add(Activator.CreateInstance(personType, new object[] { door, $"Nearby crew {index + 1}", true, true }));
+            nearby.Add(Activator.CreateInstance(personType, new object[] { door, $"Nearby crew {index + 1}", true, true, false })); // Forge-Change: NearbyPerson has 5th bool Held parameter
         rebuildNearby.Invoke(screen, new object[] { true, nearby });
         var node = new ShipAccessDoorNode(door, "Forward compartment airlock", new Vector2(3, -2), WFDoorAccessRule.PlayersOrCode, true);
         typeof(ShipAccessScreen).GetMethod("RebuildDoor", flags)!

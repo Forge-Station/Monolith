@@ -39,7 +39,7 @@
 
 - type: entity
   abstract: true
-  parent: [ CyberneticPartBase, BaseLeftArm ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseLeftArm ] # WOLFGATE(Wolfmed): metallic edible profile
   id: LeftArmCyberneticBase
   components:
   - type: Sprite
@@ -53,7 +53,7 @@
 
 - type: entity
   abstract: true
-  parent: [ CyberneticPartBase, BaseRightArm ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightArm ] # WOLFGATE(Wolfmed): metallic edible profile
   id: RightArmCyberneticBase
   components:
   - type: Sprite
@@ -67,7 +67,7 @@
 
 - type: entity
   abstract: true
-  parent: [ CyberneticPartBase, BaseLeftLeg ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseLeftLeg ] # WOLFGATE(Wolfmed): metallic edible profile
   id: LeftLegCyberneticBase
   components:
   - type: Sprite
@@ -81,7 +81,7 @@
 
 - type: entity
   abstract: true
-  parent: [ CyberneticPartBase, BaseRightLeg ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightLeg ] # WOLFGATE(Wolfmed): metallic edible profile
   id: RightLegCyberneticBase
   components:
   - type: Sprite
@@ -94,7 +94,7 @@
     id: RightFootCybernetic
 
 - type: entity
-  parent: [ CyberneticPartBase, BaseLeftHand ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseLeftHand ] # WOLFGATE(Wolfmed): metallic edible profile
   id: LeftHandCybernetic
   name: cybernetic left hand
   components:
@@ -102,7 +102,7 @@
     baseLayerId: MobCyberneticBishopLHand
 
 - type: entity
-  parent: [ CyberneticPartBase, BaseRightHand ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightHand ] # WOLFGATE(Wolfmed): metallic edible profile
   id: RightHandCybernetic
   name: cybernetic right hand
   components:
@@ -110,7 +110,7 @@
     baseLayerId: MobCyberneticBishopRHand
 
 - type: entity
-  parent: [ CyberneticPartBase, BaseLeftFoot ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseLeftFoot ] # WOLFGATE(Wolfmed): metallic edible profile
   id: LeftFootCybernetic
   name: cybernetic left foot
   components:
@@ -118,7 +118,7 @@
     baseLayerId: MobCyberneticBishopLFoot
 
 - type: entity
-  parent: [ CyberneticPartBase, BaseRightFoot ]
+  parent: [ CyberneticPartBase, BaseEdibleCyberneticLimb, BaseRightFoot ] # WOLFGATE(Wolfmed): metallic edible profile
   id: RightFootCybernetic
   name: cybernetic right foot
   components:

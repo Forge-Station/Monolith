@@ -6,11 +6,18 @@
   - type: Food
     requiresSpecialDigestion: true
     delay: 3
+  - type: Extractable
+    grindableSolutionName: limb
   - type: FlavorProfile
     flavors:
     - metallic
   - type: SolutionContainerManager
     solutions:
+      limb:
+        maxVol: 10
+        reagents:
+        - ReagentId: Iron
+          Quantity: 10
       food:
         maxVol: 10
         reagents:

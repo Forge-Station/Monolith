@@ -135,7 +135,11 @@ public sealed partial class WFEncounterTest
             Assert.That(contract!.Reward, Is.EqualTo(20000));
             Assert.That(contract.Category, Is.EqualTo(BountyContractCategory.Criminal));
             Assert.That(bounty.Fugitive, Is.Not.Null);
-            Assert.That(contract.Name, Is.EqualTo(SEntMan.GetComponent<MetaDataComponent>(bounty.Fugitive!.Value).EntityName),
+            // Forge-Change: BountyContractSystem truncates names to MaxNameLength (32); en-US lacks Russian name datasets so raw keys exceed 32 chars.
+            var expectedName = SEntMan.GetComponent<MetaDataComponent>(bounty.Fugitive!.Value).EntityName;
+            if (expectedName.Length > SharedBountyContractSystem.MaxNameLength)
+                expectedName = expectedName[..SharedBountyContractSystem.MaxNameLength];
+            Assert.That(contract.Name, Is.EqualTo(expectedName),
                 "A warrant on a captain carries the wanted man's own name.");
             Assert.That(contract.Vessel, Is.EqualTo(SEntMan.GetComponent<MetaDataComponent>(comp.Ships["runner"].Grid).EntityName));
             Assert.That(SEntMan.HasComponent<WFEncounterBountyTargetComponent>(bounty.Fugitive.Value), Is.True, "He is flagged as the target.");

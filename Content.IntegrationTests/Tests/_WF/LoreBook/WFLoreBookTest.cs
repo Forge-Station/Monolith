@@ -71,7 +71,8 @@ public sealed class WFLoreBookTest
         {
             Assert.Multiple(() =>
             {
-                foreach (var id in new[] { "BasicLore", "Timeline", "Factions", "TSFMC_Entry", "TSFMC_SOP", "WFAsf", "MonoStarSystem", "Aerumna", "WFLoreCarcinoma", "WFLoreThreats", "WFLoreXenonids", "WFLoreForbidden", "WFLoreUnmooring", "WFLoreChoir" })
+                // Forge-Change: BasicLore is Forge guidebook lore; WFLoreXenonids and WFLoreForbidden were not ported
+                foreach (var id in new[] { "WFLorePrimer", "Timeline", "Factions", "TSFMC_Entry", "TSFMC_SOP", "WFAsf", "MonoStarSystem", "Aerumna", "WFLoreCarcinoma", "WFLoreMonolith", "WFLoreUnmooring", "WFLoreChoir" })
                     Assert.That(lore.IsLore(id), $"{id} is a lore page.");
 
                 foreach (var id in new[] { "WFAds", "Smuggling", "WFFactionsGuide", "WFLoreBookGuide", "WFPlanetFlight", "WFRemadeGuide" })
@@ -148,10 +149,11 @@ public sealed class WFLoreBookTest
         await client.WaitAssertion(() =>
         {
             // A child of a linked prototype inherits its page.
-            var uniform = client.EntMan.Spawn("ClothingUniformTSFMCCrocus", MapCoordinates.Nullspace);
-            Assert.That(lore.TryGetEntityLore(uniform, out var entry), "The Crocus uniform inherits the TSF page from its parent.");
-            Assert.That(entry.Id, Is.EqualTo("TSFMC_Entry"));
-            client.EntMan.DeleteEntity(uniform);
+            // Forge-Change: WFLoreLinkTsf was not ported; verify inheritance via WFMaterialExoticMatter1 -> WFMaterialExoticMatter
+            var exotic = client.EntMan.Spawn("WFMaterialExoticMatter1", MapCoordinates.Nullspace);
+            Assert.That(lore.TryGetEntityLore(exotic, out var entry), "Exotic matter stack inherits the Unmooring page from its parent.");
+            Assert.That(entry.Id, Is.EqualTo("WFLoreUnmooring"));
+            client.EntMan.DeleteEntity(exotic);
 
             var book = ui.GetUIController<WFLoreBookUIController>();
             var guide = ui.GetUIController<GuidebookUIController>();
@@ -161,8 +163,8 @@ public sealed class WFLoreBookTest
             Assert.That(window, Is.Not.Null, "The lore book opened.");
             Assert.That(window!.Current?.Id, Is.EqualTo("Kyphrus"));
 
-            book.Open("WFLoreXenonids");
-            Assert.That(window.Current?.Id, Is.EqualTo("WFLoreXenonids"), "Opening again turns the open book.");
+            book.Open("WFLoreMonolith"); // Forge-Change: WFLoreXenonids was not ported
+            Assert.That(window.Current?.Id, Is.EqualTo("WFLoreMonolith"), "Opening again turns the open book.");
 
             // A guide link from inside the book leaves it alone.
             window.HandleClick("WFLoreCarcinoma");

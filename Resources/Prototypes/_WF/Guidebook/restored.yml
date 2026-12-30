@@ -65,3 +65,10 @@
   name: wf-lore-entry-unmooring
   text: "/ServerInfo/_WF/LoreBook/StarSystem/Unmooring.xml"
   unease: 0.3
+# Prototypes/_WF/LoreBook/lore.yml guideEntry WFLoreMonolith
+- type: guideEntry
+  id: WFLoreMonolith
+  name: wf-lore-entry-monolith
+  lore: true # Forge-Change: WFLoreForbidden parent was not ported
+  text: "/ServerInfo/_WF/LoreBook/Threats/Monolith.xml"
+  unease: 0.3

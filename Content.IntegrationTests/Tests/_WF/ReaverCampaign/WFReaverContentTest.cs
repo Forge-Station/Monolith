@@ -65,6 +65,9 @@ public sealed class WFReaverContentTest
             Assert.That(factions, Is.Not.Empty);
             foreach (var faction in factions)
             {
+                if (IsTest(faction.ID) || faction.ID.Contains("WFTest")) // Forge-Change: skip test-only beacon factions
+                    continue;
+
                 if (faction.Company is { } company)
                     Assert.That(prototypes.HasIndex(company), Is.True, $"{faction.ID}: company {company}");
 

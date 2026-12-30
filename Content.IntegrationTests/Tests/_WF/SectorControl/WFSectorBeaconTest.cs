@@ -5,6 +5,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Content.Server._WF.SectorControl.Components;
 using Content.Server._WF.SectorControl.Systems;
+using Content.Server.Administration.Managers;
 using Content.Shared._Mono.Company;
 using Content.Shared._WF.SectorControl;
 using Content.Shared.Damage;
@@ -53,11 +54,32 @@ public sealed class WFSectorBeaconTest : WFSectorTestBase
   playerBeacons: true
 ";
 
+    private bool _wasAdmin;
+
+    [SetUp]
+    public async Task DeAdminPlayer()
+    {
+        // Forge-Change: the pooled test session connects as host admin; beacon tests exercise a normal player.
+        await Server.WaitPost(() =>
+        {
+            var admins = Server.ResolveDependency<IAdminManager>();
+            _wasAdmin = ServerSession != null && admins.IsAdmin(ServerSession);
+            if (_wasAdmin)
+                admins.DeAdmin(ServerSession!);
+        });
+    }
+
     [TearDown]
     public async Task ResetBeacons()
     {
         await Server.WaitAssertion(() =>
         {
+            if (_wasAdmin && ServerSession != null)
+            {
+                Server.ResolveDependency<IAdminManager>().ReAdmin(ServerSession);
+                _wasAdmin = false;
+            }
+
             var doomed = new List<EntityUid>();
             var query = SEntMan.AllEntityQueryEnumerator<WFSectorBeaconComponent>();
             while (query.MoveNext(out var uid, out _))
@@ -85,7 +107,9 @@ public sealed class WFSectorBeaconTest : WFSectorTestBase
             var factions = prototypes.EnumeratePrototypes<WFSectorFactionPrototype>().ToList();
             foreach (var company in prototypes.EnumeratePrototypes<CompanyPrototype>())
             {
-                if (company.ID == "None")
+                // Forge-Change: exclude None, removed PDV stubs, disabled NPC/restored stubs, and test-only companies without player beacons
+                if (company.ID is "None" or "PDVCivilian" or "PDVHighComm" or "TSFCivilian" or "WFAshfallReavers"
+                    || company.ID.StartsWith("WFTest"))
                     continue;
 
                 Assert.That(factions.Any(faction => faction.PlayerBeacons && faction.Company == company.ID), Is.True, company.ID);

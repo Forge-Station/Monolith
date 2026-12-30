@@ -6,6 +6,7 @@ using Content.Shared._WF.CCVar;
 using Content.Shared._WF.ShipAccess;
 using Content.Shared.Access.Components;
 using Content.Shared.Database;
+using Content.Shared.DeviceLinking.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Popups;
 using Robust.Server.Player;
@@ -41,6 +42,8 @@ public sealed partial class WFShipAccessServerSystem : EntitySystem
         SubscribeLocalEvent<DoorComponent, AnchorStateChangedEvent>(OnDoorAnchorChanged);
         SubscribeLocalEvent<EntityStorageComponent, EntParentChangedMessage>(OnStorageParentChanged);
         SubscribeLocalEvent<EntityStorageComponent, AnchorStateChangedEvent>(OnStorageAnchorChanged);
+        SubscribeLocalEvent<SignalSwitchComponent, EntParentChangedMessage>(OnSwitchParentChanged);
+        SubscribeLocalEvent<SignalSwitchComponent, AnchorStateChangedEvent>(OnSwitchAnchorChanged);
         InitializeConsole();
         InitializeDoors();
         InitializeCodes();
@@ -267,6 +270,17 @@ public sealed partial class WFShipAccessServerSystem : EntitySystem
     }
 
     private void OnStorageAnchorChanged(Entity<EntityStorageComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (!args.Detaching)
+            QueueReader(ent);
+    }
+
+    private void OnSwitchParentChanged(Entity<SignalSwitchComponent> ent, ref EntParentChangedMessage args)
+    {
+        QueueReader(ent);
+    }
+
+    private void OnSwitchAnchorChanged(Entity<SignalSwitchComponent> ent, ref AnchorStateChangedEvent args)
     {
         if (!args.Detaching)
             QueueReader(ent);

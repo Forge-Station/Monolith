@@ -114,7 +114,8 @@ public sealed class NpcFacingTest
         var hits = 0;
         var lastDamage = 0f;
         var trace = new StringBuilder();
-        for (var tick = 0; tick < 420; tick++)
+        // Sample the approach and three swings before injuries can put the target on the floor.
+        for (var tick = 0; tick < 1200 && hits < 3; tick++)
         {
             await server.WaitRunTicks(1);
             await server.WaitPost(() =>
@@ -146,7 +147,7 @@ public sealed class NpcFacingTest
         {
             var noRotate = entMan.HasComponent<NoRotateOnMoveComponent>(zombie);
             Assert.That(entMan.HasComponent<ActiveNPCComponent>(zombie), Is.True, "The zombie never woke.");
-            Assert.That(hits, Is.GreaterThan(1), "The zombie never kept hitting the player.");
+            Assert.That(hits, Is.EqualTo(3), "The zombie never kept hitting the player.");
             Assert.That(worstWalk, Is.LessThan(60), $"The zombie walked up to {worstWalk:0} degrees off the way it looked (NoRotateOnMove: {noRotate}).");
             Assert.That(worstHit, Is.LessThan(60), $"The zombie hit the player looking up to {worstHit:0} degrees away (NoRotateOnMove: {noRotate}).{trace}");
         });

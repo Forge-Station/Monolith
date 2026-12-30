@@ -20,7 +20,7 @@ namespace Content.IntegrationTests.Tests._WF.Wolfmed;
 /// parses args[2] as <c>ignoreResistances</c> and goes through Wolfmed's routing instead of the flat path.
 /// </remarks>
 [TestFixture]
-public sealed class WolfmedDamageCommandTest : GameTest
+public sealed class WolfmedDamageCommandTest : WolfmedGameTest
 {
     /// <summary>
     /// Spawns a human the test map's vacuum can't bruise: a pressure tick lands 2 Blunt and 0.4 Heat on some part, and
@@ -36,7 +36,7 @@ public sealed class WolfmedDamageCommandTest : GameTest
     [Test]
     public async Task DamageCommandHitsTheNamedPartTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var entities = Server.EntMan;
 
         EntityUid body = default;
@@ -71,7 +71,7 @@ public sealed class WolfmedDamageCommandTest : GameTest
     [Test]
     public async Task DamageCommandPassesTheAmbientCeilingTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var entities = Server.EntMan;
 
         EntityUid admin = default, ambient = default;
@@ -111,7 +111,7 @@ public sealed class WolfmedDamageCommandTest : GameTest
     [Test]
     public async Task DamageCommandWithoutAPartStillWorksTest()
     {
-        var map = await Pair.CreateTestMap();
+        var map = await CreateTestMap();
         var entities = Server.EntMan;
 
         EntityUid body = default;

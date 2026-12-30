@@ -27,11 +27,12 @@ public sealed class WFReaverGameModeTest : WFReaverTestBase
             var protos = Server.ResolveDependency<IPrototypeManager>();
             var ashfall = protos.Index<GamePresetPrototype>("WFContestedSector");
             var standard = protos.Index<GamePresetPrototype>("MonoStandard");
-            Assert.That(ashfall.ShowInVote, Is.True);
+            Assert.That(ashfall.ShowInVote, Is.False); // Forge-Change: Contested Sector is intentionally hidden from vote on Forge
             Assert.That(ashfall.Rules, Is.SupersetOf(standard.Rules));
+            Assert.That(ashfall.Rules, Does.Contain("StarSystemKyphrus")); // Forge-Change: MonoStandard omits StarSystemKyphrus on Forge
             Assert.That(ashfall.Rules, Does.Contain("WFReaverCampaignRule"));
             Assert.That(ashfall.Rules, Does.Contain("WFAdsCampaignRule"));
-            Assert.That(ashfall.Rules.Count, Is.EqualTo(standard.Rules.Count + 2));
+            Assert.That(ashfall.Rules.Count, Is.EqualTo(standard.Rules.Count + 3));
         });
     }
 

@@ -72,6 +72,8 @@ public sealed class WolfmedEviscerationTest : WolfmedGameTest
     [Test]
     public async Task BigSlashOnACappedTorsoEviscerationTest()
     {
+        // Forge-Change: disable Forge traumatic shock so a 200-Slash capped torso stays Alive before the evisceration hit.
+        await OverrideCVar(Side.Server, Content.Shared._Forge.CCVars.ForgeCCVars.TraumaOut, 0f);
         var server = Pair.Server;
         await server.WaitIdleAsync();
         var entities = server.ResolveDependency<IEntityManager>();

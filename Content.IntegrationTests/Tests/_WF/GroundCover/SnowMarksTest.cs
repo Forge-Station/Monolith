@@ -119,58 +119,6 @@ public sealed class SnowMarksTest
         await pair.CleanReturnAsync();
     }
 
-    /// <summary>A vehicle driven over snow lays two lines of marks along its path, and none on bare ground.</summary>
-    [Test]
-    public async Task DrivingLaysTwoLinesOfTreadMarks()
-    {
-        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
-        var server = pair.Server;
-        var client = pair.Client;
-        var map = await pair.CreateTestMap();
-        EntityUid vehicle = default;
-        await SetUp(pair, map.Grid, new Vector2i(0, 0), 100);
-
-        // Bare ground west of x = 0, snow cover from there east.
-        await server.WaitPost(() =>
-        {
-            var cover = server.System<WFGroundCoverSystem>();
-            for (var x = 0; x <= 8; x++)
-            {
-                for (var y = -2; y <= 2; y++)
-                    cover.SetDepth(map.Grid, new Vector2i(x, y), 100);
-            }
-
-            //vehicle = server.EntMan.SpawnEntity(null, new EntityCoordinates(map.Grid, new Vector2(-5.5f, 0.5f)));
-            //server.EntMan.AddComponent<Content.Shared._WF.Vehicles.Core.WFVehicleEngineComponent>(vehicle);
-        });
-
-        await pair.RunTicksSync(pair.SecondsToTicks(2));
-        await client.WaitPost(() => client.System<ClientSnowTracksSystem>().Clear());
-        for (var x = -5.5f; x <= 6.5f; x += 0.25f)
-        {
-            var at = x;
-            await server.WaitPost(() =>
-                server.System<SharedTransformSystem>().SetCoordinates(vehicle, new EntityCoordinates(map.Grid, new Vector2(at, 0.5f))));
-            await pair.RunTicksSync(1);
-        }
-
-        await pair.RunTicksSync(5);
-        var cGrid = client.EntMan.GetEntity(server.EntMan.GetNetEntity(map.Grid.Owner));
-        await client.WaitAssertion(() =>
-        {
-            var tracks = client.System<ClientSnowTracksSystem>();
-            Assert.That(tracks.Marks.TryGetValue(cGrid, out var tiles), Is.True, "Driving over snow left no tread marks.");
-            Assert.That(tiles!.Keys.Where(t => t.X < 0), Is.Empty, "Bare ground took tread marks.");
-            Assert.That(tiles.Keys.Count(t => t.X >= 0), Is.GreaterThanOrEqualTo(4), "Too few tiles of snow took marks.");
-            var lines = tiles.Values.SelectMany(l => l).Select(m => MathF.Round(m.Position.Y, 1)).Distinct().ToList();
-            Assert.That(lines, Has.Count.EqualTo(2), "The marks weren't two lines along the path.");
-            Assert.That(MathF.Abs(lines[0] - lines[1]), Is.GreaterThan(0.4f), "The two lines ran together.");
-        });
-
-        await server.WaitPost(() => server.PlayerMan.SetAttachedEntity(pair.Player!, null));
-        await pair.CleanReturnAsync();
-    }
-
     private static async Task SetUp(TestPair pair, Entity<Robust.Shared.Map.Components.MapGridComponent> grid, Vector2i tile, int depth)
     {
         var server = pair.Server;

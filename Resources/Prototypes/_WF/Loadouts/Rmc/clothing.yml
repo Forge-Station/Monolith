@@ -65,6 +65,12 @@
     outerClothing: WFRMCArmorXM4
 - type: loadout
   id: WFRMCLoadoutArmorM3CO
+  # Forge-Change-Start: lock CO armor to Colonel (JobSheriff) inside TsfmcOuterClothing
+  effects:
+  - !type:WFRoleWhitelistLoadoutEffect
+    roles:
+    - JobSheriff
+  # Forge-Change-End
   equipment:
     outerClothing: WFRMCArmorM3CO
 - type: loadout
@@ -110,6 +116,12 @@
     outerClothing: WFRMCCoatDressSenior
 - type: loadout
   id: WFRMCLoadoutCoatDressGeneral
+  # Forge-Change-Start: lock general dress coat to Colonel (JobSheriff) inside TsfmcOuterClothing
+  effects:
+  - !type:WFRoleWhitelistLoadoutEffect
+    roles:
+    - JobSheriff
+  # Forge-Change-End
   equipment:
     outerClothing: WFRMCCoatDressGeneral
 - type: loadout

@@ -87,6 +87,8 @@ public abstract class WFReaverTestBase : WFSectorTestBase
   raidInterval: [ 30m ]
   threatScale: [ 1, 1, 1.1, 1.2, 1.35, 1.5 ]
   maxThreatScale: 1.25
+  # Forge-Change: wider 60km SectorRadius raises FoundAt(Home) nearness score to ~32; keep Tier 2 threshold above it
+  tierThresholds: [ 12, 35, 55, 80, 105 ]
   strongholdBounty: [ 5000, 6000, 7000, 8000, 9000, 10000 ]
   patrolBounty: 2000
   retakeBounty: [ 1000, 1100, 1200, 1300, 1400, 1500 ]

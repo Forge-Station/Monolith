@@ -148,7 +148,7 @@ public sealed class WolfmedReagentAuditTest : WolfmedGameTest
     }
 
     private IReadOnlyList<EntityEffect> Effects(string reagent) =>
-        SProtoMan.Index<ReagentPrototype>(reagent).Metabolisms!["Medicine"].Effects;
+        SProtoMan.Index<ReagentPrototype>(reagent).Metabolisms!.Values.SelectMany(group => group.Effects).ToList(); // Forge-Change: Saline metabolizes under Drink on Forge
 
     private EntityEffectReagentArgs Args(EntityUid body) =>
         new(body, SEntMan, null, null, FixedPoint2.New(1), null, null, FixedPoint2.New(1));

@@ -1,5 +1,7 @@
 using System.Linq;
 using Content.Server.Body.Components;
+using Content.Shared._EinsteinEngines.Silicon.Components; // Forge-Change
+using Content.Shared._HL.Silicons.Synths.Battery; // Forge-Change
 using Content.Shared._WF.Biotype;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -78,7 +80,7 @@ public sealed partial class WFBiotypeSystem : SharedWFBiotypeSystem
         var current = GetBiotype(mob);
 
         // The default profile a humanoid loads as it spawns chose nothing, so the mob is taken as it was built.
-        if (stored == WFBiotype.Default && marker == null)
+        if (stored == WFBiotype.Default && marker == null && !species.BiotypeLocked) // Forge-Change: locked species convert even on Default
             effective = current;
 
         // A mob that already is the effective biotype (its species' own mob, or one converted before) is left alone.
@@ -90,8 +92,8 @@ public sealed partial class WFBiotypeSystem : SharedWFBiotypeSystem
                 return;
             }
 
-            // Converted back to its species' own biotype, it gets its species' own body.
-            var native = effective == species.Biotype;
+            // Converted back to the species' own mob prototype biotype, it gets its species' own body.
+            var native = effective == PrototypeBiotype(species); // Forge-Change: species with organic base mob and synthetic biotype still need the overlay body
             var body = native && SpeciesBody(species) is { } own ? own : overlay.Body;
             Convert(mob, overlay, body);
             applied = native ? null : overlay.ID;
@@ -120,6 +122,19 @@ public sealed partial class WFBiotypeSystem : SharedWFBiotypeSystem
             ? body.Prototype
             : null;
     }
+
+    // Forge-Change-Start: determine the biotype baked into the species' mob prototype (before any overlay conversion)
+    private WFBiotype PrototypeBiotype(SpeciesPrototype species)
+    {
+        if (!Proto.TryIndex(species.Prototype, out var mob))
+            return species.Biotype;
+
+        return mob.Components.ContainsKey(_factory.GetComponentName<SiliconComponent>()) ||
+               mob.Components.ContainsKey(_factory.GetComponentName<SynthBatteryComponent>())
+            ? WFBiotype.Synthetic
+            : WFBiotype.Organic;
+    }
+    // Forge-Change-End
 
     /// <summary>Strips, adds and replaces the overlay's components, then rebuilds the body as the given prototype.</summary>
     private void Convert(EntityUid mob, WFBiotypePrototype overlay, ProtoId<BodyPrototype> body)

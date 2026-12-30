@@ -15,7 +15,7 @@
   # Sells above what the unpacked pod appraises at (its 2500 plus the board, parts and tools, under 4,000),
   # so selling the pod never pays. Buying one from John Wolfgate or a vendor costs what skipping tier 3 research is worth.
   - type: StaticPrice
-    price: 4500
+    price: 8000 # Forge-Change: must exceed unpacked pod appraisal (~5500) so unpacking and selling never profits
     vendPrice: 150000
 
 - type: entity

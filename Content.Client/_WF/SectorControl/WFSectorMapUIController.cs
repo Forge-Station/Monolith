@@ -83,6 +83,7 @@ public sealed partial class WFSectorMapUIController : UIController, IOnStateEnte
             return;
 
         button.Icon = EntityManager.System<SpriteSystem>().Frame0(ButtonIcon);
+        button.ToolTip = Loc.GetString("wf-sector-map-button-tooltip"); // Forge-Change: refresh tooltip in active locale
         button.Pressed = _window != null;
         button.OnPressed += ButtonPressed;
     }

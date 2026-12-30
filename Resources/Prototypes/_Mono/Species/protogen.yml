@@ -7,6 +7,7 @@
   defaultSkinTone: "#ffda93"
   markingLimits: MobProtogenMarkingLimits
   dollPrototype: MobProtogenDummy
+  biotype: Synthetic # Forge-Change: Protogens are synthetic
   biotypeLocked: true # Forge-Change: no organic or synthetic choice
   traitsAs: IPC # Forge-Change: IPC traits, not organic ones
   skinColoration: Hues

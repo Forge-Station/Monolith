@@ -187,3 +187,9 @@ ForgeSpawnPointTsfAmbassador: null
 ForgeSpawnPointConsul: null
 TsfAmbassadorIDCard: null
 TsfAmbassadorPDA: null
+
+# 2026-12-30: removed PDV and black market prototypes still referenced by old POI maps
+ComputerBlackMarketBankATM: null
+SpawnPointPDVCivilian: null
+StationAdminBankATMBlackMarket: null
+SurveillanceCameraRouterWirelessPDV: null

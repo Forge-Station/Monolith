@@ -327,9 +327,9 @@ public sealed class WFSectorBeaconSystem : EntitySystem
     private bool Occupied(MapId map, WFSectorCell cell, EntityUid except)
     {
         var query = EntityQueryEnumerator<WFSectorBeaconComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var xform))
+        while (query.MoveNext(out var uid, out var comp, out var xform))
         {
-            if (uid == except || !xform.Anchored || xform.GridUid == null || xform.MapID != map)
+            if (uid == except || !comp.Active || !xform.Anchored || xform.GridUid == null || xform.MapID != map) // Forge-Change: only active beacons occupy a cell
                 continue;
 
             if (_territory.CellOf(new MapCoordinates(_transform.GetWorldPosition(uid), map)) == cell)

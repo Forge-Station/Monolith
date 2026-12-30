@@ -72,6 +72,8 @@ public sealed partial class AtmosphereSystem
         if (air.GetMoles(Gas.Oxygen) < oxygen)
             air.SetMoles(Gas.Oxygen, oxygen);
 
+        air.SetMoles(Gas.Smoke, MathF.Min(air.GetMoles(Gas.Smoke), map.Mixture.GetMoles(Gas.Smoke) * scale));
+
         if (air.Temperature > map.Mixture.Temperature)
             air.Temperature = map.Mixture.Temperature;
 

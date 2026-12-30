@@ -70,7 +70,7 @@ public sealed class WolfmedExecutionTest : WolfmedGameTest
         ("WeaponPistolMk58", WolfmedKillKind.Ballistic, WolfmedKillTier.Weak), // .45 ACP, Piercing 20; its Structural 20 is not counted
         // .357 FMJ is a cartridge that fires a hitscan: the old gun execution read it as zero. 35 x 1.2.
         ("WeaponRevolverPython", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium),
-        ("WeaponRevolverMateba", WolfmedKillKind.Ballistic, WolfmedKillTier.Heavy), // the same round x 3
+        ("WeaponRevolverMateba", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium), // Forge-Change: 44 dmg on Forge (Medium tier)
         ("WeaponSniperRepeater", WolfmedKillKind.Ballistic, WolfmedKillTier.Medium), // and x 1.5 from a lever action
         ("WeaponShotgunSawn", WolfmedKillKind.Ballistic, WolfmedKillTier.Heavy), // buckshot: heavy by its pellets
         ("WeaponLaserGun", WolfmedKillKind.Energy, WolfmedKillTier.Weak), // Heat 22
@@ -244,8 +244,8 @@ public sealed class WolfmedExecutionTest : WolfmedGameTest
             Assert.Multiple(() =>
             {
                 Assert.That(execution.Measure(weapons["WeaponShotgunSawn"], user).Pellets, Is.GreaterThan(1));
-                Assert.That(execution.Measure(weapons["WeaponPistolMk58"], user).Damage, Is.EqualTo(20f).Within(0.01f));
-                Assert.That(execution.Measure(weapons["WeaponRevolverPython"], user).Damage, Is.EqualTo(42f).Within(0.01f));
+                Assert.That(execution.Measure(weapons["WeaponPistolMk58"], user).Damage, Is.EqualTo(25.3f).Within(0.01f)); // Forge-Change: Forge .45 ACP damage balance
+                Assert.That(execution.Measure(weapons["WeaponRevolverPython"], user).Damage, Is.EqualTo(44f).Within(0.01f)); // Forge-Change: Forge .357 magnum damage balance
                 Assert.That(execution.Measure(weapons["UllmanWeaponPulseSniper"], user).Damage, Is.EqualTo(75f).Within(0.01f));
             });
 
@@ -710,7 +710,7 @@ public sealed class WolfmedExecutionTest : WolfmedGameTest
             });
         });
 
-        var medium = await Execute(map, s, "MobHuman", "WeaponSniperRepeater");
+        var medium = await Execute(map, s, "MobHuman", "WeaponSniperRepeater", wield: true); // Forge-Change: requires wield on Forge
         await Server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
@@ -763,7 +763,7 @@ public sealed class WolfmedExecutionTest : WolfmedGameTest
         var s = new WolfmedScenario(SEntMan);
         await Server.WaitPost(() => s.SetAir(map.MapUid, true));
 
-        var scene = await Execute(map, s, "MobHuman", "UllmanWeaponPulseSniper");
+        var scene = await Execute(map, s, "MobHuman", "UllmanWeaponPulseSniper", wield: true); // Forge-Change: requires wield on Forge
         await Server.WaitAssertion(() =>
         {
             var stump = HeadStump(scene.Victim);

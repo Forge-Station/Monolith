@@ -1,6 +1,7 @@
 using Content.Server._Mono.Temperature.Components;
 using Content.Server._Mono.Temperature.Systems;
 using Content.Server._WF.Dormancy;
+using Content.Server._WF.Wolfmed.Consciousness;
 using Content.Server._WF.Wolfmed.Life;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
@@ -46,6 +47,8 @@ public sealed partial class WFWarmthSystem : SharedWFWarmthSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WolfmedBodyTemperatureSystem _bodyTemperature = default!;
+    [Dependency] private WolfmedConsciousnessSystem _consciousness = default!; // Forge-Change
+    [Dependency] private WolfmedShutdownSystem _shutdown = default!; // Forge-Change
     [Dependency] private SharedWolfWeatherSystem _wolfWeather = default!;
 
     private static readonly ProtoId<EmotePrototype> Shiver = "WFWolfmedShiver";
@@ -87,6 +90,10 @@ public sealed partial class WFWarmthSystem : SharedWFWarmthSystem
     public override void Initialize()
     {
         base.Initialize();
+
+        // WOLFGATE(Warmth): both take a new body on the same tick; read before its core is, a chilled skin counted as a chilled core.
+        UpdatesAfter.Add(typeof(WolfmedBodyTemperatureSystem));
+
         SubscribeLocalEvent<WFWarmthComponent, ModifyChangedTemperatureEvent>(OnModifyTemperature);
         SubscribeLocalEvent<WFWarmthComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<WFWarmthComponent, PlayerAttachedEvent>(OnPlayerAttached);
@@ -338,14 +345,24 @@ public sealed partial class WFWarmthSystem : SharedWFWarmthSystem
     /// </summary>
     public (float Cold, float Heat, float Normal) Strain(EntityUid body, TemperatureComponent temperature)
     {
-        if (_bodyTemperature.GetCore(body) is { } core && _bodyTemperature.GetLines(body) is { } lines)
+        // Forge-Change-Start: before WolfmedBodyTemperatureSystem's first bucket tick on a new wound host,
+        // treat its core as normal instead of falling back to chilled surface skin (Wolfgate #1405).
+        var core = _bodyTemperature.GetCore(body);
+        if (core == null && _consciousness.OwnsMobState(body) && !_shutdown.IsMechanical(body) &&
+            _bodyTemperature.GetLines(body) is { } pendingLines)
+        {
+            core = MathF.Max(temperature.CurrentTemperature, pendingLines.Normal);
+        }
+
+        if (core is { } coreTemp && _bodyTemperature.GetLines(body) is { } lines)
         {
             var coldSpan = lines.Normal - lines.ColdDown;
             var heatSpan = lines.HeatDown - lines.Normal;
-            var cold = coldSpan > 0f && !float.IsInfinity(coldSpan) ? (lines.Normal - core) / coldSpan : 0f;
-            var heat = heatSpan > 0f && !float.IsInfinity(heatSpan) ? (core - lines.Normal) / heatSpan : 0f;
+            var cold = coldSpan > 0f && !float.IsInfinity(coldSpan) ? (lines.Normal - coreTemp) / coldSpan : 0f;
+            var heat = heatSpan > 0f && !float.IsInfinity(heatSpan) ? (coreTemp - lines.Normal) / heatSpan : 0f;
             return (MathF.Max(0f, cold), MathF.Max(0f, heat), lines.Normal);
         }
+        // Forge-Change-End
 
         var coldLine = temperature.ParentColdDamageThreshold ?? temperature.ColdDamageThreshold;
         var heatLine = temperature.ParentHeatDamageThreshold ?? temperature.HeatDamageThreshold;

@@ -74,6 +74,7 @@ public sealed class TerrainUnloadTest
             var homeChunk = ChunkOf(Home);
             var first = await Count(pair, world.Ground, Home);
             var firstThings = await Describe(pair, world.Ground, Home);
+            var firstSnapshot = await SnapshotTiles(pair, world.Ground, Home); // Forge-Change
             Assert.That(first.Loaded, Is.True, "Precondition: the ground under the viewer did not load.");
             Assert.That(first.Tiles, Is.GreaterThan(0));
 
@@ -111,12 +112,13 @@ public sealed class TerrainUnloadTest
 
             var back = await Count(pair, world.Ground, Home);
             var after = await Describe(pair, world.Ground, Home);
+            var diag = back.Entities != first.Entities ? await DiagnoseTileDiff(pair, world.Ground, Home, firstSnapshot) : string.Empty; // Forge-Change
             Assert.Multiple(() =>
             {
                 Assert.That(back.Loaded, Is.True, "The ground did not load again when the viewer came back.");
                 Assert.That(back.Tiles, Is.EqualTo(first.Tiles), "The ground came back with different tiles.");
                 Assert.That(back.Entities, Is.EqualTo(first.Entities),
-                    $"The ground came back with different things on it. Before: {firstThings}. After: {after}.");
+                    $"The ground came back with different things on it. Before: {firstThings}. After: {after}. Diag: {diag}");
             });
         }
         finally
@@ -761,6 +763,94 @@ public sealed class TerrainUnloadTest
         });
         return result;
     }
+
+    // Forge-Change-Start: diagnostic snapshot for rare Merak terrain unload mismatch
+    private static async Task<Dictionary<Vector2i, List<string>>> SnapshotTiles(TestPair pair, EntityUid map, Vector2i centre)
+    {
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var result = new Dictionary<Vector2i, List<string>>();
+        await server.WaitPost(() =>
+        {
+            var grid = entMan.GetComponent<MapGridComponent>(map);
+            for (var x = -12; x < 12; x++)
+            for (var y = -12; y < 12; y++)
+            {
+                var index = centre + new Vector2i(x, y);
+                var list = new List<string>();
+                foreach (var uid in maps.GetAnchoredEntities(map, grid, index))
+                {
+                    if (!entMan.HasComponent<PuddleComponent>(uid))
+                        list.Add(entMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID ?? uid.ToString());
+                }
+
+                if (list.Count > 0)
+                {
+                    list.Sort();
+                    result[index] = list;
+                }
+            }
+        });
+        return result;
+    }
+
+    private static async Task<string> DiagnoseTileDiff(TestPair pair, EntityUid map, Vector2i centre, Dictionary<Vector2i, List<string>> before)
+    {
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var biomes = server.System<BiomeSystem>();
+        var report = string.Empty;
+        await server.WaitPost(() =>
+        {
+            var grid = entMan.GetComponent<MapGridComponent>(map);
+            var biome = (map, entMan.GetComponent<BiomeComponent>(map));
+            var entries = new List<string>();
+
+            for (var x = -12; x < 12; x++)
+            for (var y = -12; y < 12; y++)
+            {
+                var index = centre + new Vector2i(x, y);
+                var now = new List<string>();
+                var allAnchored = new List<string>();
+                foreach (var uid in maps.GetAnchoredEntities(map, grid, index))
+                {
+                    var id = entMan.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID ?? uid.ToString();
+                    allAnchored.Add(id);
+                    if (!entMan.HasComponent<PuddleComponent>(uid))
+                        now.Add(id);
+                }
+
+                now.Sort();
+                before.TryGetValue(index, out var prev);
+                var same = (prev == null && now.Count == 0) || (prev != null && prev.SequenceEqual(now));
+                if (same)
+                    continue;
+
+                var loaded = biomes.WfIsChunkLoaded(biome, index);
+                var pinned = biomes.WfIsPinned(biome, index);
+                var empty = !maps.TryGetTileRef(map, grid, index, out var tileRef) || tileRef.Tile.IsEmpty;
+                entries.Add($"{index}[before={string.Join(",", prev ?? new List<string>())};anchored={string.Join(",", allAnchored)};loaded={loaded};pinned={pinned};empty={empty}]");
+            }
+
+            var dynamicNear = new List<string>();
+            var query = entMan.AllEntityQueryEnumerator<TransformComponent, MetaDataComponent>();
+            while (query.MoveNext(out var uid, out var xform, out var meta))
+            {
+                if (xform.ParentUid != map || xform.Anchored)
+                    continue;
+
+                var tile = maps.LocalToTile(map, grid, xform.Coordinates);
+                if (Math.Abs(tile.X - centre.X) <= 14 && Math.Abs(tile.Y - centre.Y) <= 14)
+                    dynamicNear.Add($"{meta.EntityPrototype?.ID ?? uid.ToString()}@{tile}");
+            }
+
+            report = $"{string.Join(" ", entries)} | dynamicNear=[{string.Join(" ", dynamicNear)}]";
+        });
+        return report;
+    }
+    // Forge-Change-End
 
     private static async Task<(bool Loaded, int Tiles, int Entities)> Count(TestPair pair, EntityUid map, Vector2i centre)
     {

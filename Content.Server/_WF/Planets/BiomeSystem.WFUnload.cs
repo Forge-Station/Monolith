@@ -133,8 +133,12 @@ public sealed partial class BiomeSystem
     /// <summary>Looks after one planet layer's unloading; false for any other biome, which upstream's unloader keeps.</summary>
     private bool WfUnload(BiomeComponent biome, EntityUid map, MapGridComponent grid)
     {
-        if (!_wfUnloadEnabled || !HasComp<WFPlanetLayerComponent>(map))
+        if (!HasComp<WFPlanetLayerComponent>(map))
             return false;
+
+        // Forge-Change: when wf.terrain_unload is off, planet layers must not fall back to upstream's UnloadChunks.
+        if (!_wfUnloadEnabled)
+            return true;
 
         // One still generating keeps everything. A preloaded ground keeps its tiles and only stashes its entities.
         if (_wfPreload.IsPreloading(map))

@@ -35,7 +35,7 @@ public sealed partial class ForgeSpaceMobSpawnRule : StationEventSystem<ForgeSpa
         base.Started(rule, ref args);
 
         var map = _territory.SectorMap;
-        if (map == MapId.Nullspace)
+        if (map == MapId.Nullspace || !MapSystem.MapExists(map))
             return;
 
         var min = MathF.Max(0f, rule.Comp1.MinDistance);

@@ -64,7 +64,7 @@ public sealed class ShipHullConstructionTest
             var data = new MapGridData(map.Grid.Owner, map.Grid.Comp, map.GridCoords, map.Tile, Vector2i.Zero);
             // Exercise the native successful-operation branch; tool range and do-after checks are independent.
             typeof(RCDSystem).GetMethod("FinalizeRCDOperation", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .Invoke(em.System<RCDSystem>(), new object?[] { rcd, component, data, Direction.South, rcdWall, rcd, null, AtmosPipeLayer.Primary });
+                .Invoke(em.System<RCDSystem>(), new object[] { rcd, component, data, Direction.South, rcdWall, rcd, null, AtmosPipeLayer.Primary });
         });
         await pair.Server.WaitRunTicks(2);
         await pair.Server.WaitAssertion(() =>
@@ -301,7 +301,7 @@ public sealed class ShipHullConstructionTest
             var data = new MapGridData(map.Grid.Owner, map.Grid.Comp, map.GridCoords, tile, index);
             // Exercise the native successful-operation branch; tool range and do-after checks are independent.
             typeof(RCDSystem).GetMethod("FinalizeRCDOperation", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .Invoke(em.System<RCDSystem>(), new object?[] { rcd, component, data, Direction.South, null, rcd, null, AtmosPipeLayer.Primary });
+                .Invoke(em.System<RCDSystem>(), new object[] { rcd, component, data, Direction.South, null, rcd, null, AtmosPipeLayer.Primary });
         }
     }
 

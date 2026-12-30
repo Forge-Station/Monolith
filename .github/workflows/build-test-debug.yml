@@ -82,18 +82,24 @@ jobs:
       matrix:
         # Pinned: on ubuntu-26.04 the cockpit and console label-width tests fail with the same code.
         os: [ubuntu-24.04]
-        shard: # Forge-Change: split into 8 balanced shards to stay within the 16 GB runner memory limit
-        - forge-wolfmed-core
+        shard: # Forge-Change: split into 12 balanced shards to stay comfortably within the 16 GB runner memory limit
+        - forge-wolfmed-core-a
+        - forge-wolfmed-core-b
         - forge-wolfmed-scenarios
         - forge-planets
         - forge-world
-        - forge-combat
+        - forge-combat-a
+        - forge-combat-b
         - forge-rest-a
         - forge-rest-b
-        - core
+        - forge-rest-c
+        - core-a
+        - core-b
         include:
-        - shard: forge-wolfmed-core
-          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ ShipyardTest"
+        - shard: forge-wolfmed-core-a
+          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
+        - shard: forge-wolfmed-core-b
+          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
         - shard: forge-wolfmed-scenarios
           where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ ShipyardTest"
         # Whole worlds built per test: split Planets from PlanetPois/Caverns/LivingWorld so each fits in runner memory.
@@ -101,16 +107,22 @@ jobs:
           where: "test =~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
         - shard: forge-world
           where: "test =~ 'Tests[.]_WF[.](Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]' && test !~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
-        - shard: forge-combat
-          where: "test =~ 'Tests[.]_WF[.](Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids)[.]' && test !~ ShipyardTest"
+        - shard: forge-combat-a
+          where: "test =~ 'Tests[.]_WF[.](Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|Xenonids)[.]' && test !~ ShipyardTest"
+        - shard: forge-combat-b
+          where: "test =~ 'Tests[.]_WF[.](ReaverCampaign|SectorControl)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-a
           where: "test =~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-b
-          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
-        # Upstream and other forks, plus RoundSetup; Content.Tests runs here too.
-        - shard: core
-          where: "(test !~ 'Tests[.]_WF[.]' || test =~ 'Tests[.]_WF[.]RoundSetup[.]') && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WF[.][N-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
+        - shard: forge-rest-c
+          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|RoundSetup)[.]' && test !~ ShipyardTest"
+        # Upstream and other forks, plus RoundSetup; Content.Tests runs once on core-a.
+        - shard: core-a
+          where: "test !~ 'Tests[.]_WF[.]' && test =~ 'Tests[.][A-M]' && test !~ ShipyardTest"
           unit: true
+        - shard: core-b
+          where: "((test !~ 'Tests[.]_WF[.]' && test !~ 'Tests[.][A-M]') || test =~ 'Tests[.]_WF[.]RoundSetup[.]') && test !~ ShipyardTest"
     # Past the 25 minute hang timeout below, only a lost runner is still going.
     timeout-minutes: 45
     # WOLFGATE END

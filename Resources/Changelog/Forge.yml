@@ -748,3 +748,12 @@ Entries:
   id: 61
   time: '2026-12-31T17:10:54.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/643
+- author: cotofish
+  changes:
+    - type: Add
+      message: увеличен лут на НО наемников.
+    - type: Tweak
+      message: замена герм на НО наемников на стенки.
+  id: 62
+  time: '2026-12-31T17:42:44.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/641

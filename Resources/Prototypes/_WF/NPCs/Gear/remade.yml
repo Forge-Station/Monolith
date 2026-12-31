@@ -1,0 +1,26 @@
+# What the Choir wear on a ship: robes over a black jumpsuit, and a sidearm.
+- type: startingGear
+  id: WFCrewChoirHand
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterRobesCult
+    head: ClothingHeadHatHoodCulthood
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesColorBlack
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WFCrewHeadset
+    id: PassengerIDCard
+- type: startingGear
+  id: WFCrewChoirLeader
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterRobesCult
+    shoes: ClothingShoesColorBlack
+    gloves: ClothingHandsGlovesColorBlack
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WFCrewHeadset
+    id: PassengerIDCard

@@ -100,6 +100,7 @@ ui-bs-transmitter-total-money-received-label = Received:
 ui-bs-transmitter-history-total-money-translated-label = Total Earned:
 ui-bs-transmitter-history-total-energy-received-label = Total Transmitted:
 ui-bs-transmitter-automatic-energy-sales = Automatic Energy Sales
+ui-bs-transmitter-automatic-energy-sales-treasury = Automatic Energy Sales (to the POI owner's treasury)
 ui-bs-transmitter-password = Password:
 
 ui-bs-authentication-title = Authentication

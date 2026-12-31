@@ -184,6 +184,18 @@ nc-store-contract-drone-hunt-action-progress = Proof core: { $progress }/{ $requ
 nc-store-contract-drone-hunt-action-ready = Turn in the proof core to the trader.
 nc-store-contract-drone-hunt-target-lost = The contract combat drone and proof core were lost. The contract has failed.
 
+nc-store-contract-leviathan-hunt-mode = Leviathan hunt
+nc-store-contract-leviathan-hunt-mode-tooltip = Binds to a living deep-space leviathan on accept. Kill it; no trophy turn-in required.
+nc-store-contract-leviathan-hunt-description-bound = Target: { $name }. Sector callsign { $callsign }. Destroy it and claim the bounty.
+nc-store-contract-leviathan-hunt-status-available = A living leviathan will be assigned on accept. Check the sector map for habitat cells.
+nc-store-contract-leviathan-hunt-status-progress = Destroy the leviathan in sector cell { $callsign }.
+nc-store-contract-leviathan-hunt-status-ready = Leviathan destroyed. Return to the trader and claim the reward.
+nc-store-contract-leviathan-hunt-action-available = Accept the leviathan hunt.
+nc-store-contract-leviathan-hunt-action-progress = Kill the marked leviathan.
+nc-store-contract-leviathan-hunt-action-ready = Claim the bounty at the trader.
+nc-store-contract-leviathan-hunt-target-lost = The leviathan was lost before confirmed kill. The contract has failed.
+nc-store-contract-leviathan-hunt-callsign-unknown = ???
+
 nc-store-contract-artifact-study-status-available = A contract artifact will appear after acceptance.
 nc-store-contract-artifact-study-status-active = Fully study the contract artifact.
 nc-store-contract-artifact-study-status-progress = Revealed nodes: { $triggered }/{ $total }. Keep studying the artifact.

@@ -48,9 +48,11 @@ ent-SpawnDungeonMachineFrame = случайная плата
 ent-SpawnDungeonLootCircuitBoard = случайная плата
     .suffix = Экспедиция, Обычная
     .desc = { ent-MarkerBasePlaceFree.desc }
-ent-SpawnDungeonLootSpesos = случайные кредиты
+# Forge-Change-Start: credits are called thalers
+ent-SpawnDungeonLootSpesos = случайные талеры
     .suffix = Экспедиция
     .desc = { ent-MarkerBasePlaceFree.desc }
+# Forge-Change-End
 ent-SpawnDungeonLootMaterialsBasicFull = случайные материалы
     .suffix = Экспедиция, Базовые
     .desc = { ent-MarkerBasePlaceFree.desc }

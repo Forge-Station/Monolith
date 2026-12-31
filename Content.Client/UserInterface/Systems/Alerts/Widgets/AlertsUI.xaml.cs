@@ -112,9 +112,11 @@ public sealed partial class AlertsUI : UIWidget
                 if (alertOrderPrototype != null)
                 {
                     var added = false;
+                    // Forge-Change-Start: the column also holds non-alert controls, such as the crew leader locator
                     foreach (var alertControl in AlertContainer.Children)
                     {
-                        if (alertOrderPrototype.Compare(newAlert, ((AlertControl) alertControl).Alert) >= 0)
+                        if (alertControl is not AlertControl other || alertOrderPrototype.Compare(newAlert, other.Alert) >= 0)
+                        // Forge-Change-End
                             continue;
 
                         var idx = alertControl.GetPositionInParent();

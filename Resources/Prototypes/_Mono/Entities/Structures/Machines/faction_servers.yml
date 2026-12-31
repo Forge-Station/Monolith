@@ -88,6 +88,12 @@
   - type: TechnologyDatabase
     supportedDisciplines:
     - Tsfmc
+    # Forge-Change-Start: Wolfgate split TSF research into these tabs
+    - TsfmcEquipment
+    - TsfmcGear
+    - TsfmcShipyard
+    - TsfmcWeaponry
+    # Forge-Change-End
     - FactionUniversal
     - Industrial
     - Arsenal
@@ -112,6 +118,11 @@
   - type: TechnologyDatabase
     supportedDisciplines:
     - Pdv
+    # Forge-Change-Start: Wolfgate split PDV research into these tabs
+    - RogueEquipment
+    - RogueGear
+    - RogueShipyard
+    # Forge-Change-End
     - FactionUniversal
     - Industrial
     - Arsenal
@@ -197,6 +208,15 @@
     - ForgeBoardingTeleportExperimental
     - Empire # Forge-change
     - MercenaryShipyard # Forge-change
+    # Forge-Change-Start: split TSF/PDV research tabs
+    - TsfmcEquipment
+    - TsfmcGear
+    - TsfmcShipyard
+    - TsfmcWeaponry
+    - RogueEquipment
+    - RogueGear
+    - RogueShipyard
+    # Forge-Change-End
 
 - type: entity
   parent: ResearchAndDevelopmentServer

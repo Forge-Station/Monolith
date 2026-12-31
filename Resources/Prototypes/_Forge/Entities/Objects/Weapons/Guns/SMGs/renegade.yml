@@ -1,6 +1,6 @@
 - type: entity
   name: NEK'o AS-103 (5.7x28mm)
-  parent: [BaseWeaponSubMachineGun, BaseGunWieldable]
+  parent: [BaseWeaponSubMachineGun, BaseGunWieldable, BaseFactionGearImperialT2]
   id: WeaponSubMachineGunAS103
   description: A light, convenient, but low-power of resistance forces. Uses small caliber cartridges.
   components:

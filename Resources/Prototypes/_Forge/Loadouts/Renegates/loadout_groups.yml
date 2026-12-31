@@ -118,6 +118,8 @@
   loadouts:
   - RenegateBoxSurvivalNFOxygenExtended
   - RenegateBoxSurvivalNFNitrogenExtended
+  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   fallbacks:
   - RenegateBoxSurvivalNFOxygenExtended
   - RenegateBoxSurvivalNFNitrogenExtended
+  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones

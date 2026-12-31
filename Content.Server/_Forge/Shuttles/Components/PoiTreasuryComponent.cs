@@ -8,6 +8,8 @@ namespace Content.Server.Shuttles.Components;
 /// A captured POI's physical treasury. Anyone can open and view its contents,
 /// but only the current capture leader of the host grid can take items out.
 /// Items are deposited only by the system: periodic random rewards and sales tax on the same grid.
+/// Spesos (reward ticks and sales tax) go to the owning company's bank instead, unless
+/// <c>forge.poi_capture.cash_to_company_bank</c> is off or the POI has no company owner.
 /// </summary>
 [RegisterComponent]
 public sealed partial class PoiTreasuryComponent : Component

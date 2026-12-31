@@ -1,0 +1,22 @@
+- type: entity
+  parent: BaseGrenade
+  id: ForgeStyxSlugAmmo
+  name: M500 STYX 340mm nuclear slug cartridge
+  description: NUCLEAR. A single round for the STYX mass driver, heavier than the CHARON's nuclear slug and too wide for its breech.
+  components:
+  - type: Tag
+    tags:
+    - ForgeStyxSlug
+  - type: Item
+    size: Huge
+  - type: CartridgeAmmo
+    proto: ForgeStyxProjectile
+    deleteOnSpawn: true
+    muzzleFlash: null
+  - type: Sprite
+    sprite: _Forge/Objects/ShuttleWeapons/styx_slug.rsi
+    layers:
+    - state: slug
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: SpentAmmoVisuals

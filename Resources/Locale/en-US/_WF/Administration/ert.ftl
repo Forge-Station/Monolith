@@ -1,0 +1,17 @@
+wf-ert-default-leader-title = {$team} Leader
+wf-ert-default-member-title = {$team} Responder
+wf-ert-default-briefing = You are part of the {$team}. Follow your leader and the admins' instructions.
+wf-ert-spawned = Spawned the {$team} with {$count} ghost roles and asked {$ghosts} ghosts to sign up.
+wf-ert-error-no-name = Give the team a name.
+wf-ert-error-members = Members must be between 1 and {$max}.
+wf-ert-error-outfit = Unknown outfit "{$id}".
+wf-ert-error-vessel = Unknown ship "{$id}".
+wf-ert-error-vessel-failed = Couldn't spawn the ship. Check the server log.
+wf-ert-error-no-entity = You need a body or ghost in the world to spawn a team at.
+wf-ert-error-no-map = You aren't on a map.
+wf-ert-signup-joined = You're in the draw for {$title}.
+wf-ert-signup-already = You've already signed up for this team.
+wf-ert-signup-full = No member places are left.
+wf-ert-signup-no-leader = The leader place is already taken.
+wf-ert-signup-not-ghost = Only ghosts can sign up.
+wf-ert-signup-closed = This team has no places left.

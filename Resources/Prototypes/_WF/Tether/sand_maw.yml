@@ -1,0 +1,16 @@
+- type: ropeType
+  id: WFSandMawTentacle
+  name: wf-sand-maw-tentacle
+  stiffness: 30000
+  dampingRatio: 1
+  maxStretch: 0.1
+  breakForce: 0
+  maxLength: 12
+  color: "#7a1f2a"
+  tautColor: "#c2353f"
+  width: 0.4
+  segmentTexture: /Textures/_WF/SandMaw/tentacle.png
+  taper: 0.35
+  segmentsPerMetre: 3
+  breakSound:
+    path: /Audio/Effects/gib1.ogg

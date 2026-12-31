@@ -40,6 +40,8 @@ namespace Content.Shared.Humanoid.Markings
             CategorizedMarkings = markingDict.ToFrozenDictionary(
                 x => x.Key,
                 x => x.Value.ToFrozenDictionary());
+
+            ApplyForgeSpeciesAccess(); // Forge-Change: markings of former Protogen subspecies are open to Protogen
         }
 
         public FrozenDictionary<string, MarkingPrototype> MarkingsByCategory(MarkingCategories category)

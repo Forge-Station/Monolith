@@ -118,8 +118,10 @@ public sealed partial class SpaceCleanupSystem : BaseCleanupSystem<PhysicsCompon
             return true;
 
         var scale = aggression * MathF.Sqrt(price / MathF.Max(_maxPrice, 1f));
-        return !CleanupHelper.HasNearbyGrids(xform.Coordinates, _maxGridDistance * scale)
-            && !CleanupHelper.HasNearbyPlayers(xform.Coordinates, _maxDistance * scale);
+        // WOLFGATE(Cleanup) START: floor the lookup radius, since a zero-price entity's zero radius asserted the server down.
+        return !CleanupHelper.HasNearbyGrids(xform.Coordinates, MathF.Max(0.5f, _maxGridDistance * scale))
+            && !CleanupHelper.HasNearbyPlayers(xform.Coordinates, MathF.Max(0.5f, _maxDistance * scale));
+        // WOLFGATE END
     }
 
     /// <summary>

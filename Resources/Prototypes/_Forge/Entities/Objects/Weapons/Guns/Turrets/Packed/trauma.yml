@@ -1,0 +1,43 @@
+#region Ballistic turret
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTraumaPacked
+  name: packed TTI ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTrauma
+    doAfter: 5
+    removeOnInteract: true
+
+#region Shotgun
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTraumaShotgunPacked
+  name: packed TTI shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretNTShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#region Sniper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTraumaSniperPacked
+  name: packed NanoTrasen sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretNTSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#region Machine
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTraumaMachinegunPacked
+  name: packed TTI machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTraumaMachinegun
+    doAfter: 5
+    removeOnInteract: true

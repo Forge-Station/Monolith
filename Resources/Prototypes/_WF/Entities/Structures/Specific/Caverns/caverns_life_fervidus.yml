@@ -1,0 +1,36 @@
+- type: entity
+  parent: FoodSoupMushroom
+  id: WFFoodSoupCinderCap
+# Scraped off a sulphur bloom: grind it for the reagent.
+- type: entity
+  parent: BaseItem
+  id: WFCaveSulphurCrust
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Mono/Objects/Materials/ore.rsi
+    state: sulfur
+  - type: SolutionContainerManager
+    solutions:
+      crust:
+        maxVol: 10
+        reagents:
+        - ReagentId: Sulfur
+          Quantity: 6
+  - type: Extractable
+    grindableSolutionName: crust
+- type: entity
+  id: WFCavernFaunaFervidusGalleries
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaFervidusGalleries
+- type: entity
+  id: WFCavernFaunaFervidusVents
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFCavernFaunaFervidusVents

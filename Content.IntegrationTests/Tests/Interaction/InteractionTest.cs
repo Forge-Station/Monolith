@@ -57,7 +57,7 @@ public abstract partial class InteractionTest : GameTest
     /// </summary>
     protected virtual ResPath? TestMapPath => null;
 
-    protected TestMapData MapData => TestMap!;
+    protected TestMapData MapData = default!; // Forge-Change: keep setup map even when a test creates another map
 
     protected MapId MapId => MapData.MapId;
 
@@ -188,9 +188,9 @@ public abstract partial class InteractionTest : GameTest
 
         // Setup map.
         if (TestMapPath == null)
-            await Pair.CreateTestMap();
+            MapData = await Pair.CreateTestMap();
         else
-            await Pair.LoadTestMap(TestMapPath.Value);
+            MapData = await Pair.LoadTestMap(TestMapPath.Value);
 
         PlayerCoords = SEntMan.GetNetCoordinates(Transform.WithEntityId(MapData.GridCoords.Offset(new Vector2(0.5f, 0.5f)), MapData.MapUid));
         TargetCoords = SEntMan.GetNetCoordinates(Transform.WithEntityId(MapData.GridCoords.Offset(new Vector2(1.5f, 0.5f)), MapData.MapUid));

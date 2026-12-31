@@ -1,0 +1,16 @@
+- type: entity
+  id: WFTraderAstro
+  parent: WFBaseTrader
+  name: Otho Kessler
+  description: Fits crews for vacuum work; sells EVA suits, hardsuits and pilot's kit.
+  suffix: Trader, Astro
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFTraderAstroProfile
+  - type: Loadout
+    prototypes: [ WFTraderAstroGear ]
+  - type: Trader
+    dialogue: WFTraderAstroDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineAstroVendPOI ]

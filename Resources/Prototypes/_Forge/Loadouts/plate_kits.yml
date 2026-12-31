@@ -1,0 +1,43 @@
+# Loadouts and market offers for plate kits.
+
+- type: loadout
+  id: ContractorForgePlateKitPolymerT1
+  price: 150
+  storage:
+    back:
+    - ForgePlateKitPolymerT1
+
+- type: loadout
+  id: ContractorForgePlateKitSteelT1
+  price: 250
+  storage:
+    back:
+    - ForgePlateKitSteelT1
+
+- type: loadout
+  id: ContractorForgePlateKitCeramicT1
+  price: 500
+  storage:
+    back:
+    - ForgePlateKitCeramicT1
+
+- type: loadout
+  id: ContractorForgePlateKitAblativeT1
+  price: 500
+  storage:
+    back:
+    - ForgePlateKitAblativeT1
+
+- type: loadout
+  id: ContractorForgePlateKitSteelT2
+  price: 1500
+  storage:
+    back:
+    - ForgePlateKitSteelT2
+
+- type: loadout
+  id: FactionForgePlateKitSteelT1
+  price: 0
+  storage:
+    back:
+    - ForgePlateKitSteelT1

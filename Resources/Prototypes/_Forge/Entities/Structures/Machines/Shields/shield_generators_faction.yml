@@ -64,7 +64,7 @@
     damageExp: 1.05
     damageOverloadTimePunishment: 112
     baseDraw: 71280
-    maxDraw: 213840
+    maxDraw: 240000
     unpoweredBonus: 4
     collisionResistanceMultiplier: 0.4
   - type: ApcPowerReceiver
@@ -193,7 +193,7 @@
     damageLimit: 187200
     damageExp: 1.05
     baseDraw: 49500
-    maxDraw: 148500
+    maxDraw: 172000
     unpoweredBonus: 4.4
     damageOverloadTimePunishment: 165
     collisionResistanceMultiplier: 0.4
@@ -324,7 +324,7 @@
     damageLimit: 234000
     damageExp: 1.05
     baseDraw: 71280
-    maxDraw: 213840
+    maxDraw: 218000
     damageOverloadTimePunishment: 82
     unpoweredBonus: 4
     collisionResistanceMultiplier: 0.4
@@ -584,7 +584,7 @@
   - type: ShipShieldEmitter
     shieldColor: "#D4B8F0"
     baseDraw: 49500
-    maxDraw: 162360
+    maxDraw: 182000
     damageLimit: 222300
     healPerSecond: 1224
     damageExp: 1.05
@@ -677,7 +677,7 @@
     damageLimit: 198000
     damageExp: 1.08
     baseDraw: 58320
-    maxDraw: 174960
+    maxDraw: 263000
     unpoweredBonus: 5
     damageOverloadTimePunishment: 81
     collisionResistanceMultiplier: 0.4
@@ -766,7 +766,7 @@
     damageExp: 1.05
     damageOverloadTimePunishment: 112
     baseDraw: 71280
-    maxDraw: 213840
+    maxDraw: 240000
     unpoweredBonus: 4
     collisionResistanceMultiplier: 0.4
   - type: ApcPowerReceiver
@@ -850,7 +850,7 @@
     damageLimit: 198000
     damageExp: 1.08
     baseDraw: 58320
-    maxDraw: 174960
+    maxDraw: 263000
     unpoweredBonus: 5
     damageOverloadTimePunishment: 81
     collisionResistanceMultiplier: 0.4

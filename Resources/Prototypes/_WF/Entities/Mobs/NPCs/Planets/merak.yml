@@ -1,0 +1,30 @@
+# A space spider recoloured sand: slower than its cousin and hits far harder.
+- type: entity
+  id: WFMobDesertTarantula
+  parent: MobSpiderSpace
+  components:
+  - type: Sprite
+    sprite: _WF/Planets/Life/merak/tarantula.rsi
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.6
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Dead
+  - type: MeleeWeapon
+    damage:
+      types:
+        Piercing: 14
+        Poison: 6
+# Something that isn't a crate. It walks like a mimic and hits like one.
+- type: entity
+  id: WFMobCrateMimic
+  parent: MobMimic
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Crates/generic.rsi
+    state: icon
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound

@@ -45,6 +45,7 @@
   - ContractorMag # Mono
   - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
+  - MercenaryFirearm # Forge-Change: from the disabled Mercenary
 
 # Pilot
 - type: roleLoadout
@@ -59,7 +60,7 @@
   - PilotShoes
   - PilotFace
   - PilotGlasses
-  - ContractorBelt
+  - ForgeSharedContractorBelt # Forge-Change
   - PilotEars
   - ContractorEncryptionKey
   - ContractorBoxSurvival
@@ -73,8 +74,8 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - ContractorArmorPlates # Mono
-  - ContractorFirearm # Mono
-  - ContractorMag # Mono
+  - ForgeSharedContractorFirearm # Mono # Forge-Change
+  - ForgeSharedContractorMag # Mono # Forge-Change
   - CivGunCaseSpecial # Mono
 
 # Mercenary
@@ -116,13 +117,13 @@
   groups:
   - ContractorNeck
   - ValetJumpsuit
-  - ContractorBackpack
+  - ForgeSharedContractorBackpack # Forge-Change
   - ValetOuterClothing
-  - ContractorShoes
-  - ContractorFace
-  - ContractorGlasses
-  - ContractorBelt
-  - ContractorEars
+  - ForgeSharedContractorShoes # Forge-Change
+  - ForgeSharedContractorFace # Forge-Change
+  - ForgeSharedContractorGlasses # Forge-Change
+  - ForgeSharedContractorBelt # Forge-Change
+  - ForgeSharedContractorEars # Forge-Change
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - ContractorWallet
@@ -133,8 +134,8 @@
   - ContractorTrinkets
   - ContractorBureaucracy
   - NFSpeciesSpecific
-  - ContractorFirearm # Mono
-  - ContractorMag # Mono
+  - ForgeSharedContractorFirearm # Mono # Forge-Change
+  - ForgeSharedContractorMag # Mono # Forge-Change
   - ContractorArmorPlates # Mono
 
 - type: roleLoadout
@@ -143,11 +144,11 @@
   - JanitorNFHead
   - JanitorNFJumpsuit
   - JanitorNFGloves
-  - ContractorBackpack
+  - ForgeSharedContractorBackpack # Forge-Change
   - JanitorNFOuterClothing
-  - ContractorFace
-  - ContractorGlasses
-  - ContractorEars
+  - ForgeSharedContractorFace # Forge-Change
+  - ForgeSharedContractorGlasses # Forge-Change
+  - ForgeSharedContractorEars # Forge-Change
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - ContractorWallet
@@ -157,8 +158,8 @@
   - ContractorFun
   - ContractorTrinkets
   - NFSpeciesSpecific
-  - ContractorFirearm # Mono
-  - ContractorMag # Mono
+  - ForgeSharedContractorFirearm # Mono # Forge-Change
+  - ForgeSharedContractorMag # Mono # Forge-Change
   - ContractorArmorPlates # Mono
 
 - type: roleLoadout
@@ -166,12 +167,12 @@
   groups:
   - ContractorNeck
   - MailCarrierJumpsuit
-  - ContractorGloves
+  - ForgeSharedContractorGloves # Forge-Change
   - MailCarrierBackpack
   - MailCarrierOuterClothing
-  - ContractorShoes
-  - ContractorFace
-  - ContractorEars
+  - ForgeSharedContractorShoes # Forge-Change
+  - ForgeSharedContractorFace # Forge-Change
+  - ForgeSharedContractorEars # Forge-Change
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - MailCarrierWallet
@@ -182,8 +183,8 @@
   - ContractorTrinkets
   - ContractorBureaucracy
   - NFSpeciesSpecific
-  - ContractorFirearm # Mono
-  - ContractorMag # Mono
+  - ForgeSharedContractorFirearm # Mono # Forge-Change
+  - ForgeSharedContractorMag # Mono # Forge-Change
   - ContractorArmorPlates # Mono
 
 - type: roleLoadout
@@ -192,13 +193,13 @@
   - StcHead
   - ContractorNeck
   - StcJumpsuit
-  - ContractorGloves
-  - ContractorBackpack
-  - ContractorOuterClothing
+  - ForgeSharedContractorGloves # Forge-Change
+  - ForgeSharedContractorBackpack # Forge-Change
+  - ForgeSharedContractorOuterClothing # Forge-Change
   - StcShoes
-  - ContractorFace
-  - ContractorGlasses
-  - ContractorBelt
+  - ForgeSharedContractorFace # Forge-Change
+  - ForgeSharedContractorGlasses # Forge-Change
+  - ForgeSharedContractorBelt # Forge-Change
   - StcEars
   - ContractorBoxSurvival
   - ContractorWallet
@@ -209,8 +210,8 @@
   - ContractorTrinkets
   - ContractorBureaucracy
   - NFSpeciesSpecific
-  - ContractorFirearm # Mono
-  - ContractorMag # Mono
+  - ForgeSharedContractorFirearm # Mono # Forge-Change
+  - ForgeSharedContractorMag # Mono # Forge-Change
   - ContractorArmorPlates # Mono
 
 # Mono edit
@@ -226,7 +227,7 @@
 #  - ContractorShoes
 #  - ContractorFace
 #  - ContractorGlasses
-  - ContractorBelt # Forge
+  - ForgeSharedContractorBelt # Forge # Forge-Change
   - StationRepGlasses
   - StationRepEars
   - MonoSecurityGuardShoes
@@ -337,15 +338,15 @@
 - type: roleLoadout
   id: JobPublicAffairsLiaison
   groups:
-  - ContractorHead
+  - ForgeSharedContractorHead # Forge-Change
   - PalNeck
   - PalJumpsuit
   - PalGloves
   - NfsdBackpackBrown
   - NfsdShoesBrown
-  - ContractorFace
+  - ForgeSharedContractorFace # Forge-Change
   - NfsdGlasses
-  - ContractorBelt
+  - ForgeSharedContractorBelt # Forge-Change
   - NfsdEarsBrown
   - NfsdBoxSurvival
   - PalPDA

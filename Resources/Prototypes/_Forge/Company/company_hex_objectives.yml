@@ -1,0 +1,36 @@
+# Forge: sector goals a company is paid for once per round. Hold far hexes with beacons and beat the waves that besiege them.
+# cells = hexes held at once, holdMinutes = how long each, minDistance = metres from the origin the hex must lie,
+# waves = waves beaten on each hex (see ForgeBeaconWave), reward = credits to the company bank.
+
+- type: companyHexObjective
+  id: CompanyHexOutpost
+  name: company-hex-objective-outpost
+  purpose: company-hex-objective-outpost-purpose
+  companies: [ Imperial, Renegates ]
+  cells: 1
+  holdMinutes: 20
+  minDistance: 20000
+  waves: 1
+  reward: 60000
+
+- type: companyHexObjective
+  id: CompanyHexFrontier
+  name: company-hex-objective-frontier
+  purpose: company-hex-objective-frontier-purpose
+  companies: [ Imperial, Renegates ]
+  cells: 2
+  holdMinutes: 35
+  minDistance: 30000
+  waves: 3
+  reward: 180000
+
+- type: companyHexObjective
+  id: CompanyHexDominion
+  name: company-hex-objective-dominion
+  purpose: company-hex-objective-dominion-purpose
+  companies: [ Imperial, Renegates ]
+  cells: 3
+  holdMinutes: 60
+  minDistance: 40000
+  waves: 5
+  reward: 500000

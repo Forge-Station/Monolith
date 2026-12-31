@@ -1,0 +1,223 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  parent: WallReinforced
+  id: CEZGridConnector
+  name: connector pillar
+  description: Tethers this grid to the one above it.
+  components:
+  - type: CEZGridConnector
+
+- type: entity
+  parent: [GasPipeLayerAlt1, GasPressurePumpOn]
+  id: GasPressurePumpAlt1On
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Structures/Piping/Atmospherics/pump_alt1.rsi
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
+      state: pipeStraight
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - state: pumpPressure
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: GasPressurePump
+    startOnMapInit: true
+
+- type: entity
+  id: TableCounterRetroKitchen
+  parent: CounterBase
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Tables/kitchen_counter.rsi
+  - type: Icon
+    sprite: _Starlight/Structures/Furniture/Tables/kitchen_counter.rsi
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: counterretrokitchen
+    base: state_
+
+- type: entity
+  id: TableCounterRetroWhiteTeal
+  parent: CounterBase
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Tables/retro_counter_wt.rsi
+  - type: Icon
+    sprite: _Starlight/Structures/Furniture/Tables/retro_counter_wt.rsi
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Metallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 125
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -6
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: counterretrowhiteteal
+    base: state_
+
+- type: entity
+  id: TableCounterRetroWood
+  parent: CounterBase
+  components:
+  - type: Sprite
+    sprite: _Starlight/Structures/Furniture/Tables/wood_counter.rsi
+  - type: Icon
+    sprite: _Starlight/Structures/Furniture/Tables/wood_counter.rsi
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Wood
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 0
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: counterretrowood
+    base: state_
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepWood
+
+- type: entity
+  id: WFShipHarpoon
+  parent: BaseItem
+  name: ship harpoon
+  description: A barbed steel spike with a cable eye in its tail. Fired from a hardpoint launcher, it bites into a hull if it goes in straight and fast.
+  components:
+  - type: Sprite
+    sprite: _WF/Tether/harpoon_projectile.rsi
+    noRot: false
+    layers:
+    - state: harpoon
+      map: [ "enum.ShipHarpoonVisualLayers.Base" ]
+  - type: Item
+    size: Huge
+  - type: ShipHarpoon
+  - type: Ammo
+    muzzleFlash: null
+  - type: Projectile
+    deleteOnCollide: false
+    # Loose on the deck or in a hand it is just an item: dropping or dispensing one must not hit anyone.
+    onlyCollideWhenShot: true
+    damage:
+      types:
+        Piercing: 20
+  - type: EmbeddableProjectile
+    embedOnThrow: false
+    deleteOnRemove: false
+    removalTime: null
+    sound: /Audio/Weapons/Guns/Hits/bullet_hit.ogg
+  - type: Physics
+    bodyType: Dynamic
+    linearDamping: 0.5
+    angularDamping: 0.5
+  - type: Fixtures
+    fixtures:
+      # The item's own body, so a loose harpoon stays inside the hull like anything else lying on the deck.
+      # Smaller than the point below, so in flight the point always strikes first.
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.1
+        density: 160
+        mask:
+        - ItemMask
+        restitution: 0.3
+        friction: 0.2
+      projectile:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.15,-0.15,0.15,0.15"
+        hard: false
+        mask:
+        - Impassable
+        - BulletImpassable
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: StaticPrice
+    price: 80
+
+- type: entity
+  parent: ClothingMaskBreath
+  id: WFMeridianClothingMaskBreathMuzzle
+  components:
+  - type: Sprite
+    sprite: _WF/MeridianClothing/Masks/breath_muzzle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/MeridianClothing/Masks/breath_muzzle.rsi
+  - type: BreathMask
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFMeridianClothingSuitToggleLabcoatNovaSurgicalGown
+  components:
+  - type: Sprite
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_labcoat_nova_surgical_gown.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/MeridianClothing/OuterClothing/toggle_labcoat_nova_surgical_gown.rsi

@@ -1,0 +1,8 @@
+- type: startingGear
+  id: WFTraderAstroGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPilot
+    outerClothing: ClothingOuterCoatBomber
+    shoes: ClothingShoesBootsPilot
+    neck: ClothingNeckScarfPilot
+    eyes: ClothingEyesGlassesPilot

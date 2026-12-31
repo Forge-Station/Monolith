@@ -5,9 +5,6 @@
   - GunneryControlComputerCircuitboard
   - TurretCommandShipCircuitboard # Forge-Change
 #  - MachineShieldMS225Circuitboard
-  - MachineDriveCTLA25Circuitboard
-  - MachineDriveCTLA25sCircuitboard
-  - MachineDriveCTLA50Circuitboard
   - MachineGCSLowCircuitboard
   - GCSMediumUpgradeCircuitboard # Forge-Change
   - GCSHighUpgradeCircuitboard # Forge-Change

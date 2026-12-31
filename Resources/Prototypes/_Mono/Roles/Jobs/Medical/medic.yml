@@ -18,8 +18,10 @@
   assignedCompany: MD
   canBeAntag: false
   accessGroups:
-  - GeneralAccess
+  - GeneralTraumaAccess #Forge-Change
   - Medical
+  access: # Forge-Change: paramedics open the medical treasury console
+  - Paramedic # Forge-Change
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant, TTITrackingImplant ] # Forge-change

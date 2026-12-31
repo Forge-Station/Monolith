@@ -33,14 +33,6 @@
 
 - type: jobIcon
   parent: JobIcon
-  id: JobIconEmpireConsul
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
-    state: emp_diplomacy
-  jobName: forge-job-name-consul
-
-- type: jobIcon
-  parent: JobIcon
   id: JobIconEmpireInquisitor
   icon:
     sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
@@ -194,14 +186,6 @@
     sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
     state: nfsdsergeant
   jobName: job-name-tsf-senior-aide
-
-- type: jobIcon
-  parent: JobIcon
-  id: JobIconTsfAmbassador
-  icon:
-    sprite: /Textures/_Forge/Interface/Misc/job_icons.rsi
-    state: tsf_diplomacy
-  jobName: job-name-tsf-ambassador
 
 - type: jobIcon
   parent: JobIcon

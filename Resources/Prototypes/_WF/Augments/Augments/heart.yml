@@ -1,0 +1,38 @@
+- type: wfAugment
+  id: WFAugmentPDVHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganPDVAdvancedHeart
+  price: 250000
+
+- type: wfAugment
+  id: WFAugmentSakimotoHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartMMCSakimoto
+  price: 500000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentShuntHeart
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartTSFShunt
+  price: 750000
+  order: 10
+
+- type: wfAugment
+  id: WFAugmentLeukoSandevistan
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartTSFSandevistan
+  price: 1500000
+  order: 20
+
+- type: wfAugment
+  id: WFAugmentSandevistan
+  slot: Heart
+  kind: Organ
+  organ: OrganHeartSandevistan
+  price: 2500000
+  order: 20

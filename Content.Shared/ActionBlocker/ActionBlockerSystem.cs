@@ -23,7 +23,7 @@ namespace Content.Shared.ActionBlocker
     {
         [Dependency] private SharedContainerSystem _container = default!;
 
-        [Dependency] private readonly EntityQuery<ComplexInteractionComponent> _complexInteractionQuery = default!;
+        [Dependency] private EntityQuery<ComplexInteractionComponent> _complexInteractionQuery = default!;
 
         // These two methods should probably both live in SharedMoverController
         // but they're called in a million places and I'm not doing that
@@ -171,7 +171,9 @@ namespace Content.Shared.ActionBlocker
                 return false;
 
             var itemEv = new GettingPickedUpAttemptEvent(user, item, showPopup);
-            RaiseLocalEvent(item, itemEv);
+            /// Forge-Change-Start: broadcast too, so a container can refuse what is taken out of it
+            RaiseLocalEvent(item, itemEv, true);
+            /// Forge-Change-End
 
             return !itemEv.Cancelled;
         }

@@ -201,6 +201,7 @@
     multiplier: 0.01
   - type: MaterialStorage
     materialWhiteList: [Plasma, FuelGradePlasma]
+    storageLimit: 10000 # Forge-Change: crews fill a generator up to its limit
   - type: PowerMonitoringDevice
     sprite: _Mono/Structures/Power/Generators/pinchreactor.rsi
     state: portgen0
@@ -231,6 +232,10 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 100 # expensive
+  # WOLFGATE(Drydock): build cost the drydock prices the reactor's rebuild and salvage from
+  - type: Construction
+    graph: WFZPinchReactor
+    node: reactor
   - type: RadarBlip
     visibleFromOtherGrids: true
     radarColor: "#fcba03"
@@ -301,6 +306,7 @@
     multiplier: 0.01
   - type: MaterialStorage
     materialWhiteList: [Plasma, FuelGradePlasma]
+    storageLimit: 50000 # Forge-Change: crews fill a generator up to its limit
   - type: PowerMonitoringDevice
     sprite: _Mono/Structures/Power/Generators/sterling_reactor.rsi
     state: portgen0

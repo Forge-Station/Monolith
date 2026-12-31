@@ -4,12 +4,14 @@
   name: AAM R-41 Spectre Hardsuit
   description: AAM r-41 hardsuit desc
   components:
+  - type: WFPainDampener
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi # textures from _Mono
   - type: Clothing
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi # textures from _Mono
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitAAMr
+    slot: head # Forge-Change: no default any more, without it there is no helmet
   - type: Armor
     modifiers:
       coefficients:
@@ -43,6 +45,10 @@
   name: DOC hardsuit
   description: A protective hardsuit worn by Director of Care.
   components:
+  - type: WFDeconCoating
+  - type: WFPlasmaReserve
+  - type: WFSteadyHands
+  - type: WFStasisWeave
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/DOC.rsi
   - type: Item
@@ -74,6 +80,7 @@
     sprintModifier: 1
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDOC
+    slot: head # Forge-Change: no default any more, without it there is no helmet
   - type: Tag
     tags:
     - Hardsuit
@@ -85,6 +92,13 @@
   name: SCAF “Bounty Hunter” Hardsuit
   description: A battle-worn green and brown combat suit with reinforced plating, ready for any situation.
   components:
+  - type: WFPainDampener
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/mercenaryelite.rsi
   - type: Clothing
@@ -116,6 +130,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMercenaryElite
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: ClothingOuterHardsuitBase
@@ -123,6 +138,14 @@
   name: salvager maxim hardsuit
   description: Fire. Heat. These things forge great weapons, they also forge great salvagers.
   components:
+  - type: WFPainDampener
+  - type: WFBlastLiner
+  - type: WFAblativeCoat
+    damageType: Heat
+    maxCharge: 80
+    charge: 80
+    regenRate: 10
+    examine: wf-armor-spec-fire-rated-examine
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/maxim.rsi
   - type: Clothing
@@ -153,6 +176,7 @@
     coolingCoefficient: 0.001
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMaxim
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3SyndicateContraband, ContrabandClothing ]
@@ -160,6 +184,14 @@
   name: кроваво-чёрный скафандр
   description: Тяжелобронированный скафандр со встроенным экзоскелетом, предназначенный для элитных операций. Собственность Ударного подразделения Горлекса.
   components:
+  - type: WFPainDampener
+  - type: WFLimbLock
+    breakthrough: 60
+  - type: WFWoundWard
+    examine: wf-armor-spec-spall-liner-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/syndicate_strike_team.rsi
   - type: Item
@@ -196,6 +228,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieSST
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3Contraband, ContrabandClothing ]
@@ -203,6 +236,11 @@
   name: жёлто-чёрный скафандр DCN™
   description: Среднебронированный скафандр со встроенным экзоскелетом, предназначенный для элитных операций тёмного интернета.
   components:
+  - type: WFEmpHardened
+  - type: WFWoundWard
+    examine: wf-armor-spec-trauma-gel-examine
+    blocks:
+    - WFWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/contractor.rsi
   - type: Item
@@ -240,6 +278,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitContractor
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3Contraband, ContrabandClothing ]
@@ -247,6 +286,13 @@
   name: стелс-экзокостюм DCN™
   description: Костюм, оснащенный экзоскелетом вместе со стелс-технологией фазового покрова при полной активации. Спасёт от разгерметизации.
   components:
+  - type: WFSuitThrusters
+  - type: WFWoundWard
+    examine: forge-armor-spec-spall-tendon-examine
+    blocks:
+    - WFWolfmedLodgedRoundWound
+    - WFWolfmedShrapnelWound
+    - WFWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/contractor.rsi
   - type: Clothing
@@ -281,6 +327,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHealmetContractorStealh
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterEVASuitBase, AllowSuitStorageClothing, BaseC3Contraband, ContrabandClothing ]
@@ -288,6 +335,7 @@
   name: скафандр ВКД DCN™
   description: Лёгкий скафандр, предназначенный для элитных операций тёмного интернета.
   components:
+  - type: WFSuitThrusters
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/contractor_eva.rsi
   - type: Item
@@ -384,6 +432,11 @@
   suffix: TTI
   description: Developed for extracting mission-critical patients under heavy fire, this is the standard gear of the Armed Trauma Unit's captain, with heavy plating and an integrated long-range mass scanner to match.
   components:
+  - type: WFSteadyHands
+  - type: WFWoundWard
+    examine: wf-armor-spec-trauma-gel-examine
+    blocks:
+    - WFWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_shooter_hardsuit.rsi
   - type: Item
@@ -408,8 +461,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.25
   - type: ClothingSpeedModifier
-    walkModifier: 0.975
-    sprintModifier: 0.975
+    walkModifier: 1
+    sprintModifier: 1
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     requiredSlot: outerclothing

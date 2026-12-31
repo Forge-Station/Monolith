@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "license": "All rights reserved",
+  "copyright": "Made by docs.unity3d.com (Discord) for Corvax Forge Monolith. Do not use without permission from the author or Corvax Forge.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-hydrakin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-resomi",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-reptilian",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-vox",
+      "directions": 4
+    },
+    {
+      "name": "equipped-HELMET-vulpkanin",
+      "directions": 4
+    }
+  ]
+}

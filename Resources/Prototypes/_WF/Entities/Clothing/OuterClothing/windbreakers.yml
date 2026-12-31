@@ -1,0 +1,39 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatWindbreaker
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatWindbreakerBrown
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_brown.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_brown.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatWindbreakerGrey
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_grey.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_grey.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatWindbreakerExpedition
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_expedition.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_windbreaker_expedition.rsi

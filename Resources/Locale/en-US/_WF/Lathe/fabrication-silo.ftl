@@ -1,0 +1,10 @@
+fabrication-silo-part-rejected = This item is not a component used in a fabrication recipe.
+fabrication-silo-full = The parts silo is full.
+fabrication-silo-insertion-failed = The silo could not accept these contents.
+fabrication-silo-dump-verb = Load components into {$silo}
+fabrication-silo-parts-left = Items that are not fabrication components stay in the container.
+fabrication-silo-reagents-refused = The silo does not accept {$reagents}.
+fabrication-silo-fill-partial = You transfer {$amount}u; the rest stays behind because the silo does not accept {$reagents}.
+fabrication-silo-no-container = Insert a beaker to withdraw into.
+fabrication-silo-container-full = {CAPITALIZE(THE($container))} is full.
+fabrication-silo-no-draw = Stored chemicals can only be withdrawn through the silo's console.

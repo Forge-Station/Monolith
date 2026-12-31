@@ -1,0 +1,16 @@
+- type: entity
+  parent: BaseItem
+  id: WeaponTurretBasePacked
+  name: packed turret
+  description: A disassembled command turret. Deploy it, then load a cartridge kit. It has no ammunition inside.
+  suffix: Packed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: MultiHandedItem
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    state: syndie_lethal
+  - type: Item
+    size: Ginormous
+    shape:
+    - 0,0,3,3

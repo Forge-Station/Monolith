@@ -1,0 +1,24 @@
+# The ancient temple (ancient_temple.yml, its halls in ancient_temple_below.yml): skeletal guardians with old blades
+# who attack anyone who comes down the stairs, and relics left in its vault and throne room.
+
+- type: entity
+  parent: MobSkeletonPerson
+  id: WFTempleSkeleton
+  name: temple guardian
+  description: Old bones that still keep their watch. It grips its blade and won't let you pass.
+  suffix: AI, Hostile
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHumanoidHostileCompound
+  - type: Loadout
+    prototypes: [ WFTempleSkeletonGear ]
+  # Nothing left to breathe, freeze or burst: the temple sits in whatever the world's caverns hold.
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  - type: TemperatureImmunity

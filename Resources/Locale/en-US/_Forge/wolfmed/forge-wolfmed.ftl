@@ -1,0 +1,3 @@
+forge-succumb-offered = You are dying. If nobody comes, you can let go: Succumb is on your action bar.
+forge-succumb-dialog-text-toxin = The poison has kept you in a coma too long. Let go and you die now: catastrophic brain injury. Your brain stays; a medic can bring you back after clearing the poison and repairing the brain, for about { $minutes } minutes. You will be asked to return.
+forge-succumb-dialog-text-toxin-no-decay = The poison has kept you in a coma too long. Let go and you die now: catastrophic brain injury. Your brain stays; a medic can bring you back after clearing the poison and repairing the brain. You will be asked to return.

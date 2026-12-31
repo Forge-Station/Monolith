@@ -1,0 +1,1377 @@
+# Draft catalog: own gear, plus what is borrowed from the retired PDV uplink. Rebalance freely.
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegatebsii20
+  name: ent-ClothingOuterHardsuitRenegatebsii20
+  description: ent-ClothingOuterHardsuitRenegatebsii20.desc
+  productEntity: ClothingOuterHardsuitRenegatebsii20
+  icon: { entity: ClothingOuterHardsuitRenegatebsii20 }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateLightweightJuggernaut
+  name: ent-ClothingOuterHardsuitRenegateLightweightJuggernaut
+  description: ent-ClothingOuterHardsuitRenegateLightweightJuggernaut.desc
+  productEntity: ClothingOuterHardsuitRenegateLightweightJuggernaut
+  icon: { entity: ClothingOuterHardsuitRenegateLightweightJuggernaut }
+  cost:
+    RenegadeScrip: 20
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegatecriii200
+  name: ent-ClothingOuterHardsuitRenegatecriii200
+  description: ent-ClothingOuterHardsuitRenegatecriii200.desc
+  productEntity: ClothingOuterHardsuitRenegatecriii200
+  icon: { entity: ClothingOuterHardsuitRenegatecriii200 }
+  cost:
+    RenegadeScrip: 25
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateAdvancedLight
+  name: ent-ClothingOuterHardsuitRenegateAdvancedLight
+  description: ent-ClothingOuterHardsuitRenegateAdvancedLight.desc
+  productEntity: ClothingOuterHardsuitRenegateAdvancedLight
+  icon: { entity: ClothingOuterHardsuitRenegateAdvancedLight }
+  cost:
+    RenegadeScrip: 30
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateEnergyShield
+  name: ent-ClothingOuterHardsuitRenegateEnergyShield
+  description: ent-ClothingOuterHardsuitRenegateEnergyShield.desc
+  productEntity: ClothingOuterHardsuitRenegateEnergyShield
+  icon: { entity: ClothingOuterHardsuitRenegateEnergyShield }
+  cost:
+    RenegadeScrip: 40
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateHeavyJuggernaut
+  name: ent-ClothingOuterHardsuitRenegateHeavyJuggernaut
+  description: ent-ClothingOuterHardsuitRenegateHeavyJuggernaut.desc
+  productEntity: ClothingOuterHardsuitRenegateHeavyJuggernaut
+  icon: { entity: ClothingOuterHardsuitRenegateHeavyJuggernaut }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateStealth
+  name: ent-ClothingOuterHardsuitRenegateStealth
+  description: ent-ClothingOuterHardsuitRenegateStealth.desc
+  productEntity: ClothingOuterHardsuitRenegateStealth
+  icon: { entity: ClothingOuterHardsuitRenegateStealth }
+  cost:
+    RenegadeScrip: 50
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitRenegateReflectElite
+  name: ent-ClothingOuterHardsuitRenegateReflectElite
+  description: ent-ClothingOuterHardsuitRenegateReflectElite.desc
+  productEntity: ClothingOuterHardsuitRenegateReflectElite
+  icon: { entity: ClothingOuterHardsuitRenegateReflectElite }
+  cost:
+    RenegadeScrip: 60
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitPirateScaf
+  name: ent-ClothingOuterHardsuitPirateScaf
+  description: ent-ClothingOuterHardsuitPirateScaf.desc
+  productEntity: ClothingOuterHardsuitPirateScaf
+  icon: { entity: ClothingOuterHardsuitPirateScaf }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitAshen
+  name: ent-ClothingOuterHardsuitAshen
+  description: ent-ClothingOuterHardsuitAshen.desc
+  productEntity: ClothingOuterHardsuitAshen
+  icon: { entity: ClothingOuterHardsuitAshen }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitAshenElite
+  name: ent-ClothingOuterHardsuitAshenElite
+  description: ent-ClothingOuterHardsuitAshenElite.desc
+  productEntity: ClothingOuterHardsuitAshenElite
+  icon: { entity: ClothingOuterHardsuitAshenElite }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitJuggernaut
+  name: ent-ClothingOuterHardsuitJuggernaut
+  description: ent-ClothingOuterHardsuitJuggernaut.desc
+  productEntity: ClothingOuterHardsuitJuggernaut
+  icon: { entity: ClothingOuterHardsuitJuggernaut }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterHardsuitCybersunStealth
+  name: ent-ClothingOuterHardsuitCybersunStealth
+  description: ent-ClothingOuterHardsuitCybersunStealth.desc
+  productEntity: ClothingOuterHardsuitCybersunStealth
+  icon: { entity: ClothingOuterHardsuitCybersunStealth }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterVestWeb
+  name: ent-ClothingOuterVestWeb
+  description: ent-ClothingOuterVestWeb.desc
+  productEntity: ClothingOuterVestWeb
+  icon: { entity: ClothingOuterVestWeb }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingOuterVestWebElite
+  name: ent-ClothingOuterVestWebElite
+  description: ent-ClothingOuterVestWebElite.desc
+  productEntity: ClothingOuterVestWebElite
+  icon: { entity: ClothingOuterVestWebElite }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingMaskGasSyndicate
+  name: ent-ClothingMaskGasSyndicate
+  description: ent-ClothingMaskGasSyndicate.desc
+  productEntity: ClothingMaskGasSyndicate
+  icon: { entity: ClothingMaskGasSyndicate }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingShoesBootsMagRenegade
+  name: ent-ClothingShoesBootsMagRenegade
+  description: ent-ClothingShoesBootsMagRenegade.desc
+  productEntity: ClothingShoesBootsMagRenegade
+  icon: { entity: ClothingShoesBootsMagRenegade }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionSuits
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponEnergyGun
+  name: ent-WeaponEnergyGun
+  description: ent-WeaponEnergyGun.desc
+  productEntity: WeaponEnergyGun
+  icon: { entity: WeaponEnergyGun }
+  cost:
+    RenegadeScrip: 35
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponShotgunDefensie
+  name: ent-WeaponShotgunDefensie
+  description: ent-WeaponShotgunDefensie.desc
+  productEntity: WeaponShotgunDefensie
+  icon: { entity: WeaponShotgunDefensie }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponShotgunSaigak
+  name: ent-WeaponShotgunSaigak
+  description: ent-WeaponShotgunSaigak.desc
+  productEntity: WeaponShotgunSaigak
+  icon: { entity: WeaponShotgunSaigak }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleAR220
+  name: ent-WeaponRifleAR220
+  description: ent-WeaponRifleAR220.desc
+  productEntity: WeaponRifleAR220
+  icon: { entity: WeaponRifleAR220 }
+  cost:
+    RenegadeScrip: 65
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleoar308
+  name: ent-WeaponRifleoar308
+  description: ent-WeaponRifleoar308.desc
+  productEntity: WeaponRifleoar308
+  icon: { entity: WeaponRifleoar308 }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRevolverMagnus
+  name: ent-WeaponRevolverMagnus
+  description: ent-WeaponRevolverMagnus.desc
+  productEntity: WeaponRevolverMagnus
+  icon: { entity: WeaponRevolverMagnus }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponLmgAR400
+  name: ent-WeaponLmgAR400
+  description: ent-WeaponLmgAR400.desc
+  productEntity: WeaponLmgAR400
+  icon: { entity: WeaponLmgAR400 }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponLmgType99
+  name: ent-WeaponLmgType99
+  description: ent-WeaponLmgType99.desc
+  productEntity: WeaponLmgType99
+  icon: { entity: WeaponLmgType99 }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleGaussRifle
+  name: ent-WeaponRifleGaussRifle
+  description: ent-WeaponRifleGaussRifle.desc
+  productEntity: WeaponRifleGaussRifle
+  icon: { entity: WeaponRifleGaussRifle }
+  cost:
+    RenegadeScrip: 110
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponHFKatana
+  name: ent-WeaponHFKatana
+  description: ent-WeaponHFKatana.desc
+  productEntity: WeaponHFKatana
+  icon: { entity: WeaponHFKatana }
+  cost:
+    RenegadeScrip: 40
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeEnergyCutlass
+  name: ent-EnergyCutlass
+  description: ent-EnergyCutlass.desc
+  productEntity: EnergyCutlass
+  icon: { entity: EnergyCutlass }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeEnergySword
+  name: ent-EnergySword
+  description: ent-EnergySword.desc
+  productEntity: EnergySword
+  icon: { entity: EnergySword }
+  cost:
+    RenegadeScrip: 30
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeEnergySwordDouble
+  name: ent-EnergySwordDouble
+  description: ent-EnergySwordDouble.desc
+  productEntity: EnergySwordDouble
+  icon: { entity: EnergySwordDouble }
+  cost:
+    RenegadeScrip: 75
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeKanabou
+  name: ent-Kanabou
+  description: ent-Kanabou.desc
+  productEntity: Kanabou
+  icon: { entity: Kanabou }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponPistolViper
+  name: ent-WeaponPistolViper
+  description: ent-WeaponPistolViper.desc
+  productEntity: WeaponPistolViper
+  icon: { entity: WeaponPistolViper }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRevolverPython
+  name: ent-WeaponRevolverPython
+  description: ent-WeaponRevolverPython.desc
+  productEntity: WeaponRevolverPython
+  icon: { entity: WeaponRevolverPython }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponPistolAnaconda
+  name: ent-WeaponPistolAnaconda
+  description: ent-WeaponPistolAnaconda.desc
+  productEntity: WeaponPistolAnaconda
+  icon: { entity: WeaponPistolAnaconda }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleAk
+  name: ent-WeaponRifleAk
+  description: ent-WeaponRifleAk.desc
+  productEntity: WeaponRifleAk
+  icon: { entity: WeaponRifleAk }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleM90
+  name: ent-WeaponRifleM90
+  description: ent-WeaponRifleM90.desc
+  productEntity: WeaponRifleM90
+  icon: { entity: WeaponRifleM90 }
+  cost:
+    RenegadeScrip: 45
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponRifleVympel
+  name: ent-WeaponRifleVympel
+  description: ent-WeaponRifleVympel.desc
+  productEntity: WeaponRifleVympel
+  icon: { entity: WeaponRifleVympel }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponShotgunSultanPulsar
+  name: ent-WeaponShotgunSultanPulsar
+  description: ent-WeaponShotgunSultanPulsar.desc
+  productEntity: WeaponShotgunSultanPulsar
+  icon: { entity: WeaponShotgunSultanPulsar }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponLaserGun
+  name: ent-WeaponLaserGun
+  description: ent-WeaponLaserGun.desc
+  productEntity: WeaponLaserGun
+  icon: { entity: WeaponLaserGun }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponVT7
+  name: ent-WeaponVT7
+  description: ent-WeaponVT7.desc
+  productEntity: WeaponVT7
+  icon: { entity: WeaponVT7 }
+  cost:
+    RenegadeScrip: 60
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponDEWBasilisk
+  name: ent-WeaponDEWBasilisk
+  description: ent-WeaponDEWBasilisk.desc
+  productEntity: WeaponDEWBasilisk
+  icon: { entity: WeaponDEWBasilisk }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingBackpackDuffelPDVBurner
+  name: ent-ClothingBackpackDuffelPDVBurner
+  description: ent-ClothingBackpackDuffelPDVBurner.desc
+  productEntity: ClothingBackpackDuffelPDVBurner
+  icon: { entity: ClothingBackpackDuffelPDVBurner }
+  cost:
+    RenegadeScrip: 90
+  categories:
+  - UplinkFactionWeapons
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine68x52mmFMJ
+  name: ent-BoxMagazine68x52mmFMJ
+  description: ent-BoxMagazine68x52mmFMJ.desc
+  productEntity: BoxMagazine68x52mmFMJ
+  icon: { entity: BoxMagazine68x52mmFMJ }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine762x51mmFMJ
+  name: ent-BoxMagazine762x51mmFMJ
+  description: ent-BoxMagazine762x51mmFMJ.desc
+  productEntity: BoxMagazine762x51mmFMJ
+  icon: { entity: BoxMagazine762x51mmFMJ }
+  cost:
+    RenegadeScrip: 8
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAmmoBox12_gaugeBuckshot
+  name: ent-AmmoBox12_gaugeBuckshot
+  description: ent-AmmoBox12_gaugeBuckshot.desc
+  productEntity: AmmoBox12_gaugeBuckshot
+  icon: { entity: AmmoBox12_gaugeBuckshot }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine12_gauge
+  name: ent-BoxMagazine12_gauge
+  description: ent-BoxMagazine12_gauge.desc
+  productEntity: BoxMagazine12_gauge
+  icon: { entity: BoxMagazine12_gauge }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAmmoBox23x75mmBuckshot
+  name: ent-AmmoBox23x75mmBuckshot
+  description: ent-AmmoBox23x75mmBuckshot.desc
+  productEntity: AmmoBox23x75mmBuckshot
+  icon: { entity: AmmoBox23x75mmBuckshot }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine762x39mmFMJ
+  name: ent-BoxMagazine762x39mmFMJ
+  description: ent-BoxMagazine762x39mmFMJ.desc
+  productEntity: BoxMagazine762x39mmFMJ
+  icon: { entity: BoxMagazine762x39mmFMJ }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAmmoBox762x39mmBigFMJ
+  name: ent-AmmoBox762x39mmBigFMJ
+  description: ent-AmmoBox762x39mmBigFMJ.desc
+  productEntity: AmmoBox762x39mmBigFMJ
+  icon: { entity: AmmoBox762x39mmBigFMJ }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine357_magnumFMJ
+  name: ent-BoxMagazine357_magnumFMJ
+  description: ent-BoxMagazine357_magnumFMJ.desc
+  productEntity: BoxMagazine357_magnumFMJ
+  icon: { entity: BoxMagazine357_magnumFMJ }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine9x19mmFMJ
+  name: ent-BoxMagazine9x19mmFMJ
+  description: ent-BoxMagazine9x19mmFMJ.desc
+  productEntity: BoxMagazine9x19mmFMJ
+  icon: { entity: BoxMagazine9x19mmFMJ }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeBoxMagazine57x28mmSubMachineGunFMJ
+  name: ent-BoxMagazine57x28mmSubMachineGunFMJ
+  description: ent-BoxMagazine57x28mmSubMachineGunFMJ.desc
+  productEntity: BoxMagazine57x28mmSubMachineGunFMJ
+  icon: { entity: BoxMagazine57x28mmSubMachineGunFMJ }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAmmoBox127x99mm
+  name: ent-AmmoBox127x99mm
+  description: ent-AmmoBox127x99mm.desc
+  productEntity: AmmoBox127x99mm
+  icon: { entity: AmmoBox127x99mm }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAmmoBox127x99mmExplosive
+  name: ent-AmmoBox127x99mmExplosive
+  description: ent-AmmoBox127x99mmExplosive.desc
+  productEntity: AmmoBox127x99mmExplosive
+  icon: { entity: AmmoBox127x99mmExplosive }
+  cost:
+    RenegadeScrip: 30
+  categories:
+  - UplinkFactionAmmo
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeWeaponCapacitorRechargerFlatpack
+  name: ent-WeaponCapacitorRechargerFlatpack
+  description: ent-WeaponCapacitorRechargerFlatpack.desc
+  productEntity: WeaponCapacitorRechargerFlatpack
+  icon: { entity: WeaponCapacitorRechargerFlatpack }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeTelescopicShield
+  name: ent-TelescopicShield
+  description: ent-TelescopicShield.desc
+  productEntity: TelescopicShield
+  icon: { entity: TelescopicShield }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeJetpackBlackFilled
+  name: ent-JetpackBlackFilled
+  description: ent-JetpackBlackFilled.desc
+  productEntity: JetpackBlackFilled
+  icon: { entity: JetpackBlackFilled }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingShoesBootsMagAshen
+  name: ent-ClothingShoesBootsMagAshen
+  description: ent-ClothingShoesBootsMagAshen.desc
+  productEntity: ClothingShoesBootsMagAshen
+  icon: { entity: ClothingShoesBootsMagAshen }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeRadioJammer
+  name: ent-RadioJammer
+  description: ent-RadioJammer.desc
+  productEntity: RadioJammer
+  icon: { entity: RadioJammer }
+  cost:
+    RenegadeScrip: 10
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeHoverbikePirateFlatpack
+  name: ent-HoverbikePirateFlatpack
+  description: ent-HoverbikePirateFlatpack.desc
+  productEntity: HoverbikePirateFlatpack
+  icon: { entity: HoverbikePirateFlatpack }
+  cost:
+    RenegadeScrip: 25
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeSyndicateJawsOfLife
+  name: ent-SyndicateJawsOfLife
+  description: ent-SyndicateJawsOfLife.desc
+  productEntity: SyndicateJawsOfLife
+  icon: { entity: SyndicateJawsOfLife }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeAccessBreaker
+  name: ent-AccessBreaker
+  description: ent-AccessBreaker.desc
+  productEntity: AccessBreaker
+  icon: { entity: AccessBreaker }
+  cost:
+    RenegadeScrip: 20
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeRenegateTechFabFlatpack
+  name: ent-RenegateTechFabFlatpack
+  description: ent-RenegateTechFabFlatpack.desc
+  productEntity: RenegateTechFabFlatpack
+  icon: { entity: RenegateTechFabFlatpack }
+  cost:
+    RenegadeScrip: 50
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeRenegateRnDServerFlatpack
+  name: ent-RenegateRnDServerFlatpack
+  description: ent-RenegateRnDServerFlatpack.desc
+  productEntity: RenegateRnDServerFlatpack
+  icon: { entity: RenegateRnDServerFlatpack }
+  cost:
+    RenegadeScrip: 100
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeGrenadeFlashBang
+  name: ent-GrenadeFlashBang
+  description: ent-GrenadeFlashBang.desc
+  productEntity: GrenadeFlashBang
+  icon: { entity: GrenadeFlashBang }
+  cost:
+    RenegadeScrip: 2
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeSmokeGrenade
+  name: ent-SmokeGrenade
+  description: ent-SmokeGrenade.desc
+  productEntity: SmokeGrenade
+  icon: { entity: SmokeGrenade }
+  cost:
+    RenegadeScrip: 2
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeC4
+  name: ent-C4
+  description: ent-C4.desc
+  productEntity: C4
+  icon: { entity: C4 }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeExGrenadeNfsd
+  name: ent-ExGrenadeNfsd
+  description: ent-ExGrenadeNfsd.desc
+  productEntity: ExGrenadeNfsd
+  icon: { entity: ExGrenadeNfsd }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeEmpGrenadeNfsd
+  name: ent-EmpGrenadeNfsd
+  description: ent-EmpGrenadeNfsd.desc
+  productEntity: EmpGrenadeNfsd
+  icon: { entity: EmpGrenadeNfsd }
+  cost:
+    RenegadeScrip: 3
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeGrenadeIncendiaryNfsd
+  name: ent-GrenadeIncendiaryNfsd
+  description: ent-GrenadeIncendiaryNfsd.desc
+  productEntity: GrenadeIncendiaryNfsd
+  icon: { entity: GrenadeIncendiaryNfsd }
+  cost:
+    RenegadeScrip: 4
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeGrenadeShrapnelNfsd
+  name: ent-GrenadeShrapnelNfsd
+  description: ent-GrenadeShrapnelNfsd.desc
+  productEntity: GrenadeShrapnelNfsd
+  icon: { entity: GrenadeShrapnelNfsd }
+  cost:
+    RenegadeScrip: 4
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegade40mmGrenadeFragmentation
+  name: ent-40mmGrenadeFragmentation
+  description: ent-40mmGrenadeFragmentation.desc
+  productEntity: 40mmGrenadeFragmentation
+  icon: { entity: 40mmGrenadeFragmentation }
+  cost:
+    RenegadeScrip: 16
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegade40mmGrenadeThermobaric
+  name: ent-40mmGrenadeThermobaric
+  description: ent-40mmGrenadeThermobaric.desc
+  productEntity: 40mmGrenadeThermobaric
+  icon: { entity: 40mmGrenadeThermobaric }
+  cost:
+    RenegadeScrip: 32
+  categories:
+  - UplinkFactionExplosives
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeMedkitCombatFilled
+  name: ent-MedkitCombatFilled
+  description: ent-MedkitCombatFilled.desc
+  productEntity: MedkitCombatFilled
+  icon: { entity: MedkitCombatFilled }
+  cost:
+    RenegadeScrip: 30
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeDefibrillatorSyndicate
+  name: ent-DefibrillatorSyndicate
+  description: ent-DefibrillatorSyndicate.desc
+  productEntity: DefibrillatorSyndicate
+  icon: { entity: DefibrillatorSyndicate }
+  cost:
+    RenegadeScrip: 50
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeChemicalSynthesisKit
+  name: ent-ChemicalSynthesisKit
+  description: ent-ChemicalSynthesisKit.desc
+  productEntity: ChemicalSynthesisKit
+  icon: { entity: ChemicalSynthesisKit }
+  cost:
+    RenegadeScrip: 15
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeJugOmnizine
+  name: ent-JugOmnizine
+  description: ent-JugOmnizine.desc
+  productEntity: JugOmnizine
+  icon: { entity: JugOmnizine }
+  cost:
+    RenegadeScrip: 65
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeSyringeCaseAltFilled
+  name: ent-SyringeCaseAltFilled
+  description: ent-SyringeCaseAltFilled.desc
+  productEntity: SyringeCaseAltFilled
+  icon: { entity: SyringeCaseAltFilled }
+  cost:
+    RenegadeScrip: 50
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeMedicalAssemblerFlatpack
+  name: ent-MedicalAssemblerFlatpack
+  description: ent-MedicalAssemblerFlatpack.desc
+  productEntity: MedicalAssemblerFlatpack
+  icon: { entity: MedicalAssemblerFlatpack }
+  cost:
+    RenegadeScrip: 6
+  categories:
+  - UplinkFactionMedical
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeEmag
+  name: ent-Emag
+  description: ent-Emag.desc
+  productEntity: Emag
+  icon: { entity: Emag }
+  cost:
+    RenegadeScrip: 30
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeChameleonPDA
+  name: ent-ChameleonPDA
+  description: ent-ChameleonPDA.desc
+  productEntity: ChameleonPDA
+  icon: { entity: ChameleonPDA }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingHeadsetChameleon
+  name: ent-ClothingHeadsetChameleon
+  description: ent-ClothingHeadsetChameleon.desc
+  productEntity: ClothingHeadsetChameleon
+  icon: { entity: ClothingHeadsetChameleon }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingBackpackChameleon
+  name: ent-ClothingBackpackChameleon
+  description: ent-ClothingBackpackChameleon.desc
+  productEntity: ClothingBackpackChameleon
+  icon: { entity: ClothingBackpackChameleon }
+  cost:
+    RenegadeScrip: 5
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeClothingMaskGasVoiceChameleon
+  name: ent-ClothingMaskGasVoiceChameleon
+  description: ent-ClothingMaskGasVoiceChameleon.desc
+  productEntity: ClothingMaskGasVoiceChameleon
+  icon: { entity: ClothingMaskGasVoiceChameleon }
+  cost:
+    RenegadeScrip: 20
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeDnaScramblerImplanter
+  name: ent-DnaScramblerImplanter
+  description: ent-DnaScramblerImplanter.desc
+  productEntity: DnaScramblerImplanter
+  icon: { entity: DnaScramblerImplanter }
+  cost:
+    RenegadeScrip: 60
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade
+
+- type: listing
+  id: UplinkRenegadeHypopenBox
+  name: ent-HypopenBox
+  description: ent-HypopenBox.desc
+  productEntity: HypopenBox
+  icon: { entity: HypopenBox }
+  cost:
+    RenegadeScrip: 20
+  categories:
+  - UplinkFactionUtility
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkRenegade

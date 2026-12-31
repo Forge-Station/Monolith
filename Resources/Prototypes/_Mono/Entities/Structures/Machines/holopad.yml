@@ -29,3 +29,13 @@
   components:
   - type: Label
     currentLabel: holopad-vg
+
+# Forge-Change-Start: Underground prototypes used by POI maps
+- type: entity
+  parent: NFHolopadPoiBase
+  id: HolopadGodfather
+  suffix: Godfather
+  components:
+  - type: Label
+    currentLabel: holopad-underground-godfather
+# Forge-Change-End

@@ -1,0 +1,496 @@
+# Cosmetic previews and options for level 2+ sponsors.
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultFSkin
+  parentBorgType: ForerunnerAssault
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultF
+  parent: ForerunnerBorgChassisAssault
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultDevastatorFSkin
+  parentBorgType: ForerunnerAssaultDevastator
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultDevastatorF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultDevastatorF
+  parent: ForerunnerBorgChassisAssaultDevastator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultDevastatorFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultRifleFSkin
+  parentBorgType: ForerunnerAssaultRifle
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultRifleF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultRifleF
+  parent: ForerunnerBorgChassisAssaultRifle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultRifleFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultMachinegunFSkin
+  parentBorgType: ForerunnerAssaultMachinegun
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultMachinegunF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultMachinegunF
+  parent: ForerunnerBorgChassisAssaultMachinegun
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultMachinegunFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultSMGFSkin
+  parentBorgType: ForerunnerAssaultSMG
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultSMGF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultSMGF
+  parent: ForerunnerBorgChassisAssaultSMG
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultSMGFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerEngineerFSkin
+  parentBorgType: ForerunnerEngineer
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_f.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerEngineerF
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerEngineerF
+  parent: ForerunnerBorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerEngineerFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultMSkin
+  parentBorgType: ForerunnerAssault
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultM
+  parent: ForerunnerBorgChassisAssault
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultDevastatorMSkin
+  parentBorgType: ForerunnerAssaultDevastator
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultDevastatorM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultDevastatorM
+  parent: ForerunnerBorgChassisAssaultDevastator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultDevastatorMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultRifleMSkin
+  parentBorgType: ForerunnerAssaultRifle
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultRifleM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultRifleM
+  parent: ForerunnerBorgChassisAssaultRifle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultRifleMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultMachinegunMSkin
+  parentBorgType: ForerunnerAssaultMachinegun
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultMachinegunM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultMachinegunM
+  parent: ForerunnerBorgChassisAssaultMachinegun
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultMachinegunMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerAssaultSMGMSkin
+  parentBorgType: ForerunnerAssaultSMG
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerAssaultSMGM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerAssaultSMGM
+  parent: ForerunnerBorgChassisAssaultSMG
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerAssaultSMGMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgForerunnerEngineerMSkin
+  parentBorgType: ForerunnerEngineer
+  spritePath: _Forge/Mobs/Silicon/Sponsor/ads_m.rsi
+  spriteStateBase: ads
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgForerunnerEngineerM
+
+- type: entity
+  id: ForgeSponsorBorgForerunnerEngineerM
+  parent: ForerunnerBorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgForerunnerEngineerMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgEngineeringFSkin
+  parentBorgType: engineering
+  spritePath: _Forge/Mobs/Silicon/Sponsor/engineering_f.rsi
+  spriteStateBase: engineer
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgEngineeringF
+
+- type: entity
+  id: ForgeSponsorBorgEngineeringF
+  parent: BorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgEngineeringFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgEngineeringMSkin
+  parentBorgType: engineering
+  spritePath: _Forge/Mobs/Silicon/Sponsor/engineering_m.rsi
+  spriteStateBase: engineer
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgEngineeringM
+
+- type: entity
+  id: ForgeSponsorBorgEngineeringM
+  parent: BorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgEngineeringMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgJanitorFSkin
+  parentBorgType: janitor
+  spritePath: _Forge/Mobs/Silicon/Sponsor/janitor_f.rsi
+  spriteStateBase: janitor
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgJanitorF
+
+- type: entity
+  id: ForgeSponsorBorgJanitorF
+  parent: BorgChassisJanitor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgJanitorFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgJanitorMSkin
+  parentBorgType: janitor
+  spritePath: _Forge/Mobs/Silicon/Sponsor/janitor_m.rsi
+  spriteStateBase: janitor
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgJanitorM
+
+- type: entity
+  id: ForgeSponsorBorgJanitorM
+  parent: BorgChassisJanitor
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgJanitorMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgMedicalFSkin
+  parentBorgType: medical
+  spritePath: _Forge/Mobs/Silicon/Sponsor/medical_f.rsi
+  spriteStateBase: medical
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgMedicalF
+
+- type: entity
+  id: ForgeSponsorBorgMedicalF
+  parent: BorgChassisMedical
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgMedicalFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgMedicalMSkin
+  parentBorgType: medical
+  spritePath: _Forge/Mobs/Silicon/Sponsor/medical_m.rsi
+  spriteStateBase: medical
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgMedicalM
+
+- type: entity
+  id: ForgeSponsorBorgMedicalM
+  parent: BorgChassisMedical
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgMedicalMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgMiningFSkin
+  parentBorgType: mining
+  spritePath: _Forge/Mobs/Silicon/Sponsor/miner_f.rsi
+  spriteStateBase: miner
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgMiningF
+
+- type: entity
+  id: ForgeSponsorBorgMiningF
+  parent: BorgChassisMining
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgMiningFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgMiningMSkin
+  parentBorgType: mining
+  spritePath: _Forge/Mobs/Silicon/Sponsor/miner_m.rsi
+  spriteStateBase: miner
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgMiningM
+
+- type: entity
+  id: ForgeSponsorBorgMiningM
+  parent: BorgChassisMining
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgMiningMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgGenericFSkin
+  parentBorgType: generic
+  spritePath: _Forge/Mobs/Silicon/Sponsor/robot_f.rsi
+  spriteStateBase: robot
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgGenericF
+
+- type: entity
+  id: ForgeSponsorBorgGenericF
+  parent: BorgChassisGeneric
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgGenericFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgGenericMSkin
+  parentBorgType: generic
+  spritePath: _Forge/Mobs/Silicon/Sponsor/robot_m.rsi
+  spriteStateBase: robot
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgGenericM
+
+- type: entity
+  id: ForgeSponsorBorgGenericM
+  parent: BorgChassisGeneric
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgGenericMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgGenericNianFSkin
+  parentBorgType: generic
+  spritePath: _Forge/Mobs/Silicon/Sponsor/robot_nian_f.rsi
+  spriteStateBase: robot
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgGenericNianF
+
+- type: entity
+  id: ForgeSponsorBorgGenericNianF
+  parent: BorgChassisGeneric
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgGenericNianFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgServiceFSkin
+  parentBorgType: service
+  spritePath: _Forge/Mobs/Silicon/Sponsor/service_f.rsi
+  spriteStateBase: service
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgServiceF
+
+- type: entity
+  id: ForgeSponsorBorgServiceF
+  parent: BorgChassisService
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgServiceFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgServiceMSkin
+  parentBorgType: service
+  spritePath: _Forge/Mobs/Silicon/Sponsor/service_m.rsi
+  spriteStateBase: service
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgServiceM
+
+- type: entity
+  id: ForgeSponsorBorgServiceM
+  parent: BorgChassisService
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgServiceMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfassaultFSkin
+  parentBorgType: tsfassault
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/assault_f.rsi
+  spriteStateBase: assault
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfassaultF
+
+- type: entity
+  id: ForgeSponsorBorgTsfassaultF
+  parent: TSFBorgChassisAssault
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfassaultFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfassaultMSkin
+  parentBorgType: tsfassault
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/assault_m.rsi
+  spriteStateBase: assault
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfassaultM
+
+- type: entity
+  id: ForgeSponsorBorgTsfassaultM
+  parent: TSFBorgChassisAssault
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfassaultMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfengineerFSkin
+  parentBorgType: tsfengineer
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/engineer_f.rsi
+  spriteStateBase: engineer
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfengineerF
+
+- type: entity
+  id: ForgeSponsorBorgTsfengineerF
+  parent: TSFBorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfengineerFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfengineerMSkin
+  parentBorgType: tsfengineer
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/engineer_m.rsi
+  spriteStateBase: engineer
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfengineerM
+
+- type: entity
+  id: ForgeSponsorBorgTsfengineerM
+  parent: TSFBorgChassisEngineer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfengineerMSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfmedicalFSkin
+  parentBorgType: tsfmedical
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/medical_f.rsi
+  spriteStateBase: medical
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfmedicalF
+
+- type: entity
+  id: ForgeSponsorBorgTsfmedicalF
+  parent: TSFBorgChassisMedical
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfmedicalFSkin
+
+- type: borgSubtype
+  id: ForgeSponsorBorgTsfmedicalMSkin
+  parentBorgType: tsfmedical
+  spritePath: _Forge/Mobs/Silicon/Sponsor/tsfchassis/medical_m.rsi
+  spriteStateBase: medical
+  requiredSponsorLevel: Level2
+  dummyPrototype: ForgeSponsorBorgTsfmedicalM
+
+- type: entity
+  id: ForgeSponsorBorgTsfmedicalM
+  parent: TSFBorgChassisMedical
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: BorgSwitchableSubtype
+    borgSubtype: ForgeSponsorBorgTsfmedicalMSkin

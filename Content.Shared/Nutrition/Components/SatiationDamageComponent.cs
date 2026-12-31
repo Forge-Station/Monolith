@@ -18,7 +18,9 @@ public sealed partial class SatiationDamageComponent : Component
     /// Damage values by satiation threshold, for a satiation type.
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
-    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<DamageSpecifier?>> Satiations;
+    // Forge-Change-Start: initialize so client-side state handling never hits a null dictionary
+    public Dictionary<ProtoId<SatiationTypePrototype>, SatiationThresholds<DamageSpecifier?>> Satiations = new();
+    // Forge-Change-End
 
     /// <summary>
     /// How often the damage is applied.

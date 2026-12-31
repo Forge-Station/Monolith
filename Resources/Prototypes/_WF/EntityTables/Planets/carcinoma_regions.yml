@@ -1,0 +1,45 @@
+- type: entityTable
+  id: WFFaunaCarcinoma
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WF/Birds); the leader spawns the rest.
+    - id: WFMobBirdFleshKite
+      weight: 4
+    - !type:NestedSelector
+      tableId: WFCarcinomaAberrantFlesh
+      weight: 5
+    - !type:NestedSelector
+      tableId: WFCarcinomaNewbornFlesh
+      weight: 2
+    - id: MobLetoferolBeast
+      weight: 9
+    - id: MobLetoferolHorror
+      weight: 1
+- type: entityTable
+  id: WFCarcinomaAberrantFlesh
+  table: !type:GroupSelector
+    children:
+    - id: MobFleshJaredExpeditions
+    - id: MobFleshJaredOldExpeditions
+    - id: MobFleshGolemExpeditions
+    - id: MobFleshGolemAltExpeditions
+    - id: MobFleshGolemOldExpeditions
+    - id: MobFleshClampExpeditions
+    - id: MobFleshClampOldExpeditions
+    - id: MobFleshLoverExpeditions
+    - id: MobFleshAssimilatedMiner
+      weight: 0.4
+- type: entityTable
+  id: WFCarcinomaNewbornFlesh
+  table: !type:GroupSelector
+    children:
+    - id: MobFleshJaredExpeditionsNewborn
+    - id: MobFleshJaredOldExpeditionsNewborn
+    - id: MobFleshGolemExpeditionsNewborn
+    - id: MobFleshGolemAltExpeditionsNewborn
+    - id: MobFleshGolemOldExpeditionsNewborn
+    - id: MobFleshClampExpeditionsNewborn
+    - id: MobFleshClampOldExpeditionsNewborn
+    - id: MobFleshLoverExpeditionsNewborn
+    - id: MobFleshAssimilatedMiner
+      weight: 0.4

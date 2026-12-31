@@ -7,6 +7,10 @@
     snap:
     - Wallmount
   components:
+  # WOLFGATE(ShipPa) START: stands in for PA speakers on ships that have none
+  - type: ShipPaSpeaker
+    fallback: true
+  # WOLFGATE END
   - type: StationAiWhitelist
   - type: WallMount
   - type: ApcPowerReceiver

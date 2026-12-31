@@ -22,6 +22,11 @@ public sealed partial class PainNumbnessSystem : EntitySystem
         if (!HasComp<MobThresholdsComponent>(uid))
             return;
 
+        /// Forge-Change-Start: a deleted mob may already have lost its damage component
+        if (TerminatingOrDeleted(uid))
+            return;
+        /// Forge-Change-End
+
         _mobThresholdSystem.VerifyThresholds(uid);
     }
 

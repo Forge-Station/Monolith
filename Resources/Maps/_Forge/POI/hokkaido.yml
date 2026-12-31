@@ -5,7 +5,7 @@ meta:
   forkId: frontier_mapping
   forkVersion: aef85baeb503862716f2381084f60e49bf8d8595
   time: 09/27/2026 11:27:32
-  entityCount: 5952
+  entityCount: 5948
 maps: []
 grids:
 - 1
@@ -3855,6 +3855,124 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 0.5,13.5
+  - uid: 114
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -21.5,20.5
+  - uid: 115
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -21.5,29.5
+  - uid: 116
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -9.5,17.5
+  - uid: 117
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -21.5,19.5
+  - uid: 118
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -26.5,36.5
+  - uid: 119
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: -21.5,30.5
+  - uid: 120
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -10.5,17.5
+  - uid: 121
+    components:
+    - type: Transform
+      parent: 1
+      pos: 29.5,-38.5
+  - uid: 122
+    components:
+    - type: Transform
+      parent: 1
+      pos: 28.5,-38.5
+  - uid: 123
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-31.5
+  - uid: 124
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-32.5
+  - uid: 125
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-21.5
+  - uid: 126
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-22.5
+  - uid: 127
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-12.5
+  - uid: 128
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 24.5,-11.5
+  - uid: 129
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -41.5,26.5
+  - uid: 130
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -41.5,25.5
+  - uid: 131
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -36.5,30.5
+  - uid: 132
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -37.5,30.5
+  - uid: 133
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -25.5,36.5
 - proto: AirlockExternalShuttleMieyoLockedOutpost
   entities:
   - uid: 93
@@ -3993,126 +4111,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 49.5,25.5
-- proto: AirlockGlassShuttleShipyardOutpost
-  entities:
-  - uid: 114
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -21.5,20.5
-  - uid: 115
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -21.5,29.5
-  - uid: 116
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -9.5,17.5
-  - uid: 117
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -21.5,19.5
-  - uid: 118
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -26.5,36.5
-  - uid: 119
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: -21.5,30.5
-  - uid: 120
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -10.5,17.5
-  - uid: 121
-    components:
-    - type: Transform
-      parent: 1
-      pos: 29.5,-38.5
-  - uid: 122
-    components:
-    - type: Transform
-      parent: 1
-      pos: 28.5,-38.5
-  - uid: 123
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-31.5
-  - uid: 124
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-32.5
-  - uid: 125
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-21.5
-  - uid: 126
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-22.5
-  - uid: 127
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-12.5
-  - uid: 128
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 24.5,-11.5
-  - uid: 129
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -41.5,26.5
-  - uid: 130
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -41.5,25.5
-  - uid: 131
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -36.5,30.5
-  - uid: 132
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -37.5,30.5
-  - uid: 133
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -25.5,36.5
 - proto: AirlockHeavyGlass
   entities:
   - uid: 134
@@ -15188,46 +15186,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 19.5,4.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-- proto: ComputerShipyardService
-  entities:
-  - uid: 2256
-    components:
-    - type: Transform
-      parent: 1
-      pos: -28.5,15.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-  - uid: 2257
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -30.5,11.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-  - uid: 2258
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: 34.5,-20.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-  - uid: 2259
-    components:
-    - type: Transform
-      parent: 1
-      pos: 32.5,-11.5
     - type: ApcPowerReceiver
       powerLoad: 5
     - type: Battery

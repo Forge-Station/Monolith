@@ -118,10 +118,10 @@
       path: /Audio/_Forge/Weapons/Guns/Gunshots/shotgun.ogg
   - type: BallisticAmmoProvider
     capacity: 7
-    proto: ForgeShellShotgunBuckshot
+    proto: ShellShotgun12_gaugeBuckshot
     whitelist:
       tags:
-      - ShellShotgun
+      - ShellShotgun12_gaugeBuckshot
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -150,11 +150,11 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineShotgunDrum
+        startingItem: Magazine12_gaugeBuckshot
         priority: 2
         whitelist:
           tags:
-          - MagazineShotgun
+          - Magazine12_gaugeBuckshot
         whitelistFailPopup: gun-magazine-whitelist-fail
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg

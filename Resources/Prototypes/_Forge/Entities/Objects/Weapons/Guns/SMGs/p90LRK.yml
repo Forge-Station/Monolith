@@ -39,21 +39,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineP90LRK
+        startingItem: Magazine57x28mmSubMachineGunTopMountedFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - MagazineP90LRK
+            - Magazine57x28mmSubMachineGunTopMountedFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgeRifle25
+        startingItem: Cartridge57x28mmFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgeRifle25
+            - Cartridge57x28mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

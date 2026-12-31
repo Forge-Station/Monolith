@@ -11,4 +11,11 @@ public sealed partial class ShipWeaponHomeGridComponent : Component
 
     [DataField, ViewVariables(VVAccess.ReadWrite)]
     public bool LockToHomeGrid = true;
+
+    /// <summary>
+    /// The weapon was saved with a ship that is not its home. <see cref="HomeGrid"/> does not survive a save, so this
+    /// keeps the weapon from adopting the ship it is loaded with.
+    /// </summary>
+    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    public bool Displaced;
 }

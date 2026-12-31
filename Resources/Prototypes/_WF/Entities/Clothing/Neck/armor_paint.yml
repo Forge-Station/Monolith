@@ -1,0 +1,89 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintSkull
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/skull.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/skull.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintCross
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/cross.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/cross.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintHeart
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/heart.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/heart.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintMedic
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/medic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/medic.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintTarget
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/target.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/target.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintSmiley
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/smiley.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/smiley.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintMixtape
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/mixtape.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/mixtape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintInscription
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/inscription.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/inscription.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WFRMCArmorPaintNeutral
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/neutral.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Neck/armor_paint/neutral.rsi

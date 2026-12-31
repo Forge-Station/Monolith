@@ -277,6 +277,8 @@
     turnInValues:
       FederationMilitaryCredit: 5
       Doubloon: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
   - type: StaticPrice
     price: 20000
 

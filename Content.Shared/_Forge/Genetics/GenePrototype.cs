@@ -1,3 +1,4 @@
+using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Polymorph;
@@ -45,8 +46,8 @@ public sealed partial class GenePrototype : IPrototype
     public HashSet<ProtoId<GenePrototype>> Conflicts { get; private set; } = new();
 
     /// <summary>
-    /// Fallback branch if the round shuffle has not assigned one yet.
-    /// Each shift reassigns genes to random branches so recipes cannot be templated.
+    /// The branch this gene is always found on. Its primer aims mutagen at it.
+    /// Only the recipe changes from round to round.
     /// </summary>
     [DataField]
     public GeneBranch Branch { get; private set; } = GeneBranch.Physical;
@@ -64,7 +65,7 @@ public sealed partial class GenePrototype : IPrototype
     public List<ProtoId<MarkingPrototype>> MarkingPool { get; private set; } = new();
 
     /// <summary>
-    /// If set, this gene always lives on <see cref="Branch"/> instead of the round shuffle.
+    /// Has no effect any more: every gene lives on <see cref="Branch"/>. Kept so existing prototypes still load.
     /// </summary>
     [DataField]
     public bool LockBranch { get; private set; }
@@ -88,10 +89,34 @@ public sealed partial class GenePrototype : IPrototype
     public bool ReplaceLimb { get; private set; }
 
     /// <summary>
+    /// Redraws the whole body with these layers. Every other layer of the species, hair included, is hidden.
+    /// </summary>
+    [DataField]
+    public Dictionary<HumanoidVisualLayers, ProtoId<HumanoidSpeciesSpriteLayer>> BodySprites { get; private set; } = new();
+
+    /// <summary>
+    /// What <see cref="BodySprites"/> puts on the layers it hides.
+    /// </summary>
+    [DataField]
+    public ProtoId<HumanoidSpeciesSpriteLayer> HiddenSprite { get; private set; } = "GeneFleshEmpty";
+
+    /// <summary>
     /// How many leading branch blocks must match the round recipe to assemble this gene.
     /// </summary>
     [DataField]
     public int SequenceLength { get; private set; } = 4;
+
+    /// <summary>
+    /// This mutation is not written on a branch. It appears when the codes of <see cref="Parents"/> are crossed.
+    /// </summary>
+    [DataField]
+    public bool Complex { get; private set; }
+
+    /// <summary>
+    /// The two entity prototypes whose codon lines splice into this mutation.
+    /// </summary>
+    [DataField]
+    public List<EntProtoId> Parents { get; private set; } = new();
 
     [DataField]
     public Color OverlayColor { get; private set; } = Color.Transparent;

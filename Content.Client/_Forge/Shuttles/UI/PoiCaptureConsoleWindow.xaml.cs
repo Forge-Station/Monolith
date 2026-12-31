@@ -38,8 +38,27 @@ public sealed partial class PoiCaptureConsoleWindow : FancyWindow,
         CaptureStartButton.OnPressed += _ => CaptureStart?.Invoke();
         CaptureInterruptButton.OnPressed += _ => CaptureInterrupt?.Invoke();
         TransferOwnershipButton.OnPressed += _ => TransferOwnership?.Invoke(GetOptionId(TransferCompanyOption));
-        TransferCompanyOption.OnItemSelected += _ =>
+        TransferCompanyOption.OnItemSelected += args =>
+        {
+            TransferCompanyOption.SelectId(args.Id);
             TransferOwnershipButton.Disabled = string.IsNullOrEmpty(GetOptionId(TransferCompanyOption));
+        };
+
+        Tabs.SetTabTitle(0, Loc.GetString("poi-capture-tab-capture"));
+        Tabs.SetTabTitle(1, Loc.GetString("poi-capture-tab-access"));
+        AccessScreen.Visible = true;
+    }
+
+    /// <summary>The Access tab, for the BUI to wire its messages.</summary>
+    public Content.Client._WF.ShipAccess.ShipAccessScreen Access => AccessScreen;
+
+    /// <summary>Points the grid view and the access tab at the POI the console stands on.</summary>
+    public void SetConsole(EntityUid console, EntityUid? grid)
+    {
+        GridView.SetGrid(grid);
+        GridView.SetConsole(console);
+        AccessScreen.SetShuttle(grid);
+        AccessScreen.SetConsole(console);
     }
 
     private static string GetOptionId(OptionButton button)

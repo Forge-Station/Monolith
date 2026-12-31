@@ -4,11 +4,31 @@
                   Orientation="Vertical"
                   SeparationOverride="4"
                   Visible="False">
+        <!-- Forge-Change-Start -->
+        <BoxContainer Name="SponsorSection"
+                      Orientation="Vertical"
+                      SeparationOverride="4"
+                      Visible="False">
+            <controls:StripeBack>
+                <Label Text="{Loc 'borg-select-subtype-sponsor-heading'}"
+                       StyleClasses="LabelSubText"
+                       HorizontalAlignment="Center"
+                       Margin="0 6"/>
+            </controls:StripeBack>
+            <ScrollContainer Name="SponsorScroll"
+                             HScrollEnabled="True"
+                             VScrollEnabled="False"
+                             MinSize="200 96">
+                <GridContainer Name="SponsorOptionsContainer" Rows="1" HSeparationOverride="4"/>
+            </ScrollContainer>
+        </BoxContainer>
+        <!-- Forge-Change-End -->
         <controls:StripeBack>
+            <!-- Forge-Change: Reduce the standard heading margin below sponsor previews. -->
             <Label Text="{Loc 'borg-select-subtype-flavour-text'}"
                    StyleClasses="LabelSubText"
                    HorizontalAlignment="Center"
-                   Margin="0 12"/>
+                   Margin="0 6"/>
         </controls:StripeBack>
         <ScrollContainer Name="Scroll"
                          HScrollEnabled="True"

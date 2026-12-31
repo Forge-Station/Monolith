@@ -37,3 +37,5 @@ ent-VendingMachineMedicalTTI = ТТИ-Мед
 
 ent-VendingMachineMercElite = ЭлитМат
     .desc = ЭлитныйМат является раздатчиком роскошных нарядов, чтобы каждый был одет «С иголочки!»
+ent-VendingMachineForgePlates = ПлитоМат
+    .desc = Продаёт бронепластины и комплекты плит под любой скафандр.

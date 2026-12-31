@@ -30,6 +30,10 @@ public sealed class MeleeHitEvent : HandledEntityEventArgs
     /// </remarks>
     public DamageSpecifier BonusDamage = new();
 
+    // Forge-Change-Start: Wolfgate Black Flash adds flat damage after melee modifiers.
+    public DamageSpecifier PostModifierDamage = new();
+    // Forge-Change-End
+
     /// <summary>
     ///     A list containing every hit entity. Can be zero.
     /// </summary>

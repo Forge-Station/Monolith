@@ -1,0 +1,78 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  parent: BaseStructure
+  id: CMOperatingTable
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    sprite: _RMC14/Objects/Medical/Surgery/operating_table.rsi
+    state: base
+    noRot: false
+  - type: Icon
+    sprite: _RMC14/Objects/Medical/Surgery/operating_table.rsi
+    state: base
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        density: 100
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: InteractionOutline
+  - type: Strap
+    position: Down
+    rotation: -90
+
+- type: entity
+  parent: TableBase
+  id: CMTableWoodenFancy
+  components:
+  - type: Sprite
+    sprite: _RMC14/Structures/Furniture/Tables/fancy_wood.rsi
+    snapCardinals: false
+  - type: Damageable
+    damageModifierSet: null
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+          params:
+            volume: -4
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Icon
+    sprite: _RMC14/Structures/Furniture/Tables/fancy_wood.rsi
+    state: full
+
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleBoxVanRed
+  name: box van
+  description: It's locked and seems to be broken down, forget driving this.
+  components:
+  - type: Sprite
+    state: box_van_red
+
+- type: entity
+  parent: RMCPropVehicleLargeBase
+  id: RMCPropVehicleLoaderTruckWhiteF
+  name: heavy-loader truck
+  description: It's locked and seems to be broken down, forget driving this.
+  suffix: Flipped
+  components:
+  - type: Sprite
+    state: armored_truck_white_f

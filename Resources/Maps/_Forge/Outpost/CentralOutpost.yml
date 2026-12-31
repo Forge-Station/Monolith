@@ -49728,13 +49728,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -22.016024,78.89338
-- proto: ForgeSpawnPointTsfAmbassador
-  entities:
-  - uid: 8087
-    components:
-    - type: Transform
-      parent: 2
-      pos: 28.5,27.5
 - proto: ForkPlastic
   entities:
   - uid: 12784
@@ -67827,7 +67820,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -53.516304,22.464354
-    - type: BiasedArtifact
 - proto: MedkitFilled
   entities:
   - uid: 11145

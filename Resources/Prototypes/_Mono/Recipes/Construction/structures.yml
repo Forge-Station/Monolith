@@ -7,7 +7,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: /Textures/Structures/Walls/solid-diagonal.rsi
+    sprite: /Textures/_Forge/Structures/Walls/solid-diagonal.rsi # Forge-Change
     state: state0
   objectType: Structure
   placementMode: SnapgridCenter
@@ -25,7 +25,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: /Textures/Structures/Walls/reinforced-diagonal.rsi
+    sprite: /Textures/_Forge/Structures/Walls/reinforced-diagonal.rsi # Forge-Change
     state: state0
   objectType: Structure
   placementMode: SnapgridCenter
@@ -43,7 +43,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: /Textures/Structures/Walls/plastitanium-diagonal.rsi
+    sprite: /Textures/_Forge/Structures/Walls/plastitanium-diagonal.rsi # Forge-Change
     state: state0
   objectType: Structure
   placementMode: SnapgridCenter
@@ -61,7 +61,7 @@
   category: construction-category-structures
   description: Keeps the air in and the greytide out.
   icon:
-    sprite: /Textures/Structures/Walls/plastitanium.rsi
+    sprite: /Textures/_Forge/Structures/Walls/plastitanium.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter

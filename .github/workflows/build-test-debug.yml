@@ -2,8 +2,8 @@ name: Build & Test Debug
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # auto-cancel active runs.
-  cancel-in-progress: false # Forge-Change
+  # WOLFGATE(Ci): a run on main finishes, so main always has a recent complete result; merges that land meanwhile share the next run
+  cancel-in-progress: ${{ github.event_name != 'push' }}
 
 on:
   push:
@@ -14,17 +14,13 @@ on:
     branches: [ main, staging, stable ]
 
 jobs:
-  build:
+  # WOLFGATE(Ci) START: build once and hand the test binaries to the shards
+  compile:
     if: github.event.pull_request.draft == false
-    strategy:
-      matrix:
-        os: [ubuntu-latest]
-
-    runs-on: ${{ matrix.os }}
-
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout Master
-      uses: actions/checkout@v4.2.2
+      uses: actions/checkout@v5 # WOLFGATE(Ci): v4.2.2 runs on a Node version GitHub dropped
 
     - name: Setup Submodule
       run: |
@@ -39,7 +35,7 @@ jobs:
         git submodule update --init --recursive
 
     - name: Setup .NET Core
-      uses: actions/setup-dotnet@v4.1.0
+      uses: actions/setup-dotnet@v5 # WOLFGATE(Ci): v4.1.0 runs on a Node version GitHub dropped
       with:
         dotnet-version: 10.0.x
 
@@ -49,7 +45,153 @@ jobs:
     - name: Build Project
       run: dotnet build --configuration DebugOpt --no-restore /p:WarningsAsErrors=nullable /m
 
+    # tar keeps file modes, which an artifact's zip drops. Kept as long as the test results, since re-running only
+    # the failed shards reuses these.
+    - name: Pack the test binaries
+      run: |
+        tar -I 'zstd -T0 -3' -cf integration-tests.tar.zst bin/Content.IntegrationTests
+        tar -I 'zstd -T0 -3' -cf unit-tests.tar.zst bin/Content.Tests
+
+    - name: Upload the integration test binaries
+      uses: actions/upload-artifact@v6 # WOLFGATE(Ci): v4 runs on a Node version GitHub dropped
+      with:
+        name: test-binaries-integration
+        path: integration-tests.tar.zst
+        retention-days: 7
+        compression-level: 0
+
+    - name: Upload the unit test binaries
+      uses: actions/upload-artifact@v6 # WOLFGATE(Ci): v4 runs on a Node version GitHub dropped
+      with:
+        name: test-binaries-unit
+        path: unit-tests.tar.zst
+        retention-days: 7
+        compression-level: 0
+  # WOLFGATE END
+
+  build:
+    if: github.event.pull_request.draft == false
+    # WOLFGATE(Ci) START: split the integration tests over eight runners; each unpacks binaries from compile and runs one shard
+    # strategy:
+    #   matrix:
+    #     os: [ubuntu-latest]
+    needs: compile
+    name: build (${{ matrix.os }}, ${{ matrix.shard }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # Pinned: on ubuntu-26.04 the cockpit and console label-width tests fail with the same code.
+        os: [ubuntu-24.04]
+        shard: # Forge-Change: split into 12 balanced shards to stay comfortably within the 16 GB runner memory limit
+        - forge-wolfmed-core-a
+        - forge-wolfmed-core-b
+        - forge-wolfmed-scenarios
+        - forge-planets
+        - forge-world
+        - forge-combat-a
+        - forge-combat-b
+        - forge-rest-a
+        - forge-rest-b
+        - forge-rest-c
+        - forge-xenobiology # Forge-Change: was only in include, so it had no os and broke the matrix
+        - core-presets # Forge-Change: same
+        - core-a
+        - core-b
+        include:
+        - shard: forge-wolfmed-core-a
+          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
+        - shard: forge-wolfmed-core-b
+          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
+        - shard: forge-wolfmed-scenarios
+          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ ShipyardTest"
+        # Whole worlds built per test: split Planets from PlanetPois/Caverns/LivingWorld so each fits in runner memory.
+        - shard: forge-planets
+          where: "test =~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
+        - shard: forge-world
+          where: "test =~ 'Tests[.]_WF[.](Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]' && test !~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
+        - shard: forge-combat-a
+          where: "test =~ 'Tests[.]_WF[.](Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|Xenonids)[.]' && test !~ ShipyardTest"
+        - shard: forge-combat-b
+          where: "test =~ 'Tests[.]_WF[.](ReaverCampaign|SectorControl)[.]' && test !~ ShipyardTest"
+        - shard: forge-rest-a
+          where: "test =~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+        - shard: forge-rest-b
+          where: "test =~ 'Tests[.]_WF[.][N-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+        - shard: forge-rest-c
+          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+        - shard: forge-xenobiology
+          where: "test =~ 'Tests[.]_WF[.](WildSlimes|Xenobiology)[.]' && test !~ ShipyardTest"
+        # Upstream and other forks, plus RoundSetup; Content.Tests runs once on core-a.
+        - shard: core-presets
+          where: "test =~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
+        - shard: core-a
+          where: "test !~ 'Tests[.]_WF[.]' && test =~ 'Tests[.][A-M]' && test !~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
+          unit: true
+        - shard: core-b
+          where: "((test !~ 'Tests[.]_WF[.]' && test !~ 'Tests[.][A-M]') || test =~ 'Tests[.]_WF[.]RoundSetup[.]') && test !~ ShipyardTest"
+    # Past the 25 minute hang timeout below, only a lost runner is still going.
+    timeout-minutes: 45
+    # WOLFGATE END
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - name: Checkout Master
+      uses: actions/checkout@v5 # WOLFGATE(Ci): v4.2.2 runs on a Node version GitHub dropped
+
+    - name: Setup Submodule
+      run: |
+        git submodule update --init --recursive
+
+    - name: Pull engine updates
+      uses: space-wizards/submodule-dependency@v0.1.5
+
+    - name: Update Engine Submodules
+      run: |
+        cd RobustToolbox/
+        git submodule update --init --recursive
+
+    - name: Setup .NET Core
+      uses: actions/setup-dotnet@v5 # WOLFGATE(Ci): v4.1.0 runs on a Node version GitHub dropped
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Install dependencies
+      run: dotnet restore
+
+    # WOLFGATE(Ci) START: the compile job built once; shards unpack its binaries
+    # - name: Build Project
+    #   run: dotnet build --configuration DebugOpt --no-restore /p:WarningsAsErrors=nullable /m
+    - name: Download the integration test binaries
+      uses: actions/download-artifact@v7 # WOLFGATE(Ci): v4 runs on a Node version GitHub dropped
+      with:
+        name: test-binaries-integration
+
+    - name: Download the unit test binaries
+      if: matrix.unit
+      uses: actions/download-artifact@v7 # WOLFGATE(Ci): v4 runs on a Node version GitHub dropped
+      with:
+        name: test-binaries-unit
+
+    # The test server and client mount bin/Content.Server and bin/Content.Client as /Assemblies; the integration test
+    # output holds the same DLLs.
+    - name: Unpack the test binaries
+      run: |
+        for f in *-tests.tar.zst; do tar -I zstd -xf "$f"; done
+        ln -sfn Content.IntegrationTests bin/Content.Client
+        ln -sfn Content.IntegrationTests bin/Content.Server
+
+    # A shard that peaks past the runner's memory slows down instead of losing the runner.
+    - name: Add swap
+      run: |
+        swap=/mnt/wf.swap
+        sudo fallocate -l 6G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap" \
+          || echo "::warning::No swap added"
+        free -m
+    # WOLFGATE END
+
     - name: Run Content.Tests
+      if: matrix.unit # WOLFGATE(Ci): unit tests run once, on the core shard
       shell: pwsh
       run: dotnet test --no-build --configuration DebugOpt Content.Tests/Content.Tests.csproj -- NUnit.ConsoleOut=0 NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
 
@@ -57,13 +199,35 @@ jobs:
       shell: pwsh
       run: |
         $env:DOTNET_gcServer=1
-        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "FullyQualifiedName!~ShipyardTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+        # WOLFGATE(Ci) START: exclude Shipyard tests in NUnit itself; the --filter form still ran them and only hid the results
+        # dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --filter "FullyQualifiedName!~ShipyardTest" -- NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+        # Each shard's filter comes from the matrix; together they cover every test but the Shipyard ones.
+        # Above AssemblySelectLimit (default 2000) the adapter runs the whole assembly and only hides the extra results.
+        # A test running past 25 minutes is killed and named; without it a stuck shard printed nothing until GitHub shut
+        # the runner down.
+        # A host that outgrows the 16 GB runner fails a named test instead of losing the runner: the GC heap stops at
+        # 10.5 GiB, leaving the rest for native memory and the runner. The watcher prints memory into this log every
+        # minute, which survives a lost runner.
+        $env:DOTNET_GCHeapHardLimit = '0x2A0000000'
+        New-Item -ItemType Directory -Force test_results | Out-Null
+        $stop = "$env:RUNNER_TEMP/memory_watch.stop"
+        try { Start-Process bash -ArgumentList @("Tools/_WF/Ci/memory_watch.sh", $stop) -NoNewWindow } catch { Write-Host "No memory watcher: $_" }
+        dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --blame-hang-timeout 25m --blame-hang-dump-type none --results-directory "$(pwd)/test_results/blame" -- "NUnit.Where=$env:SHARD_WHERE" NUnit.AssemblySelectLimit=100000 NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
+        $code = $LASTEXITCODE
+        New-Item -ItemType File -Force $stop | Out-Null
+        exit $code
+      env:
+        # Through the environment, so the filter's quotes never meet the shell.
+        SHARD_WHERE: ${{ matrix.where }}
+        # WOLFGATE END
 
     - name: Archive NUnit3 test results.
       if: always()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6 # WOLFGATE(Ci): v4 runs on a Node version GitHub dropped
       with:
-        name: nunit3-results-${{ matrix.os }}
+        # WOLFGATE(Ci): one artifact per shard
+        # name: nunit3-results-${{ matrix.os }}
+        name: nunit3-results-${{ matrix.os }}-${{ matrix.shard }}
         path: test_results/*
         retention-days: 7
         compression-level: 9
@@ -71,7 +235,12 @@ jobs:
     name: Build & Test Debug
     needs:
       - build
+    # WOLFGATE(Ci) START: report failure instead of skipping when a shard fails or times out; a run a new push cancelled reports nothing
+    if: ${{ !cancelled() && github.event.pull_request.draft != true }}
     runs-on: ubuntu-latest
     steps:
+      # - name: CI succeeded
+      #   run: exit 0
       - name: CI succeeded
-        run: exit 0
+        run: test "${{ needs.build.result }}" = "success"
+    # WOLFGATE END

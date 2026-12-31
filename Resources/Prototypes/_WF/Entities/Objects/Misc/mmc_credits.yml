@@ -1,0 +1,31 @@
+- type: entity
+  parent: MMCIndustrialCredit
+  id: MMCIndustrialCredit1
+  suffix: 1 MIC
+  components:
+  - type: Stack
+    count: 1
+
+- type: entity
+  parent: MMCIndustrialCredit
+  id: MMCIndustrialCredit5
+  suffix: 5 MIC
+  components:
+  - type: Stack
+    count: 5
+
+- type: entity
+  parent: MMCIndustrialCredit
+  id: MMCIndustrialCredit25
+  suffix: 25 MIC
+  components:
+  - type: Stack
+    count: 25
+
+- type: entity
+  parent: MMCIndustrialCredit
+  id: MMCIndustrialCredit50
+  suffix: 50 MIC
+  components:
+  - type: Stack
+    count: 50

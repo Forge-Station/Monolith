@@ -2,7 +2,7 @@
   id: TsfmcBasicEquipment
   name: research-technology-tsfmc-basic-equipment
   entityIcon: ClothingOuterHardsuitTSFMCM82c # Forge-change
-  discipline: Tsfmc
+  discipline: TsfmcEquipment
   tier: 1
   cost: 50000 # Forge-change 20000 -> 50000
   recipeUnlocks:
@@ -10,13 +10,13 @@
   - ClothingOuterHardsuitTSFMCM82b # Forge-change
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 12, 1
+  position: 2, -13
 
 - type: technology
   id: TsfmcAdvancedEquipment
   name: research-technology-tsfmc-advanced-equipment
   entityIcon: ClothingOuterHardsuitTSFMCM86 # Forge-change
-  discipline: Tsfmc
+  discipline: TsfmcEquipment
   tier: 2
   cost: 100000 # Forge-change 35000 -> 100000
   recipeUnlocks:
@@ -26,13 +26,13 @@
   technologyPrerequisites:
   - TsfmcBasicEquipment
   - UniversalMaterialResearchT2
-  position: 12, 7
+  position: 2, -23
 
 - type: technology
   id: TsfmcExperimentalEquipment
   name: research-technology-tsfmc-experimental-equipment
   entityIcon: ClothingOuterHardsuitTSFMCEnergyShield # Forge-change
-  discipline: Tsfmc
+  discipline: TsfmcEquipment
   tier: 3
   cost: 200000 # Forge-change 85000 -> 200000
   recipeUnlocks:
@@ -44,4 +44,4 @@
   technologyPrerequisites:
   - TsfmcAdvancedEquipment
   - UniversalMaterialResearchT3
-  position: 12, 12
+  position: 2, -29

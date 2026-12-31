@@ -1,0 +1,271 @@
+# Cases in the free spots of a vault: weapons in the armory, electronics in research, materials in cargo. What the old
+# drone black boxes (T1, T2-1, T2-2) held is split between them by kind. A vault has 6-8 cases, all of one kind.
+
+#region Weapons
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseWeaponsT1
+  name: weapons case (T1)
+  description: Case from a drone armory. Holds guns, armor, and disks on ship weapons and shields.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: mili-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: SpawnDungeonLootGunT2
+    - id: SpawnDungeonLootAmmoLethal
+    - id: WeaponTurretShardFlatpack
+      prob: 0.2
+    - id: SpawnDungeonLootArmorMercenary
+      prob: 0.3
+    - id: SpawnDungeonLootShieldsMercenary
+      prob: 0.2
+    - id: SpawnDungeonLootExplosivesT1
+      prob: 0.2
+    - id: ForgeDroneVaultDiskCombatT1
+      prob: 0.25
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseWeaponsT21
+  name: weapons case (T2-1)
+  description: Case from a drone armory. Holds guns, armor, and disks on ship weapons and shields.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: mili-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: SpawnDungeonLootGunT3
+    - id: SpawnDungeonLootMeleeT3
+      prob: 0.3
+    - id: WeaponTurretShardFlatpack
+      prob: 0.4
+    - id: SpawnDungeonLootArmorMercenary
+      prob: 0.4
+    - id: SpawnDungeonLootHardsuitsMercenary
+      prob: 0.15
+    - id: SpawnDungeonLootExplosivesT2
+      prob: 0.2
+    - id: ForgeDroneVaultDiskCombatT21
+      prob: 0.25
+    - id: ForgeDroneVaultDiskShieldT21
+      prob: 0.1
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseWeaponsT22
+  name: weapons case (T2-2)
+  description: Case from a drone armory. Holds guns, armor, and disks on ship weapons and shields.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: mili-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: SpawnDungeonLootGunT4
+    - id: SpawnDungeonLootArmoryRare
+      prob: 0.3
+    - id: WeaponTurretShardFlatpack
+      prob: 0.4
+    - id: WeaponTurretPinholeFlatpack
+      prob: 0.25
+    - id: SpawnDungeonLootHardsuitsMercenary
+      prob: 0.4
+    - id: SpawnDungeonLootExplosivesT3
+      prob: 0.2
+    - id: ForgeDroneVaultDiskCombatT22
+      prob: 0.25
+    - id: ForgeDroneVaultDiskShieldT22
+      prob: 0.15
+    - id: TechDiskForgeT5Gunnery
+      prob: 0.05
+    - id: TechDiskForgeT5Shields
+      prob: 0.05
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+
+#region Electronics
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseElectronicsT1
+  name: electronics case (T1)
+  description: Case from a drone research vault. Holds disks, circuit boards and capacitors.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: sci-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: RogueSiliconResearchDisk5000
+    - id: RogueSiliconResearchDisk10000
+    - id: RogueSiliconResearchDisk25000
+      prob: 0.3
+    - id: ForgeDroneVaultDiskResearchT1
+      prob: 0.3
+    - id: SuperCapacitorStockPart
+      prob: 0.8
+      amount: 2
+    - id: SpawnDungeonLootPowerCell
+      prob: 0.5
+    - id: SpawnDungeonLootCircuitBoardEngi
+      prob: 0.2
+    - id: SpawnDungeonLootCircuitBoardScience
+      prob: 0.2
+    - id: SpawnDungeonLootCircuitBoardSalvage
+      prob: 0.2
+    - id: SpawnDungeonLootCircuitBoard
+      prob: 0.2
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseElectronicsT21
+  name: electronics case (T2-1)
+  description: Case from a drone research vault. Holds disks, circuit boards and capacitors.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: sci-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: RogueSiliconResearchDisk5000
+    - id: RogueSiliconResearchDisk10000
+    - id: RogueSiliconResearchDisk25000
+      prob: 0.6
+    - id: RogueSiliconResearchDisk50000
+      prob: 0.3
+    - id: ForgeDroneVaultDiskResearchT21
+      prob: 0.3
+    - id: SuperCapacitorStockPart
+      amount: 2
+    - id: QuadraticCapacitorStockPart
+      prob: 0.4
+      amount: 2
+    - id: SpawnDungeonLootPowerCell
+      prob: 0.5
+    - id: PowerCellMicroreactor
+      prob: 0.5
+    - id: SpawnDungeonLootCircuitBoardScience
+      prob: 0.3
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseElectronicsT22
+  name: electronics case (T2-2)
+  description: Case from a drone research vault. Holds disks, circuit boards and capacitors.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: sci-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: RogueSiliconResearchDisk50000
+      maxAmount: 2
+    - id: ForgeDroneVaultDiskResearchT22
+      prob: 0.35
+    - id: SuperCapacitorStockPart
+      amount: 2
+    - id: QuadraticCapacitorStockPart
+      maxAmount: 2
+    - id: SpawnDungeonLootPowerCell
+      prob: 0.5
+    - id: PowerCellMicroreactor
+      prob: 0.5
+    - id: SpawnDungeonLootCircuitBoardScience
+      prob: 0.4
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+
+#region Materials
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseMaterialsT1
+  name: cargo case (T1)
+  description: Case from a drone cargo vault. Holds scrap, machine parts and materials.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: engi-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: ScrapOre100
+    - id: SheetPlastitanium1
+      amount: 2
+    - id: SheetPlasteel10
+    - id: SuperMatterBinStockPart
+      prob: 0.6
+    - id: PicoManipulatorStockPart
+      prob: 0.8
+    - id: SpawnDungeonLootFlatpacks
+      prob: 0.3
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseMaterialsT21
+  name: cargo case (T2-1)
+  description: Case from a drone cargo vault. Holds scrap, machine parts and materials.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: engi-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: ScrapOre100
+      maxAmount: 2
+    - id: SheetPlastitanium1
+      amount: 4
+    - id: SheetPlasteel10
+    - id: SheetUranium10
+      prob: 0.3
+    - id: SuperMatterBinStockPart
+      prob: 0.5
+    - id: PicoManipulatorStockPart
+    - id: FemtoManipulatorStockPart
+      prob: 0.4
+    - id: BluespaceMatterBinStockPart
+      prob: 0.3
+    sound:
+      path: /Audio/Machines/windoor_open.ogg
+
+- type: entity
+  parent: RogueSiliconGiftBox
+  id: ForgeDroneVaultCaseMaterialsT22
+  name: cargo case (T2-2)
+  description: Case from a drone cargo vault. Holds scrap, machine parts and materials.
+  suffix: Drone Vault
+  components:
+  - type: Sprite
+    state: engi-base
+  - type: SpawnItemsOnUse
+    items:
+    - id: ScrapOre100
+      amount: 2
+    - id: SheetPlastitanium1
+      amount: 5
+    - id: SheetIridite10
+      prob: 0.2
+    - id: MaterialDiamond5
+      prob: 0.2
+    - id: MaterialBluespace1
+      prob: 0.3
+    - id: SuperMatterBinStockPart
+    - id: PicoManipulatorStockPart
+      maxAmount: 2
+    - id: FemtoManipulatorStockPart
+    - id: BluespaceMatterBinStockPart
+      prob: 0.35
+    sound:
+      path: /Audio/Machines/windoor_open.ogg

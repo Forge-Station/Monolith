@@ -251,6 +251,14 @@
             collection: MetalBreak
         - !type:ChangeConstructionNodeBehavior
           node: machineFrame
+        # WOLFGATE(Shrapnel) START: bursts into shrapnel like a shrapnel grenade
+        - !type:PlaySoundBehavior
+          sound:
+            path: /Audio/Weapons/Guns/Gunshots/batrifle.ogg
+        - !type:ShrapnelBehavior
+          proto: PelletClusterLethal
+          count: 8
+        # WOLFGATE END
   - type: UpgradePowerDraw
     powerDrawMultiplier: 0.75
     scaling: Exponential

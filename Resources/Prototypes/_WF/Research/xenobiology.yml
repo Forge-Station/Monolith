@@ -1,0 +1,19 @@
+# How players get into xenobiology on Wolfgate: a research tech unlocks the boards and tools, and cargo sells the
+# first slimes. Goob instead maps slime pens and gear onto the station.
+
+- type: technology
+  id: WFXenobiology
+  name: research-technology-wf-xenobiology
+  entityIcon: SlimeScannerXenobio
+  discipline: Experimental
+  tier: 1
+  cost: 15000
+  recipeUnlocks:
+  - SlimeGrinderMachineCircuitboard
+  - XenobiologyBountyComputerCircuitboard
+  - SlimeScannerXenobio
+  - ClothingBackpackXenoBioTank
+  - WeaponXenoVacNozzle
+  technologyPrerequisites:
+  - BasicParts
+  position: 2, -5

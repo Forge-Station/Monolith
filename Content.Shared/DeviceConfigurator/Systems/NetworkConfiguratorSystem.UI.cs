@@ -60,13 +60,45 @@ public sealed partial class NetworkConfiguratorSystem
         configurator.Comp.ActiveDeviceList = targetUid;
         DirtyField(configurator.AsNullable(), nameof(NetworkConfiguratorComponent.ActiveDeviceList));
         DirtyField(targetUid.Value, list, nameof(DeviceListComponent.Configurators));
+        UpdateActiveListDevices(configurator); // Forge-Change
 
-        if (!_uiSystem.TryOpenUi(configurator.Owner, NetworkConfiguratorUiKey.Configure, userUid, true))
+        if (!_uiSystem.TryOpenUi(configurator.Owner, NetworkConfiguratorUiKey.Configure, userUid, _net.IsClient)) // Forge-Change: was true, the server must not raise predictive events
             return;
         
         if (_uiSystem.TryGetOpenUi(configurator.Owner, NetworkConfiguratorUiKey.Configure, out var bui))
             bui.Update();
     }
+
+    /// Forge-Change-Start: send the contents of the active device list to the configuration UI
+    /// <summary>
+    /// Refreshes <see cref="NetworkConfiguratorComponent.ActiveListDevices"/> from the active device list.
+    /// </summary>
+    private void UpdateActiveListDevices(Entity<NetworkConfiguratorComponent> ent)
+    {
+        // Client can't see all linked entities, it receives the finished list from the server.
+        if (_net.IsClient)
+            return;
+
+        ent.Comp.ActiveListDevices.Clear();
+
+        if (ent.Comp.ActiveDeviceList is { } activeList)
+        {
+            foreach (var device in _deviceListSystem.GetAllDevices(activeList))
+            {
+                if (!_deviceNetworkQuery.TryComp(device, out var deviceNet))
+                    continue;
+
+                // Devices without an address (e.g. before map init) are identified by their UID, see TryAddNetworkDevice.
+                var address = deviceNet.Address;
+                if (!address.IsValid())
+                    address = new DeviceAddress(device.Id);
+                ent.Comp.ActiveListDevices[address] = (deviceNet.Prefix, Name(device));
+            }
+        }
+
+        DirtyField(ent.AsNullable(), nameof(NetworkConfiguratorComponent.ActiveListDevices));
+    }
+    /// Forge-Change-End
 
     /// <summary>
     /// Updates the list of <see cref="NetworkConfiguratorComponent.NamedDevices"/>
@@ -106,6 +138,7 @@ public sealed partial class NetworkConfiguratorSystem
         }
 
         ent.Comp.ActiveDeviceList = null;
+        UpdateActiveListDevices(ent); // Forge-Change
 
         if (args.UiKey is NetworkConfiguratorUiKey.Link)
         {
@@ -287,6 +320,7 @@ public sealed partial class NetworkConfiguratorSystem
         };
 
         _popupSystem.PopupCursor(resultText, actor, PopupType.Medium);
+        UpdateActiveListDevices(ent); // Forge-Change
 
         if (_uiSystem.TryGetOpenUi(ent.Owner, NetworkConfiguratorUiKey.Configure, out var bui))
             bui.Update();

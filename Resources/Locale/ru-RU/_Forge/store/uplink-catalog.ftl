@@ -122,9 +122,9 @@ uplink-tti-omnizinechemistrybottle-name = Бутылочка омнизина
 uplink-tti-omnizinechemistrybottle-desc = Невозможное возможно! Кто-то научился производить омнизин, но это, к сожалению, оказались не вы.
 uplink-tti-restock-name = Набор пополнения ТТИМед'а
 uplink-tti-restock-desc = Набор пополнения вендомата, с которого компания TTI получает огромный процент от продаж в свой бюджет. Постарайтесь, чтоб вендоматы TTI были заполнены всегда.
-uplink-tti-spacecash25000-name = Пачка кредитов (25 000)
-uplink-tti-spacecash25000-desc = Обналичка старого образца: 25 000 честно заработанных на трупах кредитов.
-uplink-tti-spacecash30000-name = Пачка кредитов (30 000)
+uplink-tti-spacecash25000-name = Пачка талеров (25 000)
+uplink-tti-spacecash25000-desc = Обналичка старого образца: 25 000 честно заработанных на трупах талеров.
+uplink-tti-spacecash30000-name = Пачка талеров (30 000)
 uplink-tti-spacecash30000-desc = Курс слегка выгоднее, но и партия скромнее. Эта позиция точно не служит как тёмный обнал для директора.
 # Hardsuits (Armor)
 uplink-tti-clothingheadhatarmoredtrauma-desc = Стандартный шлем для полевых врачей: лёгкий, не сковывает движений во время операции под открытым небом. Партия ограничена.
@@ -132,12 +132,32 @@ uplink-tti-clothingheadhatarmoredtraumashooter-desc = Усиленная вер�
 uplink-tti-clothingouterarmorbodytrauma-desc = Фирменный бронежилет и для врачей, и для стрелков - универсальная защита без лишнего веса. Партия ограничена.
 uplink-tti-clothingouterhardsuittrauma-desc = Фирменный скафандр для врачей. Лёгкий и манёвренный - важнее вовремя добежать до пациента, чем выдержать прямое попадание. Партия ограничена.
 uplink-tti-clothingouterhardsuittraumashooter-desc = Фирменный скафандр для стрелков. Тяжелее и медленнее, зато держит то, от чего врачебная версия не спасёт. Партия ограничена.
+uplink-tti-clothingeyeshudtrauma-desc = Фирменный визор сотрудников TTI. Способен показывать большую часть необходимой для работы информации.
+uplink-tti-clothinghandsglovescombattrauma-desc = Фирменные перчатки сотрудников TTI. Имеют изоляцию, но при том крайне удобные как для сражения, так и для ведения операциий в полевых условиях.
 
 # Blueprints
 uplink-tti-blueprinttechmed-name = Продвинутые медикаменты
 uplink-tti-blueprinttechmed-desc = Рецепт продвинутых медикаментов. Включает в себя регенеративную сеть и медицинскую нить. Вставляется в медицинский техфаб.
 uplink-tti-blueprinttticlothing-name = Униформа
 uplink-tti-blueprinttticlothing-desc = Чертёж униформы. Включает в себя... Да много чего он в себя включает. Вставляется в медицинский техфаб.
+uplink-tti-blueprintcyberneticeyes-name = чертёж протезов глаз
+uplink-tti-blueprintcyberneticeyes-desc = содержит в себя различные вариации кибернетических глаз
+uplink-tti-blueprintcybernetichands-name = чертёж протезов ладоней
+uplink-tti-blueprintcybernetichands-desc = содержит в себе различные вариации кибернетических ладоней
+uplink-tti-blueprintcyberneticlegs-name = чертёж протезов ног
+uplink-tti-blueprintcyberneticlegs-desc = содержит в себе различные вариации кибернетических ног
+uplink-tti-blueprintcyberneticorgans-name = чертёж искусственных органов
+uplink-tti-blueprintcyberneticorgans-desc = содержит в себе различные искусственные органы
+uplink-tti-blueprintcyberneticarms-name = чертёж протезов рук
+uplink-tti-blueprintcyberneticarms-desc = содержит в себе различные вариации кибернетических рук
+uplink-tti-blueprintsubdermalimplants-name = чертёж подкожных имплантов
+uplink-tti-blueprintsubdermalimplants-desc = содержит в себе различные вариации подкожных имплантов
+uplink-tti-blueprintadvancedtools-name = чертёж продвинутых инструментов
+uplink-tti-blueprintadvancedtools-desc = содержит в себе различные продвинутые инженерные инструменты
+uplink-tti-blueprintadvancedshiprepairtools-name = чертёж средств для ремонта корабля
+uplink-tti-blueprintadvancedshiprepairtools-desc = содержит в себе рецепты УРКа и заряды для него
+uplink-tti-blueprint-turret-name = Турели
+uplink-tti-blueprint-turret-desc = Чертеж турелей. Включает в себя турели, магазины к ним и консоль контроля турелей.
 
 # Bundle
 uplink-tti-SurgeryBundle-name = хирургический набор

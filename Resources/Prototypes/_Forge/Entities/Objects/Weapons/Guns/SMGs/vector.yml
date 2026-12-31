@@ -31,20 +31,20 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineVector22
+        startingItem: Magazine57x28mmSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist:
           tags:
-          - MagazineVector22
+          - Magazine57x28mmSubMachineGunFMJ
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgeRifle25
+        startingItem: Cartridge57x28mmFMJ
         priority: 1
         whitelist:
           tags:
-          - ForgeCartridgeRifle25
+          - Cartridge57x28mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -92,20 +92,20 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineVector45
+        startingItem: Magazine45_ACPSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - MagazineVector45
+            - Magazine45_ACPSubMachineGunFMJ
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgeRifle20
+        startingItem: Cartridge556x45mmFMJ
         priority: 1
         whitelist:
           tags:
-          - ForgeCartridgeRifle20
+          - Cartridge556x45mmFMJ
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

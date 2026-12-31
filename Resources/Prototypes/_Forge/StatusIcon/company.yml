@@ -123,3 +123,73 @@
   icon:
     sprite: /Textures/_Forge/Interface/Misc/company_icons.rsi
     state: nexus
+
+- type: companyIcon
+  id: ForgeRenegates
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: renegates
+
+- type: companyIcon
+  id: ForgeTSF
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: tsf
+
+- type: companyIcon
+  id: ForgeTSFCivilian
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: tsf_civilian
+
+- type: companyIcon
+  id: ForgeASF
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: asf
+
+- type: companyIcon
+  id: ForgeADS
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: ads
+
+- type: companyIcon
+  id: ForgeUnderground
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: underground
+
+- type: companyIcon
+  id: ForgePDVCivilian
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: pdv_civilian
+
+- type: companyIcon
+  id: ForgePDVHighComm
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: pdv_highcomm
+
+- type: companyIcon
+  id: ForgeReavers
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: reavers
+
+- type: companyIcon
+  id: ForgeImperial
+  parent: CompanyIconBase
+  icon:
+    sprite: /Textures/_Forge/Interface/Misc/company_icons_extra.rsi
+    state: imperial

@@ -1,0 +1,54 @@
+# Sparse ambient wildlife.
+# Table spawners produce mobile animals; placing mobs directly in a biome layer would anchor them.
+
+- type: entityTable
+  id: WFFaunaAsclepiu
+  table: !type:GroupSelector
+    children:
+    - id: MobFox
+      weight: 4
+    - id: MobLizard
+      weight: 3
+    - id: MobCrab
+      weight: 2
+    - id: MobSnake
+      weight: 1
+- type: entityTable
+  id: WFFaunaFervidus
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WF/Birds); the leader spawns the rest.
+    - id: WFMobBirdAshHawk
+      weight: 2
+    - id: WFMobArgocyteSlurvaBasalt
+      weight: 6
+    - id: WFMobArgocyteCrawlerBasalt
+      weight: 3
+    - id: WFMobArgocyteSwiperBasalt
+      weight: 1
+# The hive's own: nothing but xenos, thick on the hive ground.
+- type: entityTable
+  id: WFFaunaAerumnaHive
+  table: !type:GroupSelector
+    children:
+    - id: MobXenoRunner
+      weight: 5
+    - id: MobXenoDrone
+      weight: 4
+    - id: MobXenoSpitter
+      weight: 1
+# The planet-wide mix wrecks use; the biome places the per-region spawners in Life/thrascias.yml.
+- type: entityTable
+  id: WFFaunaThrascias
+  table: !type:GroupSelector
+    children:
+    - id: MobArgocyteSlurva
+      weight: 4
+    - id: WFMobThrasciasPenguin
+      weight: 3
+    - id: WFMobThrasciasSnowFox
+      weight: 2
+    - id: MobArgocyteBarrier
+      weight: 2
+    - id: WFMobThrasciasFrostBear
+      weight: 1

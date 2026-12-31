@@ -38,14 +38,6 @@
     job_id: Inquisitor
 
 - type: entity
-  id: ForgeSpawnPointConsul
-  parent: ForgeSpawnPointPraefect
-  name: spawn point Consul
-  components:
-  - type: SpawnPoint
-    job_id: Consul
-
-- type: entity
   id: ForgeSpawnPointPraetorian
   parent: ForgeSpawnPointPraefect
   name: spawn point Praetorian
@@ -138,6 +130,24 @@
   - type: SpawnPoint
     job_id: Baron
 
+- type: entity
+  id: ForgeSpawnPointRenegateMilitia
+  parent: ForgeSpawnPointRenegateFlunky
+  name: spawn point Militia
+  suffix: Ренегаты
+  components:
+  - type: SpawnPoint
+    job_id: Militia
+
+- type: entity
+  id: ForgeSpawnPointRenegateWatchman
+  parent: ForgeSpawnPointRenegateFlunky
+  name: spawn point Watchman
+  suffix: Ренегаты
+  components:
+  - type: SpawnPoint
+    job_id: Watchman
+
 # region SolFederation
 - type: entity
   id: ForgeSpawnPointTsfCommandingOfficer
@@ -174,15 +184,6 @@
   components:
   - type: SpawnPoint
     job_id: TsfSeniorAide
-
-- type: entity
-  id: ForgeSpawnPointTsfAmbassador
-  parent: SpawnPointPublicAffairsLiaison
-  name: spawn point Federation Ambassador
-  suffix: ТСФ
-  components:
-  - type: SpawnPoint
-    job_id: TsfAmbassador
 
 - type: entity
   id: ForgeSpawnPointTsfRanger

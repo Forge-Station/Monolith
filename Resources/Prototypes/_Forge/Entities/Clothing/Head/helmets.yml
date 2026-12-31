@@ -1,6 +1,6 @@
 # region Renegate
 - type: entity
-  parent: ClothingHeadHelmetMercenary
+  parent: [ClothingHeadHelmetMercenary, BaseFactionGearRenegateT2]
   id: ClothingHeadHelmetRenegate
   name: renegates combat helmet
   suffix: Ренегаты
@@ -52,6 +52,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/Head/Helmets/tti.rsi
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.85
@@ -80,6 +81,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/Head/Hardsuits/tti_hardsuit_shooter.rsi
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.85
@@ -139,6 +141,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/Head/Helmets/armored.rsi
   - type: Armor
+    coverage: [Head]
     modifiers:
       coefficients:
         Blunt: 0.8

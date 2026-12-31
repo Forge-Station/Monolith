@@ -342,19 +342,23 @@ public sealed partial class WFEncounterTest
                 "Simulated, it picks the player's ship as its mark.");
             EntityUid? markWhenSpawned = null;
             var spawnedAt = 0f;
+            void Track(WFEncounterShipState ship, bool built)
+            {
+                // Built, its crew fly it and may drop the mark straight away; the mark it came in with is the one before.
+                if (!built)
+                    markWhenSpawned = ship.Extort!.Mark;
+                spawnedAt = (Server.System<SharedTransformSystem>().GetWorldPosition(ship.Grid)
+                             - Server.System<SharedTransformSystem>().GetWorldPosition(grid)).Length();
+            }
+
+            await Server.WaitPost(() => Track(Ship(encounter), false));
+            // Spawned means built: the hull is placed a few ticks before its crew are aboard.
             await Until(() =>
             {
                 var ship = Ship(encounter);
-                if (!ship.Virtual && !ship.Building) // Forge-Change: wait until staged crew build finishes and fires WFEncounterShipSpawnedEvent
-                    return true;
-
-                if (ship.Virtual)
-                {
-                    markWhenSpawned = ship.Extort!.Mark;
-                    spawnedAt = (Server.System<SharedTransformSystem>().GetWorldPosition(ship.Grid)
-                                 - Server.System<SharedTransformSystem>().GetWorldPosition(grid)).Length();
-                }
-                return false;
+                var built = !ship.Virtual && !ship.Building;
+                Track(ship, built);
+                return built;
             }, 120, "It closes on its mark and is spawned on the way.");
             await Server.WaitAssertion(() =>
             {

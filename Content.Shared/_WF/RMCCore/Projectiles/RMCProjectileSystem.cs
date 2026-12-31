@@ -153,7 +153,13 @@ public sealed partial class RMCProjectileSystem : EntitySystem
 
             var accuracy = projectile.Comp.Accuracy;
             var targetCoords = _transform.GetMoverCoordinates(args.OtherEntity);
-            var distance = (targetCoords.Position - projectile.Comp.ShotFrom.Value.Position).Length();
+            var shotFrom = projectile.Comp.ShotFrom.Value;
+            // Forge-Change-Start: shooter or origin grid may be deleted before the projectile collides
+            if (!HasComp<TransformComponent>(shotFrom.EntityId) || !HasComp<TransformComponent>(targetCoords.EntityId))
+                return;
+            // Forge-Change-End
+
+            var distance = (targetCoords.Position - shotFrom.Position).Length();
 
             foreach (var threshold in projectile.Comp.Thresholds)
             {
@@ -174,7 +180,7 @@ public sealed partial class RMCProjectileSystem : EntitySystem
                 accuracy -= threshold.Falloff * pastRange;
             }
 
-            if (!_examine.InRangeUnOccluded(_transform.ToMapCoordinates(projectile.Comp.ShotFrom.Value), _transform.ToMapCoordinates(targetCoords), distance, null))
+            if (!_examine.InRangeUnOccluded(_transform.ToMapCoordinates(shotFrom), _transform.ToMapCoordinates(targetCoords), distance, null))
                 accuracy += (int)AccuracyModifiers.TargetOccluded;
 
             if (!projectile.Comp.IgnoreFriendlyEvasion && IsProjectileTargetFriendly(projectile.Owner, args.OtherEntity))

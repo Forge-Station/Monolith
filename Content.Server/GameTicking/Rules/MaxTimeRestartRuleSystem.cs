@@ -18,12 +18,32 @@ public sealed partial class MaxTimeRestartRuleSystem : GameRuleSystem<MaxTimeRes
     [Dependency] private RoundEndSystem _roundEnd = default!; // Forge-Change
     [Dependency] private AutoEvacSystem _autoEvac = default!; // Forge-Change
 
+    private CancellationTokenSource? _restartTimerCancel; // Forge-Change
+
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<GameRunLevelChangedEvent>(RunLevelChanged);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup); // Forge-Change
     }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        // Forge-Change-Start
+        _restartTimerCancel?.Cancel();
+        _restartTimerCancel = null;
+        // Forge-Change-End
+    }
+
+    // Forge-Change-Start
+    private void OnRoundRestartCleanup(RoundRestartCleanupEvent ev)
+    {
+        _restartTimerCancel?.Cancel();
+        _restartTimerCancel = null;
+    }
+    // Forge-Change-End
 
     protected override void Started(EntityUid uid, MaxTimeRestartRuleComponent component, GameRuleComponent gameRule, GameRuleStartedEvent args)
     {
@@ -102,7 +122,16 @@ public sealed partial class MaxTimeRestartRuleSystem : GameRuleSystem<MaxTimeRes
         var delay = component.RoundEndDelay == TimeSpan.Zero ? component.PostRoundDuration : component.RoundEndDelay;
         _chatManager.DispatchServerAnnouncement(Loc.GetString("rule-restarting-in-seconds", ("seconds", (int) delay.TotalSeconds)));
         // Do not pass TimerCancel: RunLevelChanged(PostRound) calls StopTimer and would cancel RestartRound.
-        Timer.Spawn(delay, () => ServerGameTicker.RestartRound());
+        // Forge-Change-Start: cancel on RoundRestartCleanup so an early manual restart does not leave an orphan timer
+        _restartTimerCancel?.Cancel();
+        _restartTimerCancel = new CancellationTokenSource();
+        var token = _restartTimerCancel.Token;
+        Timer.Spawn(delay, () =>
+        {
+            if (ServerGameTicker.RunLevel == GameRunLevel.PostRound)
+                ServerGameTicker.RestartRound();
+        }, token);
+        // Forge-Change-End
     }
 
     /// <summary>

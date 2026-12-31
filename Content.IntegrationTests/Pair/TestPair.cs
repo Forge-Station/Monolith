@@ -86,12 +86,13 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
 
     protected override async Task ApplySettings(IIntegrationInstance instance, PairSettings n)
     {
+        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WF.") == true; // Forge-Change
         var next = (PoolSettings)n;
         await base.ApplySettings(instance, next);
         var cfg = instance.CfgMan;
         await instance.WaitPost(() =>
         {
-            ApplyTestCulture(instance.Resolve<ILocalizationManager>()); // Forge-Change
+            ApplyTestCulture(instance.Resolve<ILocalizationManager>(), wolfgate); // Forge-Change
 
             if (cfg.IsCVarRegistered(CCVars.GameDummyTicker.Name))
                 cfg.SetCVar(CCVars.GameDummyTicker, next.DummyTicker);
@@ -111,9 +112,8 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
     private static readonly CultureInfo GameCulture = new("ru-RU");
     private static readonly CultureInfo WolfgateCulture = new("en-US");
 
-    private static void ApplyTestCulture(ILocalizationManager loc)
+    private static void ApplyTestCulture(ILocalizationManager loc, bool wolfgate)
     {
-        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WF.") == true;
         var culture = wolfgate ? WolfgateCulture : GameCulture;
         if (!loc.HasCulture(culture) || loc.DefaultCulture?.Name == culture.Name)
             return;

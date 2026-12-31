@@ -76,15 +76,22 @@ public sealed class BiotypeGatesTest
                     "a synthetic Human is blocked");
                 Assert.That(WFBiotypeGates.TraitBlocked(hemophilia, Profile("IPC", WFBiotype.Default), proto), Is.True,
                     "a native IPC is blocked");
-                Assert.That(WFBiotypeGates.TraitBlocked(hemophilia, Profile("IPC", WFBiotype.Organic), proto), Is.False,
-                    "an organic IPC is allowed");
+                // Forge-Change-Start: IPC is biotypeLocked so test organic conversion on unlocked Synth and keep IPC locked
+                Assert.That(WFBiotypeGates.TraitBlocked(hemophilia, Profile("Synth", WFBiotype.Organic), proto), Is.False,
+                    "an organic Synth is allowed");
+                Assert.That(WFBiotypeGates.TraitBlocked(hemophilia, Profile("IPC", WFBiotype.Organic), proto), Is.True,
+                    "a biotype-locked IPC stays blocked");
+                // Forge-Change-End
                 Assert.That(WFBiotypeGates.TraitBlocked(hemophilia, Profile("Human", WFBiotype.Default), proto), Is.False);
                 Assert.That(WFBiotypeGates.TraitBlocked(voracious, Profile("Human", WFBiotype.Synthetic), proto), Is.True);
 
                 // The server drops a blocked trait when it validates a profile's list.
                 var traits = new List<ProtoId<TraitPrototype>> { hemophilia.ID, voracious.ID };
                 Assert.That(Profile("Human", WFBiotype.Synthetic).GetValidTraits(traits, proto), Is.Empty);
-                Assert.That(Profile("IPC", WFBiotype.Organic).GetValidTraits(traits, proto), Has.Count.EqualTo(2));
+                // Forge-Change-Start: IPC is biotypeLocked so test organic conversion on unlocked Synth and keep IPC locked
+                Assert.That(Profile("Synth", WFBiotype.Organic).GetValidTraits(traits, proto), Has.Count.EqualTo(2));
+                Assert.That(Profile("IPC", WFBiotype.Organic).GetValidTraits(traits, proto), Is.Empty);
+                // Forge-Change-End
             });
         });
 
@@ -113,15 +120,20 @@ public sealed class BiotypeGatesTest
                     "a synthetic Human is issued an oxygen box");
                 Assert.That(Issued(proto, Profile("IPC", WFBiotype.Default), oxygen), Is.Empty,
                     "a native IPC is issued an oxygen box");
-                Assert.That(Issued(proto, Profile("IPC", WFBiotype.Organic), oxygen), Does.Contain("EmergencyOxygen"),
-                    "an organic IPC is issued no oxygen box");
+                // Forge-Change-Start: IPC is biotypeLocked so test organic conversion on unlocked Synth and keep IPC locked
+                Assert.That(Issued(proto, Profile("Synth", WFBiotype.Organic), oxygen), Does.Contain("EmergencyOxygen"),
+                    "an organic Synth is issued no oxygen box");
+                Assert.That(Issued(proto, Profile("IPC", WFBiotype.Organic), oxygen), Is.Empty,
+                    "a biotype-locked IPC stays synthetic and gets no oxygen box");
+                // Forge-Change-End
                 Assert.That(Issued(proto, Profile("Human", WFBiotype.Default), oxygen), Does.Contain("EmergencyOxygen"));
 
                 Assert.That(Issued(proto, Profile("Vox", WFBiotype.Synthetic), nitrogen), Is.Empty,
                     "a synthetic Vox is issued a nitrogen box");
                 Assert.That(Issued(proto, Profile("Vox", WFBiotype.Default), nitrogen), Does.Contain("EmergencyNitrogen"));
-                Assert.That(Issued(proto, Profile("IPC", WFBiotype.Organic), nitrogen), Is.Empty,
-                    "an organic IPC breathes oxygen");
+                // Forge-Change: IPC is biotypeLocked so test organic conversion on unlocked Synth
+                Assert.That(Issued(proto, Profile("Synth", WFBiotype.Organic), nitrogen), Is.Empty,
+                    "an organic Synth breathes oxygen");
 
                 // The effect itself, not only the defaults: nothing behind a breather group validates for a synthetic body.
                 var loadout = new RoleLoadout("JobContractor");
@@ -247,7 +259,10 @@ public sealed class BiotypeGatesTest
                     bool Met(HumanoidCharacterProfile? profile) =>
                         requirements.All(r => r.Check(entMan, proto, profile, empty, out _));
 
-                    Assert.That(Met(Profile("IPC", WFBiotype.Organic)), Is.True, $"{id}: organic IPC");
+                    // Forge-Change-Start: IPC is biotypeLocked so test organic conversion on unlocked Synth and keep IPC locked
+                    Assert.That(Met(Profile("Synth", WFBiotype.Organic)), Is.True, $"{id}: organic Synth");
+                    Assert.That(Met(Profile("IPC", WFBiotype.Organic)), Is.False, $"{id}: biotype-locked IPC");
+                    // Forge-Change-End
                     Assert.That(Met(Profile("Human", WFBiotype.Default)), Is.True, $"{id}: Human");
                     Assert.That(Met(Profile("Human", WFBiotype.Synthetic)), Is.False, $"{id}: synthetic Human");
                     Assert.That(Met(Profile("IPC", WFBiotype.Default)), Is.False, $"{id}: IPC");

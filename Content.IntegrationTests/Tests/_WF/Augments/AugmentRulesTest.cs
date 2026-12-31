@@ -116,7 +116,10 @@ public sealed class AugmentRulesTest
                 [WFAugmentSlot.Eyes] = new("WFAugmentCyberEyes", null),
             }, none, proto, factory, WFBiotype.Synthetic).Keys, Is.EquivalentTo(new[] { WFAugmentSlot.Eyes }));
             Assert.That(WFAugmentRules.Synthetic("Human", WFAugmentSlot.LeftArm, natural, unclaimed, proto, factory, WFBiotype.Synthetic));
-            Assert.That(WFAugmentRules.Synthetic("IPC", WFAugmentSlot.LeftArm, natural, unclaimed, proto, factory, WFBiotype.Organic), Is.False);
+            // Forge-Change-Start: IPC is biotypeLocked so test organic conversion on unlocked Synth and keep IPC locked
+            Assert.That(WFAugmentRules.Synthetic("Synth", WFAugmentSlot.LeftArm, natural, unclaimed, proto, factory, WFBiotype.Organic), Is.False);
+            Assert.That(WFAugmentRules.Synthetic("IPC", WFAugmentSlot.LeftArm, natural, unclaimed, proto, factory, WFBiotype.Organic), Is.True);
+            // Forge-Change-End
             Assert.That(WFAugmentRules.ValidateImplants("Human", natural,
                     new ProtoId<WFAugmentPrototype>[] { "WFAugmentLeftMantisBlade", "WFAugmentAdrenalBooster" },
                     none, proto, factory, WFBiotype.Synthetic).Select(i => i.Id),

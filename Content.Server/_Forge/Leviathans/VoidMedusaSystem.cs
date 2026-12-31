@@ -315,7 +315,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
 
     private bool CanAffect(EntityUid user, EntityUid target)
     {
-        if (target == user)
+        if (target == user || TerminatingOrDeleted(target) || !TryComp<TransformComponent>(target, out var xform))
             return false;
 
         if (HasComp<GhostComponent>(target) ||
@@ -328,7 +328,7 @@ public sealed partial class VoidMedusaSystem : EntitySystem
             LeviathanSafety.IsLeviathanKin(EntityManager, target))
             return false;
 
-        var grid = Transform(target).GridUid;
+        var grid = xform.GridUid;
         if (grid != null && LeviathanSafety.IsForbiddenGrid(EntityManager, grid.Value))
             return false;
 

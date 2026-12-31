@@ -351,6 +351,9 @@ public sealed partial class VoidWormSystem : EntitySystem
         BurstAround(uid, _transform.GetMapCoordinates(uid), worm.CoilRange, worm.CoilDamage, worm.CoilStun, hit);
         for (var i = 7; i < worm.Path.Count; i += 8)
         {
+            if (TerminatingOrDeleted(uid))
+                break;
+
             var point = worm.Path[i];
             if (!point.Alive)
                 continue;
@@ -383,7 +386,7 @@ public sealed partial class VoidWormSystem : EntitySystem
                 continue;
 
             _damageable.TryChangeDamage(target, damage, origin: user);
-            if (HasComp<MobStateComponent>(target))
+            if (!TerminatingOrDeleted(target) && HasComp<MobStateComponent>(target))
                 _stun.TryParalyze(target, stun, true);
         }
     }
@@ -915,7 +918,7 @@ public sealed partial class VoidWormSystem : EntitySystem
 
     private bool CanAffect(EntityUid user, EntityUid target)
     {
-        if (target == user)
+        if (target == user || TerminatingOrDeleted(target) || !TryComp<TransformComponent>(target, out var xform))
             return false;
 
         if (HasComp<GhostComponent>(target) ||
@@ -929,7 +932,7 @@ public sealed partial class VoidWormSystem : EntitySystem
             LeviathanSafety.IsLeviathanKin(EntityManager, target))
             return false;
 
-        var grid = Transform(target).GridUid;
+        var grid = xform.GridUid;
         if (grid != null && LeviathanSafety.IsForbiddenGrid(EntityManager, grid.Value))
             return false;
 

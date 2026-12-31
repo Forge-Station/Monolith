@@ -757,3 +757,10 @@ Entries:
   id: 62
   time: '2026-12-31T17:42:44.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/641
+- author: cotofish
+  changes:
+    - type: Add
+      message: выжигатель асакимов получил бс абордаж, и мелкий бафф по пушкам.
+  id: 63
+  time: '2026-12-31T18:03:03.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/632

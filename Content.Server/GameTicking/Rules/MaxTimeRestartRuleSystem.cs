@@ -1,6 +1,7 @@
 using Content.Shared.GameTicking;
 using System.Threading;
 using Content.Server.Chat.Managers;
+using Content.Server._Forge.RoundEnd; // Forge-Change
 using Content.Server.RoundEnd; // Forge-Change
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared.CCVar; // Forge-Change
@@ -15,6 +16,7 @@ public sealed partial class MaxTimeRestartRuleSystem : GameRuleSystem<MaxTimeRes
     [Dependency] private IChatManager _chatManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!; // Forge-Change
     [Dependency] private RoundEndSystem _roundEnd = default!; // Forge-Change
+    [Dependency] private AutoEvacSystem _autoEvac = default!; // Forge-Change
 
     public override void Initialize()
     {
@@ -45,6 +47,10 @@ public sealed partial class MaxTimeRestartRuleSystem : GameRuleSystem<MaxTimeRes
         component.TimerCancel.Cancel();
         component.TimerCancel = new CancellationTokenSource();
         // Forge-Change-start
+        // An admin holds the shift open with autoevac; releasing it starts the timer again.
+        if (_autoEvac.Held)
+            return;
+
         if (component.RoundMaxTime > TimeSpan.Zero)
         {
             Timer.Spawn(component.RoundMaxTime, () => LegacyTimerFired(component), component.TimerCancel.Token);

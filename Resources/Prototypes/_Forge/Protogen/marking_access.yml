@@ -1,0 +1,9 @@
+# Protogen wears the ears, tails and wings of its former subspecies' races. The rest of a subspecies (visor, armour, lights) belongs to its frame species.
+
+# Ears, tails, snouts and wings of every former subspecies' parent race.
+- type: markingSpeciesAccess
+  id: ForgeProtogenSubspeciesAppendages
+  species: Protogen
+  from: [ ProtoVulp, ProtoVox, ProtoThaven, ProtoSlimePerson, ProtoKin, ProtoResomi, ProtoReptile, ProtoMoth, ProtoHumie, ProtoFeline, ProtoDawi, ProtoDionae, ProtoAvali, ProtoArachnid ]
+  categories: [ HeadTop, HeadSide, Snout, Tail, TailExtras, Wings ]
+

@@ -1,0 +1,43 @@
+#region Ballistic turret
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretPDVPacked
+  name: packed PDV ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretPDV
+    doAfter: 5
+    removeOnInteract: true
+
+#region Shotgun
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretPDVShotgunPacked
+  name: packed PDV shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretPDVShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#region Sniper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretPDVSniperPacked
+  name: packed PDV sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretPDVSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#region Machine
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretPDVMachinegunPacked
+  name: packed PDV machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretPDVMachinegun
+    doAfter: 5
+    removeOnInteract: true

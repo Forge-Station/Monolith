@@ -1,0 +1,58 @@
+# Debug content for the rope core. Stage 2A replaces all of this with the real eye, coils and
+# construction graphs; nothing here should be referenced by maps or cargo.
+- type: stack
+  id: WFRopeDebug
+  name: rope-name-debug
+  icon: { sprite: "/Textures/Objects/Tools/cable-coils.rsi", state: coillv-30 }
+  spawn: RopeCoilDebug1
+  maxCount: 30
+- type: stack
+  id: WFPowerCordHV
+  name: power-cord-name-hv
+  icon: { sprite: "/Textures/_WF/Tether/power_cord_coils.rsi", state: hv }
+  spawn: PowerCordCoilHV1
+  maxCount: 20
+- type: stack
+  id: WFPowerCordMV
+  name: power-cord-name-mv
+  icon: { sprite: "/Textures/_WF/Tether/power_cord_coils.rsi", state: mv }
+  spawn: PowerCordCoilMV1
+  maxCount: 20
+- type: stack
+  id: WFPowerCordLV
+  name: power-cord-name-lv
+  icon: { sprite: "/Textures/_WF/Tether/power_cord_coils.rsi", state: lv }
+  spawn: PowerCordCoilLV1
+  maxCount: 20
+# Stacks
+
+- type: stack
+  id: WFRopeHemp
+  name: rope-name-hemp
+  icon: { sprite: _WF/Tether/rope_hemp.rsi, state: icon }
+  spawn: RopeHempCoil1
+  maxCount: 30
+- type: stack
+  id: WFRopeSynthetic
+  name: rope-name-synthetic
+  icon: { sprite: _WF/Tether/rope_synthetic.rsi, state: icon }
+  spawn: RopeSyntheticCoil1
+  maxCount: 30
+- type: stack
+  id: WFRopeBungee
+  name: rope-name-bungee
+  icon: { sprite: _WF/Tether/rope_bungee.rsi, state: icon }
+  spawn: RopeBungeeCoil1
+  maxCount: 30
+- type: stack
+  id: WFRopeSteelCable
+  name: rope-name-steel-cable
+  icon: { sprite: _WF/Tether/rope_steel_cable.rsi, state: icon }
+  spawn: RopeSteelCableCoil1
+  maxCount: 30
+- type: stack
+  id: WFRopeTowCable
+  name: rope-name-tow-cable
+  icon: { sprite: _WF/Tether/rope_tow_cable.rsi, state: icon }
+  spawn: RopeTowCableCoil1
+  maxCount: 30

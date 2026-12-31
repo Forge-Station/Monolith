@@ -1,0 +1,51 @@
+- type: entity
+  abstract: true
+  id: WeaponTurretEmpireBase
+  suffix: Империя
+  components:
+  - type: NpcFactionMember
+    factions:
+    - EmpireTurret
+  - type: TurretCommandLink
+    faction: Empire
+
+- type: entity
+  parent: [BaseWeaponCommandBallisticTurret, WeaponTurretEmpireBase]
+  id: WeaponTurretEmpire
+  name: imperial ballistic turret
+  description: A sentry programmed to fire on anyone not registered as imperial personnel.
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretEmpirePackingGraph
+    node: WeaponTurretEmpirePacked
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretEmpireBase]
+  id: WeaponTurretEmpireShotgun
+  name: imperial shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretEmpireShotgunPackingGraph
+    node: WeaponTurretEmpireShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretEmpireBase]
+  id: WeaponTurretEmpireSniper
+  name: imperial sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretEmpireSniperPackingGraph
+    node: WeaponTurretEmpireSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretEmpireBase]
+  id: WeaponTurretEmpireMachinegun
+  name: imperial machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretEmpireMachinegunPackingGraph
+    node: WeaponTurretEmpireMachinegunPacked

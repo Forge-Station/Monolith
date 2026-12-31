@@ -54,8 +54,10 @@ public sealed partial class GasPressurePumpSystem : SharedGasPressurePumpSystem
             var transferMoles = (pressureDelta * outlet.Air.Volume) / (inlet.Air.Temperature * Atmospherics.R);
 
             var removed = inlet.Air.Remove(transferMoles);
-            _atmosphereSystem.Merge(outlet.Air, removed);
-            _ambientSoundSystem.SetAmbience(uid, removed.TotalMoles > 0f);
+            /// Forge-Change-Start: gas of another heat capacity could push the outlet far past the target
+            var moved = _atmosphereSystem.MergeUpToPressure(outlet.Air, removed, inlet.Air, pump.TargetPressure);
+            _ambientSoundSystem.SetAmbience(uid, moved > 0f);
+            /// Forge-Change-End
         }
     }
 

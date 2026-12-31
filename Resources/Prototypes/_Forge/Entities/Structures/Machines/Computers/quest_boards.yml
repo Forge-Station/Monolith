@@ -1,0 +1,128 @@
+# Forge quest boards: the Wolfgate contract board on 3x3 map screens.
+- type: entity
+  abstract: true
+  parent: WFContractBoard
+  id: ForgeBaseQuestBoard
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.45,-1.45,1.45,1.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Icon
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    state: computer
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardADS
+  name: ADS quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_ads
+      shader: unshaded
+  - type: WFContractBoard
+    board: Central
+  - type: PointLight
+    color: "#e8828c"
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardSIV
+  name: SIV quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_empire
+      shader: unshaded
+  - type: WFContractBoard
+    board: SIV
+  - type: PointLight
+    color: "#ab7a52"
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardHive
+  name: Hive quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_hive
+      shader: unshaded
+  - type: WFContractBoard
+    board: Central
+  - type: PointLight
+    color: "#5918a8"
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardNT
+  name: NT quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_nt
+      shader: unshaded
+  - type: WFContractBoard
+    board: Central
+  - type: PointLight
+    color: "#1f9a2a"
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardRenegate
+  name: Renegade quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_renegate
+      shader: unshaded
+  - type: WFContractBoard
+    board: Renegate
+  - type: PointLight
+    color: "#6B2D2D"
+
+- type: entity
+  parent: ForgeBaseQuestBoard
+  id: ForgeQuestBoardTSF
+  name: TSF quest board
+  description: A large tactical map where you can take on quests.
+  components:
+  - type: Sprite
+    sprite: _Forge/Structures/Machines/Computers/quest_board.rsi
+    noRot: true
+    layers:
+    - state: computer
+    - state: quest_tsf
+      shader: unshaded
+  - type: WFContractBoard
+    board: TSF
+  - type: PointLight
+    color: "#047ABD"

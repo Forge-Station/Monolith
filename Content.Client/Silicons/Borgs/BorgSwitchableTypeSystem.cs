@@ -27,6 +27,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         base.Initialize();
 
         SubscribeLocalEvent<BorgSwitchableTypeComponent, AfterAutoHandleStateEvent>(AfterStateHandler);
+        SubscribeLocalEvent<BorgSwitchableSubtypeComponent, AfterAutoHandleStateEvent>(AfterSubtypeStateHandler); // Forge-Change
         SubscribeLocalEvent<BorgSwitchableTypeComponent, ComponentStartup>(OnComponentStartup);
     }
 
@@ -40,31 +41,47 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         UpdateEntityAppearance(ent);
     }
 
+    // Forge-Change-Start
+    private void AfterSubtypeStateHandler(Entity<BorgSwitchableSubtypeComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        // The subtype can arrive after the selected type in the same game state.
+        if (TryComp<BorgSwitchableTypeComponent>(ent.Owner, out var type))
+            UpdateEntityAppearance((ent.Owner, type));
+    }
+    // Forge-Change-End
+
     protected override void UpdateEntityAppearance(
         Entity<BorgSwitchableTypeComponent> entity,
         BorgTypePrototype prototype,
         BorgSubtypePrototype subtypePrototype)
     {
+        // Forge-Change-Start
+        var spriteStateBase = subtypePrototype.SpriteStateBase;
+        var bodyState = spriteStateBase ?? prototype.SpriteBodyState;
+        var toggleLightState = spriteStateBase == null ? prototype.SpriteToggleLightState : $"{spriteStateBase}_l";
+        var hasMindState = spriteStateBase == null ? prototype.SpriteHasMindState : $"{spriteStateBase}_e";
+        var noMindState = spriteStateBase == null ? prototype.SpriteNoMindState : $"{spriteStateBase}_e_r";
+
         if (TryComp(entity, out SpriteComponent? sprite))
         {
             var rsiPath = SpriteSpecifierSerializer.TextureRoot / subtypePrototype.SpritePath;
             if (_resourceCache.TryGetResource<RSIResource>(rsiPath, out var resource))
             {
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, resource.RSI, prototype.SpriteBodyState);
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Light, resource.RSI, prototype.SpriteBodyState);
-                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, resource.RSI, prototype.SpriteToggleLightState);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Body, resource.RSI, bodyState);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.Light, resource.RSI, bodyState);
+                _sprite.LayerSetRsi((entity, sprite), BorgVisualLayers.LightStatus, resource.RSI, toggleLightState);
             }
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, prototype.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, prototype.SpriteBodyState);
-            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, prototype.SpriteToggleLightState);
+            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.Body, bodyState);
+            _sprite.LayerSetRsiState((entity, sprite), BorgVisualLayers.LightStatus, toggleLightState);
         }
 
         if (TryComp(entity, out BorgChassisComponent? chassis))
         {
             _borgSystem.SetMindStates(
                 (entity.Owner, chassis),
-                prototype.SpriteHasMindState,
-                prototype.SpriteNoMindState);
+                hasMindState,
+                noMindState);
+                // Forge-Change-End
 
             if (TryComp(entity, out AppearanceComponent? appearance))
             {
@@ -82,7 +99,7 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
         }
         // DeltaV - borg pdas
 
-        if (prototype.SpriteBodyMovementState is { } movementState)
+        if (spriteStateBase == null && prototype.SpriteBodyMovementState is { } movementState) // Forge-Change
         {
             var spriteMovement = EnsureComp<SpriteMovementComponent>(entity);
             spriteMovement.NoMovementLayers.Clear();

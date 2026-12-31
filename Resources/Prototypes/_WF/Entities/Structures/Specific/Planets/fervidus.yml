@@ -1,0 +1,50 @@
+- type: entity
+  id: WFFaunaFervidusAshfields
+  parent: MarkerBase
+  name: fervidus ashfield wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaFervidusAshfields
+- type: entity
+  id: WFFaunaFervidusCrust
+  parent: MarkerBase
+  name: fervidus lava crust wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WFPlanetFaunaSpawner
+    table: WFFaunaFervidusCrust
+- type: entity
+  id: WFFoodSoupAshcap
+  parent: FoodSoupMushroom
+- type: entity
+  id: WFDrinkBlossomFizz
+  parent: DrinkEnergyDrinkCan
+  components:
+  - type: Sprite
+    color: "#ffb070"
+# Spits an ember at anything that comes within five metres. Grows by the lava.
+- type: entity
+  id: WFEmberSpit
+  parent: BaseBullet
+  name: ember
+  categories: [HideSpawnMenu]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 5
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Projectiles/magic.rsi
+    layers:
+    - state: fireball
+      shader: unshaded
+    scale: 0.5, 0.5
+  - type: PointLight
+    color: "#E25822"
+    radius: 1.5
+    energy: 3.0
+  - type: IgniteOnCollide
+    fireStacks: 0.3
+  - type: Ammo
+    muzzleFlash: null

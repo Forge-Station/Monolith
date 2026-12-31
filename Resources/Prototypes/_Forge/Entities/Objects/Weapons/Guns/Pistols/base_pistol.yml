@@ -68,22 +68,22 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazinePistol35
+        startingItem: Magazine9x19mmPistolFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist: &whitelist35
           tags:
-            - ForgeMagazinePistol35
-            - ForgeMagazineHighCapacityPistol35
+            - Magazine9x19mmPistolFMJ
+            - Magazine9x19mmPistolHighCapacityFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber35Standard
         name: Chamber
-        startingItem: ForgeCartridgePistol35
+        startingItem: Cartridge9x19mmFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol35
+            - Cartridge9x19mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponPistolChamber35HighCapacity
@@ -94,7 +94,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineHighCapacityPistol35
+        startingItem: Magazine9x19mmPistolHighCapacityFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
@@ -111,7 +111,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineHighCapacityPistol35Overpressure
+        startingItem: Magazine9x19mmPistolHP
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
@@ -119,11 +119,11 @@
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol35Overpressure
+        startingItem: Cartridge9x19mmHP
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol35
+            - Cartridge9x19mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponPistolChamber35HighCapacityRubber
@@ -134,7 +134,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineHighCapacityPistol35Rubber
+        startingItem: Magazine9x19mmPistolHighCapacityRubber
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
@@ -142,11 +142,11 @@
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol35Rubber
+        startingItem: Cartridge9x19mmRubber
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol35
+            - Cartridge9x19mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponPistolChamber45
@@ -161,18 +161,18 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazinePistol45
+        startingItem: Magazine45_ACPPistolFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/pistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/pistol_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - ForgeMagazinePistol45
+            - Magazine45_ACPPistolFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgePistol45
+        startingItem: Cartridge45_ACPFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgePistol45
+            - Cartridge45_ACPFMJ

@@ -7,12 +7,12 @@ using Content.Server._EinsteinEngines.Language;
 using Content.Server.Power.Components;
 using Content.Shared.Radio.Components;
 using Content.Shared._Mono.Radio;
+using Content.Shared._WF.ChatFont; // WOLFGATE(ChatFont)
 using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared._EinsteinEngines.Language.Systems;
 using Content.Shared.Radio;
-using Content.Shared.Radio.Components;
 using Content.Shared.Speech;
 using Content.Shared.Ghost; // Nuclear-14
 using Robust.Shared.Map;
@@ -89,6 +89,13 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
+        /// Forge-Change-Start: a synthetic with ears hears its headset, so its built-in radio stays quiet on the same channel
+        if (TryComp(uid, out WearingHeadsetComponent? worn)
+            && TryComp(worn.Headset, out ActiveRadioComponent? headsetRadio)
+            && (headsetRadio.ReceiveAllChannels || headsetRadio.Channels.Contains(args.Channel.ID)))
+            return;
+        /// Forge-Change-End
+
         if (TryComp(uid, out ActorComponent? actor))
         {
             // Einstein Engines - Languages begin
@@ -108,7 +115,7 @@ public sealed partial class RadioSystem : EntitySystem
             // Use the speaker's voice (MessageSource), not the listener's own — Forge-Change
             if(!isOwnAudioRelay && radioTtsEnabled && TryComp<TTSComponent>(args.MessageSource, out var tts) && !string.IsNullOrWhiteSpace(tts.VoicePrototypeId))
             {
-                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true);
+                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, tts.VoicePrototypeId, actor.PlayerSession, true, args.Language, isRadio: true, speaker: args.MessageSource);
             }
             // Forge-Change-End
 
@@ -315,7 +322,7 @@ public sealed partial class RadioSystem : EntitySystem
         return Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("languageColor", languageColor),
-            ("fontType", language.SpeechOverride.FontId ?? speech.FontId),
+            ("fontType", language.SpeechOverride.FontId ?? CompOrNull<WFChatFontComponent>(source)?.Font ?? speech.FontId), // WOLFGATE(ChatFont): the speaker's picked font, under a language's own
             ("fontSize", language.SpeechOverride.FontSize ?? speech.FontSize),
             ("verb", Loc.GetString(_random.Pick(speech.SpeechVerbStrings))),
             ("channel", $"\\[{channel.LocalizedName}\\]"),

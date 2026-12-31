@@ -5,7 +5,7 @@ meta:
   forkId: frontier_mapping
   forkVersion: aef85baeb503862716f2381084f60e49bf8d8595
   time: 09/23/2026 19:58:48
-  entityCount: 5298
+  entityCount: 5295
 maps: []
 grids:
 - 1
@@ -4585,7 +4585,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 38.5,-1.5
-- proto: AirlockGlassShuttleShipyardOutpost
+- proto: AirlockExternalGlassShuttleMieyoLockedOutpost
   entities:
   - uid: 81
     components:
@@ -16674,38 +16674,6 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -8.5,-24.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-- proto: ComputerShipyardService
-  entities:
-  - uid: 2391
-    components:
-    - type: Transform
-      parent: 1
-      rot: 1.5707963267948966 rad
-      pos: 12.5,29.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-  - uid: 2392
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -11.5,29.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-  - uid: 2393
-    components:
-    - type: Transform
-      parent: 1
-      rot: -1.5707963267948966 rad
-      pos: -0.5,-22.5
     - type: ApcPowerReceiver
       powerLoad: 5
     - type: Battery

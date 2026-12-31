@@ -56,6 +56,18 @@ namespace Content.Shared.Chat
         /// </summary>
         Admin = ChatChannel.AdminChat,
 
+        // WOLFGATE(Subtle) START: subtle emote channels
+        /// <summary>
+        ///     Emotes only the players right next to the sender see
+        /// </summary>
+        Subtle = ChatChannel.Subtle,
+
+        /// <summary>
+        ///     LOOC only the players right next to the sender and admins see
+        /// </summary>
+        SubtleOOC = ChatChannel.SubtleOOC,
+        // WOLFGATE END
+
         Console = ChatChannel.Unspecified
     }
 }

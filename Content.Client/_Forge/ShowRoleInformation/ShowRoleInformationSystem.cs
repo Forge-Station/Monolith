@@ -35,10 +35,10 @@ public sealed partial class RoleDescriptionSystem : EntitySystem
         }
 
         if (!TryComp<ShowRoleInformationComponent>(currentEntityUid, out var currentShowRoleInformationComponent)
-            || string.IsNullOrEmpty(currentShowRoleInformationComponent.Window.Id)
-            || _skipWindows.Contains(currentShowRoleInformationComponent.Window)
+            || currentShowRoleInformationComponent.Window is not { } window
+            || _skipWindows.Contains(window)
             || TryComp<ShowRoleInformationComponent>(_previousEntityUid, out var previousShowRoleInformationComponent)
-            && previousShowRoleInformationComponent.SkipWindows.Contains(currentShowRoleInformationComponent.Window))
+            && previousShowRoleInformationComponent.SkipWindows.Contains(window))
         {
             _previousEntityUid = currentEntityUid;
             return;
@@ -47,7 +47,7 @@ public sealed partial class RoleDescriptionSystem : EntitySystem
         _previousEntityUid = currentEntityUid;
 
         if (_visitedEntities.Add(currentEntityUid.Value))
-            OpenWindow(currentShowRoleInformationComponent.Window, currentShowRoleInformationComponent.Duration);
+            OpenWindow(window, currentShowRoleInformationComponent.Duration);
     }
 
     private void OnAddSkipWindow(EntityUid uid, ShowRoleInformationComponent showRoleInformationComponent, ShowRoleInformationAddSkipWindowLocalEvent args)

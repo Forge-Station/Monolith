@@ -1,0 +1,131 @@
+# Colonial Marines xenomorphs without harvestable glands.
+# Same stats, damage and abilities as the parent caste, but butchering never drops a gland.
+# The larva has no glands to begin with, so it needs no copy.
+
+- type: entity
+  parent: MobXenoCMLesserDrone
+  id: MobXenoCMLesserDroneOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMDrone
+  id: MobXenoCMDroneOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMRunner
+  id: MobXenoCMRunnerOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMSentinel
+  id: MobXenoCMSentinelOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMSpitter
+  id: MobXenoCMSpitterOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMBoiler
+  id: MobXenoCMBoilerOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMWarrior
+  id: MobXenoCMWarriorOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMLurker
+  id: MobXenoCMLurkerOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMDefender
+  id: MobXenoCMDefenderOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMRavager
+  id: MobXenoCMRavagerOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMPraetorian
+  id: MobXenoCMPraetorianOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMCrusher
+  id: MobXenoCMCrusherOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMHivelord
+  id: MobXenoCMHivelordOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMCarrier
+  id: MobXenoCMCarrierOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMBurrower
+  id: MobXenoCMBurrowerOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false
+
+- type: entity
+  parent: MobXenoCMQueen
+  id: MobXenoCMQueenOrganless
+  suffix: Forge, CM, AI, No Organs
+  components:
+  - type: ForgeXenoOrganHost
+    harvestable: false

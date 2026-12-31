@@ -210,6 +210,14 @@ public sealed partial class TileAtmosphere : IGasMixtureHolder
     /// </summary>
     public AirtightData AirtightData;
 
+    /// Forge-Change-Start
+    /// <summary>
+    /// Whether this tile has no air because something airtight pushed it out, rather than because it is new.
+    /// </summary>
+    [ViewVariables]
+    public bool AirShunted;
+    /// Forge-Change-End
+
     /// <summary>
     /// Creates a new TileAtmosphere.
     /// </summary>

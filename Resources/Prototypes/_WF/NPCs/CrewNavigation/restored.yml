@@ -1,0 +1,88 @@
+# Prototypes/_WF/NpcCrew/navigation.yml wfCrewNavigation WFCrewNavigationFreight
+- type: wfCrewNavigation
+  id: WFCrewNavigationFreight
+  name: wf-crew-navigation-freight
+  settings:
+    cruiseSpeed: 17
+    followSpeed: 19
+    loiterSpeed: 10
+    circleSpeed: 8
+    attackSpeed: 10
+    nearTargetSpeed: 5
+    maximumTurnRate: 0.25
+    thrustMultiplier: 0.8
+    angularThrustMultiplier: 0.7
+    dockApproachSpeed: 6
+    dockCreepSpeed: 2
+    undockSpeed: 5
+# Prototypes/_WF/NpcCrew/navigation.yml wfCrewNavigation WFCrewNavigationHunter
+- type: wfCrewNavigation
+  id: WFCrewNavigationHunter
+  name: wf-crew-navigation-hunter
+  settings:
+    cruiseSpeed: 0
+    followSpeed: 0
+    loiterSpeed: 20
+    circleSpeed: 16
+    attackSpeed: 0
+    nearTargetSpeed: 0
+    maximumTurnRate: 0.7
+    thrustMultiplier: 1
+    angularThrustMultiplier: 1
+    dockApproachSpeed: 16
+    dockCreepSpeed: 3
+    undockSpeed: 14
+    dockStandoff: 30
+    dockAlignmentRange: 100
+    dockCreepRange: 0.4
+    dockSettleSpeed: 0.8
+    dockSettleTurnRate: 0.12
+    dockSettleTimeout: 15
+    dockCreepTimeout: 45
+    attackRange: 250
+# Prototypes/_WF/NpcCrew/navigation.yml wfCrewNavigation WFCrewNavigationRaider
+- type: wfCrewNavigation
+  id: WFCrewNavigationRaider
+  name: wf-crew-navigation-raider
+  settings:
+    cruiseSpeed: 30
+    followSpeed: 30
+    loiterSpeed: 20
+    circleSpeed: 16
+    attackSpeed: 30
+    nearTargetSpeed: 10
+    maximumTurnRate: 0.7
+    thrustMultiplier: 1
+    angularThrustMultiplier: 1
+    dockApproachSpeed: 16
+    dockCreepSpeed: 3
+    undockSpeed: 14
+    dockStandoff: 30
+    dockAlignmentRange: 100
+    dockCreepRange: 0.4
+    dockSettleSpeed: 0.8
+    dockSettleTurnRate: 0.12
+    dockSettleTimeout: 15
+    dockCreepTimeout: 45
+    attackRange: 250
+# Hunters run a ship down with no speed limit but the hull's own. Dock speeds are the raider's, so the last stretch
+# of a boarding run is flown as carefully as a raider's.
+
+# Prototypes/_WF/NpcCrew/navigation.yml wfCrewNavigation WFCrewNavigationWarship
+- type: wfCrewNavigation
+  id: WFCrewNavigationWarship
+  name: wf-crew-navigation-warship
+  settings:
+    cruiseSpeed: 23
+    followSpeed: 26
+    loiterSpeed: 14
+    circleSpeed: 12
+    attackSpeed: 16
+    nearTargetSpeed: 6
+    maximumTurnRate: 0.4
+    thrustMultiplier: 1
+    angularThrustMultiplier: 1
+    dockApproachSpeed: 9
+    dockCreepSpeed: 2.5
+    undockSpeed: 7
+    attackRange: 300

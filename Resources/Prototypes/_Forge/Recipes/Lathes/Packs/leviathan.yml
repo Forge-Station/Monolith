@@ -1,0 +1,18 @@
+# Leviathan T5 boards — hyper convection imprinter. Organs gate the recipes.
+# Materials pack — protolathe: turn flensed hide into void plating.
+
+- type: latheRecipePack
+  id: ForgeHyperConvectionLeviathanT5
+  recipes:
+  - WeaponTurretForgeStarfireCircuitboard
+  - WeaponTurretForgeVoidMawCircuitboard
+  - WeaponTurretForgeIonHarpoonCircuitboard
+  - MachineShieldForgeDrakeMantleCircuitboard
+  - MachineShieldForgeWormCoilCircuitboard
+  - MachineShieldForgeMedusaVeilCircuitboard
+
+- type: latheRecipePack
+  id: ForgeLeviathanMaterials
+  recipes:
+  - SheetVoidPlatingFromHide
+  - ToolForgeVoidFlenser

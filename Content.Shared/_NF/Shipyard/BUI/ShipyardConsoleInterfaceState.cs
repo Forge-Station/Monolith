@@ -17,6 +17,7 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
     public readonly bool FreeListings;
     public readonly bool PurchasedWithVoucher; // Forge-change: separate voucher resale UI state from purchase free listings.
     public readonly float SellRate;
+    public readonly Dictionary<string, int> Prices; // Forge-Change: current prices that differ from the prototype
 
     public ShipyardConsoleInterfaceState(
         int balance,
@@ -29,7 +30,8 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         string shipyardName,
         bool freeListings,
         bool purchasedWithVoucher, // Forge-change
-        float sellRate)
+        float sellRate,
+        Dictionary<string, int>? prices = null) // Forge-Change
     {
         Balance = balance;
         AccessGranted = accessGranted;
@@ -42,5 +44,14 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
         FreeListings = freeListings;
         PurchasedWithVoucher = purchasedWithVoucher; // Forge-change
         SellRate = sellRate;
+        Prices = prices ?? new Dictionary<string, int>(); // Forge-Change
     }
+
+    /// Forge-Change-Start: a price moved while the console was open
+    public ShipyardConsoleInterfaceState WithPrices(Dictionary<string, int> prices)
+    {
+        return new ShipyardConsoleInterfaceState(Balance, AccessGranted, ShipDeedTitle, ShipSellValue, IsTargetIdPresent,
+            UiKey, ShipyardPrototypes, ShipyardName, FreeListings, PurchasedWithVoucher, SellRate, prices);
+    }
+    /// Forge-Change-End
 }

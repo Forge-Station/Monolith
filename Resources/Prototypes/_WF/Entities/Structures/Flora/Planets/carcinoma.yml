@@ -1,0 +1,119 @@
+# --- Produce and items -------------------------------------------------------------------------------------------
+
+# A weak dose of vitae: five beads in quick succession make the fountain's dose.
+- type: entity
+  parent: WFWildProduceBase
+  id: WFVitaeBead
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#ffd678"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: WFVitae
+          Quantity: 2
+        - ReagentId: Nutriment
+          Quantity: 1
+# Eaten raw it heals and seeds a mild mould in the gut; cut with a knife it makes a clean poultice.
+- type: entity
+  parent: WFHealingHerbBase
+  id: WFMeatFruit
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/blood_tomato.rsi
+    state: produce
+  - type: FlavorProfile
+    flavors:
+    - meaty
+    - bitter
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 14
+        reagents:
+        - ReagentId: Bicaridine
+          Quantity: 4
+        - ReagentId: Kelotane
+          Quantity: 2
+        - ReagentId: Mold
+          Quantity: 4
+        - ReagentId: Nutriment
+          Quantity: 2
+# --- Plants -----------------------------------------------------------------------------------------------------
+
+# Meat marsh: lance it with a blade for a bead of vitae.
+- type: entity
+  parent: BaseFlora
+  id: WFCarcinomaVitaeBlister
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _Mono/Mobs/Aliens/cortical_borer_egg.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: icon
+      color: "#f2d98a"
+      map: ["blister"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        blister:
+          True: { scale: "0.6,0.6", color: "#a88a6a" }
+          False: { scale: "1,1", color: "#f2d98a" }
+  - type: WFRegrowingHarvest
+    tool: Slicing
+    regrowTime: 1800
+    harvestTime: 3
+    harvestSound:
+      collection: WFFloraWetSquelch
+    table: !type:AllSelector
+      children:
+      - id: WFVitaeBead
+# Scab shores: a polyp that weeps a short mist of blood with a thin toxin in it.
+- type: entity
+  parent: BaseFlora
+  id: WFCarcinomaWeepingPolyp
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/flesh_decoration.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: closed
+      color: "#d98a9a"
+      map: ["polyp"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        polyp:
+          Idle: { state: closed, color: "#d98a9a" }
+          Armed: { state: open, color: "#ff8fa0" }
+          Spent: { state: closed, color: "#d98a9a" }
+  - type: WFReactiveFlora
+    behaviour: Cloud
+    range: 1.5
+    cooldown: 12
+    checkInterval: 0.5
+    activeTime: 1.5
+    solution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 6
+      - ReagentId: Toxin
+        Quantity: 2
+    cloudDuration: 3
+    cloudSpread: 2
+    sound:
+      collection: WFFloraSporePuff
+    popup: wf-flora-weeping-polyp-puffs
+    ignoreFactions: [Chimera, AberrantFleshExpeditionNF]

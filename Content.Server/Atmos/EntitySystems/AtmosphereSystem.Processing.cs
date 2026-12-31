@@ -76,6 +76,12 @@ namespace Content.Server.Atmos.EntitySystems
 
                     // Update tile.IsSpace and tile.MapAtmosphere, and tile.AirtightData.
                     UpdateTileData(ent, mapAtmos, tile);
+
+                    /// Forge-Change-Start: move the gas out while the tile is still linked to its neighbours.
+                    /// UpdateAdjacentTiles cuts those links below, after which the gas could only be deleted.
+                    if (!tile.MapAtmosphere && tile.Air != null && IsAirless(tile.AirtightData))
+                        ShuntTileVolume(tile);
+                    /// Forge-Change-End
                 }
                 atmosphere.InvalidatedCoords.Clear();
 
@@ -149,7 +155,7 @@ namespace Content.Server.Atmos.EntitySystems
                 for (var i = 0; i < Atmospherics.Directions; i++)
                 {
                     var indices = tile.GridIndices.Offset((AtmosDirection) (1 << i));
-                    if (_map.TryGetTile(ent.Comp3, indices, out var gridTile) && !gridTile.IsEmpty)
+                    if (_map.TryGetTile(ent.Comp3, indices, out var gridTile) && !gridTile.IsEmpty && !WfIsBareGround(ent, gridTile)) // WOLFGATE(Planets): bare planet ground keeps no map tile alive
                     {
                         connected = true;
                         break;
@@ -159,6 +165,7 @@ namespace Content.Server.Atmos.EntitySystems
                 if (!connected)
                 {
                     RemoveActiveTile(atmos, tile);
+                    WfUnlinkTile(tile); // WOLFGATE(ShipRepair): a trimmed tile must not stay linked to its neighbours
                     atmos.Tiles.Remove(tile.GridIndices);
                 }
             }
@@ -177,7 +184,7 @@ namespace Content.Server.Atmos.EntitySystems
         {
             var idx = tile.GridIndices;
             bool mapAtmosphere;
-            if (_map.TryGetTile(ent.Comp3, idx, out var gTile) && !gTile.IsEmpty)
+            if (_map.TryGetTile(ent.Comp3, idx, out var gTile) && !gTile.IsEmpty && !WfIsBareGround(ent, gTile)) // WOLFGATE(Planets): bare planet ground shares the map's air, like a tile off the grid
             {
                 var contentDef = (ContentTileDefinition) _tileDefinitionManager[gTile.TypeId];
                 mapAtmosphere = contentDef.MapAtmosphere;
@@ -254,10 +261,12 @@ namespace Content.Server.Atmos.EntitySystems
             }
 
             var data = tile.AirtightData;
-            var fullyBlocked = data.BlockedDirections == AtmosDirection.All;
 
-            if (fullyBlocked && data.NoAirWhenBlocked)
+            /// Forge-Change-Start: remember the tile gave its gas away, so unblocking takes gas back rather than makes it
+            if (IsAirless(data))
             {
+                tile.AirShunted = true;
+                /// Forge-Change-End
                 if (tile.Air == null)
                     return;
 
@@ -272,7 +281,18 @@ namespace Content.Server.Atmos.EntitySystems
 
             if (data.FixVacuum)
                 GridFixTileVacuum(tile);
+
+            WfFillTerrainTile(ent, tile, data); // WOLFGATE(Planets): a tile built on a planet starts with the air around it, not a vacuum
+            tile.AirShunted = false; /// Forge-Change
         }
+
+        /// Forge-Change-Start
+        /// <summary>Whether a tile is blocked on every side by something that leaves no room for air.</summary>
+        private static bool IsAirless(AirtightData data)
+        {
+            return data.BlockedDirections == AtmosDirection.All && data.NoAirWhenBlocked;
+        }
+        /// Forge-Change-End
 
         private void QueueRunTiles(
             Queue<TileAtmosphere> queue,

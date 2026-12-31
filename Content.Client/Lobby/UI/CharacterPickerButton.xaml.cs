@@ -39,6 +39,7 @@ public sealed partial class CharacterPickerButton : ContainerButton
         RobustXamlLoader.Load(this);
         _entManager = entityManager;
         AddStyleClass(StyleClassButton);
+        AddStyleClass(Content.Client._WF.Stylesheets.StyleWolfgate.StyleClassCreatorSlot); // Forge-Change: cut cell like the Jobs tab
         ToggleMode = true;
         Group = group;
         var description = profile.Name;

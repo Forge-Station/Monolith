@@ -1,0 +1,66 @@
+- type: entity
+  id: CrocusAnnouncementMinute10m
+  parent: CrocusAnnouncementMinuteRoundStart
+  components:
+  - type: GameRule
+    delay:
+      min: 600
+      max: 620
+  - type: StationEvent
+    endAnnouncement: gamerule-crocus-announce-10min-announcement
+
+- type: entity
+  id: CrocusAnnouncementMinuteRoundStart
+  parent: BaseGameRule
+  components:
+  - type: GameRule
+    delay:
+      min: 0
+      max: 60
+  - type: BlankRule
+  - type: StationEvent
+    earliestStart: 0
+    endAnnouncement: gamerule-crocus-announce-start-announcement
+    announceSender: gamerule-crocus-announce-sender
+    endAudio:
+      path: /Audio/_Mono/Effects/Alerts/crocus.ogg
+      params:
+        volume: -2
+
+- type: entity
+  id: RoundEndRuleHour1
+  parent: BaseGameRule
+  components:
+  - type: RoundEndTimeRule
+    endAt: 3600 # 1 hour
+
+- type: entity
+  parent: BaseFactionalObjectives
+  id: TSFObjectivesCrocus
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - operationPrefixTSFCrocus
+    - operationSuffixTSFCrocus
+  - type: Company
+    companyName: TSF
+
+- type: entity
+  abstract: true
+  parent: BaseGameRule
+  id: BaseFactionalObjectives
+  components:
+  - type: GameRule
+    minPlayers: 0
+    cancelPresetOnTooFewPlayers: false
+
+- type: entity
+  parent: BaseFactionalObjectives
+  id: PDVObjectivesCrocus
+  components:
+  - type: RandomMetadata
+    nameSegments:
+    - operationPrefixPDVCrocus
+    - operationSuffixPDVCrocus
+  - type: Company
+    companyName: PDV

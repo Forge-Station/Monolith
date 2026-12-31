@@ -1,0 +1,35 @@
+- type: entity
+  id: GeneticDatabaseServer
+  parent: [ BaseMachinePowered, ConstructibleMachine ]
+  name: genetic database
+  description: Stores genetic scans of the crew so they can be cloned, wherever they fell.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/server.rsi
+    layers:
+    - state: server
+    - state: variant-crew
+    - state: server_o
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+
+- type: entity
+  parent: [ BaseMachinePowered, SmallConstructibleMachine ]
+  id: MachineThermobath
+  name: thermobath
+  description: A precision-controlled oil bath capable of both heating and cooling beakers.
+  components:
+  - type: Sprite
+    sprite: Structures/Machines/thermobath.rsi
+    drawdepth: SmallObjects
+    snapCardinals: true
+    state: base
+  # Forge-Change-Start: the machine and its board name each other
+  - type: Machine
+    board: ThermobathMachineCircuitboard
+  # Forge-Change-End
+
+- type: entity
+  parent: SecurityTechFab
+  id: SecurityTechFabCaelestinus
+  name: caelestinus security techfab
+  description: A techfab used by members of the Caelestinus Security Detachment.

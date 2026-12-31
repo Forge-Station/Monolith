@@ -1,0 +1,158 @@
+- type: entity
+  parent: BaseWeaponTurret
+  id: BaseWeaponCommandBallisticTurret
+  name: ballistic turret
+  description: A command ballistic turret. It deploys empty; load a cartridge kit before it can fire.
+  abstract: true
+  components:
+  - type: Gun
+    fireRate: 6
+    projectileSpeed: 55
+    maxAngle: 15
+    minAngle: 4
+    angleIncrease: -1.2
+    angleDecay: -4
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/gun_sentry.ogg
+  - type: MagazineAmmoProvider
+    autoEject: false
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineTurretBallistic
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+
+- type: entity
+  parent: BaseWeaponTurret
+  id: BaseWeaponShotgunTurret
+  name: shotgun turret
+  description: A short-range sentry that fires a spread of buckshot. It deploys empty; load a buckshot kit before it can fire.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    drawdepth: Mobs
+    layers:
+    - state: syndie_shotgun
+  - type: Gun
+    fireRate: 0.85
+    projectileSpeed: 28
+    maxAngle: 26
+    minAngle: 14
+    angleIncrease: 1.5
+    angleDecay: 3
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: MagazineAmmoProvider
+    autoEject: false
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineTurretShotgun
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+
+- type: entity
+  parent: BaseWeaponTurret
+  id: BaseWeaponSniperTurret
+  name: sniper turret
+  description: A slow sentry that fires a single accurate heavy round. It deploys empty; load a sniper kit before it can fire.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    drawdepth: Mobs
+    layers:
+    - state: syndie_sniper
+  - type: Gun
+    fireRate: 0.35
+    projectileSpeed: 110
+    maxAngle: 1
+    minAngle: 0.2
+    angleIncrease: 0.1
+    angleDecay: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
+  - type: MagazineAmmoProvider
+    autoEject: false
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineTurretSniper
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+
+- type: entity
+  parent: BaseWeaponTurret
+  id: BaseWeaponMachinegunTurret
+  name: machine gun turret
+  description: A fast sentry with a wide cone of fire. It deploys empty; load a machine-gun kit before it can fire.
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Guns/Turrets/turrets.rsi
+    drawdepth: Mobs
+    layers:
+    - state: syndie_mg
+  - type: Gun
+    fireRate: 9
+    projectileSpeed: 48
+    maxAngle: 34
+    minAngle: 18
+    angleIncrease: 2
+    angleDecay: 2
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/lmg.ogg
+  - type: MagazineAmmoProvider
+    autoEject: false
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: null
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineTurretMachinegun
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot

@@ -1,0 +1,30 @@
+- type: entityTable
+  id: WFSandMawLoot
+  table: !type:AllSelector
+    children:
+    - id: MaterialBones1
+      amount: !type:RangeNumberSelector
+        range: 2, 4
+    # Someone came down with one; the rock round the belly is the way out.
+    - id: Pickaxe
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 5, 8
+      children:
+      - id: MaterialDiamond1
+        weight: 3
+      - id: GoldRingDiamond
+      - id: IngotGold1
+        weight: 2
+      - id: SpaceCash1000
+        weight: 2
+      - id: SpaceCash5000
+        weight: 0.5
+      - id: SpawnDungeonLootMaterialsValuableSingle
+        weight: 2
+      - id: SpawnDungeonLootGunT2
+        weight: 2
+      - id: SpawnDungeonLootGunT3
+      - id: SpawnDungeonLootGunT4
+        weight: 0.3
+      - id: SalvageSpawnerTreasureValuable

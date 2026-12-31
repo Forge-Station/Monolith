@@ -1,0 +1,50 @@
+- type: biomeTemplate
+  id: WFMerakSlimeZone
+  layers:
+  - !type:BiomeMetaLayer
+    template: WFMerakSlimePatch
+    threshold: 0.87
+    noise: { seed: 331, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WFCavernSlimeZoneMerak
+  layers:
+  - !type:BiomeMetaLayer
+    template: WFCavernSlimeGrottoMerak
+    threshold: 0.84
+    noise: { seed: -7596, noiseType: OpenSimplex2, frequency: 0.03 }
+# The glass ends at the oasis: the oasis noise turned over, so the tile is laid only below the oasis's threshold.
+- type: biomeTemplate
+  id: WFMerakSlimePatch
+  layers:
+  - !type:BiomeTileLayer
+    tile: WFFloorMerakGlassSand
+    invert: true
+    threshold: -0.82
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFFloorMerakGlassSand]
+    entities: [WFMerakGlassLump, WFMerakGlassLumpSmall]
+    threshold: 0.88
+    noise: { seed: 333, noiseType: OpenSimplex2, frequency: 1 }
+# A fossil-bed grotto: glass floor with bones in it, lit amber by lamp agaves.
+- type: biomeTemplate
+  id: WFCavernSlimeGrottoMerak
+  layers:
+  - !type:BiomeTileLayer
+    tile: WFCavernFloorMerakGlassSand
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorMerakGlassSand]
+    entities: [WFCavernLampAgave]
+    threshold: 0.9
+    noise: { seed: 335, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorMerakGlassSand]
+    entities: [CoyoteChompBonesLskullW, CoyoteChompBonesLbone, CoyoteChompBonesLribs, CoyoteChompBonesLribs1]
+    threshold: 0.92
+    noise: { seed: 336, noiseType: OpenSimplex2, frequency: 2.5 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WFCavernFloorMerakGlassSand]
+    entities: [WFMerakGlassLump, WFMerakGlassLumpSmall]
+    threshold: 0.9
+    noise: { seed: 334, noiseType: OpenSimplex2, frequency: 1 }

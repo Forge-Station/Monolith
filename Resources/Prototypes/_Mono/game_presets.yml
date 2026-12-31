@@ -94,6 +94,7 @@
   - ForgeAISTCShuttleSpawnerSchedulerTier2
   - ForgeAISTCShuttleSpawnerSchedulerTier3
   - ForgeAsakimSTCShuttleSpawnerScheduler
+  - StarSystemKyphrus
   # Forge-Change-end
 
   #- PortstrikeAnnounceRuleRandom35To45 #Forge-Change нам это пока не надо
@@ -114,6 +115,7 @@
   - FrontierRoundstartVariation
   - MonoChimeraSTCShuttleSpawnerScheduler
   - MonoMonolithicEventsScheduler
+  - StarSystemKyphrus #Forge-Change
   #- PortstrikeAnnounceRuleRandom35To45 #Forge-Change нам это пока не надо
 
 - type: gamePreset
@@ -136,6 +138,7 @@
   - ForgeAISTCShuttleSpawnerSchedulerTier3Slow # Forge-Change
   - MonoAsakimSTCShuttleSpawnerSchedulerSlow
   - MonoMonolithicEventsScheduler
+  - StarSystemKyphrus #Forge-Change
   #- PortstrikeAnnounceRuleRandom35To45 #Forge-Change нам это пока не надо
 
 #- type: gamePreset

@@ -77,3 +77,21 @@
   parent: DoorElectronics
   id: DoorElectronicsMieyoLiason
   suffix: Mieyo Liason, Locked
+
+# Forge-Change-Start: Underground prototypes used by POI maps
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsUnderground
+  suffix: Underground, Locked
+  components:
+  - type: AccessReader
+    access: [["Underground"]]
+
+- type: entity
+  parent: DoorElectronics
+  id: DoorElectronicsGodfather
+  suffix: Godfather, Locked
+  components:
+  - type: AccessReader
+    access: [["Godfather"]]
+# Forge-Change-End

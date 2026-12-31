@@ -1,10 +1,15 @@
+using Content.Server.Damage.Components;
+using Content.Server.Damage.Systems;
 using Content.Shared._Forge.Genetics.Mutations;
 using Content.Shared.Actions;
+using Content.Shared.Damage;
+using Content.Shared.FixedPoint;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Misc;
 using Robust.Shared.Audio;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 
 namespace Content.Server._Forge.Genetics.Mutations;
@@ -17,6 +22,7 @@ public sealed partial class GeneticTelekinesisSystem : EntitySystem
 {
     private static readonly TimeSpan LosCheckInterval = TimeSpan.FromSeconds(0.2);
 
+    [Dependency] private DamageOtherOnHitSystem _throwDamage = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -31,6 +37,8 @@ public sealed partial class GeneticTelekinesisSystem : EntitySystem
         SubscribeLocalEvent<GeneticTelekinesisComponent, GeneticTelekinesisActionEvent>(OnGrasp);
         SubscribeLocalEvent<GeneticTelekinesisComponent, GeneticTelekinesisFlingActionEvent>(OnFling);
         SubscribeLocalEvent<GeneticTelekinesisComponent, BeforeThrowEvent>(OnBeforeThrow);
+        SubscribeLocalEvent<TelekineticImpactComponent, ThrowDoHitEvent>(OnImpact);
+        SubscribeLocalEvent<TelekineticImpactComponent, StopThrowEvent>(OnImpactStop);
     }
 
     private void OnStartup(Entity<GeneticTelekinesisComponent> ent, ref ComponentStartup args)
@@ -112,7 +120,7 @@ public sealed partial class GeneticTelekinesisSystem : EntitySystem
         if (args.Handled || !TryComp<TetherGunComponent>(ent.Owner, out var tether))
             return;
 
-        if (tether.Tethered == null)
+        if (tether.Tethered is not { } flung)
         {
             _popup.PopupEntity(Loc.GetString("gene-telekinesis-nothing"), ent.Owner, ent.Owner, PopupType.SmallCaution);
             return;
@@ -131,7 +139,37 @@ public sealed partial class GeneticTelekinesisSystem : EntitySystem
         }
 
         args.Handled = true;
+        ArmImpact(ent, flung);
         _popup.PopupEntity(Loc.GetString("gene-telekinesis-fling"), ent.Owner, ent.Owner);
+    }
+
+    private void ArmImpact(Entity<GeneticTelekinesisComponent> ent, EntityUid flung)
+    {
+        if (HasComp<DamageOtherOnHitComponent>(flung)
+            || !HasComp<ThrownItemComponent>(flung)
+            || !TryComp<PhysicsComponent>(flung, out var physics))
+            return;
+
+        var impact = EnsureComp<TelekineticImpactComponent>(flung);
+        impact.Thrower = ent.Owner;
+        impact.Damage = Math.Min(ent.Comp.FlingMaxDamage, physics.Mass * ent.Comp.FlingDamagePerMass);
+    }
+
+    private void OnImpact(Entity<TelekineticImpactComponent> ent, ref ThrowDoHitEvent args)
+    {
+        if (args.Target == ent.Comp.Thrower)
+            return;
+
+        var damage = new DamageSpecifier();
+        damage.DamageDict["Blunt"] = FixedPoint2.New(ent.Comp.Damage);
+        var thrower = ent.Comp.Thrower;
+        RemComp<TelekineticImpactComponent>(ent);
+        _throwDamage.DoThrowDamage(ent, args.Target, Exists(thrower) ? thrower : null, damage, false);
+    }
+
+    private void OnImpactStop(Entity<TelekineticImpactComponent> ent, ref StopThrowEvent args)
+    {
+        RemComp<TelekineticImpactComponent>(ent);
     }
 
     public override void Update(float frameTime)

@@ -1,0 +1,51 @@
+# Aerumna's living world: the animals and plants of its fungal forest, boulder fields and crystal spires, laid by the
+# layers in Biomes/aerumna.yml. Names and descriptions are in Locale/en-US/_WF/Planets/aerumna_life.ftl. The hive's own
+# xenos and weeds are in Xenonids/Wild.
+
+# ---- Fauna ----
+
+# Between the groves: a few ore golems and the planet's argocytes. (The chromite leviathan is a roamer, not a spawner.)
+# Xenos stay in the hive (WFFaunaAerumnaHive).
+- type: entityTable
+  id: WFFaunaAerumna
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WF/Birds); the leader spawns the rest.
+    - id: WFMobBirdCarrion
+      weight: 2
+    - id: MobArgocyteSlurva
+      weight: 3
+    - id: MobIronGolem
+      weight: 2
+    - id: MobCoalGolem
+      weight: 1
+# The fungal forest: harmless, shy things that glow or hide in the dark.
+- type: entityTable
+  id: WFFaunaAerumnaForest
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WF/Birds); the leader spawns the rest.
+    - id: WFMobBirdCarrion
+      weight: 2
+    - id: WFMobGlowSlug
+      weight: 5
+    - id: WFMobShadowCat
+      weight: 3
+# The boulder fields: a crab the planet's weight has made slow and hard.
+- type: entityTable
+  id: WFFaunaAerumnaBoulders
+  table: !type:GroupSelector
+    children:
+    - id: WFMobGravityCrab
+      weight: 1
+# The crystal spires: the light that lives in them.
+- type: entityTable
+  id: WFFaunaAerumnaSpires
+  table: !type:GroupSelector
+    children:
+    - id: MobLuminousObject
+      weight: 4
+    - id: MobLuminousPerson
+      weight: 2
+    - id: MobLuminousEntity
+      weight: 1

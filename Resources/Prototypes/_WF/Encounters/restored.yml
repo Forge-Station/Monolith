@@ -1,0 +1,137 @@
+# Raiders fly flat out, at the ceiling the travel budgets allow, and the docking run is quick and forgiving, to board a
+# ship that is trying to shake them off. The run in is braked along a curve from cruise to the approach speed, so the
+# approach speed here is what the last stretch is flown at, and the creep speed what the port is closed at.
+
+# Prototypes/_WF/RoundSetup/doomed.yml wfEncounter WFDoomedReaverAmbush
+- type: wfEncounter
+  id: WFDoomedReaverAmbush
+  name: wf-round-setup-doomed-ambush
+  start: Manual
+  lifetime: Transient
+  category: Threat
+  icon: Skull
+  duration: 3600
+  ships:
+  - key: alpha
+    navigation: WFCrewNavigationRaider
+    side: reavers
+    faction: WFAshfallReavers
+    distress: false
+    company: WFAshfallReavers
+    profile: WFCrewProfilePirate
+    vessels: [ Kalisto, Metis, Bastion, Garm ]
+    tiers:
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular, Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Bastion, Garm ]
+      skills: [ Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    offset: 0, 800
+    deckhands: 2
+    engineer: false
+    evades: false
+    warnRange: 1500
+    attackRange: 1200
+    zoneLines: wf-encounter-pirate-zone
+    disengage: Destroy
+  - key: bravo
+    navigation: WFCrewNavigationRaider
+    side: reavers
+    faction: WFAshfallReavers
+    distress: false
+    company: WFAshfallReavers
+    profile: WFCrewProfilePirate
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    tiers:
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Regular, Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    offset: 693, -400
+    deckhands: 2
+    engineer: false
+    evades: false
+    warnRange: 1500
+    attackRange: 1200
+    zoneLines: wf-encounter-pirate-zone
+    disengage: Destroy
+  - key: charlie
+    navigation: WFCrewNavigationRaider
+    side: reavers
+    faction: WFAshfallReavers
+    distress: false
+    company: WFAshfallReavers
+    profile: WFCrewProfilePirate
+    vessels: [ Kalisto, Metis, Bastion, Garm ]
+    tiers:
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular, Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Bastion, Garm ]
+      skills: [ Veteran ]
+      retrofit: WFPirateRetrofitGrime
+    offset: -693, -400
+    deckhands: 2
+    engineer: false
+    evades: false
+    warnRange: 1500
+    attackRange: 1200
+    zoneLines: wf-encounter-pirate-zone
+    disengage: Destroy
+# Prototypes/_WF/Encounters/presets.yml wfEncounterPreset WFEncounterPresetDangerous
+- type: wfEncounterPreset
+  id: WFEncounterPresetDangerous
+  name: wf-encounter-preset-dangerous
+  budget: 5
+  budgetPerPlayer: 0.08
+  intervalScale: 0.6
+  roundStart: 2
+  weights:
+    Threat: 2
+    Distress: 1.5
+    Traffic: 0.75
+# Prototypes/_WF/Encounters/presets.yml wfEncounterPreset WFEncounterPresetQuiet
+- type: wfEncounterPreset
+  id: WFEncounterPresetQuiet
+  name: wf-encounter-preset-quiet
+  budget: 2
+  budgetPerPlayer: 0.02
+  intervalScale: 1.5
+  roundStart: 2
+  weights:
+    Threat: 0.25
+    Distress: 0.5
+# Prototypes/_WF/Encounters/presets.yml wfEncounterPreset WFEncounterPresetStandard
+- type: wfEncounterPreset
+  id: WFEncounterPresetStandard
+  name: wf-encounter-preset-standard
+  budget: 3
+  budgetPerPlayer: 0.04
+  roundStart: 2
+# Prototypes/_WF/NpcVehicleCrew/crews.yml wfVehicleCrew WFVehicleCrewReaverRoadPatrol
+- type: wfVehicleCrew
+  id: WFVehicleCrewReaverRoadPatrol
+  name: wf-vehicle-crew-name-reaver-road-patrol
+  vehicle: WFVehicleAPCArmed
+  driver: WFVehicleDriver
+  gunner: WFVehicleGunner
+  troopers: [ WFVehicleTrooper, WFVehicleTrooper ]
+  profile: WFVehicleCrewProfilePirate
+  faction: PirateNF
+  behaviour: Patrol
+  engagement: WhenAttacked
+  engageRange: 16
+  standoff: 8
+  fireOnTheMove: true
+  skill: Green
+  patrolPauseMin: 0
+  patrolPauseMax: 2

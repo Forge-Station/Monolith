@@ -28,8 +28,8 @@
     groups:
       vgroid: !type:BluespaceDungeonSpawnGroup # Forge-Change: RT 298 needs exact type tag
         nameDataset: NamesBorer
-        minimumDistance: 1500
-        maximumDistance: 5000 # Mono
+        minimumDistance: 4000 # Forge-Change: 1500 -> 4000
+        maximumDistance: 10000 # Forge-Change: 5000 -> 10000
         addComponents: &dungeonComponents
         - type: Gravity
           enabled: true
@@ -58,8 +58,8 @@
     groups:
       vgroid: !type:BluespaceDungeonSpawnGroup # Forge-Change: RT 298 needs exact type tag
         nameDataset: NamesBorer
-        minimumDistance: 1500
-        maximumDistance: 5000 # Mono
+        minimumDistance: 4000 # Forge-Change: 1500 -> 4000
+        maximumDistance: 10000 # Forge-Change: 5000 -> 10000
         addComponents: *dungeonComponents
         protos:
         - NFVGRoidSnow
@@ -73,8 +73,8 @@
     groups:
       vgroid: !type:BluespaceDungeonSpawnGroup # Forge-Change: RT 298 needs exact type tag
         nameDataset: NamesBorer
-        minimumDistance: 1500
-        maximumDistance: 5000 # Mono
+        minimumDistance: 4000 # Forge-Change: 1500 -> 4000
+        maximumDistance: 10000 # Forge-Change: 5000 -> 10000
         addComponents: *dungeonComponents
         protos:
         - NFVGRoidCave
@@ -88,8 +88,8 @@
     groups:
       vgroid: !type:BluespaceDungeonSpawnGroup # Forge-Change: RT 298 needs exact type tag
         nameDataset: NamesBorer
-        minimumDistance: 1500
-        maximumDistance: 5000 # Mono
+        minimumDistance: 4000 # Forge-Change: 1500 -> 4000
+        maximumDistance: 10000 # Forge-Change: 5000 -> 10000
         addComponents: *dungeonComponents
         protos:
         - NFVGRoidChromite
@@ -103,8 +103,8 @@
     groups:
       vgroid: !type:BluespaceDungeonSpawnGroup # Forge-Change: RT 298 needs exact type tag
         nameDataset: NamesBorer
-        minimumDistance: 1500
-        maximumDistance: 5000 # Mono
+        minimumDistance: 4000 # Forge-Change: 1500 -> 4000
+        maximumDistance: 10000 # Forge-Change: 5000 -> 10000
         addComponents: *dungeonComponents
         protos:
         - NFVGRoidScrap

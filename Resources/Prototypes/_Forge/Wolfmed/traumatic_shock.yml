@@ -1,0 +1,38 @@
+# Armour rework: traumatic shock. Brute and burn on the torso and head past forge.wolfmed.trauma_down (Downed) and
+# forge.wolfmed.trauma_out (Unconscious). Lifts as the wounds are treated. ForgeTraumaticShockSystem.
+- type: wolfmedConsciousnessCause
+  id: TraumaticShock
+  alertDowned: ForgeWolfmedDownedTraumaticShock
+  alertOut: ForgeWolfmedOutTraumaticShock
+  blockerName: wolfmed-cause-traumaticshock
+  titleDowned: wolfmed-cause-traumaticshock-title
+  titleOut: wolfmed-cause-traumaticshock-title-out
+  symptom: wolfmed-cause-traumaticshock-symptom
+  help: wolfmed-cause-traumaticshock-help
+  helpBlocked: wolfmed-cause-traumaticshock-help-blocked
+  helpOut: wolfmed-cause-traumaticshock-help-out
+  helpOutBlocked: wolfmed-cause-traumaticshock-help-out-blocked
+  down: wolfmed-cause-traumaticshock-down
+  out: wolfmed-cause-traumaticshock-out
+  wake: wolfmed-cause-traumaticshock-wake
+  stand: wolfmed-cause-traumaticshock-stand
+
+- type: alert
+  id: ForgeWolfmedDownedTraumaticShock
+  category: Health
+  clickEvent: !type:WolfmedConditionAlertEvent
+  icons:
+  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+    state: downed
+  name: alerts-wolfmed-downed-traumaticshock-name
+  description: alerts-wolfmed-downed-traumaticshock-desc
+
+- type: alert
+  id: ForgeWolfmedOutTraumaticShock
+  category: Health
+  clickEvent: !type:WolfmedConditionAlertEvent
+  icons:
+  - sprite: /Textures/_Crescent/Interface/Alerts/human_critical.rsi
+    state: critical
+  name: alerts-wolfmed-out-traumaticshock-name
+  description: alerts-wolfmed-out-traumaticshock-desc

@@ -39,7 +39,8 @@ public sealed partial class ShowRoleInformationCommand : IConsoleCommand
             return;
         }
 
-        if (!_entManager.TryGetComponent<ShowRoleInformationComponent>(targetSession.AttachedEntity.Value, out var showRoleInformationComponent))
+        if (!_entManager.TryGetComponent<ShowRoleInformationComponent>(targetSession.AttachedEntity.Value, out var showRoleInformationComponent)
+            || showRoleInformationComponent.Window is not { } window)
         {
             shell.WriteError(Loc.GetString("show-role-information-command-err-no-component", ("player", targetSession.Name)));
             return;
@@ -57,7 +58,7 @@ public sealed partial class ShowRoleInformationCommand : IConsoleCommand
 
         var ev = new ShowRoleInformationFromServerEvent
         {
-            Window = showRoleInformationComponent.Window,
+            Window = window,
             Duration = duration,
         };
 

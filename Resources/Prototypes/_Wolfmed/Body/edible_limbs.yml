@@ -1,0 +1,27 @@
+# Metallic limbs a synth stomach can chew. Humans cannot: digestion is special-only.
+- type: entity
+  id: BaseEdibleCyberneticLimb
+  abstract: true
+  components:
+  - type: Food
+    requiresSpecialDigestion: true
+    delay: 3
+  - type: Extractable
+    grindableSolutionName: limb
+  - type: FlavorProfile
+    flavors:
+    - metallic
+  - type: SolutionContainerManager
+    solutions:
+      limb:
+        maxVol: 10
+        reagents:
+        - ReagentId: Iron
+          Quantity: 10
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Steel
+          Quantity: 6
+        - ReagentId: Iron
+          Quantity: 2

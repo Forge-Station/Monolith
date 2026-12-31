@@ -1,0 +1,118 @@
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvCocoon
+  components:
+  - type: Sprite
+    sprite: _WF/Remade/Environment/cocoon.rsi
+    drawdepth: WallMountedItems
+    offset: 0,0.25
+    layers:
+    - state: cocoon1
+
+- type: entity
+  parent: WFEnvCocoon
+  id: WFEnvCocoonB
+  components:
+  - type: Sprite
+    layers:
+    - state: cocoon2
+
+- type: entity
+  abstract: true
+  id: WFEnvDecorBase
+  components:
+  - type: Transform
+    noRot: true
+  - type: Sprite
+    noRot: true
+    sprite: _WF/Remade/Environment/decor.rsi
+    drawdepth: SmallObjects
+  - type: WFEnvDecor
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvGoreScraps
+  components:
+  - type: Sprite
+    drawdepth: Puddles
+    layers:
+    - state: gore5
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvGoreSpray
+  components:
+  - type: Sprite
+    drawdepth: Puddles
+    layers:
+    - state: gore9
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvHaze
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: haze1
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvHazeB
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - state: haze2
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvScreen
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: screen1
+      shader: unshaded
+  - type: PointLight
+    radius: 1.8
+    energy: 0.6
+    color: "#b02a2a"
+  - type: WFEnvDecor
+    sparks: true
+
+- type: entity
+  parent: WFEnvScreen
+  id: WFEnvScreenB
+  components:
+  - type: Sprite
+    layers:
+    - state: screen2
+      shader: unshaded
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvWeb
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: web1
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvWebB
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: web2
+
+- type: entity
+  parent: WFEnvDecorBase
+  id: WFEnvWebC
+  components:
+  - type: Sprite
+    drawdepth: Overdoors
+    layers:
+    - state: web3

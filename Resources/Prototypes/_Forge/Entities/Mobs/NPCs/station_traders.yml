@@ -1,0 +1,92 @@
+# Immortal versions of the wandering traders for our stations. TraderSystem.MakeInert also takes the brain and the
+# cowardice off a trader that cannot be killed. The originals stay mortal out in the world.
+
+- type: entity
+  parent: WFPoiMechanic
+  id: ForgeStationTraderMechanic
+  suffix: Trader, Mechanic, Station
+  components:
+  - type: Trader
+    dialogue: WFPoiMechanicDialogue
+    killable: false
+
+- type: entity
+  parent: WFPoiInnkeeper
+  id: ForgeStationTraderInnkeeper
+  suffix: Trader, Innkeeper, Station
+  components:
+  - type: Trader
+    dialogue: WFPoiInnkeeperDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderWanderer
+  id: ForgeStationTraderWanderer
+  suffix: Trader, Wanderer, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderWandererDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderCurios
+  id: ForgeStationTraderCurios
+  suffix: Trader, Curios, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderCuriosDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderMedic
+  id: ForgeStationTraderMedic
+  suffix: Trader, Medic, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderMedicDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderShipwright
+  id: ForgeStationTraderShipwright
+  suffix: Trader, Shipwright, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderShipwrightDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderSurplus
+  id: ForgeStationTraderSurplus
+  suffix: Trader, Surplus, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderSurplusDialogue
+    killable: false
+
+- type: entity
+  parent: WFTraderFence
+  id: ForgeStationTraderFence
+  suffix: Trader, Fence, Station
+  components:
+  - type: Trader
+    dialogue: WFTraderFenceDialogue
+    killable: false
+
+- type: entity
+  parent: WFMinigameGambler
+  id: ForgeStationTraderGambler
+  suffix: Trader, Gambler, Station
+  components:
+  - type: Trader
+    dialogue: WFMinigameGamblerDialogue
+    killable: false
+
+- type: entity
+  parent: WFMinigameOldMiner
+  id: ForgeStationTraderOldMiner
+  suffix: Trader, OldMiner, Station
+  components:
+  - type: Trader
+    dialogue: WFMinigameOldMinerDialogue
+    killable: false

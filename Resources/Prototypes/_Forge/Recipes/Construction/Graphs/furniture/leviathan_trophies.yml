@@ -1,0 +1,74 @@
+- type: constructionGraph
+  id: ForgeLeviathanTrophyDrake
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: StarfireGland
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidDrake
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidDrakeItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2
+
+- type: constructionGraph
+  id: ForgeLeviathanTrophyWorm
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: WarpCore
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidWorm
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidWormItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2
+
+- type: constructionGraph
+  id: ForgeLeviathanTrophyMedusa
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: trophy
+      steps:
+      - material: IonOrgan
+        amount: 1
+      - material: Steel
+        amount: 5
+  - node: trophy
+    entity: TrophyForgeVoidMedusa
+    edges:
+    - to: start
+      completed:
+      - !type:GivePrototype
+        prototype: TrophyForgeVoidMedusaItem
+        amount: 1
+      - !type:DeleteEntity
+      steps:
+      - tool: Screwing
+        doAfter: 2

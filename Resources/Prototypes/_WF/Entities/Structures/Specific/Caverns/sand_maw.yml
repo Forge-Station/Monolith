@@ -1,0 +1,163 @@
+# Merak's sand maws (WFSandMawSystem): a buried throat that lashes a tentacle round whoever comes near, reels them in
+# and swallows them into a belly of meat, acid and the loot of earlier meals. Slash the tentacle to get free; break a
+# belly wall to get out: under the maw, into the rock of the layer below.
+
+- type: entity
+  id: WFMerakSandMaw
+  name: sand maw
+  description: The sand here sinks into a slow, churning funnel. Something at the bottom is breathing.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Sprite
+    sprite: _WF/SandMaw/leviathan.rsi
+    state: running
+    drawdepth: FloorObjects
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: WFSandMaw
+    loot: !type:NestedSelector
+      tableId: WFSandMawLoot
+  - type: AmbientSound
+    enabled: true
+    volume: -6
+    range: 8
+    sound:
+      path: /Audio/Ambience/Objects/gravity_gen_hum.ogg
+- type: entity
+  id: WFSandMawBellyWall
+  parent: WallMeat
+  name: belly wall
+  description: Wet, ridged muscle. It gives a little under a fist.
+  categories: [ HideSpawnMenu ]
+  components:
+  # Muscle, not a ship's bulkhead: no wall armour, so a pickaxe, a knife or fists get through it.
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFSandMawBelly
+  - type: ArmorThickness
+    thickness: 0
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 80
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+- type: entity
+  id: WFSandMawExit
+  name: torn gut
+  description: A ragged tear in the belly, and daylight somewhere above it. Walk into it to climb out.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Decoration/flesh_decoration.rsi
+    state: open
+    drawdepth: FloorObjects
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      exit:
+        hard: false
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,-0.4,0.4,0.4"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+- type: entity
+  id: WFSandMawAcid
+  name: digestive acid
+  description: A sizzling pool of stomach acid. Don't stand in it.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Fluids/puddle.rsi
+    state: splat3
+    color: "#9fd85a"
+    drawdepth: FloorObjects
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      acid:
+        hard: false
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        layer:
+        - SlipLayer
+        mask:
+        - ItemMask
+  - type: DamageContacts
+    damage:
+      types:
+        Caustic: 2
+- type: entity
+  id: WFSandMawGlow
+  name: bioluminescent growth
+  description: A pale, glowing nodule on the belly floor.
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: Structures/Specific/Anomalies/Cores/flesh_core.rsi
+    state: core
+    drawdepth: FloorObjects
+  - type: PointLight
+    radius: 3
+    energy: 1.2
+    color: "#e88f7a"
+- type: entity
+  id: WFSandMawTentacleGrip
+  name: tentacle
+  description: A barbed tentacle coiled tight. Slash it apart before it drags you under.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    sprite: Mobs/Aliens/Asteroid/goliath.rsi
+    state: goliath_tentacle_wiggle
+    color: "#c2353f"
+    drawdepth: OverMobs
+    scale: 0.7, 0.7
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Damageable
+    damageContainer: Biological
+    damageModifierSet: WFSandMawTentacle
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 15
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/gib1.ogg
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

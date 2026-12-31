@@ -76,6 +76,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
     {
         // Get required components
         if (!TryComp<SpriteComponent>(hologram, out var hologramSprite) ||
+            hologramSprite.LifeStage < ComponentLifeStage.Initialized || // Forge-Change: avoid pre-init PostShader warning
             !TryComp<HolopadHologramComponent>(hologram, out var holopadhologram))
             return;
 

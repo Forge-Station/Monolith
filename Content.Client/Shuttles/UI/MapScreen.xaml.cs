@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Client.Shuttles.Systems;
 using Content.Shared._Mono.Detection;
 using Content.Shared._NF.Shuttles.Components;
+using Content.Shared._WF.Planets; // WOLFGATE(Planets)
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -65,7 +66,6 @@ public sealed partial class MapScreen : BoxContainer
     private float _maxMapDequeue = 0.25f;
 
     // Forge-Change-Start
-    private string _iffSearchFilter = "";
     private readonly Dictionary<MapId, Collapsible> _mapSectorCollapsibles = new();
     private readonly Dictionary<MapId, string> _mapSectorNames = new();
     // Forge-Change-End
@@ -97,6 +97,7 @@ public sealed partial class MapScreen : BoxContainer
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
+        WfInitDestinationSearch();
 
         _detection = _entManager.System<DetectionSystem>(); // Mono
         _audio = _entManager.System<SharedAudioSystem>();
@@ -147,9 +148,9 @@ public sealed partial class MapScreen : BoxContainer
         };
 
         // Forge-Change-Start
-        MapIffSearchCriteria.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
-        MapIffSearchCriteria.OnTextChanged += args => OnMapIffSearchChanged(args.Text);
-        MapIffSearchCriteria.OnTextEntered += _ => GoToFirstSearchMatch();
+        // One search field: with two, each undid the other's filter.
+        DestinationSearch.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
+        DestinationSearch.OnTextEntered += _ => GoToFirstSearchMatch();
         // Forge-Change-End
     }
 
@@ -173,11 +174,8 @@ public sealed partial class MapScreen : BoxContainer
     {
         // Only network the accumulator due to ping making the thing fonky.
         // This should work better with predicting network states as they come in.
-        if (state.IncludeBeaconExclusionLists)
-        {
-            _beacons = state.Destinations;
-            _exclusions = state.Exclusions;
-        }
+        _beacons = state.Destinations;
+        _exclusions = state.Exclusions;
         _state = state.FTLState;
         _ftlTime = state.FTLTime;
         _bioScanTime = state.BioScanTime; // Forge-Change - BioScan
@@ -204,6 +202,7 @@ public sealed partial class MapScreen : BoxContainer
             SetVisibleCloakingUiElements(true);
         }
         // Forge-Change-end - Cloaking
+        WfUpdateFtlDrive(state.FtlDrive); // WOLFGATE(Shuttles): the drive status decides whether the FTL button can be used
 
         //frontier - we only allow pre-approved vessels to FTL
         if (!_entManager.HasComponent<ShuttleFTLComponent>(_shuttleEntity))
@@ -263,6 +262,14 @@ public sealed partial class MapScreen : BoxContainer
 
     private void SetFTLAllowed(bool value)
     {
+        // WOLFGATE(Shuttles) START: without a powered drive the FTL button stays off and its preview is released
+        if (value && WfFtlDriveBlocked)
+        {
+            WfBlockFtl();
+            return;
+        }
+        // WOLFGATE END
+
         if (value)
         {
             MapFTLButton.Disabled = false;
@@ -289,12 +296,6 @@ public sealed partial class MapScreen : BoxContainer
     }
 
     // Forge-Change-Start
-    private void OnMapIffSearchChanged(string text)
-    {
-        _iffSearchFilter = text.Trim();
-        ApplyMapIffFilter();
-    }
-
     private static bool MapNameMatches(string name, string filter)
     {
         if (string.IsNullOrEmpty(filter))
@@ -312,48 +313,9 @@ public sealed partial class MapScreen : BoxContainer
         return false;
     }
 
-    private bool RowMatchesFilter(MapId mapId, string rowName)
-    {
-        if (string.IsNullOrEmpty(_iffSearchFilter))
-            return true;
-
-        if (MapNameMatches(rowName, _iffSearchFilter))
-            return true;
-
-        if (_mapSectorNames.TryGetValue(mapId, out var sectorName) && MapNameMatches(sectorName, _iffSearchFilter))
-            return true;
-
-        return false;
-    }
-
-    private void ApplyMapIffFilter()
-    {
-        foreach (var (mapId, gridContents) in _mapHeadings)
-        {
-            foreach (var child in gridContents.Children)
-            {
-                if (_mapObjectControls.TryGetValue(child, out var rowName))
-                    child.Visible = RowMatchesFilter(mapId, rowName);
-            }
-
-            var anyChild = false;
-            foreach (var child in gridContents.Children)
-            {
-                if (child.Visible)
-                {
-                    anyChild = true;
-                    break;
-                }
-            }
-
-            if (_mapSectorCollapsibles.TryGetValue(mapId, out var col))
-                col.Visible = string.IsNullOrEmpty(_iffSearchFilter) || anyChild;
-        }
-    }
-
     private void GoToFirstSearchMatch()
     {
-        var filter = _iffSearchFilter;
+        var filter = DestinationSearch.Text.Trim();
         if (string.IsNullOrEmpty(filter) || _shuttleEntity == null)
             return;
 
@@ -494,7 +456,7 @@ public sealed partial class MapScreen : BoxContainer
         }
         _pendingMapObjects.Clear();
 
-        ApplyMapIffFilter();
+        WfFilterDestinations();
 
         _nextPing = _timing.CurTime + _pingCooldown;
         MapRebuildButton.Disabled = true;
@@ -548,7 +510,9 @@ public sealed partial class MapScreen : BoxContainer
 
         while (mapComps.MoveNext(out var mapUid, out var mapComp, out var mapXform, out var mapMetadata))
         {
-            if (_console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
+            // Forge-Change-Start: our own map stays listed so it can be navigated and autopiloted even though it can't be FTLed to
+            if (mapComp.MapId != ourMap && _console != null && !_shuttles.CanFTLTo(_shuttleEntity.Value, mapComp.MapId, _console.Value))
+            // Forge-Change-End
             {
                 continue;
             }
@@ -558,6 +522,8 @@ public sealed partial class MapScreen : BoxContainer
             {
                 mapName = Loc.GetString("shuttle-console-unknown");
             }
+
+            mapName = _entManager.System<WFMapLabelSystem>().Label(mapUid, mapMetadata.EntityName); // WOLFGATE(Planets): sector space, surfaces and levels say what they are
 
             var heading = new CollapsibleHeading(mapName);
 
@@ -651,6 +617,8 @@ public sealed partial class MapScreen : BoxContainer
 
                 _pendingMapObjects.Add((mapComp.MapId, beacon));
             }
+
+            WfAddEncounters(mapComp.MapId, mapUid); // WOLFGATE(Encounters): list encounters among the sector objects
 
             HyperspaceDestinations.AddChild(mapButton);
 
@@ -799,10 +767,6 @@ public sealed partial class MapScreen : BoxContainer
         _mapObjectControls.Add(gridContainer, mapObj.Name);
         gridContents.AddChild(gridContainer);
 
-        // Forge-Change-Start
-        gridContainer.Visible = RowMatchesFilter(mapId, mapObj.Name);
-        // Forge-Change-End
-
         gridButton.OnPressed += args =>
         {
             if (mapObj is GridMapObject gridMapObject && !IsIFFHide(gridMapObject.Entity)) // Forge-Change
@@ -838,11 +802,15 @@ public sealed partial class MapScreen : BoxContainer
                 gridContents.AddChild(control);
             }
         }
+
+        WfFilterDestinations();
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+
+        ForgeUpdateMapMarkers(); // Forge-Change: the marker register is rebuilt only when the ship's markers change
 
         var curTime = _timing.CurTime;
 
@@ -903,7 +871,6 @@ public sealed partial class MapScreen : BoxContainer
             MapCloakingState.Text = Loc.GetString("shuttle-console-cloak-cooldown");
         }
         // Forge-Change-end - Cloaking
-        ForgeUpdateMapMarkers();
     }
 
     protected override void Draw(DrawingHandleScreen handle)

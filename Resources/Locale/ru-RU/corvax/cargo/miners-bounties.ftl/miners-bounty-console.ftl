@@ -4,13 +4,17 @@ miners-bounty-console-accept-button-label = Принять
 miners-bounty-console-skip-button-text = Пропустить
 miners-bounty-console-skip-button-accepted = Отменить
 miners-bounty-console-time-label = Время: [color=orange]{ $time }[/color]
-miners-bounty-console-reward-label = Награда: [color=limegreen]{ $reward } кредитов[/color]
+# Forge-Change-Start: credits are called thalers
+miners-bounty-console-reward-label = Награда: [color=limegreen]{ $reward } талеров[/color]
+# Forge-Change-End
 miners-bounty-console-manifest-label = Список: [color=orange]{ $item }[/color]
 miners-bounty-console-manifest-entry =    { $amount ->
         [1] { $item }
        *[other] { $item } x{ $amount }
     }
-miners-bounty-console-manifest-reward = Награда: { $reward } кредитов
+# Forge-Change-Start: credits are called thalers
+miners-bounty-console-manifest-reward = Награда: { $reward } талеров
+# Forge-Change-End
 miners-bounty-console-description-label = [color=gray]{ $description }[/color]
 miners-bounty-console-id-label = { $id }
 miners-bounty-console-flavor-left = Заказчик попросил достать

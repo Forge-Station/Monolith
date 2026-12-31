@@ -8,6 +8,8 @@ using Content.Server.GameTicking.Events;
 using Content.Server.Mind;
 using Content.Server.Preferences.Managers;
 using Content.Server.Station.Events;
+using Content.Shared._Forge.CCVars; // Forge-Change
+using Content.Shared._Forge.Company; // Forge-Change
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
@@ -192,6 +194,13 @@ public sealed partial class PlayTimeTrackingSystem : EntitySystem
         ev.Jobs.UnionWith(GetDisallowedJobs(ev.Player));
     }
 
+    // Forge-Change-Start: leaders grant these jobs, playtime does not count
+    private bool IsGrantedByRank(JobPrototype job)
+    {
+        return _cfg.GetCVar(ForgeCCVars.CompanyRanks) && CompanyRanks.JobCompany(_prototypes, job.ID) != null;
+    }
+    // Forge-Change-End
+
     public bool IsAllowed(ICommonSession player, string role)
     {
         if (!_prototypes.TryIndex<JobPrototype>(role, out var job))
@@ -213,7 +222,7 @@ if (!TryGetProfile(player.UserId, enforcePlaytime, out var profile))
 return JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes,
     profile,
     bypassPlaytimeForGlobalWhitelist: isWhitelisted,
-    enforcePlaytimeRequirements: enforcePlaytime);
+    enforcePlaytimeRequirements: enforcePlaytime && !IsGrantedByRank(job) /* Forge-Change */);
 }
 
     public HashSet<ProtoId<JobPrototype>> GetDisallowedJobs(ICommonSession player)
@@ -236,7 +245,7 @@ if (!TryGetProfile(player.UserId, enforcePlaytime, out var profile))
         {
             if (!JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes, profile,
                     bypassPlaytimeForGlobalWhitelist: isWhitelisted,
-                    enforcePlaytimeRequirements: enforcePlaytime))
+                    enforcePlaytimeRequirements: enforcePlaytime && !IsGrantedByRank(job) /* Forge-Change */))
                 roles.Add(job.ID);
         }
 
@@ -268,7 +277,7 @@ if (!TryGetProfile(player.UserId, enforcePlaytime, out var profile))
                 && JobRequirements.TryRequirementsMet(job, playTimes, out _, EntityManager, _prototypes,
                     profile,
                     bypassPlaytimeForGlobalWhitelist: isWhitelisted,
-                    enforcePlaytimeRequirements: enforcePlaytime))
+                    enforcePlaytimeRequirements: enforcePlaytime && !IsGrantedByRank(job) /* Forge-Change */))
             {
                 continue;
             }

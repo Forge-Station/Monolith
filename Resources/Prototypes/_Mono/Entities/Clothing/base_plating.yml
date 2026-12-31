@@ -2,58 +2,54 @@
   abstract: true
   id: ClothingArmorPlate
   components:
-  - type: ArmorPlateHolder
-  - type: Storage
-    maxItemSize: Normal
-    grid:
-    - 0,0,1,1
-  - type: ContainerContainer
-    containers:
-      storagebase: !type:Container
-        showEnts: False
-        occludes: True
-        ents: []
-      toggleable-clothing: !type:Container
-        showEnts: False
-        occludes: True
-        ents: []
-  - type: UserInterface
-    interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
+  # Forge-Change-Start: plates go into zone slots (ForgePlateCarrier) instead of the vest's storage
+  - type: ForgePlateCarrier
+  # Forge-Change-End
 
 - type: entity
   abstract: true
   parent: ClothingArmorPlate
   id: ClothingArmorPlateBlunt_Slash
   components:
-  - type: StorageFill
-    contents:
-    - id: ArmorPlateBlunt_Slash
+  # Forge-Change-Start: fill the chest slot instead of the removed storage
+  - type: ContainerFill
+    containers:
+      forge_plate_chest:
+      - ForgeArmorPlateSteelChestLightT1
+  # Forge-Change-End
 
 - type: entity
   abstract: true
   parent: ClothingArmorPlate
   id: ClothingArmorPlatePierce
   components:
-  - type: StorageFill
-    contents:
-    - id: ArmorPlatePierce
+  # Forge-Change-Start: fill the chest slot instead of the removed storage
+  - type: ContainerFill
+    containers:
+      forge_plate_chest:
+      - ForgeArmorPlateCeramicChestLightT1
+  # Forge-Change-End
 
 - type: entity
   abstract: true
   parent: ClothingArmorPlate
   id: ClothingArmorPlateHeat
   components:
-  - type: StorageFill
-    contents:
-    - id: ArmorPlateHeat
+  # Forge-Change-Start: fill the chest slot instead of the removed storage
+  - type: ContainerFill
+    containers:
+      forge_plate_chest:
+      - ForgeArmorPlateAblativeChestLightT1
+  # Forge-Change-End
 
 - type: entity
   abstract: true
   parent: ClothingArmorPlate
   id: ClothingArmorPlateSpeed
   components:
-  - type: StorageFill
-    contents:
-    - id: ArmorPlateSpeed
+  # Forge-Change-Start: fill the chest slot instead of the removed storage
+  - type: ContainerFill
+    containers:
+      forge_plate_chest:
+      - ForgeArmorPlatePolymerChestLightT1
+  # Forge-Change-End

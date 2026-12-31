@@ -3,3 +3,7 @@
   id: Rodentia
   name: metabolizer-type-rodentia
 # Forge-change-end
+
+- type: metabolizerType
+  id: Feroxi
+  name: metabolizer-type-feroxi

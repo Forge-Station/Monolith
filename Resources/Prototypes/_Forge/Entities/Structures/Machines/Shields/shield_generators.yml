@@ -686,7 +686,7 @@
     healPerSecond: 1800
     damageExp: 1.06
     baseDraw: 60000
-    maxDraw: 180000
+    maxDraw: 190000
     unpoweredBonus: 5
     damageLimit: 180000
     damageOverloadTimePunishment: 120
@@ -781,7 +781,7 @@
     healPerSecond: 1440
     damageExp: 1.05
     baseDraw: 66000
-    maxDraw: 174000
+    maxDraw: 218000
     unpoweredBonus: 4
     damageLimit: 234000
     damageOverloadTimePunishment: 150
@@ -968,13 +968,13 @@
   description: An outpost-class prismatic shield built around overwhelming reserve depth and very slow post-collapse recovery.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 2250
+    healPerSecond: 2600
     damageExp: 0.97
     baseDraw: 100000
     maxDraw: 300000
     unpoweredBonus: 4
-    damageLimit: 390000
-    damageOverloadTimePunishment: 240
+    damageLimit: 340000
+    damageOverloadTimePunishment: 180
     shieldColor: "#FF66D9"
     collisionResistanceMultiplier: 0.3
   - type: Sprite
@@ -1065,13 +1065,13 @@
     and weak protection against hull-on-hull impacts—pilot for range, not ramming.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 3540
+    healPerSecond: 3200
     damageExp: 1.05
     baseDraw: 82000
-    maxDraw: 246000
+    maxDraw: 270000
     unpoweredBonus: 5.8
-    damageLimit: 264000
-    damageOverloadTimePunishment: 170
+    damageLimit: 280000
+    damageOverloadTimePunishment: 150
     shieldColor: "#2DD4BF"
     collisionResistanceMultiplier: 0.4
   - type: Sprite
@@ -1162,12 +1162,12 @@
     and a brutally heavy emitter stack that noticeably dulls shuttle handling until you strip it off.
   components:
   - type: ShipShieldEmitter
-    healPerSecond: 1020
+    healPerSecond: 1700
     damageExp: 0.93
     baseDraw: 118000
     maxDraw: 354000
     unpoweredBonus: 3.8
-    damageLimit: 465000
+    damageLimit: 420000
     shieldTier: 4
     bluespaceTeleportImmune: true
     damageOverloadTimePunishment: 200
@@ -1268,7 +1268,7 @@
     healPerSecond: 460
     damageExp: 1.11
     baseDraw: 14000
-    maxDraw: 48000
+    maxDraw: 61000
     unpoweredBonus: 5.5
     damageLimit: 38000
     damageOverloadTimePunishment: 48

@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "license": "All rights reserved",
+  "copyright": "Created for Corvax Forge (Forge-Station). All rights reserved: use without permission of the authors is prohibited.",
+  "size": {
+    "x": 8,
+    "y": 8
+  },
+  "states": [
+    {
+      "name": "renegates"
+    },
+    {
+      "name": "tsf"
+    },
+    {
+      "name": "tsf_civilian"
+    },
+    {
+      "name": "asf"
+    },
+    {
+      "name": "ads"
+    },
+    {
+      "name": "underground"
+    },
+    {
+      "name": "pdv_civilian"
+    },
+    {
+      "name": "pdv_highcomm"
+    },
+    {
+      "name": "reavers"
+    },
+    {
+      "name": "imperial"
+    }
+  ]
+}

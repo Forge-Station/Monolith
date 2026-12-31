@@ -54,6 +54,35 @@
   - FactionArmorPlates
   canCustomizeName: true
 
+# Squad leader: the ranger's kit until it gets its own
+- type: roleLoadout
+  id: JobTsfSl
+  groups:
+  - TsfmcHeadGrunt
+  - TsfmcNeck
+  - TsfmcJumpsuit
+  - TsfmcGloves
+  - TsfmcBackpack
+  - TsfmcOuterClothingSoldiers
+  - TsfmcShoes
+  - TsfmcFace
+  - TsfmcBalaclava
+  - TsfmcGlasses
+  - TsfmcBelt
+  - TsfmcEarsTech
+  - NfsdBoxSurvival
+  - TsfRangerPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorEncryptionKey
+  - ContractorFun
+  - ContractorTrinkets
+  - NfsdSpeciesSpecific
+  - TsfmcFirearm
+  - TsfmcMag
+  - FactionArmorPlates
+  canCustomizeName: true
+
 - type: roleLoadout
   id: JobTsfSeniorOfficer
   groups:
@@ -163,33 +192,6 @@
   - NfsdSpeciesSpecific
   - TsfmcFirearm
   - TsfmcMag
-  - FactionArmorPlates
-  canCustomizeName: true
-
-- type: roleLoadout
-  id: JobTsfAmbassador
-  groups:
-  - TsfmcHead
-  - TsfmcNeckOfficer
-  - TsfmcJumpsuit
-  - TsfmcGloves
-  - TsfmcBackpack
-  - TsfmcOuterClothingSoldiers
-  - TsfmcShoes
-  - TsfmcFace
-  - TsfmcBalaclava
-  - TsfmcGlasses
-  - TsfmcBelt
-  - TsfmcEarsAmbassador
-  - NfsdBoxSurvival
-  - TsfAmbassadorPDA
-  - ContractorWallet
-  - ContractorCartridge
-  - ContractorEncryptionKey
-  - ContractorFun
-  - ContractorTrinkets
-  - ContractorBureaucracy
-  - NfsdSpeciesSpecific
   - FactionArmorPlates
   canCustomizeName: true
 

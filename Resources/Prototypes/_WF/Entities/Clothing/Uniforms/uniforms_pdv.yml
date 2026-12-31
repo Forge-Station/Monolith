@@ -1,0 +1,89 @@
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVArmy
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvarmy.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvarmy.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDV
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdv.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdv.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVEngineer
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvengineer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvengineer.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVMedic
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvmedic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvmedic.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVMP
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvmp.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvmp.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVOfficer
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvofficer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvofficer.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVOfficerShirt
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvofficer_shirt.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvofficer_shirt.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVSOF
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvsof.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvsof.rsi
+
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WFRMCUniformPDVGuard
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvguard.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/Uniforms/uniform_pdvguard.rsi

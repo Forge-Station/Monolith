@@ -1,4 +1,4 @@
 artifact-crusher-verb-start-crushing = Начать дробить
-artifact-crusher-examine-autolocks = Автоматическая блокировка дробителя [color=red]включена[/color].
-artifact-crusher-examine-no-autolocks = Автоматическая блокировка дробителя [color=green]отключена[/color].
-artifact-crusher-autolocks-enable = Дверца дробителя автоматически заблокирована.
+artifact-crusher-examine-no-autolocks = Автоматический замок [color=green]выключен[/color].
+artifact-crusher-examine-autolocks = Автоматический замок [color=red]включён[/color].
+artifact-crusher-autolocks-enable = Замок защёлкивается!

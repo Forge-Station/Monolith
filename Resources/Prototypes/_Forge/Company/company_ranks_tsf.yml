@@ -1,0 +1,92 @@
+# Ranks of the Trans-Solar Federation: the leader hands them out, each opens its jobs.
+# The leader of the company has every job of every rank.
+
+- type: companyRank
+  id: TsfRankRecruit
+  job: TsfRecruit
+  company: TSF
+  name: company-rank-tsf-recruit
+  order: 0
+  entry: true
+  jobs: [ TsfRecruit ]
+
+- type: companyRank
+  id: TsfRankRanger
+  job: TsfRanger
+  company: TSF
+  name: company-rank-tsf-ranger
+  order: 10
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ TsfRanger, TsfCrew ]
+
+- type: companyRank
+  id: TsfRankMedic
+  job: TsfMedic
+  company: TSF
+  name: company-rank-tsf-medic
+  order: 15
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ TsfRanger, TsfCrew, TsfMedic ]
+
+- type: companyRank
+  id: TsfRankEngineer
+  job: TsfEngineer
+  company: TSF
+  name: company-rank-tsf-engineer
+  order: 15
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ TsfRanger, TsfCrew, TsfEngineer ]
+
+- type: companyRank
+  id: TsfRankSergeant
+  job: TsfSl
+  company: TSF
+  name: company-rank-tsf-sergeant
+  order: 20
+  maxHolders: 12
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ TsfRanger, TsfCrew, TsfCrewOfficer, TsfSl ]
+
+- type: companyRank
+  id: TsfRankAide
+  job: TsfSeniorAide
+  company: TSF
+  name: company-rank-tsf-senior-aide
+  order: 30
+  maxHolders: 6
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ TsfRanger, TsfCrew, TsfCrewOfficer, TsfSl, TsfSeniorAide ]
+
+- type: companyRank
+  id: TsfRankSeniorOfficer
+  job: TsfSeniorOfficer
+  company: TSF
+  name: company-rank-tsf-senior-officer
+  order: 40
+  maxHolders: 3
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ TsfRanger, TsfCrew, TsfCrewOfficer, TsfSl, TsfSeniorAide, TsfSeniorOfficer ]
+
+- type: companyRank
+  id: TsfRankExecutive
+  job: TsfExecutiveOfficer
+  company: TSF
+  name: company-rank-tsf-executive-officer
+  order: 50
+  maxHolders: 1
+  tier: High
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess, EditBulletin ]
+  jobs: [ TsfRanger, TsfCrew, TsfCrewOfficer, TsfSl, TsfSeniorAide, TsfSeniorOfficer, TsfExecutiveOfficer ]
+
+- type: companyRank
+  id: TsfRankCommander
+  job: TsfCommandingOfficer
+  company: TSF
+  name: company-rank-tsf-commanding-officer
+  order: 60
+  maxHolders: 1
+  tier: High
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess, EditBulletin, ConfigureDoors ]
+  jobs: [ TsfRanger, TsfCrew, TsfCrewOfficer, TsfSl, TsfSeniorAide, TsfSeniorOfficer, TsfExecutiveOfficer, TsfCommandingOfficer ]

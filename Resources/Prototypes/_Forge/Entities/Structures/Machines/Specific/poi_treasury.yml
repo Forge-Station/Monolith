@@ -11,7 +11,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible]
   id: PoiTreasury
   name: POI treasury
-  description: A reinforced strongbox tied to this POI's capture console. Anyone can peek inside, but only the capture leader can withdraw.
+  description: A reinforced strongbox tied to this POI's capture console. Only the owning company can look inside, and only the capture leader can withdraw. Cash goes straight to the company bank.
   components:
   - type: PoiTreasury
     rewardIntervalMinutes: 15

@@ -1,0 +1,89 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatUL4
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_ul4.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_ul4.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatOfficer
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_officer.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_officer.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatSenior
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_senior.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_senior.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatPCG
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_pcg.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_pcg.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatKommissarBlack
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_black.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatKommissarBlackLong
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_black_long.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_black_long.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatKommissarWhite
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_white.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_white.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WFRMCCoatKommissarWhiteLong
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_white_long.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_kommissar_white_long.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WFRMCCoatSnowSoviet
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_snow_soviet.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/coat_snow_soviet.rsi

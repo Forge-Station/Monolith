@@ -1,0 +1,56 @@
+# The Rime Galleries' own life. Drift hollows: rime bats, frost weavers, rime caps and hearth lichen. Frozen falls: ice
+# slimes, crystal crabs, frost pods and hanging icicles. Plasma shores: plasma crabs, watchers and plasma blooms. Names
+# are in Locale/en-US/_WF/Caverns/life_thrascias.ftl; WFThrasciasNoBreath is in Planets/Life/thrascias.yml.
+
+# ---- Wildlife ---------------------------------------------------------------------------------------------------
+
+# A white bat with no use for eyes. It only flutters about.
+- type: entity
+  parent: [MobBat, WFThrasciasNoBreath]
+  id: WFMobCavernRimeBat
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: bat
+      sprite: _WF/Caverns/Life/rime_bat.rsi
+# A pale spider that hunts by the tremble of the web; it bites whatever walks in.
+- type: entity
+  parent: [MobSpiderSpace, WFThrasciasNoBreath]
+  id: WFMobCavernFrostWeaver
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+  - type: Sprite
+    sprite: _WF/Planets/Life/Thrascias/snow_spider.rsi
+    color: "#a8c8ff"
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      70: Critical
+      110: Dead
+# A slime of clear ice that creeps over the frozen falls and numbs what it touches.
+- type: entity
+  parent: [MobAdultSlimesBlue, WFThrasciasNoBreath]
+  id: WFMobCavernRimeSlime
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: blue_adult_slime
+      sprite: _WF/Caverns/Life/rime_slime.rsi
+  - type: NpcFactionMember
+    factions:
+    - SimpleHostile
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 4
+        Cold: 6

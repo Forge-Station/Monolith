@@ -110,21 +110,26 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
             }
 
             // Actually transfer the gas now.
-            var transferred = false;
+            /// Forge-Change-Start: gas of another heat capacity could push the outlet far past the target.
+            /// Both inlets are cut by the same share, so the ratio of the mix holds.
+            var transferred = transferMolesOne > 0f || transferMolesTwo > 0f;
 
-            if (transferMolesOne > 0f)
+            if (transferred)
             {
-                transferred = true;
-                var removed = inletOne.Air.Remove(transferMolesOne);
-                _atmosphereSystem.Merge(outlet.Air, removed);
-            }
+                var removedOne = inletOne.Air.Remove(transferMolesOne);
+                var removedTwo = inletTwo.Air.Remove(transferMolesTwo);
 
-            if (transferMolesTwo > 0f)
-            {
-                transferred = true;
-                var removed = inletTwo.Air.Remove(transferMolesTwo);
-                _atmosphereSystem.Merge(outlet.Air, removed);
+                var mix = new GasMixture(outlet.Air.Volume) { Temperature = removedOne.Temperature };
+                _atmosphereSystem.Merge(mix, removedOne);
+                _atmosphereSystem.Merge(mix, removedTwo);
+                var rest = 1f - _atmosphereSystem.FractionToReachPressure(outlet.Air, mix, mixer.TargetPressure);
+
+                _atmosphereSystem.Merge(inletOne.Air, removedOne.RemoveRatio(rest));
+                _atmosphereSystem.Merge(inletTwo.Air, removedTwo.RemoveRatio(rest));
+                _atmosphereSystem.Merge(outlet.Air, removedOne);
+                _atmosphereSystem.Merge(outlet.Air, removedTwo);
             }
+            /// Forge-Change-End
 
             if (transferred)
                 _ambientSoundSystem.SetAmbience(uid, true);

@@ -47,6 +47,6 @@ public sealed partial class NetworkConfiguratorBoundUserInterface(EntityUid owne
         if (!EntMan.TryGetComponent(Owner, out NetworkConfiguratorComponent? config))
             return;
 
-        _configurationMenu?.UpdateState(config.NamedDevices);
+        _configurationMenu?.UpdateState(config.ActiveListDevices); // Forge-Change: was NamedDevices, the configurator's own buffer
     }
 }

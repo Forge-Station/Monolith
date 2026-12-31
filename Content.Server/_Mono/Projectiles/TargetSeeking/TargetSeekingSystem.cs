@@ -547,6 +547,8 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         {
             var x = x0 + vel * prev;
             var d = MathF.Sqrt(x * x + y0 * y0);
+            if (d == 0f) // Forge-Change: avoid 0/0 NaN when already at target
+                return 0f;
             var dd = vel * x / d;
             return (dd + MathF.Sqrt(dd * dd + 2f * accel * (d - dd * prev))) / (accel);
         }

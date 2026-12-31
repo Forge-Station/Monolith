@@ -47,9 +47,9 @@ public sealed partial class ThrowingSystem : EntitySystem
     [Dependency] private IConfigurationManager _configManager = default!;
     [Dependency] private AnchorableSystem _anchorable = default!;
 
-    [Dependency] private readonly EntityQuery<AnchorableComponent> _anchorableQuery = default!;
-    [Dependency] private readonly EntityQuery<PhysicsComponent> _physicsQuery = default!;
-    [Dependency] private readonly EntityQuery<ProjectileComponent> _projectileQuery = default!;
+    [Dependency] private EntityQuery<AnchorableComponent> _anchorableQuery = default!;
+    [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
+    [Dependency] private EntityQuery<ProjectileComponent> _projectileQuery = default!;
 
     public override void Initialize()
     {
@@ -146,6 +146,11 @@ public sealed partial class ThrowingSystem : EntitySystem
         bool doSpin = true,
         ThrowingUnanchorStrength unanchor = ThrowingUnanchorStrength.None)
     {
+        /// Forge-Change-Start: NaN never equals itself, so a NaN direction got past the check below and threw further on.
+        if (!float.IsFinite(direction.X) || !float.IsFinite(direction.Y) || !float.IsFinite(baseThrowSpeed))
+            return;
+        /// Forge-Change-End
+
         if (baseThrowSpeed <= 0 || direction == Vector2Helpers.Infinity || direction == Vector2Helpers.NaN || direction == Vector2.Zero || friction < 0)
             return;
 

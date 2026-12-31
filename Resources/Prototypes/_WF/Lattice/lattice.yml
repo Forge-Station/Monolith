@@ -1,0 +1,19 @@
+
+# Blood one player sees round them in the Coda; spawned on their client only, the splatter set when it appears.
+- type: entity
+  id: WFLatticeBloodGhost
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: Fluids/splatter.rsi
+    drawdepth: FloorObjects
+    color: "#6a0a0e"
+    layers:
+    - state: splatter-0
+
+# What a Coda-twisted arm becomes: an arm blade that can't be let go.
+- type: entity
+  parent: ArmBlade
+  id: WFCodaArmBlade
+  components:
+  - type: Unremoveable

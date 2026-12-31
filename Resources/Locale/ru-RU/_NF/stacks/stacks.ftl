@@ -74,14 +74,16 @@ stack-stonecut-tobacco = каменный табак
 stack-dried-shrooms = сушеные грибы
 stack-fungal-whiff-tobacco = грибной табак
 stack-sweet-dreams-tobacco = табак "Сладкие сны"
+# Forge-Change-Start: credits are called thalers
 stack-nf-credit = {$amount ->
-    [1] кредит
-    *[other] кредитов
+    [1] талер
+    *[other] талеров
 }
 stack-counterfeit-credit = {$amount ->
-    [1] спессо
-    *[other] спессо
+    [1] таллер
+    *[other] таллеров
 }
+# Forge-Change-End
 stack-frontier-uplink-coin = монета аплинка {$amount ->
     [1] фронтира
     *[other] фронтира

@@ -1,0 +1,29 @@
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliLFoot
+  baseSprites:
+  - MobAvaliLFoot
+
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliLHand
+  baseSprites:
+  - MobAvaliLHand
+
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliLLeg
+  baseSprites:
+  - MobAvaliLLeg
+
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliRFoot
+  baseSprites:
+  - MobAvaliRFoot
+
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliRHand
+  baseSprites:
+  - MobAvaliRHand
+
+- type: wfAugmentShape
+  id: WFAugmentShapeAvaliRLeg
+  baseSprites:
+  - MobAvaliRLeg

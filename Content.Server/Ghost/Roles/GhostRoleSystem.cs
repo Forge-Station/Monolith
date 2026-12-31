@@ -3,6 +3,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.EUI;
 using Content.Server.Ghost.Roles.Components;
 using Content.Server.Ghost.Roles.Events;
+using Content.Shared._Forge.Leviathans.Components; // Forge-Change
 using Content.Shared.Ghost.Roles.Raffles;
 using Content.Server.Ghost.Roles.UI;
 using Content.Server.Mind.Commands;
@@ -325,6 +326,10 @@ public sealed partial class GhostRoleSystem : EntitySystem
         // Forge-Change: PDAs must never appear as ghost roles (use-in-hand used to flood the list).
         // Station AI brains carry a PDA and are still real ghost roles.
         if (IsSuppressedPdaGhostRole(role.Owner))
+            return;
+
+        // Forge-Change: leviathans are AI only, even if cognizine or an admin adds a role
+        if (HasComp<LeviathanSectorHabitatComponent>(role.Owner))
             return;
 
         if (_ghostRoles.ContainsValue(role))
@@ -824,6 +829,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
         return Resolve(uid, ref component, false) &&
                !component.Taken &&
                !MetaData(uid).EntityPaused &&
+               !HasComp<LeviathanSectorHabitatComponent>(uid) && // Forge-Change: leviathans are AI only
                !IsSuppressedPdaGhostRole(uid); // Forge-Change: PDAs cannot be taken as ghost roles
     }
 

@@ -1,0 +1,47 @@
+# Verda's wildlife, region by region. Names and descriptions are in Locale/_WF/Planets/life_verda.ftl.
+# Meadow and woods: mutated deer herds that bolt, foxes, bees by the wildflowers, snakes in the tall grass.
+# Lake and pond shores: frogs and crabs. Irradiated scars: a two-headed deer, irradiated rats, a rat king's pack.
+# Highlands: penguins and frost bears. The recoloured sprites are made by Tools/_WF/Planets/gen_verda_life_art.py.
+
+# ---- Skittish AI ----
+
+# Anything with hands nearby is a threat to a deer.
+- type: utilityQuery
+  id: WFVerdaNearbyThreats
+  query:
+  - !type:ComponentQuery
+    components:
+    - type: Hands
+  considerations:
+  - !type:TargetIsAliveCon
+    curve: !type:BoolCurve
+  - !type:TargetDistanceCon
+    curve: !type:PresetCurve
+      preset: TargetDistance
+# Dashes off in short hops, one after another, while something with hands is within WFVerdaStartleRange; else it
+# wanders. The path search reaches only three or four tiles, so a hop is a random spot at least WFVerdaMinFleeRange away.
+- type: htnCompound
+  id: WFVerdaSkittishCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: WFVerdaNearbyThreats
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:TargetInRangePrecondition
+        targetKey: Target
+        rangeKey: WFVerdaStartleRange
+      operator: !type:PickAccessibleOperator
+        rangeKey: WFVerdaFleeRange
+    # Not a shuffle: the spot is at least WFVerdaMinFleeRange away.
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:CoordinatesNotInRangePrecondition
+        targetKey: TargetCoordinates
+        rangeKey: WFVerdaMinFleeRange
+      operator: !type:MoveToOperator
+        pathfindInPlanning: false
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound

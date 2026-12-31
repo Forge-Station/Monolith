@@ -1,6 +1,8 @@
 using System.Linq;
 using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Prototypes;
+using Content.Shared._NF.CCVar; // Forge-Change
+using Robust.Shared.Configuration; // Forge-Change
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 
@@ -14,6 +16,7 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
     [Dependency] private NoiseIndexSystem _noiseIdx = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISerializationManager _ser = default!;
+    [Dependency] private IConfigurationManager _cfg = default!; // Forge-Change
 
     /// <inheritdoc />
     public override void Initialize()
@@ -91,6 +94,17 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
         return true;
     }
 
-    private bool CheckSpecificChunkRange(BiomePrototype biome, Vector2i coords) =>
-        coords.X >= biome.MinX && coords.X <= biome.MaxX && coords.Y >= biome.MinY && coords.Y <= biome.MaxY;
+    /// Forge-Change-Start: a field with a fixed place moves out with its beacon, which PointOfInterestSystem spreads
+    private bool CheckSpecificChunkRange(BiomePrototype biome, Vector2i coords)
+    {
+        if (biome.MinX is not { } minX || biome.MaxX is not { } maxX || biome.MinY is not { } minY || biome.MaxY is not { } maxY)
+            return false;
+
+        var shift = MathF.Max(_cfg.GetCVar(NFCCVars.POIDistanceModifier), 0f) - 1f;
+        // Chunks span one past the maximum. Only the centre moves: the field keeps its size.
+        var x = (int) MathF.Round((minX + maxX + 1) / 2f * shift);
+        var y = (int) MathF.Round((minY + maxY + 1) / 2f * shift);
+        return coords.X >= minX + x && coords.X <= maxX + x && coords.Y >= minY + y && coords.Y <= maxY + y;
+    }
+    /// Forge-Change-End
 }

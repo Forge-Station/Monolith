@@ -1,0 +1,25 @@
+# Dedicated salvage flenser for forge leviathan carcasses.
+
+- type: entity
+  parent: SawElectric
+  id: ToolForgeVoidFlenser
+  name: void flensing saw
+  description: A brutal industrial cutter built to peel leviathan hide from vacuum-hardened flesh. Kitchen knives bounce; this does not.
+  suffix: Forge
+  components:
+  - type: Sprite
+    sprite: _Forge/Objects/Tools/void_flenser.rsi
+    state: icon
+  - type: Item
+    size: Normal
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      groups:
+        Brute: 18
+    soundHit:
+      path: /Audio/Items/drill_hit.ogg
+  - type: LeviathanHarvester
+    speedModifier: 0.55
+  - type: StaticPrice
+    price: 2500

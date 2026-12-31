@@ -1,0 +1,44 @@
+- type: tile
+  id: FloorPlanetRedGrassCrocus
+  parent: BaseFloorPlanet
+  name: tiles-redgrass-crocus
+  sprite: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/grass.png
+  variants: 6
+  placementVariants:
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  - 1
+  edgeSpritePriority: 4
+  edgeSprites:
+    SouthEast: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/single_edge_SE.png
+    NorthEast: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/single_edge_NE.png
+    NorthWest: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/single_edge_NW.png
+    SouthWest: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/single_edge_SW.png
+    South: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/double_edge_S.png
+    East: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/double_edge_E.png
+    North: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/double_edge_N.png
+    West: /Textures/_Mono/Tiles/planet/WizDenRespritening/RedGrass/double_edge_W.png
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  baseTurf: FloorPlanetDirtCrocus
+  isSubfloor: true
+  weather: true
+  footstepSounds:
+    collection: FootstepGrass
+  barestepSounds:
+    collection: FootstepGrass
+- type: tile
+  id: BaseFloorPlanet
+  abstract: true
+  heatCapacity: 10000
+  isSubfloor: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  weather: true
+  indestructible: true
+  # ES START
+  flammability: 2
+  # ES END

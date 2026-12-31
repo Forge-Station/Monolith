@@ -1,0 +1,31 @@
+- type: wfCrewProfile
+  id: WFCrewProfileChoir
+  components:
+  - type: WFCrewSuitUp
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  bodies:
+  - WFMobCrewBodyHuman
+  - WFMobCrewBodyHuman
+  - WFMobCrewBodyReptilian
+  - WFMobCrewBodyDwarf
+  - WFMobCrewBodyVulpkanin
+  - WFMobCrewBodyTajaran
+  - WFMobCrewBodyMoth
+  skills: [ Green, Regular ]
+  titles:
+    WFCrewCaptain: wf-remade-choir-title-leader
+    WFCrewPilot: wf-remade-choir-title-leader
+    WFCrewRadioOperator: wf-remade-choir-title
+    WFCrewGunner: wf-remade-choir-title
+    WFCrewDeckhand: wf-remade-choir-title
+    WFCrewEngineer: wf-remade-choir-title
+    WFCrewMarine: wf-remade-choir-title
+  loadouts:
+    WFCrewDeckhand: [ WFCrewChoirHand ]
+    WFCrewEngineer: [ WFCrewChoirHand ]
+    WFCrewMarine: [ WFCrewChoirHand ]
+    WFCrewGunner: [ WFCrewChoirHand ]
+    WFCrewRadioOperator: [ WFCrewChoirLeader ]
+    WFCrewPilot: [ WFCrewChoirLeader ]
+    WFCrewCaptain: [ WFCrewChoirLeader ]

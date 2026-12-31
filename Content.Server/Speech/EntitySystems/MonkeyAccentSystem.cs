@@ -13,6 +13,7 @@ public sealed partial class MonkeyAccentSystem : EntitySystem
         SubscribeLocalEvent<MonkeyAccentComponent, AccentGetEvent>(OnAccent);
     }
 
+    // Forge-Change: Cyrillic monkey noises (УУК, АХА) instead of OOK, AHA
     public string Accentuate(string message)
     {
         var words = message.Split();
@@ -28,23 +29,23 @@ public sealed partial class MonkeyAccentSystem : EntitySystem
                 {
                     foreach (var _ in word)
                     {
-                        accentedMessage.Append('O');
+                        accentedMessage.Append('У');
                     }
 
                     if (_random.NextDouble() >= 0.3)
-                        accentedMessage.Append('K');
+                        accentedMessage.Append('К');
                 }
                 else
-                    accentedMessage.Append('O');
+                    accentedMessage.Append('У');
             }
             else
             {
                 foreach (var _ in word)
                 {
                     if (_random.NextDouble() >= 0.8)
-                        accentedMessage.Append('H');
+                        accentedMessage.Append('Х');
                     else
-                        accentedMessage.Append('A');
+                        accentedMessage.Append('А');
                 }
 
             }

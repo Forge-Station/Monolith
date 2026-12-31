@@ -1,0 +1,15 @@
+wf-round-setup-radio-channel = Crew · { $crew }
+wf-round-setup-locator-label = SL
+wf-round-setup-locator-leader = Squad leader: { $name }
+wf-round-setup-locator-self = You lead this crew.
+wf-round-setup-locator-down = Leader down.
+wf-round-setup-locator-elsewhere = Leader is on another map.
+wf-round-setup-locator-unavailable = Leader signal unavailable.
+wf-round-setup-locator-radio = Crew radio: :k
+wf-round-setup-request-popup-title = Crew join request
+wf-round-setup-request-popup-body = { $name } wants to join as { $role }.
+wf-round-setup-request-popup-accept = Accept
+wf-round-setup-request-popup-reject = Deny
+wf-round-setup-request-popup-later = Later
+wf-round-setup-request-popup-later-help = Dismiss this card. The request remains in Crew Setup → Who can join.
+wf-round-setup-request-popup-unavailable = Reopen recruitment and free a slot for this role in Crew Setup before accepting.

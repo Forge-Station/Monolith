@@ -28,9 +28,11 @@ ent-WardrobeChapelFilled = { ent-WardrobeChapel }
 ent-WardrobeSecurityFilled = { ent-WardrobeSecurity }
     .desc = Пересеките тонкую красную линию.
     .suffix = Заполненный
+# Forge-Change-Start: credits are called thalers
 ent-WardrobeCargoFilled = { ent-WardrobeCargo }
-    .desc = Шкафчик? Примерно 500 кредитов. Братство? Бесценно.
+    .desc = Шкафчик? Примерно 500 талеров. Братство? Бесценно.
     .suffix = Заполненный
+# Forge-Change-End
 ent-WardrobeSalvageFilled = { ent-WardrobeSalvage }
     .suffix = Заполненный
     .desc = { ent-WardrobeSalvage.desc }

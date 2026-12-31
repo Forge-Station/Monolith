@@ -313,6 +313,8 @@
     speedModifier: 1.5
   - type: BoneSaw # Shitmed
     speed: 1.5
+  - type: LeviathanHarvester # Forge — industrial flensing of leviathan carcasses
+    speedModifier: 0.85
 
 - type: entity
   name: advanced circular saw
@@ -336,6 +338,8 @@
     speed: 2
   - type: StaticPrice # Mono
     price: 200
+  - type: LeviathanHarvester # Forge
+    speedModifier: 0.7
 
 # Shitmed Tools
 

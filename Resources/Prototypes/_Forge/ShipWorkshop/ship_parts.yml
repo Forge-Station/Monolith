@@ -1,0 +1,2124 @@
+- type: forgeShipPart
+  id: plating
+  category: Plating
+  layer: Floor
+  tile: Plating
+  color: "#4a4a52"
+  order: 0
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: floor-steel
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteel
+  color: "#6c6c70"
+  order: 1
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-mini
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelMini
+  color: "#6c6c70"
+  order: 2
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-pavement
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelPavement
+  color: "#6c6c70"
+  order: 3
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-diagonal
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelDiagonal
+  color: "#6c6c70"
+  order: 4
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-diagonal-mini
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelDiagonalMini
+  color: "#6c6c70"
+  order: 5
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-offset
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelOffset
+  color: "#6c6c70"
+  order: 6
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-mono
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelMono
+  color: "#6c6c70"
+  order: 7
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-herringbone
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelHerringbone
+  color: "#6c6c70"
+  order: 8
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-checker-light
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelCheckerLight
+  color: "#6c6c70"
+  order: 9
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-checker-dark
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelCheckerDark
+  color: "#6c6c70"
+  order: 10
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-mono
+  category: FloorSteel
+  layer: Floor
+  tile: FloorMono
+  color: "#6c6c70"
+  order: 11
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-reinforced
+  category: FloorSteel
+  layer: Floor
+  tile: FloorReinforced
+  color: "#6c6c70"
+  order: 12
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-metal-diamond
+  category: FloorSteel
+  layer: Floor
+  tile: FloorMetalDiamond
+  color: "#6c6c70"
+  order: 13
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-lime
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelLime
+  color: "#6c6c70"
+  order: 14
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-steel-dirty
+  category: FloorSteel
+  layer: Floor
+  tile: FloorSteelDirty
+  color: "#6c6c70"
+  order: 15
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark
+  category: FloorDark
+  layer: Floor
+  tile: FloorDark
+  color: "#38383e"
+  order: 16
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-mini
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkMini
+  color: "#38383e"
+  order: 17
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-pavement
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkPavement
+  color: "#38383e"
+  order: 18
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-diagonal
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkDiagonal
+  color: "#38383e"
+  order: 19
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-diagonal-mini
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkDiagonalMini
+  color: "#38383e"
+  order: 20
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-offset
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkOffset
+  color: "#38383e"
+  order: 21
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-mono
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkMono
+  color: "#38383e"
+  order: 22
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-herringbone
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkHerringbone
+  color: "#38383e"
+  order: 23
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-plastic
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkPlastic
+  color: "#38383e"
+  order: 24
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-dark-squiggly
+  category: FloorDark
+  layer: Floor
+  tile: FloorDarkSquiggly
+  color: "#38383e"
+  order: 25
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhite
+  color: "#b8b8bc"
+  order: 26
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-mini
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteMini
+  color: "#b8b8bc"
+  order: 27
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-pavement
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhitePavement
+  color: "#b8b8bc"
+  order: 28
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-diagonal
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteDiagonal
+  color: "#b8b8bc"
+  order: 29
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-diagonal-mini
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteDiagonalMini
+  color: "#b8b8bc"
+  order: 30
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-offset
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteOffset
+  color: "#b8b8bc"
+  order: 31
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-mono
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteMono
+  color: "#b8b8bc"
+  order: 32
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-herringbone
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhiteHerringbone
+  color: "#b8b8bc"
+  order: 33
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-white-plastic
+  category: FloorWhite
+  layer: Floor
+  tile: FloorWhitePlastic
+  color: "#b8b8bc"
+  order: 34
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-freezer
+  category: FloorWhite
+  layer: Floor
+  tile: FloorFreezer
+  color: "#b8b8bc"
+  order: 35
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-showroom
+  category: FloorWhite
+  layer: Floor
+  tile: FloorShowroom
+  color: "#b8b8bc"
+  order: 36
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-white
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleWhite
+  color: "#5878a0"
+  order: 37
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-grey
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleGrey
+  color: "#5878a0"
+  order: 38
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-black
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleBlack
+  color: "#5878a0"
+  order: 39
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-blue
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleBlue
+  color: "#5878a0"
+  order: 40
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-orange
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleOrange
+  color: "#5878a0"
+  order: 41
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-purple
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttlePurple
+  color: "#5878a0"
+  order: 42
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-shuttle-red
+  category: FloorShuttle
+  layer: Floor
+  tile: FloorShuttleRed
+  color: "#5878a0"
+  order: 43
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-tech-maint
+  category: FloorTech
+  layer: Floor
+  tile: FloorTechMaint
+  color: "#585040"
+  order: 44
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-tech-maint2
+  category: FloorTech
+  layer: Floor
+  tile: FloorTechMaint2
+  color: "#585040"
+  order: 45
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-tech-maint3
+  category: FloorTech
+  layer: Floor
+  tile: FloorTechMaint3
+  color: "#585040"
+  order: 46
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-tech-maint-dark
+  category: FloorTech
+  layer: Floor
+  tile: FloorTechMaintDark
+  color: "#585040"
+  order: 47
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-maint-grid
+  category: FloorTech
+  layer: Floor
+  tile: FloorMaintGrid
+  color: "#585040"
+  order: 48
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-maint-grid-dark
+  category: FloorTech
+  layer: Floor
+  tile: FloorMaintGridDark
+  color: "#585040"
+  order: 49
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-green-circuit
+  category: FloorTech
+  layer: Floor
+  tile: FloorGreenCircuit
+  color: "#585040"
+  order: 50
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-blue-circuit
+  category: FloorTech
+  layer: Floor
+  tile: FloorBlueCircuit
+  color: "#585040"
+  order: 51
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-red-circuit
+  category: FloorTech
+  layer: Floor
+  tile: FloorRedCircuit
+  color: "#585040"
+  order: 52
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-hull
+  category: FloorTech
+  layer: Floor
+  tile: FloorHull
+  color: "#585040"
+  order: 53
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-hull-reinforced
+  category: FloorTech
+  layer: Floor
+  tile: FloorHullReinforced
+  color: "#585040"
+  order: 54
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-glass
+  category: FloorTech
+  layer: Floor
+  tile: FloorGlass
+  color: "#585040"
+  order: 55
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-rglass
+  category: FloorTech
+  layer: Floor
+  tile: FloorRGlass
+  color: "#585040"
+  order: 56
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-wood
+  category: FloorDecor
+  layer: Floor
+  tile: FloorWood
+  color: "#8a6040"
+  order: 57
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-wood-tile
+  category: FloorDecor
+  layer: Floor
+  tile: FloorWoodTile
+  color: "#8a6040"
+  order: 58
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-wood-large
+  category: FloorDecor
+  layer: Floor
+  tile: FloorWoodLarge
+  color: "#8a6040"
+  order: 59
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-plastic
+  category: FloorDecor
+  layer: Floor
+  tile: FloorPlastic
+  color: "#8a6040"
+  order: 60
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-lino
+  category: FloorDecor
+  layer: Floor
+  tile: FloorLino
+  color: "#8a6040"
+  order: 61
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-kitchen
+  category: FloorDecor
+  layer: Floor
+  tile: FloorKitchen
+  color: "#8a6040"
+  order: 62
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-bar
+  category: FloorDecor
+  layer: Floor
+  tile: FloorBar
+  color: "#8a6040"
+  order: 63
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-hydro
+  category: FloorDecor
+  layer: Floor
+  tile: FloorHydro
+  color: "#8a6040"
+  order: 64
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-laundry
+  category: FloorDecor
+  layer: Floor
+  tile: FloorLaundry
+  color: "#8a6040"
+  order: 65
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-carpet-office
+  category: FloorDecor
+  layer: Floor
+  tile: FloorCarpetOffice
+  color: "#8a6040"
+  order: 66
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-eighties
+  category: FloorDecor
+  layer: Floor
+  tile: FloorEighties
+  color: "#8a6040"
+  order: 67
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-arcade-blue
+  category: FloorDecor
+  layer: Floor
+  tile: FloorArcadeBlue
+  color: "#8a6040"
+  order: 68
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-arcade-red
+  category: FloorDecor
+  layer: Floor
+  tile: FloorArcadeRed
+  color: "#8a6040"
+  order: 69
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-boxing
+  category: FloorDecor
+  layer: Floor
+  tile: FloorBoxing
+  color: "#8a6040"
+  order: 70
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-gym
+  category: FloorDecor
+  layer: Floor
+  tile: FloorGym
+  color: "#8a6040"
+  order: 71
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-concrete
+  category: FloorDecor
+  layer: Floor
+  tile: FloorConcrete
+  color: "#8a6040"
+  order: 72
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-gray-concrete
+  category: FloorDecor
+  layer: Floor
+  tile: FloorGrayConcrete
+  color: "#8a6040"
+  order: 73
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-gold
+  category: FloorDecor
+  layer: Floor
+  tile: FloorGold
+  color: "#8a6040"
+  order: 74
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: floor-silver
+  category: FloorDecor
+  layer: Floor
+  tile: FloorSilver
+  color: "#8a6040"
+  order: 75
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: wall-solid
+  category: Walls
+  layer: Structure
+  entity: WallSolid
+  color: "#9a9aa2"
+  glyph: "W"
+  order: 76
+  materials:
+    Steel: 200
+
+- type: forgeShipPart
+  id: wall-solid-diagonal
+  category: Walls
+  layer: Structure
+  entity: WallSolidDiagonal
+  color: "#9a9aa2"
+  glyph: "W"
+  rotatable: true
+  order: 77
+  materials:
+    Steel: 200
+
+- type: forgeShipPart
+  id: wall-reinforced
+  category: Walls
+  layer: Structure
+  entity: WallReinforced
+  color: "#c2c2cc"
+  glyph: "R"
+  order: 78
+  materials:
+    Steel: 200
+    Plasteel: 100
+
+- type: forgeShipPart
+  id: wall-reinforced-diagonal
+  category: Walls
+  layer: Structure
+  entity: WallReinforcedDiagonal
+  color: "#c2c2cc"
+  glyph: "R"
+  rotatable: true
+  order: 79
+  materials:
+    Steel: 200
+    Plasteel: 100
+
+- type: forgeShipPart
+  id: wall-shuttle
+  category: Walls
+  layer: Structure
+  entity: WallShuttle
+  color: "#d8d8e0"
+  glyph: "S"
+  order: 80
+  materials:
+    Steel: 200
+    Plasma: 50
+
+- type: forgeShipPart
+  id: wall-plastitanium
+  category: Walls
+  layer: Structure
+  entity: WallPlastitanium
+  color: "#7a3b46"
+  glyph: "P"
+  order: 81
+  materials:
+    Plasteel: 200
+    Plasma: 100
+
+- type: forgeShipPart
+  id: wall-plastitanium-diagonal
+  category: Walls
+  layer: Structure
+  entity: WallPlastitaniumDiagonal
+  color: "#7a3b46"
+  glyph: "P"
+  rotatable: true
+  order: 82
+  materials:
+    Plasteel: 200
+    Plasma: 100
+
+- type: forgeShipPart
+  id: wall-wood
+  category: Walls
+  layer: Structure
+  entity: WallWood
+  color: "#8a6040"
+  glyph: "D"
+  order: 83
+  materials:
+    Steel: 150
+
+- type: forgeShipPart
+  id: window
+  category: Windows
+  layer: Structure
+  entity: Window
+  color: "#6fb6d8"
+  glyph: "w"
+  order: 84
+  materials:
+    Glass: 200
+
+- type: forgeShipPart
+  id: window-diagonal
+  category: Windows
+  layer: Structure
+  entity: WindowDiagonal
+  color: "#6fb6d8"
+  glyph: "w"
+  rotatable: true
+  order: 85
+  materials:
+    Glass: 200
+
+- type: forgeShipPart
+  id: window-directional
+  category: Windows
+  layer: Mounted
+  entity: WindowDirectional
+  color: "#6fb6d8"
+  glyph: "w"
+  rotatable: true
+  order: 86
+  materials:
+    Glass: 100
+
+- type: forgeShipPart
+  id: tinted-window
+  category: Windows
+  layer: Structure
+  entity: TintedWindow
+  color: "#405868"
+  glyph: "w"
+  order: 87
+  materials:
+    Glass: 200
+
+- type: forgeShipPart
+  id: reinforced-window
+  category: Windows
+  layer: Structure
+  entity: ReinforcedWindow
+  color: "#4f9cc4"
+  glyph: "r"
+  order: 88
+  materials:
+    Glass: 200
+    Steel: 100
+
+- type: forgeShipPart
+  id: reinforced-window-diagonal
+  category: Windows
+  layer: Structure
+  entity: ReinforcedWindowDiagonal
+  color: "#4f9cc4"
+  glyph: "r"
+  rotatable: true
+  order: 89
+  materials:
+    Glass: 200
+    Steel: 100
+
+- type: forgeShipPart
+  id: window-reinforced-directional
+  category: Windows
+  layer: Mounted
+  entity: WindowReinforcedDirectional
+  color: "#4f9cc4"
+  glyph: "r"
+  rotatable: true
+  order: 90
+  materials:
+    Glass: 100
+    Steel: 50
+
+- type: forgeShipPart
+  id: plasma-window
+  category: Windows
+  layer: Structure
+  entity: PlasmaWindow
+  color: "#c080d0"
+  glyph: "p"
+  order: 91
+  materials:
+    Glass: 200
+    Plasma: 100
+
+- type: forgeShipPart
+  id: shuttle-window
+  category: Windows
+  layer: Structure
+  entity: ShuttleWindow
+  color: "#8fd0ee"
+  glyph: "s"
+  order: 92
+  materials:
+    Glass: 200
+    Plasma: 50
+
+- type: forgeShipPart
+  id: shuttle-window-diagonal
+  category: Windows
+  layer: Structure
+  entity: ShuttleWindowDiagonal
+  color: "#8fd0ee"
+  glyph: "s"
+  rotatable: true
+  order: 93
+  materials:
+    Glass: 200
+    Plasma: 50
+
+- type: forgeShipPart
+  id: plastitanium-window
+  category: Windows
+  layer: Structure
+  entity: PlastitaniumWindow
+  color: "#a86070"
+  glyph: "p"
+  order: 94
+  materials:
+    Glass: 200
+    Plasteel: 100
+
+- type: forgeShipPart
+  id: grille
+  category: Grilles
+  layer: Wiring
+  entity: Grille
+  color: "#888877"
+  glyph: "#"
+  order: 95
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: grille-diagonal
+  category: Grilles
+  layer: Wiring
+  entity: GrilleDiagonal
+  color: "#888877"
+  glyph: "#"
+  rotatable: true
+  order: 96
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: catwalk
+  category: Grilles
+  layer: Wiring
+  entity: Catwalk
+  color: "#707060"
+  glyph: "+"
+  order: 97
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: catwalk-mono
+  category: Grilles
+  layer: Wiring
+  entity: CatwalkMono
+  color: "#707060"
+  glyph: "+"
+  order: 98
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: dark-catwalk-mono
+  category: Grilles
+  layer: Wiring
+  entity: DarkCatwalkMono
+  color: "#505048"
+  glyph: "+"
+  order: 99
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: white-catwalk-mono
+  category: Grilles
+  layer: Wiring
+  entity: WhiteCatwalkMono
+  color: "#a0a098"
+  glyph: "+"
+  order: 100
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: railing
+  category: Grilles
+  layer: Mounted
+  entity: Railing
+  color: "#a09070"
+  glyph: "I"
+  rotatable: true
+  order: 101
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: railing-corner
+  category: Grilles
+  layer: Mounted
+  entity: RailingCorner
+  color: "#a09070"
+  glyph: "I"
+  rotatable: true
+  order: 102
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: railing-round
+  category: Grilles
+  layer: Mounted
+  entity: RailingRound
+  color: "#a09070"
+  glyph: "I"
+  rotatable: true
+  order: 103
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: airlock
+  category: Doors
+  layer: Structure
+  entity: Airlock
+  color: "#4a7a4a"
+  glyph: "A"
+  order: 104
+  materials:
+    Steel: 400
+    Glass: 50
+
+- type: forgeShipPart
+  id: airlock-glass
+  category: Doors
+  layer: Structure
+  entity: AirlockGlass
+  color: "#5c9a6a"
+  glyph: "G"
+  order: 105
+  materials:
+    Steel: 300
+    Glass: 200
+
+- type: forgeShipPart
+  id: airlock-maint
+  category: Doors
+  layer: Structure
+  entity: AirlockMaint
+  color: "#6a7040"
+  glyph: "A"
+  order: 106
+  materials:
+    Steel: 400
+
+- type: forgeShipPart
+  id: airlock-engineering
+  category: Doors
+  layer: Structure
+  entity: AirlockEngineering
+  color: "#a08030"
+  glyph: "A"
+  order: 107
+  materials:
+    Steel: 400
+
+- type: forgeShipPart
+  id: airlock-medical
+  category: Doors
+  layer: Structure
+  entity: AirlockMedical
+  color: "#70a0c0"
+  glyph: "A"
+  order: 108
+  materials:
+    Steel: 400
+
+- type: forgeShipPart
+  id: airlock-cargo
+  category: Doors
+  layer: Structure
+  entity: AirlockCargo
+  color: "#906030"
+  glyph: "A"
+  order: 109
+  materials:
+    Steel: 400
+
+- type: forgeShipPart
+  id: airlock-command
+  category: Doors
+  layer: Structure
+  entity: AirlockCommand
+  color: "#3050a0"
+  glyph: "A"
+  order: 110
+  materials:
+    Steel: 400
+
+- type: forgeShipPart
+  id: airlock-shuttle
+  category: Doors
+  layer: Structure
+  entity: AirlockShuttle
+  color: "#c89a2a"
+  glyph: "D"
+  rotatable: true
+  max: 8
+  order: 111
+  materials:
+    Steel: 500
+    Glass: 100
+
+- type: forgeShipPart
+  id: airlock-glass-shuttle
+  category: Doors
+  layer: Structure
+  entity: AirlockGlassShuttle
+  color: "#d8aa3a"
+  glyph: "D"
+  rotatable: true
+  max: 8
+  order: 112
+  materials:
+    Steel: 400
+    Glass: 200
+
+- type: forgeShipPart
+  id: airlock-external
+  category: Doors
+  layer: Structure
+  entity: AirlockExternal
+  color: "#a87020"
+  glyph: "E"
+  order: 113
+  materials:
+    Steel: 500
+
+- type: forgeShipPart
+  id: airlock-external-glass
+  category: Doors
+  layer: Structure
+  entity: AirlockExternalGlass
+  color: "#b88030"
+  glyph: "E"
+  order: 114
+  materials:
+    Steel: 400
+    Glass: 200
+
+- type: forgeShipPart
+  id: firelock
+  category: Doors
+  layer: Mounted
+  entity: Firelock
+  color: "#c04030"
+  glyph: "F"
+  order: 115
+  materials:
+    Steel: 200
+
+- type: forgeShipPart
+  id: firelock-glass
+  category: Doors
+  layer: Mounted
+  entity: FirelockGlass
+  color: "#d05040"
+  glyph: "F"
+  order: 116
+  materials:
+    Steel: 150
+    Glass: 100
+
+- type: forgeShipPart
+  id: thruster
+  category: Engines
+  layer: Structure
+  entity: Thruster
+  color: "#d86a2a"
+  glyph: "T"
+  rotatable: true
+  max: 40
+  order: 117
+  materials:
+    Steel: 600
+    Plasma: 100
+
+- type: forgeShipPart
+  id: small-thruster
+  category: Engines
+  layer: Structure
+  entity: SmallThruster
+  color: "#e88a4a"
+  glyph: "t"
+  rotatable: true
+  max: 60
+  order: 118
+  materials:
+    Steel: 300
+    Plasma: 50
+
+- type: forgeShipPart
+  id: gyroscope
+  category: Engines
+  layer: Structure
+  entity: Gyroscope
+  color: "#b050c0"
+  glyph: "Y"
+  max: 12
+  order: 119
+  materials:
+    Steel: 800
+    Plasma: 200
+
+- type: forgeShipPart
+  id: small-gyroscope
+  category: Engines
+  layer: Structure
+  entity: SmallGyroscope
+  color: "#c878d8"
+  glyph: "y"
+  max: 16
+  order: 120
+  materials:
+    Steel: 400
+    Plasma: 100
+
+- type: forgeShipPart
+  id: machine-ftldrive50
+  category: Engines
+  layer: Structure
+  entity: MachineFTLDrive50
+  color: "#20c0a0"
+  glyph: "B"
+  max: 1
+  order: 121
+  materials:
+    Steel: 3000
+    Plasma: 1000
+    Gold: 200
+
+- type: forgeShipPart
+  id: computer-shuttle
+  category: Bridge
+  layer: Structure
+  entity: ComputerShuttle
+  color: "#2a7ad8"
+  glyph: "C"
+  rotatable: true
+  max: 2
+  order: 122
+  materials:
+    Steel: 500
+    Glass: 200
+    Plasma: 100
+
+- type: forgeShipPart
+  id: computer-radar
+  category: Bridge
+  layer: Structure
+  entity: ComputerRadar
+  color: "#2aa8d8"
+  glyph: "Q"
+  rotatable: true
+  max: 4
+  order: 123
+  materials:
+    Steel: 400
+    Glass: 200
+
+- type: forgeShipPart
+  id: gravity-generator-mini
+  category: Bridge
+  layer: Structure
+  entity: GravityGeneratorMini
+  color: "#7040e0"
+  glyph: "g"
+  max: 2
+  order: 124
+  materials:
+    Steel: 1000
+    Glass: 300
+
+- type: forgeShipPart
+  id: air-alarm
+  category: Bridge
+  layer: Mounted
+  entity: AirAlarm
+  color: "#e06060"
+  glyph: "!"
+  rotatable: true
+  order: 125
+  materials:
+    Steel: 100
+    Plastic: 50
+
+- type: forgeShipPart
+  id: generator-rtg
+  category: Power
+  layer: Structure
+  entity: GeneratorRTG
+  color: "#e0c020"
+  glyph: "R"
+  max: 6
+  order: 126
+  materials:
+    Steel: 1500
+    Plasma: 800
+
+- type: forgeShipPart
+  id: portable-generator-pacman
+  category: Power
+  layer: Structure
+  entity: PortableGeneratorPacman
+  color: "#e8d040"
+  glyph: "Z"
+  max: 6
+  order: 127
+  materials:
+    Steel: 1000
+    Plastic: 300
+
+- type: forgeShipPart
+  id: generator-wallmount-apu
+  category: Power
+  layer: Mounted
+  entity: GeneratorWallmountAPU
+  color: "#d0b010"
+  glyph: "U"
+  rotatable: true
+  max: 8
+  order: 128
+  materials:
+    Steel: 800
+    Plasma: 200
+
+- type: forgeShipPart
+  id: smesbasic
+  category: Power
+  layer: Structure
+  entity: SMESBasic
+  color: "#f0e060"
+  glyph: "M"
+  max: 6
+  order: 129
+  materials:
+    Steel: 1000
+    Plastic: 400
+
+- type: forgeShipPart
+  id: substation-basic
+  category: Power
+  layer: Structure
+  entity: SubstationBasic
+  color: "#c8a830"
+  glyph: "N"
+  max: 6
+  order: 130
+  materials:
+    Steel: 600
+    Plastic: 200
+
+- type: forgeShipPart
+  id: substation-wall-basic
+  category: Power
+  layer: Mounted
+  entity: SubstationWallBasic
+  color: "#c8a830"
+  glyph: "N"
+  rotatable: true
+  max: 6
+  order: 131
+  materials:
+    Steel: 500
+    Plastic: 200
+
+- type: forgeShipPart
+  id: apcbasic
+  category: Power
+  layer: Mounted
+  entity: APCBasic
+  color: "#f09020"
+  glyph: "a"
+  rotatable: true
+  max: 12
+  order: 132
+  materials:
+    Steel: 200
+    Plastic: 100
+
+- type: forgeShipPart
+  id: cable-hv
+  category: Cables
+  layer: Wiring
+  entity: CableHV
+  color: "#e8a000"
+  glyph: "-"
+  order: 133
+  materials:
+    Steel: 30
+    Plastic: 10
+
+- type: forgeShipPart
+  id: cable-mv
+  category: Cables
+  layer: Wiring
+  entity: CableMV
+  color: "#d8d000"
+  glyph: "="
+  order: 134
+  materials:
+    Steel: 25
+    Plastic: 10
+
+- type: forgeShipPart
+  id: cable-apc-extension
+  category: Cables
+  layer: Wiring
+  entity: CableApcExtension
+  color: "#40c040"
+  glyph: "~"
+  order: 135
+  materials:
+    Steel: 20
+    Plastic: 10
+
+- type: forgeShipPart
+  id: gas-pipe-straight
+  category: Pipes
+  layer: Pipe
+  entity: GasPipeStraight
+  color: "#5080a0"
+  glyph: "|"
+  rotatable: true
+  order: 136
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: gas-pipe-bend
+  category: Pipes
+  layer: Pipe
+  entity: GasPipeBend
+  color: "#5080a0"
+  glyph: "L"
+  rotatable: true
+  order: 137
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: gas-pipe-tjunction
+  category: Pipes
+  layer: Pipe
+  entity: GasPipeTJunction
+  color: "#5080a0"
+  glyph: "+"
+  rotatable: true
+  order: 138
+  materials:
+    Steel: 75
+
+- type: forgeShipPart
+  id: gas-port
+  category: Pipes
+  layer: Pipe
+  entity: GasPort
+  color: "#3060a0"
+  glyph: "o"
+  rotatable: true
+  order: 139
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: gas-vent-pump
+  category: Pipes
+  layer: Pipe
+  entity: GasVentPump
+  color: "#60a0c0"
+  glyph: "v"
+  rotatable: true
+  order: 140
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: gas-vent-scrubber
+  category: Pipes
+  layer: Pipe
+  entity: GasVentScrubber
+  color: "#a06060"
+  glyph: "x"
+  rotatable: true
+  order: 141
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: chair-pilot-seat
+  category: Furniture
+  layer: Structure
+  entity: ChairPilotSeat
+  color: "#8a6a4a"
+  glyph: "h"
+  rotatable: true
+  order: 142
+  materials:
+    Steel: 100
+    Plastic: 100
+
+- type: forgeShipPart
+  id: chair
+  category: Furniture
+  layer: Structure
+  entity: Chair
+  color: "#8a7a5a"
+  glyph: "c"
+  rotatable: true
+  order: 143
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: bed
+  category: Furniture
+  layer: Structure
+  entity: Bed
+  color: "#aa8a9a"
+  glyph: "b"
+  order: 144
+  materials:
+    Steel: 200
+
+- type: forgeShipPart
+  id: table
+  category: Furniture
+  layer: Structure
+  entity: Table
+  color: "#7a6a5a"
+  glyph: "n"
+  order: 145
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: table-reinforced
+  category: Furniture
+  layer: Structure
+  entity: TableReinforced
+  color: "#9a8a7a"
+  glyph: "n"
+  order: 146
+  materials:
+    Steel: 200
+
+- type: forgeShipPart
+  id: table-carpet
+  category: Furniture
+  layer: Structure
+  entity: TableCarpet
+  color: "#3a7a4a"
+  glyph: "n"
+  order: 147
+  materials:
+    Steel: 100
+
+- type: forgeShipPart
+  id: poweredlight
+  category: Furniture
+  layer: Mounted
+  entity: Poweredlight
+  color: "#f8f8a0"
+  glyph: "l"
+  rotatable: true
+  order: 148
+  materials:
+    Steel: 50
+    Glass: 50
+
+- type: forgeShipPart
+  id: powered-small-light
+  category: Furniture
+  layer: Mounted
+  entity: PoweredSmallLight
+  color: "#f8e880"
+  glyph: "l"
+  rotatable: true
+  order: 149
+  materials:
+    Steel: 25
+    Glass: 25
+
+- type: forgeShipPart
+  id: plating-half-v
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfV
+  color: "#4a4a52"
+  order: 150
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-h
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfH
+  color: "#4a4a52"
+  order: 151
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-neslower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNESLower
+  color: "#4a4a52"
+  order: 152
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-sewlower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSEWLower
+  color: "#4a4a52"
+  order: 153
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-swnlower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSWNLower
+  color: "#4a4a52"
+  order: 154
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-nwelower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNWELower
+  color: "#4a4a52"
+  order: 155
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-nesupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNESUpper
+  color: "#4a4a52"
+  order: 156
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-sewupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSEWUpper
+  color: "#4a4a52"
+  order: 157
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-swnupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSWNUpper
+  color: "#4a4a52"
+  order: 158
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-nweupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNWEUpper
+  color: "#4a4a52"
+  order: 159
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-newlower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNEWLower
+  color: "#4a4a52"
+  order: 160
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-senlower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSENLower
+  color: "#4a4a52"
+  order: 161
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-swelower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSWELower
+  color: "#4a4a52"
+  order: 162
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-nwslower
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNWSLower
+  color: "#4a4a52"
+  order: 163
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-newupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNEWUpper
+  color: "#4a4a52"
+  order: 164
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-senupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSENUpper
+  color: "#4a4a52"
+  order: 165
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-sweupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltSWEUpper
+  color: "#4a4a52"
+  order: 166
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-half-tilt-nwsupper
+  category: Plating
+  layer: Floor
+  tile: PlatingHalfTiltNWSUpper
+  color: "#4a4a52"
+  order: 167
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-corner-ne
+  category: Plating
+  layer: Floor
+  tile: PlatingCornerNE
+  color: "#4a4a52"
+  order: 168
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-corner-nw
+  category: Plating
+  layer: Floor
+  tile: PlatingCornerNW
+  color: "#4a4a52"
+  order: 169
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-corner-se
+  category: Plating
+  layer: Floor
+  tile: PlatingCornerSE
+  color: "#4a4a52"
+  order: 170
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: plating-corner-sw
+  category: Plating
+  layer: Floor
+  tile: PlatingCornerSW
+  color: "#4a4a52"
+  order: 171
+  materials:
+    Steel: 50
+
+- type: forgeShipPart
+  id: lattice
+  category: Lattice
+  layer: Floor
+  tile: Lattice
+  color: "#606058"
+  order: 172
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: train-lattice
+  category: Lattice
+  layer: Floor
+  tile: TrainLattice
+  color: "#606058"
+  order: 173
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-v
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfV
+  color: "#606058"
+  order: 174
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-h
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfH
+  color: "#606058"
+  order: 175
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-neslower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNESLower
+  color: "#606058"
+  order: 176
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-sewlower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSEWLower
+  color: "#606058"
+  order: 177
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-swnlower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSWNLower
+  color: "#606058"
+  order: 178
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-nwelower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNWELower
+  color: "#606058"
+  order: 179
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-nesupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNESUpper
+  color: "#606058"
+  order: 180
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-sewupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSEWUpper
+  color: "#606058"
+  order: 181
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-swnupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSWNUpper
+  color: "#606058"
+  order: 182
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-nweupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNWEUpper
+  color: "#606058"
+  order: 183
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-newlower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNEWLower
+  color: "#606058"
+  order: 184
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-senlower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSENLower
+  color: "#606058"
+  order: 185
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-swelower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSWELower
+  color: "#606058"
+  order: 186
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-nwslower
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNWSLower
+  color: "#606058"
+  order: 187
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-newupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNEWUpper
+  color: "#606058"
+  order: 188
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-senupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSENUpper
+  color: "#606058"
+  order: 189
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-sweupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltSWEUpper
+  color: "#606058"
+  order: 190
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-half-tilt-nwsupper
+  category: Lattice
+  layer: Floor
+  tile: LatticeHalfTiltNWSUpper
+  color: "#606058"
+  order: 191
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-corner-ne
+  category: Lattice
+  layer: Floor
+  tile: LatticeCornerNE
+  color: "#606058"
+  order: 192
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-corner-nw
+  category: Lattice
+  layer: Floor
+  tile: LatticeCornerNW
+  color: "#606058"
+  order: 193
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-corner-se
+  category: Lattice
+  layer: Floor
+  tile: LatticeCornerSE
+  color: "#606058"
+  order: 194
+  materials:
+    Steel: 25
+
+- type: forgeShipPart
+  id: lattice-corner-sw
+  category: Lattice
+  layer: Floor
+  tile: LatticeCornerSW
+  color: "#606058"
+  order: 195
+  materials:
+    Steel: 25

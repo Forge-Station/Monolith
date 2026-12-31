@@ -236,7 +236,7 @@
   name: uplink-pistol-magazine-name
   description: uplink-pistol-magazine-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/pistol_mag.rsi, state: red-icon }
-  productEntity: ForgeMagazinePistol35
+  productEntity: Magazine9x19mmPistolFMJ
   cost:
     Telecrystal: 2
   categories:
@@ -248,7 +248,7 @@
   name: uplink-pistol-magazine-c20r-name
   description: uplink-pistol-magazine-c20r-desc
   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/Pistol/smg_mag.rsi, state: red-icon }
-  productEntity: ForgeMagazineSubMachineGun35
+  productEntity: Magazine57x28mmSubMachineGunFMJ
   cost:
     Telecrystal: 4
   categories:
@@ -260,7 +260,7 @@
 #   name: uplink-pistol-magazine-caseless-name
 #   description: uplink-pistol-magazine-caseless-desc
 #   icon: { sprite: /Textures/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi, state: red-icon }
-#   productEntity: ForgeMagazinePistol45
+#   productEntity: Magazine45_ACPPistolFMJ
 #   cost:
 #     Telecrystal: 2
 #   categories:

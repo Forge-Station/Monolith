@@ -1,0 +1,167 @@
+# Explosive shuttle walls for kamikaze drones (AI-controlled shuttles that ram their target).
+# The wall explodes when it is destroyed (ramming, gunfire, anything).
+# Tier 1 matches the CHARON nuclear slug (ShipRailgunProjectileSubnuclear), but with the Default explosion type.
+# Tier 2 = tier 1 x1.2, tier 3 = tier 2 x1.5 (total and max intensity; slope stays the same).
+# Explosive walls next to each other chain-detonate: use a few of them per drone, not the whole hull.
+
+- type: entity
+  parent: WallShuttle
+  id: ForgeWallShuttleExplosive
+  name: shuttle wall
+  suffix: Explosive, T1, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 13000
+    intensitySlope: 5
+    maxIntensity: 500
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: entity
+  parent: WallShuttleDiagonal
+  id: ForgeWallShuttleDiagonalExplosive
+  name: shuttle wall
+  suffix: Diagonal, Explosive, T1, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1300
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 13000
+    intensitySlope: 5
+    maxIntensity: 500
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: entity
+  parent: WallShuttle
+  id: ForgeWallShuttleExplosiveT2
+  name: shuttle wall
+  suffix: Explosive, T2, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 15600
+    intensitySlope: 5
+    maxIntensity: 600
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: entity
+  parent: WallShuttleDiagonal
+  id: ForgeWallShuttleDiagonalExplosiveT2
+  name: shuttle wall
+  suffix: Diagonal, Explosive, T2, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1300
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 15600
+    intensitySlope: 5
+    maxIntensity: 600
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: entity
+  parent: WallShuttle
+  id: ForgeWallShuttleExplosiveT3
+  name: shuttle wall
+  suffix: Explosive, T3, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 23400
+    intensitySlope: 5
+    maxIntensity: 900
+  - type: RCDDeconstructable
+    deconstructable: false
+
+- type: entity
+  parent: WallShuttleDiagonal
+  id: ForgeWallShuttleDiagonalExplosiveT3
+  name: shuttle wall
+  suffix: Diagonal, Explosive, T3, Drones only
+  description: Keeps the air in and the hooligans out. Something is packed inside it.
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1300
+      behaviors:
+      - !type:ExplodeBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 23400
+    intensitySlope: 5
+    maxIntensity: 900
+  - type: RCDDeconstructable
+    deconstructable: false

@@ -18,7 +18,9 @@ uplink-contraband-flatpack-desc = Окунитесь в мир запретны�
 uplink-briefcase-brown-name = Коричневый чемодан
 uplink-briefcase-brown-desc = Для деловых сделок.
 uplink-convert-telecrystal-name = Конвертация
-uplink-convert-telecrystal-desc = Конвертируйте ваши кредиты в Телекристаллы.
+# Forge-Change-Start: credits are called thalers
+uplink-convert-telecrystal-desc = Конвертируйте ваши талеры в Телекристаллы.
+# Forge-Change-End
 uplink-pistol-anaconda-name = "Анаконда"
 uplink-pistol-anaconda-desc = Тяжелый пистолет, способный самостоятельно запасаться боеприпасами в пути с помощью встроенного устройства для изготовления.
 uplink-pistol-viper-name = Гадюка

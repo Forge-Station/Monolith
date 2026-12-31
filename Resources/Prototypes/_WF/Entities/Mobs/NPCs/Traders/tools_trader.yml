@@ -1,0 +1,16 @@
+- type: entity
+  id: WFTraderTools
+  parent: WFBaseTrader
+  name: Pip Yoon
+  description: The hardware store clerk; tools, cable and engineering parts.
+  suffix: Trader, Tools
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WFTraderToolsProfile
+  - type: Loadout
+    prototypes: [ WFTraderToolsGear ]
+  - type: Trader
+    dialogue: WFTraderToolsDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineYouToolPOI, VendingMachineEngivendPOI ]

@@ -387,8 +387,17 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (!SetState(uid, DoorState.Opening, door))
             return;
 
+        /// Forge-Change-Start: until the server confirms a bump, the client rolls the door back to closed and
+        /// opens it again on the next new tick, replaying the sound every time.
         if (predicted)
-            Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
+        {
+            if (_net.IsServer || GameTiming.IsFirstTimePredicted && GameTiming.CurTime >= door.NextPredictedOpenSound)
+            {
+                door.NextPredictedOpenSound = GameTiming.CurTime + door.OpenTimeOne + door.OpenTimeTwo + TimeSpan.FromSeconds(0.5);
+                Audio.PlayPredicted(door.OpenSound, uid, user, AudioParams.Default.WithVolume(-5));
+            }
+        }
+        /// Forge-Change-End
         else if (_net.IsServer)
             Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
 

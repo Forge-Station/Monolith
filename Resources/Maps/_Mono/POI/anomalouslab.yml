@@ -15701,7 +15701,7 @@ entities:
     - type: Transform
       pos: 7.5,33.5
       parent: 1
-- proto: LockerHeadOfSecurity
+- proto: ForgeLockerHeadOfSecurityAbandoned
   entities:
   - uid: 2325
     components:

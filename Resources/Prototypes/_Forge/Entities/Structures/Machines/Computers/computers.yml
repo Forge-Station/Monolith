@@ -412,7 +412,7 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: AccessReader
-    access: [["Command"]]
+    access: [["Command"], ["TraumaCommand"]] # Forge-Change: the TTI director has no Command access
   - type: CommunicationsConsole
     title: comms-console-announcement-title-tti
     color: "#009e79"

@@ -286,3 +286,14 @@
         sound:
           collection: MetalSlam
 
+
+# Forge-Change-Start: Underground prototypes used by POI maps
+- type: entity
+  parent: AirlockShuttleSyndicate
+  id: AirlockShuttleUnderground
+  suffix: External, Docking, Underground, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsUnderground ]
+# Forge-Change-End

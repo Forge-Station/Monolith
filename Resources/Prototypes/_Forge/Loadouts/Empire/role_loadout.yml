@@ -26,6 +26,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksNeophyte # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Soldier
@@ -56,6 +57,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksAuxilia # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Praetorian
@@ -86,6 +88,7 @@
   - EmpireFirearm
   - EmpireMag
   - FactionArmorPlates
+  - EmpireRanksPraetorian # Forge-Change: chat rank ladder
   canCustomizeName: true
 
 # region Cardinal
@@ -128,37 +131,6 @@
   - EmpireGlasses
   - EmpireBalaclava
   - EmpireTessarianJumpsuit
-  - EmpireOuterClothing
-  - EmpireBelt
-  - EmpireGloves
-  - EmpireShoes
-  - EmpireBackpack
-  - EmpireEarsCommand
-  - EmpireBoxSurvival
-  - EmpireGoldPDA
-  - ContractorWallet
-  - ContractorCartridge
-##  - ContractorImplanter # Mono - TSF has a skill issue sometimes
-  - ContractorEncryptionKey
-  - ContractorFun
-  - ContractorTrinkets
-  # - EmpireSpeciesSpecific
-  - EmpireFirearm
-  - EmpireMag
-  - FactionArmorPlates
-  canCustomizeName: true
-
-# region Consul
-# TODO: Another loadout
-- type: roleLoadout
-  id: JobConsul # Diplomacy
-  groups:
-  - EmpireNeckConsul
-  - EmpireCommanderHead
-  - EmpireFace
-  - EmpireGlasses
-  - EmpireBalaclava
-  - EmpireConsulJumpsuit
   - EmpireOuterClothing
   - EmpireBelt
   - EmpireGloves

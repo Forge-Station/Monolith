@@ -1,0 +1,6 @@
+# What the New Year clown says. To add a line, write the next number into both new-year.ftl files and raise the count.
+- type: localizedDataset
+  id: ForgeNewYearClownLines
+  values:
+    prefix: forge-new-year-clown-line-
+    count: 20

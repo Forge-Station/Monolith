@@ -1,0 +1,12 @@
+# What an Automated Defense System node carries: the repair devices that can mend its hulls, and the energy weapons its
+# crews were issued. The reason to board one.
+- type: wfEncounterManifest
+  id: WFManifestAdsTech
+  name: wf-ads-cargo-tech
+  crates:
+  - WFCrateAdsRepair
+  - WFCrateAdsRepair
+  - WFCrateAdsArms
+  - WFCrateAdsArms
+  - TradeGoodComponents
+  - TradeGoodEquipment

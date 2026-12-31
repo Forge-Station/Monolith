@@ -32,6 +32,6 @@
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
         - type: StationJobs
-          availableJobs:
-            Mercenary: [ 0, 0 ]
-            Pilot: [ 0, 0 ]
+          availableJobs: {} # Forge-Change: all jobs disabled
+            # Mercenary: [ 0, 0 ] # Forge-Change: job disabled
+            # Pilot: [ 0, 0 ] # Forge-Change: job disabled

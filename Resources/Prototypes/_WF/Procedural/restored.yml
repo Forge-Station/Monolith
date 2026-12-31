@@ -1,0 +1,14 @@
+- type: weightedRandom
+  id: TSFOperationsCrocus
+  weights:
+    #TSFCrocusBeaconRepairOperation: 1
+    TSFCrocusBothOperation: 1.25
+    #TSFCrocusPDAOperation: 0.75
+# TSF
+
+- type: weightedRandom
+  id: PDVOperationsCrocus
+  weights:
+    PDVCrocusNanitesOperation: 1
+    PDVCrocusKillsOperation: 1
+    PDVCrocusBothOperation: 1

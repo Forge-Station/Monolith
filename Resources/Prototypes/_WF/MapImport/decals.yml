@@ -1,0 +1,36 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: decal
+  id: AuroraDecalFloorDecalFungus
+  tags: [ station ]
+  sprite:
+    sprite: _WF/DecorImport/Decals/Flora/flora_planet.rsi
+    state: fungus
+
+- type: decal
+  id: AuroraDecalFloorDecalKonyangFlowers
+  tags: [ station ]
+  sprite:
+    sprite: _WF/DecorImport/Decals/Flora/flora_decor.rsi
+    state: flowers
+
+- type: decal
+  id: AuroraDecalFloorDecalSnowdrift
+  tags: [ station ]
+  sprite:
+    sprite: _WF/DecorImport/Decals/Flora/flora_planet.rsi
+    state: drift
+
+- type: decal
+  id: AuroraDecalFloorDecalSnowrocks
+  tags: [ station ]
+  sprite:
+    sprite: _WF/DecorImport/Decals/Flora/flora_planet.rsi
+    state: rocksmall1
+
+- type: decal
+  id: CMDecalRocksIceIce1
+  tags: [ station ]
+  sprite:
+    sprite: _WF/DecorImport/Decals/Flora/flora_planet.rsi
+    state: icerock

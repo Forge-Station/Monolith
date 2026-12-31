@@ -1,0 +1,10 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: ForgeAuctionComputerCircuitboard
+  name: auction terminal board
+  description: A computer printed circuit board for an auction terminal.
+  components:
+  - type: Sprite
+    state: cpu_supply
+  - type: ComputerBoard
+    prototype: ComputerForgeAuction

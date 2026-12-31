@@ -1,0 +1,32 @@
+- type: entity
+  parent: BaseComputerCircuitboard
+  id: WFComputerMobileDrydockCircuitboard
+  name: mobile drydock console board
+  components:
+  - type: ComputerBoard
+    prototype: WFComputerMobileDrydock
+# Forge-Change: recipe lost when the Wolfgate prototypes were reorganised
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: WFMobileDrydockCraneMachineCircuitboard
+  name: mobile drydock crane machine board
+  components:
+  - type: MachineBoard
+    prototype: WFMobileDrydockCrane
+    frameSize: 2x2
+    requirements:
+      Manipulator: 2
+      MatterBin: 2
+      Capacitor: 1
+    stackRequirements:
+      Steel: 20
+      Plasteel: 10
+      CableMV: 10
+    # Heavy industrial machine: motors for the arm and boom, plating for the frame.
+    tagRequirements:
+      MotorEconomy1:
+        amount: 4
+        defaultPrototype: MotorEconomy1
+      ArmorPlateEconomy1:
+        amount: 4
+        defaultPrototype: ArmorPlateEconomy1

@@ -82,7 +82,7 @@ public sealed partial class ShuttleSystem
 
         if (roundstart.SyncIffColor && _protoManager.TryIndex<CompanyPrototype>(companyId, out var companyProto))
         {
-            SetIFFColor(gridUid, companyProto.Color);
+            SetIFFColor(gridUid, GetForgeOwnerColor(gridUid, companyProto));
             SetIFFReadOnly(gridUid, true);
         }
 
@@ -143,6 +143,15 @@ public sealed partial class ShuttleSystem
         }
     }
 
+    /// <summary>The color a holder paints the POI with: a base may give its first owner a color of its own.</summary>
+    private Color GetForgeOwnerColor(EntityUid gridUid, CompanyPrototype owner)
+    {
+        return TryComp<PoiCaptureRoundstartComponent>(gridUid, out var roundstart)
+               && roundstart.OwnerCompanyId == owner.ID
+            ? roundstart.ZoneColor ?? owner.Color
+            : owner.Color;
+    }
+
     private void UpdatePoiCaptureZoneFromOwner(EntityUid gridUid)
     {
         EnsureForgePoiCaptureZone(gridUid);
@@ -159,7 +168,7 @@ public sealed partial class ShuttleSystem
             && _protoManager.TryIndex<CompanyPrototype>(companyId, out var ownerProto))
         {
             hasOwner = true;
-            color = ownerProto.Color;
+            color = GetForgeOwnerColor(gridUid, ownerProto);
         }
 
         if (!TryComp<PoiCaptureZoneVisualsComponent>(gridUid, out var zone))
@@ -471,7 +480,7 @@ public sealed partial class ShuttleSystem
         }
 
         if (_protoManager.TryIndex<CompanyPrototype>(companyId, out var companyProto))
-            SetIFFColor(gridUid, companyProto.Color);
+            SetIFFColor(gridUid, GetForgeOwnerColor(gridUid, companyProto));
 
         SetIFFReadOnly(gridUid, false);
 

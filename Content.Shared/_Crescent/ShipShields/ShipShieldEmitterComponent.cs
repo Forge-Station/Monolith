@@ -79,6 +79,14 @@ public sealed partial class ShipShieldEmitterComponent : Component
     [DataField]
     public float ShieldPassthroughFromStress = 0f;
 
+    // Forge-Change-Start: hitscan beams charge the shield pool; this scales that damage.
+    /// <summary>
+    /// Multiplier on hitscan beam damage (after <see cref="ProjectileDamageTypeMultipliers"/>) charged to the shield pool.
+    /// </summary>
+    [DataField]
+    public float ShieldHitscanMultiplier = 1f;
+    // Forge-Change-End
+
     /// <summary>
     /// Max shield-pool damage added per hit; 0 = unlimited.
     /// </summary>

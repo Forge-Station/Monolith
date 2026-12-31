@@ -1,0 +1,98 @@
+# Contractor loadout groups without the Mercenary items, for every other role.
+# Subgroups are only read one level deep, so these list the Contractor items and nothing more.
+
+- type: loadoutGroup
+  id: ForgeSharedContractorBackpack
+  name: loadout-group-contractor-backpack
+  loadouts: []
+  fallbacks:
+  - ContractorClothingBackpack
+  subgroups:
+  - ContractorBackpack
+
+- type: loadoutGroup
+  id: ForgeSharedContractorBelt
+  name: loadout-group-contractor-belt
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorBelt
+
+- type: loadoutGroup
+  id: ForgeSharedContractorEars
+  name: loadout-group-contractor-ears
+  loadouts: []
+  minLimit: 1
+  maxLimit: 1
+  fallbacks:
+  - ContractorClothingHeadsetGreyCommon
+  subgroups:
+  - ContractorEars
+
+- type: loadoutGroup
+  id: ForgeSharedContractorFace
+  name: loadout-group-contractor-face
+  loadouts: []
+  fallbacks:
+  - ContractorClothingMaskBreath
+  subgroups:
+  - ContractorFace
+
+- type: loadoutGroup
+  id: ForgeSharedContractorFirearm
+  name: loadout-group-weapon-civilian
+  loadouts: []
+  minLimit: 0
+  fallbacks:
+  - ContractorMk32Loadout
+  subgroups:
+  - ContractorFirearm
+
+- type: loadoutGroup
+  id: ForgeSharedContractorGlasses
+  name: loadout-group-contractor-glasses
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorGlasses
+
+- type: loadoutGroup
+  id: ForgeSharedContractorGloves
+  name: loadout-group-contractor-gloves
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorGloves
+
+- type: loadoutGroup
+  id: ForgeSharedContractorHead
+  name: loadout-group-contractor-head
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorHead
+
+- type: loadoutGroup
+  id: ForgeSharedContractorMag
+  name: loadout-group-magazine
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorMag
+
+- type: loadoutGroup
+  id: ForgeSharedContractorOuterClothing
+  name: loadout-group-contractor-outerclothing
+  loadouts: []
+  minLimit: 0
+  subgroups:
+  - ContractorOuterClothing
+
+- type: loadoutGroup
+  id: ForgeSharedContractorShoes
+  name: loadout-group-contractor-shoes
+  loadouts: []
+  fallbacks:
+  - ContractorClothingShoesColorBlack
+  subgroups:
+  - ContractorShoes

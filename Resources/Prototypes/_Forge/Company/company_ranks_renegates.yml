@@ -1,0 +1,73 @@
+# Ranks of the Renegate colonies: the leader hands them out, each opens its jobs.
+# The leader of the company has every job of every rank.
+
+- type: companyRank
+  id: RenegateRankFlunky
+  job: Flunky
+  company: Renegates
+  name: forge-job-name-flunky
+  order: 0
+  entry: true
+  jobs: [ Flunky ]
+
+- type: companyRank
+  id: RenegateRankMilitia
+  job: Militia
+  company: Renegates
+  name: forge-job-name-militia
+  order: 10
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Militia, Watchman ]
+
+- type: companyRank
+  id: RenegateRankForeman
+  job: Foreman
+  company: Renegates
+  name: forge-job-name-foreman
+  order: 20
+  maxHolders: 6
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Militia, Watchman, Foreman ]
+
+- type: companyRank
+  id: RenegateRankQuack
+  job: Quack
+  company: Renegates
+  name: forge-job-name-quack
+  order: 20
+  maxHolders: 6
+  permissions: [ BankDeposit, ViewLogs, Warehouse ]
+  jobs: [ Militia, Watchman, Quack ]
+
+- type: companyRank
+  id: RenegateRankDraftsman
+  job: Draftsman
+  company: Renegates
+  name: forge-job-name-draftsman
+  order: 40
+  maxHolders: 1
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ Militia, Watchman, Foreman, Draftsman ]
+
+- type: companyRank
+  id: RenegateRankOverseer
+  job: Overseer
+  company: Renegates
+  name: forge-job-name-overseer
+  order: 40
+  maxHolders: 1
+  tier: Medium
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess ]
+  jobs: [ Militia, Watchman, Quack, Overseer ]
+
+- type: companyRank
+  id: RenegateRankBaron
+  job: Baron
+  company: Renegates
+  name: forge-job-name-baron
+  order: 60
+  maxHolders: 1
+  tier: High
+  permissions: [ BankDeposit, ViewLogs, Warehouse, Invite, Kick, AssignAccess, EditBulletin, ConfigureDoors ]
+  jobs: [ Militia, Watchman, Foreman, Quack, Draftsman, Overseer, Baron ]

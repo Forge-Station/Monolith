@@ -1,0 +1,35 @@
+# The base slime's resistances, and the Gut's digestive acid barely hurts. Water's harm ignores resistances.
+- type: damageModifierSet
+  id: WFCarcinomaSlime
+  coefficients:
+    Blunt: 0.6
+    Slash: 1.2
+    Piercing: 1.2
+    Cold: 1.5
+    Poison: 0.8
+    Cellular: 0.2
+    Caustic: 0.1
+
+# The base slime's resistances, but heat and fire don't hurt. Water's harm ignores resistances.
+- type: damageModifierSet
+  id: WFCinderSlime
+  coefficients:
+    Blunt: 0.6
+    Slash: 1.2
+    Piercing: 1.2
+    Heat: 0
+    Cold: 1.5
+    Poison: 0.8
+    Cellular: 0.2
+
+# The base slime's resistances, but cold can't hurt it and heat hurts it more.
+- type: damageModifierSet
+  id: WFRimeSlime
+  coefficients:
+    Blunt: 0.6
+    Slash: 1.2
+    Piercing: 1.2
+    Cold: 0
+    Heat: 1.5
+    Poison: 0.8
+    Cellular: 0.2

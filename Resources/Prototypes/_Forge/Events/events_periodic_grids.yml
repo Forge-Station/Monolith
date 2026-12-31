@@ -23,8 +23,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-Cave
-        minimumDistance: 5000
-        maximumDistance: 6000
+        minimumDistance: 10000
+        maximumDistance: 14000
         addComponents:
         - type: Gravity
           enabled: true
@@ -61,8 +61,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 6000
-        maximumDistance: 8000
+        minimumDistance: 20000
+        maximumDistance: 26000
         addComponents:
         - type: Gravity
           enabled: true
@@ -99,8 +99,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 5000
-        maximumDistance: 7000
+        minimumDistance: 12000
+        maximumDistance: 18000
         addComponents:
         - type: Gravity
           enabled: true
@@ -141,8 +141,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 7000
-        maximumDistance: 9000
+        minimumDistance: 24000
+        maximumDistance: 32000
         addComponents:
         - type: Gravity
           enabled: true
@@ -180,8 +180,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 5500
-        maximumDistance: 7500
+        minimumDistance: 16000
+        maximumDistance: 22000
         addComponents:
         - type: Gravity
           enabled: true

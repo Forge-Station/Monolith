@@ -6,6 +6,7 @@ using Content.Server.Construction; // Frontier
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Lathe.Components;
 using Content.Server.Materials;
+using Content.Server._WF.Remade.Gifts; // WOLFGATE(Remade)
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
@@ -35,6 +36,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Content.Shared.Cargo.Components; // Frontier
+using Content.Shared._Forge.Pricing.Components; // Forge-Change
 using Content.Server._NF.Contraband.Systems; // Frontier
 using Robust.Shared.Containers; // Frontier
 
@@ -335,6 +337,11 @@ namespace Content.Server.Lathe
 
                         // Mono: Handle printable contraband
                         _contraband.HandleContrabandValueByCompany(result, prodComp.Actor);
+
+                        // WOLFGATE(Remade) START: lets a print from Monolith-made stock mark its product unsellable
+                        var printedEv = new WFLatheProducedEvent(result);
+                        RaiseLocalEvent(uid, ref printedEv);
+                        // WOLFGATE END
                     }
 
                     _stack.TryMergeToContacts(result);
@@ -582,11 +589,13 @@ namespace Content.Server.Lathe
                 if (stackPrice.Price > 0)
                     stackPrice.Price *= component.ProductValueModifier.Value;
             }
-            if (TryComp<StaticPriceComponent>(target, out var staticPrice))
+            // Forge-Change-Start: apply lathe value modifier via DynamicPriceModifierComponent for both recipe-priced and fallback items.
+            else
             {
-                if (staticPrice.Price > 0)
-                    staticPrice.Price *= component.ProductValueModifier.Value;
+                var priceMod = EnsureComp<DynamicPriceModifierComponent>(target);
+                priceMod.Multiplier *= component.ProductValueModifier.Value;
             }
+            // Forge-Change-End
 
             // Recurse into contained entities
             if (TryComp<ContainerManagerComponent>(target, out var containers))

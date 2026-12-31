@@ -1,0 +1,15 @@
+ent-AuroraLightSkrell = light fixture
+    .desc = A lighting fixture.
+ent-AuroraLightVoidtamer = voidtamer light fixture
+    .desc = A lighting fixture, decorated in gold and carp hide.
+ent-GoonLightEmergency = light fixture
+    .desc = A small light used to illuminate in emergencies.
+ent-GoonLightIncandescentSmall = incandescent light fixture
+    .desc = A small lighting fixture.
+ent-NebulaWallSconce = wall sconce
+    .desc = A simple metal loop suitable for holding a torch, lantern or candle.
+ent-ParaLightFlock = light fixture
+    .desc = Industrial-grade light fixture for brightening up dark corners of the station.
+ent-VoreLightSmallFairylights = light fixture
+    .desc = A set of lights on a long string of wire, anchored to the walls.
+ent-ADTHeliosLightAmber = light

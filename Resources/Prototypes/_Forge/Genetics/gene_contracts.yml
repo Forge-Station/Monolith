@@ -1,0 +1,61 @@
+# Genetics work on the contract board. The gene is picked at random when an offer is posted.
+
+- type: wfContractor
+  id: WFContractorGeneBank
+  name: wf-contractor-gene-bank
+  description: wf-contractor-gene-bank-desc
+  employer: wf-contractor-gene-bank-employer
+  color: "#6fd08c"
+  stations: [ Frontier ]
+  offers: 2
+  order: 8
+
+- type: wfContract
+  id: WFContractGeneBankGene
+  contractor: WFContractorGeneBank
+  category: Science
+  tier: 1
+  title: wf-contract-gene-bank-title
+  briefing: wf-contract-gene-bank-gene-brief
+  reward: 18000, 35000
+  minutes: 90
+  weight: 2
+  objective: !type:WFContractSupply
+    goods:
+    - entity: GeneCassetteInjector
+      gene: Gene
+      value: 0
+
+- type: wfContract
+  id: WFContractGeneBankTuned
+  contractor: WFContractorGeneBank
+  category: Science
+  tier: 2
+  title: wf-contract-gene-bank-title
+  briefing: wf-contract-gene-bank-tuned-brief
+  reward: 28000, 50000
+  deposit: 1000
+  minutes: 90
+  weight: 1
+  objective: !type:WFContractSupply
+    goods:
+    - entity: GeneCassetteInjector
+      gene: Load
+      value: 0
+
+- type: wfContract
+  id: WFContractGeneBankHybrid
+  contractor: WFContractorGeneBank
+  category: Science
+  tier: 2
+  title: wf-contract-gene-bank-title
+  briefing: wf-contract-gene-bank-hybrid-brief
+  reward: 40000, 70000
+  deposit: 1000
+  minutes: 120
+  weight: 1
+  objective: !type:WFContractSupply
+    goods:
+    - entity: GeneCassetteInjector
+      gene: Hybrid
+      value: 0

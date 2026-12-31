@@ -1,4 +1,6 @@
-department-Cargo-description = Выполняйте запросы, зарабатывайте космокредиты и доставляйте экипажу полезные припасы.
+# Forge-Change-Start: credits are called thalers
+department-Cargo-description = Выполняйте запросы, зарабатывайте талеры и доставляйте экипажу полезные припасы.
+# Forge-Change-End
 department-Civilian-description = Исследуйте космос, зарабатывайте и просто ищите приключения на свою шкуру.
 department-Command-description = Управляйте экипажем и обеспечивайте его эффективную работу.
 department-Engineering-description = Поддерживайте наличие электроэнергии и целостность станции.

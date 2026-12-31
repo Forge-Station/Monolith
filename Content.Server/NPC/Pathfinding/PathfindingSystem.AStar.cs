@@ -21,6 +21,11 @@ public sealed partial class PathfindingSystem
         // TODO: Need partial planning that uses best node.
         PathPoly? currentNode = null;
 
+        /// Forge-Change-Start: nobody waits for a cancelled search any more
+        if (request.CancelToken.IsCancellationRequested)
+            return PathResult.NoPath;
+        /// Forge-Change-End
+
         // First run
         if (!request.Started)
         {
@@ -64,16 +69,22 @@ public sealed partial class PathfindingSystem
         currentNode = startNode;
         request.Frontier.Add((0.0f, startNode));
         request.CostSoFar[startNode] = 0.0f;
-        var count = 0;
+        /// Forge-Change-Start: long searches take small slices of a tick and keep count between them
+        var count = request.Long ? request.Expanded : 0;
+        var slice = request.Long ? LongPathTime : PathTime;
+        // Leaning towards the goal expands far fewer nodes for a slightly longer way.
+        var greed = request.Long ? LongPathGreed : 1f;
+        /// Forge-Change-End
         var arrived = false;
 
-        while (request.Frontier.Count > 0 && count < NodeLimit)
+        while (request.Frontier.Count > 0 && count < request.NodeLimit) // Forge-Change: per request
         {
             // Handle whether we need to pause if we've taken too long
-            if (count % 20 == 0 && count > 0 && request.Stopwatch.Elapsed > PathTime)
+            if (count % 20 == 0 && count > 0 && request.Stopwatch.Elapsed > slice) // Forge-Change: slice
             {
                 // I had this happen once in testing but I don't think it should be possible?
                 DebugTools.Assert(request.Frontier.Count > 0);
+                request.Expanded = count + 1; // Forge-Change: +1 or the next slice would stop here at once
                 return PathResult.Continuing;
             }
 
@@ -118,7 +129,7 @@ public sealed partial class PathfindingSystem
                 // The closer the fScore is to the actual distance then the better the pathfinder will be
                 // (i.e. somewhere between 1 and infinite)
                 // Can use hierarchical pathfinder or whatever to improve the heuristic but this is fine for now.
-                var hScore = OctileDistance(endNode, neighbor) * (1.0f + 1.0f / 1000.0f);
+                var hScore = OctileDistance(endNode, neighbor) * (1.0f + 1.0f / 1000.0f) * greed; // Forge-Change: greed
                 var fScore = gScore + hScore;
                 request.Frontier.Add((fScore, neighbor));
             }

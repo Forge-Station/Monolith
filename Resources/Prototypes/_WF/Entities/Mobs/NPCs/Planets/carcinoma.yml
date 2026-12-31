@@ -1,0 +1,54 @@
+# Carcinoma's living world: region wildlife and plants that do something. Names and descriptions live in
+# Resources/Locale/en-US/_WF/Planets/carcinoma_life.ftl. Everything here is of the flesh: the pimple's ignore list
+# (Chimera, AberrantFleshExpeditionNF) is the one every plant and mob below follows.
+
+# --- Wildlife ---------------------------------------------------------------------------------------------------
+
+# Bone fields: a pale burrower that goes with the bones.
+- type: entity
+  parent: MobXeno
+  id: WFMobCarcinomaBurrower
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: Sprite
+    color: "#e0cdb8"
+  - type: Bloodstream
+    bloodReagent: Blood
+  - type: Butcherable
+    butcheringType: Knife
+    spawned:
+    - id: FoodMeat
+      amount: 3
+    - id: MaterialBones1
+      amount: 1
+# Hive pockets: a giant spider gone meat-red.
+- type: entity
+  parent: MobGiantSpider
+  id: WFMobCarcinomaSpider
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: InputMover
+  - type: MobMover
+  - type: HTN
+    rootTask:
+      task: SimpleHostileCompound
+  - type: Sprite
+    color: "#c4505c"
+  - type: Bloodstream
+    bloodReagent: Blood
+# Scab shores: a harmless grazer, scab-coloured.
+- type: entity
+  parent: MobArgocyteSlurva
+  id: WFMobCarcinomaSlurva
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: Sprite
+    color: "#c98275"
+  - type: Bloodstream
+    bloodReagent: Blood

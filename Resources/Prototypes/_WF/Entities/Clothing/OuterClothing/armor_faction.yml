@@ -1,0 +1,79 @@
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorUM5
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_um5.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_um5.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorB80
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_b80.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_b80.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorUM5CU
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_um5_cu.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_um5_cu.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorUH7
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_uh7.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_uh7.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorUL6
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ul6.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ul6.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WFRMCArmorCCC5
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorCCC5Heavy
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5_heavy.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5_heavy.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestMedium
+  id: WFRMCArmorCCC5Plated
+  components:
+  - type: Sprite
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5_plated.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WF/RMCClothing/Clothing/OuterClothing/armor_ccc5_plated.rsi

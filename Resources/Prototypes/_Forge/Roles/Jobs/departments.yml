@@ -7,7 +7,6 @@
   roles:
   - Praefect # Imperial Guardian Commander
   - Inquisitor # Just senior inquisitor guy
-  - Consul # Imperial Diplomatic Corps.
   - Tessarian # Senior Officer
   - Arbiter # Senior Officer: Sheriff
   - Cardinal # Senior Officer: idk what he do
@@ -18,6 +17,7 @@
   - EmpireApotek # Soldier: Medical
   - EmpireTechnican # Soldier: Technican
   - Neophyte # Cadet/Recruit
+  - PdvBorg # Cyborg
 
 - type: department
   id: Renegates
@@ -46,7 +46,6 @@
   - TsfExecutiveOfficer
   - TsfSeniorOfficer
   - TsfSeniorAide
-  - TsfAmbassador
   - TsfRanger
   - TsfRecruit
   - TsfEngineer

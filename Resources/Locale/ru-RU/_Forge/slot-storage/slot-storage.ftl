@@ -1,0 +1,13 @@
+slot-storage-title = Хранилище
+slot-storage-summary = Занято ячеек: { $used } / { $slots }
+slot-storage-over = Ячеек не хватает: заберите что-нибудь, прежде чем класть новое.
+slot-storage-insert = Положить предмет из руки
+slot-storage-take = Забрать
+slot-storage-read = Читать
+slot-storage-empty-slot = Пустая ячейка
+slot-storage-entry-count = { $name } ×{ $count }
+slot-storage-full = Свободных ячеек нет.
+slot-storage-locked = Здесь можно только смотреть.
+slot-storage-refused = Это сюда положить нельзя.
+slot-storage-no-containers = Контейнеры класть нельзя. Опустошите его и положите вещи по одной.
+slot-storage-empty-hand = Сначала возьмите предмет в активную руку.

@@ -496,6 +496,7 @@
     # - VendingMachineChemicalsSyndicate # A bit less Syndicate loot
     - VendingMachineArcadia
     - VendingMachineMercElite
+    - VendingMachineForgePlates # Forge-Change: armour plates
     # - VendingMachineSyndieDrobe # A bit less Syndicate loot
     - VendingMachineSyndieContraband
     rareChance: 0.03 # actually rare vs. entry frequencies
@@ -542,6 +543,7 @@
     - VendingMachineMagivend
     - VendingMachineArcadia
     - VendingMachineMercElite
+    - VendingMachineForgePlates # Forge-Change: armour plates
     - VendingMachineBountyVendPunk
     - VendingMachineSyndieDrobe #Mono in
     - VendingMachineSyndieContraband
@@ -580,6 +582,7 @@
     - VendingMachineSec
     - VendingMachineArcadia
     - VendingMachineMercElite
+    - VendingMachineForgePlates # Forge-Change: armour plates
     - SpawnDungeonMachineFrame
     rareChance: 0.03
 

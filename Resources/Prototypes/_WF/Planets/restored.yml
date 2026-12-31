@@ -1,0 +1,191 @@
+# Carried by the Underground's people beside their usual faction, so the Reavers' crews leave them be.
+
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteBarrenLunar
+- type: planetPalette
+  id: PaletteBarrenLunar
+  color1: '#323947'
+  color2: '#1D222C'
+  color3: '#79879C'
+  color4: '#CBD9ED'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteBlightAerumna
+- type: planetPalette
+  id: PaletteBlightAerumna
+  color1: '#2B1012'
+  color2: '#8E1F1F'
+  color3: '#C0503A'
+  color4: '#E4D2AE'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteDesertDune
+- type: planetPalette
+  id: PaletteDesertDune
+  color1: '#573A25'
+  color2: '#946E4A'
+  color3: '#D4AE77'
+  color4: '#F2DDA6'
+# Ice
+
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteDesertMars
+- type: planetPalette
+  id: PaletteDesertMars
+  color1: '#3B1C10'
+  color2: '#8A3B22'
+  color3: '#C76D42'
+  color4: '#E3A86B'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteGasGiantJupiter
+- type: planetPalette
+  id: PaletteGasGiantJupiter
+  color1: '#1F0F08'
+  color2: '#C45A21'
+  color3: '#F3D2A2'
+  color4: '#FF1A40'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteHabitableEarth
+- type: planetPalette
+  id: PaletteHabitableEarth
+  color1: '#0A3878'
+  color2: '#337A38'
+  color3: '#6B6152'
+  color4: '#EBF2FA'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteHabitableNauvis
+- type: planetPalette
+  id: PaletteHabitableNauvis
+  color1: '#3E3A32'
+  color2: '#42632D'
+  color3: '#8C7A56'
+  color4: '#F0F4F8'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteIceDeep
+- type: planetPalette
+  id: PaletteIceDeep
+  color1: '#1F5B7D'
+  color2: '#0D2D42'
+  color3: '#4FA3C7'
+  color4: '#B7F1FF'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteIceGiantFrezon
+- type: planetPalette
+  id: PaletteIceGiantFrezon
+  color1: '#0E2733'
+  color2: '#3A758C'
+  color3: '#8FD3E8'
+  color4: '#EAF7FB'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteIceGiantNeptune
+- type: planetPalette
+  id: PaletteIceGiantNeptune
+  color1: '#163B73'
+  color2: '#2768A8'
+  color3: '#38D4F5'
+  color4: '#E6FBFF'
+# Prototypes/_FarHorizons/Space/palettes.yml planetPalette PaletteVolcanicMagma
+- type: planetPalette
+  id: PaletteVolcanicMagma
+  color1: '#FFE135'
+  color2: '#E54011'
+  color3: '#3D1410'
+  color4: '#1A0A0A'
+# Prototypes/_FarHorizons/Space/atmospheres.yml planetaryAtmosphereType BlightAtmosphere
+- type: planetaryAtmosphereType
+  id: BlightAtmosphere
+  color: '#8C3A2E'
+  thickness: 0.13
+  density: 1.05
+  cloudColor: '#C9A85E'
+  cloudCoverage: 0.9
+  cloudScale: 0.55
+  cloudDensity: 1.1
+# Prototypes/_FarHorizons/Space/atmospheres.yml planetaryAtmosphereType DesertAtmosphere
+- type: planetaryAtmosphereType
+  id: DesertAtmosphere
+  color: '#D9A04B'
+  thickness: 0.125
+  density: 1.125
+  cloudColor: '#E0C39E'
+  cloudCoverage: 0.75
+  cloudScale: 0.6
+  cloudDensity: 0.75
+# Prototypes/_FarHorizons/Space/atmospheres.yml planetaryAtmosphereType StandardAtmosphere
+- type: planetaryAtmosphereType
+  id: StandardAtmosphere
+  color: '#4080D9'
+  thickness: 0.1
+  density: 0.875
+  cloudColor: '#F0F4F8'
+  cloudCoverage: 0.75
+  cloudScale: 0.6
+  cloudDensity: 0.75
+# Prototypes/_FarHorizons/Space/atmospheres.yml planetaryAtmosphereType VolcanicAtmosphere
+- type: planetaryAtmosphereType
+  id: VolcanicAtmosphere
+  color: '#E85127'
+  thickness: 0.125
+  density: 1.125
+  cloudColor: '#524A4A'
+  cloudCoverage: 1.0
+  cloudScale: 0.5
+  cloudDensity: 1.0
+# Prototypes/_FarHorizons/Space/liquids.yml planetaryLiquidType LiquidMagma
+- type: planetaryLiquidType
+  id: LiquidMagma
+  color: '#CC1A00'
+  shallowColor: '#FF9900'
+  level: 0.3
+  riverFrequency: 2.0
+  riverThreshold: 0.275
+  specularity: 0.0
+  emissive: true
+  emission: 0.325
+# Prototypes/_FarHorizons/Space/liquids.yml planetaryLiquidType LiquidNaturalLetoferol
+- type: planetaryLiquidType
+  id: LiquidNaturalLetoferol
+  color: '#7A5E14'
+  shallowColor: '#EBBA34'
+  level: 0.4
+  riverFrequency: 4.5
+  riverThreshold: 0.22
+  specularity: 12.0
+  emissive: true
+  emission: 0.25
+# Prototypes/_FarHorizons/Space/liquids.yml planetaryLiquidType LiquidPlasma
+- type: planetaryLiquidType
+  id: LiquidPlasma
+  color: '#4A00E0'
+  shallowColor: '#E000FF'
+  level: 0.125
+  riverFrequency: 1.0
+  riverThreshold: 0.275
+  specularity: 0.0
+  emissive: true
+  emission: 0.325
+# Prototypes/_FarHorizons/Space/liquids.yml planetaryLiquidType LiquidWater
+- type: planetaryLiquidType
+  id: LiquidWater
+  color: '#0A3878'
+  shallowColor: '#1F75B8'
+  level: 0.475
+  riverFrequency: 3.5
+  riverThreshold: 0.175
+  specularity: 48.0
+  emissive: false
+  emission: 0.0
+# Prototypes/_FarHorizons/Space/rings.yml planetaryRingsType StandardRings
+- type: planetaryRingsType
+  id: StandardRings
+  radiusInner: 1.6
+  radiusOuter: 2.6
+  bandFrequency: 7.5
+  palette: PaletteRingsIce
+- type: planetPalette
+  id: PaletteRingsIce
+  color1: '#8C6E54'
+  color2: '#D9CBB0'
+  color3: '#9BB0C1'
+  color4: '#000000' # Rings only use 3 colors
+- type: planet
+  id: Crocus
+  biome: MonoCrocus
+  mapName: shuttle-destination-crocus
+  mapLight: "#FEFEFE"
+  addedComponents:
+  - type: FTLDestination
+  atmosphere:
+    volume: 2500
+    temperature: 274.6
+    moles:
+    - 32.458
+    - 68.213

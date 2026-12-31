@@ -1,0 +1,245 @@
+# Imported from Wolfgate: Wolfgate maps, biomes and encounters use these prototypes.
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemAuroraFloorSidewalkAssunzioneFlat
+  components:
+  - type: Sprite
+    state: grayconcrete
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - AuroraFloorSidewalkAssunzioneFlat
+  - type: Stack
+    stackType: FloorTileAuroraFloorSidewalkAssunzioneFlat
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemWoodLight
+  components:
+  - type: Sprite
+    sprite: Corvax/Objects/Tiles/wood.rsi
+    state: wood_light
+  - type: Item
+    sprite: Corvax/Objects/Tiles/wood.rsi
+    heldPrefix: wood-light
+  - type: FloorTile
+    outputs:
+      - Plating
+      - FloorWoodLight
+  - type: Stack
+    stackType: FloorTileItemWoodLight
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemWoodDark
+  components:
+  - type: Sprite
+    sprite: Corvax/Objects/Tiles/wood.rsi
+    state: wood_dark
+  - type: Item
+    sprite: Corvax/Objects/Tiles/wood.rsi
+    heldPrefix: wood-dark
+  - type: FloorTile
+    outputs:
+      - Plating
+      - FloorWoodDark
+  - type: Stack
+    stackType: FloorTileItemWoodDark
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemFrontierFloorPlasmaMarble
+  components:
+  - type: Sprite
+    state: white
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - FrontierFloorPlasmaMarble
+  - type: Stack
+    stackType: FloorTileFrontierFloorPlasmaMarble
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemFrontierFloorWhiteMarble
+  components:
+  - type: Sprite
+    state: white
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - FrontierFloorWhiteMarble
+  - type: Stack
+    stackType: FloorTileFrontierFloorWhiteMarble
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemFulpFloorWoodDark
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+      - Plating
+      - FulpFloorWoodDark
+  - type: Stack
+    stackType: FloorTileFulpFloorWoodDark
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemGoonFloorGrasstodirtEast
+  components:
+  - type: Sprite
+    state: grass
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - GoonFloorGrasstodirtEast
+  - type: Stack
+    stackType: FloorTileGoonFloorGrasstodirtEast
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemGoonFloorGrasstodirtNorth
+  components:
+  - type: Sprite
+    state: grass
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - GoonFloorGrasstodirtNorth
+  - type: Stack
+    stackType: FloorTileGoonFloorGrasstodirtNorth
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemGoonFloorGrasstodirtWest
+  components:
+  - type: Sprite
+    state: grass
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - GoonFloorGrasstodirtWest
+  - type: Stack
+    stackType: FloorTileGoonFloorGrasstodirtWest
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemGoonFloorSand
+  components:
+  - type: Sprite
+    state: asteroid
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - GoonFloorSand
+  - type: Stack
+    stackType: FloorTileGoonFloorSand
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemNebulaFloorPathHerringbone
+  components:
+  - type: Sprite
+    state: grayconcrete
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - NebulaFloorPathHerringbone
+  - type: Stack
+    stackType: FloorTileNebulaFloorPathHerringbone
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemNebulaFloorPathRunningBond
+  components:
+  - type: Sprite
+    state: grayconcrete
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - NebulaFloorPathRunningBond
+  - type: Stack
+    stackType: FloorTileNebulaFloorPathRunningBond
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemNovaFloorConcreteTiles
+  components:
+  - type: Sprite
+    state: concrete
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - NovaFloorConcreteTiles
+  - type: Stack
+    stackType: FloorTileNovaFloorConcreteTiles
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemSkyratFloorIronKitchenSmall
+  components:
+  - type: Sprite
+    state: kitchen
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - SkyratFloorIronKitchenSmall
+  - type: Stack
+    stackType: FloorTileSkyratFloorIronKitchenSmall
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemTgFloorConcreteSlab1
+  components:
+  - type: Sprite
+    state: grayconcrete
+  - type: Item
+    heldPrefix: steel
+  - type: FloorTile
+    outputs:
+      - Plating
+      - TgFloorConcreteSlab1
+  - type: Stack
+    stackType: FloorTileTgFloorConcreteSlab1
+
+- type: entity
+  parent: FloorTileItemBase
+  id: FloorTileItemVoreFloorWoodHardwood
+  components:
+  - type: Sprite
+    state: wood
+  - type: Item
+    heldPrefix: wood
+  - type: FloorTile
+    outputs:
+      - Plating
+      - VoreFloorWoodHardwood
+  - type: Stack
+    stackType: FloorTileVoreFloorWoodHardwood

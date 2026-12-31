@@ -152,7 +152,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RaiseNetworkEvent(radioNoiseEvent, actor.PlayerSession);
 
             if (parent != args.MessageSource && !string.IsNullOrEmpty(speakerVoiceId)) {
-                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, speakerVoiceId, actor.PlayerSession, true, args.Language, isRadio: true);
+                _tts.OnlyPlayerTTS(uid, args.OriginalChatMsg.Message, speakerVoiceId, actor.PlayerSession, true, args.Language, isRadio: true, speaker: args.MessageSource);
             }
 
             return;

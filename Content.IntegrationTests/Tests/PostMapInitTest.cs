@@ -249,7 +249,7 @@ namespace Content.IntegrationTests.Tests
 
             if (isV7Map)
             {
-                Assert.That(IsPreInit(map, loader, deps));
+                Assert.That(IsPreInit(map, loader, deps, ev));
             }
 
             // Check that the test actually does manage to catch post-init maps and isn't just blindly passing everything.
@@ -262,12 +262,12 @@ namespace Content.IntegrationTests.Tests
             // First check that a pre-init version passes
             var path = new ResPath($"{nameof(NoSavedPostMapInitTest)}.yml");
             Assert.That(loader.TrySaveMap(id, path));
-            Assert.That(IsPreInit(path, loader, deps));
+            Assert.That(IsPreInit(path, loader, deps, ev));
 
             // and the post-init version fails.
             await server.WaitPost(() => mapSys.InitializeMap(id));
             Assert.That(loader.TrySaveMap(id, path));
-            Assert.That(IsPreInit(path, loader, deps), Is.False);
+            Assert.That(IsPreInit(path, loader, deps, ev), Is.False);
 
             await pair.CleanReturnAsync();
         }
@@ -320,7 +320,7 @@ namespace Content.IntegrationTests.Tests
                 $"Map {map} has DO NOT MAP entities whitelisted that are not present in the map: {string.Join(", ", unusedExemptions)}");
         }
 
-        private bool IsPreInit(ResPath map, MapLoaderSystem loader, IDependencyCollection deps)
+        private bool IsPreInit(ResPath map, MapLoaderSystem loader, IDependencyCollection deps, BeforeEntityReadEvent? ev = null)
         {
             if (!loader.TryReadFile(map, out var data))
             {
@@ -328,7 +328,8 @@ namespace Content.IntegrationTests.Tests
                 return false;
             }
 
-            var reader = new EntityDeserializer(deps, data, DeserializationOptions.Default);
+            // Forge-Change: pass prototype migrations from BeforeEntityReadEvent just like MapLoaderSystem.Load.
+            var reader = new EntityDeserializer(deps, data, DeserializationOptions.Default, ev?.RenamedPrototypes, ev?.DeletedPrototypes);
             if (!reader.TryProcessData())
             {
                 Assert.Fail($"Failed to process {map}");
@@ -511,6 +512,7 @@ namespace Content.IntegrationTests.Tests
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/Deprecated") && // Mono: skip deprecated (not loaded as maps)
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/ShuttleEvent") && // Mono: skip shuttleevents (not loaded as maps)
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/Supercapitals") && // Mono: skip supercapitals (not loaded as maps)
+                    !x.MapPath.ToString().StartsWith("/Maps/_Mono/Crocus") && // Forge-Change: skip Crocus planet city map (not a roundstart station)
                     !x.MapPath.ToString().StartsWith("/Maps/_Mono/POI")) // Mono: skip POIs (not loaded as maps)
                     )
                 // End Frontier

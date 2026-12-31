@@ -17,7 +17,7 @@
   displayWeight: 45
   assignedCompany: PDV
   canBeAntag: false
-  setPreference: true
+  setPreference: false # Forge-Change: job disabled
   access:
   - Pirate
   - GrandVizier

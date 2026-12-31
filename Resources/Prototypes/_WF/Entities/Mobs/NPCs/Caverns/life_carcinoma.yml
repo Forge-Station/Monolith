@@ -1,0 +1,80 @@
+# The Gut's own life. Stomachs: bile slugs, flesh ticks, gastric moss and acid polyps. Nerve tangles: antibodies and
+# nerve whips. The ossuary: bone burrowers, marrow caps and the bone piles of the surface. Blood channels: blood leeches.
+# Everything follows the surface flesh's rule: the Chimera and the aberrant flesh are spared. Names are in
+# Locale/en-US/_WF/Caverns/life_carcinoma.ftl.
+
+# ---- Wildlife ---------------------------------------------------------------------------------------------------
+
+# A fat slug that grazes the bile. It's harmless, and the acid doesn't trouble it.
+- type: entity
+  parent: MobSlug
+  id: WFMobCavernBileSlug
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: slug
+      sprite: _WF/Caverns/Life/bile_slug.rsi
+# A white blood cell grown to the size of a man. It engulfs anything that doesn't belong in the Gut.
+- type: entity
+  parent: MobAdultSlimesBlue
+  id: WFMobCavernAntibody
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: Sprite
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: blue_adult_slime
+      sprite: _WF/Caverns/Life/antibody.rsi
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 5
+        Caustic: 5
+# A leech that swims the blood channels and bites whoever wades in.
+- type: entity
+  name: blood leech
+  parent: [MobNonHumanHostileBase, MobHumanoidHostileAISimpleMelee]
+  id: WFMobCavernBloodLeech
+  components:
+  - type: NpcFactionMember
+    factions:
+    - AberrantFleshExpeditionNF
+  - type: Sprite
+    drawdepth: Mobs
+    sprite: _NF/Mobs/BloodCult/bloodcultleech.rsi
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: leech
+    scale: 0.8, 0.8
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: leech
+      Critical:
+        Base: crit
+      Dead:
+        Base: dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      40: Critical
+      70: Dead
+  - type: Stamina
+    critThreshold: 60
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3
+    baseSprintSpeed: 5
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Effects/bite.ogg
+    damage:
+      types:
+        Piercing: 5
+        Bloodloss: 3
+    animation: WeaponArcBite

@@ -12,6 +12,7 @@ using Content.Server.Power.EntitySystems; // Mono
 using Content.Server.Shuttles.Components; // Mono
 using Content.Server.Storage.Components;
 using Content.Server.Temperature.Components;
+using Content.Shared.Body.Part; // WOLFGATE(Wolfmed)
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
@@ -29,6 +30,7 @@ using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Physics;
 using Content.Shared.Tools.Systems;
 using Content.Shared.Turrets;
+using Content.Server._Forge.DroneVaults; // Forge-Change
 using Content.Server._Forge.Turrets; // Forge-Change
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
@@ -74,6 +76,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private NPCCombatSystem _npcCombat = default!;
     [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!;
     [Dependency] private TurretCommandSystem _turretCommand = default!; // Forge-Change
+    [Dependency] private DroneVaultSystem _droneVault = default!; // Forge-Change
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -205,6 +208,10 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             case FoodValueCon:
             {
                 if (!TryComp<FoodComponent>(targetUid, out var food))
+                    return 0f;
+
+                // WOLFGATE(Wolfmed): animals leave severed limbs alone so they can be reattached
+                if (HasComp<BodyPartComponent>(targetUid))
                     return 0f;
 
                 // mice can't eat unpeeled bananas, need monkey's help
@@ -578,6 +585,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                         || targetGrid == ownGrid
                         || (_transform.GetWorldPosition(target) - _transform.GetWorldPosition(xform)).Length() > shuttlesQuery.Range
                         || targetComp.NeedPower && !this.IsPowered(target, EntityManager)
+                        || !_droneVault.CanTarget(ownGrid, target) // Forge-Change: guards stay at their vault
                         || targetGrid != null && _whitelistSystem.IsBlacklistPass(shuttlesQuery.Blacklist, targetGrid.Value))
                     {
                         continue;

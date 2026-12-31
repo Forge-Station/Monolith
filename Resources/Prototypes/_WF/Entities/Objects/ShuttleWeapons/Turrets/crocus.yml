@@ -1,0 +1,16 @@
+- type: entity
+  id: WeaponTurretLaserTSFMCCrocus
+  parent: WeaponTurretLaserTSFMC
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Godmode
+
+- type: entity
+  id: WeaponTurretLaserPDVCrocus
+  parent: WeaponTurretLaserTSFMC
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Godmode
+  - type: NpcFactionMember
+    factions:
+    - PirateNF

@@ -1,0 +1,16 @@
+# Toggle for mining scanners built into suits (luxury / salvage hardsuits etc.)
+- type: entity
+  id: ActionForgeToggleSuitMiningScanner
+  name: Toggle ore scanner
+  description: Turn the ore scanner built into your suit on or off.
+  components:
+  - type: InstantAction
+    checkCanInteract: false
+    useDelay: 1
+    icon:
+      sprite: Objects/Specific/Mining/mineral_scanner.rsi
+      state: icon
+    iconOn:
+      sprite: Objects/Specific/Mining/mineral_scanner.rsi
+      state: icon-o
+    event: !type:ToggleActionEvent

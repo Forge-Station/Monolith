@@ -47,6 +47,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         _net.RegisterNetMessage<MsgWhitelist>(RxWhitelist); // Frontier
 
         _client.RunLevelChanged += ClientOnRunLevelChanged;
+        _companyManager.JobAccessUpdated += () => Updated?.Invoke(); // Forge-Change: company ranks
     }
 
     private void ClientOnRunLevelChanged(object? sender, RunLevelChangedEventArgs e)
@@ -107,6 +108,11 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         if (!CheckWhitelist(job, out reason))
             return false;
 
+        // Forge-Change-Start: company ranks
+        if (!CheckCompanyRank(job, profile, out reason))
+            return false;
+        // Forge-Change-End
+
         var player = _playerManager.LocalSession;
         if (player == null)
             return true;
@@ -121,7 +127,8 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         //return CheckRoleRequirements(reqs, profile, out reason); // Frontier: old implementation
 
         // Frontier: alternate role time checks
-        if (CheckRoleRequirements(reqs, profile, out reason))
+        var ignorePlaytime = IsGrantedByRank(job); // Forge-Change: company ranks
+        if (CheckRoleRequirements(reqs, profile, out reason, ignorePlaytime)) // Forge-Change
             return true;
 
         var altReqs = job.AlternateRequirementSets;
@@ -130,7 +137,7 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
             foreach (var alternateSet in altReqs.Values)
             {
                 // Suppress reasons on alternate requirement sets
-                if (CheckRoleRequirements(alternateSet, profile, out var altReason))
+                if (CheckRoleRequirements(alternateSet, profile, out var altReason, ignorePlaytime)) // Forge-Change
                 {
                     return true;
                 }
@@ -144,14 +151,14 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         // End Frontier: alternate role time checks
     }
 
-    public bool CheckRoleRequirements(HashSet<JobRequirement>? requirements, HumanoidCharacterProfile? profile, [NotNullWhen(false)] out FormattedMessage? reason)
+    public bool CheckRoleRequirements(HashSet<JobRequirement>? requirements, HumanoidCharacterProfile? profile, [NotNullWhen(false)] out FormattedMessage? reason, bool ignorePlaytime = false) // Forge-Change
     {
         reason = null;
 
         if (requirements == null)
             return true;
 
-        var enforcePlaytime = _cfg.GetCVar(CCVars.GameRoleTimers);
+        var enforcePlaytime = _cfg.GetCVar(CCVars.GameRoleTimers) && !ignorePlaytime; // Forge-Change
         var reasons = new List<string>();
         foreach (var requirement in requirements)
         {

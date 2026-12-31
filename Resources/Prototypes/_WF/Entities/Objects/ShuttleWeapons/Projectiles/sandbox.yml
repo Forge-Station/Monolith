@@ -1,0 +1,41 @@
+- type: entity
+  id: ShipMissileSandboxHE
+  name: SS-N-40 8K30 missile
+  parent: ShipMissileBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Structural: 2500
+        Blunt: 200
+        Heat: 100
+  - type: Ammo
+    muzzleFlash: null
+  - type: RadarBlip
+    maxDistance: 4096
+    radarColor: "#00ffdd"
+    scale: 5
+    shape: Triangle
+  - type: TimedDespawn
+    lifetime: 60
+  - type: PointLight
+    radius: 5
+    color: orange
+    energy: 2
+  - type: ExplodeOnTrigger
+  - type: Explosive
+    explosionType: HardBomb
+    maxIntensity: 1000
+    intensitySlope: 30
+    totalIntensity: 5000
+    tileBreakScale: 3
+  - type: MiningGatheringSoft
+  - type: MiningGatheringHard
+  - type: TargetGuided
+    turnRate: 70
+    acceleration: 60
+    launchSpeed: 150
+    maxSpeed: 400
+    maxLifetime: 60
+    fallbackTime: 60

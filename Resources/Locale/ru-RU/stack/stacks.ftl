@@ -110,7 +110,9 @@ stack-cigarette-filter = {$amount ->
 stack-rolling-paper = бумага для самокруток
 
 stack-fulton = фултон
-stack-credit = спесо
+# Forge-Change-Start: credits are called thalers
+stack-credit = талеры
+# Forge-Change-End
 stack-plasma = плазма
 stack-biomass = биомасса
 stack-pyrotton = пироттон

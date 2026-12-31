@@ -10,6 +10,7 @@
     tags:
     - Trash
     - CentrifugeCompatible
+    - GeneSampleVial # Forge-Change: blood samples are drawn into ordinary vials
   - type: PhysicalComposition
     materialComposition:
       Glass: 25

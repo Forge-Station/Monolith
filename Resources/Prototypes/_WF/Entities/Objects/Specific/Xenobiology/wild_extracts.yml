@@ -1,0 +1,761 @@
+# ---- Extracts ----------------------------------------------------------------------------------------------------
+
+# Plasma hides whoever stands close, blood grows glowcaps, and water fills the room with black smoke and an angry xenonid.
+- type: entity
+  id: WFUmbralSlimeExtract
+  parent: BaseSlimeExtract
+  name: umbral slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#2a2238"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioRelayNearby
+          compName: StatusEffects
+          range: 1.5
+          effect: !type:XenobioStealth
+            duration: 180
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: WFAerumnaGlowcap
+          number: 3
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSmoke
+          smokePrototype: Smoke
+          duration: 15
+          spreadAmount: 50
+          solution:
+            reagents:
+            - ReagentId: Carbon
+              Quantity: 20
+        - !type:XenobioSpawnEntity
+          entity: MobXenoRunner
+          number: 1
+  - type: Tag
+    tags:
+    - WFXenobiologyUmbralExtract
+# Plasma grows glow sap and lights up whoever stands close for a long while, blood grows glowcaps and sap pods, and
+# water goes off in a blinding flash.
+- type: entity
+  id: WFLumenSlimeExtract
+  parent: BaseSlimeExtract
+  name: lumen slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#6fe8c8"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: WFGlowSap
+          amount: 20
+        - !type:XenobioRelayNearby
+          compName: StatusEffects
+          range: 1.5
+          effect: !type:XenobioGrantComponents
+            duration: 900
+            components:
+            - type: PointLight
+              radius: 3
+              energy: 1
+              color: "#6fe8c8"
+              castShadows: false
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: WFAerumnaGlowcap
+          number: 3
+        - !type:XenobioSpawnEntity
+          entity: WFAerumnaSapPod
+          number: 2
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:FlashReactionEffect
+          maxRange: 7
+          rangePerUnit: 7
+          sound: /Audio/Weapons/flash.ogg
+  - type: Tag
+    tags:
+    - WFXenobiologyLumenExtract
+# Extracts of the wild breeds, and bounties for them.
+
+# Plasma grows a healing reagent, blood grows meat, and water wakes something of the flesh.
+- type: entity
+  id: WFCarcinomaSlimeExtract
+  parent: BaseSlimeExtract
+  name: carcinoma slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#d0505e"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Tricordrazine
+          amount: 15
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: FoodMeat
+          number: 3
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSpawnEntity
+          entity: MobFleshClampExpeditions
+          number: 1
+  - type: Tag
+    tags:
+    - WFXenobiologyCarcinomaExtract
+# Plasma grows omnizine, blood knits the flesh of everyone close, and water births two flesh horrors.
+- type: entity
+  id: WFMetastaticSlimeExtract
+  parent: BaseSlimeExtract
+  name: metastatic slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#7a0e22"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Omnizine
+          amount: 10
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioRelayNearby
+          compName: MobState
+          range: 4
+          effect: !type:HealthChange
+            damage:
+              groups:
+                Brute: -30
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSpawnEntity
+          entity: MobFleshGolemExpeditions
+          number: 1
+        - !type:XenobioSpawnEntity
+          entity: MobFleshClampExpeditions
+          number: 1
+  - type: Tag
+    tags:
+    - WFXenobiologyMetastaticExtract
+# ---- Extracts ----------------------------------------------------------------------------------------------------
+
+# Plasma grows welding fuel and a burn salve, blood grows ore, and water bursts into flame.
+- type: entity
+  id: WFCinderSlimeExtract
+  parent: BaseSlimeExtract
+  name: cinder slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#ff7a2a"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: WeldingFuel
+          amount: 15
+        - !type:XenobioAdjustSolution
+          reagent: Dermaline
+          amount: 10
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: SteelOre1
+          number: 3
+        - !type:XenobioSpawnEntity
+          entity: Coal1
+          number: 2
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioRelayNearby
+          compName: Flammable
+          range: 3
+          effect: !type:XenobioReaction
+            base: Ignite5
+            once: false
+  - type: Tag
+    tags:
+    - WFXenobiologyCinderExtract
+# Plasma grows sharp obsidian, blood grows richer ore, and water bursts into a wider fire.
+- type: entity
+  id: WFObsidianSlimeExtract
+  parent: BaseSlimeExtract
+  name: obsidian slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#2a2030"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: WFShardObsidian
+          number: 4
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: GoldOre1
+          number: 2
+        - !type:XenobioSpawnEntity
+          entity: SilverOre1
+          number: 2
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioRelayNearby
+          compName: Flammable
+          range: 5
+          effect: !type:XenobioReaction
+            base: Ignite5
+            once: false
+  - type: Tag
+    tags:
+    - WFXenobiologyObsidianExtract
+# Plasma grows glass, blood a jug of clean water, and water throws up a blinding cloud of sand.
+- type: entity
+  id: WFSandglassSlimeExtract
+  parent: BaseSlimeExtract
+  name: sandglass slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#d6b07a"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: SheetGlass1
+          number: 5
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: DrinkWaterJug
+          number: 1
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSmoke
+          smokePrototype: Smoke
+          duration: 8
+          spreadAmount: 30
+          solution:
+            reagents:
+            - ReagentId: TearGas
+              Quantity: 10
+        - !type:XenobioRelayNearby
+          compName: StatusEffects
+          range: 4
+          effect: !type:GenericStatusEffect
+            key: TemporaryBlindness
+            component: TemporaryBlindness
+            time: 6
+  - type: Tag
+    tags:
+    - WFXenobiologySandglassExtract
+# Plasma grows a preservative that holds off rot, blood stays the rot of the dead round it, and water throws up a
+# bigger, longer blinding cloud.
+- type: entity
+  id: WFAmberSlimeExtract
+  parent: BaseSlimeExtract
+  name: amber slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#e8a530"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Opporozidone
+          amount: 10
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioRelayNearby
+          compName: Perishable
+          range: 4
+          effect: !type:ReduceRotting
+            seconds: 300
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSmoke
+          smokePrototype: Smoke
+          duration: 12
+          spreadAmount: 60
+          solution:
+            reagents:
+            - ReagentId: TearGas
+              Quantity: 20
+        - !type:XenobioRelayNearby
+          compName: StatusEffects
+          range: 6
+          effect: !type:GenericStatusEffect
+            key: TemporaryBlindness
+            component: TemporaryBlindness
+            time: 10
+  - type: Tag
+    tags:
+    - WFXenobiologyAmberExtract
+# Plasma grows cryoxadone, blood grows plasma ore, and water bursts into a freezing cold.
+- type: entity
+  id: WFRimeSlimeExtract
+  parent: BaseSlimeExtract
+  name: rime slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#cfe4ff"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Cryoxadone
+          amount: 10
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: PlasmaOre1
+          number: 3
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioRelayNearby
+          compName: Temperature
+          range: 4
+          effect: !type:AdjustTemperature
+            amount: -60000
+        - !type:CreateGas
+          gas: Frezon
+          multiplier: 10
+  - type: Tag
+    tags:
+    - WFXenobiologyRimeExtract
+# Plasma grows leporazine against the cold, blood thaws the frostbite of everyone close, and water bursts into a far
+# deeper freeze.
+- type: entity
+  id: WFAuroraSlimeExtract
+  parent: BaseSlimeExtract
+  name: aurora slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#7fffd4"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Leporazine
+          amount: 15
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioRelayNearby
+          compName: MobState
+          range: 4
+          effect: !type:HealthChange
+            damage:
+              types:
+                Cold: -25
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioRelayNearby
+          compName: Temperature
+          range: 6
+          effect: !type:AdjustTemperature
+            amount: -120000
+        - !type:CreateGas
+          gas: Frezon
+          multiplier: 25
+  - type: Tag
+    tags:
+    - WFXenobiologyAuroraExtract
+# Plasma grows two healing reagents, blood grows produce, and water wakes the brambles.
+- type: entity
+  id: WFDewSlimeExtract
+  parent: BaseSlimeExtract
+  name: dew slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#5cc8b0"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: Bicaridine
+          amount: 10
+        - !type:XenobioAdjustSolution
+          reagent: Dermaline
+          amount: 10
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioSpawnEntity
+          entity: RandomProduce
+          number: 3
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSpawnEntity
+          entity: WFVerdaPlantBramble
+          number: 3
+  - type: Tag
+    tags:
+    - WFXenobiologyDewExtract
+# Plasma grows a plant booster, blood perks up the plants round it, and water wakes a thicket of brambles.
+- type: entity
+  id: WFBloomSlimeExtract
+  parent: BaseSlimeExtract
+  name: bloom slime extract
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _WF/Xenobiology/Specific/Xenobiology/extract.rsi
+      state: core
+      color: "#ee8cc8"
+  - type: Reactive
+    reactions:
+    - reagents:
+      - Plasma
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReagent
+        effects:
+        - !type:XenobioAdjustSolution
+          reagent: RobustHarvest
+          amount: 15
+    - reagents:
+      - Blood
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractReaction
+        effects:
+        - !type:XenobioRelayNearby
+          compName: PlantHolder
+          range: 5
+          effect: !type:PlantAdjustHealth
+            amount: 30
+    - reagents:
+      - Water
+      methods:
+      - Touch
+      - Injection
+      effects:
+      - !type:XenobioReaction
+        base: XenobioExtractEvil
+        effects:
+        - !type:Jitter
+          time: 3
+          frequency: 20
+        - !type:XenobioSpawnEntity
+          entity: WFVerdaPlantBramble
+          number: 6
+  - type: Tag
+    tags:
+    - WFXenobiologyBloomExtract

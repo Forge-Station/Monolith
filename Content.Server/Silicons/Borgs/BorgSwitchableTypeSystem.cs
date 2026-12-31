@@ -1,9 +1,11 @@
 using Content.Server.Inventory;
-using Content.Shared.Radio.Components;
 using Content.Shared._CorvaxNext.Silicons.Borgs.Components;
+using Content.Shared._Forge.Sponsor; // Forge-Change
 using Content.Shared.Inventory;
+using Content.Shared.Radio.Components; // Forge-Change
 using Content.Shared.Silicons.Borgs;
 using Content.Shared.Silicons.Borgs.Components;
+using Robust.Shared.Player; // Forge-Change
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -16,6 +18,33 @@ public sealed partial class BorgSwitchableTypeSystem : SharedBorgSwitchableTypeS
 {
     [Dependency] private BorgSystem _borgSystem = default!;
     [Dependency] private ServerInventorySystem _inventorySystem = default!;
+    // Forge-Change-Start
+    [Dependency] private ISharedSponsorManager _sponsors = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<BorgSwitchableTypeComponent, BoundUIOpenedEvent>(OnSelectionOpened);
+    }
+
+    private void OnSelectionOpened(Entity<BorgSwitchableTypeComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        if (!Equals(args.UiKey, BorgSwitchableTypeUiKey.SelectBorgType) || args.Actor != ent.Owner)
+            return;
+
+        var level = TryComp<ActorComponent>(args.Actor, out var actor)
+            ? GetSponsorLevel(actor.PlayerSession)
+            : SponsorLevel.None;
+        _ui.SetUiState(ent.Owner, BorgSwitchableTypeUiKey.SelectBorgType, new BorgSelectTypeState(level));
+    }
+
+    private SponsorLevel GetSponsorLevel(ICommonSession session) =>
+        _sponsors.TryGetSponsor(session.UserId, out var level) ? level : SponsorLevel.None;
+
+    protected override bool CanSelectSubtype(ICommonSession session, BorgSubtypePrototype subtype) =>
+        subtype.IsAvailableTo(GetSponsorLevel(session));
+        // Forge-Change-End
 
     protected override void SelectBorgModule(Entity<BorgSwitchableTypeComponent> ent, ProtoId<BorgTypePrototype> borgType, ProtoId<BorgSubtypePrototype> borgSubtype)
     {

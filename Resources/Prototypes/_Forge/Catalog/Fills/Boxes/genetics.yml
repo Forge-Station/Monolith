@@ -1,0 +1,96 @@
+# Labeled cardboard for the genetics crate. Bottles stay Tiny; links need a wider tray.
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxGeneSeeds
+  name: ent-BoxGeneSeeds
+  description: ent-BoxGeneSeeds.desc
+  components:
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,2,2
+  - type: StorageFill
+    contents:
+    - id: GenePrimerPhysicalChemistryBottle
+    - id: GenePrimerVisionChemistryBottle
+    - id: GenePrimerMetabolismChemistryBottle
+    - id: GenePrimerNeuralChemistryBottle
+    - id: GenePrimerAdaptationChemistryBottle
+    - id: GenePrimerMorphologyChemistryBottle
+  - type: Sprite
+    layers:
+    - state: box
+    - state: bottle
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxGeneLinks
+  name: ent-BoxGeneLinks
+  description: ent-BoxGeneLinks.desc
+  components:
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,3,3
+  - type: StorageFill
+    contents:
+    - id: NucleotideAAChemistryBottle
+    - id: NucleotideCCChemistryBottle
+    - id: NucleotideGGChemistryBottle
+    - id: NucleotideTTChemistryBottle
+    - id: NucleotideFFChemistryBottle
+    - id: NucleotideETChemistryBottle
+    - id: NucleotideHEChemistryBottle
+    - id: NucleotideCGChemistryBottle
+    - id: NucleotideATChemistryBottle
+    - id: NucleotideTAChemistryBottle
+    - id: NucleotideGAChemistryBottle
+    - id: NucleotideTCChemistryBottle
+    - id: NucleotideBDChemistryBottle
+  - type: Sprite
+    layers:
+    - state: box
+    - state: bottle
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxGeneEnzymes
+  name: ent-BoxGeneEnzymes
+  description: ent-BoxGeneEnzymes.desc
+  components:
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,1,1
+  - type: StorageFill
+    contents:
+    - id: RestrictEnzymeIChemistryBottle
+    - id: RestrictEnzymeIIChemistryBottle
+    - id: RestrictEnzymeIIIChemistryBottle
+    - id: RestrictEnzymeIVChemistryBottle
+  - type: Sprite
+    layers:
+    - state: box
+    - state: bottle
+
+- type: entity
+  parent: BoxCardboard
+  id: BoxGeneReagents
+  name: ent-BoxGeneReagents
+  description: ent-BoxGeneReagents.desc
+  components:
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,1,1
+  - type: StorageFill
+    contents:
+    - id: UnstableMutagenChemistryBottle
+    - id: GenePolymeraseChemistryBottle
+    - id: GeneLigaseChemistryBottle
+    - id: GeneNucleaseChemistryBottle
+  - type: Sprite
+    layers:
+    - state: box
+    - state: bottle

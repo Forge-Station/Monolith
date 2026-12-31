@@ -5,7 +5,9 @@ cargo-console-menu-account-name-label = Имя аккаунта:{ " " }
 cargo-console-menu-account-name-none-text = Нет
 cargo-console-menu-shuttle-name-label = Название шаттла:{ " " }
 cargo-console-menu-shuttle-name-none-text = Нет
-cargo-console-menu-points-label = Кредиты:{ " " }
+# Forge-Change-Start: credits are called thalers
+cargo-console-menu-points-label = Талеры:{ " " }
+# Forge-Change-End
 cargo-console-menu-shuttle-status-label = Статус шаттла:{ " " }
 cargo-console-menu-shuttle-status-away-text = Отбыл
 cargo-console-menu-order-capacity-label = Объём заказов:{ " " }
@@ -57,8 +59,10 @@ cargo-console-menu-account-action-button = Перевести
 cargo-console-menu-toggle-account-lock-button = Переключить лимит перевода
 cargo-console-menu-account-action-option-withdraw = Снять наличные
 cargo-console-menu-account-action-option-transfer = Перевести средства на {$code}
-cargo-console-fund-withdraw-broadcast = [bold]{$name} снял(а) {$amount} кредитов со счёта {$name1} [{$code1}][/bold]
-cargo-console-fund-transfer-broadcast = [bold]{$name} перевёл(а) {$amount} кредитов со счёта {$name1} [{$code1}] на счёт {$name2} [{$code2}][/bold]
+# Forge-Change-Start: credits are called thalers
+cargo-console-fund-withdraw-broadcast = [bold]{$name} снял(а) {$amount} талеров со счёта {$name1} [{$code1}][/bold]
+cargo-console-fund-transfer-broadcast = [bold]{$name} перевёл(а) {$amount} талеров со счёта {$name1} [{$code1}] на счёт {$name2} [{$code2}][/bold]
+# Forge-Change-End
 cargo-console-fund-transfer-user-unknown = Неизвестный
 cargo-console-paper-reason-default = Не указана
 cargo-console-paper-approver-default = Самостоятельно

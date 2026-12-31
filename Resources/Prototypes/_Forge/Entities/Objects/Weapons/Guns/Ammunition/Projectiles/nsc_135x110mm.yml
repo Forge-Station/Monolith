@@ -9,7 +9,11 @@
       types:
         Piercing: 70
         Structural: 400
-    ignoreResistances: true
+    # Forge-Change-Start: plate model - armour-piercing drives a share through the plate instead of ignoring armour
+    armorPenetration: 1.0
+  - type: ForgePlateBypass
+    fraction: 0.25
+    # Forge-Change-End
     penetrationThreshold: 400
     penetrationDamageTypeRequirement:
     - Structural

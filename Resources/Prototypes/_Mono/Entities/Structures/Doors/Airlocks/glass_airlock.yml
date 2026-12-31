@@ -94,3 +94,14 @@
   - type: ContainerFill
     containers:
       board: [ DoorElectronicsMieyoLiason ]
+
+# Forge-Change-Start: Underground prototypes used by POI maps
+- type: entity
+  parent: AirlockSyndicateGlass
+  id: AirlockUndergroundGlass
+  suffix: Underground, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsUnderground ]
+# Forge-Change-End

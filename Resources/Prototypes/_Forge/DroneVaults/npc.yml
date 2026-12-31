@@ -1,0 +1,39 @@
+# Ship AI of drones that guard a vault: attack what comes near it, otherwise hold beside it.
+# DroneVaultSystem gives these to the cores of a vault's guards and sets DroneVaultHome.
+
+- type: htnCompound
+  id: ForgeDroneVaultAttackerCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: AttackerShuttleSmartCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: ForgeDroneVaultReturnCompound
+
+- type: htnCompound
+  id: ForgeDroneVaultRammerCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: RammerShuttleSmartCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: ForgeDroneVaultReturnCompound
+
+- type: htnCompound
+  id: ForgeDroneVaultReturnCompound
+  branches:
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: DroneVaultHome
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:ShipMoveToOperator
+        shutdownState: TaskFinished
+        removeKeyOnFinish: false
+        finishOnCollide: false
+        inRangeMaxSpeed: 1
+        range: 250
+        rangeTolerance: 100
+        targetKey: DroneVaultHome

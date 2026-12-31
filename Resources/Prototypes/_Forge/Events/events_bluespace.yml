@@ -77,8 +77,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
-        minimumDistance: 2500
-        maximumDistance: 3500
+        minimumDistance: 10000
+        maximumDistance: 16000
         addComponents:
         - type: Gravity
           enabled: true
@@ -121,8 +121,8 @@
         - station-event-bluespace-name-BrokenMcDelivery
         minCount: 2
         maxCount: 3
-        minimumDistance: 1500
-        maximumDistance: 2500
+        minimumDistance: 4000
+        maximumDistance: 8000
         addComponents:
         - type: IFF
         - type: LinkedLifecycleGridParent
@@ -157,8 +157,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SyndicateWeaponsCache
-        minimumDistance: 1500
-        maximumDistance: 2500
+        minimumDistance: 10000
+        maximumDistance: 16000
         addComponents:
         - type: Gravity
           enabled: true
@@ -199,8 +199,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 2500
-        maximumDistance: 3500
+        minimumDistance: 10000
+        maximumDistance: 16000
         addComponents:
         - type: Gravity
           enabled: true
@@ -241,8 +241,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
-        minimumDistance: 1500
-        maximumDistance: 2500
+        minimumDistance: 6000
+        maximumDistance: 12000
         addComponents:
         - type: Gravity
           enabled: true
@@ -284,8 +284,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-SecureNTVault
-        minimumDistance: 1500
-        maximumDistance: 2500
+        minimumDistance: 6000
+        maximumDistance: 12000
         addComponents:
         - type: Gravity
           enabled: true
@@ -327,8 +327,8 @@
       grid: !type:BluespaceGridSpawnGroup
         nameLoc:
         - station-event-bluespace-name-UnidentifiedVessel
-        minimumDistance: 1500
-        maximumDistance: 2500
+        minimumDistance: 24000
+        maximumDistance: 32000
         addComponents:
         - type: Gravity
           enabled: true

@@ -23,6 +23,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - ForgeArmorPlatesStatic # Forge-Change: armour plates T1-T2 are open
     - StaticAmmoRecipePack
     - NFMercenaryTechfabDeprecatedStatic
     - NFEngineeringTechfabDeprecatedStatic # Forge-Change
@@ -30,6 +31,7 @@
     - StaticGrenades
     - MonoAttachmentsStatic
     dynamicPacks:
+    - ForgeArmorPlatesT3 # Forge-Change: armour plates T3 come with research
     # Empire start
     - HardsuitEmpirePack
     - WeaponEmpirePack
@@ -125,6 +127,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - ForgeArmorPlatesStatic # Forge-Change: armour plates T1-T2 are open
     - StaticAmmoRecipePack
     - NFMercenaryTechfabDeprecatedStatic
     - RoundstartShipgunAmmo
@@ -132,6 +135,7 @@
     - MonoAttachmentsStatic
     - MonoUSSPStatic
     dynamicPacks:
+    - ForgeArmorPlatesT3 # Forge-Change: armour plates T3 come with research
     # USSP start
     - MonoUSSPArmorDynamic
     - MonoUSSPMiscDynamic
@@ -192,6 +196,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - ForgeArmorPlatesStatic # Forge-Change: armour plates T1-T2 are open
     - StaticAmmoRecipePack
     - NFMercenaryTechfabDeprecatedStatic
     - RoundstartShipgunAmmo
@@ -199,6 +204,7 @@
     - MonoAttachmentsStatic
     - MonoViperGroupStatic
     dynamicPacks:
+    - ForgeArmorPlatesT3 # Forge-Change: armour plates T3 come with research
     # Viper Group start
     - MonoViperGroupDynamic
     # Universal shit (stuff like shipgun ammo)
@@ -255,6 +261,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - ForgeArmorPlatesStatic # Forge-Change: armour plates T1-T2 are open
     - StaticAmmoRecipePack
     - RoundstartShipgunAmmo
     - StaticGrenades
@@ -262,6 +269,7 @@
     - MonoMMCProductionStatic
     - MonoMMCGearStatic
     dynamicPacks:
+    - ForgeArmorPlatesT3 # Forge-Change: armour plates T3 come with research
     # Universal shit (stuff like shipgun ammo)
     - UniversalRailgunAmmo
     - UniversalMissileAmmo

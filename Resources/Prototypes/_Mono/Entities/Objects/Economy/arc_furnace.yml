@@ -63,7 +63,7 @@
     sprite: _Mono/Objects/Materials/bayponents.rsi
     state: "armor1_broken"
   - type: StaticPrice
-    price: 500
+    price: 300 #Forge-Change
   - type: Destructible
     thresholds:
     - trigger:

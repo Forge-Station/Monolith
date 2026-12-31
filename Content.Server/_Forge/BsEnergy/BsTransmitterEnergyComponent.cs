@@ -33,6 +33,10 @@ public sealed partial class BsTransmitterEnergyComponent : Component
     [DataField]
     public float Money;
 
+    /// <summary>Passive income not yet paid to the company holding the POI.</summary>
+    [ViewVariables]
+    public float TreasuryMoney;
+
     // -1 means the limit was never changed and resolves to MaxConnected.
     // It must stay untouched on spawn: writing it fails UninitializedSaveTest.
     // 0 is a real limit.

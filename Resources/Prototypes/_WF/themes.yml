@@ -1,0 +1,27 @@
+# Forge-Change: cyan on blue-grey glass, mirrors WolfgateSkins.Futurist
+- type: uiTheme
+  id: WFTheme
+  path: /Textures/_WF/Stylesheets/Interface/Wolfgate/
+  colors:
+    whiteText: "#E6EDF3"
+    slotSelectedGold: "#46D7FF"
+    slotColor: "#0E141B"
+    slotOutline: "#2A3B4D"
+    slotText: "#8A9BAB"
+    nanoGold: "#46D7FF"
+    goodGreenFore: "#3CE39B"
+    concerningOrangeFore: "#FFB547"
+    dangerousRedFore: "#FF4D5E"
+- type: uiTheme
+  id: WFRetroTheme
+  path: /Textures/_WF/Stylesheets/Interface/WolfgateRetro/
+  colors:
+    whiteText: "#EDE6D2"
+    slotSelectedGold: "#F2A54A"
+    slotColor: "#1C1B18"
+    slotOutline: "#4B4739"
+    slotText: "#A39E8C"
+    nanoGold: "#F2A54A"
+    goodGreenFore: "#A6C85A"
+    concerningOrangeFore: "#F2C14E"
+    dangerousRedFore: "#E0645A"

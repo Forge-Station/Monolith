@@ -13,6 +13,10 @@ public sealed class GeneticDamageModifierSystem : EntitySystem
 
     private void OnModify(Entity<GeneticDamageModifierComponent> ent, ref DamageModifyEvent args)
     {
-        args.Damage *= ent.Comp.Coefficient;
+        var product = ent.Comp.Factors.Count == 0 ? ent.Comp.Coefficient : 1f;
+        foreach (var factor in ent.Comp.Factors.Values)
+            product *= factor;
+
+        args.Damage *= product;
     }
 }

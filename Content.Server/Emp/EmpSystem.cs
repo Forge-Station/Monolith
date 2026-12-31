@@ -17,6 +17,7 @@ using Robust.Shared; // Frontier: EMP Blast PVS
 using Content.Shared.Verbs; // Frontier: examine verb
 using Robust.Shared.Utility; // Frontier: examine verb
 using Content.Server.Examine; // Frontier: examine verb
+using Robust.Shared.Timing; // WOLFGATE: EMP trigger guard
 
 namespace Content.Server.Emp;
 
@@ -27,8 +28,14 @@ public sealed partial class EmpSystem : SharedEmpSystem
     [Dependency] private PvsOverrideSystem _pvs = default!; // Frontier: EMP Blast PVS
     [Dependency] private IConfigurationManager _cfg = default!; // Frontier: EMP Blast PVS
     [Dependency] private ExamineSystem _examine = default!; // Frontier: examine verb
+    [Dependency] private IGameTiming _timing = default!; // WOLFGATE: EMP trigger guard
 
     public const string EmpPulseEffectPrototype = "EffectEmpBlast"; // Frontier: EffectEmpPulse
+
+    // WOLFGATE START: the tick and entities of the EMP trigger guard in HandleEmpTrigger
+    private GameTick _wgPulsedTick;
+    private readonly HashSet<EntityUid> _wgPulsedThisTick = new();
+    // WOLFGATE END
 
     public override void Initialize()
     {
@@ -84,6 +91,27 @@ public sealed partial class EmpSystem : SharedEmpSystem
 
     private void HandleEmpTrigger(EntityUid uid, EmpOnTriggerComponent comp, TriggerEvent args)
     {
+        // WOLFGATE START: one pulse per entity per tick; a trigger-on-collide round fired once per body it overlapped
+        if (_wgPulsedTick != _timing.CurTick)
+        {
+            _wgPulsedTick = _timing.CurTick;
+            _wgPulsedThisTick.Clear();
+        }
+
+        if (!_wgPulsedThisTick.Add(uid))
+        {
+            args.Handled = true;
+            return;
+        }
+
+        // Nothing to pulse in nullspace, and its sound has no coordinates to play at.
+        if (_transform.GetMapCoordinates(uid).MapId == MapId.Nullspace)
+        {
+            args.Handled = true;
+            return;
+        }
+        // WOLFGATE END
+
         EmpPulse(_transform.GetMapCoordinates(uid), comp.Range, comp.EnergyConsumption, TimeSpan.FromSeconds(comp.DisableDuration));
         args.Handled = true;
     }

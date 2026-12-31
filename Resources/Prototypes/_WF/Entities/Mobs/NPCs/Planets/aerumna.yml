@@ -1,0 +1,63 @@
+# A shadow cat that counts as a mob, so the wildlife system keeps it.
+- type: entity
+  parent: MobCatShadow
+  id: WFMobShadowCat
+  components:
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      12: Dead
+# A slug that glows green; it lights its own way through the forest and runs from nothing.
+- type: entity
+  parent: MobSlug
+  id: WFMobGlowSlug
+  components:
+  - type: Sprite
+    color: "#9dffb8"
+  - type: PointLight
+    radius: 2
+    energy: 1.2
+    color: "#8affc0"
+    castShadows: false
+# An ore crab that has grown dense in 3 g: slow, with a claw that hits like a boulder.
+- type: entity
+  parent: MobIronCrabNF
+  id: WFMobGravityCrab
+  components:
+  - type: Sprite
+    color: "#7a7590"
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.9
+    baseSprintSpeed: 1.1
+  - type: MeleeWeapon
+    attackRate: 0.6
+    damage:
+      types:
+        Blunt: 20
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Alive
+      220: Dead
+  - type: Stamina
+    critThreshold: 220
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 220
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SteelOre1:
+            min: 5
+            max: 9
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

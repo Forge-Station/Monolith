@@ -12,3 +12,49 @@
   parent: BaseCircuitboardRecipe
   id: GeneticsServerMachineCircuitboard
   result: GeneticsServerMachineCircuitboard
+
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: PcrCyclerMachineCircuitboard
+  result: PcrCyclerMachineCircuitboard
+
+- type: latheRecipe
+  id: GeneSampler
+  result: GeneSampler
+  completetime: 2
+  materials:
+    Steel: 300
+    Glass: 200
+    Plastic: 200
+
+- type: latheRecipe
+  id: EmptyPlasmid
+  result: EmptyPlasmid
+  completetime: 2
+  materials:
+    Glass: 100
+    Plastic: 50
+
+- type: latheRecipe
+  id: CulturePlate
+  result: CulturePlate
+  completetime: 2
+  materials:
+    Glass: 100
+    Plastic: 100
+
+- type: latheRecipe
+  id: GeneSampleRack
+  result: GeneSampleRack
+  completetime: 2
+  materials:
+    Steel: 200
+    Plastic: 50
+
+- type: latheRecipePack
+  id: GeneticsLabStatic
+  recipes:
+  - GeneSampler
+  - EmptyPlasmid
+  - CulturePlate
+  - GeneSampleRack

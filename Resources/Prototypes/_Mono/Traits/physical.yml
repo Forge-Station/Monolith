@@ -15,9 +15,11 @@
   cost: 6
   mutuallyExclusiveTraits:
   - Lethargy
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   speciesBlacklist:
   - Oni
-  - IPC
   components:
   - type: Vigor
 
@@ -46,8 +48,9 @@
   cost: -2
   mutuallyExclusiveTraits:
   - Tenacity
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   components:
   - type: GlassJaw
 
@@ -60,8 +63,9 @@
   mutuallyExclusiveTraits:
   - GlassJaw
   - OsteogenesisImperfecta
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   components:
   - type: Tenacity
 
@@ -74,8 +78,9 @@
   mutuallyExclusiveTraits:
   - WillToDie
   - Redshirt
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -90,8 +95,9 @@
   cost: -1
   mutuallyExclusiveTraits:
   - WillToLive
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -129,8 +135,9 @@
   cost: -6
   mutuallyExclusiveTraits:
   - Tenacity
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -144,8 +151,9 @@
   description: trait-hemophilia-desc
   category: Physical
   cost: -4
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -158,8 +166,9 @@
   description: trait-voracious-desc
   category: Physical
   cost: 1
-  speciesBlacklist:
-    - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -173,8 +182,10 @@
   description: trait-bionic-spinarette-desc
   category: Physical
   cost: 2
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   speciesBlacklist:
-    - IPC
     - Arachnid
   blacklist:
     components:
@@ -233,8 +244,10 @@
   cost: 6
   mutuallyExclusiveTraits:
   - AlcoholTolerance
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   speciesBlacklist:
-  - IPC
   - Dwarf
   blacklist:
     components:
@@ -250,8 +263,9 @@
   cost: -8
   mutuallyExclusiveTraits:
   - WillToLive
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -316,8 +330,9 @@
   description: trait-hardened-lymphocytes-desc
   category: Physical
   cost: 4
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -358,9 +373,11 @@
   mutuallyExclusiveTraits:
   - LightweightDrunk
   - LiquorLifeline
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   speciesBlacklist:
   - Dwarf
-  - IPC
   blacklist:
     components:
     - BorgChassis
@@ -376,8 +393,9 @@
   cost: 6
   mutuallyExclusiveTraits:
   - Hemophilia
-  speciesBlacklist:
-  - IPC
+# WOLFGATE(Biotype): synthetic bodies can't take this, whatever the species
+  biotypeBlacklist:
+  - Synthetic
   blacklist:
     components:
     - BorgChassis
@@ -401,6 +419,7 @@
   - Chitinid
   - Oni
   - Vulpkanin
+  - Canine # Wolfgate: Canine is a Vulpkanin copy
   - Vox
   - Diona
   - Moth
@@ -428,3 +447,26 @@
       groups:
         Brute: -1.5
         Burn: -2
+    # WOLFGATE(Wolfmed): the drones repair a chassis too; flesh-only mending left every chassis wound open
+    mendCapabilities: [ Biological, Mechanical, Electrical ]
+
+- type: trait
+  id: Heretic
+  name: trait-heretic-name
+  description: trait-heretic-desc
+  category: Physical
+  cost: 0
+  newbieBlocked: true
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: AddComponentsAfterTime
+    excludedCompanies:
+    - PDV
+    addComponentsOnSelection:
+    - type: Contraband
+      hideValues: true
+      turnInValues:
+        Doubloon: 250
+    - type: Heretic

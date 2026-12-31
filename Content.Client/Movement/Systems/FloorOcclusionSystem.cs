@@ -45,7 +45,8 @@ public sealed partial class FloorOcclusionSystem : SharedFloorOcclusionSystem
 
     private void SetShader(Entity<SpriteComponent?> sprite, bool enabled)
     {
-        if (!_spriteQuery.Resolve(sprite.Owner, ref sprite.Comp, false))
+        if (!_spriteQuery.Resolve(sprite.Owner, ref sprite.Comp, false) ||
+            sprite.Comp.LifeStage < ComponentLifeStage.Initialized) // Forge-Change: avoid pre-init PostShader warning
             return;
 
         var shader = _proto.Index<ShaderPrototype>("HorizontalCut").Instance();

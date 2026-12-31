@@ -17,6 +17,15 @@
   - OperatingTableCircuitboard
   - ClothingHandsGlovesSurgical
   - AutodocUpgradeKitBluespace
+  # WOLFGATE(Wolfmed) START: AUTODOC: S.A.M. and its programs are tier 3
+  - WFAutodocMachineCircuitboard
+  - WFAutodocProgramDiskTransplant
+  - WFAutodocProgramDiskLimb
+  - WFAutodocProgramDiskNeuro
+  - WFAutodocProgramDiskCavity
+  - WFAutodocDefibModule
+  - WFAutodocAutofixModule
+  # WOLFGATE END
   technologyPrerequisites:
   - CyberneticEnhancements
   position: -2, 13

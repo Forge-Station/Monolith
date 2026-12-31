@@ -1,0 +1,90 @@
+# The first unsanctioned Kyphrus world. Static biomass avoids unbounded kudzu growth.
+- type: planetPalette
+  id: WFPaletteCarcinoma
+  color1: '#281013'
+  color2: '#772B36'
+  color3: '#C17A73'
+  color4: '#D8ACA0'
+- type: planetType
+  id: WFPlanetCarcinoma
+  name: Carcinoma
+  shader: RockyPlanet
+  earthMass: 1.0
+  rotation: 0.8
+  palette: WFPaletteCarcinoma
+  atmosphere: StandardAtmosphere
+  customData:
+    floats:
+      terrainScale: 1.0
+      macroFrequency: 3.75
+      macroAmplitude: 0.75
+      ridgeFrequency: 1.0
+      ridgeAmplitude: 3.0
+      detailFrequency: 7.5
+      detailAmplitude: 0.25
+      polarCapColor: 0.875
+      polarCapCoverage: 0.0
+- type: wfPlanetSurface
+  id: WFSurfaceCarcinoma
+  planetType: WFPlanetCarcinoma
+  ground: WFCarcinomaSurface
+  airLayers: 3
+  cloudLayer: false
+  orbitRange: 2000
+  buildAtRoundStart: true
+  sanctioned: false
+  climate: wf-planet-scan-climate-carcinoma
+  hazards:
+  - wf-planet-scan-hazard-blood-storms
+  - wf-planet-scan-hazard-biohazard
+  - wf-planet-scan-hazard-wildlife
+  gravity: 1
+  radius: 192
+  pois: WFPoisCarcinoma
+  seed: 20260918
+  networkComponents:
+  # The planet breathes out carbon dioxide (_WF/PlanetVents): 3 kPa oxygen, 12 kPa nitrogen and 90 kPa carbon dioxide at
+  # 37 °C, 105 kPa in all. Nobody breathes it without internals but the world's own life.
+  - type: MapAtmosphere
+    space: false
+    mixture:
+      volume: 2500
+      immutable: true
+      temperature: 310.15
+      moles: [2.908408, 11.633631, 87.252232]
+  - type: WFPlanetNatives
+    tables:
+    - WFFaunaCarcinoma
+    - WFFaunaCarcinomaBone
+    - WFFaunaCarcinomaMarsh
+    - WFFaunaCarcinomaHive
+    - WFFaunaCarcinomaShore
+    - WFCavernFaunaCarcinoma
+    - WFCavernFaunaCarcinomaStomach
+    - WFCavernFaunaCarcinomaNerve
+    - WFCavernFaunaCarcinomaOssuary
+    - WFCavernFaunaCarcinomaBlood
+    - WFTunnelLurkersCarcinoma
+    breeds: [WFCarcinomaMutation, WFMetastaticMutation]
+  groundComponents:
+  - type: CEZLevelRoof
+  - type: CEZGroundLayer
+  airComponents:
+  - type: MapLight
+    ambientLightColor: "#b47c78"
+  - type: Gravity
+    enabled: true
+    inherent: true
+  orbitComponents:
+  - type: MapLight
+    ambientLightColor: "#2a3340"
+- type: planet
+  id: WFCarcinomaSurface
+  biome: WFBiomeCarcinoma
+  mapName: wf-planet-carcinoma-surface
+  mapLight: "#c88f87"
+  atmosphere:
+    volume: 2500
+    immutable: true
+    temperature: 310.15
+    moles: [2.908408, 11.633631, 87.252232]

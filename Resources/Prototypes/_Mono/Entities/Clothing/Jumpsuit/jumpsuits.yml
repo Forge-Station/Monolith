@@ -666,3 +666,58 @@
   - type: SuitSensor
     randomMode: false
     mode: SensorCords # welcome to the company
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformPDVInfantry
+  name: PD infantry field suit
+  description: Form-fitting fatigues for PD infantry.
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/Uniforms/Jumpsuit/pdv.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Uniforms/Jumpsuit/pdv.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorOff
+
+- type: entity
+  parent: ClothingUniformTSFMCForest
+  id: ClothingUniformTSFMCForestCrocus
+  suffix: Crocus
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.05
+
+- type: entity
+  parent: ClothingUniformBase
+  id: ClothingUniformTSFMCForest
+  name: TSFMC type-47F combat uniform
+  description: A combat uniform in TSF Type-47F forest camouflage. Its outfitted with a blue TSF flag armband.
+  components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _Mono/Clothing/Uniforms/Jumpsuit/tsfmc_digital_forest.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Uniforms/Jumpsuit/tsfmc_digital_forest.rsi
+  - type: SuitSensor
+    randomMode: false
+    mode: SensorVitals
+
+- type: entity
+  parent: ClothingUniformTSFMCDesert
+  id: ClothingUniformTSFMCDesertCrocus
+  suffix: Crocus
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.05
+
+- type: entity
+  parent: ClothingUniformPDVInfantry
+  id: ClothingUniformPDVInfantryCrocus
+  suffix: Crocus
+  components:
+  - type: TemperatureProtection
+    heatingCoefficient: 1.1
+    coolingCoefficient: 0.05

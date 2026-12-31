@@ -70,7 +70,7 @@
   parent: BaseMagazinePistolCaselessRifle
   components:
   - type: BallisticAmmoProvider
-    proto: ForgeCartridgeRifle25Rubber
+    proto: Cartridge57x28mmRubber
     capacity: 10
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_pistol_mag.rsi
@@ -102,7 +102,7 @@
   parent: BaseMagazineCaselessRifle
   components:
   - type: BallisticAmmoProvider
-    proto: ForgeCartridgeRifle25Rubber
+    proto: Cartridge57x28mmRubber
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_rifle_mag.rsi
     layers:
@@ -117,7 +117,7 @@
   parent: BaseMagazineCaselessRifle
   components:
   - type: BallisticAmmoProvider
-    proto: ForgeCartridgeRifle25Rubber
+    proto: Cartridge57x28mmRubber
     capacity: 20
   - type: Sprite
     sprite: _NF/Objects/Weapons/Guns/Ammunition/Magazine/CaselessRifle/caseless_rifle_mag_short.rsi

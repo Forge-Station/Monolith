@@ -33,9 +33,6 @@ company-nexus-description =
 
     В суровых условиях космического пространства, альянс вынужден иметь свои войска, преимущественно состоящих из простых наёмников, которым хорошо заплатили, в целях защиты своих интересов в регионе.
 
-company-nexus-note = [bold][color=#0f3b62]«Nexus»[/color] негативно относится к [color=#971f47]Paycheck Bratva[/color], [color=#B01340]СССП(К)[/color] и [color=#52326A]Ullman Industries[/color] но их отношения ещё не перешли грань.
-    Компания [color=#0f3b62]«Nexus»[/color] поддерживает дружеские отношения с [color=#0A3161]Universal States of America[/color], [color=#FC7303]Harmony Medical Enterprises[/color], [color=#7E72B2]Aetherion Dynamics[/color], [color=#9573AF]Nosske-Eien[/color] и [color=#B82121]Viper Group[/color].[/bold]
-
 nexus-encrypt-key-desc = Ключ шифрования для корпоративного канала нексуса.
 
 company-techniclogistic-description = [color=#83489d]TechnicLogistic[/color] — автономная корпорация, которая обладающая собственной подконтрольной территорией в пределах [italic][color=#e3e4e4]Свободной Экономической Зоны[/color][/italic].
@@ -44,8 +41,6 @@ company-techniclogistic-description = [color=#83489d]TechnicLogistic[/color] —
     В организации также есть система званий схожая с имперской, последние можно получить за успешную работу в компании или идя по военной сфере за соответствующие заслуги.
     Корпорация ведет тесное сотрудничество с армией [color=#047ABD]Транс-Солнечной Федерации[/color], благодаря этому обладает рядом передовых технологий в области исследований Блюспейса.
     На текущий момент находится в состоянии замороженного конфликта с [color=#C97D7D]Drake Industries[/color] и [color=#92a2a1]Steel Hammer Manufacturing[/color].
-
-techniclogistic-company-note = [bold][color=#83489d]TechnicLogistic[/color] негативно относится к [color=#C97D7D]Drake Industries[/color] и [color=#92a2a1]Steel Hammer Manufacturing[/color], но их отношения ещё не перешли грань.[/bold]
 
 # Faction-company
 renegate-resistance-description =

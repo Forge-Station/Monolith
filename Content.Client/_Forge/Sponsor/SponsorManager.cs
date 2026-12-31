@@ -12,6 +12,7 @@ public sealed partial class SponsorManager : ISharedSponsorManager
     public void Initialize()
     {
         _netMgr.RegisterNetMessage<MsgSyncSponsorData>(OnSponsorDataReceived);
+        _netMgr.Disconnect += (_, _) => _sponsors.Clear();
     }
 
     private void OnSponsorDataReceived(MsgSyncSponsorData message)

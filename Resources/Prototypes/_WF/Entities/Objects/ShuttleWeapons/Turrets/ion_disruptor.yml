@@ -1,0 +1,22 @@
+- type: entity
+  id: WFIonDisruptor
+  parent: WeaponTurretM220
+  suffix: Small, Raider
+  components:
+  - type: Gun
+    fireRate: 0.125
+    projectileSpeed: 120
+  - type: ProjectileBatteryAmmoProvider
+    proto: WFIonDisruptorBolt
+    fireCost: 4000
+  - type: Battery
+    maxCharge: 16000
+    startingCharge: 16000
+  - type: BatterySelfRecharger
+    autoRecharge: true
+    autoRechargeRate: 500
+  - type: ShipGunClass
+    shipClass: Light
+  - type: HardpointAnchorableOnly
+    class: Universal
+    size: Light

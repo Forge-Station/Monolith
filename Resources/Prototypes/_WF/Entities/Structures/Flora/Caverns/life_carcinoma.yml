@@ -1,0 +1,84 @@
+# ---- Produce ----------------------------------------------------------------------------------------------------
+
+# Eat it for bicaridine and kelotane; cut it for a poultice like any herb.
+- type: entity
+  parent: WFHealingHerbBase
+  id: WFGastricMoss
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/aloe.rsi
+    state: produce
+    color: "#c4d070"
+# Two cook into mushroom soup like any foraged mushroom.
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFMarrowCap
+  components:
+  - type: Sprite
+    color: "#f1dfc4"
+# ---- Plants -----------------------------------------------------------------------------------------------------
+
+# Moss on the stomach wall, thriving in the bile. Pick it and eat it or bind it on a wound.
+- type: entity
+  parent: BaseFlora
+  id: WFCavernGastricMossPlant
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: garden
+      color: "#c4d070"
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6", color: "#6e7448" }
+          False: { scale: "1,1", color: "#c4d070" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1.5
+    regrowTime: 720
+    harvestSound:
+      collection: WFFloraWetSquelch
+    table: !type:AllSelector
+      children:
+      - id: WFGastricMoss
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# A polyp on the stomach wall that spits digestive acid at what comes within sight.
+- type: entity
+  parent: BaseFlora
+  id: WFCavernAcidPolyp
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: Structures/Decoration/flesh_decoration.rsi
+    drawdepth: FloorObjects
+    layers:
+    - state: closed
+      color: "#d4dc7a"
+      map: ["polyp"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        polyp:
+          Idle: { state: closed, color: "#d4dc7a" }
+          Armed: { state: open, color: "#eaff8a" }
+          Spent: { state: closed, color: "#d4dc7a" }
+  - type: WFReactiveFlora
+    behaviour: Spit
+    range: 5
+    cooldown: 8
+    checkInterval: 0.5
+    activeTime: 1
+    projectile: WFCavernAcidSpit
+    projectileSpeed: 8
+    sound:
+      collection: WFFloraSpit
+    ignoreFactions: [Chimera, AberrantFleshExpeditionNF]

@@ -1,0 +1,307 @@
+#region Ballistic turret
+#USSP
+- type: constructionGraph
+  id: WeaponTurretUSSPPackingGraph
+  start: WeaponTurretUSSPPacked
+  graph:
+  - node: WeaponTurretUSSPPacked
+    entity: WeaponTurretUSSP
+    edges:
+    - to: WeaponTurretUSSPPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretUSSPPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Viper
+- type: constructionGraph
+  id: WeaponTurretViperPackingGraph
+  start: WeaponTurretViperPacked
+  graph:
+  - node: WeaponTurretViperPacked
+    entity: WeaponTurretViper
+    edges:
+    - to: WeaponTurretViperPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretViperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Mercenary
+- type: constructionGraph
+  id: WeaponTurretMercenaryPackingGraph
+  start: WeaponTurretMercenaryPacked
+  graph:
+  - node: WeaponTurretMercenaryPacked
+    entity: WeaponTurretMercenary
+    edges:
+    - to: WeaponTurretMercenaryPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretMercenaryPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Adventure
+- type: constructionGraph
+  id: WeaponTurretAdventurerPackingGraph
+  start: WeaponTurretAdventurerPacked
+  graph:
+  - node: WeaponTurretAdventurerPacked
+    entity: WeaponTurretAdventurer
+    edges:
+    - to: WeaponTurretAdventurerPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretAdventurerPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Shotgun
+#USSP
+- type: constructionGraph
+  id: WeaponTurretUSSPShotgunPackingGraph
+  start: WeaponTurretUSSPShotgunPacked
+  graph:
+  - node: WeaponTurretUSSPShotgunPacked
+    entity: WeaponTurretUSSPShotgun
+    edges:
+    - to: WeaponTurretUSSPShotgunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretUSSPShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Viper
+- type: constructionGraph
+  id: WeaponTurretVGShotgunPackingGraph
+  start: WeaponTurretVGShotgunPacked
+  graph:
+  - node: WeaponTurretVGShotgunPacked
+    entity: WeaponTurretVGShotgun
+    edges:
+    - to: WeaponTurretVGShotgunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretVGShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Mercenary
+- type: constructionGraph
+  id: WeaponTurretMercenaryShotgunPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretMercenaryShotgun
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretMercenaryShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Adventure
+- type: constructionGraph
+  id: WeaponTurretAdventurerShotgunPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretAdventurerShotgun
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretAdventurerShotgunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Sniper
+#USSP
+- type: constructionGraph
+  id: WeaponTurretUSSPSniperPackingGraph
+  start: WeaponTurretUSSPSniperPacked
+  graph:
+  - node: WeaponTurretUSSPSniperPacked
+    entity: WeaponTurretUSSPSniper
+    edges:
+    - to: WeaponTurretUSSPSniperPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretUSSPSniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Viper
+- type: constructionGraph
+  id: WeaponTurretVGSniperPackingGraph
+  start: WeaponTurretVGSniperPacked
+  graph:
+  - node: WeaponTurretVGSniperPacked
+    entity: WeaponTurretVGSniper
+    edges:
+    - to: WeaponTurretVGSniperPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretVGSniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Mercenary
+- type: constructionGraph
+  id: WeaponTurretMercenarySniperPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretMercenarySniper
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretMercenarySniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Adventure
+- type: constructionGraph
+  id: WeaponTurretAdventurerSniperPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretAdventurerSniper
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretAdventurerSniperPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#region Machine
+#USSP
+- type: constructionGraph
+  id: WeaponTurretUSSPMachinegunPackingGraph
+  start: WeaponTurretUSSPMachinegunPacked
+  graph:
+  - node: WeaponTurretUSSPMachinegunPacked
+    entity: WeaponTurretUSSPMachinegun
+    edges:
+    - to: WeaponTurretUSSPMachinegunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretUSSPMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Viper
+- type: constructionGraph
+  id: WeaponTurretVGMachinegunPackingGraph
+  start: WeaponTurretVGMachinegunPacked
+  graph:
+  - node: WeaponTurretVGMachinegunPacked
+    entity: WeaponTurretVGMachinegun
+    edges:
+    - to: WeaponTurretVGMachinegunPacked
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretVGMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Mercenary
+- type: constructionGraph
+  id: WeaponTurretMercenaryMachinegunPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretMercenaryMachinegun
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretMercenaryMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14
+
+#Adventure
+- type: constructionGraph
+  id: WeaponTurretAdventurerMachinegunPackingGraph
+  start: packed
+  graph:
+  - node: packed
+    entity: WeaponTurretAdventurerMachinegun
+    edges:
+    - to: packed
+      completed:
+      - !type:SpawnPrototype
+        prototype: WeaponTurretAdventurerMachinegunPacked
+        amount: 1
+      - !type:EmptyAllContainers
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 14

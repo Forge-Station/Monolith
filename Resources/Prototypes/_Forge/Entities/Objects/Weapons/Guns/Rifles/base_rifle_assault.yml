@@ -89,22 +89,21 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineRifle20
+        startingItem: Magazine556x45mmFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
         whitelist: &mag20Whitelist
           tags:
-            - ForgeMagazineRifle20
-            - ForgeMagazineDrumRifle20
+            - Magazine556x45mmFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber20Standard
         name: Chamber
-        startingItem: ForgeCartridgeRifle20
+        startingItem: Cartridge556x45mmFMJ
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgeRifle20
+            - Cartridge556x45mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponRifleAssaultChamber20Rubber
@@ -115,7 +114,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineRifle20Rubber
+        startingItem: Magazine556x45mmRubber
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
@@ -123,11 +122,11 @@
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: ForgeCartridgeRifle20Rubber
+        startingItem: Cartridge556x45mmRubber
         priority: 1
         whitelist:
           tags:
-            - ForgeCartridgeRifle20
+            - Cartridge556x45mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponRifleAssaultChamber20Clip
@@ -140,13 +139,13 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineClipRifle20
+        startingItem: Magazine556x45mmFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
         whitelist:
           tags:
-            - ForgeMagazineClipRifle20
+            - Magazine556x45mmFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: *chamber20Standard
 
@@ -163,22 +162,22 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineRifle30
+        startingItem: Magazine762x51mmFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
         whitelist: &mag30Whitelist
           tags:
-            - ForgeMagazineRifle30
-            - ForgeMagazineLowCapacityRifle30
+            - Magazine762x51mmFMJ
+            - Magazine762x51mmLowCapacityFMJ
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber30Standard
         name: Chamber
-        startingItem: ForgeCartridgeRifle30
+        startingItem: Cartridge762x51mmFMJ
         priority: 1
         whitelist: &chamber30Whitelist
           tags:
-            - ForgeCartridgeRifle30
+            - Cartridge762x51mmFMJ
 
 - type: entity
   id: ForgeBaseWeaponRifleAssaultChamber30Rubber
@@ -189,7 +188,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineRifle30Rubber
+        startingItem: Magazine762x51mmRubber
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
@@ -197,7 +196,7 @@
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber: &chamber30Rubber
         name: Chamber
-        startingItem: ForgeCartridgeRifle30Rubber
+        startingItem: Cartridge762x51mmRubber
         priority: 1
         whitelist: *chamber30Whitelist
 
@@ -210,7 +209,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineLowCapacityRifle30
+        startingItem: Magazine762x51mmLowCapacityFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2
@@ -227,7 +226,7 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: ForgeMagazineLowCapacityRifle30Rubber
+        startingItem: Magazine762x51mmLowCapacityRubber
         insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
         priority: 2

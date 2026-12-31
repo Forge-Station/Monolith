@@ -23,3 +23,16 @@ crescent-space-biome-BiomeMiddleRing-desc = Звёздная окраина: з�
 
 crescent-space-biome-BiomeInnerRing-name = Внутреннее кольцо
 crescent-space-biome-BiomeInnerRing-desc = Цивилизованный космос. Созвездия, видимые отсюда, выжжены в памяти.
+
+# Forge-Change-Start: Crocus biomes restored from Wolfgate
+crescent-space-biome-CrocusBiomeUnderground-name = Подземелья Цзянхуэя
+
+crescent-space-biome-CrocusBiomeJianghuiIndustrial-name = Промзона Цзянхуэя
+crescent-space-biome-CrocusBiomeJianghuiIndustrial-desc = Промышленная зона в верхних широтах Крокуса.
+
+crescent-space-biome-CrocusBiomeJianghuiCity-name = Окраины Цзянхуэя
+crescent-space-biome-CrocusBiomeJianghuiCity-desc = Новенькая инфраструктура — уже эвакуированная и разрушенная.
+
+crescent-space-biome-CrocusBiomeJianghuiPort-name = Промышленный порт Цзянхуэя
+crescent-space-biome-CrocusBiomeJianghuiPort-desc = Одна из важнейших остановок региональных цепочек поставок.
+# Forge-Change-End

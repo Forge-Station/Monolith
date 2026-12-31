@@ -1,0 +1,9 @@
+# Announced rule changes. Add an entry when the rules change: every player gets it in a popup once.
+# "version" must be higher than all earlier ones; "text" is a key in Locale/*/_Forge/RulesChanges/changes.ftl.
+# Players can reopen the full list with the "rules_changes" console command.
+#
+# - type: forgeRulesChange
+#   id: RulesChange1
+#   version: 1
+#   date: 16.12.2026
+#   text: forge-rules-change-1

@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Administration.Managers;
 using Content.Shared._Mono.Company;
 using Content.Shared.Administration;
+using Robust.Server.Player;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Toolshed;
@@ -54,7 +55,20 @@ public sealed partial class CompanyCommand : ToolshedCommand
             return;
         }
 
-        _company.AddMember(lookup.UserId, company);
+        var ok = await _company.AddMemberForPlayer(lookup.UserId, company);
+        if (!ok)
+        {
+            ctx.WriteLine(Loc.GetString("cmd-company-memberadd-already-whitelisted",
+                ("player", username),
+                ("companyId", company.Id),
+                ("companyName", companyPrototype.Name)));
+            return;
+        }
+
+        if (IoCManager.Resolve<IPlayerManager>().TryGetSessionById(lookup.UserId, out var session))
+            EntitySystem.Get<CompanySystem>().TryApplyMembershipToSession(session);
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
+
         ctx.WriteLine(Loc.GetString("cmd-company-memberadd-added",
             ("player", username),
             ("companyId", company.Id),
@@ -158,7 +172,13 @@ public sealed partial class CompanyCommand : ToolshedCommand
             return;
         }
 
-        _company.SetOwner(company, lookup.UserId, owner);
+        if (_company.SetOwner(company, lookup.UserId, owner) &&
+            IoCManager.Resolve<IPlayerManager>().TryGetSessionById(lookup.UserId, out var session))
+        {
+            EntitySystem.Get<CompanySystem>().TryApplyMembershipToSession(session);
+        }
+
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
         ctx.WriteLine(Loc.GetString("cmd-company-setowner-success", ("player", username), ("status", owner)));
     }
 
@@ -200,6 +220,7 @@ public sealed partial class CompanyCommand : ToolshedCommand
         }
 
         await _company.RemoveMember(lookup.UserId, company);
+        _company.RefreshLobby(lookup.UserId); // Forge-Change
         ctx.WriteLine(Loc.GetString("cmd-company-memberremove-removed",
             ("player", username),
             ("companyId", company.Id),

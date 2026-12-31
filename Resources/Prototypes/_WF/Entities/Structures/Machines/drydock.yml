@@ -1,0 +1,284 @@
+# Drydock crane: a 2x2 body on the berth edge. The arm runs down the bay to the ship's far end, and the boom works the ship's width.
+# Anchored, not damageable or deconstructable. Local +X points into the bay; Mirrored variants face -X.
+# A multitool link to a drydock console (ports.yml) sets the berth it works. Unlinked, it works nothing.
+- type: entity
+  abstract: true
+  id: WFDrydockCraneBase
+  name: drydock crane
+  description: A drydock crane. Its arm runs down the bay and its boom works the hull.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _WF/Drydock/crane_machine.rsi
+    drawdepth: Effects
+    noRot: false
+    layers:
+    - state: machine
+      offset: 0.5,0.5
+  # Anchored, no unwrenching, so a station crane stays on its berth.
+  - type: Anchorable
+    flags:
+    - Anchorable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,1.5,1.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Clickable
+  - type: InteractionOutline
+  # High-voltage draw; the drydock system switches it between the crane's idle and working loads.
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 500
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: DeviceLinkSink
+    ports:
+      - WFDrydockCraneReceiver
+  # Drive motor, running while the crane works.
+  - type: AmbientSound
+    enabled: false
+    volume: -6
+    range: 10
+    sound:
+      path: /Audio/Ambience/Objects/engine_hum.ogg
+
+# 15-tile bay plus walls: 4 sections of 5 reach 17 tiles. Arm reaches 36 tiles down the bay.
+
+- type: entity
+  parent: WFDrydockCraneBase
+  id: WFDrydockCrane
+  components:
+  - type: WFDrydockCrane
+    maxArm: 36
+    sections: 4
+    sectionLength: 5
+    extension: 5
+
+- type: entity
+  parent: WFDrydockCrane
+  id: WFDrydockCraneMirrored
+  suffix: Mirrored
+  components:
+  - type: Sprite
+    layers:
+    - state: machine_mirrored
+      offset: -0.5,0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.5,-0.5,0.5,1.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: WFDrydockCrane
+    mirrored: true
+# 23-tile bay plus walls: 5 sections of 6 reach 26 tiles. Arm reaches 60 tiles down the bay.
+
+- type: entity
+  parent: WFDrydockCraneBase
+  id: WFDrydockCraneLarge
+  suffix: Large
+  components:
+  - type: WFDrydockCrane
+    maxArm: 60
+    sections: 5
+    sectionLength: 6
+    extension: 6
+
+- type: entity
+  parent: WFDrydockCraneLarge
+  id: WFDrydockCraneLargeMirrored
+  suffix: Large, Mirrored
+  components:
+  - type: Sprite
+    layers:
+    - state: machine_mirrored
+      offset: -0.5,0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.5,-0.5,0.5,1.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: WFDrydockCrane
+    mirrored: true
+
+# 33-tile bay plus walls: 5 sections of 7 reach 35 tiles. Arm reaches 80 tiles down the bay.
+
+- type: entity
+  parent: WFDrydockCraneBase
+  id: WFDrydockCraneHuge
+  suffix: Huge
+  components:
+  - type: WFDrydockCrane
+    maxArm: 80
+    sections: 5
+    sectionLength: 7
+    extension: 7
+
+- type: entity
+  parent: WFDrydockCraneHuge
+  id: WFDrydockCraneHugeMirrored
+  suffix: Huge, Mirrored
+  components:
+  - type: Sprite
+    layers:
+    - state: machine_mirrored
+      offset: -0.5,0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-1.5,-0.5,0.5,1.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: WFDrydockCrane
+    mirrored: true
+
+- type: entity
+  parent: [WFDrydockCrane, ConstructibleMachine]
+  id: WFMobileDrydockCrane
+  name: mobile drydock crane
+  description: A compact drydock crane for ships. Repairs and refits ships held alongside.
+  components:
+  - type: Transform
+    anchored: false
+  - type: Physics
+    bodyType: Dynamic
+  # Wrenchable both ways. Restores the flags the station crane base removes.
+  - type: Anchorable
+    delay: 2
+    flags:
+    - Anchorable
+    - Unanchorable
+  - type: Rotatable
+    rotateWhileAnchored: false
+  # 26 tiles of berth after a 3-tile gap; 4 sections of 4 reach 13 tiles across.
+  # Forge-Change: dragged into place while unbolted, like a 2x2 frame
+  - type: Pullable
+  - type: WFDrydockCrane
+    maxArm: 29
+    berthGap: 3
+    mirrorInPlace: true
+    armRoot: -1.5
+    sections: 4
+    sectionLength: 4
+    extension: 4
+    idleLoad: 200
+    workingLoad: 6000
+  # Manipulators speed it up, matter bins lengthen its arm and boom, capacitors trim its draw. Speed and reach each
+  # multiply the draw, so a full set draws about 6, 20, 50 and 120 kW from stock to Mk IV; see the Drydock README.
+  # The first reach tier matches the crane above.
+  - type: WFDrydockCraneUpgrades
+    workingLoad: 6000
+    speed: [ 1, 1.5, 2.25, 3 ]
+    speedLoad: [ 1, 1.9, 3.1, 5 ]
+    reach:
+    - { maxArm: 29, sections: 4, sectionLength: 4 }
+    - { maxArm: 37, sections: 4, sectionLength: 5 }
+    - { maxArm: 47, sections: 5, sectionLength: 5 }
+    - { maxArm: 63, sections: 5, sectionLength: 6 }
+    reachLoad: [ 1, 1.9, 3.1, 5 ]
+    efficiency: [ 1, 0.9, 0.85, 0.8 ]
+  - type: Machine
+    board: WFMobileDrydockCraneMachineCircuitboard
+  # Two-by-two graph, so deconstruction and breakage give a MachineFrame2x2 on the same tiles.
+  # Pries only with the panel open, as on other machines.
+  - type: WiresPanel
+  - type: Construction
+    graph: Machine2x2
+    node: machine
+  - type: Sprite
+    layers:
+    - state: machine
+      offset: 0.5,-0.5
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-1.5,1.5,0.5"
+        density: 190
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  # Holds the sheets jobs pay with. Like a lathe, can also draw from a linked material silo.
+  - type: MaterialStorage
+    whitelist:
+      tags:
+      - Sheet
+      - RawMaterial
+      - Ingot
+  - type: OreSiloClient
+  # Links a parts silo, whose machine parts stand in for refit materials, and a chemical silo the console lists. Parts
+  # silos then accept every machine part and salvaged hardware flatpack.
+  - type: FabricationSiloClient
+    parts:
+      components:
+      - MachinePart
+      - MachineBoard
+      - ComputerBoard
+      tags:
+      - WFSalvagedHardware
+  # Medium-voltage draw, for a ship's MV network.
+  - type: PowerConsumer
+    voltage: Medium
+    drawRate: 200
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+        - !type:TriggerBehavior
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+        - !type:TriggerBehavior
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+        - !type:PlaySoundBehavior
+          sound:
+            collection: MetalBreak
+        - !type:ChangeConstructionNodeBehavior
+          node: machineFrame

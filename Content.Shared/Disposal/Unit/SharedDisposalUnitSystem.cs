@@ -268,7 +268,7 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
             return;
 
         UpdateVisualState(uid, component);
-        if (!args.Anchored)
+        if (!args.Anchored && !args.Reanchoring) // Forge-Change: a grid merge re-anchors (RT 298), not a real unanchor
             TryEjectContents(uid, component);
     }
 

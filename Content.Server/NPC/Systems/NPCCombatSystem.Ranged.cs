@@ -101,6 +101,17 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
+            // Forge-Change-Start: validate target before TryBreach/ClassifyCover so deleted targets don't log TransformComponent resolve errors.
+            if (!_xformQuery.TryGetComponent(comp.Target, out var targetXform) ||
+                !_physicsQuery.TryGetComponent(comp.Target, out var targetBody))
+            {
+                comp.Status = CombatStatus.TargetUnreachable;
+                comp.ShootAccumulator = 0f;
+                UpdatePointerLineNoTarget(gunUid); // Goobstation
+                continue;
+            }
+            // Forge-Change-End
+
             _steeringQuery.TryGetComponent(uid, out var steering);
 
             // Same cover as melee: if the path is gone, walk up and break the railing or crate.
@@ -110,15 +121,6 @@ public sealed partial class NPCCombatSystem
                 comp.Status = CombatStatus.Normal;
             }
             else if (steering != null && steering.Status == SteeringStatus.NoPath)
-            {
-                comp.Status = CombatStatus.TargetUnreachable;
-                comp.ShootAccumulator = 0f;
-                UpdatePointerLineNoTarget(gunUid); // Goobstation
-                continue;
-            }
-
-            if (!_xformQuery.TryGetComponent(comp.Target, out var targetXform) ||
-                !_physicsQuery.TryGetComponent(comp.Target, out var targetBody))
             {
                 comp.Status = CombatStatus.TargetUnreachable;
                 comp.ShootAccumulator = 0f;

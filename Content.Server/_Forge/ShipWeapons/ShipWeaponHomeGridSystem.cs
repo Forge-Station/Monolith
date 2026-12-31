@@ -18,17 +18,38 @@ public sealed partial class ShipWeaponHomeGridSystem : EntitySystem
 
     private void OnMapInit(EntityUid uid, ShipWeaponHomeGridComponent component, MapInitEvent args)
     {
-        component.HomeGrid ??= _transform.GetGrid(uid);
+        AdoptGrid(uid, component);
     }
 
     private void OnParentChanged(EntityUid uid, ShipWeaponHomeGridComponent component, ref EntParentChangedMessage args)
     {
-        component.HomeGrid ??= _transform.GetGrid(uid);
+        AdoptGrid(uid, component);
+    }
+
+    private void AdoptGrid(EntityUid uid, ShipWeaponHomeGridComponent component)
+    {
+        if (!component.Displaced)
+            component.HomeGrid ??= _transform.GetGrid(uid);
+    }
+
+    /// <summary>
+    /// Marks the weapons aboard that belong to another ship. Call before saving a grid: the saved copy cannot refer to
+    /// the other ship, and an unmarked weapon would take the loaded copy for its home.
+    /// </summary>
+    public void MarkDisplacedWeapons(EntityUid grid)
+    {
+        var query = AllEntityQuery<ShipWeaponHomeGridComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var component, out var xform))
+        {
+            // Without a known home the mark from an earlier save stands.
+            if (xform.GridUid == grid && component.HomeGrid != null)
+                component.Displaced = component.HomeGrid != grid;
+        }
     }
 
     private void OnExamined(EntityUid uid, ShipWeaponHomeGridComponent component, ExaminedEvent args)
     {
-        if (!args.IsInDetailsRange || component.HomeGrid == null)
+        if (!args.IsInDetailsRange || component is { HomeGrid: null, Displaced: false })
             return;
 
         var loc = IsOnHomeGrid(uid, component)
@@ -43,8 +64,11 @@ public sealed partial class ShipWeaponHomeGridSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return true;
 
-        if (!component.LockToHomeGrid || component.HomeGrid == null)
+        if (!component.LockToHomeGrid)
             return true;
+
+        if (component.HomeGrid == null)
+            return !component.Displaced;
 
         return _transform.GetGrid(uid) == component.HomeGrid;
     }

@@ -223,6 +223,7 @@ public sealed partial class ShipyardSystem
         data = null;
 
         RemoveShipPdas(grid); // Forge-Change: PDAs are not saved with a ship
+        _hangarShipWeapons.MarkDisplacedWeapons(grid); // Forge-Change: another ship's guns stay locked in the copy
 
         using var writer = new StringWriter();
 

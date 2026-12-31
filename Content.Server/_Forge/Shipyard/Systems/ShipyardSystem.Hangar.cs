@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using Content.Server._Forge.Persistence;
 using Content.Server._Forge.Shipyard.Hangar;
+using Content.Server._Forge.ShipWeapons;
 using Content.Server._Forge.ShipWorkshop;
 using Content.Server._Forge.Sponsor;
 using Content.Server._Mono.Shipyard;
@@ -39,6 +40,7 @@ public sealed partial class ShipyardSystem
     [Dependency] private UsedShipMarketSystem _hangarUsedShips = default!;
     [Dependency] private UsedShipReinitSystem _hangarReinit = default!;
     [Dependency] private ForgeHangarAccessSystem _hangarAccess = default!;
+    [Dependency] private ShipWeaponHomeGridSystem _hangarShipWeapons = default!;
     [Dependency] private RoundPersistenceSystem _roundPersistence = default!;
 
     /// <summary>Sponsor tier from which an account gets <see cref="ForgeCCVars.HangarSlotsSponsor"/> slots.</summary>

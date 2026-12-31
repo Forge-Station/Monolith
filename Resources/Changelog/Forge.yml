@@ -739,3 +739,12 @@ Entries:
   id: 60
   time: '2026-12-31T12:36:13.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/578
+- author: cotofish
+  changes:
+    - type: Tweak
+      message: замена на защитнике турелей на новые турели адс
+    - type: Fix
+      message: исправлены неработающие двигатели на шатле защитник
+  id: 61
+  time: '2026-12-31T17:10:54.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/643

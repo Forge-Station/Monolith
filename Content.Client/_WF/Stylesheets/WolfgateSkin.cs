@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._Forge.NewYear; // Forge-Change
 
 namespace Content.Client._WF.Stylesheets;
 
@@ -191,7 +192,7 @@ public static class WolfgateSkins
     public static readonly WolfgateSkin Default = Futurist;
 
     /// <summary>Every skin, the default first, in the order the options menu lists them.</summary>
-    public static readonly WolfgateSkin[] All = { Futurist, Retro };
+    public static readonly WolfgateSkin[] All = { Futurist, Retro, ForgeNewYearSkin.Skin }; // Forge-Change: the New Year skin
 
     /// <summary>The skin with the given id, or the default skin for anything unknown.</summary>
     public static WolfgateSkin Get(string id)

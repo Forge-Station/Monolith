@@ -926,6 +926,7 @@
   - ContractorClothingMaskBreath
   subgroups: # Forge-Change-Start: items of the disabled Mercenary
   - MercenaryFace
+  - MercenaryBalaclava
   # Forge-Change-End
 
 - type: loadoutGroup

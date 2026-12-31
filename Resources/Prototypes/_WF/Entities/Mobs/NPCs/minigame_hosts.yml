@@ -108,7 +108,7 @@
     prototypes: [ WFMinigameGamblerGear ]
   - type: Trader
     dialogue: WFMinigameGamblerDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: WFMinigameHost
     dailyCap: 15000
     offers:
@@ -135,7 +135,7 @@
     prototypes: [ WFMinigameOldMinerGear ]
   - type: Trader
     dialogue: WFMinigameOldMinerDialogue
-    killable: false #Forge-Change
+    killable: true
   # A hermit who has seen worse than a gun.
   - type: WFCowardice
     cowardice: 0.1

@@ -20,7 +20,7 @@ shipyard-hangar-slots-full = Ангар заполнен ({$max} { $max ->
     [few] слота
    *[other] слотов
 }).
-shipyard-hangar-unsavable-aboard = { CAPITALIZE($thing) } нельзя сохранить в ангаре. Сначала уберите это с борта.
+shipyard-hangar-unsavable-aboard = На борту есть то, что нельзя сохранить в ангаре: { $things }. Сначала уберите это с борта.
 shipyard-hangar-save-failed = Не удалось сохранить шаттл в ангаре.
 shipyard-hangar-insufficient-funds = Сохранение этого шаттла стоит {$cost}. На банковском счёте недостаточно средств.
 shipyard-hangar-load-failed = Не удалось вывести шаттл из ангара.

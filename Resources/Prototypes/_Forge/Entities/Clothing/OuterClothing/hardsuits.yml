@@ -11,6 +11,7 @@
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi # textures from _Mono
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitAAMr
+    slot: head # Forge-Change: no default any more, without it there is no helmet
   - type: Armor
     modifiers:
       coefficients:
@@ -79,6 +80,7 @@
     sprintModifier: 1
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitDOC
+    slot: head # Forge-Change: no default any more, without it there is no helmet
   - type: Tag
     tags:
     - Hardsuit
@@ -128,6 +130,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMercenaryElite
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: ClothingOuterHardsuitBase
@@ -173,6 +176,7 @@
     coolingCoefficient: 0.001
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitMaxim
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3SyndicateContraband, ContrabandClothing ]
@@ -224,6 +228,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitSyndieSST
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3Contraband, ContrabandClothing ]
@@ -273,6 +278,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHelmetHardsuitContractor
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterHardsuitBase, BaseC3Contraband, ContrabandClothing ]
@@ -321,6 +327,7 @@
   - type: HeldSpeedModifier
   - type: ToggleableClothing
     clothingPrototype: ClothingHeadHealmetContractorStealh
+    slot: head # Forge-Change: no default any more, without it there is no helmet
 
 - type: entity
   parent: [ ClothingOuterEVASuitBase, AllowSuitStorageClothing, BaseC3Contraband, ContrabandClothing ]

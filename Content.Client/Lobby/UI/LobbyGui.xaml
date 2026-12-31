@@ -6,6 +6,7 @@
     xmlns:vote="clr-namespace:Content.Client.Voting.UI"
     xmlns:lobbyUi="clr-namespace:Content.Client.Lobby.UI"
     xmlns:roundSetup="clr-namespace:Content.Client._WF.RoundSetup"
+    xmlns:newYear="clr-namespace:Content.Client._Forge.NewYear"
     xmlns:info="clr-namespace:Content.Client.Info"
     xmlns:widgets="clr-namespace:Content.Client.UserInterface.Systems.Chat.Widgets">
     <TextureRect Access="Public" VerticalExpand="True" HorizontalExpand="True" Name="Background"
@@ -22,6 +23,7 @@
                             <RichTextLabel Name="ServerName" Access="Public" StyleClasses="LobbyTitle" />
                             <!-- Forge-Change: wider margins, the rule used to run through the status line -->
                             <PanelContainer StyleClasses="LobbyTitleRule" MinHeight="4" Margin="0 6 0 10" />
+                            <newYear:ForgeNewYearGreeting Name="NewYearGreeting" Margin="0 0 0 4" /> <!-- Forge-Change -->
                             <Label Name="StartTime" Access="Public" StyleClasses="LobbyStatus" />
                         </BoxContainer>
                         <PanelContainer StyleClasses="LobbyDivider" MinHeight="1" Margin="0 14 0 14" />
@@ -90,4 +92,6 @@
         </PanelContainer>
     </BoxContainer>
     <PanelContainer Name="SkinScanlines" StyleClasses="LobbyScanlines" MouseFilter="Ignore" Visible="False" />
+    <!-- Forge-Change: garland and snow of the New Year skin -->
+    <newYear:ForgeNewYearDecor Name="NewYearDecor" />
 </lobbyUi:LobbyGui>

@@ -90,6 +90,10 @@ public sealed partial class WFPlanetCampPrototype : IPrototype
     /// <summary>What's stowed aboard; one pick.</summary>
     [DataField]
     public EntityTableSelector? Loot;
+
+    /// <summary>Forge-Change: whether the hull's guns are welded down, so they cannot be unscrewed and carried off.</summary>
+    [DataField]
+    public bool LockGuns;
 }
 
 /// <summary>One kind of thing set out round a camp: a pick from <see cref="Ids"/>, some number of times.</summary>

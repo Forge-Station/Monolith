@@ -9,6 +9,8 @@ namespace Content.Server._WF.Contracts;
 /// <summary>Pickup terminals for remote courier contracts: listing pending cargo, claiming it and falling back if a terminal is lost.</summary>
 public sealed partial class WFContractSystem
 {
+    [Dependency] private Content.Server._Forge.Contracts.DockPickupConsoleSystem _dockPickup = default!; // Forge-Change
+
     private void InitializePickup()
     {
         SubscribeLocalEvent<WFContractPickupConsoleComponent, BoundUIOpenedEvent>(OnPickupOpened);

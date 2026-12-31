@@ -63,7 +63,8 @@ public sealed partial class WFContractSystem
         foreach (var row in stored)
         {
             var points = row.Points;
-            if (row.LastRound != round && _proto.TryIndex<WFContractorPrototype>(row.Contractor, out var contractor))
+            // Forge-Change: only a bad name fades. Ranks start at 1 point, so earned ones were gone within a few rounds.
+            if (row.Points < 0 && row.LastRound != round && _proto.TryIndex<WFContractorPrototype>(row.Contractor, out var contractor))
                 points = Drifted(points, contractor.Drift);
 
             if (points != row.Points || row.LastRound != round)

@@ -4,6 +4,7 @@ using Content.Server._Mono.ShipRepair;
 using Content.Server._NF.Shuttles.Components;
 using Content.Server._WF.Planets;
 using Content.Server._WF.Planets.Flight;
+using Content.Server._WF.ShipAccess; // Forge-Change
 using Content.Server._WF.ShipPa;
 using Content.Server.Chat.Managers;
 using Content.Server.Shuttles.Components;
@@ -14,6 +15,7 @@ using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared._WF.Planets;
 using Content.Shared._WF.RoundSetup;
 using Content.Shared._WF.CCVar;
+using Content.Shared._WF.ShipAccess; // Forge-Change
 using Content.Shared.GameTicking;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
@@ -25,6 +27,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Network; // Forge-Change
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -56,6 +59,7 @@ public sealed partial class WFCrashScenarioSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private ShipRepairSystem _repair = default!;
     [Dependency] private WFSafeSpawnSystem _safeSpawn = default!;
+    [Dependency] private WFShipAccessServerSystem _access = default!; // Forge-Change
 
     /// <summary>Time to prepare after the first survivor boards.</summary>
     public static readonly TimeSpan PreparationTime = TimeSpan.FromSeconds(WFCrashCountdownEvent.DurationSeconds);
@@ -164,6 +168,8 @@ public sealed partial class WFCrashScenarioSystem : EntitySystem
             }, new[] { hull }, Loc.GetString("wf-round-setup-crash-station", ("ship", vessel.Name)));
             EnsureComp<WFCrashScenarioStationComponent>(station).LobbyId = lobbyId;
             _ships.AddVesselExpeditions(station, vessel);
+            // Forge-Change: its owners are whoever starts aboard, see LinkCrewAccess
+            _access.SetupRegisteredShip(hull, vessel.Name, Array.Empty<NetUserId>());
             var scenario = new Scenario(station, planetName)
             {
                 NextBurstRemaining = PreparationTime - TimeSpan.FromSeconds(_random.Next(40, 56)),
@@ -208,6 +214,7 @@ public sealed partial class WFCrashScenarioSystem : EntitySystem
             return;
 
         scenario.Used = true;
+        LinkCrewAccess(scenario, session); // Forge-Change
         WFCrashScenarioComponent? first = null;
         foreach (var grid in scenario.Grids)
         {
@@ -229,6 +236,24 @@ public sealed partial class WFCrashScenarioSystem : EntitySystem
         _chat.DispatchServerMessage(session, Loc.GetString(key,
             ("planet", scenario.Planet), ("seconds", Math.Max(0, (int) Math.Ceiling((first.DescendAt - _timing.CurTime).TotalSeconds)))));
     }
+
+    /// Forge-Change-Start: the survivors own the ship they crashed in
+    private void LinkCrewAccess(Scenario scenario, ICommonSession session)
+    {
+        if (session.AttachedEntity is not { } body)
+            return;
+
+        foreach (var grid in scenario.Grids)
+        {
+            if (!TryComp<WFShipAccessComponent>(grid, out var access))
+                continue;
+
+            _access.AddOwnerUser(grid, session.UserId);
+            if (access.CrewId == null && _access.TryLinkCrew((grid, access), body))
+                _access.SetMode((grid, access), WFShipAccessMode.Crew);
+        }
+    }
+    /// Forge-Change-End
 
     /// <summary>Returns the surviving scenario sections for crew identity and announcements.</summary>
     public IReadOnlyCollection<EntityUid> GetGrids(int lobbyId) => _scenarios.TryGetValue(lobbyId, out var scenario)

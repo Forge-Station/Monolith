@@ -27,6 +27,7 @@ using Content.Shared._Mono.Company;
 using Content.Server._Mono.Store; // Mono
 using Content.Server._Mono.Cargo; // Mono
 using Content.Server.Radio.EntitySystems; // Mono
+using Content.Shared._Forge.CCVars; // Forge-Change
 
 
 namespace Content.Server.Cargo.Systems;
@@ -483,13 +484,12 @@ public sealed partial class CargoSystem
                     continue;
                 toSell.Add(ent);
 
-                // WOLFGATE START: items handed in to a bounty are paid by its reward, not sold
-                if (IsBountyComplete(ent, out var turnedIn))
-                    price -= turnedIn.Sum(item => _pricing.GetPriceWithVendingDiscount(item, gridUid, false));
-                // WOLFGATE END
+                /// Forge-Change-Start: the bounty label already takes the crate's price off its reward (OnGetBountyPrice),
+                /// taking the goods off again here paid next to nothing for a finished bounty
                 // WOLFGATE(TradeGoods): materials pay what the station's stock makes them worth
-                else
+                if (!IsBountyComplete(ent, out _))
                     price += _wfMaterials.WfPalletAdjustment(ent, gridUid);
+                /// Forge-Change-End
 
                 var station = _station.GetOwningStation(ent);
                 double multiplier = 1;
@@ -647,7 +647,15 @@ public sealed partial class CargoSystem
             _currencyInjection.InjectCurrency(injectionCompany ?? "PDV", currencyInjections); // the "if null" case should never actually be used here, but my IDE apparently thinks an explicit check of "is this not null" isn't good enough
         // Mono End
         var stackPrototype = _protoMan.Index<StackPrototype>(component.CashType);
-        _stack.Spawn((int)price, stackPrototype, xform.Coordinates);
+        /// Forge-Change-Start: a captured POI keeps its share of the sale
+        var payout = (int) price;
+        var poiTax = (int) Math.Floor(price * _cfgManager.GetCVar(ForgeCCVars.PoiCaptureSalesTaxRate));
+        if (poiTax > 0 && _poiTreasury.TryDepositCash(uid, poiTax, component.CashType))
+            payout -= poiTax;
+
+        if (payout > 0)
+            _stack.Spawn(payout, stackPrototype, xform.Coordinates);
+        /// Forge-Change-End
         _audio.PlayPvs(ApproveSound, uid);
         UpdatePalletConsoleInterface((uid, component)); // Frontier: EntityUid<Entity
     }

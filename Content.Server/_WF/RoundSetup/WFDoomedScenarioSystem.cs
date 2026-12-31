@@ -10,11 +10,13 @@ using Content.Server.GameTicking;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Server.Station.Systems;
+using Content.Shared._Forge.CCVars; // Forge-Change
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared._WF.DroneRings;
 using Content.Shared._WF.ShipAccess;
 using Content.Shared.GameTicking;
 using Content.Shared.Station;
+using Robust.Shared.Configuration; // Forge-Change
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -42,6 +44,7 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     [Dependency] private WFShipAccessServerSystem _access = default!;
     [Dependency] private DroneVaultSystem _drones = default!; // Forge-Change
     [Dependency] private IGameTiming _timing = default!; // Forge-Change
+    [Dependency] private IConfigurationManager _cfg = default!; // Forge-Change
     [Dependency] private WFSafeSpawnSystem _safeSpawn = default!;
 
     /// <summary>The hull every doomed crew starts aboard.</summary>
@@ -58,8 +61,10 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     private static readonly TimeSpan JamDuration = TimeSpan.FromHours(1);
     /// Forge-Change-End
 
-    /// <summary>Drone zone 1-2 bounds when the sector has fewer than two drone rings.</summary>
-    private const float FallbackInner = 4000f, FallbackOuter = 8000f;
+    /// Forge-Change-Start: no rings are marked on our sector, and 4-8 km out is among the stations
+    /// <summary>How deep into drone space the hull may start when the sector has fewer than two drone rings.</summary>
+    private const float FallbackDepth = 6000f;
+    /// Forge-Change-End
 
     /// <summary>How far from the hull's origin other grids must be: past the Reach's size plus the ambush ring.</summary>
     private const float ClearRadius = 1500f;
@@ -215,11 +220,14 @@ public sealed partial class WFDoomedScenarioSystem : EntitySystem
     /// <summary>The ring between the first two drone rings the hull may start in, kept off its edges.</summary>
     private (float Inner, float Outer) Band(EntityUid map)
     {
-        var (inner, outer) = (FallbackInner, FallbackOuter);
+        /// Forge-Change-Start: past the inner zone, where drones turn away and disappear
+        var inner = _cfg.GetCVar(ForgeCCVars.DroneInnerZoneRadius);
+        var outer = inner + FallbackDepth;
+        /// Forge-Change-End
         if (TryComp<WFDroneRingsComponent>(map, out var rings) && rings.Radii.Count > 0)
         {
             inner = rings.Radii[0];
-            outer = rings.Radii.Count > 1 ? rings.Radii[1] : inner + FallbackOuter - FallbackInner;
+            outer = rings.Radii.Count > 1 ? rings.Radii[1] : inner + FallbackDepth;
         }
         // Keep the ambush ring inside the band too.
         var margin = Math.Min(1000f, (outer - inner) / 4f);

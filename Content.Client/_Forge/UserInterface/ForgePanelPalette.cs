@@ -1,3 +1,4 @@
+using Content.Client._Forge.NewYear;
 using Content.Client._WF.Stylesheets;
 using Content.Shared._WF.CCVar;
 using Robust.Shared.Configuration;
@@ -46,8 +47,24 @@ public sealed record ForgePanelPalette(
         Caution: Color.FromHex("#f2c14e"),
         Muted: Color.FromHex("#a39e8c"));
 
+    /// <summary>Night-blue panels with a gold accent, after <see cref="ForgeNewYearSkin.Skin"/>.</summary>
+    public static readonly ForgePanelPalette NewYear = new(
+        Panel: Color.FromHex("#0c1420"),
+        Cell: Color.FromHex("#121c2c"),
+        CellHover: Color.FromHex("#1b2a40"),
+        Bar: Color.FromHex("#1d2d45"),
+        Border: Color.FromHex("#283a55"),
+        Accent: Color.FromHex("#ffd27a"),
+        AccentFill: Color.FromHex("#1f4a3c"),
+        Danger: Color.FromHex("#e5484d"),
+        Caution: Color.FromHex("#ffb547"),
+        Muted: Color.FromHex("#a3b4c6"));
+
     public static ForgePanelPalette For(WolfgateSkin skin)
     {
+        if (skin.Id == ForgeNewYearSkin.Id)
+            return NewYear;
+
         return skin.Id == WolfgateSkins.Retro.Id ? Retro : Futurist;
     }
 

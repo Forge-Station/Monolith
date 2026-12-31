@@ -30,6 +30,8 @@ public sealed partial class ActionGunSystem : EntitySystem
     {
         if (ent.Comp.Gun is {} gun)
             QueueDel(gun);
+
+        _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity); // Forge-Change: a removed arm left a dead action behind
     }
 
     private void OnShoot(Entity<ActionGunComponent> ent, ref ActionGunShootEvent args)

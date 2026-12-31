@@ -112,6 +112,7 @@ public sealed partial class WFPlanetPoiSystem
                 return false;
             SettleWreck(ship);
             EnsureComp<WFPlanetCampComponent>(ship).Camp = camp.ID;
+            LockCampGuns(ship, camp); // Forge-Change
 
             var under = ClearCampGround(ground, grid, biome, spot, camped);
 

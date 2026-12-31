@@ -4,10 +4,11 @@
   name: company ship voucher
   description: A treasury-paid voucher for one ship from a shipyard console.
   components:
+  - type: Sprite
+    layers:
+    - state: blue
+    - state: voucherservice
   - type: ShipyardVoucher
     consoleType: Shipyard
     destroyOnEmpty: true
     redemptionsLeft: 1
-  - type: Sprite
-    layers:
-    - state: nfsd

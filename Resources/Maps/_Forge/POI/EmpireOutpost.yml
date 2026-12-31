@@ -61248,7 +61248,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 9.1550045,30.617416
-- proto: WindoorSecure
+- proto: WindoorSecureEmpireLocked
   entities:
   - uid: 8429
     components:

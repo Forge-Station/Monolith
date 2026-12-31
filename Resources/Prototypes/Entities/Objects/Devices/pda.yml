@@ -77,7 +77,7 @@
 #  - type: WirelessNetwork # Frontier
 #    range: 500 # Frontier
   - type: CartridgeLoader
-    diskSpace: 10
+    diskSpace: 23 # Forge-Change: more room for cartridges
     uiKey: enum.PdaUiKey.Key
     preinstalled:
       - CrewManifestCartridge
@@ -1033,7 +1033,7 @@
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     notificationsEnabled: false
-    diskSpace: 20 #Forge-Change
+    diskSpace: 23 #Forge-Change
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge

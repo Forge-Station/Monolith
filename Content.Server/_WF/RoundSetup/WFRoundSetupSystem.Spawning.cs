@@ -195,7 +195,9 @@ public sealed partial class WFRoundSetupSystem
                 args.PlayerPool.Remove(player);
             foreach (var player in candidates.OrderByDescending(p => p.UserId == lobby.Host))
             {
-                if (!TrySpawn(lobby, player, false, out var error))
+                /// Forge-Change-Start: one failed arrival must stop neither the crew nor the round
+                if (!TrySpawnGuarded(lobby, player, false, out var error))
+                /// Forge-Change-End
                 {
                     SendState(player, error);
                     if (player.UserId == lobby.Host)
@@ -225,11 +227,28 @@ public sealed partial class WFRoundSetupSystem
         {
             if (user == actor.UserId || member.Spawned || !member.Ready || !_players.TryGetSessionById(user, out var session))
                 continue;
-            if (!TrySpawn(lobby, session, true, out var memberError))
+            if (!TrySpawnGuarded(lobby, session, true, out var memberError)) // Forge-Change
                 SendState(session, memberError);
         }
         return true;
     }
+
+    /// Forge-Change-Start: one failed arrival must stop neither the crew nor the round
+    /// <summary>Spawns one member and turns an exception into a refusal for that member only.</summary>
+    private bool TrySpawnGuarded(Lobby lobby, ICommonSession session, bool lateJoin, out string error)
+    {
+        try
+        {
+            return TrySpawn(lobby, session, lateJoin, out error);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Lobby {lobby.Id} ({lobby.Scenario}) failed to spawn {session.Name}: {e}");
+            error = "wf-round-setup-error-job";
+            return _ticker.UserHasJoinedGame(session);
+        }
+    }
+    /// Forge-Change-End
 
     /// <summary>Revalidates the member and grants temporary permission for one scenario spawn.</summary>
     private bool TrySpawn(Lobby lobby, ICommonSession session, bool lateJoin, out string error)

@@ -295,7 +295,8 @@ public sealed partial class WFContractSystem
         {
             case WFContractCourier courier:
             {
-                if (contract.Origin is { } origin && HasPickupConsole(origin))
+                // Forge-Change: a station without a terminal on its map gets one by the docks
+                if (contract.Origin is { } origin && _dockPickup.EnsureConsole(origin))
                 {
                     contract.PendingPickup = true;
                     contract.UsedPickupConsole = true;

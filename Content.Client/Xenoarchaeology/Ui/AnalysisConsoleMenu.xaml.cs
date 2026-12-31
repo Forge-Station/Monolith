@@ -33,6 +33,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
     private readonly XenoArtifactSystem _xenoArtifact;
     private readonly AudioSystem _audio;
     private readonly MetaDataSystem _meta;
+    private readonly Content.Client._Forge.Xenoarchaeology.ArtifactResonanceSystem _resonance; // Forge-Change
 
     private Entity<AnalysisConsoleComponent> _owner;
     private Entity<XenoArtifactNodeComponent>? _currentNode;
@@ -53,6 +54,7 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         _artifactAnalyzer = _ent.System<ArtifactAnalyzerSystem>();
         _audio = _ent.System<AudioSystem>();
         _meta = _ent.System<MetaDataSystem>();
+        _resonance = _ent.System<Content.Client._Forge.Xenoarchaeology.ArtifactResonanceSystem>(); // Forge-Change
 
         if (BackPanel.PanelOverride is StyleBoxTexture tex)
             tex.Texture = _resCache.GetTexture("/Textures/Interface/Nano/button.svg.96dpi.png");
@@ -119,6 +121,13 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
 
         if (count == 0)
             extractionMessage.AddMarkupOrThrow(Loc.GetString("analysis-console-extract-none"));
+        /// Forge-Change-Start: the chain multiplies the sum; discoveries are known to the server only and are popped up there
+        else
+        {
+            _extractionSum = (int) (_extractionSum * _resonance.GetMultiplier(artifact.Value));
+            extractionMessage.AddMarkupOrThrow(ResonanceText(artifact.Value));
+        }
+        /// Forge-Change-End
 
         _hideExtractInfoIn = _timing.CurTime + ExtractInfoDisplayForDuration;
 
@@ -149,6 +158,15 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         _hideExtractInfoIn = null;
     }
 
+    /// Forge-Change-Start
+    private string ResonanceText(EntityUid artifact)
+    {
+        return Loc.GetString("analysis-console-resonance",
+            ("multiplier", _resonance.GetMultiplier(artifact).ToString("0.0")),
+            ("chain", _resonance.GetChain(artifact)));
+    }
+    /// Forge-Change-End
+
     public void Update(Entity<AnalysisConsoleComponent> ent)
     {
         _artifactAnalyzer.TryGetArtifactFromConsole(ent, out var arti);
@@ -156,6 +174,11 @@ public sealed partial class AnalysisConsoleMenu : FancyWindow
         GraphControl.SetArtifact(arti);
 
         ExtractButton.Disabled = arti == null;
+        /// Forge-Change-Start
+        ResonanceLabel.Visible = arti != null;
+        if (arti != null)
+            ResonanceLabel.SetMarkup(ResonanceText(arti.Value));
+        /// Forge-Change-End
 
         if (arti == null)
             NoneSelectedLabel.Visible = false;

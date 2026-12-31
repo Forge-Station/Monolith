@@ -26,7 +26,7 @@ namespace Content.Shared.Construction.Steps
                     ("componentName", Component))// Terrible.
                 : Loc.GetString(
                     "construction-insert-exact-entity",
-                    ("entityName", Name)));
+                    ("entityName", Loc.TryGetString(Name, out var name) ? name : Name))); // Forge-Change: the name is a locale key
         }
     }
 }

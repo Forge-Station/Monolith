@@ -52,7 +52,9 @@ public sealed partial class DesignerCrosshairSystem : EntitySystem
         }
 
         // Hide the OS cursor so the overlay can draw the designer crosshair instead.
-        _transparentCursor ??= _clyde.CreateCursor(new Image<Rgba32>(1, 1), Vector2i.One);
+        /// Forge-Change-Start: SDL refuses a hotspot outside the 1x1 image, which closed the game from the window thread
+        _transparentCursor ??= _clyde.CreateCursor(new Image<Rgba32>(1, 1), Vector2i.Zero);
+        /// Forge-Change-End
         _ui.CurrentlyHovered.CustomCursorShape = _transparentCursor;
     }
 

@@ -19,7 +19,7 @@ shipyard-hangar-slots-full = Your hangar is full ({$max} { $max ->
     [one] slot
    *[other] slots
 }).
-shipyard-hangar-unsavable-aboard = { CAPITALIZE($thing) } cannot be stored in a hangar. Take it off the vessel first.
+shipyard-hangar-unsavable-aboard = A hangar cannot store what is aboard: { $things }. Take it off the vessel first.
 shipyard-hangar-save-failed = The vessel could not be stored.
 shipyard-hangar-insufficient-funds = Storing this vessel costs {$cost}. Your bank account does not have enough.
 shipyard-hangar-load-failed = The vessel could not be deployed.

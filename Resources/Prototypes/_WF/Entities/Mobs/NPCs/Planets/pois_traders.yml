@@ -31,7 +31,7 @@
         true
   - type: Trader
     dialogue: WFPoiMechanicDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: WFCowardice
   - type: TraderShop
     vendors: [ WFTraderStockMechanic ]

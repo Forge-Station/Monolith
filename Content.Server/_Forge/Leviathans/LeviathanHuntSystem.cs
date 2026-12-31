@@ -530,10 +530,11 @@ public sealed partial class LeviathanHuntSystem : EntitySystem
             var along = _random.NextFloat(-extent * 0.55f, extent * 0.55f);
             var sample = aabb.Center + tangent * lateral + diveDir * along;
 
-            // Clamp into the AABB so we still clip real plating.
+            // Clamp into the AABB so we still clip real plating. A hull under 2 m wide has no room for
+            // the 1 m margins, so the bounds are capped at the center to keep min <= max.
             sample = new Vector2(
-                Math.Clamp(sample.X, aabb.Left + 1f, aabb.Right - 1f),
-                Math.Clamp(sample.Y, aabb.Bottom + 1f, aabb.Top - 1f));
+                Math.Clamp(sample.X, MathF.Min(aabb.Left + 1f, aabb.Center.X), MathF.Max(aabb.Right - 1f, aabb.Center.X)),
+                Math.Clamp(sample.Y, MathF.Min(aabb.Bottom + 1f, aabb.Center.Y), MathF.Max(aabb.Top - 1f, aabb.Center.Y)));
 
             var fromCenter = (sample - aabb.Center).Length();
             var fromLast = worm.PassPierce.LengthSquared() > 0.01f

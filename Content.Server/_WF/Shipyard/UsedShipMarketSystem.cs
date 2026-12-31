@@ -7,6 +7,10 @@ using Content.Shared._Mono.Ships.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared._WF.Traders;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost; // Forge-Change
+using Content.Shared.Mind; // Forge-Change
+using Content.Shared.Mobs.Systems; // Forge-Change
+using Content.Shared.Silicons.Borgs.Components; // Forge-Change
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
@@ -78,6 +82,8 @@ public sealed class UsedShipMarketSystem : EntitySystem
     [Dependency] private ShipyardSystem _shipyard = default!;
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private UsedShipReinitSystem _reinit = default!;
+    [Dependency] private MobStateSystem _mobState = default!; // Forge-Change
+    [Dependency] private SharedMindSystem _mind = default!; // Forge-Change
 
     private readonly List<UsedShipListing> _listings = new();
     private int _nextId = 1;
@@ -252,7 +258,7 @@ public sealed class UsedShipMarketSystem : EntitySystem
             while (children.MoveNext(out var child))
             {
                 // A prototype that is not saved takes everything inside it with it, so do not recurse.
-                if (MetaData(child).EntityPrototype is { MapSavable: false } && !IsTransient(child))
+                if (MetaData(child).EntityPrototype is { MapSavable: false } && !IsTransient(child) && !IsNobodysLoss(child)) // Forge-Change
                 {
                     found.Add(child);
                     continue;
@@ -273,6 +279,22 @@ public sealed class UsedShipMarketSystem : EntitySystem
     {
         return HasComp<AudioComponent>(uid) || HasComp<TimedDespawnComponent>(uid);
     }
+
+    /// Forge-Change-Start: ghosts and carcasses don't hold a ship
+    /// <summary>
+    /// Whether an entity can be left behind with the hull: a ghost, which only drifts aboard, or a dead creature no
+    /// player ever was. The body of a player still counts, and so does a borg chassis.
+    /// </summary>
+    private bool IsNobodysLoss(EntityUid uid)
+    {
+        if (HasComp<GhostComponent>(uid))
+            return true;
+
+        return _mobState.IsDead(uid)
+               && !HasComp<BorgChassisComponent>(uid)
+               && !_mind.TryGetMind(uid, out _, out _);
+    }
+    /// Forge-Change-End
 
     #endregion
 

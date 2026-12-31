@@ -3,6 +3,7 @@ using Content.Server._Forge.SectorSpacing;
 using Content.Server._Mono.Cleanup;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
+using Content.Shared._WF.Lattice;
 using Content.Shared._Forge.DroneVaults;
 using Content.Shared.Dataset;
 using Content.Shared.GameTicking;
@@ -255,9 +256,13 @@ public sealed partial class DroneVaultSystem : EntitySystem
 
     /// <summary>
     /// Whether a ship AI on a grid may attack a target. Vaults and their guards only attack what is near the vault.
+    /// Nobody hunts the Lattice's anchor stations: the drones round them are their own defenders.
     /// </summary>
     public bool CanTarget(EntityUid? grid, EntityUid target)
     {
+        if (HasComp<WFLatticeAnchorStationComponent>(Transform(target).GridUid))
+            return false;
+
         if (grid is not { } own)
             return true;
 

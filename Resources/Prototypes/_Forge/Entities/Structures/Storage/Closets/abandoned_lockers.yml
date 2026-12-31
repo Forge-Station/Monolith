@@ -1,0 +1,25 @@
+# The head of security's locker cannot be broken, emagged or taken apart, so on an abandoned site
+# nobody without the one access could ever open it. These can be broken into like any other locker.
+- type: entity
+  id: ForgeLockerHeadOfSecurityAbandoned
+  parent: LockerBaseSecure
+  name: head of security's locker
+  suffix: Abandoned
+  components:
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateBaseClosed: hos
+    stateDoorOpen: hos_open
+    stateDoorClosed: hos_door
+  - type: AccessReader
+    access: [["HeadOfSecurity"]]
+
+- type: entity
+  id: ForgeLockerHeadOfSecurityAbandonedFilled
+  parent: ForgeLockerHeadOfSecurityAbandoned
+  suffix: Abandoned, Filled
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: LockerFillHeadOfSecurityNoHardsuit

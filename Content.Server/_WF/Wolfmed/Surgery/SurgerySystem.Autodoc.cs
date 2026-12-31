@@ -8,5 +8,6 @@ namespace Content.Server._Shitmed.Medical.Surgery;
 public sealed partial class SurgerySystem
 {
     /// <summary>Every surgery prototype id, the same list RefreshUI walks.</summary>
-    public IReadOnlyList<EntProtoId> AllSurgeries => _surgeries;
+    // Forge-Change: override, the old autodoc asks through the shared system
+    public override IReadOnlyList<EntProtoId> AllSurgeries => _surgeries;
 }

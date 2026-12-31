@@ -46,7 +46,6 @@
   - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
   - MercenaryFirearm # Forge-Change: from the disabled Mercenary
-  - MercenaryBalaclava # Forge-Change: from the disabled Mercenary
 
 # Pilot
 - type: roleLoadout

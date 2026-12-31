@@ -35,6 +35,7 @@
 # An ADS control site: a node or picket hull set down to hold ground, its automatons standing sentry behind plasteel.
 - type: wfPlanetCamp
   id: WFCampAds
+  lockGuns: true # Forge-Change: the guns were unscrewed and sold
   name: wf-poi-ads-control-site
   vessels: [ WFAdsNebula, WFAdsWyrm ]
   profile: WFCrewProfileAds

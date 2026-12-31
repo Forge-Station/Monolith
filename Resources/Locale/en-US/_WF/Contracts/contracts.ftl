@@ -91,7 +91,7 @@ wf-contract-action-abandon-confirm = {$deposit ->
    *[other] Press again to abandon and lose the {$deposit} deposit
 }
 
-wf-contract-standing-help = Standing is kept between shifts. It rises with each contract you finish, and falls when one fails, is abandoned, works against a contractor's interests, or when you fire on a target someone else holds. Each shift it drifts a little back toward neutral. Tier 2 needs Applicant, tier 3 and up need more; Distrusted gets tier 1 only, and Hostile contractors won't deal with you.
+wf-contract-standing-help = Standing is kept between shifts. It rises with each contract you finish, and falls when one fails, is abandoned, works against a contractor's interests, or when you fire on a target someone else holds. A bad standing drifts a little back toward neutral each shift, an earned one stays. Tier 2 needs Applicant, tier 3 and up need more; Distrusted gets tier 1 only, and Hostile contractors won't deal with you.
 wf-contract-standing-absent = {$description} (not in the sector this shift)
 wf-contract-standing-progress = {$points} / {$next} to the next rank
 wf-contract-standing-max = {$points}: top rank

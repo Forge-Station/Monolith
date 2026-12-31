@@ -66,7 +66,6 @@ public sealed partial class MapScreen : BoxContainer
     private float _maxMapDequeue = 0.25f;
 
     // Forge-Change-Start
-    private string _iffSearchFilter = "";
     private readonly Dictionary<MapId, Collapsible> _mapSectorCollapsibles = new();
     private readonly Dictionary<MapId, string> _mapSectorNames = new();
     // Forge-Change-End
@@ -149,9 +148,9 @@ public sealed partial class MapScreen : BoxContainer
         };
 
         // Forge-Change-Start
-        MapIffSearchCriteria.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
-        MapIffSearchCriteria.OnTextChanged += args => OnMapIffSearchChanged(args.Text);
-        MapIffSearchCriteria.OnTextEntered += _ => GoToFirstSearchMatch();
+        // One search field: with two, each undid the other's filter.
+        DestinationSearch.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
+        DestinationSearch.OnTextEntered += _ => GoToFirstSearchMatch();
         // Forge-Change-End
     }
 
@@ -297,12 +296,6 @@ public sealed partial class MapScreen : BoxContainer
     }
 
     // Forge-Change-Start
-    private void OnMapIffSearchChanged(string text)
-    {
-        _iffSearchFilter = text.Trim();
-        ApplyMapIffFilter();
-    }
-
     private static bool MapNameMatches(string name, string filter)
     {
         if (string.IsNullOrEmpty(filter))
@@ -320,48 +313,9 @@ public sealed partial class MapScreen : BoxContainer
         return false;
     }
 
-    private bool RowMatchesFilter(MapId mapId, string rowName)
-    {
-        if (string.IsNullOrEmpty(_iffSearchFilter))
-            return true;
-
-        if (MapNameMatches(rowName, _iffSearchFilter))
-            return true;
-
-        if (_mapSectorNames.TryGetValue(mapId, out var sectorName) && MapNameMatches(sectorName, _iffSearchFilter))
-            return true;
-
-        return false;
-    }
-
-    private void ApplyMapIffFilter()
-    {
-        foreach (var (mapId, gridContents) in _mapHeadings)
-        {
-            foreach (var child in gridContents.Children)
-            {
-                if (_mapObjectControls.TryGetValue(child, out var rowName))
-                    child.Visible = RowMatchesFilter(mapId, rowName);
-            }
-
-            var anyChild = false;
-            foreach (var child in gridContents.Children)
-            {
-                if (child.Visible)
-                {
-                    anyChild = true;
-                    break;
-                }
-            }
-
-            if (_mapSectorCollapsibles.TryGetValue(mapId, out var col))
-                col.Visible = string.IsNullOrEmpty(_iffSearchFilter) || anyChild;
-        }
-    }
-
     private void GoToFirstSearchMatch()
     {
-        var filter = _iffSearchFilter;
+        var filter = DestinationSearch.Text.Trim();
         if (string.IsNullOrEmpty(filter) || _shuttleEntity == null)
             return;
 
@@ -502,7 +456,7 @@ public sealed partial class MapScreen : BoxContainer
         }
         _pendingMapObjects.Clear();
 
-        ApplyMapIffFilter();
+        WfFilterDestinations();
 
         _nextPing = _timing.CurTime + _pingCooldown;
         MapRebuildButton.Disabled = true;
@@ -812,10 +766,6 @@ public sealed partial class MapScreen : BoxContainer
 
         _mapObjectControls.Add(gridContainer, mapObj.Name);
         gridContents.AddChild(gridContainer);
-
-        // Forge-Change-Start
-        gridContainer.Visible = RowMatchesFilter(mapId, mapObj.Name);
-        // Forge-Change-End
 
         gridButton.OnPressed += args =>
         {

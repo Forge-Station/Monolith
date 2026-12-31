@@ -171,7 +171,9 @@ namespace Content.Shared.ActionBlocker
                 return false;
 
             var itemEv = new GettingPickedUpAttemptEvent(user, item, showPopup);
-            RaiseLocalEvent(item, itemEv);
+            /// Forge-Change-Start: broadcast too, so a container can refuse what is taken out of it
+            RaiseLocalEvent(item, itemEv, true);
+            /// Forge-Change-End
 
             return !itemEv.Cancelled;
         }

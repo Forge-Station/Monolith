@@ -5,6 +5,7 @@
   prototype: MobIPC
   # WOLFGATE(Biotype): a machine by default
   biotype: Synthetic
+  biotypeLocked: true # Forge-Change: an organic IPC got a human body and lost its panel
   sprites: MobIPCSprites
   markingLimits: MobIPCMarkingLimits
   dollPrototype: MobIPCDummy

@@ -46,6 +46,7 @@ public sealed partial class WFPlanetHopSystem : EntitySystem
     [Dependency] private WFPlanetBoundsSystem _bounds = default!;
     [Dependency] private FtlDepartureSystem _departure = default!;
     [Dependency] private ShipShieldsSystem _shields = default!;
+    [Dependency] private Content.Server.GameTicking.ServerGameTicker _ticker = default!; // Forge-Change
 
     /// <summary>Warm-up of a hop, in seconds.</summary>
     public const float StartupTime = 5f;

@@ -11,6 +11,8 @@ using Content.Shared._WF.ShipPa;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Pinpointer;
+using Content.Shared.Timing.Components; // Forge-Change
+using Content.Shared.Timing.Systems; // Forge-Change
 using Content.Shared.VendingMachines;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -34,6 +36,7 @@ public sealed class UsedShipReinitSystem : EntitySystem
     [Dependency] private PowerChargeSystem _powerCharge = default!;
     [Dependency] private ShipPaSystem _shipPa = default!;
     [Dependency] private WiresSystem _wires = default!;
+    [Dependency] private UseDelaySystem _useDelay = default!; // Forge-Change
 
     /// <summary>
     /// Walks a freshly loaded grid and redoes the map-init work its entities never got. Every step is
@@ -88,6 +91,14 @@ public sealed class UsedShipReinitSystem : EntitySystem
 
         if (TryComp<PowerChargeComponent>(uid, out var charge))
             _powerCharge.ReinitLoadedCharge(uid, charge);
+
+        /// Forge-Change-Start: use delays are saved in server time, so a new round waits for the clock of the old one
+        if (TryComp<UseDelayComponent>(uid, out var delay))
+        {
+            foreach (var id in delay.Delays.Keys)
+                _useDelay.CancelDelay((uid, delay), id);
+        }
+        /// Forge-Change-End
 
         ResetUpgradeBaselines(uid);
         EnsureVendingCashSlot(uid);

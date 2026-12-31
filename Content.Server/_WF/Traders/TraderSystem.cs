@@ -1,3 +1,4 @@
+using Content.Server._Forge.Traders; // Forge-Change
 using System.Linq;
 using System.Collections.Generic;
 using Content.Shared._Mono.Detection;
@@ -66,6 +67,7 @@ namespace Content.Server._WF.Traders;
 /// </summary>
 public sealed partial class TraderSystem : EntitySystem
 {
+    [Dependency] private StationTraderSystem _stationTraders = default!; // Forge-Change
     [Dependency] private BankSystem _bank = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -151,6 +153,8 @@ public sealed partial class TraderSystem : EntitySystem
 
         if (ent.Comp.Killable)
             return;
+
+        _stationTraders.Settle(ent); // Forge-Change
 
         RemComp<InputMoverComponent>(ent);
         RemComp<MobMoverComponent>(ent);
@@ -276,6 +280,7 @@ public sealed partial class TraderSystem : EntitySystem
             ReturnOfferedItems(ent);
 
         ent.Comp.Table = table;
+        _stationTraders.ProtectTable(ent); // Forge-Change
         Dirty(ent);
         UpdateZoneMarker(ent);
     }
@@ -998,16 +1003,13 @@ public sealed partial class TraderSystem : EntitySystem
             return true;
         }
 
-        if (!TryGetZoneId(ent, customer, out _, out var wrongOwner))
+        /// Forge-Change-Start: the customer pays from their own account without laying the ID on the table
+        if (!TryGetZoneId(ent, customer, out _, out var wrongOwner) && wrongOwner)
         {
-            if (wrongOwner)
-                SayAndShow(ent, Loc.GetString("trader-not-your-id"));
-            else
-                SayAndShow(ent, Loc.GetString("trader-short",
-                    ("amount", BankSystemExtensions.ToSpesoString(price - cashTotal - goodsTotal))));
-
+            SayAndShow(ent, Loc.GetString("trader-not-your-id"));
             return false;
         }
+        /// Forge-Change-End
 
         var remainder = price - cashTotal - goodsTotal;
         if (!_bank.TryBankWithdraw(customer, remainder))

@@ -64,6 +64,8 @@
                     </BoxContainer>
                 </ScrollContainer>
                 <Control MinHeight="5"/>
+                <!-- Forge-Change: resonance chain -->
+                <RichTextLabel Name="ResonanceLabel" MouseFilter="Pass" ToolTip="{Loc 'analysis-console-resonance-tooltip'}" Margin="0 0 0 5" Visible="False"/>
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
                     <Button Name="ServerButton" Text="{Loc 'analysis-console-server-list-button'}" StyleClasses="OpenRight" HorizontalExpand="True" MinHeight="35"/>
                     <Button Name="ExtractButton" Text="{Loc 'analysis-console-extract-button'}" StyleClasses="OpenLeft" HorizontalExpand="True" MinHeight="35"/>

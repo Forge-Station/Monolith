@@ -6,7 +6,7 @@
   description: wf-contractor-cael-port-desc
   employer: wf-contractor-cael-port-employer
   color: "#37946e"
-  stations: [ Frontier ]
+  stations: [ Frontier, Icarus ] # Forge-Change: Icarus is our central station
   offers: 5
   order: 0
 
@@ -16,7 +16,7 @@
   description: wf-contractor-cael-marshals-desc
   employer: wf-contractor-cael-marshals-employer
   color: "#4d8fd6"
-  stations: [ Frontier ]
+  stations: [ Frontier, Icarus ] # Forge-Change: Icarus is our central station
   offers: 3
   order: 1
 

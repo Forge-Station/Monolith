@@ -223,7 +223,7 @@ public sealed partial class ShipyardSystem
         var unsavable = _hangarUsedShips.GetUnsavableAboard(hull);
         if (unsavable.Count > 0)
         {
-            HangarDeny(player, console, component, "shipyard-hangar-unsavable-aboard", ("thing", Name(unsavable[0])));
+            HangarDeny(player, console, component, "shipyard-hangar-unsavable-aboard", ("things", string.Join(", ", unsavable.Select(thing => Name(thing)).Distinct().Take(5))));
             return false;
         }
 

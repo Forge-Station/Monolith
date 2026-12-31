@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server._NF.GameRule;
 using Content.Server.Warps;
+using Content.Server.Station.Components;
 using Content.Shared._WF.Contracts;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
@@ -41,6 +42,14 @@ public sealed partial class WFContractSystem
         var names = new HashSet<string> { gameMap.MapName };
         if (_proto.TryIndex<PointOfInterestPrototype>(map, out var poi))
             names.Add(poi.Name);
+
+        /// Forge-Change-Start: a station is named by its name template, which often differs from the map name
+        foreach (var config in gameMap.Stations.Values)
+        {
+            if (config.StationComponentOverrides.TryGetComponent(_factory, out StationNameSetupComponent? setup))
+                names.Add(setup.StationNameTemplate);
+        }
+        /// Forge-Change-End
 
         var query = EntityQueryEnumerator<StationDataComponent>();
         while (query.MoveNext(out var uid, out _))

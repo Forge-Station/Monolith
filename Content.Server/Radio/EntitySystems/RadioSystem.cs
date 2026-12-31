@@ -89,6 +89,13 @@ public sealed partial class RadioSystem : EntitySystem
 
     private void OnIntrinsicReceive(EntityUid uid, IntrinsicRadioReceiverComponent component, ref RadioReceiveEvent args)
     {
+        /// Forge-Change-Start: a synthetic with ears hears its headset, so its built-in radio stays quiet on the same channel
+        if (TryComp(uid, out WearingHeadsetComponent? worn)
+            && TryComp(worn.Headset, out ActiveRadioComponent? headsetRadio)
+            && (headsetRadio.ReceiveAllChannels || headsetRadio.Channels.Contains(args.Channel.ID)))
+            return;
+        /// Forge-Change-End
+
         if (TryComp(uid, out ActorComponent? actor))
         {
             // Einstein Engines - Languages begin

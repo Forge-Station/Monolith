@@ -25,7 +25,7 @@ public static class WFInstrumentTheme
         ? theme.Skin
         : WolfgateSkins.Get(IoCManager.Resolve<IConfigurationManager>().GetCVar(WolfgateCVars.UiStyle));
     /// <summary>Futurist instruments replace physical chrome with luminous digital geometry.</summary>
-    public static bool Digital => Skin == WolfgateSkins.Futurist;
+    public static bool Digital => Skin != WolfgateSkins.Retro; // Forge-Change: the New Year skin is digital too
     // Forge-Change-Start
     /// <summary>The simplified interface keeps every reading and control but drops decoration that costs draw calls.</summary>
     public static bool Simplified => IoCManager.Resolve<IEntityManager>().TrySystem(out WFConsoleThemeSystem? theme)

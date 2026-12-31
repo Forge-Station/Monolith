@@ -458,6 +458,12 @@ public sealed class ForgeCCVars
     /// </summary>
     public static readonly CVarDef<bool> LobbyCharacterOpen =
         CVarDef.Create("forge.lobby.character_open", false, CVar.CLIENTONLY | CVar.ARCHIVE);
+
+    /// <summary>
+    ///     The last year the New Year clown has greeted this player with, so it comes once a year.
+    /// </summary>
+    public static readonly CVarDef<int> NewYearGreeted =
+        CVarDef.Create("forge.new_year.greeted", 0, CVar.CLIENTONLY | CVar.ARCHIVE);
     #endregion
 
     #region Other

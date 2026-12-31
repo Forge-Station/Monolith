@@ -26,6 +26,11 @@ namespace Content.Client.Lobby.UI
             SetAnchorPreset(Background, LayoutPreset.Wide);
             SetAnchorPreset(AnimatedBackground, LayoutPreset.Wide);
             SetAnchorPreset(SkinScanlines, LayoutPreset.Wide);
+            // Forge-Change-Start: New Year skin decorations
+            SetAnchorPreset(NewYearDecor, LayoutPreset.Wide);
+            NewYearDecor.Menu = LobbyMenuPanel;
+            NewYearDecor.Snowy = new (Control, float)[] { (LobbyUtilities, 1f), (RoundSetupButton, 0.6f), (ReadyButton, 0.6f) };
+            // Forge-Change-End
             InitializeRoundSetupHome();
 
             LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));

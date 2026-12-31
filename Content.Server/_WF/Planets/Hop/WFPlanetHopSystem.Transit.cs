@@ -145,7 +145,11 @@ public sealed partial class WFPlanetHopSystem
         if (Exists(hop.TargetMap) && !TerminatingOrDeleted(hop.TargetMap))
             return hop.TargetMap;
 
-        return Exists(hop.OriginMap) && !TerminatingOrDeleted(hop.OriginMap) ? hop.OriginMap : null;
+        if (Exists(hop.OriginMap) && !TerminatingOrDeleted(hop.OriginMap))
+            return hop.OriginMap;
+
+        // Forge-Change: both ends are gone, so the ship comes out in the sector instead of being left on the hold map
+        return _maps.TryGetMap(_ticker.DefaultMap, out var sector) ? sector : null;
     }
 
     /// <summary>Puts the hull and its riders on a map at a pose, at rest, and rebuilds their docks.</summary>

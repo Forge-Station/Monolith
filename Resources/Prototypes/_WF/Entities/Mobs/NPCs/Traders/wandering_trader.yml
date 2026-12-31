@@ -17,7 +17,7 @@
         true
   - type: Trader
     dialogue: WFTraderWandererDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: WFCowardice
   - type: TraderShop
     vendors:
@@ -115,7 +115,7 @@
   components:
   - type: Trader
     dialogue: WFTraderSurplusDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: TraderShop
     vendors:
     - WFTraderStockSurplus
@@ -134,7 +134,7 @@
   components:
   - type: Trader
     dialogue: WFTraderCuriosDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: TraderShop
     vendors:
     - WFTraderStockCurios
@@ -153,7 +153,7 @@
   components:
   - type: Trader
     dialogue: WFTraderMedicDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: TraderShop
     vendors:
     - WFTraderStockMedic
@@ -173,7 +173,7 @@
   components:
   - type: Trader
     dialogue: WFTraderShipwrightDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: TraderShop
     vendors:
     - WFTraderStockShipwright
@@ -192,7 +192,7 @@
   components:
   - type: Trader
     dialogue: WFTraderFenceDialogue
-    killable: false #Forge-Change
+    killable: true
   - type: TraderShop
     vendors:
     - WFTraderStockFence

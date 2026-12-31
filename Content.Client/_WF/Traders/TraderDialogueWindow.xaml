@@ -1,8 +1,9 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       MinSize="440 340"
-                      SetSize="440 380"
+                      SetSize="640 420"
                       Title="{Loc 'trader-dialogue-window-title'}">
+    <!-- Forge-Change: SetSize was 440 380, which cut off longer answers -->
     <BoxContainer Orientation="Vertical" Margin="12">
         <!-- Who you are talking to, and what they just said -->
         <BoxContainer Orientation="Horizontal" Margin="0 0 0 10">

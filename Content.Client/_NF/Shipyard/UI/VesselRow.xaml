@@ -1,8 +1,7 @@
 <PanelContainer xmlns="https://spacestation14.io"
                 xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                 xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                HorizontalExpand="True"
-                MaxWidth="590">
+                HorizontalExpand="True">
     <PanelContainer.PanelOverride>
         <gfx:StyleBoxFlat BorderThickness="3" BorderColor="#101010" BackgroundColor="#242424"/>
     </PanelContainer.PanelOverride>

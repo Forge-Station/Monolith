@@ -55,8 +55,7 @@ public sealed class ShipyardHangarPanel : BoxContainer
             Orientation = LayoutOrientation.Vertical,
             HorizontalExpand = true,
         };
-        // No scroll container: it measures as zero height, and the fixed-size console window then collapsed
-        // the list (and its Deploy buttons) to nothing. A hangar holds at most a few vessels.
+        // No scroll container of its own: it measures as zero height. The console scrolls the whole panel.
         AddChild(_vessels);
 
         _feeLabel = new Label
@@ -169,17 +168,23 @@ public sealed class ShipyardHangarPanel : BoxContainer
         if (company == null)
             return;
 
-        var header = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-        header.AddChild(new Label
+        // The company name gets a line of its own, or a long one is cut off by the slots and the button.
+        var title = Loc.GetString("company-hangar-title", ("company", company.CompanyName));
+        _company.AddChild(new Label
         {
-            Text = Loc.GetString("company-hangar-title", ("company", company.CompanyName)),
-            StyleClasses = { "LabelHeading" },
+            Text = title,
+            ToolTip = title,
+            MouseFilter = MouseFilterMode.Pass,
+            StyleClasses = { "LabelKeyText" },
+            Margin = new Thickness(0, 8, 0, 0),
             HorizontalExpand = true,
             ClipText = true,
         });
+        var header = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
         header.AddChild(new Label
         {
             Text = Loc.GetString("shipyard-hangar-slots", ("used", company.Vessels.Count), ("max", company.MaxSlots)),
+            HorizontalExpand = true,
         });
         var refresh = new Button { Text = Loc.GetString("company-hangar-refresh") };
         refresh.OnPressed += _ => OnRefresh?.Invoke();

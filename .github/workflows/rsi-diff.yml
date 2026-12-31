@@ -1,7 +1,7 @@
 name: Diff RSIs
 
 on:
-  pull_request_target:
+  pull_request:
     paths:
       - "**/*.rsi/**"
       - "**/*.png"

@@ -53,6 +53,8 @@
     severity: Class2Expedition
     turnInValues:
       FederationMilitaryCredit: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseC2ContrabandUnredeemable
@@ -79,6 +81,8 @@
     severity: Class3Expedition
     turnInValues:
       FederationMilitaryCredit: 15
+      ImperialMark: 15 # Forge-Change: faction contraband
+      RenegadeScrip: 15 # Forge-Change: faction contraband
   - type: ItemTax # Mono
     taxAccounts:
       nfsd: -0.05
@@ -91,6 +95,8 @@
   - type: Contraband
     turnInValues:
       FederationMilitaryCredit: 10
+      ImperialMark: 10 # Forge-Change: faction contraband
+      RenegadeScrip: 10 # Forge-Change: faction contraband
   - type: ItemTax # Mono
     taxAccounts:
       nfsd: -0.05
@@ -116,6 +122,8 @@
   - type: Contraband
     turnInValues:
       FederationMilitaryCredit: 10
+      ImperialMark: 10 # Forge-Change: faction contraband
+      RenegadeScrip: 10 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseC3ContrabandUnredeemable
@@ -138,6 +146,8 @@
   - type: Contraband
     turnInValues:
       FederationMilitaryCredit: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
   - type: ItemTax # Mono
     taxAccounts:
       nfsd: -0.1
@@ -151,6 +161,8 @@
     severity: Class3PirateHighValue
     turnInValues:
       FederationMilitaryCredit: 20
+      ImperialMark: 20 # Forge-Change: faction contraband
+      RenegadeScrip: 20 # Forge-Change: faction contraband
   - type: ItemTax # Mono
     taxAccounts:
       nfsd: -0.1
@@ -176,9 +188,33 @@
   - type: Contraband
     turnInValues:
       FederationMilitaryCredit: 10
+      ImperialMark: 10 # Forge-Change: faction contraband
+      RenegadeScrip: 10 # Forge-Change: faction contraband
   - type: ItemTax # Mono
     taxAccounts:
       nfsd: -0.2
+
+- type: entity
+  parent: BaseC3SyndicateContraband
+  id: BaseC3SyndicateContrabandT2
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      FederationMilitaryCredit: 20
+      ImperialMark: 20 # Forge-Change: faction contraband
+      RenegadeScrip: 20 # Forge-Change: faction contraband
+
+- type: entity
+  parent: BaseC3SyndicateContraband
+  id: BaseC3SyndicateContrabandT3
+  abstract: true
+  components:
+  - type: Contraband
+    turnInValues:
+      FederationMilitaryCredit: 45
+      ImperialMark: 45 # Forge-Change: faction contraband
+      RenegadeScrip: 45 # Forge-Change: faction contraband
 
 - type: entity
   parent: BaseC3ContrabandUnredeemable
@@ -197,6 +233,8 @@
     severity: Class3Wizard
     turnInValues:
       FederationMilitaryCredit: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
 # endregion
 
 # region Class 3 Mobs
@@ -244,5 +282,7 @@
     # Security and heads only
     turnInValues:
       Doubloon: 5
+      ImperialMark: 5 # Forge-Change: faction contraband
+      RenegadeScrip: 5 # Forge-Change: faction contraband
     hideCarryStatus: true
 # endregion

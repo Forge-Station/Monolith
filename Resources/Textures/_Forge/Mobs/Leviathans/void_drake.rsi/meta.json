@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by ifi07 (Discord) for Corvax Forge.",
+  "size": {
+    "x": 304,
+    "y": 304
+  },
+  "states": [
+    {
+      "name": "alive",
+      "delays": [
+        [
+          0.36,
+          0.36
+        ]
+      ]
+    },
+    {
+      "name": "dead"
+    }
+  ]
+}

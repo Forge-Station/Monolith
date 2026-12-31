@@ -1,6 +1,6 @@
 # region Renegate
 - type: entity
-  parent: ClothingOuterStorageFoldableBase
+  parent: [ClothingOuterStorageFoldableBase, BaseFactionGearRenegateT2]
   id: ClothingOuterArmorRenegates
   name: Renegates ballistic vest
   suffix: Ренегаты
@@ -10,6 +10,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/renegates.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -38,6 +39,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tsf_black.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.45
@@ -76,6 +78,8 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/vest_techniclogistic.rsi
     equippedState: equipped-OUTHERCLOTHING
+  - type: Armor
+    coverage: [Torso, Arm, Leg]
 
 #region Other
 - type: entity
@@ -89,6 +93,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/web_vest_sheriff.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.5
@@ -115,6 +120,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/msf_vest.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.3
@@ -145,6 +151,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tact_contractor.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.6
@@ -172,6 +179,7 @@
     heatingCoefficient: 0.1
     coolingCoefficient: 0.1
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.5
@@ -198,6 +206,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/tti_west.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.65
@@ -231,6 +240,7 @@
   - type: Clothing
     sprite: _Forge/Clothing/OuterClothing/Armor/commander_tti_vest.rsi
   - type: Armor
+    coverage: [Torso, Arm, Leg]
     modifiers:
       coefficients:
         Blunt: 0.45

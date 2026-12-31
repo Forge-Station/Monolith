@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.Polymorph.Components;
 using Content.Server.Polymorph.Systems;
+using Content.Shared._Forge.Genetics.Components;
 using Content.Shared._Forge.Genetics.Mutations;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
@@ -12,8 +13,14 @@ public sealed partial class GeneticSlimeFormSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private GeneticsSystem _genetics = default!;
     [Dependency] private PolymorphSystem _polymorph = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+
+    /// <summary>
+    /// Clots that lost the gene. They turn back next tick, outside of the component removal that got them here.
+    /// </summary>
+    private readonly List<EntityUid> _lost = new();
 
     public override void Initialize()
     {
@@ -40,6 +47,35 @@ public sealed partial class GeneticSlimeFormSystem : EntitySystem
     {
         _actions.RemoveAction(ent.Owner, ent.Comp.ActionEntity);
         ent.Comp.ActionEntity = null;
+
+        if (!TerminatingOrDeleted(ent) && HasComp<PolymorphedEntityComponent>(ent))
+            _lost.Add(ent);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        if (_lost.Count == 0)
+            return;
+
+        foreach (var clot in _lost.ToArray())
+        {
+            if (TerminatingOrDeleted(clot) || !TryComp<PolymorphedEntityComponent>(clot, out var poly))
+                continue;
+
+            var body = poly.Parent;
+            if (_polymorph.Revert((clot, poly)) == null || !TryComp<GenomeComponent>(body, out var genome))
+                continue;
+
+            // The gene was stripped from the clot's copy of the genome. The body still carries it.
+            foreach (var (geneId, state) in genome.Genes.ToArray())
+            {
+                if (state.Active && state.AppliedComponents.Contains("GeneticSlimeForm"))
+                    _genetics.TryDeactivateGene(body, geneId, genome);
+            }
+        }
+
+        _lost.Clear();
     }
 
     private void OnTransform(Entity<GeneticSlimeFormComponent> ent, ref GeneticSlimeTransformActionEvent args)

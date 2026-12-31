@@ -67,3 +67,23 @@
     layoutId: AirlockSecurity
   - type: Airlock # Forge-change
     openUnlitVisible: false
+
+# Forge-Change-Start: Underground prototypes used by POI maps
+- type: entity
+  parent: AirlockSyndicate
+  id: AirlockUnderground
+  suffix: Underground, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsUnderground ]
+
+- type: entity
+  parent: AirlockSyndicate
+  id: AirlockGodfather
+  suffix: Godfather, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsGodfather ]
+# Forge-Change-End

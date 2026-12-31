@@ -1,0 +1,216 @@
+# The Underkarst's cave life, zone by zone: dripstone halls, flooded grottos and mushroom hollows
+# (Biomes/asclepiu.yml). Names and descriptions are in Locale/en-US/_WF/Caverns/life_asclepiu.ftl.
+
+# ---- Produce ----
+
+# Eat it for bicaridine and kelotane, or cut it into a poultice (WFHealingHerbBase).
+- type: entity
+  parent: WFHealingHerbBase
+  id: WFCaveDropletLichen
+  components:
+  - type: Sprite
+    color: "#a8e6ee"
+# Cook two with water in a big bowl.
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFCaveCapMushroom
+  components:
+  - type: Sprite
+    color: "#d6cdbb"
+# ---- Plants ----
+
+# Not woody: nothing to log when one is trampled.
+- type: entity
+  abstract: true
+  parent: BaseFlora
+  id: WFCavePlantBase
+  components:
+  - type: Appearance
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 12
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          path: /Audio/Effects/plant_rustle.ogg
+          params:
+            volume: 5
+            variation: 0.05
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+# Dripstone halls: pale lichen on the flowstone; pick it for a healing herb.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCaveLichenPatch
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    layers:
+    - state: shrub1
+      map: [ "plant" ]
+      color: "#c4eef2"
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.65,0.65", color: "#8a9ea2" }
+          False: { scale: "1,1", color: "#c4eef2" }
+  - type: WFRegrowingHarvest
+    regrowTime: 720
+    harvestTime: 1.5
+    table: !type:AllSelector
+      children:
+      - id: WFCaveDropletLichen
+# Dripstone halls, rare: roots that close on whoever walks past, for two seconds. Cut it free or struggle.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCaveGraspingRoot
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    layers:
+    - state: plantbot1
+      map: [ "plant" ]
+      color: "#b9ad98"
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        plant:
+          Idle: { color: "#b9ad98", scale: "1,1" }
+          Armed: { color: "#ffd9a0", scale: "1.1,1.1" }
+          Spent: { color: "#b9ad98", scale: "1,1" }
+  - type: WFReactiveFlora
+    behaviour: Grab
+    range: 1.1
+    cooldown: 10
+    checkInterval: 0.5
+    holdTime: 2
+    heldSpeed: 0
+    cutFreeDamage: 12
+    damage:
+      types:
+        Blunt: 2
+    ignoreFactions: [ Passive, SimpleHostile, SimpleNeutral, Dragon ]
+    sound:
+      collection: WFFloraGrab
+    releaseSound:
+      collection: WFFloraVineSnap
+    popup: wf-cave-root-grabs
+# Flooded grottos: reeds in the shallows; cut them for plant fibre.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCavePaleReeds
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi
+    layers:
+    - state: water_stalks
+      map: [ "plant" ]
+      color: "#dfe9d4"
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6" }
+          False: { scale: "1,1" }
+  - type: WFRegrowingHarvest
+    regrowTime: 480
+    harvestTime: 1.5
+    harvestSound:
+      collection: WFFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WFPlantFibre
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Flooded grottos, rare: a pitcher that spits acid at anyone it sees within five metres.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCavePitcherPod
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi
+    layers:
+    - state: plant-3
+      map: [ "plant" ]
+      color: "#b8e0a8"
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        plant:
+          Idle: { color: "#b8e0a8", scale: "1,1" }
+          Armed: { color: "#f2ff8a", scale: "1.15,1.15" }
+          Spent: { color: "#b8e0a8", scale: "1,1" }
+  - type: WFReactiveFlora
+    behaviour: Spit
+    range: 5
+    cooldown: 8
+    checkInterval: 0.75
+    projectile: WFCaveAcidGlob
+    projectileSpeed: 8
+    ignoreFactions: [ Passive, SimpleHostile, SimpleNeutral, Dragon ]
+    sound:
+      collection: WFFloraSpit
+# Mushroom hollows: pale cave caps; pick them for the pot.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCaveCapPatch
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    layers:
+    - state: mushroom5
+      map: [ "plant" ]
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.55,0.55", color: "#9a948a" }
+          False: { scale: "1,1", color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    regrowTime: 600
+    harvestTime: 1
+    table: !type:AllSelector
+      children:
+      - id: WFCaveCapMushroom
+        amount: !type:RangeNumberSelector
+          range: 1, 3
+# Mushroom hollows, rare: a green puffball that swells and breathes out a cloud of spores, a poison and a haze.
+- type: entity
+  parent: WFCavePlantBase
+  id: WFCaveSporePuff
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    layers:
+    - state: fake_stillcap_green
+      map: [ "plant" ]
+      scale: "0.6,0.6"
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        plant:
+          Idle: { color: "#d8ffd0", scale: "0.6,0.6" }
+          Armed: { color: "#ffffa8", scale: "0.8,0.8" }
+          Spent: { color: "#a8b898", scale: "0.55,0.55" }
+  - type: WFReactiveFlora
+    behaviour: Cloud
+    range: 1.3
+    cooldown: 20
+    checkInterval: 0.75
+    activeTime: 1.5
+    ignoreFactions: [ Passive, SimpleHostile, SimpleNeutral, Dragon ]
+    sound:
+      collection: WFFloraSporePuff
+    popup: wf-cave-sporepuff-puff
+    cloudPrototype: Smoke
+    cloudDuration: 5
+    cloudSpread: 3
+    solution:
+      reagents:
+      - ReagentId: Toxin
+        Quantity: 3
+      - ReagentId: SpaceDrugs
+        Quantity: 3

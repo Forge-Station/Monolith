@@ -21,5 +21,39 @@
     LightImplanterLabeled: 12
     BoxFolderMedicalDoctor: 12
     MedTekCartridge: 3
+    # Forge-Change-Start: match NanoMed Plus for the new surgery, plus painkiller pens
+    WFWolfmedSkinGraft: 2
+    WFWolfmedAntisepticSpray: 3
+    WFWolfmedAnalgesicPill: 6
+    WFWolfmedOpiateChemistryBottle: 2
+    WFWolfmedStimPen: 2
+    WFWolfmedNaloxonePen: 2
+    WFWolfmedSplint: 4
+    Tourniquet: 4
+    MedicatedSuture: 2
+    WFWolfmedSuture: 4
+    RegenerativeMesh: 2
+    WFWolfmedAnalgesicPillCanister: 3
+    WFWolfmedIbuprofenPillCanister: 2
+    WFWolfmedKetorolacPillCanister: 2
+    WFWolfmedTramadolChemistryBottle: 2
+    WFWolfmedOxycodoneChemistryBottle: 1
+    WFWolfmedOsteogenPillCanister: 3
+    WFWolfmedOsteogenChemistryBottle: 2
+    ForgeRegenerinPillCanister: 3
+    ForgeCoagulinPen: 3
+    ForgeCoagulinChemistryBottle: 1
+    ForgeOrganostatChemistryBottle: 2
+    ForgeCerebrinChemistryBottle: 2
+    ForgeSurgicalStabilizerChemistryBottle: 2
+    Cautery: 1
+    Hemostat: 1
+    Bonesetter: 1
+    BoneGel: 1
+    WFWolfmedIvDripFlatpack: 2
+    WFWolfmedVentilatorFlatpack: 2
+    WFWolfmedAnalgesicPen: 6
+    WFWolfmedOpiatePen: 2
+    # Forge-Change-End
   contrabandInventory:
     FoodApple: 1

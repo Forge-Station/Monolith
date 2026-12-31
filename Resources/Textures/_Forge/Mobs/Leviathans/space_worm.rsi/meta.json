@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sprited by: ifi07 (Discord). Based on sprite from: Leguia (151045370229555200) on Discord for Goob Station",
+    "size": {
+        "x": 96,
+        "y": 96
+    },
+    "states": [
+        {
+            "name": "head" 
+        },
+        {
+            "name": "glowing" 
+        },
+        {
+            "name": "body" 
+        }
+    ]
+}

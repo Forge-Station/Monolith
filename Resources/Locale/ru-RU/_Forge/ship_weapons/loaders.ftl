@@ -3,3 +3,6 @@ ent-AmmoLoaderSmallMachineCircuitboard = плата малого загрузч�
 
 ent-AmmoLoaderMachineCircuitboard = плата загрузчика боеприпасов
     .desc = Машинная печатная плата для сборки загрузчика боеприпасов.
+
+ent-AmmoLoaderSmallFlatpack = упакованный малый загрузчик боеприпасов
+    .desc = Упаковка для установки малого загрузчика корабельных боеприпасов.

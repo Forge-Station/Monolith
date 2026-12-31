@@ -49,10 +49,10 @@
       path: /Audio/Weapons/Guns/Gunshots/sniper.ogg
   - type: BallisticAmmoProvider
     capacity: 5
-    proto: ForgeCartridgeRifle60
+    proto: Cartridge127x99mm
     whitelist:
       tags:
-      - ForgeCartridgeRifle60
+      - Cartridge127x99mm
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -74,20 +74,20 @@
   - type: ItemSlots
     slots:
       gun_magazine:
-        startingItem: MagazineAntiMateriel
+        startingItem: Magazine127x99mm
         insertSound: /Audio/Weapons/Guns/MagIn/rifle_load.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
         priority: 2
         whitelist:
           tags:
-          - MagazineAntiMateriel
+          - Magazine127x99mm
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
-        startingItem: ForgeCartridgeRifle60
+        startingItem: Cartridge127x99mm
         priority: 1
         whitelist:
           tags:
-          - ForgeCartridgeRifle60
+          - Cartridge127x99mm
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot

@@ -1,0 +1,9 @@
+- type: cargoProduct
+  id: WFPlanetTimepiece
+  icon:
+    sprite: Objects/Devices/wristwatch.rsi
+    state: wristwatch
+  product: WFPlanetTimepiece
+  cost: 100
+  category: cargoproduct-category-name-engineering
+  group: market

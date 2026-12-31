@@ -90,13 +90,18 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
                     }
                 }
 
-                var target = filterNode.Air.Pressure < Atmospherics.MaxOutputPressure ? filterNode : inletNode;
-                _atmosphereSystem.Merge(target.Air, filteredOut);
+                /// Forge-Change: what does not fit under the limit goes back to the inlet
+                _atmosphereSystem.MergeUpToPressure(filterNode.Air, filteredOut, inletNode.Air, Atmospherics.MaxOutputPressure);
                 _ambientSoundSystem.SetAmbience(uid, hasFilteredMoles);
             }
             // Funky Station End - Multigas Filter
 
-            _atmosphereSystem.Merge(outletNode.Air, removed);
+            /// Forge-Change-Start: the limit was only checked before filtering, so one stroke could go far past it
+            if (inletNode == outletNode)
+                _atmosphereSystem.Merge(outletNode.Air, removed);
+            else
+                _atmosphereSystem.MergeUpToPressure(outletNode.Air, removed, inletNode.Air, Atmospherics.MaxOutputPressure);
+            /// Forge-Change-End
         }
 
         private void OnFilterLeaveAtmosphere(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceDisabledEvent args)

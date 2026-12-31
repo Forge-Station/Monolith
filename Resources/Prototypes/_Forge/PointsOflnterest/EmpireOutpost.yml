@@ -23,6 +23,11 @@
     zoneRadius: 2048
   - type: ProtectedGrid
     preventTeleportation: true
+  # Station taxes here go to the Empire treasury: the TSF share of vending and ATM taxes, plus a shipyard sale tax.
+  - type: LocalTax
+    account: Imperial
+    replaces: [ Nfsd ]
+    shipyardRate: 0.1
 
 - type: gameMap
   id: EmpireOutpost
@@ -48,13 +53,15 @@
           availableJobs:
             Praefect: [ 1, 1 ]
             Inquisitor: [ 1, 1 ]
-            Consul: [ 1, 1 ]
             Arbiter: [ 1, 1 ]
             Cardinal: [ 1, 1 ]
             # Tessarian: [ 2, 2 ]
             Praetorian: [ 3, 3]
             Auxilia: [ -1, -1 ]
             Neophyte: [ -1, -1]
+            EmpireApotek: [ 2, 2 ]
+            EmpireTechnican: [ 2, 2 ]
+            EmpireSmallInquisitor: [ 1, 1 ]
         - type: StationDeadDropReporting
           messageSet: Pirate
         - type: StationDeadDropHintExempt

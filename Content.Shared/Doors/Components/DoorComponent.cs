@@ -75,6 +75,11 @@ public sealed partial class DoorComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Partial;
+
+    /// Forge-Change-Start: not networked on purpose, so that prediction resets don't roll it back
+    [ViewVariables]
+    public TimeSpan NextPredictedOpenSound;
+    /// Forge-Change-End
     #endregion
 
     #region Sounds

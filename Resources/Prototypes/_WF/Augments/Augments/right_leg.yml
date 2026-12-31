@@ -1,0 +1,18 @@
+- type: wfAugment
+  id: WFAugmentCyberRightLeg
+  name: wf-augment-cyber-leg
+  description: wf-augment-cyber-leg-desc
+  slot: RightLeg
+  kind: Limb
+  part: WFAugmentRightLeg
+  styled: true
+
+- type: wfAugment
+  id: WFAugmentSpeedRightLeg
+  slot: RightLeg
+  kind: Limb
+  part: SpeedRightLeg
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10

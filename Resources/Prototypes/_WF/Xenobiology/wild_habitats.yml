@@ -1,0 +1,110 @@
+# ---- Habitat -----------------------------------------------------------------------------------------------------
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesAerumna
+  surface: WFSurfaceAerumna
+  breed: WFUmbralMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFAerumnaSlimeZone
+  patchTile: WFFloorAerumnaPinkCrystal
+  grottoTile: WFCavernFloorAerumnaPinkCrystal
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600
+# Carcinoma's wild slimes: small patches of see-through jelly on the surface, each over a slime grotto in the Gut that
+# shows through it. A sparse zone noise picks where they may be and a blob noise lays the patches. The surface layers
+# (from WFBiomeCarcinoma) and the cavern layers (from WFCavernBiomeCarcinoma) share both noises: the cavern's seed is
+# the surface's plus 7949, so each cavern noise seed is the surface one less 7949, and lower thresholds make each grotto
+# a little wider than its patch.
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesCarcinoma
+  surface: WFSurfaceCarcinoma
+  breed: WFCarcinomaMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFCarcinomaSlimeZone
+  patchTile: WFFloorFleshJelly
+  grottoTile: WFCavernFloorFleshJelly
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600
+# ---- Habitat -----------------------------------------------------------------------------------------------------
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesFervidus
+  surface: WFSurfaceFervidus
+  breed: WFCinderMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFFervidusSlimeZone
+  patchTile: WFFloorFervidusObsidianGlass
+  grottoTile: WFCavernFloorFervidusObsidianGlass
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600
+# Merak's wild slimes: the sandglass slime and the amber slime bred from it. Patches of fused desert glass at the edge of
+# the oases, each over a fossil-bed grotto in the Sandstone Galleries. The zone is the oasis noise itself, lower than the
+# oasis, and the glass stops where the oasis begins. The cavern's seed is the surface's plus 7927, so each cavern noise
+# seed is the surface one less 7927, and lower thresholds make each grotto a little wider than its patch.
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesMerak
+  surface: WFSurfaceMerak
+  breed: WFSandglassMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFMerakSlimeZone
+  patchTile: WFFloorMerakGlassSand
+  grottoTile: WFCavernFloorMerakGlassSand
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600
+# Thrascias's wild slimes: the rime slime and the aurora slime bred from it. Patches of clear blue rime ice beside the
+# crystal fields round the plasma pools, each over an ice-gallery grotto with its own plasma lake in the Rime Galleries.
+# The zone is the pools' ridged noise, lower than the crystal field, and the rime stops where the field begins. The
+# cavern's seed is the surface's plus 7937, so each cavern noise seed is the surface one less 7937, and lower thresholds
+# make each grotto a little wider than its patch.
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesThrascias
+  surface: WFSurfaceThrascias
+  breed: WFRimeMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFThrasciasSlimeZone
+  patchTile: WFFloorThrasciasRimeIce
+  grottoTile: WFCavernFloorThrasciasRimeIce
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600
+# Verda's (Asclepiu's) wild slimes: the dew slime and the bloom slime bred from it. Clear pond-jelly patches ringed by
+# reeds, each over a flooded grotto in the Underkarst. The surface layers (from WFBiomeAsclepiu) and the cavern layers
+# (from WFCavernBiomeAsclepiu) share both noises: the cavern's seed is the surface's plus 7901, so each cavern noise seed
+# is the surface one less 7901, and lower thresholds make each grotto a little wider than its patch.
+
+- type: wfWildSlimeHabitat
+  id: WFWildSlimesVerda
+  surface: WFSurfaceAsclepiu
+  breed: WFDewMutation
+  babyPrototype: WFMobSlimeTranslucentBaby
+  adultPrototype: WFMobSlimeTranslucentAdult
+  adultChance: 0.3
+  patchTemplate: WFVerdaSlimeZone
+  patchTile: WFFloorVerdaWaterJelly
+  grottoTile: WFCavernFloorVerdaWaterJelly
+  minPatchTiles: 24
+  surfaceSlimes: 3
+  grottoSlimes: 2
+  respawnDelay: 600

@@ -107,6 +107,7 @@ language-ForgeAshen-description =
     чем чётким произношением.
 
 language-ForgeSibera-name = Сибера
+chat-language-ForgeSibera-name = Сибера
 language-ForgeSibera-description =
     Ответвившийся диалект Соларного, со временем ставший языком Союза Советских Социалистических Планет.
     Внутри он воспринимается как естественная речь, но для постороннего звучит грубо и отстранённо.
@@ -252,3 +253,7 @@ language-NewKinPidgin-name = Ка'ракк
 language-NewKinPidgin-description =
     Упрощённый и искажённый диалект, собранный низшими кастами воксов.
     Для непосвящённых звучит как хаотичный визг, но сами воксы различают в нём смысл.
+
+language-Nehina-name = Нехина
+language-Nehina-description = Язык ферокси, хорошо приспособленный для речи под водой океанических планет.
+chat-language-Nehina-name = Нехина

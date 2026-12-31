@@ -1,0 +1,104 @@
+# Prototypes/_Mono/disciplines.yml techDiscipline RogueEquipment
+- type: techDiscipline
+  id: RogueEquipment
+  name: research-discipline-rogue-equipment
+  color: "#8d4390"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_rogue.rsi
+    state: equipment
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: PDV-EQ
+# Prototypes/_Mono/disciplines.yml techDiscipline RogueGear
+- type: techDiscipline
+  id: RogueGear
+  name: research-discipline-rogue-gear
+  color: "#e8e8e8"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_rogue.rsi
+    state: gear
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: PDV-GR
+# Prototypes/_Mono/disciplines.yml techDiscipline RogueShipyard
+- type: techDiscipline
+  id: RogueShipyard
+  name: research-discipline-rogue-shipyard
+  color: "#7a7a7a"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_rogue.rsi
+    state: shipyard
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.
+  uiName: PDV-HI
+# Prototypes/_Mono/disciplines.yml techDiscipline TsfmcEquipment
+- type: techDiscipline
+  id: TsfmcEquipment
+  name: research-discipline-tsfmc-equipment
+  color: "#00c3ed"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_tsf.rsi
+    state: equipment
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: TSF-EQ
+# Prototypes/_Mono/disciplines.yml techDiscipline TsfmcGear
+- type: techDiscipline
+  id: TsfmcGear
+  name: research-discipline-tsfmc-gear
+  color: "#f0ad00"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_tsf.rsi
+    state: gear
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: TSF-GR
+# Prototypes/_Mono/disciplines.yml techDiscipline TsfmcShipyard
+- type: techDiscipline
+  id: TsfmcShipyard
+  name: research-discipline-tsfmc-shipyard
+  color: "#00ea5d"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_tsf.rsi
+    state: shipyard
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: TSF-HI
+# Prototypes/_Mono/disciplines.yml techDiscipline TsfmcWeaponry
+- type: techDiscipline
+  id: TsfmcWeaponry
+  name: research-discipline-tsfmc-weaponry
+  color: "#f10945"
+  icon:
+    sprite: _Mono/Interface/Misc/research_disciplines_tsf.rsi
+    state: weaponry
+  tierPrerequisites:
+    1: 0
+    2: 0.75
+    3: 0.75
+  uiName: TSF-WP
+# Prototypes/_Mono/Research/Universal/shipgun_ammo.yml technology UniveralSandboxCruiseMissiles
+- type: technology
+  id: UniveralSandboxCruiseMissiles
+  name: research-technology-universal-sandbox-missiles
+  entityIcon: SandboxHEMissile
+  discipline: FactionUniversal
+  tier: 3
+  cost: 40000
+  recipeUnlocks:
+  - SandboxHEMissileUniversal
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: 2, -19

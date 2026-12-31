@@ -205,7 +205,11 @@ public sealed partial class BodyRejuvenateSystem : EntitySystem
     {
         // Restored parts already raise BodyPartAddedEvent when attached. Raising it again
         // for the existing root reapplies cached markings, duplicating animated tails.
-        _mobStateSystem.UpdateMobState(bodyEntity.Owner);
+        // Forge-Change-Start: bodies without a mob state (wound hosts in tests) are not an error
+        // _mobStateSystem.UpdateMobState(bodyEntity.Owner);
+        if (TryComp<Content.Shared.Mobs.Components.MobStateComponent>(bodyEntity.Owner, out var mobState))
+            _mobStateSystem.UpdateMobState(bodyEntity.Owner, mobState);
+        // Forge-Change-End
     }
 
     /// <summary>

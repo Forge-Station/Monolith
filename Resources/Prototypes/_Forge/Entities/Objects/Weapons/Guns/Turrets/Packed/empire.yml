@@ -1,0 +1,43 @@
+#region Ballistic turret
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretEmpirePacked
+  name: packed imperial ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretEmpire
+    doAfter: 5
+    removeOnInteract: true
+
+#region Shotgun
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretEmpireShotgunPacked
+  name: packed imperial shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretEmpireShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#region Sniper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretEmpireSniperPacked
+  name: packed imperial sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretEmpireSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#region Machine
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretEmpireMachinegunPacked
+  name: packed imperial machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretEmpireMachinegun
+    doAfter: 5
+    removeOnInteract: true

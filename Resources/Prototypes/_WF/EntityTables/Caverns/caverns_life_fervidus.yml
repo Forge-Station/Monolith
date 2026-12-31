@@ -1,0 +1,21 @@
+# ---- Fauna tables ----
+# One marker per zone, in the zone's chambers (HideSpawnMenu markers, like WFCavernFaunaFervidus).
+
+# Obsidian galleries: spiders in the glass and vipers on the ledges.
+- type: entityTable
+  id: WFCavernFaunaFervidusGalleries
+  table: !type:GroupSelector
+    children:
+    - id: WFMobCinderSpider
+      weight: 4
+    - id: WFMobEmberViper
+      weight: 3
+# Sulphur vents: ticks on the crust and carp in the hot air above it.
+- type: entityTable
+  id: WFCavernFaunaFervidusVents
+  table: !type:GroupSelector
+    children:
+    - id: WFMobSlagTick
+      weight: 3
+    - id: WFMobSulphurCarp
+      weight: 3

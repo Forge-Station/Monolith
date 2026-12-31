@@ -1,0 +1,53 @@
+# Forge-Change: Russian translation of the Wolfgate xenonid strings; most wording taken from RussianCM (AGPL-3.0).
+rmc-acid-gun-second-wind-spent = {CAPITALIZE($target)}: кислоту уже не удалить, повреждения слишком велики.
+rmc-acid-resist = Ты останавливаешься, падаешь и качаешься, счищая кислоту!
+rmc-acid-resist-partial = Вы останавливаетесь, падаете и катитесь, избавляясь от кислоты... но она все равно вас плавит!
+rmc-bloodcough = Вы кашляете кровью!
+rmc-dropship-firemission-warning = КОРАБЛЬ СТРЕЛЯЕТ ПО {$direction}
+rmc-dropship-firemission-warning-above = ТРАНСПОРТНИК СТРЕЛЯЕТ ПРЯМО ПО ВАМ!
+rmc-emote-name-xeno-help = Зов помощи
+rmc-emote-name-xeno-roar = Рёв
+rmc-emote-name-xeno-tail-swipe = Удар хвостом
+rmc-emote-xeno-help = зовёт на помощь!
+rmc-emote-xeno-roar = издаёт устрашающий рёв!
+rmc-emote-xeno-tail-swipe = делает размашистый удар хвостом.
+rmc-glob-land = Сгусток кислоты с шлепком ударяется о пол, распыляя едкий дым!
+rmc-glob-shoot-others = {$user} выплёвывает что-то на пол!
+rmc-glob-shoot-self = Мы выплёвываем сгусток кислотного газа на пол!
+rmc-glob-start-others = {$user} напрягается, готовясь выплюнуть сгусток!
+rmc-glob-start-self = Мы начинаем плеваться кислым газом!
+rmc-lifesteal-more-marine = {$xeno} светится, залечивая свои раны с удвоенной силой!
+rmc-lifesteal-more-self = Мы светимся, восстанавливая силы из нанесённых ран!
+rmc-medical-examine-dead-xeno = [color=red]{CAPITALIZE(SUBJECT($victim))} МЁРТВ. Отбросил коньки. Отправился в великий улей на небесах.[/color]
+rmc-mortar-shell-impact-warning = СНАРЯД СЕЙЧАС УДАРИТ С {$direction}
+rmc-mortar-shell-impact-warning-above = СНАРЯД СЕЙЧАС УДАРИТ ПРЯМО СВЕРХУ
+rmc-nailgun-finish-self = Вы прибиваете материал ({$material}) и частично восстанавливаете прочность: {$target}!
+rmc-nailgun-lost-stack = Похоже, вы положили ремонтный материал не туда!
+rmc-nailgun-no-material-message = Чтобы залатать это ({$target}), возьмите в другую руку подходящий материал!
+rmc-nailgun-no-nails-message = Вам потребуется минимум 4 гвоздя чтобы завершить это!
+rmc-neuro-agh = ВСЁ БОЛИТ!! ААА!!!
+rmc-neuro-erratic = Движения стали неуправляемыми!
+rmc-neuro-hearing = Слух пропадает, вы ничего не слышите!
+rmc-neuro-limbs = Вы не чувствуете конечностей!
+rmc-neuro-numb = Тело немеет, вы не чувствуете пальцев!
+rmc-neuro-pain = Резкая боль пронзает живот!
+rmc-neuro-panic = Паника охватывает вас по мере онемения тела!
+rmc-neuro-so-numb = Тело полностью онемело!
+rmc-neuro-sting = Глаза болят, вы ничего не видите!
+rmc-neuro-think = Сознание пустеет, вы не можете думать!
+rmc-neuro-tired = Ваше тело немеет, вы быстро устаёте!
+rmc-neuro-very-numb = Всё тело онемело!
+rmc-neuro-what = Что я делаю?
+rmc-neuro-where = Где я?
+rmc-ob-launch-area = [color=red]Командование пуском сообщает: {$warhead}. Расчётная зона удара: {$area}[/color]
+rmc-ob-launch-detected = [font size=16][color=red]Обнаружена команда на орбитальную бомбардировку![/color][/font]
+rmc-repairable-finish-others = {$user} чинит: {$target}
+rmc-repairable-start-others = {$user} начинает чинить: {$target}
+rmc-repairable-start-self = Вы начинаете чинить: {$target}
+rmc-species-synth-programming-prevents-use = Ваша программа не позволяет это использовать: {$tool}!
+rmc-stumble = Вы спотыкаетесь!
+rmc-stumble-others = {CAPITALIZE($victim)} спотыкается в {POSS-ADJ($victim)} замешательстве!
+rmc-vent-crawling-devoured = Мы сожрали слишком тяжелого носителя, чтобы ползти с ним по вентиляции!
+rmc-vent-crawling-primed = Сейчас взорвётся!!
+roles-lesser-drone-description = Поддерживай улей, заполняя бреши в обороне, перемещая носителей, спасая старшие касты или бросаясь на врага, чтобы замедлить его продвижение.
+roles-lesser-drone-name = Малый дрон

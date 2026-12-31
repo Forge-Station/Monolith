@@ -42,11 +42,11 @@
           lobbySortOrder: 2
         - type: StationJobs
           availableJobs:
-            Sheriff: [ 0, 1 ]
-            Bailiff: [ 0, 1 ]
-            SeniorOfficer: [ 0, 2 ]
-            Brigmedic: [ 0, 2 ]
-            Deputy: [ 0, -1 ]
+            TsfCommandingOfficer: [ 0, 1 ] # Forge-Change-Start: TSF rank jobs
+            TsfCrewOfficer: [ 0, 1 ]
+            TsfSeniorOfficer: [ 0, 2 ]
+            TsfMedic: [ 0, 2 ]
+            TsfRanger: [ 0, -1 ] # Forge-Change-End
             TsfEngineer: [ 0, 2 ]
             TsfBorg: [ 0, 2 ]
           tags:

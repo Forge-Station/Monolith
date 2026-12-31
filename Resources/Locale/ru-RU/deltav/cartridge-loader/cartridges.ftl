@@ -6,7 +6,9 @@ mail-metrics-damaged = Потеряно (Поврежденные)
 mail-metrics-tampered = Потеряно (Вскрытые)
 mail-metrics-unopened = Не открытые
 mail-metrics-count-header = Посылки
-mail-metrics-money-header = Кредиты
+# Forge-Change-Start: credits are called thalers
+mail-metrics-money-header = Талеры
+# Forge-Change-End
 mail-metrics-total = Всего
 mail-metrics-progress = Открыто { $opened } из { $total } посылок!
 mail-metrics-progress-percent = Успешность: { $successRate }%

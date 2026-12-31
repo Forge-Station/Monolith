@@ -93,7 +93,7 @@ public abstract partial class StationSystem : EntitySystem
         if (TryComp<StationTrackerComponent>(entity, out var stationTracker))
         {
             // We have a specific station we are tracking and are tethered to.
-            return stationTracker.Station;
+            return stationTracker.Station is { Valid: true } tracked ? tracked : null; // Forge-Change: see below
         }
 
         if (HasComp<StationDataComponent>(entity))
@@ -105,7 +105,9 @@ public abstract partial class StationSystem : EntitySystem
         if (HasComp<MapGridComponent>(entity))
         {
             // We are the station, just check ourselves.
-            return CompOrNull<StationMemberComponent>(entity)?.Station;
+            /// Forge-Change-Start: a ship saved to YAML drops its station, which loads back as EntityUid.Invalid
+            return CompOrNull<StationMemberComponent>(entity)?.Station is { Valid: true } own ? own : null;
+            /// Forge-Change-End
         }
 
         if (xform.GridUid == EntityUid.Invalid)
@@ -114,7 +116,7 @@ public abstract partial class StationSystem : EntitySystem
             return null;
         }
 
-        return CompOrNull<StationMemberComponent>(xform.GridUid)?.Station;
+        return CompOrNull<StationMemberComponent>(xform.GridUid)?.Station is { Valid: true } station ? station : null; // Forge-Change
     }
 
     public List<Entity<StationDataComponent>> GetStations()

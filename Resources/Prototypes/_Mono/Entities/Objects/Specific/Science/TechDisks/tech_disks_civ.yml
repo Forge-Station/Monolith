@@ -124,8 +124,7 @@
     - state: protect
     - state: civilian
   - type: TechnologyDisk
-    recipes:
-    - MachineDriveCTLA25Circuitboard
+    recipes: [] # Forge: FTL drive boards removed
     # - MachineShieldMS100Circuitboard #Forge-Change
 
 - type: entity
@@ -143,9 +142,7 @@
     - state: protect
     - state: civilian
   - type: TechnologyDisk
-    recipes:
-    - MachineDriveCTLA50Circuitboard
-    - MachineDriveCTLA25Circuitboard
+    recipes: [] # Forge: FTL drive boards removed
 
 - type: entity
   parent: TechDiskBase
@@ -201,10 +198,7 @@
     - state: holo
       shader: unshaded
   - type: TechnologyDisk
-    recipes:
-    - MachineDriveCTLA25sCircuitboard
-    - MachineDriveCTLA50Circuitboard
-    - MachineDriveCTLA25Circuitboard
+    recipes: [] # Forge: FTL drive boards removed
 
 - type: entity
   parent: TechDiskBase

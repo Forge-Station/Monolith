@@ -1,0 +1,43 @@
+# Anvilhold Drydock: a shipyard buys hull stock, parts and reactor fuel.
+- type: entity
+  parent: BaseCargoChute
+  id: WFCargoChuteAnvilhold
+  name: Anvilhold drydock turn-in chute
+  description: A machine with piping systems that lead into the drydock's stores, accepting export goods for trade deeds.
+  components:
+  - type: Dispenser
+    defaultItem: PaperWrittenDispenserInstructions
+    inventory:
+      TradeGoodSupplies: SpaceCash3000
+      TradeGoodChemicalSupplies: SpaceCash3500
+      TradeGoodMetals: SpaceCash5500
+      TradeGoodScrap: SpaceCash4500
+      TradeGoodComponents: SpaceCash6000
+      TradeGoodEquipment: SpaceCash3500
+      TradeGoodShipComponents: SpaceCash8000
+      TradeGoodFissionFuel: SpaceCash20000
+      TradeGoodFusionFuel: SpaceCash12000
+- type: entity
+  parent: BaseItem
+  id: WFDrydockRepairVoucher
+  name: drydock repair voucher
+  description: A card good for one full repair of the ship it was issued to at the Anvilhold Drydock. Keep it on you when the cranes start.
+  components:
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+    layers:
+    - state: icon
+    - state: screen
+      color: "#E8A33A"
+    - state: screen4
+      color: "#E8A33A"
+      shader: unshaded
+  - type: Item
+    size: Tiny
+    sprite: _Mono/Objects/Misc/lpcnew.rsi
+  - type: WFDrydockRepairVoucher
+  - type: Tag
+    tags:
+    - WFDrydockRepairVoucher
+  - type: StaticPrice
+    price: 0

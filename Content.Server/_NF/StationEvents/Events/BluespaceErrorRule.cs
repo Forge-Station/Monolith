@@ -22,6 +22,7 @@ using Content.Server._NF.StationEvents.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Content.Server._Mono.StationEvents;
 using Content.Server._Mono.GridClaimer;
+using Content.Server._Forge.SectorSpacing; // Forge-Change
 
 namespace Content.Server._NF.StationEvents.Events;
 
@@ -43,6 +44,14 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     [Dependency] private BankSystem _bank = default!;
     [Dependency] private SharedSalvageSystem _salvage = default!;
     [Dependency] private AutoExtendRuleSystem _autoExtend = default!;
+    // Forge-Change-Start
+    [Dependency] private SectorSpacingSystem _spacing = default!;
+
+    /// <summary>
+    /// Metres an event keeps from stations.
+    /// </summary>
+    private const float StationClearance = 1500f;
+    // Forge-Change-End
 
     public override void Initialize()
     {
@@ -71,7 +80,16 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
                 if (group.MinimumDistance > 0f)
                 {
-                    spawnCoords = spawnCoords.WithPosition(_random.NextVector2(group.MinimumDistance, group.MaximumDistance));
+                    // Forge-Change-Start: not on top of a station or a planet
+                    for (var retry = 0; retry < 30; retry++)
+                    {
+                        var position = _random.NextVector2(group.MinimumDistance, group.MaximumDistance);
+                        spawnCoords = spawnCoords.WithPosition(position);
+                        if (_spacing.ClearOfPlanets(position) &&
+                            _spacing.ClearOfStations(ServerGameTicker.DefaultMap, position, StationClearance))
+                            break;
+                    }
+                    // Forge-Change-End
                 }
 
                 switch (group)

@@ -439,6 +439,89 @@
       Silver: 20
       UraniumFissile: 4
 
+# Leviathan organ-gated T5 boards
+
+- type: entity
+  id: MachineShieldForgeDrakeMantleCircuitboard
+  parent: ForgeShieldBoard3x3T5
+  name: V-D Drake Mantle shield generator board
+  description: A T5 shield board. Requires a void-drake starfire gland to print.
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeDrakeMantle
+    frameSize: 3x3
+    componentRequirements:
+      AmeFuelContainer:
+        amount: 14
+        defaultPrototype: AmeJar
+    stackRequirements:
+      Glass: 44
+      Steel: 44
+      Plasma: 80
+      Plasteel: 70
+      Gold: 22
+      Silver: 22
+      UraniumFissile: 4
+      Plastitanium: 20
+      Iridite: 8
+      StarfireGland: 1
+
+- type: entity
+  id: MachineShieldForgeWormCoilCircuitboard
+  parent: ForgeShieldBoard3x3T5
+  name: V-W Worm Coil shield generator board
+  description: A T5 shield board. Requires a void-worm warp core to print.
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeWormCoil
+    frameSize: 3x3
+    componentRequirements:
+      AmeFuelContainer:
+        amount: 14
+        defaultPrototype: AmeJar
+    stackRequirements:
+      Glass: 44
+      Steel: 44
+      Plasma: 80
+      Plasteel: 70
+      Gold: 22
+      Silver: 22
+      UraniumFissile: 4
+      Plastitanium: 20
+      Iridite: 8
+      WarpCore: 1
+
+- type: entity
+  id: MachineShieldForgeMedusaVeilCircuitboard
+  parent: ForgeShieldBoard3x3T5
+  name: V-M Medusa Veil shield generator board
+  description: A T5 shield board. Requires a void-medusa ion organ to print.
+  components:
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: ShieldGeneratorForgeMedusaVeil
+    frameSize: 3x3
+    componentRequirements:
+      AmeFuelContainer:
+        amount: 14
+        defaultPrototype: AmeJar
+    stackRequirements:
+      Glass: 44
+      Steel: 44
+      Plasma: 80
+      Plasteel: 70
+      Gold: 22
+      Silver: 22
+      UraniumFissile: 4
+      Plastitanium: 20
+      Iridite: 8
+      IonOrgan: 1
+
 - type: entity
   id: MachineShieldFSG195LCircuitboard
   parent: ForgeShieldBoard2x1T3

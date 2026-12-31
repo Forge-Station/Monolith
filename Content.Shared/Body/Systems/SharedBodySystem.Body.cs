@@ -258,15 +258,17 @@ public partial class SharedBodySystem
         BodyComponent? body = null,
         BodyPartComponent? rootPart = null)
     {
+        // Forge-Change-Start: null-check RootContainer before ContainedEntity (Shitmed order NRE'd on pre-MapInit biotype convert)
         if (id is null
             || !Resolve(id.Value, ref body, logMissing: false)
+            || body is null
+            || body.RootContainer == default
             || body.RootContainer.ContainedEntity is null
-            || body is null // Shitmed Change
-            || body.RootContainer == default // Shitmed Change
-            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
+            || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart, logMissing: false))
         {
             yield break;
         }
+        // Forge-Change-End
 
         foreach (var child in GetBodyPartChildren(body.RootContainer.ContainedEntity.Value, rootPart))
         {

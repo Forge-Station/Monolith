@@ -1,0 +1,13 @@
+slot-storage-title = Storage
+slot-storage-summary = Slots used: { $used } / { $slots }
+slot-storage-over = Over the limit: take items out before putting new ones in.
+slot-storage-insert = Put in item from hand
+slot-storage-take = Take
+slot-storage-read = Read
+slot-storage-empty-slot = Empty slot
+slot-storage-entry-count = { $name } ×{ $count }
+slot-storage-full = No free slots.
+slot-storage-locked = You can only look in here.
+slot-storage-refused = This can't be stored here.
+slot-storage-no-containers = Containers can't be stored here. Empty it and put the items in one by one.
+slot-storage-empty-hand = Take the item in your active hand first.

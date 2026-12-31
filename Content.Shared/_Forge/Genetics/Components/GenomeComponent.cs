@@ -48,4 +48,19 @@ public sealed partial class GenomeComponent : Component, ITransferredByCloning
 
     [DataField]
     public TimeSpan NextInstabilityCheck;
+
+    /// <summary>
+    /// A branch primer is in the blood. Nucleotides write onto <see cref="EditBranch"/>.
+    /// </summary>
+    [DataField]
+    public bool Editing;
+
+    [DataField]
+    public GeneBranch EditBranch = GeneBranch.Physical;
+
+    /// <summary>
+    /// Next slot a nucleotide will overwrite. A primer sets this back to zero.
+    /// </summary>
+    [DataField]
+    public int EditIndex;
 }

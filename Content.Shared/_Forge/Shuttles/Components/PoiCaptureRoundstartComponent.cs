@@ -25,4 +25,8 @@ public sealed partial class PoiCaptureRoundstartComponent : Component
     /// <summary>When true, IFF grid color is synced from <see cref="OwnerCompanyId"/>.</summary>
     [DataField]
     public bool SyncIffColor = true;
+
+    /// <summary>Zone and IFF color while the round start owner holds the POI. Null uses the company color.</summary>
+    [DataField]
+    public Color? ZoneColor;
 }

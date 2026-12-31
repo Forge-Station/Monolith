@@ -17,10 +17,14 @@ public sealed partial class LayingDownSystem : SharedLayingDownSystem
 
     private void OnCheckAutoGetUp(CheckAutoGetUpEvent ev, EntitySessionEventArgs args)
     {
-        var uid = GetEntity(ev.User);
-
-        if (!TryComp(uid, out LayingDownComponent? layingDown))
+        /// Forge-Change-Start: the sender's preference applies to its own body only.
+        if (args.SenderSession.AttachedEntity is not { } uid ||
+            GetEntity(ev.User) != uid ||
+            !TryComp(uid, out LayingDownComponent? layingDown))
+        {
             return;
+        }
+        /// Forge-Change-End
 
         layingDown.AutoGetUp = _cfg.GetClientCVar(args.SenderSession.Channel, CCVars.AutoGetUp);
         Dirty(uid, layingDown);

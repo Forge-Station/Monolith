@@ -1,0 +1,22 @@
+# A beacon costs its catalogue listing (its vend price); the tools cost three times what they appraise for.
+- type: entity
+  id: WFTraderStockMechanic
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderMechanicInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 3
+# Twice what anything appraises for, organs included, so none of it resells at a profit.
+- type: entity
+  id: WFTraderStockInn
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WFTraderInnInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 2

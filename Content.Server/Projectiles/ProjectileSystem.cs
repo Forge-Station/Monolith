@@ -2,6 +2,7 @@ using Content.Server.Destructible;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Projectiles;
+using System.Numerics;
 using Robust.Shared.Containers; // Forge-Change
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
@@ -61,6 +62,11 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         if (modifiedDamage == null)
         {
+            /// Forge-Change-Start: a ricocheted, reflected or dodged round is still in flight
+            if (LastHitDeflected)
+                return null;
+            /// Forge-Change-End
+
             // mono start
             if (!component.NoDamageDelete)
                 return null;
@@ -138,7 +144,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             // Raycast only active in-flight projectiles. Dormant ammo in containers must not be
             // re-positioned because SetCoordinates will detach it from the container hierarchy.
             if (TerminatingOrDeleted(uid) ||
-                !IsActiveProjectile(projectileComp) ||
+                !IsActiveProjectile(uid, projectileComp) ||
                 _container.IsEntityInContainer(uid))
                 continue;
 
@@ -146,7 +152,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             ApplyInFlightDamping(uid, projectileComp, physicsComp, xform, frameTime);
 
             // Damping may have landed the ammo; do not keep raycasting a dormant item.
-            if (!IsActiveProjectile(projectileComp))
+            if (!IsActiveProjectile(uid, projectileComp))
                 continue;
 
             var currentVelocity = projectileComp.RaycastResetVelocity ?? _physics.GetMapLinearVelocity(uid, physicsComp, xform);
@@ -174,7 +180,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             // do not process other grid velocity if we are gridded
             if (!ProcessHits(hits) && projectileComp.RaycastResetVelocity is { } resetVel)
             {
-                var parentVel = _physics.GetMapLinearVelocity(xform.ParentUid);
+                var parentVel = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
                 var resetTo = resetVel - parentVel;
                 _physics.SetLinearVelocity(uid, resetTo, body: physicsComp);
                 projectileComp.RaycastResetVelocity = null;
@@ -230,7 +236,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
                 if (projectileComp.RaycastResetVelocity == null)
                 {
-                    var parentVel = _physics.GetMapLinearVelocity(xform.ParentUid);
+                    var parentVel = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
                     projectileComp.RaycastResetVelocity = currentVelocity + parentVel; // record specifically world velocity
                     var curVel = physicsComp.LinearVelocity;
                     curVel.Normalize();
@@ -284,7 +290,24 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             return;
         }
 
-        var parentVelocity = _physics.GetMapLinearVelocity(xform.ParentUid);
+        var parentVelocity = xform.ParentUid.IsValid() ? _physics.GetMapLinearVelocity(xform.ParentUid) : Vector2.Zero; // Forge-Change
         _physics.SetLinearVelocity(uid, dampedMapVelocity - parentVelocity, body: physics);
+    }
+
+    private bool IsActiveProjectile(EntityUid uid, ProjectileComponent projectile)
+    {
+        return !projectile.ProjectileSpent
+            && _physQuery.TryComp(uid, out var body)
+            && body.BodyStatus == BodyStatus.InAir;
+    }
+
+    private void DeactivateShotProjectile(EntityUid uid, ProjectileComponent projectile)
+    {
+        projectile.RaycastResetVelocity = null;
+        if (!_physQuery.TryComp(uid, out var body))
+            return;
+
+        _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+        _physics.SetBodyStatus(uid, body, BodyStatus.OnGround);
     }
 }

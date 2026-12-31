@@ -1,0 +1,12 @@
+# Prototypes/_WF/CustomMarkings/shaders.yml shader WolfgateCustomMarkingErase
+- type: shader
+  id: WolfgateCustomMarkingErase
+  kind: source
+  path: "/Textures/_WF/CustomMarkings/erase.swsl"
+# The same for a layer that is drawn unshaded, such as glowing eyes or a screen.
+
+# Prototypes/_WF/CustomMarkings/shaders.yml shader WolfgateCustomMarkingEraseUnshaded
+- type: shader
+  id: WolfgateCustomMarkingEraseUnshaded
+  kind: source
+  path: "/Textures/_WF/CustomMarkings/erase_unshaded.swsl"

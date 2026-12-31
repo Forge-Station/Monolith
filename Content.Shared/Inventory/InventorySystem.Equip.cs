@@ -489,7 +489,10 @@ public abstract partial class InventorySystem
 
         // this is in order to keep track of whether this is the first instance of a recursion call
         var firstRun = itemsDropped == 0;
-        ++itemsDropped;
+        /// Forge-Change-Start: a suit's attached piece (a hardsuit's slot blockers) goes back into the suit, it is not dropped
+        if (!child || !HasComp<AttachedClothingComponent>(removedItem.Value))
+            ++itemsDropped;
+        /// Forge-Change-End
 
         foreach (var slotDef in inventory.Slots)
         {

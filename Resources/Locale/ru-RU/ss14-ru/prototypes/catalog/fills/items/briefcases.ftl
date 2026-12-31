@@ -4,9 +4,11 @@ ent-BriefcaseBrownFilled = коричневый чемодан
 ent-BriefcaseSyndieSniperBundleFilled = коричневый чемодан
     .suffix = Заполненный, Христов
     .desc = { ent-BriefcaseSyndie.desc }
+# Forge-Change-Start: credits are called thalers
 ent-BriefcaseSyndieLobbyingBundleFilled = коричневый чемодан
-    .suffix = Синдикат, Кредиты
+    .suffix = Синдикат, Талеры
     .desc = { ent-BriefcaseSyndie.desc }
 ent-BriefcaseThiefBribingBundleFilled = коричневый чемодан
-    .suffix = Вор, Кредиты
+    .suffix = Вор, Талеры
     .desc = { ent-BriefcaseSyndie.desc }
+# Forge-Change-End

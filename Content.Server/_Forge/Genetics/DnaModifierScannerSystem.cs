@@ -17,6 +17,8 @@ using Content.Shared.Movement.Pulling.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Popups;
 using Content.Shared.Power;
+using Content.Shared.Standing;
+using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
 using Robust.Server.Containers;
 using Robust.Shared.Containers;
@@ -36,6 +38,7 @@ public sealed partial class DnaModifierScannerSystem : EntitySystem
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
 
     private const float UpdateRate = 1f;
     private float _updateDif;
@@ -170,6 +173,9 @@ public sealed partial class DnaModifierScannerSystem : EntitySystem
         if (args.Container.ID != DnaModifierScannerComponent.ContainerId)
             return;
 
+        // The capsule holds the body upright behind the glass.
+        EnsureComp<InsideDnaModifierComponent>(args.Entity);
+        _standing.Stand(args.Entity, force: true);
         UpdateAppearance(ent);
         if (ent.Comp.ConnectedConsole != null)
             _console.UpdateUserInterface(ent.Comp.ConnectedConsole.Value);
@@ -178,6 +184,16 @@ public sealed partial class DnaModifierScannerSystem : EntitySystem
     private void OnEntRemoved(Entity<DnaModifierScannerComponent> ent, ref EntRemovedFromContainerMessage args)
     {
         if (args.Container.ID != DnaModifierScannerComponent.ContainerId)
+            return;
+
+        if (!TerminatingOrDeleted(args.Entity))
+        {
+            RemComp<InsideDnaModifierComponent>(args.Entity);
+            if (HasComp<KnockedDownComponent>(args.Entity) || _mobState.IsIncapacitated(args.Entity))
+                _standing.Down(args.Entity);
+        }
+
+        if (TerminatingOrDeleted(ent))
             return;
 
         UpdateAppearance(ent);

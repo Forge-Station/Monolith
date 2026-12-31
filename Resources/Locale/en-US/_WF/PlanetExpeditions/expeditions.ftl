@@ -1,0 +1,26 @@
+wf-expedition-window-site = Site:
+wf-expedition-window-site-value = { $site } on { $world }
+wf-expedition-window-waiting = No planet expeditions listed yet. Wait for the next offer.
+wf-expedition-window-taken = Taken
+
+wf-expedition-site-taken = Another crew has already claimed that expedition.
+wf-expedition-site-unusable = That site can't be worked. Fresh offers are coming.
+wf-expedition-claim-requires-site = That offer is not a planet expedition. Wait for a fresh listing.
+wf-expedition-already-busy = Finish your current expedition before claiming another.
+wf-expedition-no-sector-map = No sector map to place the planet on.
+wf-expedition-planet-failed = Failed to generate that planet. Try another offer.
+wf-expedition-cannot-cancel = This expedition cannot be cancelled. Fly there and clear it, or fail by the clock.
+wf-expedition-generating = Generating { $world }. Reach the site within { $travel } minutes once it is ready; the mission clock starts when you arrive.
+wf-expedition-claimed = Expedition claimed: { $site } on { $world }. Reach it within { $travel } minutes; the { $minutes }-minute clock starts when you get there. It is marked on your radar.
+wf-expedition-arrived = Expedition site reached. { $minutes } minutes to clear it.
+wf-expedition-travel-warning = { $minutes } minutes left to reach the expedition site.
+wf-expedition-never-arrived = Expedition failed: nobody reached the site.
+wf-expedition-completed = Expedition completed. The site is cleared.
+wf-expedition-failed = Expedition failed.
+wf-expedition-out-of-time = Expedition failed: out of time.
+wf-expedition-abandoned = Expedition abandoned.
+wf-expedition-lost-before-arrival = Expedition failed: the site was wiped before anyone arrived.
+wf-expedition-wild-spotted = Uncontracted expedition detected on { $world }. It is not on the console. Clear the site and the pay is left there.
+wf-expedition-wild-completed = Uncontracted expedition cleared. The pay is on the site.
+wf-expedition-wild-failed = Uncontracted expedition failed.
+wf-expedition-wild-lost = Uncontracted expedition went quiet before anyone reached it.

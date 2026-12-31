@@ -1,0 +1,20 @@
+- type: startingGear
+  id: WFPlanetPdvGearA
+  parent: PDVMobGearA
+  equipment:
+    back: WFClothingBackpackPdvField
+- type: startingGear
+  id: WFPlanetPdvGearB
+  parent: PDVMobGearB
+  equipment:
+    back: WFClothingBackpackPdvField
+- type: startingGear
+  id: WFPlanetPdvGearC
+  parent: PDVMobGearC
+  equipment:
+    back: WFClothingBackpackPdvField
+- type: startingGear
+  id: WFPlanetPdvGearD
+  parent: PDVMobGearD
+  equipment:
+    back: WFClothingBackpackPdvField

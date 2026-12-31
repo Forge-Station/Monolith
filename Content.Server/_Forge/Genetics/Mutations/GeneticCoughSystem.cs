@@ -28,17 +28,37 @@ public sealed partial class GeneticCoughSystem : EntitySystem
         var query = EntityQueryEnumerator<GeneticCoughComponent>();
         while (query.MoveNext(out var uid, out var cough))
         {
-            if (cough.NextIncident > _timing.CurTime)
-                continue;
+            if (cough.Sources.Count == 0)
+            {
+                if (cough.NextIncident > _timing.CurTime)
+                    continue;
 
-            _chat.TryEmoteWithChat(uid, cough.Emote, ignoreActionBlocker: true, forceEmote: true);
-            ScheduleNext((uid, cough));
+                _chat.TryEmoteWithChat(uid, cough.Emote, ignoreActionBlocker: true, forceEmote: true);
+                ScheduleNext((uid, cough));
+                continue;
+            }
+
+            foreach (var source in cough.Sources.Values)
+            {
+                if (source.NextIncident > _timing.CurTime)
+                    continue;
+
+                _chat.TryEmoteWithChat(uid, source.Emote, ignoreActionBlocker: true, forceEmote: true);
+                source.NextIncident = _timing.CurTime + TimeSpan.FromSeconds(Delay(source.MinInterval, source.MaxInterval));
+            }
         }
     }
 
     private void ScheduleNext(Entity<GeneticCoughComponent> ent)
     {
-        var delay = _random.NextFloat(ent.Comp.MinInterval, ent.Comp.MaxInterval);
-        ent.Comp.NextIncident = _timing.CurTime + TimeSpan.FromSeconds(delay);
+        ent.Comp.NextIncident = _timing.CurTime + TimeSpan.FromSeconds(Delay(ent.Comp.MinInterval, ent.Comp.MaxInterval));
+    }
+
+    private float Delay(float min, float max)
+    {
+        if (max < min)
+            (min, max) = (max, min);
+
+        return _random.NextFloat(min, max);
     }
 }

@@ -7,7 +7,7 @@
   category: construction-category-structures
   description: A fairly weak yet silky smooth wall.
   icon:
-    sprite: Structures/Walls/web.rsi
+    sprite: _Forge/Structures/Walls/web.rsi # Forge-Change
     state: full
   objectType: Structure
   placementMode: SnapgridCenter

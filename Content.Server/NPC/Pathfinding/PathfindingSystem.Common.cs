@@ -15,7 +15,12 @@ public sealed partial class PathfindingSystem
     /// <summary>
     /// Maximum amount of nodes we're allowed to expand.
     /// </summary>
-    private const int NodeLimit = 512;
+    public const int NodeLimit = 512; // Forge-Change: private -> public, the default of a request
+
+    /// Forge-Change-Start: long searches
+    private static readonly TimeSpan LongPathTime = TimeSpan.FromMilliseconds(1);
+    private const float LongPathGreed = 1.4f;
+    /// Forge-Change-End
 
     private sealed class PathComparer : IComparer<ValueTuple<float, PathPoly>>
     {
@@ -58,6 +63,11 @@ public sealed partial class PathfindingSystem
             var isDoor = (end.Data.Flags & PathfindingBreadcrumbFlag.Door) != 0x0;
             var isAccess = (end.Data.Flags & PathfindingBreadcrumbFlag.Access) != 0x0;
             var isClimb = (end.Data.Flags & PathfindingBreadcrumbFlag.Climb) != 0x0;
+
+            /// Forge-Change-Start: a windoor or shutter over a table opens, but the table still bars the way
+            if (isDoor && isClimb && (request.Flags & PathFlags.Climbing) == 0x0)
+                isDoor = false;
+            /// Forge-Change-End
 
             // TODO: Handling power + door prying
             // Door we should be able to open

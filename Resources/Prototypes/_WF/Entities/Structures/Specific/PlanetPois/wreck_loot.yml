@@ -1,0 +1,24 @@
+- type: entity
+  parent: CrateGenericSteel
+  id: WFWreckShipgunCrate
+  name: salvaged armament crate
+  description: A battered crate from a wrecked ship's hold. Something heavy and dangerous is packed inside.
+  components:
+  - type: Sprite
+    sprite: Structures/Storage/Crates/weapon.rsi
+  - type: Icon
+    sprite: Structures/Storage/Crates/weapon.rsi
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: WFWreckShipgunBundles
+- type: entity
+  parent: CrateGenericSteel
+  id: WFWreckGunneryChipCrate
+  name: salvaged electronics crate
+  description: A crate of carefully packed electronics, somehow intact after the crash.
+  components:
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:NestedSelector
+        tableId: WFWreckGunneryChips

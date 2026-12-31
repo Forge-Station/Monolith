@@ -9,6 +9,7 @@
   - DnaModifierScannerMachineCircuitboard
   - GeneticsConsoleComputerCircuitboard
   - GeneticsServerMachineCircuitboard
+  - PcrCyclerMachineCircuitboard
   technologyPrerequisites:
   - BiochemicalStasis
   position: -5, 12

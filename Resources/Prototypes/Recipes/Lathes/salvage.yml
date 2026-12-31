@@ -23,21 +23,32 @@
   result: Fulton1
   categories:
   - Tools
-  completetime: 1
+  completetime: 20 #Forge-Change 20 <= 1
   materials:
-    Steel: 200
-    Cloth: 500
+    #Forge-Change-start
+    Steel: 1000
+    Diamond: 1000
+    Gold: 500
+    Silver: 500
+    Bluespace: 200
+    #Forge-Change-end
+
 
 - type: latheRecipe
   id: FultonBeacon
   result: FultonBeacon
   categories:
   - Tools
-  completetime: 5
+  completetime: 60 #Forge-Change 60 <= 20
   materials:
-    Steel: 1000
-    Glass: 500
-    # If they get spammed make it cost silver.
+    #Forge-Change-start
+    Plastic: 2000
+    Diamond: 1500
+    Gold: 1000
+    Silver: 1000
+    Bluespace: 500
+    Iridite: 100
+    #Forge-Change-end
 
 - type: latheRecipe
   id: SeismicCharge

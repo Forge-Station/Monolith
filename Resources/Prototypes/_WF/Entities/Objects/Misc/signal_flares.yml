@@ -1,0 +1,266 @@
+- type: entity
+  name: signal flare
+  categories: [ HideSpawnMenu ]
+  parent: BaseItem
+  id: BaseSignalFlare
+  description: A flare that produces a very bright light and an IFF signal for a short while, used for communications in high-intensity situations.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#FF0000"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: Tag
+    tags:
+    - SignalFlareLaunchable
+  - type: CartridgeAmmo
+    proto: SignalFlareGreenActivated
+    deleteOnSpawn: true
+  - type: ExtendDescription
+    descriptionList:
+    - description: Usage requires a dedicated flare launcher.
+      color: "#4f94ad"
+      requireDetailRange: true
+
+- type: entity
+  name: signal flare
+  categories: [ HideSpawnMenu ]
+  parent: Flare
+  id: BaseSignalFlareActivated
+  description: A flare that produces a very bright light and an IFF signal for a short while, used for communications in high-intensity situations.
+  components:
+  - type: ExpendableLight
+    activateOnSpawn: true
+    spentName: expendable-light-spent-flare-name
+    spentDesc: expendable-light-spent-flare-desc
+    glowDuration: 225
+    fadeOutDuration: 15
+    iconStateOn: flare_unlit
+    iconStateSpent: flare_spent
+    turnOnBehaviourID: turn_on
+    fadeOutBehaviourID: fade_out
+    litSound:
+      path: /Audio/Items/Flare/flare_on.ogg
+    loopedSound:
+      path: /Audio/Items/Flare/flare_burn.ogg
+      params:
+        loop: true
+        volume: -10
+        maxDistance: 5
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#FF0000"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: PointLight
+    enabled: false
+    color: "#FF8080"
+    radius: 1.0
+    energy: 9.0
+    netsync: false
+  - type: IgnitionSource
+    temperature: 1000
+  - type: LightBehaviour
+    behaviours:
+    - !type:FadeBehaviour
+      id: turn_on
+      maxDuration: 45.0
+      startValue: 2.5
+      endValue: 10.0
+    - !type:RandomizeBehaviour
+      id: fade_out
+      interpolate: Nearest
+      minDuration: 0.001
+      maxDuration: 0.001
+      startValue: 4.0
+      endValue: 8.0
+      property: Energy
+      isLooped: true
+    - !type:FadeBehaviour
+      id: fade_out
+      maxDuration: 15.0
+      startValue: 10.0
+      endValue: 1.0
+  - type: RadarBlip
+    visibleFromOtherGrids: true
+    radarColor: "#3fc40a"
+    scale: 8
+    shape: star
+  - type: TimedDespawn
+    lifetime: 60
+
+- type: entity
+  name: signal flare (friendly)
+  categories: [ HideSpawnMenu ]
+  parent: BaseSignalFlareActivated
+  id: SignalFlareGreenActivated
+  description: A flare that produces a very bright light and an IFF signal for a short while. Indicates friendly intent.
+  components:
+  - type: ExpendableLight
+    iconStateOn: flare_unlit
+    iconStateSpent: flare_spent
+    turnOnBehaviourID: turn_on
+    fadeOutBehaviourID: fade_out
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#3fc40a"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: PointLight
+    enabled: false
+    color: "#3fc40a"
+    radius: 1.0
+    energy: 6.0
+    netsync: false
+  - type: RadarBlip
+    visibleFromOtherGrids: true
+    radarColor: "#3fc40a"
+    scale: 8
+    shape: star
+
+- type: entity
+  name: signal flare (friendly)
+  parent: BaseSignalFlare
+  id: SignalFlareGreen
+  description: A flare that produces a very bright light and an IFF signal for a short while. Indicates friendly intent.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#3fc40a"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: CartridgeAmmo
+    proto: SignalFlareGreenActivated
+
+- type: entity
+  name: signal flare (neutral/surrender)
+  categories: [ HideSpawnMenu ]
+  parent: BaseSignalFlareActivated
+  id: SignalFlareWhiteActivated
+  description: A flare that produces a very bright light and an IFF signal for a short while. Indicates neutral intent, or, in combat, surrender.
+  components:
+  - type: ExpendableLight
+    iconStateOn: flare_unlit
+    iconStateSpent: flare_spent
+    turnOnBehaviourID: turn_on
+    fadeOutBehaviourID: fade_out
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#f5ffff"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: PointLight
+    enabled: false
+    color: "#f5ffff"
+    radius: 1.0
+    energy: 6.0
+    netsync: false
+  - type: RadarBlip
+    visibleFromOtherGrids: true
+    radarColor: "#f5ffff"
+    scale: 8
+    shape: star
+
+- type: entity
+  name: signal flare (neutral/surrender)
+  parent: BaseSignalFlare
+  id: SignalFlareWhite
+  description: A flare that produces a very bright light and an IFF signal for a short while. Indicates neutral intent, or, in combat, surrender.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/flare.rsi
+    layers:
+    - map: [ enum.ExpendableLightVisualLayers.Base ]
+      state: flare_base
+    - map: [ enum.ExpendableLightVisualLayers.Glow ]
+      state: flare_burn
+      color: "#FFFFFF"
+      visible: false
+      shader: unshaded
+    - map: [ enum.ExpendableLightVisualLayers.Overlay ]
+      state: flare_unlit
+      color: "#f5ffff"
+  - type: Icon
+    sprite: Objects/Misc/flare.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Misc/flare.rsi
+    heldPrefix: unlit
+    size: Tiny
+  - type: CartridgeAmmo
+    proto: SignalFlareWhiteActivated

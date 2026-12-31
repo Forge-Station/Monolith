@@ -1,0 +1,111 @@
+- type: entity
+  parent: [MobPenguin, WFThrasciasNoBreath]
+  id: WFMobThrasciasPenguin
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+- type: entity
+  parent: [MobFox, WFThrasciasNoBreath]
+  id: WFMobThrasciasSnowFox
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+  - type: Sprite
+    sprite: _WF/Planets/Life/Thrascias/snow_fox.rsi
+# A space bear with a white coat; it hunts on sight.
+- type: entity
+  parent: MobBearSpace
+  id: WFMobThrasciasFrostBear
+  components:
+  - type: Sprite
+    sprite: _WF/Planets/Life/Thrascias/frost_bear.rsi
+  - type: PointLight
+    radius: 1
+    energy: 1
+    color: "#cfeaff"
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 6
+        Slash: 12
+# Slow, strong and left alone: it only fights back.
+- type: entity
+  parent: [MobGorilla, WFThrasciasNoBreath]
+  id: WFMobThrasciasYeti
+  components:
+  - type: Temperature
+    coldDamageThreshold: 0
+    currentTemperature: 250
+  - type: Sprite
+    scale: 1.15, 1.15
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: crawling
+      sprite: _WF/Planets/Life/Thrascias/yeti.rsi
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 2.2
+    baseSprintSpeed: 2.9
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.55
+        density: 300
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 28
+  - type: Butcherable
+    spawned:
+    - id: FoodMeat
+      amount: 6
+# An ore crab grown from frozen plasma; it drops what it is made of.
+- type: entity
+  parent: MobSilverCrab
+  id: WFMobThrasciasCrystalCrab
+  components:
+  - type: Sprite
+    sprite: _WF/Planets/Life/Thrascias/crystal_crab.rsi
+    state: crystal_crab
+  - type: MeleeWeapon
+    damage:
+      types:
+        Blunt: 4
+        Slash: 4
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardCrystalCyan:
+            min: 1
+            max: 3
+          PlasmaOre1:
+            min: 0
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+# A space spider with a pale coat.
+- type: entity
+  parent: MobSpiderSpace
+  id: WFMobThrasciasSnowSpider
+  components:
+  - type: Sprite
+    sprite: _WF/Planets/Life/Thrascias/snow_spider.rsi
+  - type: PointLight
+    radius: 1
+    energy: 1
+    color: "#cfeaff"

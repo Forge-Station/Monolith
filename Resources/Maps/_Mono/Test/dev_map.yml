@@ -7580,13 +7580,6 @@ entities:
     - type: Transform
       pos: -6.5,2.5
       parent: 2
-- proto: ForgeSpawnPointConsul
-  entities:
-  - uid: 100004
-    components:
-    - type: Transform
-      pos: -6.5,2.5
-      parent: 2
 - proto: ForgeSpawnPointInquisitor
   entities:
   - uid: 100005
@@ -7702,13 +7695,6 @@ entities:
 - proto: SpawnPointPublicAffairsLiaison
   entities:
   - uid: 1148
-    components:
-    - type: Transform
-      pos: -4.5,2.5
-      parent: 2
-- proto: ForgeSpawnPointTsfAmbassador
-  entities:
-  - uid: 99999
     components:
     - type: Transform
       pos: -4.5,2.5

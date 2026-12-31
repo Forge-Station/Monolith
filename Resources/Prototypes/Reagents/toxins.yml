@@ -344,6 +344,12 @@
           types:
             Radiation: 2.5
             Cellular: -0.5
+      - !type:GenomeMutate
+        probability: 0.35
+        conditions:
+          - !type:OrganType
+            type: Plant
+            shouldHave: false
 
 
 - type: reagent

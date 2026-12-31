@@ -1,6 +1,6 @@
 - type: entity
   name: Serrator Mk. 01M
-  parent: BaseItem
+  parent: [BaseItem, BaseFactionGearImperialT2]
   id: ADTWeaponMeleePrasatChainsword
   description: An experimental Serrator saw-sword with a powered cutting chain and a laser-heated edge.
   suffix: Forge

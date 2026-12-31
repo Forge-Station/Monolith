@@ -1,0 +1,14 @@
+- type: startingGear
+  id: WFPoiMechanicGear
+  equipment:
+    jumpsuit: ClothingUniformOveralls
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesColorBlack
+    belt: ClothingBeltUtility
+- type: startingGear
+  id: WFPoiInnkeeperGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartender
+    outerClothing: ClothingOuterApronChef
+    shoes: ClothingShoesColorBrown
+    neck: ClothingNeckTieRed

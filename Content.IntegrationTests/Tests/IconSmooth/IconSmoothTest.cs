@@ -3,6 +3,7 @@ using Content.Client.IconSmoothing;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Utility;
+using Content.Shared._WF.Xenonids.Weeds; // Forge-Change
 using Content.Shared.Fluids.Components;
 using Content.Shared.Maps;
 using Robust.Shared.GameObjects;
@@ -184,7 +185,10 @@ public sealed class IconSmoothTest : GameTest
 
                 var proto = IconSmoothEntities[i++];
                 // Puddles will disable icon smooth and delete themselves if empty or un-anchored so they will fuck up the test.
-                if (!SProtoMan.Resolve(proto, out var resolved) || resolved.HasComp<PuddleComponent>(SEntMan.ComponentFactory))
+                // Forge-Change: XenoWeeds also QueueDel themselves on unanchor (SharedXenoWeedsSystem.OnWeedsAnchorChanged).
+                if (!SProtoMan.Resolve(proto, out var resolved)
+                    || resolved.HasComp<PuddleComponent>(SEntMan.ComponentFactory)
+                    || resolved.HasComp<XenoWeedsComponent>(SEntMan.ComponentFactory))
                     continue;
 
                 _spawned.Add(SEntMan.SpawnEntity(proto, new EntityCoordinates(TestMap!.Grid, x + 0.5f, y + 0.5f)));

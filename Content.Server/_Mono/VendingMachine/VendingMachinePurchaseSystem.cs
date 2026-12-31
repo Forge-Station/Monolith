@@ -1,4 +1,6 @@
 using Content.Server.Cargo.Systems;
+using Content.Server._Forge.Pricing.Systems; // Forge-Change
+using Content.Shared._Forge.Pricing; // Forge-Change
 using Content.Shared._Mono.VendingMachine;
 using Content.Shared.Cargo.Components;
 using Content.Shared.Cargo.Events;
@@ -13,6 +15,7 @@ namespace Content.Server._Mono.VendingMachine;
 public sealed partial class VendingMachinePurchaseSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _mapManager = default!;
+    [Dependency] private ForgeDynamicPricingSystem _dynamicPricing = default!; // Forge-Change
 
     // Forge-Change: which bought items still point at a grid. ComponentShutdown on MapGrid is already taken by the engine.
     private readonly Dictionary<EntityUid, HashSet<EntityUid>> _purchasesByGrid = new();
@@ -27,7 +30,6 @@ public sealed partial class VendingMachinePurchaseSystem : EntitySystem
 
         // Forge-Change: a deleted grid uid stays on the item and PVS logs GetNetEntity every time the item is seen.
         EntityManager.EntityDeleted += OnEntityDeleted;
-        SubscribeLocalEvent<VendingMachinePurchaseComponent, ComponentStartup>(OnPurchaseStartup);
     }
 
     public override void Shutdown()
@@ -36,7 +38,11 @@ public sealed partial class VendingMachinePurchaseSystem : EntitySystem
         base.Shutdown();
     }
 
-    private void OnPurchaseStartup(Entity<VendingMachinePurchaseComponent> ent, ref ComponentStartup args)
+    /// <summary>
+    /// Called from the trade market, which already owns <see cref="ComponentStartup"/> on this component.
+    /// A deleted purchase grid is cleared before PVS asks for its net id.
+    /// </summary>
+    public void OnPurchaseStartup(Entity<VendingMachinePurchaseComponent> ent)
     {
         if (ent.Comp.PurchaseGrid == EntityUid.Invalid)
             return;
@@ -131,16 +137,20 @@ public sealed partial class VendingMachinePurchaseSystem : EntitySystem
         if (!TryComp<VendingMachinePurchaseComponent>(entity, out var component))
             return null;
 
-        if (!TryComp<StaticPriceComponent>(entity, out var staticPrice))
+        // Only apply discount if on the same grid as original purchase
+        if (component.PurchaseGrid != currentGrid)
             return null;
 
-        // Only apply discount if on the same grid as original purchase
-        if (component.PurchaseGrid == currentGrid)
-        {
-            return staticPrice.Price * 0.5; // 50% discount
-        }
+        // Forge-Change-Start: support dynamic recipe-based prices in addition to StaticPrice
+        var basePrice = _dynamicPricing.ResolveBasePrice(entity, PricingContext.ForSell(currentGrid));
+        if (basePrice <= 0.0 && TryComp<StaticPriceComponent>(entity, out var staticPrice))
+            basePrice = staticPrice.Price;
 
-        return null;
+        if (basePrice <= 0.0)
+            return null;
+
+        return basePrice * 0.5; // 50% discount
+        // Forge-Change-End
     }
 
     /// <summary>

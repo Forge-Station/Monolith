@@ -1,0 +1,39 @@
+# Forge-Change: Russian translation of the Wolfgate NPC dialogue and encounter strings.
+wf-ship-squatter-verb-talk = Поговорить
+
+wf-ship-squatter-board-1 = Эй! Теперь это мой корабль.
+wf-ship-squatter-board-2 = Право сквоттера. Почитай на досуге.
+wf-ship-squatter-board-3 = Ноги вытирай. Я тут живу.
+wf-ship-squatter-board-4 = В следующий раз стучись.
+wf-ship-squatter-board-5 = Кто первый нашёл, того и тапки.
+wf-ship-squatter-near-1 = На лежанку не наступи.
+wf-ship-squatter-near-2 = Не обращай внимания. Я никуда не уйду.
+wf-ship-squatter-near-3 = На мебель не пялься. Она моя.
+wf-ship-squatter-talked-1 = Не-а.
+wf-ship-squatter-talked-2 = Не уйду.
+wf-ship-squatter-talked-3 = Спроси ещё раз. Ответ тот же.
+wf-ship-squatter-talked-4 = Право сквоттера, дружище.
+wf-ship-squatter-gift-1 = Оставь деньги себе. Я остаюсь.
+wf-ship-squatter-gift-2 = Не купишь. Мне тут нравится.
+wf-ship-squatter-angry-1 = Так. Ну всё!
+wf-ship-squatter-angry-2 = Нападение на домовладельца!
+wf-ship-squatter-angry-3 = Выселение отменяется!
+wf-ship-squatter-calm-1 = На чём я остановился? Ах да. Мой корабль.
+wf-ship-squatter-calm-2 = Ладно. Замнём это дело.
+wf-ship-squatter-beat-1 = Не лезь в мой дом.
+wf-ship-squatter-beat-2 = И лежи, не вставай.
+wf-ship-squatter-beat-3 = В следующий раз стучись.
+
+wf-ship-squatter-dialogue-claim = Теперь это мой корабль. Право сквоттера. Я не уйду.
+wf-ship-squatter-dialogue-ask = Убирайся с моего корабля.
+wf-ship-squatter-dialogue-please = Ну пожалуйста? Я же по-хорошему.
+wf-ship-squatter-dialogue-money = А как насчёт денег?
+wf-ship-squatter-dialogue-threat = Уходи, а не то хуже будет.
+wf-ship-squatter-dialogue-who = Ты кто такой?
+wf-ship-squatter-dialogue-back = Давай ещё раз.
+wf-ship-squatter-dialogue-bye = Неважно.
+wf-ship-squatter-dialogue-ask-reply = Твой корабль? Я тут живу. У меня и лежанка есть, и всё такое.
+wf-ship-squatter-dialogue-please-reply = Очень вежливо. Всё равно нет.
+wf-ship-squatter-dialogue-money-reply = Оставь себе. Дом за деньги не купишь.
+wf-ship-squatter-dialogue-threat-reply = Делай что хочешь. Право сквоттера.
+wf-ship-squatter-dialogue-who-reply = Тот, кто тут живёт. А ты кто?

@@ -1,3 +1,4 @@
+using Content.Shared._Forge.Genetics;
 using Content.Shared._Forge.Genetics.Components;
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
@@ -21,6 +22,14 @@ public sealed partial class GeneticsSystem
         {
             if (state.Active)
                 active++;
+        }
+
+        if (ent.Comp.Editing)
+        {
+            args.PushMarkup(Loc.GetString("genetics-examine-pen",
+                ("branch", Loc.GetString($"genetics-branch-{ent.Comp.EditBranch.ToString().ToLowerInvariant()}")),
+                ("index", Math.Min(ent.Comp.EditIndex + 1, DnaSequence.BranchLength)),
+                ("length", DnaSequence.BranchLength)));
         }
 
         if (active == 0)

@@ -198,3 +198,18 @@
   - type: Sprite
     layers:
     - state: command_airlock
+
+#region Ship weapons
+- type: entity
+  parent: BaseNFFlatpack
+  id: AmmoLoaderSmallFlatpack
+  name: small ammo loader flatpack
+  description: A flatpack used for constructing a small ship ammo loader.
+  components:
+  - type: Flatpack
+    entity: AmmoLoaderSmall
+  - type: StaticPrice
+    price: 600
+  - type: Sprite
+    layers:
+    - state: supply_gun

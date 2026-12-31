@@ -1,0 +1,9 @@
+- type: wfAugmentShape
+  id: WFAugmentShapeProtogenLLeg
+  baseSprites:
+  - MobProtogenLLeg
+
+- type: wfAugmentShape
+  id: WFAugmentShapeProtogenRLeg
+  baseSprites:
+  - MobProtogenRLeg

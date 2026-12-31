@@ -1,0 +1,5 @@
+# restored
+# Prototypes/_ES/edge_spreaders.yml edgeSpreader ESTileFire
+- type: edgeSpreader
+  id: ESTileFire
+  updatesPerSecond: 1

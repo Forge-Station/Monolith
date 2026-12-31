@@ -1,0 +1,28 @@
+# WOLFGATE - Wilhelmina Farrow, the clothier at Caelestinus Central.
+- type: humanoidProfile
+  id: WFTraderClothesProfile
+  profile:
+    name: Wilhelmina Farrow
+    species: Human
+    age: 52
+    sex: Female
+    gender: Female
+    appearance:
+      hair: HumanHairBun
+      hairColor:
+        - "#C8C2B8"
+      facialHair: FacialHairShaved
+      facialHairColor: "#C8C2B8"
+      eyeColor: "#5C7A6B"
+      skinColor: "#D9A876"
+- type: traderDialogue
+  id: WFTraderClothesDialogue
+  greeting: trader-clothes-greeting
+  farewell: trader-clothes-farewell
+  options:
+  - prompt: trader-clothes-prompt-shop
+    response: trader-clothes-response-shop
+    action: OpenShop
+  - prompt: trader-clothes-prompt-who
+    response: trader-clothes-response-who
+    action: None

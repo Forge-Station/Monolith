@@ -43,9 +43,11 @@ ent-MailNFKnife = { ent-BaseMail }
 ent-MailNFSword = { ent-BaseMailLarge }
     .suffix = меч
     .desc = { ent-BaseMailLarge.desc }
+# Forge-Change-Start: credits are called thalers
 ent-MailNFMoney = { ent-BaseMail }
-    .suffix = кредиты, расширенные
+    .suffix = талеры, расширенные
     .desc = { ent-BaseMail.desc }
+# Forge-Change-End
 ent-MailNFMuffins = { ent-BaseMail }
     .suffix = маффины, случайные
     .desc = { ent-BaseMail.desc }

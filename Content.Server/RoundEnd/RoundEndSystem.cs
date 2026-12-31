@@ -20,6 +20,7 @@ using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.RoundEnd;
 using Content.Shared.Station.Components;
 using Timer = Robust.Shared.Timing.Timer;
+using Content.Server._Forge.RoundEnd; // Forge-Change
 using Content.Server._NF.SectorServices; // Frontier
 using Content.Shared.GameTicking.Components; // Mono
 
@@ -43,6 +44,7 @@ namespace Content.Server.RoundEnd
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private ServerStationSystem _stationSystem = default!;
         [Dependency] private SectorServiceSystem _sectorService = default!; // Frontier: sector-wide alerts
+        [Dependency] private AutoEvacSystem _autoEvac = default!; // Forge-Change
 
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -353,6 +355,10 @@ namespace Content.Server.RoundEnd
 
         public override void Update(float frameTime)
         {
+            // Forge-Change: an admin holds the shift open with autoevac
+            if (_autoEvac.Held)
+                return;
+
             // Check if we should auto-call.
             var mins = TimeSpan.FromMinutes(_autoCalledBefore ? _cfg.GetCVar(CCVars.EmergencyShuttleAutoCallExtensionTime)
                                         : _cfg.GetCVar(CCVars.EmergencyShuttleAutoCallTime));

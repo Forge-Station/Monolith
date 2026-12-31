@@ -1,0 +1,256 @@
+# ---- Produce ----------------------------------------------------------------------------------------------------
+
+# Eating a bloom numbs pain (Wolfmed analgesic) and slows you for a few seconds.
+- type: entity
+  parent: WFWildProduceBase
+  id: WFFrostbelleBloom
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/aloe.rsi
+    color: "#bfe6ff"
+  - type: FlavorProfile
+    flavors:
+    - cold
+    - leafy
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 1
+        - ReagentId: WFWolfmedAnalgesic
+          Quantity: 4
+        - ReagentId: WFFrostbelleChill
+          Quantity: 3
+  - type: Tag
+    tags:
+    - Vegetable
+# Two cooked with water in a big bowl make warming fungus soup (below).
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFFrozenFungus
+  components:
+  - type: Sprite
+    color: "#cfe6ff"
+# ---- Plants -----------------------------------------------------------------------------------------------------
+
+# Picked by hand for blooms; the plant shrinks while it regrows.
+- type: entity
+  parent: PolarisFloraSifFrostbelle
+  id: WFFloraFrostbelle
+  components:
+  - type: Sprite
+    layers:
+    - state: frostbelle
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6", color: "#9fb4c4" }
+          False: { scale: "1,1", color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    regrowTime: 480
+    harvestTime: 1
+    table: !type:AllSelector
+      children:
+      - id: WFFrostbelleBloom
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# A frozen crystal cluster; chipped with a pickaxe or shovel for shards, and it regrows.
+- type: entity
+  parent: BaseFlora
+  id: WFFloraIceCrystal
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_rocks.rsi
+    state: bsc
+    offset: "0,0"
+    layers:
+    - state: bsc
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6", color: "#7a93a8" }
+          False: { scale: "1,1", color: "#ffffff" }
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          ShardCrystalCyan:
+            min: 1
+            max: 1
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: WFRegrowingHarvest
+    tool: Digging
+    toolTags: [ Pickaxe ]
+    toolHint: wf-harvest-tool-pickaxe-or-shovel
+    harvestTime: 3
+    regrowTime: 720
+    harvestSound:
+      collection: GlassBreak
+    table: !type:AllSelector
+      children:
+      - id: ShardCrystalCyan
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+      - id: PlasmaOre1
+        prob: 0.35
+# Glows; pick it for a shard.
+- type: entity
+  parent: TgFloraAshFonarstolbe
+  id: WFFloraCrystalBloom
+  components:
+  - type: Sprite
+    layers:
+    - state: lamppostfruit1
+      map: ["plant"]
+  - type: PointLight
+    radius: 3
+    energy: 1.4
+    color: "#8fe3ff"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.7,0.7", color: "#8aa0b0" }
+          False: { scale: "1,1", color: "#ffffff" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1
+    regrowTime: 900
+    harvestSound:
+      collection: WFFloraLightRetract
+    table: !type:AllSelector
+      children:
+      - id: ShardCrystalCyan
+# Only shows where the snow has drifted; pick it and cook it.
+- type: entity
+  parent: NebulaFloraPlantMushroom
+  id: WFFloraFrozenFungus
+  components:
+  - type: Sprite
+    layers:
+    - state: mush1
+      color: "#cfe6ff"
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { scale: "0.6,0.6" }
+          False: { scale: "1,1" }
+  - type: WFRegrowingHarvest
+    harvestTime: 1.5
+    regrowTime: 600
+    table: !type:AllSelector
+      children:
+      - id: WFFrozenFungus
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Lashes anything but the wildlife that walks past, for a knockdown and a little blood; cut it for fibre.
+- type: entity
+  parent: BaseFlora
+  id: WFFloraWhipvine
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_alien_plants.rsi
+    state: plantbot1
+    offset: "0,0"
+    layers:
+    - state: plantbot1
+      map: ["plant"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        plant:
+          Idle: { scale: "1,1" }
+          Armed: { scale: "1.25,1.25" }
+          Spent: { scale: "1,1" }
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { color: "#8a9a8a" }
+          False: { color: "#ffffff" }
+  - type: WFReactiveFlora
+    behaviour: Lash
+    range: 1.3
+    cooldown: 4
+    activeTime: 0.8
+    sound:
+      collection: WFFloraLash
+    popup: wf-flora-whipvine-lash
+    damage:
+      types:
+        Slash: 3
+    knockdownTime: 1.5
+    ignoreFactions: [SimpleHostile, Passive]
+  - type: WFRegrowingHarvest
+    tool: Slicing
+    harvestTime: 2
+    regrowTime: 600
+    harvestSound:
+      collection: WFFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WFPlantFibre
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Swells with frost; a mob that comes close is caught in a short freezing cloud.
+- type: entity
+  parent: BeeFloraAshStrange
+  id: WFFloraFrostPod
+  components:
+  - type: Sprite
+    layers:
+    - state: xpod1
+      color: "#a9ddff"
+      map: ["plant"]
+  - type: PointLight
+    radius: 1.5
+    energy: 0.8
+    color: "#9fd8ff"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFReactiveFloraVisuals.State:
+        plant:
+          Idle: { scale: "1,1", color: "#a9ddff" }
+          Armed: { scale: "1.2,1.2", color: "#ffffff" }
+          Spent: { scale: "0.8,0.8", color: "#7f97a8" }
+  - type: WFReactiveFlora
+    behaviour: Cloud
+    range: 1.2
+    cooldown: 30
+    activeTime: 3
+    sound:
+      collection: WFFloraSporePuff
+    popup: wf-flora-frostpod-burst
+    solution:
+      reagents:
+      - ReagentId: FrostOil
+        Quantity: 10
+    cloudDuration: 3
+    cloudSpread: 2
+    ignoreFactions: [SimpleHostile, Passive]

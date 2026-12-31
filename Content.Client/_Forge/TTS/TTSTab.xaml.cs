@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 using Content.Client.Stylesheets;
+using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Sponsor;
 using Content.Shared._Forge.TTS;
 using Content.Shared.Humanoid;
@@ -10,6 +11,7 @@ using Robust.Client.Player;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
+using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._Forge.TTS;
@@ -23,6 +25,11 @@ public sealed partial class TTSTab : Control
 
     public event Action<string>? OnVoiceSelected;
     public event Action<string>? OnPreviewRequested;
+
+    /// <summary>The server turned TTS on or off, or the tab has just been opened.</summary>
+    public event Action? OnAvailabilityChanged;
+
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private List<TTSVoicePrototype> _allVoices = new();
     private List<TTSVoicePrototype> _filteredVoices = new();
@@ -38,6 +45,23 @@ public sealed partial class TTSTab : Control
 
         LoadVoices();
         SearchEdit.OnTextChanged += OnSearchChanged;
+    }
+
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        _cfg.OnValueChanged(ForgeCCVars.TTSEnabled, OnTtsEnabledChanged, true);
+    }
+
+    protected override void ExitedTree()
+    {
+        base.ExitedTree();
+        _cfg.UnsubValueChanged(ForgeCCVars.TTSEnabled, OnTtsEnabledChanged);
+    }
+
+    private void OnTtsEnabledChanged(bool enabled)
+    {
+        OnAvailabilityChanged?.Invoke();
     }
 
     private void LoadVoices()

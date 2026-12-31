@@ -210,6 +210,38 @@
     - id: NFAsteroidScrapDebrisExtraGigantic
       prob: 0.15
       orGroup: debris
+    # WOLFGATE(Mining) START: rich rocks (sand, chromite) at each size's basalt probability
+    - id: NFAsteroidSandDebrisExtraEnormous
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraEnormous
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidSandDebrisMassive
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisMassive
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidSandDebrisExtraMassive
+      prob: 1
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraMassive
+      prob: 1
+      orGroup: debris
+    - id: NFAsteroidSandDebrisGigantic
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisGigantic
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidSandDebrisExtraGigantic
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraGigantic
+      prob: 0.3
+      orGroup: debris
+    # WOLFGATE END
   - type: NoiseDrivenDebrisSelector
     debrisTable:
     - id: NFWreckDebrisMedium
@@ -236,11 +268,6 @@
     - id: NFWreckDebrisBrassMedium
       prob: 0.006
       orGroup: wreck
-    # Forge-change-start - Disabled drone spawners
-    #- id: MonoDroneSpawnerT0
-    #  prob: 0.075
-    #  orGroup: wreck
-    # Forge-change-end
 
 - type: spaceBiome
   id: MonoWilds
@@ -321,6 +348,38 @@
     - id: NFAsteroidScrapDebrisExtraGigantic
       prob: 0.15
       orGroup: debris
+    # WOLFGATE(Mining) START: rich rocks (sand, chromite) at each size's basalt probability
+    - id: NFAsteroidSandDebrisExtraEnormous
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraEnormous
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidSandDebrisMassive
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisMassive
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidSandDebrisExtraMassive
+      prob: 1
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraMassive
+      prob: 1
+      orGroup: debris
+    - id: NFAsteroidSandDebrisGigantic
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisGigantic
+      prob: 0.6
+      orGroup: debris
+    - id: NFAsteroidSandDebrisExtraGigantic
+      prob: 0.3
+      orGroup: debris
+    - id: NFAsteroidChromiteDebrisExtraGigantic
+      prob: 0.3
+      orGroup: debris
+    # WOLFGATE END
   - type: NoiseDrivenDebrisSelector
     debrisTable:
     - id: NFWreckDebrisMedium
@@ -347,14 +406,6 @@
     - id: NFWreckDebrisBrassMedium
       prob: 0.006
       orGroup: wreck
-    # Forge-change-start - Disabled drone spawners
-    #- id: MonoDroneSpawnerT1
-    #  prob: 0.05
-    #  orGroup: wreck
-    #- id: MonoDroneSpawnerT2Inner
-    #  prob: 0.025
-    #  orGroup: wreck
-    # Forge-change-end
 
 - type: spaceBiome
   id: MonoWildsOutskirts
@@ -407,29 +458,25 @@
     - id: NFWreckDebrisExtraLarge
       prob: 1
       orGroup: wreck
-    # Forge-change-start - Disabled drone spawners
-    #- id: MonoDroneSpawnerT1
-    #  prob: 0.005
-    #  orGroup: wreck
-    # Forge-change-end
 
 - type: spaceBiome
-  id: MonoEmptyFallback # We need nothing to generate under 18000, but Far Reaches 4 would generate instead, so we need a useless thing.
+  id: MonoEmptyFallback # We need nothing to generate under 36000, but Far Reaches 4 would generate instead, so we need a useless thing.
   priority: 1
-  distanceRange: 0, 18000
+  distanceRange: 0, 36000
   noiseRanges: {}
 
-# 9km Ring
+# 18km Ring, between Fervidus and Merak.
 - type: spaceBiome
   id: MonoWorldgenAsteroidRing9km
   parent: NFBiomeBase
   priority: 50
-  distanceRange: 8750, 9000
+  distanceRange: 17500, 18000
   chunkComponents:
   - type: DebrisFeaturePlacerController
     densityNoiseChannel: DensityHigh
   - type: SimpleDebrisSelector
     debrisTable:
+    # WOLFGATE(Mining) START: rich rocks (andesite, sand, chromite) leave the 9 km ring; sand and chromite move to the Wilds
     # Extra Enormous
     - id: NFAsteroidDebrisExtraEnormous
       prob: 0.3
@@ -437,18 +484,18 @@
     - id: NFAsteroidIceDebrisExtraEnormous
       prob: 0.3
       orGroup: debris
-    - id: NFAsteroidAndesiteDebrisExtraEnormous
-      prob: 0.3
-      orGroup: debris
+#   - id: NFAsteroidAndesiteDebrisExtraEnormous
+#     prob: 0.3
+#     orGroup: debris
     - id: NFAsteroidBasaltDebrisExtraEnormous
       prob: 0.3
       orGroup: debris
-    - id: NFAsteroidSandDebrisExtraEnormous
-      prob: 0.3
-      orGroup: debris
-    - id: NFAsteroidChromiteDebrisExtraEnormous
-      prob: 0.3
-      orGroup: debris
+#   - id: NFAsteroidSandDebrisExtraEnormous
+#     prob: 0.3
+#     orGroup: debris
+#   - id: NFAsteroidChromiteDebrisExtraEnormous
+#     prob: 0.3
+#     orGroup: debris
     - id: NFAsteroidRockDebrisExtraEnormous
       prob: 0.3
       orGroup: debris
@@ -462,18 +509,18 @@
     - id: NFAsteroidIceDebrisMassive
       prob: 0.6
       orGroup: debris
-    - id: NFAsteroidAndesiteDebrisMassive
-      prob: 0.6
-      orGroup: debris
+#   - id: NFAsteroidAndesiteDebrisMassive
+#     prob: 0.6
+#     orGroup: debris
     - id: NFAsteroidBasaltDebrisMassive
       prob: 0.6
       orGroup: debris
-    - id: NFAsteroidSandDebrisMassive
-      prob: 0.6
-      orGroup: debris
-    - id: NFAsteroidChromiteDebrisMassive
-      prob: 0.6
-      orGroup: debris
+#   - id: NFAsteroidSandDebrisMassive
+#     prob: 0.6
+#     orGroup: debris
+#   - id: NFAsteroidChromiteDebrisMassive
+#     prob: 0.6
+#     orGroup: debris
     - id: NFAsteroidRockDebrisMassive
       prob: 0.6
       orGroup: debris
@@ -484,18 +531,18 @@
     - id: NFAsteroidDebrisExtraMassive
       prob: 1
       orGroup: debris
-    - id: NFAsteroidAndesiteDebrisExtraMassive
-      prob: 1
-      orGroup: debris
+#   - id: NFAsteroidAndesiteDebrisExtraMassive
+#     prob: 1
+#     orGroup: debris
     - id: NFAsteroidBasaltDebrisExtraMassive
       prob: 1
       orGroup: debris
-    - id: NFAsteroidSandDebrisExtraMassive
-      prob: 1
-      orGroup: debris
-    - id: NFAsteroidChromiteDebrisExtraMassive
-      prob: 1
-      orGroup: debris
+#   - id: NFAsteroidSandDebrisExtraMassive
+#     prob: 1
+#     orGroup: debris
+#   - id: NFAsteroidChromiteDebrisExtraMassive
+#     prob: 1
+#     orGroup: debris
     - id: NFAsteroidRockDebrisExtraMassive
       prob: 1
       orGroup: debris
@@ -506,18 +553,18 @@
     - id: NFAsteroidDebrisGigantic
       prob: 0.6
       orGroup: debris
-    - id: NFAsteroidAndesiteDebrisGigantic
-      prob: 0.6
-      orGroup: debris
+#   - id: NFAsteroidAndesiteDebrisGigantic
+#     prob: 0.6
+#     orGroup: debris
     - id: NFAsteroidBasaltDebrisGigantic
       prob: 0.6
       orGroup: debris
-    - id: NFAsteroidSandDebrisGigantic
-      prob: 0.6
-      orGroup: debris
-    - id: NFAsteroidChromiteDebrisGigantic
-      prob: 0.6
-      orGroup: debris
+#   - id: NFAsteroidSandDebrisGigantic
+#     prob: 0.6
+#     orGroup: debris
+#   - id: NFAsteroidChromiteDebrisGigantic
+#     prob: 0.6
+#     orGroup: debris
     - id: NFAsteroidRockDebrisGigantic
       prob: 0.6
       orGroup: debris
@@ -528,24 +575,25 @@
     - id: NFAsteroidDebrisExtraGigantic
       prob: 0.3
       orGroup: debris
-    - id: NFAsteroidAndesiteDebrisExtraGigantic
-      prob: 0.3
-      orGroup: debris
+#   - id: NFAsteroidAndesiteDebrisExtraGigantic
+#     prob: 0.3
+#     orGroup: debris
     - id: NFAsteroidBasaltDebrisExtraGigantic
       prob: 0.3
       orGroup: debris
-    - id: NFAsteroidSandDebrisExtraGigantic
-      prob: 0.3
-      orGroup: debris
-    - id: NFAsteroidChromiteDebrisExtraGigantic
-      prob: 0.3
-      orGroup: debris
+#   - id: NFAsteroidSandDebrisExtraGigantic
+#     prob: 0.3
+#     orGroup: debris
+#   - id: NFAsteroidChromiteDebrisExtraGigantic
+#     prob: 0.3
+#     orGroup: debris
     - id: NFAsteroidRockDebrisExtraGigantic
       prob: 0.3
       orGroup: debris
     - id: NFAsteroidScrapDebrisExtraGigantic
       prob: 0.15
       orGroup: debris
+    # WOLFGATE END
   - type: NoiseDrivenDebrisSelector
     debrisTable:
     - id: NFWreckDebrisMedium
@@ -576,7 +624,7 @@
 - type: spaceBiome
   id: MonoRareAsteroidsFallback
   priority: 1
-  distanceRange: 0, 18000
+  distanceRange: 0, 36000
   noiseRanges: {}
   chunkComponents:
   - type: DebrisFeaturePlacerController
@@ -625,7 +673,7 @@
   id: MonoWorldgenVeryFarT1
   parent: NFBiomeBase
   priority: -1
-  distanceRange: 18000, 22000
+  distanceRange: 36000, 48000 # WOLFGATE(Lattice): wider Lattice bands, Detune 36-48 km
   chunkComponents:
   - type: DebrisFeaturePlacerController
     densityNoiseChannel: DensityRare
@@ -745,15 +793,17 @@
     - id: NFWreckDebrisBrassExtraLarge
       prob: 1
       orGroup: wreck
-    - id: MonoDroneSpawnerT1
-      prob: 3
+    # Forge-Change-Start: drone vaults replace lone drones
+    - id: ForgeDroneVaultSpawnerT1
+      prob: 0.05
       orGroup: wreck
+    # Forge-Change-End
 
 - type: spaceBiome
   id: MonoWorldgenVeryFarT2Inner
   parent: MonoWorldgenVeryFarT1
   priority: -2
-  distanceRange: 22000, 25000
+  distanceRange: 48000, 62000 # WOLFGATE(Lattice): wider Lattice bands, Dissonance 48-62 km
   chunkComponents:
   - type: NoiseDrivenDebrisSelector
     noiseChannel: WreckRare
@@ -773,15 +823,17 @@
     - id: NFWreckDebrisBrassExtraLarge
       prob: 0.3
       orGroup: wreck
-    - id: MonoDroneSpawnerT2Inner
-      prob: 1.5
+    # Forge-Change-Start: drone vaults replace lone drones
+    - id: ForgeDroneVaultSpawnerT12
+      prob: 0.05
       orGroup: wreck
+    # Forge-Change-End
 
 - type: spaceBiome
   id: MonoWorldgenVeryFarT2Middle
   parent: MonoWorldgenVeryFarT1
   priority: -3
-  distanceRange: 25000, 30000
+  distanceRange: 62000, 80000 # WOLFGATE(Lattice): wider Lattice bands, Feedback 62-80 km
   chunkComponents:
   - type: NoiseDrivenDebrisSelector
     noiseChannel: WreckRare
@@ -801,9 +853,11 @@
     - id: NFWreckDebrisBrassExtraLarge
       prob: 0.3
       orGroup: wreck
-    - id: MonoDroneSpawnerT2Middle
-      prob: 1.5
+    # Forge-Change-Start: drone vaults replace lone drones
+    - id: ForgeDroneVaultSpawnerT2
+      prob: 0.05
       orGroup: wreck
+    # Forge-Change-End
 
 - type: spaceBiome
   id: MonoWorldgenVeryFarT2Far
@@ -830,6 +884,8 @@
     - id: NFWreckDebrisBrassExtraLarge
       prob: 0.9
       orGroup: wreck
-    - id: MonoDroneSpawnerT2Far
-      prob: 1
+    # Forge-Change-Start: drone vaults replace lone drones
+    - id: ForgeDroneVaultSpawnerT2Far
+      prob: 0.05
       orGroup: wreck
+    # Forge-Change-End

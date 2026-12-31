@@ -86,6 +86,9 @@
         Piercing: 30
         Slash: 8
     armorPenetration: -0.95
+  # Forge-Change-Start: plate model - RIP spreads half its damage over the neighbouring parts
+  - type: ForgeSplitHit
+  # Forge-Change-End
 
 - type: entity
   id: Bullet635x40mmCaselessPlasteelAP

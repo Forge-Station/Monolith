@@ -4,6 +4,7 @@
   form: Neutral # Do NOT apply "Neutral" to anywhere outside "None"
   name: Безработный
   color: "#FFFFFF"
+  whitelisted: false
 
 # ====DO NOT TOUCH - ADMIN COMPANIES====
 # On a less serious note, these are just companies that are auto-assigned to jobs.
@@ -11,10 +12,12 @@
 
 - type: company
   id: TSF
+  memberLimit: 100 # Forge-Change
   form: Protagonist
   name: Транс-Солнечная Федерация # Forge-change: locale
   description: solarfed-company-description # Forge-change
   color: "#047ABD"
+  icon: ForgeTSF # Forge-Change: company icon
   whitelisted: true
   companyUplinkCurrency: FederationMilitaryCredit
 
@@ -28,11 +31,13 @@
 
 - type: company
   id: MD
+  memberLimit: 100 # Forge-Change
   form: Protagonist
   name: Trauma Team International # Forge-change
   color: "#00d1a0" # Forge-change
   whitelisted: true
-  hidden: true # Forge-change: hide cauz' i dont have description and im lazy to create it. If u add the desc: please switch to false
+  description: company-tti-description
+  hidden: false # Forge-Change: players join it from the lobby
   companyUplinkCurrency: TTIMedicalCredit # Forge-change
 
 - type: company
@@ -63,7 +68,6 @@
   image: /Textures/_Mono/Companies/drake_industries.png
   # Forge-change: add icon & note
   icon: Drake
-  note: drake-industries-company-note
   # Forge-Change: company spawn encryption key
   special:
   - !type:GiveItemSpecial
@@ -77,7 +81,6 @@
   color: "#92a2a1"
   image: /Textures/_Mono/Companies/steel_hammer.png
   # Forge-change: add icon & note
-  note: steel-hammer-company-note
   icon: SteelHammerManufacturing
 
 - type: company
@@ -88,7 +91,6 @@
   image: /Textures/_Mono/Companies/HME.png
   # Forge-change: add icon, note & special's
   icon: HarmonyMedicalEnterprises
-  note: harmony-medical-enterprises-note
   special:
   - !type:GiveItemSpecial
     prototype:
@@ -112,7 +114,7 @@
   form: Antagonist
   name: СССП(К) # Forge-change: locale and small rename: К = Кораблей
   color: "#B01340"
-  whitelisted: false # Mercs are now USSP-pilled.
+  whitelisted: true
   description: ussp-description
   # Forge-change: add icon, note & special's
   note: ussp-company-note
@@ -154,7 +156,6 @@
   description: aetherion-dynamics-description
   color: "#7E72B2"
   icon: AetherionDynamics # Forge-change
-  note: aetherion-dynamics-note # Forge-change
 
 - type: company
   id: HorizonEnergy
@@ -174,7 +175,6 @@
   color: "#0A3161"
   image: /Textures/_Mono/Companies/UNSA.png
   # Forge-change: add icon & special's
-  note: universal-states-of-america-note
   icon: UniversalStatesOfAmerica
   special:
   - !type:GiveItemSpecial
@@ -216,7 +216,6 @@
   color: "#9573AF"
   image: /Textures/_Mono/Companies/ne_rd.png
   icon: Nosske # Forge-change
-  note: nosske-eien-rnd-note # Forge-change
 
 - type: company
   id: blackhawkpmc
@@ -294,7 +293,6 @@
   image: /Textures/_Mono/Companies/thevipergroup.png # Example
   whitelisted: true
   # Forge-change: delete logins, add icon, note & special's
-  note: viper-group-company-note
   icon: ViperGroup
   special:
   - !type:GiveItemSpecial

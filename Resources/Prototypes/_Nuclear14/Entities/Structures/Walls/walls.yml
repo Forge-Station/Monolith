@@ -1,0 +1,13 @@
+- type: entity
+  id: N14BlastDoorExteriorIndestructible
+  parent: BlastDoor
+  suffix: Indestructible, Closed
+  components:
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 10000 # pseudo indestructible
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]

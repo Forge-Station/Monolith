@@ -1,0 +1,104 @@
+# Grown by the combat skeleton gene. The bone plates carry the protection and crumble when taken out.
+- type: entity
+  parent: ClothingOuterBase
+  id: ClothingOuterGeneBoneArmor
+  name: living bone armor
+  description: Ribs and plates of bone that have grown over the skin.
+  components:
+  - type: Sprite
+    sprite: _Forge/Genetics/bone_armor.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Forge/Genetics/bone_armor.rsi
+    slots:
+    - outerClothing
+  - type: Item
+    size: Huge
+  - type: Armor
+    coverage: [Torso, Arm, Leg]
+    modifiers:
+      coefficients:
+        Blunt: 0.8
+        Slash: 0.7
+        Piercing: 0.8
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
+  - type: ForgePlateCarrier
+    class: Light
+    zones: [Chest, Arms, Legs]
+  - type: ContainerFill
+    containers:
+      forge_plate_chest:
+      - GeneBonePlateChest
+      forge_plate_arms:
+      - GeneBonePlateLimb
+      forge_plate_legs:
+      - GeneBonePlateLimb
+  - type: Unremoveable
+
+- type: entity
+  parent: ClothingHeadHelmetBase
+  id: ClothingHeadGeneBoneHelmet
+  name: living bone helmet
+  description: A second skull grown over the first.
+  components:
+  - type: Sprite
+    sprite: _Forge/Genetics/bone_helmet.rsi
+    state: icon
+  - type: Clothing
+    sprite: _Forge/Genetics/bone_helmet.rsi
+  - type: ContainerFill
+    containers:
+      forge_plate_head:
+      - GeneBonePlateHead
+  - type: Unremoveable
+
+- type: entity
+  abstract: true
+  parent: BaseItem
+  id: GeneBonePlateBase
+  name: bone plate
+  description: A slab of living bone. It crumbles as soon as it leaves the armor.
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+    color: "#d9c7b4"
+  - type: Item
+    size: Normal
+    sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+  - type: GeneticBonePlate
+
+- type: entity
+  parent: GeneBonePlateBase
+  id: GeneBonePlateChest
+  components:
+  - type: ForgeArmorPlate
+    size: Chest
+    kind: Light
+    maxDurability: 100
+    meleeMultiplier: 0.8
+    staminaMultiplier: 0.4
+
+- type: entity
+  parent: GeneBonePlateBase
+  id: GeneBonePlateLimb
+  components:
+  - type: ForgeArmorPlate
+    size: Limb
+    kind: Light
+    maxDurability: 75
+    meleeMultiplier: 0.8
+    staminaMultiplier: 0.4
+
+- type: entity
+  parent: GeneBonePlateBase
+  id: GeneBonePlateHead
+  components:
+  - type: ForgeArmorPlate
+    size: Head
+    kind: Light
+    maxDurability: 75
+    meleeMultiplier: 0.8
+    staminaMultiplier: 0.4

@@ -48,6 +48,11 @@
       path: /Audio/Weapons/Guns/Gunshots/flaregun.ogg
   - type: StaticPrice # Frontier
     price: 150 # Frontier
+  # Forge-Change-Start: survival boxes take it
+  - type: Tag
+    tags:
+    - SignalFlareLauncher
+  # Forge-Change-End
   # Goobstation edit start
   - type: EmitSoundOnPickup
     sound:

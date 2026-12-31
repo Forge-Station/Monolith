@@ -1,0 +1,43 @@
+#region Ballistic turret
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTSFMCPacked
+  name: packed TSF ballistic turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTSFMC
+    doAfter: 5
+    removeOnInteract: true
+
+#region Shotgun
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTSFShotgunPacked
+  name: packed TSF shotgun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTSFShotgun
+    doAfter: 5
+    removeOnInteract: true
+
+#region Sniper
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTSFSniperPacked
+  name: packed TSF sniper turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTSFSniper
+    doAfter: 5
+    removeOnInteract: true
+
+#region Machine
+- type: entity
+  parent: WeaponTurretBasePacked
+  id: WeaponTurretTSFMachinegunPacked
+  name: packed TSF machine gun turret
+  components:
+  - type: SpawnAfterInteract
+    prototype: WeaponTurretTSFMachinegun
+    doAfter: 5
+    removeOnInteract: true

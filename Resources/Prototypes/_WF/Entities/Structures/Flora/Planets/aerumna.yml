@@ -1,0 +1,88 @@
+# ---- Produce ----
+
+# A glowing cap you can carry as a light. Two cook into mushroom soup (recipes.yml).
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFAerumnaGlowcap
+  components:
+  - type: Sprite
+    color: "#c8ff8f"
+  - type: PointLight
+    radius: 3.5
+    energy: 1.4
+    color: "#b9ff7a"
+    castShadows: false
+- type: entity
+  parent: WFWildProduceBase
+  id: WFAerumnaSapPod
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Hydroponics/berries.rsi
+    color: "#59e6ff"
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: WFGlowSap
+          Quantity: 7
+        - ReagentId: Nutriment
+          Quantity: 2
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: WFGlowSap
+        Quantity: 7
+  - type: PointLight
+    radius: 1.8
+    energy: 0.9
+    color: "#5de8ff"
+    castShadows: false
+# A cap that clouds the mind: a mild hallucinogen, nothing worse.
+- type: entity
+  parent: WFWildMushroomBase
+  id: WFAerumnaMindFogCap
+  components:
+  - type: Sprite
+    color: "#a98ae6"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 10
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 2
+        - ReagentId: SpaceDrugs
+          Quantity: 6
+# A bruise-coloured cap that grows where the forest is deepest. Pick it; eat it and the world swims a little.
+- type: entity
+  parent: AuroraFloraBushMushroom
+  id: WFAerumnaMindFogMushroom
+  components:
+  - type: Sprite
+    sprite: _WF/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    noRot: true
+    layers:
+    - state: fungus_bush
+      map: ["plant"]
+      color: "#b79cf2"
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WFRegrowingHarvestVisuals.Harvested:
+        plant:
+          True: { color: "#6b6480" }
+          False: { color: "#b79cf2" }
+  - type: WFRegrowingHarvest
+    regrowTime: 900
+    harvestTime: 2
+    harvestSound:
+      collection: WFFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WFAerumnaMindFogCap
+        amount: !type:RangeNumberSelector
+          range: 1, 2

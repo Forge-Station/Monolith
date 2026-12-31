@@ -1,0 +1,41 @@
+- type: entity
+  abstract: true
+  id: WeaponTurretTSFBase
+  name: TSF turret
+  suffix: TSF
+  components:
+  - type: NpcFactionMember
+    factions:
+    - TSFMCTurret
+  - type: TurretCommandLink
+    faction: TSF
+
+- type: entity
+  parent: [BaseWeaponShotgunTurret, WeaponTurretTSFBase]
+  id: WeaponTurretTSFShotgun
+  name: TSF shotgun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTSFShotgunPackingGraph
+    node: WeaponTurretTSFShotgunPacked
+
+- type: entity
+  parent: [BaseWeaponSniperTurret, WeaponTurretTSFBase]
+  id: WeaponTurretTSFSniper
+  name: TSF sniper turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTSFSniperPackingGraph
+    node: WeaponTurretTSFSniperPacked
+
+- type: entity
+  parent: [BaseWeaponMachinegunTurret, WeaponTurretTSFBase]
+  id: WeaponTurretTSFMachinegun
+  name: TSF machine gun turret
+  components:
+  - type: Construction
+    deconstructionTarget: null
+    graph: WeaponTurretTSFMachinegunPackingGraph
+    node: WeaponTurretTSFMachinegunPacked

@@ -43,13 +43,16 @@
 - type: latheRecipePack
   id: MonoTSFVouchersDynamic
   recipes:
-  - FlyssaVoucherTSF
-  - FujianVoucherTSF
-  - AltairVoucherTSF
-  - PolarisVoucherTSF
   - ShipVoucherTsfT0Recipe
   - ShipVoucherTsfT1Recipe
   - ShipVoucherTsfT2Recipe
+  - ShipVoucherPolarisRecipe
+  - ShipVoucherLudaRecipe
+  # WOLFGATE(OldVessels) START: classic ship LPCs
+  - AltairVoucherTSF
+  - WFAndromedaVoucherTSF
+  - FlyssaVoucherTSF
+  # WOLFGATE END
 
 - type: latheRecipePack
   id: MonoTSFMiscDynamic

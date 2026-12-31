@@ -1,0 +1,28 @@
+- type: entity
+  id: ComputerShipWorkshop
+  parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, BaseComputer ]
+  name: ship workshop console
+  description: Draw a hull, order its construction, and build it with ship repair tools.
+  components:
+  - type: ShipWorkshopConsole
+  - type: ActivatableUI
+    key: enum.ShipWorkshopUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.ShipWorkshopUiKey.Key:
+        type: ShipWorkshopBoundUserInterface
+  - type: Computer
+    board: Null
+
+- type: entity
+  id: ShipWorkshopStorage
+  parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructure ]
+  name: ship workshop material storage
+  description: Put building sheets in. They are yours, or go to the builder you chose to help at the workshop console.
+  components:
+  - type: ForgeWorkshopStorage
+  - type: Sprite
+    sprite: Structures/Storage/closet.rsi
+    layers:
+    - state: generic
+    - state: generic_door

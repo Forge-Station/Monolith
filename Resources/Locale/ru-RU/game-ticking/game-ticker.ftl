@@ -44,3 +44,7 @@ latejoin-arrivals-teleport-to-spawn = Таинственная сила теле
 game-run-level-PreRoundLobby = Пре-раунд лобби
 game-run-level-InRound = В раунде
 game-run-level-PostRound = Конец раунда
+
+game-ticker-join-player-data-not-ready = Данные игрока ещё загружаются. Попробуйте войти чуть позже.
+game-ticker-join-role-unavailable = Вы не соответствуете требованиям этой роли или доступ к ней ограничен.
+game-ticker-join-station-unavailable = На эту станцию нельзя зайти напрямую. Если вы в лобби экипажа, войдите через настройки экипажа или сначала покиньте его.

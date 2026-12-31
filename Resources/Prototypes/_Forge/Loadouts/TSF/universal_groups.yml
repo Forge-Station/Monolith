@@ -52,16 +52,6 @@
 
 # region Headset
 - type: loadoutGroup
-  id: TsfmcEarsAmbassador
-  name: loadout-group-contractor-ears
-  hidden: true
-  minLimit: 1
-  loadouts:
-  - TsfmcHeadsetAmbassador
-  fallbacks:
-  - TsfmcHeadsetAmbassador
-
-- type: loadoutGroup
   id: TsfmcEarsOfficer
   name: loadout-group-contractor-ears
   hidden: true
@@ -112,4 +102,3 @@
   - TsfmcClothingOuterArmorFederationVest
   fallbacks:
   - TsfmcClothingOuterArmorBPVestLight
-

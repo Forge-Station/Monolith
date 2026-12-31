@@ -28,6 +28,7 @@ public sealed partial class SuicideSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private GhostSystem _ghostSystem = default!;
     [Dependency] private SharedSuicideSystem _suicide = default!;
+    [Dependency] private Content.Server._WF.Wolfmed.Life.WolfmedDyingActionsSystem _wolfmedEndings = default!; // WOLFGATE(Wolfmed): M2: OD17
 
     private static readonly ProtoId<TagPrototype> CannotSuicideTag = "CannotSuicide";
 
@@ -35,8 +36,12 @@ public sealed partial class SuicideSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
-        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        // WOLFGATE(EngineCompat) START: engine v299 orders components alphabetically, so the default ran before the held weapon
+        // Upstream's fix: one handler tries the environment, then the default.
+        // SubscribeLocalEvent<DamageableComponent, SuicideEvent>(OnDamageableSuicide);
+        // SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnEnvironmentalSuicide);
+        SubscribeLocalEvent<MobStateComponent, SuicideEvent>(OnSuicide);
+        // WOLFGATE END
         SubscribeLocalEvent<MindContainerComponent, SuicideGhostEvent>(OnSuicideGhost);
     }
 
@@ -69,6 +74,9 @@ public sealed partial class SuicideSystem : EntitySystem
 
         var suicideEvent = new SuicideEvent(victim);
         RaiseLocalEvent(victim, suicideEvent);
+
+        // WOLFGATE(Wolfmed): M2: OD17, damage totals do not kill a wound host; its suicide is brain 0 then death.
+        _wolfmedEndings.EndDeliberately(victim);
 
         // Since the player is already dead the log will not contain their username.
         if (session != null)
@@ -105,6 +113,16 @@ public sealed partial class SuicideSystem : EntitySystem
         if (_ghostSystem.OnGhostAttempt(victim.Comp.Mind.Value, args.CanReturnToBody, mind: mindComponent))
             args.Handled = true;
     }
+
+    // WOLFGATE(EngineCompat) START: upstream's single suicide handler, so the held weapon is tried before the default
+    private void OnSuicide(Entity<MobStateComponent> victim, ref SuicideEvent args)
+    {
+        OnEnvironmentalSuicide(victim, ref args);
+
+        if (!args.Handled && TryComp<DamageableComponent>(victim, out var damageable))
+            OnDamageableSuicide((victim, damageable), ref args);
+    }
+    // WOLFGATE END
 
     /// <summary>
     /// Raise event to attempt to use held item, or surrounding entities to attempt to commit suicide

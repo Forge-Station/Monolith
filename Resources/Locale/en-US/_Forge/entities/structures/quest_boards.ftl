@@ -1,0 +1,12 @@
+ent-ForgeQuestBoardADS = ADS quest board
+    .desc = A large tactical map where you can take on quests.
+ent-ForgeQuestBoardSIV = SIV quest board
+    .desc = A large tactical map where you can take on quests.
+ent-ForgeQuestBoardHive = Hive quest board
+    .desc = A large tactical map where you can take on quests.
+ent-ForgeQuestBoardNT = NT quest board
+    .desc = A large tactical map where you can take on quests.
+ent-ForgeQuestBoardRenegate = Renegade quest board
+    .desc = A large tactical map where you can take on quests.
+ent-ForgeQuestBoardTSF = TSF quest board
+    .desc = A large tactical map where you can take on quests.

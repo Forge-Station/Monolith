@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from https://github.com/ParadiseSS13/Paradise and edited by Floofers and SuperJoelD00D, screen widened for Corvax Forge",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "visor_protogen",
+      "directions": 4
+    }
+  ]
+}

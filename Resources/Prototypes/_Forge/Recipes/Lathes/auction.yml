@@ -1,0 +1,10 @@
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: ForgeAuctionComputerCircuitboard
+  result: ForgeAuctionComputerCircuitboard
+
+# Always available on circuit imprinters, so the terminal can be built on any shuttle.
+- type: latheRecipePack
+  id: ForgeAuctionBoardsStatic
+  recipes:
+  - ForgeAuctionComputerCircuitboard

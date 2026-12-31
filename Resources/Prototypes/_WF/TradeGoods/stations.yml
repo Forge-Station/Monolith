@@ -1,0 +1,16 @@
+# Only the vendor the Halcyon maps use; the rest of the Wolfgate TradeGoods module is not ported.
+- type: entity
+  parent: VendingMachineTraderBaikal
+  id: WFVendingMachineTraderHalcyon
+  name: Halcyon Trade Goods Vendor
+  components:
+  - type: VendingMachine
+    pack: WFTraderHalcyon
+
+- type: vendingMachineInventory
+  id: WFTraderHalcyon
+  startingInventory:
+    TradeGoodScrap: 4294967295 # Infinite
+    TradeGoodComponents: 4294967295 # Infinite
+    TradeGoodFissionFuel: 4294967295 # Infinite
+    PaperWrittenDispenserInstructions: 4294967295 # Infinite

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made for Corvax Forge",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "neutral"
+    },
+    {
+      "name": "happy"
+    },
+    {
+      "name": "sad"
+    },
+    {
+      "name": "angry"
+    },
+    {
+      "name": "alert"
+    },
+    {
+      "name": "love"
+    },
+    {
+      "name": "glitch"
+    }
+  ]
+}

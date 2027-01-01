@@ -186,7 +186,10 @@ public sealed partial class NPCSteeringSystem
                 return SteeringObstacleStatus.Continuing;
         }
 
-        if (door.State == DoorState.Closed && door.BumpOpen)
+        // Forge-Change-Start: a bump opens the door only if the NPC gets up speed, and one already beside it stood there forever.
+        // if (door.State == DoorState.Closed && door.BumpOpen)
+        if (door.State == DoorState.Closed && door.BumpOpen && (component.Flags & PathFlags.Interact) == 0x0)
+        // Forge-Change-End
             return SteeringObstacleStatus.Completed;
 
         // A deny just played. Stand until it finishes instead of pathing away and back.

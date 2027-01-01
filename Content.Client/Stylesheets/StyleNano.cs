@@ -15,6 +15,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using static Robust.Client.UserInterface.StylesheetHelpers;
+using StyleBoxTexture = Content.Client._Forge.UserInterface.ShrinkingStyleBoxTexture; // Forge-Change: small buttons closed debug clients
 
 namespace Content.Client.Stylesheets
 {

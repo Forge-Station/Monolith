@@ -24,7 +24,7 @@ public sealed class ShipWorkshopBoundUserInterface : BoundUserInterface
     {
         base.Open();
 
-        var visuals = new ShipPartVisuals(_prototype, _tiles, _resources, EntMan.System<SpriteSystem>());
+        var visuals = new ShipPartVisuals(_prototype, _tiles, _resources, EntMan, EntMan.System<SpriteSystem>());
         _window = new ShipWorkshopWindow(_prototype, _tiles, _resources, visuals);
         _window.OnClose += Close;
         _window.Save += design => SendMessage(new ShipWorkshopSaveMessage(design));

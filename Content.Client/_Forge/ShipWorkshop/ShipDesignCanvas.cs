@@ -90,7 +90,7 @@ public sealed class ShipDesignCanvas : Control
         RectClipContent = true;
         HorizontalExpand = true;
         VerticalExpand = true;
-        MinSize = new Vector2(360, 360);
+        MinSize = new Vector2(300, 220);
     }
 
     public int GridSize

@@ -36,7 +36,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         Margin = new Thickness(6, 0, 0, 0),
     };
 
-    private readonly Label _brushLabel = new() { Margin = new Thickness(6, 0) };
+    private readonly Label _brushLabel = new()
+    {
+        Margin = new Thickness(6, 0),
+        HorizontalExpand = true,
+        ClipText = true,
+    };
     private readonly LineEdit _name = new();
     private readonly RichTextLabel _bill = new();
     private readonly BoxContainer _designs = new() { Orientation = LayoutOrientation.Vertical };
@@ -150,8 +155,6 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     private Control CreateDesignTab()
     {
-        var root = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-
         // Palette: a searchable list of folding sections of pictures.
         var left = Column(270);
         var search = new LineEdit { PlaceHolder = Loc.GetString("ship-workshop-search") };
@@ -208,12 +211,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         var scroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         scroll.AddChild(palette);
         left.AddChild(scroll);
-        root.AddChild(Panel(left, PanelColor));
+        var leftPanel = Panel(left, PanelColor);
 
         // Board.
         var board = Column();
-        board.HorizontalExpand = true;
-        var tools = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        var tools = new WrapContainer { CrossSeparationOverride = 4 };
         var rotate = new Button { Text = Loc.GetString("ship-workshop-rotate") };
         rotate.OnPressed += _ => _canvas.Turn(1);
         var mirror = new CheckBox { Text = Loc.GetString("ship-workshop-mirror"), Margin = new Thickness(6, 0) };
@@ -226,21 +228,21 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         tools.AddChild(mirror);
         tools.AddChild(fit);
         tools.AddChild(clear);
-        tools.AddChild(_brushIcon);
-        tools.AddChild(_brushLabel);
         board.AddChild(tools);
         board.AddChild(CreateToolRow());
+        var brush = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        brush.AddChild(_brushIcon);
+        brush.AddChild(_brushLabel);
+        board.AddChild(brush);
         board.AddChild(_canvas);
         var help = new RichTextLabel();
         help.SetMessage(Loc.GetString("ship-workshop-help"));
         board.AddChild(help);
         var boardPanel = Panel(board, PanelColor);
-        boardPanel.HorizontalExpand = true;
-        root.AddChild(boardPanel);
 
         // Name, cost and saved designs.
-        var right = Column(250);
-        right.MaxWidth = 270;
+        var right = Column();
+        right.SetWidth = 260;
         _name.PlaceHolder = Loc.GetString("ship-workshop-name");
         _name.IsValid = text => text.Length <= ShipDesign.MaxNameLength;
         right.AddChild(_name);
@@ -261,14 +263,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         var designScroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         designScroll.AddChild(_designs);
         right.AddChild(designScroll);
-        root.AddChild(Panel(right, PanelColor));
-
-        return root;
+        return new SidePanelRow(leftPanel, boardPanel, Panel(right, PanelColor));
     }
 
     private Control CreateToolRow()
     {
-        var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
+        var row = new WrapContainer { Margin = new Thickness(0, 4, 0, 0), CrossSeparationOverride = 4 };
         var group = new ButtonGroup();
         foreach (var tool in Enum.GetValues<ShipDesignTool>())
         {
@@ -415,9 +415,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
             if (text.Length > 0 && !blueprint.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))
                 continue;
 
-            var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
             var info = Column();
-            info.HorizontalExpand = true;
             info.AddChild(new Label
             {
                 Text = $"{blueprint.Name}  —  {BankSystemExtensions.ToSpesoString(blueprint.Fee)}",
@@ -439,9 +437,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
                 MinWidth = 110,
             };
             build.OnPressed += _ => BuildBlueprint?.Invoke(blueprint.VesselId);
-            row.AddChild(info);
-            row.AddChild(build);
-            _ships.AddChild(Panel(row, CardColor));
+            _ships.AddChild(Panel(new SidePanelRow(null, info, build), CardColor));
         }
     }
 
@@ -451,10 +447,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     private Control CreateSiteTab()
     {
-        var root = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-
         var hull = Column();
-        hull.HorizontalExpand = true;
         hull.AddChild(Header("ship-workshop-site"));
         hull.AddChild(_site);
         hull.AddChild(_progress);
@@ -470,9 +463,6 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         var refresh = new Button { Text = Loc.GetString("ship-workshop-refresh"), Margin = new Thickness(0, 12, 0, 0) };
         refresh.OnPressed += _ => Refresh?.Invoke();
         hull.AddChild(refresh);
-        var hullPanel = Panel(hull, PanelColor);
-        hullPanel.HorizontalExpand = true;
-        root.AddChild(hullPanel);
 
         var materials = Column(340);
         materials.AddChild(Header("ship-workshop-storage"));
@@ -487,9 +477,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         materials.AddChild(_helpTarget);
         _withdraw.OnPressed += _ => Withdraw?.Invoke();
         materials.AddChild(_withdraw);
-        root.AddChild(Panel(materials, PanelColor));
-
-        return root;
+        return new SidePanelRow(null, Panel(hull, PanelColor), Panel(materials, PanelColor));
     }
 
     #endregion

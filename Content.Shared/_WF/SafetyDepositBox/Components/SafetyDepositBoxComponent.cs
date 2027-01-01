@@ -14,13 +14,15 @@ public sealed partial class SafetyDepositBoxComponent : Component
     /// <summary>
     /// Unique ID for this deposit box, assigned when purchased.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables(VVAccess.ReadWrite)]
     public Guid? BoxId;
 
     /// <summary>
     /// The user ID of the owner of this box.
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadWrite)]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables(VVAccess.ReadWrite)]
     public Guid? OwnerId;
 
     /// <summary>

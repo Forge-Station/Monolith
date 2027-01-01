@@ -49,6 +49,7 @@ public sealed partial class GraveComponent : Component
     /// <summary>
     /// Tracks someone digging themself out of the grave
     /// </summary>
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables(VVAccess.ReadOnly)]
     public DoAfterId? HandDiggingDoAfter;
 }

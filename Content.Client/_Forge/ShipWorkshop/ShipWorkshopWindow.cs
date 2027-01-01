@@ -58,7 +58,9 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     private readonly ConfirmButton _store;
     private readonly Button _retrieve;
     private readonly ConfirmButton _cancel;
+    private readonly Label _storageLink = new();
     private readonly RichTextLabel _storage = new();
+    private readonly ConfirmButton _withdraw;
     private readonly OptionButton _helpTarget = new();
     private readonly List<Guid?> _helpTargets = new();
 
@@ -92,6 +94,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         _commission = new Button { Text = Loc.GetString("ship-workshop-commission"), Disabled = true };
         _store = new ConfirmButton { Text = Loc.GetString("ship-workshop-store"), Disabled = true };
         _retrieve = new Button { Visible = false };
+        _withdraw = new ConfirmButton
+        {
+            Text = Loc.GetString("ship-workshop-withdraw"),
+            Margin = new Thickness(0, 8, 0, 0),
+        };
         _cancel = new ConfirmButton { Text = Loc.GetString("ship-workshop-cancel"), Disabled = true };
 
         var tabs = new TabContainer { HorizontalExpand = true, VerticalExpand = true };
@@ -469,6 +476,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
         var materials = Column(340);
         materials.AddChild(Header("ship-workshop-storage"));
+        materials.AddChild(_storageLink);
         materials.AddChild(_storage);
         materials.AddChild(Header("ship-workshop-help-label"));
         _helpTarget.OnItemSelected += args =>
@@ -477,13 +485,8 @@ public sealed class ShipWorkshopWindow : DefaultWindow
             Help?.Invoke(_helpTargets[args.Id]);
         };
         materials.AddChild(_helpTarget);
-        var withdraw = new ConfirmButton
-        {
-            Text = Loc.GetString("ship-workshop-withdraw"),
-            Margin = new Thickness(0, 8, 0, 0),
-        };
-        withdraw.OnPressed += _ => Withdraw?.Invoke();
-        materials.AddChild(withdraw);
+        _withdraw.OnPressed += _ => Withdraw?.Invoke();
+        materials.AddChild(_withdraw);
         root.AddChild(Panel(materials, PanelColor));
 
         return root;
@@ -544,6 +547,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         _storage.SetMessage(sheets.Count == 0
             ? Loc.GetString("ship-workshop-storage-empty")
             : string.Join('\n', sheets));
+
+        _storageLink.Text = Loc.GetString(state.StorageLinked
+            ? "ship-workshop-storage-linked"
+            : "ship-workshop-storage-unlinked");
+        _storageLink.FontColorOverride = state.StorageLinked ? Color.LightGreen : Color.OrangeRed;
+        _withdraw.Disabled = !state.StorageLinked || sheets.Count == 0;
 
         _helpTarget.Clear();
         _helpTargets.Clear();

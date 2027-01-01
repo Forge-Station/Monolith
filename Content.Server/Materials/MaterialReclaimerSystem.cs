@@ -13,6 +13,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent; // Forge-change
 using Content.Shared.Database;
 using Content.Shared.Destructible;
 using Content.Shared.Emag.Components;
@@ -333,6 +334,14 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
                 var solution = soln.Comp.Solution;
                 foreach (var quantity in solution.Contents)
                 {
+                    /// Forge-Change-Start: an unknown reagent threw in the spill, after the materials were paid out and before the item was deleted
+                    if (!_prototype.HasIndex<ReagentPrototype>(quantity.Reagent.Prototype))
+                    {
+                        Log.Warning($"{ToPrettyString(item)} contains unknown reagent {quantity.Reagent.Prototype}, skipped.");
+                        continue;
+                    }
+                    /// Forge-Change-End
+
                     totalChemicals.AddReagent(quantity.Reagent.Prototype, quantity.Quantity * efficiency, false);
                 }
             }

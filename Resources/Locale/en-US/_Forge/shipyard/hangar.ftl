@@ -8,7 +8,7 @@ shipyard-hangar-store-button = Store vessel in hangar
 shipyard-hangar-store-confirm = Pay {$cost}? The vessel disappears and its R&D is reset.
 shipyard-hangar-store-confirm-free = The vessel disappears and its R&D is reset. Confirm?
 shipyard-hangar-store-fee = Storing fee: {$cost}
-shipyard-hangar-store-tooltip = The vessel of the inserted deed is saved together with everything aboard and can be deployed in a later shift. The hangar is shared by all your characters. All R&D research aboard (technologies, points, disk records) is reset. Storing is paid: the fee is a multiple of the vessel's appraisal, taken from your bank account. Only self-built ships are accepted.
+shipyard-hangar-store-tooltip = The vessel of the inserted deed is saved together with its cargo and can be deployed in a later shift. Artifacts, animals, borgs and mechs are not saved and will be lost: take them off first. The hangar is shared by all your characters. All R&D research aboard (technologies, points, disk records) is reset. Storing is paid: the fee is a multiple of the vessel's appraisal, taken from your bank account. Only self-built ships are accepted.
 shipyard-hangar-retrieve-button = Deploy
 shipyard-hangar-export-button = Download
 shipyard-hangar-export-tooltip = Save the vessel grid file to your computer.
@@ -19,7 +19,7 @@ shipyard-hangar-slots-full = Your hangar is full ({$max} { $max ->
     [one] slot
    *[other] slots
 }).
-shipyard-hangar-unsavable-aboard = A hangar cannot store what is aboard: { $things }. Take it off the vessel first.
+shipyard-hangar-soul-aboard = There is still a soul aboard: { $things }. Get them off the vessel first.
 shipyard-hangar-save-failed = The vessel could not be stored.
 shipyard-hangar-insufficient-funds = Storing this vessel costs {$cost}. Your bank account does not have enough.
 shipyard-hangar-load-failed = The vessel could not be deployed.

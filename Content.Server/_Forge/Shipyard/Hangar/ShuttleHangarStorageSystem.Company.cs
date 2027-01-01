@@ -30,7 +30,10 @@ public sealed partial class ShuttleHangarStorageSystem
     {
         var vessels = LoadCompany(company);
         if (_companyReadFailures.Contains(company))
+        {
+            Log.Error($"Refused to store hangar vessel {entry.Id} of company {company}: the company index could not be read earlier and is read-only.");
             return false;
+        }
 
         var folder = CompaniesDir / company;
         var gridPath = GridPath(folder, entry.Id);
@@ -63,7 +66,10 @@ public sealed partial class ShuttleHangarStorageSystem
         try
         {
             if (!_resources.UserData.Exists(path))
+            {
+                Log.Warning($"Company hangar grid {path} is listed in the index but the file is missing.");
                 return false;
+            }
 
             using var reader = _resources.UserData.OpenText(path);
             gridYaml = reader.ReadToEnd();

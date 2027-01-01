@@ -154,11 +154,11 @@ public sealed partial class ShipyardSystem
             return;
         }
 
-        // The map loader drops these silently; refuse rather than lose a borg or a mech.
-        var unsavable = _hangarUsedShips.GetUnsavableAboard(shuttle);
-        if (unsavable.Count > 0)
+        // Only a soul holds the ship. Artifacts, animals, empty borgs and mechs are not saved and go with the hull.
+        var souls = _hangarUsedShips.GetSoulsAboard(shuttle);
+        if (souls.Count > 0)
         {
-            HangarDeny(player, uid, component, "shipyard-hangar-unsavable-aboard", ("things", string.Join(", ", unsavable.Select(thing => Name(thing)).Distinct().Take(5))));
+            HangarDeny(player, uid, component, "shipyard-hangar-soul-aboard", ("things", string.Join(", ", souls.Select(thing => Name(thing)).Distinct().Take(5))));
             return;
         }
 
@@ -208,6 +208,8 @@ public sealed partial class ShipyardSystem
             HangarDeny(player, uid, component, "shipyard-hangar-save-failed");
             return;
         }
+
+        LogHangarLosses(player, shuttle);
 
         // Same teardown as a sale, minus the payout and the used-ship market capture.
         if (_station.GetOwningStation(shuttle) is { Valid: true } shuttleStation)
@@ -414,6 +416,19 @@ public sealed partial class ShipyardSystem
         return (int) Math.Clamp(fee, 0, int.MaxValue);
     }
 
+    /// <summary>Logs what the stored copy comes back without, for when the owner asks where it went.</summary>
+    private void LogHangarLosses(EntityUid player, EntityUid shuttle)
+    {
+        var lost = _hangarUsedShips.GetUnsavableAboard(shuttle);
+        if (lost.Count == 0)
+            return;
+
+        var names = string.Join(", ", lost.Select(thing => ToPrettyString(thing).ToString()));
+        Log.Info($"{ToPrettyString(player)} stored {ToPrettyString(shuttle)} without {lost.Count} unsavable entities: {names}");
+        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
+            $"{ToPrettyString(player):actor} stored {ToPrettyString(shuttle)} without {lost.Count} unsavable entities: {names}");
+    }
+
     private void RefundHangarFee(EntityUid player, int fee)
     {
         if (fee > 0 && !_bank.TryBankDeposit(player, fee, tax: false))
@@ -521,6 +536,10 @@ public sealed partial class ShipyardSystem
         return Loc.GetString("shipyard-hangar-unknown-design");
     }
 
+    /// <summary>
+    /// Tells the player why the hangar refused, and logs it: the popup is gone in seconds, and a complaint about a
+    /// ship that would not save comes later.
+    /// </summary>
     private void HangarDeny(
         EntityUid player,
         EntityUid console,
@@ -528,6 +547,18 @@ public sealed partial class ShipyardSystem
         string message,
         params (string, object)[] args)
     {
+        EntityUid? ship = null;
+        if (component.TargetIdSlot.ContainerSlot?.ContainedEntity is { Valid: true } targetId &&
+            TryComp<ShuttleDeedComponent>(targetId, out var deed))
+        {
+            ship = deed.ShuttleUid;
+        }
+
+        var details = string.Join(", ", args.Select(arg => $"{arg.Item1}={arg.Item2}"));
+        Log.Info($"Hangar refused {ToPrettyString(player)} at {ToPrettyString(console)}, deed ship {ToPrettyString(ship)}: {message} ({details})");
+        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
+            $"Hangar refused {ToPrettyString(player):actor} at {ToPrettyString(console)}, deed ship {ToPrettyString(ship)}: {message} ({details})");
+
         ConsolePopup(player, Loc.GetString(message, args));
         PlayDenySound(player, console, component);
     }

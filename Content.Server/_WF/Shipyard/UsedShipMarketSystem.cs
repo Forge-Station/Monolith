@@ -201,8 +201,8 @@ public sealed class UsedShipMarketSystem : EntitySystem
             designName = design.Name;
         }
 
-        // The map loader silently drops these, so the copy comes back without them. The salesman
-        // refuses a sale before it gets this far; anything that reaches here really is lost.
+        // The map loader silently drops these, so the copy comes back without them.
+        // Forge-Change: the salesman and the hangars only refuse over a soul aboard; anything else listed here is lost.
         var unsavable = GetUnsavableAboard(shuttle);
         if (unsavable.Count > 0)
         {
@@ -244,7 +244,7 @@ public sealed class UsedShipMarketSystem : EntitySystem
 
     /// <summary>
     /// Everything aboard a grid the map loader will not write out and somebody would miss: borgs,
-    /// mechs, drones, pets. The copy comes back without them, so a sale has to be refused first.
+    /// mechs, drones, pets. The copy comes back without them. // Forge-Change: logged, no longer refused
     /// </summary>
     public List<EntityUid> GetUnsavableAboard(EntityUid grid)
     {
@@ -270,6 +270,36 @@ public sealed class UsedShipMarketSystem : EntitySystem
 
         return found;
     }
+
+    /// Forge-Change-Start: only a soul holds a sale or a trip to the hangar
+    /// <summary>
+    /// Everybody aboard a grid with a mind attached, however deep in containers: a player, their body, a played borg
+    /// or animal. Ghosts only drift aboard and do not count.
+    /// </summary>
+    public List<EntityUid> GetSoulsAboard(EntityUid grid)
+    {
+        var found = new List<EntityUid>();
+        var pending = new Queue<EntityUid>();
+        pending.Enqueue(grid);
+
+        while (pending.TryDequeue(out var parent))
+        {
+            var children = Transform(parent).ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (HasComp<GhostComponent>(child))
+                    continue;
+
+                if (_mind.TryGetMind(child, out _, out _))
+                    found.Add(child);
+                else
+                    pending.Enqueue(child);
+            }
+        }
+
+        return found;
+    }
+    /// Forge-Change-End
 
     /// <summary>
     /// Whether an entity is aboard only for a moment: a playing sound or a timed effect. Every

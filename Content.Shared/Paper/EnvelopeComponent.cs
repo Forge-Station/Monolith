@@ -21,7 +21,8 @@ public sealed partial class EnvelopeComponent : Component
     /// Stores the current sealing/tearing doafter of the envelope
     /// to prevent doafter spam/prediction issues
     /// </summary>
-    [DataField, ViewVariables]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables]
     public DoAfterId? EnvelopeDoAfter;
 
     /// <summary>

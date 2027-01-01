@@ -26,7 +26,8 @@ public sealed partial class PlantAnalyzerComponent : Component
     [DataField, ViewVariables]
     public PlantAnalyzerSetting Settings = new();
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables(VVAccess.ReadOnly)]
     public DoAfterId? DoAfter;
 
     [DataField]

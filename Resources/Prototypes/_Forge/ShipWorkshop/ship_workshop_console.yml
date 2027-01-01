@@ -18,11 +18,12 @@
   id: ShipWorkshopStorage
   parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructure ]
   name: ship workshop material storage
-  description: Put building sheets in. They are yours, or go to the builder you chose to help at the workshop console.
+  description: "A shared storage with personal accounts: nobody sees or spends your sheets. They are yours, or go to the builder you chose to help at the workshop console."
   components:
   - type: ForgeWorkshopStorage
   - type: Sprite
-    sprite: Structures/Storage/closet.rsi
+    sprite: _Forge/Structures/Machines/ship_workshop_storage.rsi
     layers:
-    - state: generic
-    - state: generic_door
+    - state: storage
+    - state: storage-unlit
+      shader: unshaded

@@ -49,6 +49,21 @@ public sealed partial class ShipyardSystem
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopCancelMessage>(OnWorkshopCancel);
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopStoreMessage>(OnWorkshopStore);
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopRetrieveMessage>(OnWorkshopRetrieve);
+        SubscribeLocalEvent<ShipWorkshopMaterialsChangedEvent>(OnWorkshopMaterialsChanged);
+    }
+
+    /// <summary>Shows freshly loaded sheets in the windows their owner has open.</summary>
+    private void OnWorkshopMaterialsChanged(ref ShipWorkshopMaterialsChangedEvent args)
+    {
+        if (!_player.TryGetSessionById(args.User, out var session) || session.AttachedEntity is not { } actor)
+            return;
+
+        var consoles = EntityQueryEnumerator<ShipWorkshopConsoleComponent>();
+        while (consoles.MoveNext(out var console, out _))
+        {
+            if (_ui.IsUiOpen(console, ShipWorkshopUiKey.Key, actor))
+                SendWorkshopState(console, actor);
+        }
     }
 
     #region Designs
@@ -72,7 +87,13 @@ public sealed partial class ShipyardSystem
         if (!TryGetWorkshopSession(args.Actor, out var session))
             return;
 
-        _workshopMaterials.Withdraw(session.UserId, Transform(uid).Coordinates);
+        if (_workshopMaterials.GetStorage((uid, component)) is not { } storage)
+        {
+            ConsolePopup(args.Actor, Loc.GetString("ship-workshop-storage-missing"));
+            return;
+        }
+
+        _workshopMaterials.Withdraw(session.UserId, Transform(storage).Coordinates);
         SendWorkshopState(uid, args.Actor);
     }
 
@@ -223,6 +244,12 @@ public sealed partial class ShipyardSystem
         if (TryGetConstruction(session.UserId, out _))
         {
             ConsolePopup(player, Loc.GetString("ship-workshop-already-building"));
+            return;
+        }
+
+        if (!HasWorkshopStorage(console))
+        {
+            ConsolePopup(player, Loc.GetString("ship-workshop-storage-missing"));
             return;
         }
 
@@ -719,6 +746,12 @@ public sealed partial class ShipyardSystem
         return true;
     }
 
+    private bool HasWorkshopStorage(EntityUid console)
+    {
+        return TryComp<ShipWorkshopConsoleComponent>(console, out var component) &&
+               _workshopMaterials.GetStorage((console, component)) != null;
+    }
+
     private bool IsBlueprintVessel(VesselPrototype vessel)
     {
         return vessel.Purchasable &&
@@ -768,7 +801,8 @@ public sealed partial class ShipyardSystem
                 _workshopMaterials.GetBuilders(session.UserId)
                     .Select(b => new ShipWorkshopBuilder(b.User.UserId, b.Name))
                     .ToList(),
-                helping?.UserId),
+                helping?.UserId,
+                HasWorkshopStorage(console)),
             actor);
     }
 

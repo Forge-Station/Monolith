@@ -108,7 +108,7 @@ trader-used-buy = Buy
 trader-used-row-detail = { $design } - one owner: { $seller }
 trader-used-no-ship = I don't see a ship on that ID.
 # Forge-Change
-trader-used-unsavable-aboard = Can't take her: something aboard would be lost when she's saved ({ $things }). Get it off the ship and come back.
+trader-used-unsavable-aboard = Can't take her: there's still a soul aboard ({ $things }). Get them off the ship and come back.
 trader-used-unknown-design = Unknown design
 trader-used-unknown-seller = Unknown owner
 trader-used-quote = I can give you { $amount } for the { $ship }.

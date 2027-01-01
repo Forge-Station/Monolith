@@ -19,6 +19,6 @@ public sealed partial class RecoveryNodeComponent : Component
     [DataField, AutoNetworkedField]
     public TimeSpan NextHealAt;
 
-    [DataField]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? HealDoAfter;
 }

@@ -65,10 +65,15 @@ public sealed class ShipWorkshopStateMessage : BoundUserInterfaceMessage
     /// <summary>Whose project this player's sheets go to, null for their own.</summary>
     public Guid? Helping { get; }
 
+    /// <summary>Whether the console has a material storage in reach.</summary>
+    public bool StorageLinked { get; }
+
     public ShipWorkshopStateMessage(List<ShipDesign> designs, List<ShipWorkshopBlueprint> blueprints,
         ShipWorkshopSite? site, int maxSize, int maxDesigns, string? stored,
-        Dictionary<string, int> materials, List<ShipWorkshopBuilder> builders, Guid? helping)
+        Dictionary<string, int> materials, List<ShipWorkshopBuilder> builders, Guid? helping,
+        bool storageLinked)
     {
+        StorageLinked = storageLinked;
         Materials = materials;
         Builders = builders;
         Helping = helping;

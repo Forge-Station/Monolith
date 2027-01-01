@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server._Mono.FireControl; // Forge-change
+using Content.Server._Forge.DroneVaults; // Forge-Change
 using Content.Server.NPC.HTN; // Forge-change
 using Content.Server.Shuttles.Components; // Forge-change
 using Content.Shared._Crescent.DroneControl; // Forge-change
@@ -436,10 +437,12 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         var detectionRangeSq = component.DetectionRange * component.DetectionRange;
 
         EntityUid? shooterGrid = null;
+        var fromDrones = false; // Forge-Change
         if (_projectileQuery.TryGetComponent(uid, out var projectile)
             && TryComp(projectile.Shooter, out TransformComponent? shooterTransform))
         {
             shooterGrid = shooterTransform.GridUid;
+            fromDrones = HasComp<ForgeDroneGridComponent>(shooterGrid); // Forge-Change
         }
 
         var closestDistanceSq = float.MaxValue;
@@ -457,6 +460,10 @@ public sealed partial class TargetSeekingSystem : EntitySystem
 
             // Skip if the target is our own ship.
             if (shooterGrid != null && candidate.GridUid == shooterGrid)
+                continue;
+
+            // Forge-Change: drones and their vaults are on one side.
+            if (fromDrones && HasComp<ForgeDroneGridComponent>(candidate.GridUid))
                 continue;
 
             // FOV check.

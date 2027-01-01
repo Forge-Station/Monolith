@@ -1,3 +1,4 @@
+using Content.Server._Forge.DroneVaults; // Forge-Change
 using Content.Server._Forge.Drones;
 using Content.Server._WF.NpcCrew;
 using Content.Server._WF.NpcCrew.Components;
@@ -33,6 +34,7 @@ public sealed partial class WFCrewFriendlyFireSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private WoundDamageRoutingSystem _wounds = default!;
     [Dependency] private DroneInnerZoneFleeSystem _droneFlee = default!;
+    [Dependency] private DroneVaultSystem _droneVaults = default!; // Forge-Change
 
     /// <summary>How long one crew command attributes the weapon's automatic burst.</summary>
     private static readonly TimeSpan BurstWindow = TimeSpan.FromSeconds(1);
@@ -110,6 +112,7 @@ public sealed partial class WFCrewFriendlyFireSystem : EntitySystem
             ScaleBySkill(ent, ref args);
             return;
         }
+        _droneVaults.NoticeAttack(ent, origin); // Forge-Change
         // Hitscan names its gun as the origin; the wielder is the one who shot.
         var shooter = _crew.Wielder(origin);
         if (args.Tool is { } tool && ProtectedShot(tool, ent.Owner) || Protected(origin, ent.Owner)

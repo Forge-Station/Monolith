@@ -104,6 +104,7 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
         SubscribeLocalEvent<ExaminableSolutionComponent, GetVerbsEvent<ExamineVerb>>(OnSolutionExaminableVerb);
 
         SubscribeLocalEvent<SolutionManagerComponent, MapInitEvent>(OnManagerInit);
+        SubscribeLocalEvent<SolutionManagerComponent, ComponentStartup>(OnManagerStartup);
         SubscribeLocalEvent<SolutionManagerComponent, ComponentShutdown>(OnManagerShutdown);
         SubscribeLocalEvent<SolutionManagerComponent, EntInsertedIntoContainerMessage>(OnSolutionAdded);
         SubscribeLocalEvent<SolutionManagerComponent, EntRemovedFromContainerMessage>(OnSolutionRemoved);
@@ -268,6 +269,11 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
         if (!SolutionManagerQuery.Resolve(entity, ref entity.Comp, errorOnMissing))
             return false;
 
+        // YAML loads restore the solutions container without raising insert events, so the cache is empty
+        // while the solution entities and their reagents are already aboard.
+        if (!entity.Comp.Solutions.ContainsKey(name))
+            RebuildSolutionCache((entity.Owner, entity.Comp));
+
         if (entity.Comp.Solutions.TryGetValue(name, out var solution))
         {
             var attemptEv = new SolutionAccessAttemptEvent(name);
@@ -350,6 +356,9 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
 
         if (!SolutionManagerQuery.Resolve(entity, ref entity.Comp, logMissing: false))
             yield break;
+
+        if (entity.Comp.Solutions.Count == 0)
+            RebuildSolutionCache((entity.Owner, entity.Comp));
 
         foreach (var (id, solution) in entity.Comp.Solutions)
         {
@@ -1153,6 +1162,36 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
         }
     }
 
+    private void OnManagerStartup(Entity<SolutionManagerComponent> entity, ref ComponentStartup args)
+    {
+        RebuildSolutionCache(entity);
+    }
+
+    /// <summary>
+    /// Fills <see cref="SolutionManagerComponent.Solutions"/> from the solutions container.
+    /// Insert events normally keep that cache in sync, but a grid loaded from YAML restores the
+    /// container contents without raising them, so the reagents stay on the child entities while
+    /// every lookup reports the holder as empty.
+    /// </summary>
+    public void RebuildSolutionCache(Entity<SolutionManagerComponent> entity)
+    {
+        if (!ContainerSystem.TryGetContainer(entity, entity.Comp.Container, out var container))
+            return;
+
+        foreach (var contained in container.ContainedEntities)
+        {
+            if (!SolutionQuery.TryComp(contained, out var solution))
+                continue;
+
+            if (entity.Comp.Solutions.TryGetValue(solution.Id, out var cached) && cached.Owner == contained)
+                continue;
+
+            EnsureComp<ContainedSolutionComponent>(contained, out var containedComp);
+            containedComp.Container = entity.Owner;
+            entity.Comp.Solutions[solution.Id] = (contained, solution);
+        }
+    }
+
     private void OnManagerShutdown(Entity<SolutionManagerComponent> entity, ref ComponentShutdown args)
     {
         if (ContainerSystem.TryGetContainer(entity, entity.Comp.Container, out var solutionContainer))
@@ -1217,6 +1256,9 @@ public abstract partial class SharedSolutionContainerSystem : EntitySystem
             EnsureComp<SolutionManagerComponent>(entity, out entity.Comp);
 
         // Check the cache first, even if the component didn't exist before, creating one may have spawned and cached solutions!
+        if (!entity.Comp.Solutions.ContainsKey(name))
+            RebuildSolutionCache((entity.Owner, entity.Comp));
+
         if (entity.Comp.Solutions.TryGetValue(name, out var solution))
         {
             solutionEntity = solution;

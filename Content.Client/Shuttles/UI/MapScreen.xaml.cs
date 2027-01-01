@@ -148,8 +148,9 @@ public sealed partial class MapScreen : BoxContainer
         };
 
         // Forge-Change-Start
-        // One search field: with two, each undid the other's filter.
-        DestinationSearch.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
+        MapIffSearchCriteria.PlaceHolder = Loc.GetString("shuttle-console-map-search-placeholder");
+        MapIffSearchCriteria.OnTextChanged += _ => WfFilterDestinations();
+        MapIffSearchCriteria.OnTextEntered += _ => GoToFirstSearchMatch();
         DestinationSearch.OnTextEntered += _ => GoToFirstSearchMatch();
         // Forge-Change-End
     }
@@ -313,10 +314,24 @@ public sealed partial class MapScreen : BoxContainer
         return false;
     }
 
+    // Forge-Change-Start: a row stays listed only when it matches every filled search field.
+    private static bool MapSearchMatches(string? name, string mapFilter, string destFilter)
+    {
+        if (!string.IsNullOrEmpty(mapFilter) && (name == null || !MapNameMatches(name, mapFilter)))
+            return false;
+
+        if (!string.IsNullOrEmpty(destFilter) && (name == null || !MapNameMatches(name, destFilter)))
+            return false;
+
+        return true;
+    }
+    // Forge-Change-End
+
     private void GoToFirstSearchMatch()
     {
-        var filter = DestinationSearch.Text.Trim();
-        if (string.IsNullOrEmpty(filter) || _shuttleEntity == null)
+        var mapFilter = MapIffSearchCriteria.Text.Trim();
+        var destFilter = DestinationSearch.Text.Trim();
+        if ((string.IsNullOrEmpty(mapFilter) && string.IsNullOrEmpty(destFilter)) || _shuttleEntity == null)
             return;
 
         var shuttlePos = _xformSystem.GetWorldPosition(_shuttleEntity.Value);
@@ -326,11 +341,12 @@ public sealed partial class MapScreen : BoxContainer
 
         foreach (var (mapId, list) in _mapObjects)
         {
-            var sectorMatch = _mapSectorNames.TryGetValue(mapId, out var sectorName) && MapNameMatches(sectorName, filter);
+            var sectorName = _mapSectorNames.GetValueOrDefault(mapId);
+            var sectorMatch = MapSearchMatches(sectorName, mapFilter, destFilter);
 
             foreach (var obj in list)
             {
-                if (!MapNameMatches(obj.Name, filter) && !sectorMatch)
+                if (!MapSearchMatches(obj.Name, mapFilter, destFilter) && !sectorMatch)
                     continue;
 
                 var pos = _shuttles.GetMapCoordinates(obj).Position;

@@ -5,7 +5,10 @@ using System.Linq;
 using System.Text;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
+using Content.Server._Forge.Sponsor; // Forge-Change
 using Content.Server._WF.ChatWebhook; // WOLFGATE(ChatWebhook)
+using Content.Server.Preferences.Managers; // Forge-Change
+using Content.Shared._Forge.Sponsor; // Forge-Change
 using Content.Shared._WF.ChatFont; // WOLFGATE(ChatFont)
 using Content.Server.Chat.Managers;
 using Content.Server.Discord.DiscordLink;
@@ -73,6 +76,8 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private DiscordChatLink _discordLink = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
+    [Dependency] private SponsorManager _sponsors = default!; // Forge-Change
+    [Dependency] private IServerPreferencesManager _preferencesManager = default!; // Forge-Change
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -865,6 +870,26 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString("chat-manager-entity-looc-wrap-message",
             ("entityName", name),
             ("message", FormattedMessage.EscapeText(message)));
+
+        // Forge-Change: sponsors can color their LOOC name, falling back to the level color.
+        if (_sponsors.TryGetSponsor(player.UserId, out var sponsorLevel)
+            && !_adminManager.HasAdminFlag(player, AdminFlags.Admin))
+        {
+            string? sponsorLoocColor = null;
+            var sponsorPrefs = _preferencesManager.GetPreferencesOrNull(player.UserId);
+            if (sponsorPrefs != null && sponsorPrefs.SponsorLOOCColor != Color.Transparent)
+                sponsorLoocColor = sponsorPrefs.SponsorLOOCColor.ToHex();
+            else if (SponsorData.SponsorColor.TryGetValue(sponsorLevel, out var levelColor))
+                sponsorLoocColor = levelColor;
+
+            if (sponsorLoocColor != null)
+            {
+                wrappedMessage = Loc.GetString("chat-manager-entity-looc-patron-wrap-message",
+                    ("patronColor", sponsorLoocColor),
+                    ("entityName", name),
+                    ("message", FormattedMessage.EscapeText(message)));
+            }
+        }
 
         SendInVoiceRange(ChatChannel.LOOC, name, message, wrappedMessage,
             obfuscated: string.Empty,

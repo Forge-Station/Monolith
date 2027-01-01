@@ -62,6 +62,23 @@ public sealed partial class SponsorWindow : FancyWindow
         ResetButton.OnPressed += _ => OnReset();
         BecomeSponsorButton.OnPressed += _ => IoCManager.Resolve<IUriOpener>().OpenUri(SponsorUrl);
 
+        _prefs.OnServerDataLoaded += OnPrefsLoaded;
+        OnClose += OnWindowClosed;
+
+        Refresh();
+    }
+
+    private void OnWindowClosed()
+    {
+        _prefs.OnServerDataLoaded -= OnPrefsLoaded;
+        OnClose -= OnWindowClosed;
+    }
+
+    private void OnPrefsLoaded()
+    {
+        if (Disposed)
+            return;
+
         Refresh();
     }
 
@@ -107,6 +124,8 @@ public sealed partial class SponsorWindow : FancyWindow
         SponsorData.SponsorNames.TryGetValue(level, out var levelName);
         SponsorStatusLabel.Text = Loc.GetString("sponsor-window-status",
             ("level", levelName ?? level.ToString()));
+
+        SponsorPerksLabel.SetMarkup(BuildPerkMarkup(level));
 
         // Ghost skins available to this level (plus a "default observer" entry).
         GhostSkinOption.Clear();
@@ -166,6 +185,7 @@ public sealed partial class SponsorWindow : FancyWindow
         var looc = _loocColorSelector.Color.WithAlpha(1f);
 
         _prefs.UpdateSponsorPreferences(ooc, looc, skinId);
+        Refresh();
     }
 
     private void OnReset()
@@ -188,8 +208,7 @@ public sealed partial class SponsorWindow : FancyWindow
 
             SponsorData.SponsorNames.TryGetValue(level, out var name);
             SponsorData.SponsorColor.TryGetValue(level, out var colorHex);
-            var ghostSkins = SponsorData.SponsorGhost.TryGetValue(level, out var ids) ? ids : new List<string>();
-            var hasGhostSkin = ghostSkins.Count > 0;
+            var ghostSkins = SponsorData.GetAvailableGhostSkins(level);
 
             var card = new PanelContainer { StyleClasses = { "AngleRect" }, HorizontalExpand = true };
 
@@ -212,20 +231,14 @@ public sealed partial class SponsorWindow : FancyWindow
             title.SetMarkup($"[bold][color={colorHex ?? "#ffffff"}]{name ?? level.ToString()}[/color][/bold]");
             box.AddChild(title);
 
-            var perks = new StringBuilder();
-            perks.AppendLine(Loc.GetString("sponsor-window-perk-ooc"));
-            perks.AppendLine(Loc.GetString("sponsor-window-perk-looc"));
-            if (hasGhostSkin)
-                perks.AppendLine(Loc.GetString("sponsor-window-perk-ghost-skin"));
-
             var perksLabel = new RichTextLabel();
-            perksLabel.SetMarkup(perks.ToString().TrimEnd());
+            perksLabel.SetMarkup(BuildPerkMarkup(level));
             box.AddChild(perksLabel);
 
             row.AddChild(box);
 
             // Show a preview for every ghost skin this level unlocks.
-            foreach (var skin in ghostSkins)
+            foreach (var (skin, _) in ghostSkins)
             {
                 if (!_proto.HasIndex<EntityPrototype>(skin))
                     continue;
@@ -245,5 +258,32 @@ public sealed partial class SponsorWindow : FancyWindow
             card.AddChild(row);
             LevelCardsContainer.AddChild(card);
         }
+    }
+
+    private static string BuildPerkMarkup(SponsorLevel level)
+    {
+        var perks = new StringBuilder();
+        perks.AppendLine(Loc.GetString("sponsor-window-perk-ooc"));
+        perks.AppendLine(Loc.GetString("sponsor-window-perk-looc"));
+        perks.AppendLine(Loc.GetString("sponsor-window-perk-queue"));
+        perks.AppendLine(Loc.GetString("sponsor-window-perk-company-palette"));
+
+        if (SponsorData.GetAvailableGhostSkins(level).Count > 0)
+            perks.AppendLine(Loc.GetString("sponsor-window-perk-ghost-skin"));
+
+        if (level >= SponsorLevel.Level2)
+            perks.AppendLine(Loc.GetString("sponsor-window-perk-borg-skins"));
+
+        if (level >= SponsorLevel.Level6)
+        {
+            perks.AppendLine(Loc.GetString("sponsor-window-perk-hangar-max"));
+            perks.AppendLine(Loc.GetString("sponsor-window-perk-hangar-export"));
+        }
+        else if (level >= SponsorLevel.Level3)
+        {
+            perks.AppendLine(Loc.GetString("sponsor-window-perk-hangar"));
+        }
+
+        return perks.ToString().TrimEnd();
     }
 }

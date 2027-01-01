@@ -108,7 +108,9 @@ public sealed class ShuttleIdleCleanupSystem : EntitySystem
 
             // Forge-Change: directed ComponentStartup is exclusive to ShuttleSystem; attach the timer here instead.
             var existed = EnsureComp(uid, out ShuttleIdleCleanupComponent idle);
-            if (!existed)
+            // A hangar load keeps this component but not its clock, so LastOccupied comes back as zero and a
+            // ship retrieved after the first hour of the round is deleted on the next scan.
+            if (!existed || idle.LastOccupied == TimeSpan.Zero || idle.LastOccupied > now)
                 idle.LastOccupied = now;
 
             tracked++;

@@ -20,7 +20,7 @@ public sealed partial class MapScreen
             MapCloakingState, CloakingBar, MapCloakButton, MapToggleModButton));
             // Forge-Change-End
         var destinations = Panel("wf-console-destinations",
-            Column(DestinationSearch, Scroll(HyperspaceDestinations)), true);
+            Column(MapIffSearchBox, DestinationSearch, Scroll(HyperspaceDestinations)), true); // Forge-Change: map search
         // Forge-Change-Start: the Forge marker register (centre the map on a marker, autopilot to it, remove it) stays on
         // the deck. It was left in the old tree, which is disposed below, and nothing filled it any more.
         MapMarkerCountLabel.Align = Robust.Client.UserInterface.Controls.Label.AlignMode.Right;

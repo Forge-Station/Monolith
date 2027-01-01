@@ -25,7 +25,8 @@ public sealed partial class MapScreen
     private void WfFilterDestinations()
     {
         var search = DestinationSearch.Text.Trim();
-        var searching = search.Length > 0;
+        var mapSearch = MapIffSearchCriteria.Text.Trim(); // Forge-Change: map search
+        var searching = search.Length > 0 || mapSearch.Length > 0;
 
         foreach (var child in HyperspaceDestinations.Children)
         {
@@ -37,7 +38,7 @@ public sealed partial class MapScreen
             heading.Label.HorizontalAlignment = Control.HAlignment.Stretch;
             heading.Label.Align = Label.AlignMode.Center;
             heading.ToolTip = heading.Title;
-            var sectorMatch = !searching || Matches(heading.Title, search);
+            var sectorMatch = FieldMatches(heading.Title, search) && FieldMatches(heading.Title, mapSearch);
             var anyVisible = false;
 
             foreach (var contents in body.Children)
@@ -47,7 +48,7 @@ public sealed partial class MapScreen
                     if (!_mapObjectControls.TryGetValue(row, out var name))
                         continue;
 
-                    row.Visible = sectorMatch || Matches(name, search);
+                    row.Visible = sectorMatch || (FieldMatches(name, search) && FieldMatches(name, mapSearch));
                     anyVisible |= row.Visible;
                 }
             }
@@ -62,4 +63,11 @@ public sealed partial class MapScreen
     {
         return text != null && text.Contains(search, StringComparison.CurrentCultureIgnoreCase);
     }
+
+    // Forge-Change-Start: an empty field does not hide anything.
+    private static bool FieldMatches(string? text, string search)
+    {
+        return search.Length == 0 || Matches(text, search);
+    }
+    // Forge-Change-End
 }

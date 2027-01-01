@@ -887,9 +887,11 @@ namespace Content.Shared.Preferences
         /// </summary>
         public List<ProtoId<TraitPrototype>> GetValidTraits(IEnumerable<ProtoId<TraitPrototype>> traits, IPrototypeManager protoManager)
         {
-            // Track points count for each group.
-            var groups = new Dictionary<string, int>();
-            var result = new List<ProtoId<TraitPrototype>>();
+            // Forge-Change-Start: a category is judged by its total cost. A running total dropped expensive
+            // perks whenever they were stored before the negative traits that paid for them, so a selection
+            // spent down to the limit vanished on the next save or round.
+            var eligible = new List<(ProtoId<TraitPrototype> Id, TraitPrototype Proto)>();
+            var totals = new Dictionary<string, int>();
 
             foreach (var trait in traits)
             {
@@ -902,7 +904,7 @@ namespace Content.Shared.Preferences
                 // Always valid.
                 if (traitProto.Category == null)
                 {
-                    result.Add(trait);
+                    eligible.Add((trait, traitProto));
                     continue;
                 }
 
@@ -910,18 +912,69 @@ namespace Content.Shared.Preferences
                 if (!protoManager.TryIndex(traitProto.Category, out var category))
                     continue;
 
-                var existing = groups.GetOrNew(category.ID);
-                existing += traitProto.Cost;
+                eligible.Add((trait, traitProto));
+                totals[category.ID] = totals.GetValueOrDefault(category.ID) + traitProto.Cost;
+            }
 
-                // Too expensive.
-                if (existing > category.MaxTraitPoints)
-                    continue;
+            var overBudget = new HashSet<string>();
+            foreach (var (categoryId, total) in totals)
+            {
+                if (protoManager.TryIndex<TraitCategoryPrototype>(categoryId, out var category) &&
+                    category.MaxTraitPoints is { } max &&
+                    total > max)
+                {
+                    overBudget.Add(categoryId);
+                }
+            }
 
-                groups[category.ID] = existing;
-                result.Add(trait);
+            var result = new List<ProtoId<TraitPrototype>>();
+            if (overBudget.Count == 0)
+            {
+                foreach (var (id, _) in eligible)
+                    result.Add(id);
+                return result;
+            }
+
+            // Over budget: keep the refunds first, then the paid traits that still fit, in stored order.
+            var spent = new Dictionary<string, int>();
+            var accepted = new HashSet<ProtoId<TraitPrototype>>();
+
+            void TryAccept(ProtoId<TraitPrototype> id, TraitPrototype proto, bool refundsOnly)
+            {
+                if (proto.Category == null || !overBudget.Contains(proto.Category))
+                {
+                    accepted.Add(id);
+                    return;
+                }
+
+                if (refundsOnly != proto.Cost <= 0)
+                    return;
+
+                if (!protoManager.TryIndex(proto.Category, out var category))
+                    return;
+
+                var next = spent.GetValueOrDefault(category.ID) + proto.Cost;
+                if (category.MaxTraitPoints is { } max && next > max)
+                    return;
+
+                spent[category.ID] = next;
+                accepted.Add(id);
+            }
+
+            foreach (var (id, proto) in eligible)
+                TryAccept(id, proto, refundsOnly: true);
+
+            foreach (var (id, proto) in eligible)
+                TryAccept(id, proto, refundsOnly: false);
+
+            foreach (var (id, _) in eligible)
+            {
+                if (accepted.Contains(id))
+                    result.Add(id);
             }
 
             return result;
+            // Forge-Change-End
         }
 
         public ICharacterProfile Validated(ICommonSession session, IDependencyCollection collection)

@@ -5,7 +5,7 @@
         "y": 32
     },
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from https://github.com/tgstation/tgstation at 0d9c9a8233dfc3fc55edc538955a761a6328bee0",
+    "copyright": "Taken from https://github.com/tgstation/tgstation at 0d9c9a8233dfc3fc55edc538955a761a6328bee0. Standing_underlay (human_underlay) taken from https://github.com/TauCetiStation/TauCetiClassic at 021233fd80c5761188cae99804db3e6285c39008 (icons/mob/OnFire.dmi, PR #9238, sprites by Udav Okruzhen)",
     "states": [
         {
             "name": "Generic_mob_burning",
@@ -35,6 +35,16 @@
                 [ 0.1, 0.1, 0.1, 0.1 ],
                 [ 0.1, 0.1, 0.1, 0.1 ],
                 [ 0.1, 0.1, 0.1, 0.1 ]
+            ]
+        },
+        {
+            "name": "Standing_underlay",
+            "directions": 4,
+            "delays": [
+                [ 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08 ],
+                [ 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08 ],
+                [ 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08 ],
+                [ 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08, 0.08 ]
             ]
         },
         {

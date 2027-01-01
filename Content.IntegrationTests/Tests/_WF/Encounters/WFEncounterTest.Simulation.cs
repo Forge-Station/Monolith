@@ -180,7 +180,7 @@ public sealed partial class WFEncounterTest
                 "The simulated ship flies its wander legs.");
 
             await Server.WaitPost(() => MovePlayer(Server.System<SharedTransformSystem>().GetWorldPosition(proxy) + new Vector2(0f, 1500f)));
-            await Until(() => !Ship(encounter).Virtual, 30, "A player within range spawns the hull.");
+            await Until(() => !Ship(encounter).Virtual && !Ship(encounter).Building, 30, "A player within range spawns the hull."); // Forge-Change
             await Server.WaitAssertion(() =>
             {
                 var ship = Ship(encounter);
@@ -225,7 +225,7 @@ public sealed partial class WFEncounterTest
                 SEntMan.EventBus.RaiseEvent(EventSource.Local, ref ev);
             });
 
-            await Until(() => !Ship(encounter).Virtual, 30, "The ship near the jump's exit is spawned.");
+            await Until(() => !Ship(encounter).Virtual && !Ship(encounter).Building, 30, "The ship near the jump's exit is spawned."); // Forge-Change
             await Server.WaitPost(() => Server.System<WFEncounterSystem>().End(encounter));
         });
     }
@@ -300,7 +300,7 @@ public sealed partial class WFEncounterTest
                 "The simulated visitor reaches the host and counts as docked.");
 
             await Server.WaitPost(() => MovePlayer(at + new Vector2(0f, 1500f)));
-            await Until(() => !Ship(host).Virtual && !Ship(visitor).Virtual, 30, "Both hulls are spawned.");
+            await Until(() => !Ship(host).Virtual && !Ship(host).Building && !Ship(visitor).Virtual && !Ship(visitor).Building, 30, "Both hulls are spawned."); // Forge-Change
             await Server.WaitAssertion(() =>
             {
                 var encounters = Server.System<WFEncounterSystem>();
@@ -389,7 +389,7 @@ public sealed partial class WFEncounterTest
                 var prototype = Server.ResolveDependency<IPrototypeManager>().Index<WFEncounterPrototype>("WFTestSimHauler");
                 Assert.That(Server.System<WFEncounterSystem>().TrySpawn(prototype, new MapCoordinates(at, MapData.MapId), out encounter), Is.True);
             });
-            await Until(() => !Ship(encounter).Virtual, 30, "The hauler near the player is spawned.");
+            await Until(() => !Ship(encounter).Virtual && !Ship(encounter).Building, 30, "The hauler near the player is spawned."); // Forge-Change
             await Server.WaitPost(() =>
             {
                 var hit = new WFCrewHullHitEvent(Ship(encounter).Grid, MapData.Grid);

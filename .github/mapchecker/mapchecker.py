@@ -1,12 +1,28 @@
 #! /bin/python3
 
 import argparse
+import glob
 import os
 import yaml
 from typing import List, Dict
 
 from util import get_logger, YamlLoaderIgnoringTags, check_prototype
 from config import CONDITIONALLY_ILLEGAL_MATCHES
+
+
+def expand_paths(patterns: List[str], logger) -> List[str]:
+    result: List[str] = []
+    seen = set()
+    for pattern in patterns:
+        matches = glob.glob(pattern, recursive=True) if glob.has_magic(pattern) else [pattern]
+        if not matches:
+            logger.warning(f"Path pattern '{pattern}' matched nothing. Continuing without it.")
+            continue
+        for match in sorted(matches):
+            if match not in seen:
+                seen.add(match)
+                result.append(match)
+    return result
 
 if __name__ == "__main__":
     # Set up argument parser.
@@ -23,14 +39,7 @@ if __name__ == "__main__":
         nargs="+",  # We accept multiple directories, but need at least one.
         required=False,
         default=[
-            "Resources/Prototypes/Entities",  # Upstream
-            "Resources/Prototypes/_NF/Entities",  # NF
-            "Resources/Prototypes/Nyanotrasen/Entities",  # Nyanotrasen
-            "Resources/Prototypes/_DV/Entities",  # DeltaV
-            "Resources/Prototypes/_Mono/Entities",  # Monolith
-            "Resources/Prototypes/_Goobstation/Entities",  # Goob
-            "Resources/Prototypes/_Forge/Entities", # Forge
-            "Resources/Prototypes/_RMC14/Entities", #RMC14
+            "Resources/Prototypes/**/Entities",
         ]
     )
     parser.add_argument(
@@ -41,15 +50,9 @@ if __name__ == "__main__":
         nargs="+",  # We accept multiple pathspecs, but need at least one.
         required=False,
         default=[
-            #"Resources/Prototypes/_NF/Maps/Outpost",  # Colonial Outpost
-            "Resources/Prototypes/_NF/PointsOfInterest",  # Points of interest
-            #"Resources/Prototypes/_NF/Shipyard",  # Shipyard ships.
-            #"Resources/Prototypes/_Mono/Outpost",  # Colonial Outpost
-            "Resources/Prototypes/_Mono/PointsOfInterest",  # Points of interest
-            "Resources/Prototypes/_Mono/Shipyard",  # Shipyard ships.
-            "Resources/Prototypes/_Forge/Outpost",  # Colonial Outpost
-            "Resources/Prototypes/_Forge/PointsOflnterest",  # Points of interest
-            "Resources/Prototypes/_Forge/Shipyard",  # Shipyard ships.
+            "Resources/Prototypes/**/Outpost",  # Colonial Outposts
+            "Resources/Prototypes/**/PointsOf[Il]nterest",  # Points of interest (covers _Forge/PointsOflnterest typo)
+            "Resources/Prototypes/**/Shipyard",  # Shipyard ships
         ]
     )
     parser.add_argument(
@@ -77,7 +80,7 @@ if __name__ == "__main__":
     whitelisted_maps: List[str] = []
 
     # Validate provided arguments and collect file locations.
-    for proto_path in args.prototypes_path:  # All prototype paths must be directories.
+    for proto_path in expand_paths(args.prototypes_path, logger):  # All prototype paths must be directories.
         if os.path.isdir(proto_path) is False:
             logger.warning(f"Prototype path '{proto_path}' is not a directory. Continuing without it.")
             continue
@@ -86,7 +89,7 @@ if __name__ == "__main__":
             for file in files:
                 if file.endswith(".yml"):
                     proto_paths.append(str(os.path.join(root, file)))
-    for map_path in args.map_path:  # All map paths must be files or directories.
+    for map_path in expand_paths(args.map_path, logger):  # All map paths must be files or directories.
         if os.path.isfile(map_path):
             # If it's a file, we just add it to the list.
             map_proto_paths.append(map_path)

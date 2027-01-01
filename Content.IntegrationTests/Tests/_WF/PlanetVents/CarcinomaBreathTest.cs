@@ -11,6 +11,7 @@ using Content.Server._WF.Planets;
 using Content.Server._WF.Planets.Bounds;
 using Content.Server._WF.Planets.Natives;
 using Content.Server._WF.PlanetVents;
+using Content.Server._WF.WildSlimes; // Forge-Change
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Body.Components;
@@ -109,6 +110,11 @@ public sealed class CarcinomaBreathTest
         {
             await server.WaitPost(() =>
             {
+                // Forge-Change-Start: Isolate the breathing test from biome wildlife/flora and wild slime patches so nothing attacks the immobilized subjects.
+                entMan.RemoveComponent<BiomeComponent>(ground);
+                entMan.RemoveComponent<WFWildSlimeGroundComponent>(ground);
+                // Forge-Change-End
+
                 var comp = entMan.GetComponent<WFPlanetNativesComponent>(ground);
                 var ids = server.System<WFPlanetNativesSystem>().NativePrototypes(comp)
                     .Where(id => server.ProtoMan.Index<EntityPrototype>(id).Components.ContainsKey("MobState"))

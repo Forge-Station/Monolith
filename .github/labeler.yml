@@ -4,43 +4,37 @@
 
 "Map-Admin":
 - changed-files:
-  - any-glob-to-any-file: "Resources/Maps/_NF/Admin/**/*.yml" # Grid Files
+  - any-glob-to-any-file: "Resources/Maps/**/Admin/**/*.yml" # Grid Files
 
 "Map-Bluespace":
 - changed-files:
-  - any-glob-to-any-file: "Resources/Maps/_NF/Bluespace/**/*.yml" # Grid Files
+  - any-glob-to-any-file: "Resources/Maps/**/Bluespace/**/*.yml" # Grid Files
 
 "Map-Event":
 - changed-files:
-  - any-glob-to-any-file: "Resources/Maps/_Forge/Event/**/*.yml" # Grid Files
+  - any-glob-to-any-file: "Resources/Maps/**/Events/**/*.yml" # Grid Files
 
 "Map-Dungeon":
 - changed-files:
-  - any-glob-to-any-file: "Resources/Maps/_NF/Dungeon/**/*.yml" # Grid Files
+  - any-glob-to-any-file: "Resources/Maps/**/Dungeon/**/*.yml" # Grid Files
 
 "Map-Outpost":
 - changed-files:
   - any-glob-to-any-file:
-    - "Resources/Maps/_Forge/Outpost/*.yml" # Map Files
-    - "Resources/Prototypes/_Forge/Outpost/*.yml" # Prototypes Files
+    - "Resources/Maps/**/Outpost/*.yml" # Map Files
+    - "Resources/Prototypes/**/Outpost/*.yml" # Prototypes Files
 
 "Map-Shuttle":
 - changed-files:
   - any-glob-to-any-file:
-    - "Resources/SharedMaps/_Forge/Shuttles/**/*.yml" # Grid Files
-    - "Resources/Prototypes/_Forge/Shipyard/**/*.yml" # Prototypes Files
-    - "Resources/SharedMaps/_Mono/Shuttles/**/*.yml" # Grid Files
-    - "Resources/Prototypes/_Mono/Shipyard/**/*.yml" # Prototypes Files
+    - "Resources/SharedMaps/**/Shuttles/**/*.yml" # Grid Files
+    - "Resources/Prototypes/**/Shipyard/**/*.yml" # Prototypes Files
 
 "Map-POI":
 - changed-files:
   - any-glob-to-any-file:
-    - "Resources/Maps/_Forge/POI/**/*.yml" # Grid Files
-    - "Resources/Prototypes/_Forge/PointsOflnterest/**/*.yml" # Prototypes Files
-    - "Resources/Maps/_Mono/POI/**/*.yml" # Grid Files
-    - "Resources/Prototypes/_Mono/PointsOfInterest/**/*.yml" # Prototypes Files
-    - "Resources/Maps/_NF/POI/**/*.yml" # Grid Files
-    - "Resources/Prototypes/_NF/PointsOfInterest/**/*.yml" # Prototypes Files
+    - "Resources/Maps/**/POI/**/*.yml" # Grid Files
+    - "Resources/Prototypes/**/PointsOfInterest/**/*.yml" # Prototypes Files
 
 
 "Sprites":

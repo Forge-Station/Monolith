@@ -220,10 +220,10 @@ public sealed partial class ShipyardSystem
             return false;
         }
 
-        var unsavable = _hangarUsedShips.GetUnsavableAboard(hull);
-        if (unsavable.Count > 0)
+        var souls = _hangarUsedShips.GetSoulsAboard(hull);
+        if (souls.Count > 0)
         {
-            HangarDeny(player, console, component, "shipyard-hangar-unsavable-aboard", ("things", string.Join(", ", unsavable.Select(thing => Name(thing)).Distinct().Take(5))));
+            HangarDeny(player, console, component, "shipyard-hangar-soul-aboard", ("things", string.Join(", ", souls.Select(thing => Name(thing)).Distinct().Take(5))));
             return false;
         }
 
@@ -264,6 +264,8 @@ public sealed partial class ShipyardSystem
             ConsolePopup(player, Loc.GetString("shipyard-hangar-save-failed"));
             return false;
         }
+
+        LogHangarLosses(player, hull);
 
         // Cards that still name the deleted hull would block their owners' next ship.
         var stale = new List<EntityUid>();
@@ -326,6 +328,8 @@ public sealed partial class ShipyardSystem
 
         var hull = loaded.Value;
         StripForResale(hull, sameOwner: true);
+        if (IsSelfBuildVessel(hull))
+            _hangarShipWeapons.RemoveLockedWeapons(hull);
         _hangarReinit.ReinitLoadedShip(hull);
         _roundPersistence.CleanShip(hull);
 

@@ -1,6 +1,7 @@
 #nullable enable
 using System.Linq;
 using Content.Server._WF.Shipyard;
+using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Timing.Components;
@@ -64,6 +65,36 @@ public sealed class HangarLeftoversTest
 
             entMan.System<MobStateSystem>().ChangeMobState(mouse, MobState.Dead);
             Assert.That(market.GetUnsavableAboard(map.Grid), Is.Empty, "A carcass should not.");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>Animals, empty borgs and artifacts are sold off with the ship; anybody with a mind holds it.</summary>
+    [Test]
+    public async Task OnlySoulsHoldTheSale()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var market = entMan.System<UsedShipMarketSystem>();
+            var minds = entMan.System<SharedMindSystem>();
+            entMan.SpawnEntity("BorgChassisGeneric", map.GridCoords);
+            var crate = entMan.SpawnEntity("CrateGenericSteel", map.GridCoords);
+            var mouse = entMan.SpawnEntity("MobMouse", map.GridCoords);
+            Assert.That(market.GetUnsavableAboard(map.Grid), Does.Contain(mouse), "The mouse is savable; this test guards nothing.");
+            Assert.That(market.GetSoulsAboard(map.Grid), Is.Empty, "Nobody aboard has a mind.");
+
+            entMan.System<SharedTransformSystem>().SetParent(mouse, crate);
+            minds.TransferTo(minds.CreateMind(null), mouse);
+            Assert.That(market.GetSoulsAboard(map.Grid), Is.EqualTo(new[] { mouse }), "A played mouse should hold the ship.");
+
+            entMan.System<MobStateSystem>().ChangeMobState(mouse, MobState.Dead);
+            Assert.That(market.GetSoulsAboard(map.Grid), Does.Contain(mouse), "Its body should too.");
         });
 
         await pair.CleanReturnAsync();

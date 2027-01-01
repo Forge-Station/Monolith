@@ -12,6 +12,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
 namespace Content.Client._Forge.ShipWorkshop;
@@ -19,6 +20,9 @@ namespace Content.Client._Forge.ShipWorkshop;
 public sealed class ShipWorkshopWindow : DefaultWindow
 {
     private const int PaletteColumns = 5;
+
+    /// <summary>Seconds between requests for the state while none has come.</summary>
+    private const float StateRetryInterval = 0.5f;
 
     private static readonly Color PanelColor = Color.FromHex("#1b1e26");
     private static readonly Color CardColor = Color.FromHex("#252a35");
@@ -36,7 +40,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         Margin = new Thickness(6, 0, 0, 0),
     };
 
-    private readonly Label _brushLabel = new() { Margin = new Thickness(6, 0) };
+    private readonly Label _brushLabel = new()
+    {
+        Margin = new Thickness(6, 0),
+        HorizontalExpand = true,
+        ClipText = true,
+    };
     private readonly LineEdit _name = new();
     private readonly RichTextLabel _bill = new();
     private readonly BoxContainer _designs = new() { Orientation = LayoutOrientation.Vertical };
@@ -54,25 +63,26 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     // Construction tab.
     private readonly RichTextLabel _site = new();
     private readonly ProgressBar _progress = new() { MaxValue = 1f, MinHeight = 18, Margin = new Thickness(0, 6) };
-    private readonly Button _commission;
-    private readonly ConfirmButton _store;
-    private readonly Button _retrieve;
+    private ShipWorkshopSite? _order;
+    private float _remaining;
+    private int _shownSecond = -1;
     private readonly ConfirmButton _cancel;
+    private readonly Label _storageLink = new();
     private readonly RichTextLabel _storage = new();
+    private readonly ConfirmButton _withdraw;
     private readonly OptionButton _helpTarget = new();
     private readonly List<Guid?> _helpTargets = new();
 
     private Dictionary<string, int> _materials = new();
     private bool _building;
+    private bool _hasState;
+    private float _sinceRequest;
 
     public event Action<ShipDesign>? Save;
     public event Action<string>? Delete;
     public event Action<ShipDesign>? BuildDesign;
     public event Action<string>? BuildBlueprint;
-    public event Action<string>? Commission;
     public event Action? Cancel;
-    public event Action? Store;
-    public event Action? Retrieve;
     public event Action<Guid?>? Help;
     public event Action? Withdraw;
     public event Action? Refresh;
@@ -89,9 +99,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
         _canvas = new ShipDesignCanvas(prototype, resources, visuals) { Margin = new Thickness(0, 4) };
         _buildDesign = new ConfirmButton { Text = Loc.GetString("ship-workshop-build") };
-        _commission = new Button { Text = Loc.GetString("ship-workshop-commission"), Disabled = true };
-        _store = new ConfirmButton { Text = Loc.GetString("ship-workshop-store"), Disabled = true };
-        _retrieve = new Button { Visible = false };
+        _withdraw = new ConfirmButton
+        {
+            Text = Loc.GetString("ship-workshop-withdraw"),
+            Margin = new Thickness(0, 8, 0, 0),
+        };
         _cancel = new ConfirmButton { Text = Loc.GetString("ship-workshop-cancel"), Disabled = true };
 
         var tabs = new TabContainer { HorizontalExpand = true, VerticalExpand = true };
@@ -143,8 +155,6 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     private Control CreateDesignTab()
     {
-        var root = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-
         // Palette: a searchable list of folding sections of pictures.
         var left = Column(270);
         var search = new LineEdit { PlaceHolder = Loc.GetString("ship-workshop-search") };
@@ -201,12 +211,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         var scroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         scroll.AddChild(palette);
         left.AddChild(scroll);
-        root.AddChild(Panel(left, PanelColor));
+        var leftPanel = Panel(left, PanelColor);
 
         // Board.
         var board = Column();
-        board.HorizontalExpand = true;
-        var tools = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        var tools = new WrapContainer { CrossSeparationOverride = 4 };
         var rotate = new Button { Text = Loc.GetString("ship-workshop-rotate") };
         rotate.OnPressed += _ => _canvas.Turn(1);
         var mirror = new CheckBox { Text = Loc.GetString("ship-workshop-mirror"), Margin = new Thickness(6, 0) };
@@ -219,21 +228,21 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         tools.AddChild(mirror);
         tools.AddChild(fit);
         tools.AddChild(clear);
-        tools.AddChild(_brushIcon);
-        tools.AddChild(_brushLabel);
         board.AddChild(tools);
         board.AddChild(CreateToolRow());
+        var brush = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        brush.AddChild(_brushIcon);
+        brush.AddChild(_brushLabel);
+        board.AddChild(brush);
         board.AddChild(_canvas);
         var help = new RichTextLabel();
         help.SetMessage(Loc.GetString("ship-workshop-help"));
         board.AddChild(help);
         var boardPanel = Panel(board, PanelColor);
-        boardPanel.HorizontalExpand = true;
-        root.AddChild(boardPanel);
 
         // Name, cost and saved designs.
-        var right = Column(250);
-        right.MaxWidth = 270;
+        var right = Column();
+        right.SetWidth = 260;
         _name.PlaceHolder = Loc.GetString("ship-workshop-name");
         _name.IsValid = text => text.Length <= ShipDesign.MaxNameLength;
         right.AddChild(_name);
@@ -254,14 +263,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         var designScroll = new ScrollContainer { VerticalExpand = true, HScrollEnabled = false };
         designScroll.AddChild(_designs);
         right.AddChild(designScroll);
-        root.AddChild(Panel(right, PanelColor));
-
-        return root;
+        return new SidePanelRow(leftPanel, boardPanel, Panel(right, PanelColor));
     }
 
     private Control CreateToolRow()
     {
-        var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal, Margin = new Thickness(0, 4, 0, 0) };
+        var row = new WrapContainer { Margin = new Thickness(0, 4, 0, 0), CrossSeparationOverride = 4 };
         var group = new ButtonGroup();
         foreach (var tool in Enum.GetValues<ShipDesignTool>())
         {
@@ -408,9 +415,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
             if (text.Length > 0 && !blueprint.Name.Contains(text, StringComparison.CurrentCultureIgnoreCase))
                 continue;
 
-            var row = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
             var info = Column();
-            info.HorizontalExpand = true;
             info.AddChild(new Label
             {
                 Text = $"{blueprint.Name}  —  {BankSystemExtensions.ToSpesoString(blueprint.Fee)}",
@@ -432,9 +437,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
                 MinWidth = 110,
             };
             build.OnPressed += _ => BuildBlueprint?.Invoke(blueprint.VesselId);
-            row.AddChild(info);
-            row.AddChild(build);
-            _ships.AddChild(Panel(row, CardColor));
+            _ships.AddChild(Panel(new SidePanelRow(null, info, build), CardColor));
         }
     }
 
@@ -444,31 +447,22 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     private Control CreateSiteTab()
     {
-        var root = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
-
         var hull = Column();
-        hull.HorizontalExpand = true;
         hull.AddChild(Header("ship-workshop-site"));
+        var hint = new RichTextLabel { Margin = new Thickness(0, 0, 0, 6) };
+        hint.SetMessage(Loc.GetString("ship-workshop-site-hint"));
+        hull.AddChild(hint);
         hull.AddChild(_site);
         hull.AddChild(_progress);
-        _commission.OnPressed += _ => Commission?.Invoke(_name.Text);
-        hull.AddChild(_commission);
-        _store.ToolTip = Loc.GetString("ship-workshop-store-tooltip");
-        _store.OnPressed += _ => Store?.Invoke();
-        hull.AddChild(_store);
-        _retrieve.OnPressed += _ => Retrieve?.Invoke();
-        hull.AddChild(_retrieve);
         _cancel.OnPressed += _ => Cancel?.Invoke();
         hull.AddChild(_cancel);
         var refresh = new Button { Text = Loc.GetString("ship-workshop-refresh"), Margin = new Thickness(0, 12, 0, 0) };
         refresh.OnPressed += _ => Refresh?.Invoke();
         hull.AddChild(refresh);
-        var hullPanel = Panel(hull, PanelColor);
-        hullPanel.HorizontalExpand = true;
-        root.AddChild(hullPanel);
 
         var materials = Column(340);
         materials.AddChild(Header("ship-workshop-storage"));
+        materials.AddChild(_storageLink);
         materials.AddChild(_storage);
         materials.AddChild(Header("ship-workshop-help-label"));
         _helpTarget.OnItemSelected += args =>
@@ -477,22 +471,64 @@ public sealed class ShipWorkshopWindow : DefaultWindow
             Help?.Invoke(_helpTargets[args.Id]);
         };
         materials.AddChild(_helpTarget);
-        var withdraw = new ConfirmButton
-        {
-            Text = Loc.GetString("ship-workshop-withdraw"),
-            Margin = new Thickness(0, 8, 0, 0),
-        };
-        withdraw.OnPressed += _ => Withdraw?.Invoke();
-        materials.AddChild(withdraw);
-        root.AddChild(Panel(materials, PanelColor));
-
-        return root;
+        _withdraw.OnPressed += _ => Withdraw?.Invoke();
+        materials.AddChild(_withdraw);
+        return new SidePanelRow(null, Panel(hull, PanelColor), Panel(materials, PanelColor));
     }
 
     #endregion
 
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        // Opened right after closing, the first request can reach the server while it still sees the window closed, and
+        // is dropped. Without another one the window would stay empty.
+        if (!_hasState)
+        {
+            _sinceRequest += args.DeltaSeconds;
+            if (_sinceRequest >= StateRetryInterval)
+            {
+                _sinceRequest = 0f;
+                Refresh?.Invoke();
+            }
+        }
+
+        if (_order == null || _remaining <= 0f)
+            return;
+
+        _remaining = Math.Max(0f, _remaining - args.DeltaSeconds);
+        UpdateOrder();
+    }
+
+    /// <summary>The countdown runs here; the server sends the state again once the ship is in the hangar.</summary>
+    private void UpdateOrder()
+    {
+        if (_order is not { } order)
+        {
+            _progress.Value = 0f;
+            _site.SetMessage(Loc.GetString("ship-workshop-no-site"));
+            return;
+        }
+
+        _progress.Value = order.Total > 0f ? 1f - _remaining / order.Total : 1f;
+
+        var second = (int) Math.Ceiling(_remaining);
+        if (second == _shownSecond)
+            return;
+
+        _shownSecond = second;
+        _site.SetMessage(second > 0
+            ? Loc.GetString("ship-workshop-progress",
+                ("name", order.Name),
+                ("percent", (int) (_progress.Value * 100)),
+                ("time", TimeSpan.FromSeconds(second).ToString(@"hh\:mm\:ss")))
+            : Loc.GetString(order.HangarFull ? "ship-workshop-hangar-full" : "ship-workshop-finishing", ("name", order.Name)));
+    }
+
     public void SetState(ShipWorkshopStateMessage state)
     {
+        _hasState = true;
         _canvas.GridSize = state.MaxSize;
         UpdateCheck();
         _materials = state.Materials;
@@ -520,22 +556,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         FillShips();
 
         _buildDesign.Disabled = _building;
-        _commission.Disabled = state.Site is not { CanCommission: true };
         _cancel.Disabled = !_building;
-        _store.Disabled = !_building || state.Stored != null;
-        _retrieve.Visible = state.Stored != null;
-        _retrieve.Disabled = _building;
-        _retrieve.Text = Loc.GetString("ship-workshop-retrieve", ("name", state.Stored ?? string.Empty));
-
-        var fraction = state.Site is { Total: > 0 } built ? (float) built.Built / built.Total : 0f;
-        _progress.Value = fraction;
-        _site.SetMessage(state.Site is { } site
-            ? Loc.GetString("ship-workshop-progress",
-                ("name", site.Name),
-                ("percent", (int) (fraction * 100)),
-                ("built", site.Built),
-                ("total", site.Total))
-            : Loc.GetString("ship-workshop-no-site"));
+        _order = state.Site;
+        _remaining = state.Site?.Remaining ?? 0f;
+        _shownSecond = -1;
+        UpdateOrder();
 
         var sheets = state.Materials
             .Where(pair => pair.Value > 0)
@@ -544,6 +569,12 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         _storage.SetMessage(sheets.Count == 0
             ? Loc.GetString("ship-workshop-storage-empty")
             : string.Join('\n', sheets));
+
+        _storageLink.Text = Loc.GetString(state.StorageLinked
+            ? "ship-workshop-storage-linked"
+            : "ship-workshop-storage-unlinked");
+        _storageLink.FontColorOverride = state.StorageLinked ? Color.LightGreen : Color.OrangeRed;
+        _withdraw.Disabled = !state.StorageLinked || sheets.Count == 0;
 
         _helpTarget.Clear();
         _helpTargets.Clear();

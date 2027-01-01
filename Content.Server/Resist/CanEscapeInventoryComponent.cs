@@ -13,7 +13,7 @@ public sealed partial class CanEscapeInventoryComponent : Component
 
     public bool IsEscaping => DoAfter != null;
 
-    [DataField("doAfter")]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? DoAfter;
 
     // Frontier

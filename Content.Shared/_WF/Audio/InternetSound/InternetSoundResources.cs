@@ -13,17 +13,18 @@ namespace Content.Shared._WF.Audio.InternetSound;
 /// </summary>
 /// <remarks>
 /// Roots can only ever be added to <see cref="IResourceManager"/>, never removed, so this mounts once per
-/// resource manager. The manager owns the mounted root; the static registry only holds weak references.
+/// resource manager. The static registry keeps it until its manager is gone.
 /// Entity systems are rebuilt on reconnect; the root outlives them.
 /// </remarks>
-public sealed class InternetSoundResources : IContentRoot, IDisposable
+public sealed class InternetSoundResources // Forge-Change: the sandbox no longer lets content implement IContentRoot
 {
     /// <summary>
     /// Where the root is mounted. Nothing ships under this path, so it can't shadow a real resource.
     /// </summary>
     public static readonly ResPath Prefix = ResPath.Root / "WFInternetSound";
 
-    private static readonly List<WeakReference<InternetSoundResources>> Mounted = new();
+    // Forge-Change: strong, as the manager only holds the files now. An entry goes once its manager is gone.
+    private static readonly List<InternetSoundResources> Mounted = new();
 
     private readonly WeakReference<IResourceManager> _owner;
 
@@ -32,7 +33,7 @@ public sealed class InternetSoundResources : IContentRoot, IDisposable
     private InternetSoundResources(IResourceManager resources)
     {
         _owner = new WeakReference<IResourceManager>(resources);
-        resources.AddRoot(Prefix, this);
+        resources.AddRoot(Prefix, _root); // Forge-Change
     }
 
     /// <summary>
@@ -44,7 +45,8 @@ public sealed class InternetSoundResources : IContentRoot, IDisposable
         {
             for (var i = Mounted.Count - 1; i >= 0; i--)
             {
-                if (!Mounted[i].TryGetTarget(out var existing) || !existing._owner.TryGetTarget(out var owner))
+                var existing = Mounted[i];
+                if (!existing._owner.TryGetTarget(out var owner))
                 {
                     Mounted.RemoveAt(i);
                     continue;
@@ -55,18 +57,10 @@ public sealed class InternetSoundResources : IContentRoot, IDisposable
             }
 
             var created = new InternetSoundResources(resources);
-            Mounted.Add(new WeakReference<InternetSoundResources>(created));
+            Mounted.Add(created);
             return created;
         }
     }
-
-    // Mount this wrapper so the resource manager keeps it alive across entity-system reconnects.
-    void IContentRoot.Mount() => _root.Mount();
-    bool IContentRoot.TryGetFile(ResPath path, [NotNullWhen(true)] out Stream? stream) => _root.TryGetFile(path, out stream);
-    bool IContentRoot.FileExists(ResPath path) => _root.FileExists(path);
-    IEnumerable<ResPath> IContentRoot.FindFiles(ResPath path) => _root.FindFiles(path);
-    IEnumerable<string> IContentRoot.GetRelativeFilePaths() => _root.GetRelativeFilePaths();
-    public void Dispose() => _root.Dispose();
 
     /// <summary>
     /// Full path of the sound with this id. Ids are never reused, because the server caches audio length

@@ -14,10 +14,10 @@ namespace Content.Client._WF.CustomMarkings;
 /// </summary>
 /// <remarks>
 /// Roots can only ever be added to <see cref="IResourceManager"/>, never removed, so this mounts once per resource
-/// manager and outlives the entity systems, which are rebuilt on reconnect. The manager owns the mounted root; the
-/// static registry only holds weak references.
+/// manager and outlives the entity systems, which are rebuilt on reconnect. The static
+/// registry keeps it until its manager is gone.
 /// </remarks>
-public sealed class CustomMarkingResources : IContentRoot, IDisposable
+public sealed class CustomMarkingResources // Forge-Change: the sandbox no longer lets content implement IContentRoot
 {
     /// <summary>Where the root is mounted. Nothing ships under this path, so it can't shadow a real resource.</summary>
     public static readonly ResPath Prefix = ResPath.Root / "WFCustomMarkings";
@@ -31,7 +31,8 @@ public sealed class CustomMarkingResources : IContentRoot, IDisposable
     /// <summary>The sheet as drawn, kept beside the sprite's own when that is laid out to play back and forth.</summary>
     private const string DrawnFile = "drawn.png";
 
-    private static readonly List<WeakReference<CustomMarkingResources>> Mounted = new();
+    // Forge-Change: strong, as the manager only holds the files now. An entry goes once its manager is gone.
+    private static readonly List<CustomMarkingResources> Mounted = new();
 
     private readonly WeakReference<IResourceManager> _owner;
 
@@ -40,7 +41,7 @@ public sealed class CustomMarkingResources : IContentRoot, IDisposable
     private CustomMarkingResources(IResourceManager resources)
     {
         _owner = new WeakReference<IResourceManager>(resources);
-        resources.AddRoot(Prefix, this);
+        resources.AddRoot(Prefix, _root); // Forge-Change
     }
 
     /// <summary>The root for this resource manager, mounting it on first use.</summary>
@@ -50,7 +51,8 @@ public sealed class CustomMarkingResources : IContentRoot, IDisposable
         {
             for (var i = Mounted.Count - 1; i >= 0; i--)
             {
-                if (!Mounted[i].TryGetTarget(out var existing) || !existing._owner.TryGetTarget(out var owner))
+                var existing = Mounted[i];
+                if (!existing._owner.TryGetTarget(out var owner))
                 {
                     Mounted.RemoveAt(i);
                     continue;
@@ -61,17 +63,10 @@ public sealed class CustomMarkingResources : IContentRoot, IDisposable
             }
 
             var created = new CustomMarkingResources(resources);
-            Mounted.Add(new WeakReference<CustomMarkingResources>(created));
+            Mounted.Add(created);
             return created;
         }
     }
-
-    void IContentRoot.Mount() => _root.Mount();
-    bool IContentRoot.TryGetFile(ResPath path, [NotNullWhen(true)] out Stream? stream) => _root.TryGetFile(path, out stream);
-    bool IContentRoot.FileExists(ResPath path) => _root.FileExists(path);
-    IEnumerable<ResPath> IContentRoot.FindFiles(ResPath path) => _root.FindFiles(path);
-    IEnumerable<string> IContentRoot.GetRelativeFilePaths() => _root.GetRelativeFilePaths();
-    public void Dispose() => _root.Dispose();
 
     /// <summary>Full path of the RSI stored under a name: an art hash, or a name made up for art derived from it.</summary>
     public static ResPath PathFor(string name)

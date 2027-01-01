@@ -50,7 +50,8 @@ public sealed partial class MechGrabberComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public Container ItemContainer = default!;
 
-    [DataField, ViewVariables(VVAccess.ReadOnly)]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
+    [ViewVariables(VVAccess.ReadOnly)]
     public DoAfterId? DoAfter;
 
     /// <summary>

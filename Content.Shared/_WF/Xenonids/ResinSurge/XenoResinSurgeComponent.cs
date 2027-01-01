@@ -31,7 +31,7 @@ public sealed partial class XenoResinSurgeComponent : Component
     [DataField, AutoNetworkedField]
     public int StickyResinRadius = 1;
 
-    [DataField]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? ResinDoafter;
 
     // Prototype for unstable wall to create

@@ -589,7 +589,7 @@ public sealed class TraderShipTest
             var borg = entMan.SpawnEntity(BorgProto, new EntityCoordinates(shuttle, deck));
 
             Assert.That(marketSys.GetUnsavableAboard(shuttle), Does.Contain(borg),
-                "A borg aboard should block the sale.");
+                "A borg aboard would be lost with the copy."); // Forge-Change
 
             entMan.DeleteEntity(borg);
 

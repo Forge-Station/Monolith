@@ -1,0 +1,16 @@
+# Collections the xenonid port names in code but did not bring along. Playing a missing one throws on the server.
+
+- type: soundCollection
+  id: CMExplosion
+  files:
+  - /Audio/Effects/explosion1.ogg
+  - /Audio/Effects/explosion2.ogg
+  - /Audio/Effects/explosion3.ogg
+  - /Audio/Effects/explosion4.ogg
+  - /Audio/Effects/explosion5.ogg
+  - /Audio/Effects/explosion6.ogg
+
+- type: soundCollection
+  id: CMM54CShoot
+  files:
+  - /Audio/Weapons/Guns/Gunshots/lmg.ogg

@@ -41,9 +41,9 @@ public record struct ShipWorkshopBlueprint(string VesselId, string Name, int Fee
 [Serializable, NetSerializable]
 public record struct ShipWorkshopBuilder(Guid Id, string Name);
 
-/// <summary>The hull this player has under construction at the console.</summary>
+/// <summary>The ship this player has on order. Times are in seconds; a finished one waits while the hangar is full.</summary>
 [Serializable, NetSerializable]
-public record struct ShipWorkshopSite(string Name, int Built, int Total, bool CanCommission);
+public record struct ShipWorkshopSite(string Name, float Remaining, float Total, bool HangarFull);
 
 [Serializable, NetSerializable]
 public sealed class ShipWorkshopStateMessage : BoundUserInterfaceMessage
@@ -54,9 +54,6 @@ public sealed class ShipWorkshopStateMessage : BoundUserInterfaceMessage
     public int MaxSize { get; }
     public int MaxDesigns { get; }
 
-    /// <summary>Name of the unfinished hull kept in the hangar, if any.</summary>
-    public string? Stored { get; }
-
     /// <summary>Material units this player's projects can spend, this round.</summary>
     public Dictionary<string, int> Materials { get; }
 
@@ -65,14 +62,18 @@ public sealed class ShipWorkshopStateMessage : BoundUserInterfaceMessage
     /// <summary>Whose project this player's sheets go to, null for their own.</summary>
     public Guid? Helping { get; }
 
+    /// <summary>Whether the console has a material storage in reach.</summary>
+    public bool StorageLinked { get; }
+
     public ShipWorkshopStateMessage(List<ShipDesign> designs, List<ShipWorkshopBlueprint> blueprints,
-        ShipWorkshopSite? site, int maxSize, int maxDesigns, string? stored,
-        Dictionary<string, int> materials, List<ShipWorkshopBuilder> builders, Guid? helping)
+        ShipWorkshopSite? site, int maxSize, int maxDesigns,
+        Dictionary<string, int> materials, List<ShipWorkshopBuilder> builders, Guid? helping,
+        bool storageLinked)
     {
+        StorageLinked = storageLinked;
         Materials = materials;
         Builders = builders;
         Helping = helping;
-        Stored = stored;
         Designs = designs;
         Blueprints = blueprints;
         Site = site;
@@ -106,22 +107,9 @@ public sealed class ShipWorkshopBuildBlueprintMessage(string vesselId) : BoundUs
     public string VesselId { get; } = vesselId;
 }
 
-/// <summary>Registers the finished hull to the player.</summary>
-[Serializable, NetSerializable]
-public sealed class ShipWorkshopCommissionMessage(string name) : BoundUserInterfaceMessage
-{
-    public string Name { get; } = name;
-}
-
+/// <summary>Gives up the ship on order and returns what was paid.</summary>
 [Serializable, NetSerializable]
 public sealed class ShipWorkshopCancelMessage : BoundUserInterfaceMessage;
-
-/// <summary>Keeps the unfinished hull between rounds.</summary>
-[Serializable, NetSerializable]
-public sealed class ShipWorkshopStoreMessage : BoundUserInterfaceMessage;
-
-[Serializable, NetSerializable]
-public sealed class ShipWorkshopRetrieveMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class ShipWorkshopHelpMessage(Guid? target) : BoundUserInterfaceMessage

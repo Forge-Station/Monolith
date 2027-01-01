@@ -21,7 +21,7 @@
       food:
         maxVol: 10
         reagents:
-        - ReagentId: Steel
-          Quantity: 6
+        # Forge-Change-Start: Steel is a material, not a reagent
         - ReagentId: Iron
-          Quantity: 2
+          Quantity: 8
+        # Forge-Change-End

@@ -24,7 +24,7 @@ public sealed partial class ShipPartPrototype : IPrototype
     [DataField]
     public string? Tile;
 
-    /// <summary>Entity of any other layer. It needs ShipRepairable, or the repair tool cannot build it.</summary>
+    /// <summary>Entity of any other layer. It needs ShipRepairable, or the repair tool cannot mend it.</summary>
     [DataField]
     public EntProtoId? Entity;
 

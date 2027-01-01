@@ -1,6 +1,7 @@
 using Content.Server.Destructible;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
+using Content.Shared.Hands.Components; // Forge-Change
 using Content.Shared.Climbing;
 using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
@@ -185,7 +186,10 @@ public sealed partial class NPCSteeringSystem
                 return SteeringObstacleStatus.Continuing;
         }
 
-        if (door.State == DoorState.Closed && door.BumpOpen)
+        // Forge-Change-Start: a bump opens the door only if the NPC gets up speed, and one already beside it stood there forever.
+        // if (door.State == DoorState.Closed && door.BumpOpen)
+        if (door.State == DoorState.Closed && door.BumpOpen && (component.Flags & PathFlags.Interact) == 0x0)
+        // Forge-Change-End
             return SteeringObstacleStatus.Completed;
 
         // A deny just played. Stand until it finishes instead of pathing away and back.
@@ -217,7 +221,12 @@ public sealed partial class NPCSteeringSystem
 
         if ((component.Flags & PathFlags.Prying) != 0x0 && door.State != DoorState.Open)
         {
-            if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid))
+            // Forge-Change-Start: a dead door is forced by hand, as players do. TryPry also returns true when it refuses to
+            // pry, without a do-after, and the NPC then stood at the door forever.
+            // if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid))
+            if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid) && pryId != null ||
+                HasComp<HandsComponent>(uid) && !HasComp<FirelockComponent>(doorEnt) && _pryingSystem.TryPry(doorEnt, uid, out pryId) && pryId != null)
+            // Forge-Change-End
             {
                 component.DoAfterId = pryId;
                 return SteeringObstacleStatus.Continuing;

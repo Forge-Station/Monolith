@@ -155,7 +155,7 @@ public sealed partial class NPCSteeringComponent : Component
     /// <summary>
     /// If the NPC is using a do_after to clear an obstacle.
     /// </summary>
-    [DataField("doAfterId")]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? DoAfterId = null;
 
     /// <summary>

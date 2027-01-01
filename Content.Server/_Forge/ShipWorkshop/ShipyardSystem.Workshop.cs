@@ -1,8 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
+using Content.Server._Forge.Shipyard.Hangar;
 using Content.Server._Forge.ShipWorkshop;
 using Content.Server._Mono.ShipRepair;
-using Content.Server._Mono.Shipyard;
+using Content.Server.Chat.Managers;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.ShipWorkshop;
 using Content.Shared._Mono.ShipRepair.Components;
@@ -12,7 +14,6 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.Database;
 using Content.Shared.Materials;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -23,8 +24,8 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._NF.Shipyard.Systems;
 
 /// <summary>
-/// Forge: the ship workshop. A player draws a hull or picks a ready ship's layout, pays its materials, and gets a
-/// keel with the layout as its repair snapshot. The crew builds it with repair tools; then it is commissioned.
+/// Forge: the ship workshop. A player draws a hull or picks a ready ship's layout and pays its materials. The workshop
+/// builds it on its own over time, and the finished ship waits in the account hangar of the shipyard consoles.
 /// </summary>
 public sealed partial class ShipyardSystem
 {
@@ -32,9 +33,15 @@ public sealed partial class ShipyardSystem
     [Dependency] private ShipRepairSystem _workshopRepair = default!;
     [Dependency] private ShipWorkshopMaterialSystem _workshopMaterials = default!;
     [Dependency] private ITileDefinitionManager _workshopTiles = default!;
+    [Dependency] private IChatManager _workshopChat = default!;
 
-    /// <summary>Free space kept between a new keel and whatever is around it.</summary>
-    private const float WorkshopSpawnGap = 15f;
+    /// <summary>How often finished orders are looked for.</summary>
+    private static readonly TimeSpan WorkshopCheckInterval = TimeSpan.FromSeconds(2);
+
+    /// <summary>When each known order is ready, in UTC. An order of an earlier server run joins once its owner opens a console.</summary>
+    private readonly Dictionary<NetUserId, DateTime> _workshopOrders = new();
+
+    private TimeSpan _workshopNextCheck;
 
     private void InitializeWorkshop()
     {
@@ -45,10 +52,27 @@ public sealed partial class ShipyardSystem
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopDeleteMessage>(OnWorkshopDelete);
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopBuildDesignMessage>(OnWorkshopBuildDesign);
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopBuildBlueprintMessage>(OnWorkshopBuildBlueprint);
-        SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopCommissionMessage>(OnWorkshopCommission);
         SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopCancelMessage>(OnWorkshopCancel);
-        SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopStoreMessage>(OnWorkshopStore);
-        SubscribeLocalEvent<ShipWorkshopConsoleComponent, ShipWorkshopRetrieveMessage>(OnWorkshopRetrieve);
+        SubscribeLocalEvent<ShipWorkshopMaterialsChangedEvent>(OnWorkshopMaterialsChanged);
+    }
+
+    /// <summary>Shows freshly loaded sheets in the windows their owner has open.</summary>
+    private void OnWorkshopMaterialsChanged(ref ShipWorkshopMaterialsChangedEvent args)
+    {
+        UpdateWorkshopWindows(args.User);
+    }
+
+    private void UpdateWorkshopWindows(NetUserId user)
+    {
+        if (!_player.TryGetSessionById(user, out var session) || session.AttachedEntity is not { } actor)
+            return;
+
+        var consoles = EntityQueryEnumerator<ShipWorkshopConsoleComponent>();
+        while (consoles.MoveNext(out var console, out _))
+        {
+            if (_ui.IsUiOpen(console, ShipWorkshopUiKey.Key, actor))
+                SendWorkshopState(console, actor);
+        }
     }
 
     #region Designs
@@ -72,7 +96,13 @@ public sealed partial class ShipyardSystem
         if (!TryGetWorkshopSession(args.Actor, out var session))
             return;
 
-        _workshopMaterials.Withdraw(session.UserId, Transform(uid).Coordinates);
+        if (_workshopMaterials.GetStorage((uid, component)) is not { } storage)
+        {
+            ConsolePopup(args.Actor, Loc.GetString("ship-workshop-storage-missing"));
+            return;
+        }
+
+        _workshopMaterials.Withdraw(session.UserId, Transform(storage).Coordinates);
         SendWorkshopState(uid, args.Actor);
     }
 
@@ -220,9 +250,21 @@ public sealed partial class ShipyardSystem
         List<ShipLayoutEntity> entities,
         int fee)
     {
-        if (TryGetConstruction(session.UserId, out _))
+        if (!_configManager.GetCVar(ForgeCCVars.HangarEnabled))
+        {
+            ConsolePopup(player, Loc.GetString("ship-workshop-no-hangar"));
+            return;
+        }
+
+        if (GetWorkshopOrder(session.UserId) != null)
         {
             ConsolePopup(player, Loc.GetString("ship-workshop-already-building"));
+            return;
+        }
+
+        if (!HasWorkshopStorage(console))
+        {
+            ConsolePopup(player, Loc.GetString("ship-workshop-storage-missing"));
             return;
         }
 
@@ -240,12 +282,6 @@ public sealed partial class ShipyardSystem
             return;
         }
 
-        if (!TryFindKeelPosition(console, tiles, out var mapId, out var position))
-        {
-            ConsolePopup(player, Loc.GetString("ship-workshop-no-space"));
-            return;
-        }
-
         if (fee > 0 && (!_bank.TryGetBalance(player, out var money) || money < fee || !_bank.TryBankWithdraw(player, fee)))
         {
             ConsolePopup(player, Loc.GetString("ship-workshop-no-funds", ("cost", BankSystemExtensions.ToSpesoString(fee))));
@@ -258,46 +294,55 @@ public sealed partial class ShipyardSystem
             return;
         }
 
-        // The keel is the one tile the crew builds outward from: the closest to the middle of the hull.
-        var center = tiles.Keys.Aggregate(Vector2.Zero, (sum, tile) => sum + tile) / tiles.Count;
-        var keel = tiles.Keys.MinBy(tile => (tile - center).LengthSquared());
+        var seconds = GetBuildSeconds(tiles.Count + entities.Count);
+        var order = new StoredBuild
+        {
+            Name = name,
+            CharacterName = Name(player),
+            Fee = fee,
+            Bill = bill,
+            BuildSeconds = seconds,
+            ReadyAt = DateTime.UtcNow.AddSeconds(seconds),
+            Tiles = tiles.Select(pair => new StoredBuildTile
+            {
+                X = pair.Key.X,
+                Y = pair.Key.Y,
+                Tile = _workshopTiles[pair.Value].ID,
+            }).ToList(),
+            Entities = entities.Select(entity => new StoredBuildEntity
+            {
+                Proto = entity.Proto.Id,
+                X = entity.Position.X,
+                Y = entity.Position.Y,
+                Rotation = entity.Rotation.Theta,
+            }).ToList(),
+        };
 
-        var grid = CreateHull(mapId, position, session.UserId, name, tiles, entities, new[] { keel }, fee, bill);
+        if (!_designStorage.TryStoreBuild(session.UserId, order))
+        {
+            _workshopMaterials.Add(session.UserId, bill);
+            RefundHangarFee(player, fee);
+            ConsolePopup(player, Loc.GetString("ship-workshop-blueprint-failed"));
+            return;
+        }
+
+        _workshopOrders[session.UserId] = order.ReadyAt.Value;
 
         _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
-            $"{ToPrettyString(player):actor} started building {name} ({ToPrettyString(grid.Owner)}) via {ToPrettyString(console)}");
+            $"{ToPrettyString(player):actor} ordered the ship {name} via {ToPrettyString(console)}, ready in {seconds:F0} s");
 
-        EntityManager.System<ShipyardDirectionSystem>().SendShipDirectionMessage(player, grid.Owner);
-        ConsolePopup(player, Loc.GetString("ship-workshop-started", ("name", name)));
+        ConsolePopup(player, Loc.GetString("ship-workshop-started",
+            ("name", name),
+            ("minutes", (int) Math.Ceiling(seconds / 60))));
         SendWorkshopState(console, player);
     }
 
-    /// <summary>A still hull with the layout as its snapshot and only <paramref name="laid"/> of its tiles.</summary>
-    private Entity<MapGridComponent> CreateHull(
-        MapId mapId,
-        Vector2 position,
-        NetUserId user,
-        string name,
-        Dictionary<Vector2i, int> tiles,
-        List<ShipLayoutEntity> entities,
-        IEnumerable<Vector2i> laid,
-        int fee,
-        Dictionary<string, int> bill)
+    /// <summary>How long the workshop builds a layout of this many tiles and entities.</summary>
+    public float GetBuildSeconds(int parts)
     {
-        var grid = _map.CreateGridEntity(mapId);
-        _transform.SetWorldPosition(grid.Owner, position);
-        // All at once: laid one by one, tiles not yet joined would split off.
-        _map.SetTiles(grid.Owner, grid.Comp, laid.Select(t => (t, new Tile(tiles[t]))).ToList());
-        _workshopRepair.SetLayout(grid.Owner, tiles, entities);
-        _shuttle.Disable(grid.Owner);
-        _metaData.SetEntityName(grid.Owner, name);
-
-        var construction = EnsureComp<ForgeShipConstructionComponent>(grid.Owner);
-        construction.Builder = user.UserId;
-        construction.Name = name;
-        construction.Fee = fee;
-        construction.Bill = bill;
-        return grid;
+        var min = Math.Max(0f, _configManager.GetCVar(ForgeCCVars.WorkshopBuildTimeMin));
+        var max = Math.Max(min, _configManager.GetCVar(ForgeCCVars.WorkshopBuildTimeMax));
+        return Math.Clamp(parts * _configManager.GetCVar(ForgeCCVars.WorkshopBuildTimePerPart), min, max);
     }
 
     /// <summary>Material units a layout costs: the price of its part, or a price by repair effort for the rest.</summary>
@@ -366,342 +411,164 @@ public sealed partial class ShipyardSystem
         return seen.Count == tiles.Count;
     }
 
-    /// <summary>A free spot beside the console's grid for the whole finished hull.</summary>
-    private bool TryFindKeelPosition(EntityUid console, Dictionary<Vector2i, int> tiles, out MapId mapId, out Vector2 position)
-    {
-        position = default;
-        var xform = Transform(console);
-        mapId = xform.MapID;
-        if (xform.GridUid is not { } stationGrid || !TryComp<MapGridComponent>(stationGrid, out var station))
-            return false;
-
-        var around = _transform.GetWorldMatrix(stationGrid).TransformBox(station.LocalAABB);
-        var min = new Vector2(tiles.Keys.Min(t => t.X), tiles.Keys.Min(t => t.Y));
-        var max = new Vector2(tiles.Keys.Max(t => t.X), tiles.Keys.Max(t => t.Y)) + Vector2.One;
-        var size = max - min;
-
-        var grids = new List<Entity<MapGridComponent>>();
-        for (var ring = 1; ring <= 6; ring++)
-        {
-            var gap = WorkshopSpawnGap * ring;
-            var corners = new[]
-            {
-                new Vector2(around.Right + gap, around.Center.Y - size.Y / 2),
-                new Vector2(around.Center.X - size.X / 2, around.Top + gap),
-                new Vector2(around.Left - gap - size.X, around.Center.Y - size.Y / 2),
-                new Vector2(around.Center.X - size.X / 2, around.Bottom - gap - size.Y),
-            };
-
-            foreach (var corner in corners)
-            {
-                grids.Clear();
-                var box = new Box2(corner, corner + size).Enlarged(3f);
-                _map.FindGridsIntersecting(mapId, box, ref grids, true, false);
-                if (grids.Count > 0)
-                    continue;
-
-                position = corner - min;
-                return true;
-            }
-        }
-
-        return false;
-    }
-
     #endregion
 
-    #region Commissioning
+    #region Orders
 
-    private void OnWorkshopCommission(EntityUid uid, ShipWorkshopConsoleComponent component, ShipWorkshopCommissionMessage args)
+    public override void Update(float frameTime)
     {
-        var player = args.Actor;
-        if (!TryGetWorkshopSession(player, out var session) ||
-            !TryGetConstruction(session.UserId, out var site))
-        {
+        base.Update(frameTime);
+
+        if (_timing.RealTime < _workshopNextCheck)
             return;
-        }
 
-        var (built, total) = GetConstructionProgress(site);
-        if (!IsBuiltEnough(built, total))
+        _workshopNextCheck = _timing.RealTime + WorkshopCheckInterval;
+        foreach (var (user, readyAt) in _workshopOrders.ToArray())
         {
-            ConsolePopup(player, Loc.GetString("ship-workshop-unfinished"));
-            return;
+            if (readyAt <= DateTime.UtcNow)
+                TryDeliverWorkshopOrder(user);
         }
-
-        var name = args.Name.Trim();
-        if (name.Length == 0 || name.Length > ShipDesign.MaxNameLength)
-            name = site.Comp.Name;
-
-        if (!_idSystem.TryFindIdCard(player, out var card))
-        {
-            ConsolePopup(player, Loc.GetString("shipyard-console-no-idcard"));
-            return;
-        }
-
-        if (TryGetDeedShip(card, out _))
-        {
-            ConsolePopup(player, Loc.GetString("shipyard-hangar-active-vessel"));
-            return;
-        }
-
-        // A deed whose ship is gone would block the new one.
-        if (HasComp<ShuttleDeedComponent>(card))
-            RemComp<ShuttleDeedComponent>(card);
-
-        _shuttle.Enable(site);
-        if (!TryAssignDeed(site, card, session, null, name))
-        {
-            _shuttle.Disable(site);
-            ConsolePopup(player, Loc.GetString("ship-workshop-blueprint-failed"));
-            return;
-        }
-
-        RemComp<ForgeShipConstructionComponent>(site);
-        EnsureComp<ForgeSelfBuiltShipComponent>(site);
-
-        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
-            $"{ToPrettyString(player):actor} commissioned self-built ship {name} ({ToPrettyString(site)})");
-
-        ConsolePopup(player, Loc.GetString("ship-workshop-commissioned", ("name", name)));
-        SendWorkshopState(uid, player);
     }
 
+    /// <summary>The account's order, if it has one that is not in the hangar yet.</summary>
+    private StoredBuild? GetWorkshopOrder(NetUserId user)
+    {
+        if (_designStorage.GetBuild(user) is not { } order)
+        {
+            _workshopOrders.Remove(user);
+            return null;
+        }
+
+        // A hull put away unfinished back when crews built by hand. It is paid for, so the workshop finishes it.
+        if (order.ReadyAt == null)
+        {
+            order.BuildSeconds = GetBuildSeconds(order.Tiles.Count + order.Entities.Count);
+            order.ReadyAt = DateTime.UtcNow.AddSeconds(order.BuildSeconds);
+            _designStorage.TryStoreBuild(user, order, overwrite: true);
+        }
+
+        _workshopOrders[user] = order.ReadyAt.Value;
+        return order;
+    }
+
+    private bool IsHangarFull(NetUserId user)
+    {
+        return _hangarStorage.GetVessels(user).Count >= GetHangarMaxSlots(user);
+    }
+
+    /// <summary>Moves a finished order into the account hangar. It waits while the hangar has no free slot.</summary>
+    public bool TryDeliverWorkshopOrder(NetUserId user)
+    {
+        if (!_configManager.GetCVar(ForgeCCVars.HangarEnabled) ||
+            IsHangarFull(user) ||
+            GetWorkshopOrder(user) is not { } order ||
+            order.ReadyAt > DateTime.UtcNow)
+        {
+            return false;
+        }
+
+        if (!TryBuildShip(order, out var gridYaml))
+        {
+            // Not tried again until the owner looks at a console, where the order can be cancelled.
+            _workshopOrders.Remove(user);
+            Log.Error($"The workshop could not build {order.Name} of {user}.");
+            return false;
+        }
+
+        // The order goes first: left behind, it would be delivered again and again.
+        if (!_designStorage.RemoveBuild(user))
+        {
+            _workshopOrders.Remove(user);
+            return false;
+        }
+
+        var entry = new HangarVesselEntry
+        {
+            Id = Guid.NewGuid(),
+            Name = order.Name,
+            CharacterName = order.CharacterName,
+            StoredAt = DateTime.UtcNow,
+        };
+
+        _workshopOrders.Remove(user);
+        if (!_hangarStorage.TryStore(user, entry, gridYaml))
+        {
+            _designStorage.TryStoreBuild(user, order);
+            return false;
+        }
+
+        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
+            $"The workshop finished {order.Name} of {user}, hangar vessel {entry.Id}");
+
+        if (_player.TryGetSessionById(user, out var session))
+            _workshopChat.DispatchServerMessage(session, Loc.GetString("ship-workshop-ready", ("name", order.Name)));
+
+        UpdateWorkshopWindows(user);
+        return true;
+    }
+
+    /// <summary>Puts the whole ship together on the shipyard's staging map and saves it as the hangar keeps ships.</summary>
+    private bool TryBuildShip(StoredBuild order, [NotNullWhen(true)] out string? gridYaml)
+    {
+        gridYaml = null;
+        SetupShipyardIfNeeded();
+        if (ShipyardMap == null)
+            return false;
+
+        // A tile or entity removed from the game since the order drops out of the plan.
+        var tiles = new List<(Vector2i, Tile)>();
+        foreach (var tile in order.Tiles)
+        {
+            if (_workshopTiles.TryGetDefinition(tile.Tile, out var definition))
+                tiles.Add((new Vector2i(tile.X, tile.Y), new Tile(definition.TileId)));
+        }
+
+        if (tiles.Count == 0)
+            return false;
+
+        var grid = _map.CreateGridEntity(ShipyardMap.Value);
+        _transform.SetWorldPosition(grid.Owner, new Vector2(500f + _shuttleIndex, 1f));
+        // All at once: laid one by one, tiles not yet joined would split off.
+        _map.SetTiles(grid.Owner, grid.Comp, tiles);
+        _shuttleIndex += grid.Comp.LocalAABB.Width + ShuttleSpawnBuffer;
+        _metaData.SetEntityName(grid.Owner, order.Name);
+
+        foreach (var entity in order.Entities)
+        {
+            if (!_prototypeManager.HasIndex<EntityPrototype>(entity.Proto))
+                continue;
+
+            var spawned = SpawnAtPosition(entity.Proto, new EntityCoordinates(grid.Owner, new Vector2(entity.X, entity.Y)));
+            _transform.SetLocalRotation(spawned, new Angle(entity.Rotation));
+        }
+
+        _shuttle.Enable(grid.Owner);
+        EnsureComp<ForgeSelfBuiltShipComponent>(grid.Owner);
+
+        var saved = TrySaveShip(grid.Owner, out gridYaml);
+        QueueDel(grid.Owner);
+        return saved;
+    }
+
+    /// <summary>Gives up an order that is not in the hangar yet: everything paid comes back.</summary>
     private void OnWorkshopCancel(EntityUid uid, ShipWorkshopConsoleComponent component, ShipWorkshopCancelMessage args)
     {
         var player = args.Actor;
         if (!TryGetWorkshopSession(player, out var session) ||
-            !TryGetConstruction(session.UserId, out var site))
+            GetWorkshopOrder(session.UserId) is not { } order ||
+            !_designStorage.RemoveBuild(session.UserId))
         {
             return;
         }
 
-        var organic = FoundOrganics(site, GetEntityQuery<MobStateComponent>(), GetEntityQuery<TransformComponent>());
-        if (organic != null)
-        {
-            ConsolePopup(player, Loc.GetString("shipyard-console-sale-organic-aboard", ("name", organic)));
-            return;
-        }
-
-        // Everything comes back only while there is nothing but the keel.
-        if (GetConstructionProgress(site).Built <= 1)
-        {
-            _workshopMaterials.Add(session.UserId, site.Comp.Bill);
-            RefundHangarFee(player, site.Comp.Fee);
-        }
+        _workshopOrders.Remove(session.UserId);
+        _workshopMaterials.Add(session.UserId, order.Bill);
+        RefundHangarFee(player, order.Fee);
 
         _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
-            $"{ToPrettyString(player):actor} scrapped the unfinished ship {ToPrettyString(site)}");
+            $"{ToPrettyString(player):actor} cancelled the workshop order of {order.Name}");
 
-        // The state is sent before the deletion lands, so the component goes first.
-        var hull = site.Owner;
-        RemComp<ForgeShipConstructionComponent>(hull);
-        QueueDel(hull);
-        SendWorkshopState(uid, player);
-    }
-
-    private bool TryGetConstruction(NetUserId user, out Entity<ForgeShipConstructionComponent> site)
-    {
-        var query = EntityQueryEnumerator<ForgeShipConstructionComponent>();
-        while (query.MoveNext(out var uid, out var comp))
-        {
-            if (comp.Builder != user.UserId || TerminatingOrDeleted(uid))
-                continue;
-
-            site = (uid, comp);
-            return true;
-        }
-
-        site = default;
-        return false;
-    }
-
-    /// <summary>How much of the snapshot stands on the hull, counting work done by hand too.</summary>
-    private (int Built, int Total) GetConstructionProgress(EntityUid hull)
-    {
-        var tiles = new Dictionary<Vector2i, int>();
-        var entities = new List<ShipLayoutEntity>();
-        _workshopRepair.GetLayout(hull, tiles, entities);
-
-        if (!TryComp<MapGridComponent>(hull, out var grid))
-            return (0, tiles.Count + entities.Count);
-
-        var built = tiles.Count(pair => _map.GetTileRef(hull, grid, pair.Key).Tile.TypeId == pair.Value);
-
-        built += GetStandingEntities((hull, grid), entities).Count(standing => standing);
-        return (built, tiles.Count + entities.Count);
-    }
-
-    /// <summary>For every entity of the layout, whether one like it is anchored on its tile.</summary>
-    private bool[] GetStandingEntities(Entity<MapGridComponent> hull, List<ShipLayoutEntity> entities)
-    {
-        var standing = new Dictionary<(string, Vector2i), int>();
-        var children = Transform(hull).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            var childXform = Transform(child);
-            if (!childXform.Anchored || MetaData(child).EntityPrototype is not { } proto)
-                continue;
-
-            var key = (proto.ID, _map.LocalToTile(hull.Owner, hull.Comp, childXform.Coordinates));
-            standing[key] = standing.GetValueOrDefault(key) + 1;
-        }
-
-        var result = new bool[entities.Count];
-        for (var i = 0; i < entities.Count; i++)
-        {
-            var key = (entities[i].Proto.Id, TileAt(entities[i].Position));
-            if (standing.GetValueOrDefault(key) <= 0)
-                continue;
-
-            standing[key]--;
-            result[i] = true;
-        }
-
-        return result;
-    }
-
-    private static Vector2i TileAt(Vector2 position)
-    {
-        return new Vector2i((int) MathF.Floor(position.X), (int) MathF.Floor(position.Y));
-    }
-
-    private bool IsBuiltEnough(int built, int total)
-    {
-        return total > 0 && built >= total * _configManager.GetCVar(ForgeCCVars.WorkshopCommissionFraction);
-    }
-
-    #endregion
-
-    #region Hangar
-
-    /// <summary>
-    /// Keeps the unfinished hull as its plan and what of it stands. Nothing else aboard is kept, so the free
-    /// storage cannot carry goods between rounds.
-    /// </summary>
-    private void OnWorkshopStore(EntityUid uid, ShipWorkshopConsoleComponent component, ShipWorkshopStoreMessage args)
-    {
-        var player = args.Actor;
-        if (!TryGetWorkshopSession(player, out var session) ||
-            !TryGetConstruction(session.UserId, out var site) ||
-            !TryComp<MapGridComponent>(site, out var grid))
-        {
-            return;
-        }
-
-        var organic = FoundOrganics(site, GetEntityQuery<MobStateComponent>(), GetEntityQuery<TransformComponent>());
-        if (organic != null)
-        {
-            ConsolePopup(player, Loc.GetString("shipyard-console-sale-organic-aboard", ("name", organic)));
-            return;
-        }
-
-        var tiles = new Dictionary<Vector2i, int>();
-        var entities = new List<ShipLayoutEntity>();
-        _workshopRepair.GetLayout(site, tiles, entities);
-        var standing = GetStandingEntities((site.Owner, grid), entities);
-
-        var build = new StoredBuild
-        {
-            Name = site.Comp.Name,
-            Fee = site.Comp.Fee,
-            Bill = site.Comp.Bill,
-            Tiles = tiles.Select(pair => new StoredBuildTile
-            {
-                X = pair.Key.X,
-                Y = pair.Key.Y,
-                Tile = _workshopTiles[pair.Value].ID,
-                Built = !_map.GetTileRef(site, grid, pair.Key).Tile.IsEmpty,
-            }).ToList(),
-            Entities = entities.Select((entity, i) => new StoredBuildEntity
-            {
-                Proto = entity.Proto.Id,
-                X = entity.Position.X,
-                Y = entity.Position.Y,
-                Rotation = entity.Rotation.Theta,
-                Built = standing[i],
-            }).ToList(),
-        };
-
-        if (!_designStorage.TryStoreBuild(session.UserId, build))
-        {
-            ConsolePopup(player, Loc.GetString("ship-workshop-store-failed"));
-            return;
-        }
-
-        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
-            $"{ToPrettyString(player):actor} put the unfinished ship {ToPrettyString(site)} into the hangar");
-
-        var hull = site.Owner;
-        RemComp<ForgeShipConstructionComponent>(hull);
-        QueueDel(hull);
-        ConsolePopup(player, Loc.GetString("ship-workshop-stored", ("name", build.Name)));
-        SendWorkshopState(uid, player);
-    }
-
-    private void OnWorkshopRetrieve(EntityUid uid, ShipWorkshopConsoleComponent component, ShipWorkshopRetrieveMessage args)
-    {
-        var player = args.Actor;
-        if (!TryGetWorkshopSession(player, out var session) ||
-            _designStorage.GetBuild(session.UserId) is not { } build)
-        {
-            return;
-        }
-
-        if (TryGetConstruction(session.UserId, out _))
-        {
-            ConsolePopup(player, Loc.GetString("ship-workshop-already-building"));
-            return;
-        }
-
-        // A tile or entity removed from the game since then drops out of the plan.
-        var tiles = new Dictionary<Vector2i, int>();
-        var laid = new List<Vector2i>();
-        foreach (var tile in build.Tiles)
-        {
-            if (!_workshopTiles.TryGetDefinition(tile.Tile, out var definition))
-                continue;
-
-            var indices = new Vector2i(tile.X, tile.Y);
-            tiles[indices] = definition.TileId;
-            if (tile.Built)
-                laid.Add(indices);
-        }
-
-        if (tiles.Count == 0)
-        {
-            ConsolePopup(player, Loc.GetString("ship-workshop-blueprint-failed"));
-            return;
-        }
-
-        if (laid.Count == 0)
-            laid.Add(tiles.Keys.First());
-
-        if (!TryFindKeelPosition(uid, tiles, out var mapId, out var position))
-        {
-            ConsolePopup(player, Loc.GetString("ship-workshop-no-space"));
-            return;
-        }
-
-        var kept = build.Entities.Where(e => _prototypeManager.HasIndex<EntityPrototype>(e.Proto)).ToList();
-        var entities = kept
-            .Select(e => new ShipLayoutEntity(e.Proto, new Vector2(e.X, e.Y), new Angle(e.Rotation)))
-            .ToList();
-
-        var grid = CreateHull(mapId, position, session.UserId, build.Name, tiles, entities, laid, build.Fee, build.Bill);
-        foreach (var entity in kept.Where(e => e.Built))
-        {
-            var at = new Vector2(entity.X, entity.Y);
-            var spawned = SpawnAtPosition(entity.Proto, new EntityCoordinates(grid.Owner, at));
-            _transform.SetLocalRotation(spawned, new Angle(entity.Rotation));
-        }
-
-        _designStorage.RemoveBuild(session.UserId);
-
-        _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,
-            $"{ToPrettyString(player):actor} took the unfinished ship {ToPrettyString(grid.Owner)} out of the hangar");
-
-        EntityManager.System<ShipyardDirectionSystem>().SendShipDirectionMessage(player, grid.Owner);
-        ConsolePopup(player, Loc.GetString("ship-workshop-retrieved", ("name", build.Name)));
+        ConsolePopup(player, Loc.GetString("ship-workshop-cancelled", ("name", order.Name)));
         SendWorkshopState(uid, player);
     }
 
@@ -717,6 +584,12 @@ public sealed partial class ShipyardSystem
 
         session = found;
         return true;
+    }
+
+    private bool HasWorkshopStorage(EntityUid console)
+    {
+        return TryComp<ShipWorkshopConsoleComponent>(console, out var component) &&
+               _workshopMaterials.GetStorage((console, component)) != null;
     }
 
     private bool IsBlueprintVessel(VesselPrototype vessel)
@@ -749,10 +622,10 @@ public sealed partial class ShipyardSystem
             .ToList();
 
         ShipWorkshopSite? site = null;
-        if (TryGetConstruction(session.UserId, out var construction))
+        if (GetWorkshopOrder(session.UserId) is { ReadyAt: { } readyAt } order)
         {
-            var (built, total) = GetConstructionProgress(construction);
-            site = new ShipWorkshopSite(construction.Comp.Name, built, total, IsBuiltEnough(built, total));
+            var remaining = (float) Math.Max(0, (readyAt - DateTime.UtcNow).TotalSeconds);
+            site = new ShipWorkshopSite(order.Name, remaining, order.BuildSeconds, IsHangarFull(session.UserId));
         }
 
         _ui.ServerSendUiMessage(console,
@@ -763,12 +636,12 @@ public sealed partial class ShipyardSystem
                 site,
                 _configManager.GetCVar(ForgeCCVars.WorkshopMaxSize),
                 _configManager.GetCVar(ForgeCCVars.WorkshopMaxDesigns),
-                _designStorage.GetBuild(session.UserId)?.Name,
                 _workshopMaterials.GetBalance(session.UserId),
                 _workshopMaterials.GetBuilders(session.UserId)
                     .Select(b => new ShipWorkshopBuilder(b.User.UserId, b.Name))
                     .ToList(),
-                helping?.UserId),
+                helping?.UserId,
+                HasWorkshopStorage(console)),
             actor);
     }
 

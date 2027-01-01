@@ -668,7 +668,7 @@ public sealed class ForgeCCVars
         CVarDef.Create("forge.xeno_rank.ruby_hours", 100, CVar.SERVERONLY);
 
     /*
-     * Ship workshop: players draw or pick a hull and build it with repair tools.
+     * Ship workshop: players draw or pick a hull, pay its materials, and get it in the hangar after a while.
      */
 
     public static readonly CVarDef<bool> WorkshopEnabled =
@@ -681,9 +681,15 @@ public sealed class ForgeCCVars
     public static readonly CVarDef<int> WorkshopMaxDesigns =
         CVarDef.Create("forge.workshop.max_designs", 10, CVar.SERVERONLY);
 
-    /// <summary>Share of the layout that must stand before the hull can be commissioned.</summary>
-    public static readonly CVarDef<float> WorkshopCommissionFraction =
-        CVarDef.Create("forge.workshop.commission_fraction", 0.9f, CVar.SERVERONLY);
+    /// <summary>Seconds the workshop spends on every tile and entity of a ship, within the two limits below.</summary>
+    public static readonly CVarDef<float> WorkshopBuildTimePerPart =
+        CVarDef.Create("forge.workshop.build_time_per_part", 1f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> WorkshopBuildTimeMin =
+        CVarDef.Create("forge.workshop.build_time_min", 60f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> WorkshopBuildTimeMax =
+        CVarDef.Create("forge.workshop.build_time_max", 1800f, CVar.SERVERONLY);
 
     /// <summary>Money for a ready ship's blueprint, as a share of the ship's price.</summary>
     public static readonly CVarDef<float> WorkshopBlueprintFee =

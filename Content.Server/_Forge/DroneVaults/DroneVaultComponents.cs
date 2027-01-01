@@ -46,6 +46,12 @@ public sealed partial class DroneVaultComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float GuardRadius = 2000f;
 
+    /// <summary>
+    /// Ships that shot at the vault or its guards, and until when they are hunted beyond the guard radius.
+    /// </summary>
+    [ViewVariables]
+    public Dictionary<EntityUid, TimeSpan> Attackers = new();
+
     [ViewVariables]
     public Queue<ProtoId<ForgeDronePrototype>> PendingGuards = new();
 
@@ -64,6 +70,12 @@ public sealed partial class DroneVaultComponent : Component
     [ViewVariables]
     public Angle BearingStep;
 }
+
+/// <summary>
+/// On every drone and vault grid: their homing missiles do not go for each other.
+/// </summary>
+[RegisterComponent]
+public sealed partial class ForgeDroneGridComponent : Component;
 
 /// <summary>
 /// On a drone grid that guards a vault.

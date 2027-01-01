@@ -24,17 +24,14 @@ public sealed class ShipWorkshopBoundUserInterface : BoundUserInterface
     {
         base.Open();
 
-        var visuals = new ShipPartVisuals(_prototype, _tiles, _resources, EntMan.System<SpriteSystem>());
+        var visuals = new ShipPartVisuals(_prototype, _tiles, _resources, EntMan, EntMan.System<SpriteSystem>());
         _window = new ShipWorkshopWindow(_prototype, _tiles, _resources, visuals);
         _window.OnClose += Close;
         _window.Save += design => SendMessage(new ShipWorkshopSaveMessage(design));
         _window.Delete += name => SendMessage(new ShipWorkshopDeleteMessage(name));
         _window.BuildDesign += design => SendMessage(new ShipWorkshopBuildDesignMessage(design));
         _window.BuildBlueprint += vessel => SendMessage(new ShipWorkshopBuildBlueprintMessage(vessel));
-        _window.Commission += name => SendMessage(new ShipWorkshopCommissionMessage(name));
         _window.Cancel += () => SendMessage(new ShipWorkshopCancelMessage());
-        _window.Store += () => SendMessage(new ShipWorkshopStoreMessage());
-        _window.Retrieve += () => SendMessage(new ShipWorkshopRetrieveMessage());
         _window.Help += target => SendMessage(new ShipWorkshopHelpMessage(target));
         _window.Withdraw += () => SendMessage(new ShipWorkshopWithdrawMessage());
         _window.Refresh += () => SendMessage(new ShipWorkshopRefreshMessage());

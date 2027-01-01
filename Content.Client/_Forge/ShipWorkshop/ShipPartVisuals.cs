@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Client.Resources;
 using Content.Shared._Forge.ShipWorkshop;
 using Content.Shared.Maps;
@@ -15,6 +16,7 @@ public sealed class ShipPartVisuals(
     IPrototypeManager prototype,
     ITileDefinitionManager tiles,
     IResourceCache resources,
+    IEntityManager entities,
     SpriteSystem sprites)
 {
     private readonly Dictionary<(string Part, byte Rotation), Texture?> _textures = new();
@@ -60,7 +62,7 @@ public sealed class ShipPartVisuals(
         if (part.Entity is not { } entity)
             return null;
 
-        var icon = sprites.GetPrototypeIcon(entity.Id);
+        var icon = Icon(entity);
         var direction = icon.RsiDirections == RsiDirectionType.Dir1
             ? RsiDirection.South
             : rotation switch
@@ -71,5 +73,31 @@ public sealed class ShipPartVisuals(
                 _ => RsiDirection.South,
             };
         return icon.GetFrame(direction, 0);
+    }
+
+    /// <summary>
+    /// The lowest layer drawn over the part's own cell. The engine's icon is simply the first layer, which for a docking
+    /// airlock is the clamp on the neighbouring cell and not the door.
+    /// </summary>
+    private IRsiStateLike Icon(EntProtoId id)
+    {
+        var dummy = entities.SpawnEntity(id, MapCoordinates.Nullspace);
+        try
+        {
+            if (entities.TryGetComponent(dummy, out SpriteComponent? sprite))
+            {
+                var layer = sprite.AllLayers
+                    .OfType<SpriteComponent.Layer>()
+                    .FirstOrDefault(l => l.Visible && l.ActualState != null && l.Offset.Length() < 0.5f);
+                if (layer?.ActualState is { } state)
+                    return state;
+            }
+        }
+        finally
+        {
+            entities.DeleteEntity(dummy);
+        }
+
+        return sprites.GetPrototypeIcon(id.Id);
     }
 }

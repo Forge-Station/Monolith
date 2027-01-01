@@ -10,7 +10,7 @@ namespace Content.Shared.MagicMirror;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class MagicMirrorComponent : Component
 {
-    [DataField]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? DoAfter;
 
     /// <summary>

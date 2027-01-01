@@ -20,6 +20,6 @@ public sealed partial class PlasmaTreeComponent : Component
     [DataField, AutoNetworkedField]
     public TimeSpan NextPlasmaAt;
 
-    [DataField]
+    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
     public DoAfterId? PlasmaDoAfter;
 }

@@ -120,7 +120,10 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
     {
         var vessels = GetOrLoad(user);
         if (_readFailures.Contains(user))
+        {
+            Log.Error($"Refused to store hangar vessel {entry.Id} of {user}: the account index could not be read earlier and is read-only.");
             return false;
+        }
 
         var folder = Folder(user);
         var gridPath = GridPath(folder, entry.Id);
@@ -155,7 +158,10 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
         try
         {
             if (!_resources.UserData.Exists(path))
+            {
+                Log.Warning($"Hangar grid {path} of {user} is listed in the index but the file is missing.");
                 return false;
+            }
 
             using var reader = _resources.UserData.OpenText(path);
             gridYaml = reader.ReadToEnd();

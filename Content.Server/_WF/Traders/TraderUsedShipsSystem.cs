@@ -170,17 +170,17 @@ public sealed partial class TraderUsedShipsSystem : EntitySystem
     }
 
     /// <summary>
-    /// Whether the salesman can copy the hull at all. Anything the map loader will not write out is
-    /// gone the moment the ship is sold, so it is sent off the ship rather than quietly destroyed.
+    /// Whether the salesman takes the hull. Forge-Change: only somebody with a mind attached holds the sale; artifacts,
+    /// animals and empty borgs aboard are sold off with the ship and do not come back with the copy.
     /// </summary>
     private bool CanTakeShip(Entity<TraderComponent> trader, EntityUid shuttle)
     {
-        var unsavable = _market.GetUnsavableAboard(shuttle);
-        if (unsavable.Count == 0)
+        // Forge-Change-Start: only souls block the sale; name everybody, not just the first one
+        var souls = _market.GetSoulsAboard(shuttle);
+        if (souls.Count == 0)
             return true;
 
-        // Forge-Change-Start: name everything that blocks the sale, not just the first thing
-        var things = string.Join(", ", unsavable.Select(uid => Name(uid)).Distinct().Take(5));
+        var things = string.Join(", ", souls.Select(uid => Name(uid)).Distinct().Take(5));
         _trader.SayAndShow(trader, Loc.GetString("trader-used-unsavable-aboard", ("things", things)));
         // Forge-Change-End
         return false;

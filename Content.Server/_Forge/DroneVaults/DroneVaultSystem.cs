@@ -3,10 +3,13 @@ using Content.Server._Forge.SectorSpacing;
 using Content.Server._Mono.Cleanup;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
+using Content.Server._WF.SectorControl.Systems;
 using Content.Shared._WF.Lattice;
 using Content.Shared._Forge.DroneVaults;
+using Content.Shared.Damage;
 using Content.Shared.Dataset;
 using Content.Shared.GameTicking;
+using Content.Shared.Ghost;
 using Content.Shared.Random.Helpers;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -14,6 +17,7 @@ using Content.Shared.Tag;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -37,6 +41,7 @@ public sealed partial class DroneVaultSystem : EntitySystem
     [Dependency] private SharedShuttleSystem _shuttle = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tag = default!;
+    [Dependency] private WFSectorTerritorySystem _territory = default!;
 
     /// <summary>
     /// Blackboard key of the vault a guard returns to.
@@ -73,6 +78,17 @@ public sealed partial class DroneVaultSystem : EntitySystem
     /// Vaults keep out of the circles in which stations drive drones off, plus the guards' own reach.
     /// </summary>
     private const float StationClearance = 7000f;
+
+    /// <summary>
+    /// How long a ship stays hunted after its last hit on a vault or guard.
+    /// </summary>
+    private static readonly TimeSpan AttackMemory = TimeSpan.FromMinutes(2);
+
+    /// <summary>
+    /// No vault appears closer to a player than this. It is past the guards' reach, and leaves every guard, wherever it
+    /// is placed around the vault, over 1.5 km away. Must stay under the cleanup distance set in TryLoad.
+    /// </summary>
+    public const float PlayerClearance = 2300f;
 
     private const float Clearance = 45f;
     private const float GuardDistance = 180f;
@@ -148,15 +164,11 @@ public sealed partial class DroneVaultSystem : EntitySystem
     {
         var now = _timing.CurTime;
         _sites.RemoveAll(site => site.Until <= now);
-        foreach (var site in _sites)
-        {
-            if (site.Map == at.MapId && Vector2.Distance(site.Position, at.Position) < SiteSpacing)
-                return;
-        }
+        if (NearSite(at))
+            return;
 
         var proto = _proto.Index(_random.Pick(spawner.Vaults));
-        if (!_spacing.ClearOfStations(at.MapId, at.Position, StationClearance) ||
-            !TryFindClear(at, 0f, _random.NextAngle(), out var point) ||
+        if (!TryFindVaultSpot(at, out var point) ||
             !TryLoad(proto.Path, point, Loc.GetString(proto.Name), out var grid))
             return;
 
@@ -177,6 +189,76 @@ public sealed partial class DroneVaultSystem : EntitySystem
         }
 
         SpawnLoot(grid, vault, proto);
+    }
+
+    private bool NearSite(MapCoordinates at)
+    {
+        foreach (var site in _sites)
+        {
+            if (site.Map == at.MapId && Vector2.Distance(site.Position, at.Position) < SiteSpacing)
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// World generation only runs a few hundred metres around players, so a vault left where it was generated would
+    /// open fire at once. Moves the spot away from everyone, straight ahead of the nearest player first.
+    /// </summary>
+    private bool TryFindVaultSpot(MapCoordinates at, out MapCoordinates spot)
+    {
+        var players = new List<Vector2>();
+        var query = EntityQueryEnumerator<ActorComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapID == at.MapId && !HasComp<GhostComponent>(uid))
+                players.Add(_transform.GetWorldPosition(xform));
+        }
+
+        var from = at.Position;
+        var nearest = float.MaxValue;
+        foreach (var player in players)
+        {
+            var distance = Vector2.Distance(player, at.Position);
+            if (distance >= nearest)
+                continue;
+
+            nearest = distance;
+            from = player;
+        }
+
+        var away = nearest < PlayerClearance;
+        var bearing = away && nearest > 1f ? (at.Position - from).ToAngle() : _random.NextAngle();
+        for (var i = 0; i < PlacementAttempts; i++)
+        {
+            // Alternates sides, turning further each time until it has gone all the way round.
+            var turn = (i % 2 == 0 ? 1 : -1) * ((i + 1) / 2) * Math.Tau / PlacementAttempts;
+            var start = away
+                ? new MapCoordinates(from + (bearing + new Angle(turn)).ToVec() * (PlayerClearance + 1f), at.MapId)
+                : at;
+
+            if (TryFindClear(start, 0f, bearing + new Angle(turn), out spot) &&
+                ClearOfPlayers(players, spot.Position) &&
+                !NearSite(spot) &&
+                !_territory.IsHeldOrClearing(spot) &&
+                _spacing.ClearOfStations(spot.MapId, spot.Position, StationClearance))
+                return true;
+        }
+
+        spot = at;
+        return false;
+    }
+
+    private static bool ClearOfPlayers(List<Vector2> players, Vector2 position)
+    {
+        foreach (var player in players)
+        {
+            if (Vector2.Distance(player, position) < PlayerClearance)
+                return false;
+        }
+
+        return true;
     }
 
     /// <summary>
@@ -273,7 +355,30 @@ public sealed partial class DroneVaultSystem : EntitySystem
         if (!TryComp<DroneVaultComponent>(own, out var vault))
             return true;
 
-        return _transform.InRange(Transform(own).Coordinates, Transform(target).Coordinates, vault.GuardRadius);
+        // Whoever shoots at them is hunted as far as their sensors reach, so nobody picks them off from out of range.
+        return Transform(target).GridUid is { } targetGrid &&
+               vault.Attackers.TryGetValue(targetGrid, out var until) && until > _timing.CurTime ||
+               _transform.InRange(Transform(own).Coordinates, Transform(target).Coordinates, vault.GuardRadius);
+    }
+
+    /// <summary>
+    /// Turns a vault and all its guards on a ship that damages any of them from outside the guard radius.
+    /// Called from the one <see cref="BeforeDamageChangedEvent"/> subscriber on <see cref="DamageableComponent"/>.
+    /// </summary>
+    public void NoticeAttack(EntityUid damaged, EntityUid origin)
+    {
+        if (Transform(damaged).GridUid is not { } hit)
+            return;
+
+        var site = TryComp<DroneVaultGuardComponent>(hit, out var guard) ? guard.Vault : hit;
+        if (!TryComp<DroneVaultComponent>(site, out var vault) ||
+            TerminatingOrDeleted(origin) ||
+            Transform(origin).GridUid is not { } attacker ||
+            attacker == site ||
+            HasComp<DroneVaultGuardComponent>(attacker))
+            return;
+
+        vault.Attackers[attacker] = _timing.CurTime + AttackMemory;
     }
 
     private bool TrySpawnDrone(ProtoId<ForgeDronePrototype> id, MapCoordinates at, out EntityUid grid, bool keepOut = true)
@@ -302,6 +407,7 @@ public sealed partial class DroneVaultSystem : EntitySystem
         _transform.SetWorldPosition(uid, _transform.GetWorldPosition(uid) + at.Position - centre);
 
         _metadata.SetEntityName(uid, name);
+        EnsureComp<ForgeDroneGridComponent>(uid);
         EnsureComp<IFFComponent>(uid);
         _shuttle.AddIFFFlag(uid, IFFFlags.AlwaysShowColor);
         _shuttle.SetIFFColor(uid, DroneColor);

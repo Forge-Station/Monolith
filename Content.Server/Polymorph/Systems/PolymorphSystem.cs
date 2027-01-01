@@ -9,7 +9,9 @@ using Content.Shared.Buckle;
 using Content.Shared.Damage;
 using Content.Shared.Destructible;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Humanoid; // Forge-Change
 using Content.Shared.IdentityManagement;
+using Content.Shared.Inventory; // Forge-Change
 using Content.Shared.Mind;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -254,7 +256,9 @@ public sealed partial class PolymorphSystem : EntitySystem
 
         if (configuration.Inventory == PolymorphInventoryChange.Transfer)
         {
-            _inventory.TransferEntityInventories(uid, child);
+            // Forge-Change: not every mob a polymorph bolt hits has an inventory
+            if (HasComp<InventoryComponent>(uid) && HasComp<InventoryComponent>(child))
+                _inventory.TransferEntityInventories(uid, child);
             foreach (var hand in _hands.EnumerateHeld(uid))
             {
                 _hands.TryDrop(uid, hand, checkActionBlocker: false);
@@ -280,7 +284,10 @@ public sealed partial class PolymorphSystem : EntitySystem
         if (configuration.TransferName && TryComp(uid, out MetaDataComponent? targetMeta))
             _metaData.SetEntityName(child, targetMeta.EntityName);
 
-        if (configuration.TransferHumanoidAppearance)
+        // Forge-Change: not every mob a polymorph bolt hits is a humanoid
+        if (configuration.TransferHumanoidAppearance &&
+            HasComp<HumanoidAppearanceComponent>(uid) &&
+            HasComp<HumanoidAppearanceComponent>(child))
         {
             _humanoid.CloneAppearance(uid, child);
         }
@@ -337,7 +344,9 @@ public sealed partial class PolymorphSystem : EntitySystem
 
         if (component.Configuration.Inventory == PolymorphInventoryChange.Transfer)
         {
-            _inventory.TransferEntityInventories(uid, parent);
+            // Forge-Change: not every mob a polymorph bolt hits has an inventory
+            if (HasComp<InventoryComponent>(uid) && HasComp<InventoryComponent>(parent))
+                _inventory.TransferEntityInventories(uid, parent);
             foreach (var held in _hands.EnumerateHeld(uid))
             {
                 _hands.TryDrop(uid, held);

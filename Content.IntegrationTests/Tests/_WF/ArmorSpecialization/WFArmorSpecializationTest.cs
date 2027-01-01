@@ -500,9 +500,9 @@ public sealed class WFArmorSpecializationTest
             var blunt = new DamageSpecifier { DamageDict = { ["Blunt"] = FixedPoint2.New(20) } };
             var carp = entities.SpawnEntity("MobCarp", coords);
             var person = entities.SpawnEntity("MobHuman", coords);
-            var byPerson = damageable.TryChangeDamage(Wear(entities, coords, "ClothingOuterHardsuitGoliath"), blunt, origin: person)
+            var byPerson = damageable.TryChangeDamage(Wear(entities, coords, "ClothingOuterHardsuitGoliath"), blunt, origin: person, targetPart: TargetBodyPart.Torso)
                 ?.GetTotal() ?? FixedPoint2.Zero;
-            var byCarp = damageable.TryChangeDamage(Wear(entities, coords, "ClothingOuterHardsuitGoliath"), blunt, origin: carp)
+            var byCarp = damageable.TryChangeDamage(Wear(entities, coords, "ClothingOuterHardsuitGoliath"), blunt, origin: carp, targetPart: TargetBodyPart.Torso)
                 ?.GetTotal() ?? FixedPoint2.Zero;
             Assert.That(byPerson, Is.GreaterThan(FixedPoint2.Zero));
             Assert.That(byCarp.Float(), Is.EqualTo(byPerson.Float() * 0.4f).Within(0.5f),

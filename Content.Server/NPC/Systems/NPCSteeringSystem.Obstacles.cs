@@ -1,6 +1,7 @@
 using Content.Server.Destructible;
 using Content.Server.NPC.Components;
 using Content.Server.NPC.Pathfinding;
+using Content.Shared.Hands.Components; // Forge-Change
 using Content.Shared.Climbing;
 using Content.Shared.CombatMode;
 using Content.Shared.DoAfter;
@@ -217,7 +218,12 @@ public sealed partial class NPCSteeringSystem
 
         if ((component.Flags & PathFlags.Prying) != 0x0 && door.State != DoorState.Open)
         {
-            if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid))
+            // Forge-Change-Start: a dead door is forced by hand, as players do. TryPry also returns true when it refuses to
+            // pry, without a do-after, and the NPC then stood at the door forever.
+            // if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid))
+            if (_pryingSystem.TryPry(doorEnt, uid, out var pryId, uid) && pryId != null ||
+                HasComp<HandsComponent>(uid) && !HasComp<FirelockComponent>(doorEnt) && _pryingSystem.TryPry(doorEnt, uid, out pryId) && pryId != null)
+            // Forge-Change-End
             {
                 component.DoAfterId = pryId;
                 return SteeringObstacleStatus.Continuing;

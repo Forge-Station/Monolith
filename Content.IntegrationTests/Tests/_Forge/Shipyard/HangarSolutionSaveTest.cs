@@ -90,10 +90,15 @@ public sealed class HangarSolutionSaveTest
         string reagent,
         int quantity)
     {
-        Assert.That(solutions.TryGetSolution(uid, name, out var soln, out var current), Is.True, $"{uid} has no {name} solution.");
+        if (!solutions.TryGetSolution(uid, name, out var soln, out var current))
+        {
+            Assert.Fail($"{uid} has no {name} solution.");
+            return;
+        }
+
         // ChemMaster's buffer has maxVol 0, which means unlimited; TryAddSolution treats that as no free space.
         Assert.That(solutions.ForceAddSolution(soln.Value, new Solution(reagent, quantity)), Is.True,
-            $"Could not fill {uid} {name}: volume {current!.Volume}/{current.MaxVolume}.");
+            $"Could not fill {uid} {name}: volume {current.Volume}/{current.MaxVolume}.");
     }
 
     private static void AssertSolution(

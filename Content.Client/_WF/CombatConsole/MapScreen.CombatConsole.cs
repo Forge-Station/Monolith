@@ -19,8 +19,13 @@ public sealed partial class MapScreen
             MapBioScanState, BioScanBar, MapBioScanButton,
             MapCloakingState, CloakingBar, MapCloakButton, MapToggleModButton));
             // Forge-Change-End
-        var destinations = Panel("wf-console-destinations",
-            Column(MapIffSearchBox, DestinationSearch, Scroll(HyperspaceDestinations)), true); // Forge-Change: map search
+        // Forge-Change-Start: map search sits above the grid list. Scroll reports a desired height of zero, so this
+        // column has to expand or the list is arranged at 0px while the search fields stay visible.
+        var destinationColumn = Column(MapIffSearchBox, DestinationSearch, Scroll(HyperspaceDestinations));
+        destinationColumn.VerticalExpand = true;
+        destinationColumn.HorizontalExpand = true;
+        var destinations = Panel("wf-console-destinations", destinationColumn, true);
+        // Forge-Change-End
         // Forge-Change-Start: the Forge marker register (centre the map on a marker, autopilot to it, remove it) stays on
         // the deck. It was left in the old tree, which is disposed below, and nothing filled it any more.
         MapMarkerCountLabel.Align = Robust.Client.UserInterface.Controls.Label.AlignMode.Right;

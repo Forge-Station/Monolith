@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.UI;
 using Content.Client._WF.Cockpit;
@@ -28,6 +29,17 @@ public sealed class MapScreenSearchTest
 
                 var map = helm.FindControl<MapScreen>("MapContainer");
                 AssertSearch(map, "helm");
+                var destinations = map.FindControl<BoxContainer>("HyperspaceDestinations");
+                destinations.AddChild(new Button { Text = "Grid A", HorizontalExpand = true, MinHeight = 24 });
+                destinations.AddChild(new Button { Text = "Grid B", HorizontalExpand = true, MinHeight = 24 });
+                Layout(helm, ShuttleConsoleWindow.WfDefaultSize);
+                Layout(helm, ShuttleConsoleWindow.WfDefaultSize);
+                Assert.That(destinations.VisibleInTree, Is.True, "helm: the grid list must stay on the BSS page.");
+                Assert.That(destinations.Height, Is.GreaterThan(20),
+                    $"helm: the grid list collapsed to {destinations.Height}px; parent {destinations.Parent?.GetType().Name} is {destinations.Parent?.Height}px.");
+                var row = destinations.Children.First();
+                Assert.That(row.Height, Is.GreaterThan(0),
+                    $"helm: a grid row must be visible. row={row.GetType().Name} size={row.Size} desired={row.DesiredSize} visible={row.Visible}/{row.VisibleInTree}; list size={destinations.Size} desired={destinations.DesiredSize} children={destinations.ChildCount}; scroll={destinations.Parent?.GetType().Name} size={destinations.Parent?.Size}.");
             }
             finally
             {
@@ -67,8 +79,16 @@ public sealed class MapScreenSearchTest
 
     private static void Layout(Control control, Vector2 size)
     {
+        Invalidate(control);
         control.Measure(size);
         control.Arrange(UIBox2.FromDimensions(Vector2.Zero, size));
+    }
+
+    private static void Invalidate(Control control)
+    {
+        control.InvalidateMeasure();
+        foreach (var child in control.Children)
+            Invalidate(child);
     }
 
     private static bool IsUnder(Control control, Control root)

@@ -112,6 +112,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateInsertDoAfterEvent>(OnInsertDoAfter);
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateRemoveDoAfterEvent>(OnRemoveDoAfter);
 
+        SubscribeLocalEvent<ForgeArmorPlateComponent, ComponentStartup>(OnPlateStartup);
         SubscribeLocalEvent<ForgeArmorPlateComponent, MapInitEvent>(OnPlateMapInit);
         SubscribeLocalEvent<ForgeArmorPlateComponent, UseInHandEvent>(OnPlateUseInHand);
         SubscribeLocalEvent<ForgeArmorPlateComponent, InteractUsingEvent>(OnPlateInteractUsing);
@@ -313,7 +314,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        plate.Comp.Durability = MathF.Max(0f, plate.Comp.Durability - result.PlateDamage);
+        plate.Comp.Durability = MathF.Max(0f, CurrentDurability(plate.Comp) - result.PlateDamage);
         if (ev.Tool is { } tool && TryComp(tool, out ForgePlateContaminatingComponent? dirty))
             plate.Comp.Contamination += dirty.Amount;
 
@@ -425,7 +426,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
         cost += StructuralWear(RoundStructural(tool)) * ammo;
 
-        var durability = MathF.Max(0f, plate.Comp.Durability);
+        var durability = MathF.Max(0f, CurrentDurability(plate.Comp));
         var heldShare = GetHold(plate.Comp) * (cost <= durability ? 1f : durability / cost);
         var held = 0f;
         for (var i = 0; i < PlateDamageTypes.Length; i++)
@@ -556,10 +557,23 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         EnsureCarrierContainers((ent, suitCarrier));
     }
 
-    private void OnPlateMapInit(Entity<ForgeArmorPlateComponent> ent, ref MapInitEvent args)
+    private void OnPlateStartup(Entity<ForgeArmorPlateComponent> ent, ref ComponentStartup args) =>
+        EnsureDurability(ent);
+
+    private void OnPlateMapInit(Entity<ForgeArmorPlateComponent> ent, ref MapInitEvent args) =>
+        EnsureDurability(ent);
+
+    /// <summary>
+    /// Prototype plates start at <c>Durability = -1</c>, meaning a full plate. The client never runs MapInit, and a
+    /// prototype spawn clears the component's dirty ticks, so the filled value has to be written here and sent.
+    /// </summary>
+    private void EnsureDurability(Entity<ForgeArmorPlateComponent> ent)
     {
-        if (ent.Comp.Durability < 0f)
-            ent.Comp.Durability = ent.Comp.MaxDurability;
+        if (ent.Comp.Durability >= 0f)
+            return;
+
+        ent.Comp.Durability = ent.Comp.MaxDurability;
+        Dirty(ent);
     }
 
     private void OnCarrierContentsChanged<T>(Entity<ForgePlateCarrierComponent> ent, ref T args) where T : ContainerModifiedMessage
@@ -620,10 +634,10 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
                 return true;
             }
 
-            if (current.Comp.Durability < swapDurability)
+            if (CurrentDurability(current.Comp) < swapDurability)
             {
                 swap = candidate;
-                swapDurability = current.Comp.Durability;
+                swapDurability = CurrentDurability(current.Comp);
             }
         }
 
@@ -838,7 +852,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (ent.Comp.Durability + ent.Comp.Patched >= ent.Comp.MaxDurability)
+        if (CurrentDurability(ent.Comp) + ent.Comp.Patched >= ent.Comp.MaxDurability)
         {
             _popup.PopupClient(Loc.GetString("forge-plate-popup-intact", ("plate", ent.Owner)), ent, args.User);
             return;
@@ -862,12 +876,12 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         if (!_stack.Use(used, 1, stack))
             return;
 
-        ent.Comp.Patched = MathF.Min(ent.Comp.MaxDurability - ent.Comp.Durability, ent.Comp.Patched + ent.Comp.RepairPerSheet);
+        ent.Comp.Patched = MathF.Min(ent.Comp.MaxDurability - CurrentDurability(ent.Comp), ent.Comp.Patched + ent.Comp.RepairPerSheet);
         Dirty(ent);
         _popup.PopupClient(Loc.GetString("forge-plate-popup-patched", ("plate", ent.Owner),
             ("percent", PatchedPercent(ent.Comp))), ent, args.User);
 
-        args.Repeat = ent.Comp.Durability + ent.Comp.Patched < ent.Comp.MaxDurability && _stack.GetCount(used, stack) > 0;
+        args.Repeat = CurrentDurability(ent.Comp) + ent.Comp.Patched < ent.Comp.MaxDurability && _stack.GetCount(used, stack) > 0;
     }
 
     private void OnWeldDoAfter(Entity<ForgeArmorPlateComponent> ent, ref ForgePlateWeldDoAfterEvent args)
@@ -876,7 +890,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
             return;
 
         args.Handled = true;
-        ent.Comp.Durability = MathF.Min(ent.Comp.MaxDurability, ent.Comp.Durability + ent.Comp.Patched);
+        ent.Comp.Durability = MathF.Min(ent.Comp.MaxDurability, CurrentDurability(ent.Comp) + ent.Comp.Patched);
         ent.Comp.Patched = 0f;
         Dirty(ent);
         _popup.PopupClient(Loc.GetString("forge-plate-popup-repaired", ("plate", ent.Owner),
@@ -908,14 +922,18 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
 
     public static int PatchedPercent(ForgeArmorPlateComponent plate) =>
         plate.MaxDurability <= 0f ? 0 :
-            (int) MathF.Round(Math.Clamp((plate.Durability + plate.Patched) / plate.MaxDurability, 0f, 1f) * 100f);
+            (int) MathF.Round(Math.Clamp((CurrentDurability(plate) + plate.Patched) / plate.MaxDurability, 0f, 1f) * 100f);
 
     #endregion
 
     #region Examine
 
+    /// <summary>The prototype sentinel <c>-1</c> is a full plate; every other value is the wear itself.</summary>
+    public static float CurrentDurability(ForgeArmorPlateComponent plate) =>
+        plate.Durability < 0f ? plate.MaxDurability : plate.Durability;
+
     public static int DurabilityPercent(ForgeArmorPlateComponent plate) =>
-        plate.MaxDurability <= 0f ? 0 : (int) MathF.Round(Math.Clamp(plate.Durability / plate.MaxDurability, 0f, 1f) * 100f);
+        plate.MaxDurability <= 0f ? 0 : (int) MathF.Round(Math.Clamp(CurrentDurability(plate) / plate.MaxDurability, 0f, 1f) * 100f);
 
     private static string DurabilityColor(int percent) => percent switch
     {
@@ -969,7 +987,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
                 ("tier", plate.Tier)));
             args.PushMarkup(Loc.GetString("forge-plate-examine-hold", ("percent", (int) MathF.Round(GetHold(plate) * 100f))));
             args.PushMarkup(Loc.GetString("forge-plate-examine-durability",
-                ("current", (int) MathF.Ceiling(plate.Durability)), ("max", (int) plate.MaxDurability),
+                ("current", (int) MathF.Ceiling(CurrentDurability(plate))), ("max", (int) plate.MaxDurability),
                 ("percent", percent), ("color", DurabilityColor(percent))));
 
             foreach (var (type, multiplier) in plate.TypeMultipliers)

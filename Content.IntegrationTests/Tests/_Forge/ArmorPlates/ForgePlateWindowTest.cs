@@ -79,4 +79,32 @@ public sealed class ForgePlateWindowTest : GameTest
 
         await Client.WaitPost(() => window!.Dispose());
     }
+
+    /// <summary>
+    /// A freshly spawned plate starts at the prototype sentinel -1. The client has to see a full plate, not -1/max.
+    /// </summary>
+    [Test]
+    public async Task FreshPlateShowsFullDurabilityTest()
+    {
+        var map = await Pair.CreateTestMap();
+        NetEntity plateNet = default;
+        float max = 0f;
+
+        await Server.WaitAssertion(() =>
+        {
+            var plate = Server.EntMan.SpawnEntity("ForgeArmorPlateSteelChestNormalT1", map.GridCoords);
+            var comp = Server.EntMan.GetComponent<ForgeArmorPlateComponent>(plate);
+            Assert.That(comp.Durability, Is.EqualTo(comp.MaxDurability));
+            plateNet = Server.EntMan.GetNetEntity(plate);
+            max = comp.MaxDurability;
+        });
+        await RunTicksSync(10);
+
+        await Client.WaitAssertion(() =>
+        {
+            var plate = Client.EntMan.GetComponent<ForgeArmorPlateComponent>(Client.EntMan.GetEntity(plateNet));
+            Assert.That(plate.Durability, Is.EqualTo(max));
+            Assert.That(ForgeArmorPlateSystem.DurabilityPercent(plate), Is.EqualTo(100));
+        });
+    }
 }

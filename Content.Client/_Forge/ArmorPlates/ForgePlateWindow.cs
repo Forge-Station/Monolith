@@ -299,7 +299,7 @@ public sealed class ForgePlateWindow : FancyWindow
                 _plateName.Visible = true;
                 _plateName.Text = _window._entities.GetComponent<MetaDataComponent>(fitted.Owner).EntityName;
                 Status.Text = Loc.GetString("forge-plate-ui-plate", ("zone", name), ("plate", fitted.Owner),
-                    ("current", (int) MathF.Ceiling(fitted.Comp.Durability)), ("max", (int) fitted.Comp.MaxDurability),
+                    ("current", (int) MathF.Ceiling(ForgeArmorPlateSystem.CurrentDurability(fitted.Comp))), ("max", (int) fitted.Comp.MaxDurability),
                     ("percent", percent));
                 Status.FontColorOverride = null;
                 _bar.Visible = true;

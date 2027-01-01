@@ -328,6 +328,8 @@ public sealed partial class ShipyardSystem
 
         var hull = loaded.Value;
         StripForResale(hull, sameOwner: true);
+        if (IsSelfBuildVessel(hull))
+            _hangarShipWeapons.RemoveLockedWeapons(hull);
         _hangarReinit.ReinitLoadedShip(hull);
         _roundPersistence.CleanShip(hull);
 

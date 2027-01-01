@@ -47,6 +47,29 @@ public sealed partial class ShipWeaponHomeGridSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    /// Deletes every weapon aboard that is locked to a home grid, its own or another: a self-built hull keeps only the
+    /// guns players can make or find. Call on the loaded copy, so a failed save costs nothing.
+    /// </summary>
+    public int RemoveLockedWeapons(EntityUid grid)
+    {
+        var removed = new List<EntityUid>();
+        var query = AllEntityQuery<ShipWeaponHomeGridComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var component, out var xform))
+        {
+            if (xform.GridUid == grid && component.LockToHomeGrid)
+                removed.Add(uid);
+        }
+
+        foreach (var uid in removed)
+        {
+            Log.Info($"Removing {ToPrettyString(uid)} from {ToPrettyString(grid)}: grid-locked weapons are not kept by the hangar.");
+            Del(uid);
+        }
+
+        return removed.Count;
+    }
+
     private void OnExamined(EntityUid uid, ShipWeaponHomeGridComponent component, ExaminedEvent args)
     {
         if (!args.IsInDetailsRange || component is { HomeGrid: null, Displaced: false })

@@ -14,6 +14,8 @@ using Content.Shared.Pinpointer;
 using Content.Shared.Timing.Components; // Forge-Change
 using Content.Shared.Timing.Systems; // Forge-Change
 using Content.Shared.VendingMachines;
+using Content.Shared.Weapons.Ranged.Components; // Forge-Change
+using Content.Shared.Weapons.Ranged.Systems; // Forge-Change
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -37,6 +39,7 @@ public sealed class UsedShipReinitSystem : EntitySystem
     [Dependency] private ShipPaSystem _shipPa = default!;
     [Dependency] private WiresSystem _wires = default!;
     [Dependency] private UseDelaySystem _useDelay = default!; // Forge-Change
+    [Dependency] private SharedGunSystem _gun = default!; // Forge-Change
 
     /// <summary>
     /// Walks a freshly loaded grid and redoes the map-init work its entities never got. Every step is
@@ -98,6 +101,17 @@ public sealed class UsedShipReinitSystem : EntitySystem
             foreach (var id in delay.Delays.Keys)
                 _useDelay.CancelDelay((uid, delay), id);
         }
+
+        // A gun's fire rate and the rest of its modified stats are only worked out on map init: without them it never fires.
+        if (TryComp<GunComponent>(uid, out var gun))
+        {
+            gun.LastFire = TimeSpan.Zero;
+            _gun.RefreshModifiers((uid, gun));
+        }
+
+        // Saved in server time too: the battery would not charge until the new round outlives the old one.
+        if (TryComp<BatterySelfRechargerComponent>(uid, out var recharger))
+            recharger.NextAutoRecharge = TimeSpan.Zero;
         /// Forge-Change-End
 
         ResetUpgradeBaselines(uid);

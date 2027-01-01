@@ -268,6 +268,8 @@ public sealed partial class ShipyardSystem
 
         // Exactly the used-ship lot's path: drop the stale owner bindings, redo map-init work, dock, deed.
         StripForResale(shuttle, sameOwner: true);
+        if (IsSelfBuildVessel(shuttle))
+            _hangarShipWeapons.RemoveLockedWeapons(shuttle);
         _hangarReinit.ReinitLoadedShip(shuttle);
         _roundPersistence.CleanShip(shuttle);
 

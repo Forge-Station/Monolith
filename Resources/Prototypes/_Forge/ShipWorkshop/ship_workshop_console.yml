@@ -2,7 +2,7 @@
   id: ComputerShipWorkshop
   parent: [ BaseStructureDisableToolUse, BaseStructureIndestructible, BaseComputer ]
   name: ship workshop console
-  description: Draw a hull, order its construction, and build it with ship repair tools.
+  description: Draw a hull, order the ship, and take it out of the shipyard hangar when it is ready.
   components:
   - type: ShipWorkshopConsole
   - type: ActivatableUI

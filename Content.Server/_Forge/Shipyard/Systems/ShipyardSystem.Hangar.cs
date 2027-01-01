@@ -456,6 +456,7 @@ public sealed partial class ShipyardSystem
 
     private void SendHangarState(EntityUid console, Enum uiKey, EntityUid actor, ICommonSession session)
     {
+        TryDeliverWorkshopOrder(session.UserId); // A ship finished while the server was down, or while there was no slot.
         var entries = GetHangarEntries(session.UserId);
 
         _ui.ServerSendUiMessage(console,

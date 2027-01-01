@@ -73,7 +73,7 @@ public sealed partial class ShipDesignStorageSystem : EntitySystem
         return designs.RemoveAll(d => d.Name == name) > 0 && Write(user, designs);
     }
 
-    /// <summary>The account's one unfinished hull, kept as a plan and what of it stands, never as a grid.</summary>
+    /// <summary>The account's one ship on order, kept as a plan, never as a grid.</summary>
     public StoredBuild? GetBuild(NetUserId user)
     {
         var path = BuildPath(user);
@@ -95,14 +95,14 @@ public sealed partial class ShipDesignStorageSystem : EntitySystem
         }
     }
 
-    /// <summary>False when a hull is already stored or the file cannot be written.</summary>
-    public bool TryStoreBuild(NetUserId user, StoredBuild build)
+    /// <summary>False when an order is already stored or the file cannot be written.</summary>
+    public bool TryStoreBuild(NetUserId user, StoredBuild build, bool overwrite = false)
     {
         var path = BuildPath(user);
         try
         {
             // Also refuses over a file that cannot be read, so it survives for an admin to mend.
-            if (_resources.UserData.Exists(path))
+            if (!overwrite && _resources.UserData.Exists(path))
                 return false;
 
             _resources.UserData.CreateDir(Root);
@@ -117,16 +117,19 @@ public sealed partial class ShipDesignStorageSystem : EntitySystem
         }
     }
 
-    public void RemoveBuild(NetUserId user)
+    /// <summary>False when the file is still there.</summary>
+    public bool RemoveBuild(NetUserId user)
     {
         var path = BuildPath(user);
         try
         {
             _resources.UserData.Delete(path);
+            return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Log.Error($"Failed to delete stored hull {path}: {e}");
+            return false;
         }
     }
 

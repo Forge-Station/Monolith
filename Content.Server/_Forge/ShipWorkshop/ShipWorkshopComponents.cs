@@ -9,7 +9,7 @@ namespace Content.Server._Forge.ShipWorkshop;
 [RegisterComponent]
 public sealed partial class ForgeWorkshopStorageComponent : Component;
 
-/// <summary>Console that designs hulls, starts their construction and commissions them.</summary>
+/// <summary>Console that designs hulls, orders ships from the workshop and cancels them.</summary>
 [RegisterComponent]
 public sealed partial class ShipWorkshopConsoleComponent : Component
 {
@@ -22,24 +22,6 @@ public sealed partial class ShipWorkshopConsoleComponent : Component
 [ByRefEvent]
 public readonly record struct ShipWorkshopMaterialsChangedEvent(NetUserId User);
 
-/// <summary>A hull under construction: the repair tool builds it up to its snapshot.</summary>
-[RegisterComponent]
-public sealed partial class ForgeShipConstructionComponent : Component
-{
-    // Forge-Change: runtime only. The type has no serializer, and a saved ship carrying a value failed to save.
-    public Guid Builder;
-
-    [DataField]
-    public string Name = string.Empty;
-
-    /// <summary>What was paid, returned if the keel is scrapped before anything is built.</summary>
-    [DataField]
-    public int Fee;
-
-    [DataField]
-    public Dictionary<string, int> Bill = new();
-}
-
-/// <summary>A commissioned workshop hull. The hangar keeps it between rounds; it cannot be sold.</summary>
+/// <summary>A workshop ship. The hangar keeps it between rounds; it cannot be sold.</summary>
 [RegisterComponent]
 public sealed partial class ForgeSelfBuiltShipComponent : Component;

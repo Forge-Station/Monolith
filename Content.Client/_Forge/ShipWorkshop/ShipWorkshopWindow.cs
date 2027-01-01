@@ -12,6 +12,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 
 namespace Content.Client._Forge.ShipWorkshop;
@@ -59,9 +60,9 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     // Construction tab.
     private readonly RichTextLabel _site = new();
     private readonly ProgressBar _progress = new() { MaxValue = 1f, MinHeight = 18, Margin = new Thickness(0, 6) };
-    private readonly Button _commission;
-    private readonly ConfirmButton _store;
-    private readonly Button _retrieve;
+    private ShipWorkshopSite? _order;
+    private float _remaining;
+    private int _shownSecond = -1;
     private readonly ConfirmButton _cancel;
     private readonly Label _storageLink = new();
     private readonly RichTextLabel _storage = new();
@@ -76,10 +77,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     public event Action<string>? Delete;
     public event Action<ShipDesign>? BuildDesign;
     public event Action<string>? BuildBlueprint;
-    public event Action<string>? Commission;
     public event Action? Cancel;
-    public event Action? Store;
-    public event Action? Retrieve;
     public event Action<Guid?>? Help;
     public event Action? Withdraw;
     public event Action? Refresh;
@@ -96,9 +94,6 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
         _canvas = new ShipDesignCanvas(prototype, resources, visuals) { Margin = new Thickness(0, 4) };
         _buildDesign = new ConfirmButton { Text = Loc.GetString("ship-workshop-build") };
-        _commission = new Button { Text = Loc.GetString("ship-workshop-commission"), Disabled = true };
-        _store = new ConfirmButton { Text = Loc.GetString("ship-workshop-store"), Disabled = true };
-        _retrieve = new Button { Visible = false };
         _withdraw = new ConfirmButton
         {
             Text = Loc.GetString("ship-workshop-withdraw"),
@@ -449,15 +444,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     {
         var hull = Column();
         hull.AddChild(Header("ship-workshop-site"));
+        var hint = new RichTextLabel { Margin = new Thickness(0, 0, 0, 6) };
+        hint.SetMessage(Loc.GetString("ship-workshop-site-hint"));
+        hull.AddChild(hint);
         hull.AddChild(_site);
         hull.AddChild(_progress);
-        _commission.OnPressed += _ => Commission?.Invoke(_name.Text);
-        hull.AddChild(_commission);
-        _store.ToolTip = Loc.GetString("ship-workshop-store-tooltip");
-        _store.OnPressed += _ => Store?.Invoke();
-        hull.AddChild(_store);
-        _retrieve.OnPressed += _ => Retrieve?.Invoke();
-        hull.AddChild(_retrieve);
         _cancel.OnPressed += _ => Cancel?.Invoke();
         hull.AddChild(_cancel);
         var refresh = new Button { Text = Loc.GetString("ship-workshop-refresh"), Margin = new Thickness(0, 12, 0, 0) };
@@ -481,6 +472,42 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     }
 
     #endregion
+
+    protected override void FrameUpdate(FrameEventArgs args)
+    {
+        base.FrameUpdate(args);
+
+        if (_order == null || _remaining <= 0f)
+            return;
+
+        _remaining = Math.Max(0f, _remaining - args.DeltaSeconds);
+        UpdateOrder();
+    }
+
+    /// <summary>The countdown runs here; the server sends the state again once the ship is in the hangar.</summary>
+    private void UpdateOrder()
+    {
+        if (_order is not { } order)
+        {
+            _progress.Value = 0f;
+            _site.SetMessage(Loc.GetString("ship-workshop-no-site"));
+            return;
+        }
+
+        _progress.Value = order.Total > 0f ? 1f - _remaining / order.Total : 1f;
+
+        var second = (int) Math.Ceiling(_remaining);
+        if (second == _shownSecond)
+            return;
+
+        _shownSecond = second;
+        _site.SetMessage(second > 0
+            ? Loc.GetString("ship-workshop-progress",
+                ("name", order.Name),
+                ("percent", (int) (_progress.Value * 100)),
+                ("time", TimeSpan.FromSeconds(second).ToString(@"hh\:mm\:ss")))
+            : Loc.GetString(order.HangarFull ? "ship-workshop-hangar-full" : "ship-workshop-finishing", ("name", order.Name)));
+    }
 
     public void SetState(ShipWorkshopStateMessage state)
     {
@@ -511,22 +538,11 @@ public sealed class ShipWorkshopWindow : DefaultWindow
         FillShips();
 
         _buildDesign.Disabled = _building;
-        _commission.Disabled = state.Site is not { CanCommission: true };
         _cancel.Disabled = !_building;
-        _store.Disabled = !_building || state.Stored != null;
-        _retrieve.Visible = state.Stored != null;
-        _retrieve.Disabled = _building;
-        _retrieve.Text = Loc.GetString("ship-workshop-retrieve", ("name", state.Stored ?? string.Empty));
-
-        var fraction = state.Site is { Total: > 0 } built ? (float) built.Built / built.Total : 0f;
-        _progress.Value = fraction;
-        _site.SetMessage(state.Site is { } site
-            ? Loc.GetString("ship-workshop-progress",
-                ("name", site.Name),
-                ("percent", (int) (fraction * 100)),
-                ("built", site.Built),
-                ("total", site.Total))
-            : Loc.GetString("ship-workshop-no-site"));
+        _order = state.Site;
+        _remaining = state.Site?.Remaining ?? 0f;
+        _shownSecond = -1;
+        UpdateOrder();
 
         var sheets = state.Materials
             .Where(pair => pair.Value > 0)

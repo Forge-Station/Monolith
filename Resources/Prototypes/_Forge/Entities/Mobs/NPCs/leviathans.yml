@@ -118,14 +118,12 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      460: Critical
       500: Dead
+  # Leviathans fight at full strength until they die: no critical state.
   - type: MobState
-  - type: MobStateActions
-    actions:
-      Critical:
-      - ActionCritSuccumb
-      - ActionCritLastWords
+    allowedStates:
+    - Alive
+    - Dead
 
 - type: entity
   parent: BaseMobForgeLeviathan
@@ -145,8 +143,6 @@
     states:
       Alive:
         Base: alive
-      Critical:
-        Base: dead
       Dead:
         Base: dead
   - type: Fixtures
@@ -180,7 +176,6 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      460: Critical
       500: Dead
   - type: MeleeWeapon
     altDisarm: false
@@ -300,7 +295,6 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      460: Critical
       500: Dead
   - type: MeleeWeapon
     altDisarm: false
@@ -471,8 +465,6 @@
     states:
       Alive:
         Base: alive
-      Critical:
-        Base: dead
       Dead:
         Base: dead
   - type: Fixtures
@@ -494,7 +486,6 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      460: Critical
       500: Dead
   - type: MeleeWeapon
     altDisarm: false

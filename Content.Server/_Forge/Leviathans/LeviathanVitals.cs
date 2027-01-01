@@ -39,11 +39,7 @@ internal static class LeviathanVitals
             return;
         }
 
-        hp = Math.Max(1, hp);
-        var crit = Math.Max(1, (int) (hp * 0.92f));
-        if (crit >= hp)
-            crit = hp;
-        thresholds.SetMobStateThreshold(uid, crit, MobState.Critical, mobThresholds);
-        thresholds.SetMobStateThreshold(uid, hp, MobState.Dead, mobThresholds);
+        // Leviathans have no critical state: alive until this much damage, then dead.
+        thresholds.SetMobStateThreshold(uid, Math.Max(1, hp), MobState.Dead, mobThresholds);
     }
 }

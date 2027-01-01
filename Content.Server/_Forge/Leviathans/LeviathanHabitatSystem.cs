@@ -52,7 +52,7 @@ public sealed class LeviathanHabitatSystem : EntitySystem
 
     private void OnMobState(Entity<LeviathanSectorHabitatComponent> ent, ref MobStateChangedEvent args)
     {
-        if (args.NewMobState == MobState.Dead || args.NewMobState == MobState.Critical)
+        if (args.NewMobState == MobState.Dead)
             Sync(force: true);
     }
 
@@ -89,7 +89,7 @@ public sealed class LeviathanHabitatSystem : EntitySystem
         var query = EntityQueryEnumerator<LeviathanSectorHabitatComponent, TransformComponent, MobStateComponent>();
         while (query.MoveNext(out var uid, out _, out var xform, out var mob))
         {
-            if (xform.MapID != map || _mobState.IsDead(uid, mob) || _mobState.IsCritical(uid, mob))
+            if (xform.MapID != map || _mobState.IsDead(uid, mob))
                 continue;
 
             _cells.Add(WFSectorHex.CellOf(_transform.GetWorldPosition(xform), cellSize));

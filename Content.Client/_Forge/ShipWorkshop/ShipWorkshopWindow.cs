@@ -21,6 +21,9 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 {
     private const int PaletteColumns = 5;
 
+    /// <summary>Seconds between requests for the state while none has come.</summary>
+    private const float StateRetryInterval = 0.5f;
+
     private static readonly Color PanelColor = Color.FromHex("#1b1e26");
     private static readonly Color CardColor = Color.FromHex("#252a35");
 
@@ -72,6 +75,8 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     private Dictionary<string, int> _materials = new();
     private bool _building;
+    private bool _hasState;
+    private float _sinceRequest;
 
     public event Action<ShipDesign>? Save;
     public event Action<string>? Delete;
@@ -477,6 +482,18 @@ public sealed class ShipWorkshopWindow : DefaultWindow
     {
         base.FrameUpdate(args);
 
+        // Opened right after closing, the first request can reach the server while it still sees the window closed, and
+        // is dropped. Without another one the window would stay empty.
+        if (!_hasState)
+        {
+            _sinceRequest += args.DeltaSeconds;
+            if (_sinceRequest >= StateRetryInterval)
+            {
+                _sinceRequest = 0f;
+                Refresh?.Invoke();
+            }
+        }
+
         if (_order == null || _remaining <= 0f)
             return;
 
@@ -511,6 +528,7 @@ public sealed class ShipWorkshopWindow : DefaultWindow
 
     public void SetState(ShipWorkshopStateMessage state)
     {
+        _hasState = true;
         _canvas.GridSize = state.MaxSize;
         UpdateCheck();
         _materials = state.Materials;

@@ -5,6 +5,7 @@ using System.Numerics;
 using Content.Server._Forge.DroneVaults;
 using Content.Server._Mono.NPC.HTN;
 using Content.Server._Mono.Projectiles.TargetSeeking;
+using Content.Shared._Forge.CCVars;
 using Content.Shared.Damage;
 using Content.Shared.Projectiles;
 using Robust.Server.Player;
@@ -87,6 +88,8 @@ public sealed class DroneVaultDistanceTest
 
         await server.WaitPost(() =>
         {
+            // Drones flee the middle of the map, where the test takes place.
+            server.CfgMan.SetCVar(ForgeCCVars.DroneInnerZoneRadius, 0f);
             body = entMan.SpawnEntity("MobHuman", map.GridCoords);
             server.PlayerMan.SetAttachedEntity(session, body);
             entMan.SpawnEntity(Spawner, new MapCoordinates(new Vector2(250f, 0f), map.MapId));
@@ -128,6 +131,8 @@ public sealed class DroneVaultDistanceTest
         {
             var query = entMan.EntityQueryEnumerator<DroneVaultComponent>();
             Assert.That(query.MoveNext(out vault, out _), Is.True);
+            // Stands in for a powered console: drones aim at those, and at people only in open space.
+            entMan.AddComponent<ShipNpcTargetComponent>(entMan.SpawnEntity(null, map.GridCoords));
             MoveTo(2700f);
         });
         await pair.RunSeconds(5);

@@ -589,9 +589,12 @@ namespace Content.Server.Ghost
                     // Forge-Change: prefer the sponsor's explicitly chosen ghost skin (validated against their level),
                     // then fall back to the default skin tied to their level, then to the normal observer.
                     var chosenSkin = _preferencesManager.GetPreferencesOrNull(sponsorUser)?.SponsorGhostSkin;
-                    if (!string.IsNullOrEmpty(chosenSkin) && SponsorData.IsGhostSkinAllowed(level, chosenSkin))
+                    if (!string.IsNullOrEmpty(chosenSkin) &&
+                        SponsorData.IsGhostSkinAllowed(level, chosenSkin) &&
+                        _prototypeManager.HasIndex<EntityPrototype>(chosenSkin))
                         ghost = Spawn(chosenSkin, spawnPosition.Value);
-                    else if (_sponsors.TryGetSponsorGhost(level, out var sponsorGhost))
+                    else if (_sponsors.TryGetSponsorGhost(level, out var sponsorGhost) &&
+                             _prototypeManager.HasIndex<EntityPrototype>(sponsorGhost))
                         ghost = Spawn(sponsorGhost, spawnPosition.Value);
                     else
                         ghost = SpawnAtPosition(ServerGameTicker.ObserverPrototypeName, spawnPosition.Value);

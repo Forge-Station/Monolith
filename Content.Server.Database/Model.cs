@@ -551,6 +551,10 @@ namespace Content.Server.Database
         public int SelectedCharacterSlot { get; set; }
         public string AdminOOCColor { get; set; } = null!;
         public long MonoCoins { get; set; } = 0;
+        // Forge-Change: sponsor cosmetic preferences. Empty color / empty skin mean "unset, use defaults".
+        public string SponsorOOCColor { get; set; } = "";
+        public string SponsorLOOCColor { get; set; } = "";
+        public string SponsorGhostSkin { get; set; } = "";
         public List<Profile> Profiles { get; } = new();
     }
 

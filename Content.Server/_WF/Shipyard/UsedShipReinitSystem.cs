@@ -1,3 +1,4 @@
+using Content.Server._Mono.Cleanup;
 using Content.Server._Mono.ShipShields.Components;
 using Content.Server._NF.Power.Components;
 using Content.Server._WF.ShipPa;
@@ -8,6 +9,8 @@ using Content.Server.Power.EntitySystems;
 using Content.Server.Wires;
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._WF.ShipPa;
+using Content.Shared.Chemistry.Components.SolutionManager;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.DeviceNetwork.Components;
 using Content.Shared.Pinpointer;
@@ -40,6 +43,7 @@ public sealed class UsedShipReinitSystem : EntitySystem
     [Dependency] private WiresSystem _wires = default!;
     [Dependency] private UseDelaySystem _useDelay = default!; // Forge-Change
     [Dependency] private SharedGunSystem _gun = default!; // Forge-Change
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!; // Forge-Change
 
     /// <summary>
     /// Walks a freshly loaded grid and redoes the map-init work its entities never got. Every step is
@@ -76,6 +80,11 @@ public sealed class UsedShipReinitSystem : EntitySystem
         // Nav map chunks are rebuilt from the tiles, not saved, so the console has nothing to draw.
         RemComp<NavMapComponent>(grid);
         _navMap.EnsureGridNavMap(grid);
+
+        // The idle timer is saved without its clock. Left at zero, a hull retrieved after the first hour
+        // of the round is deleted on the next scan, undocked and empty of players.
+        if (TryComp<ShuttleIdleCleanupComponent>(grid, out var idle))
+            idle.LastOccupied = _timing.CurTime;
     }
 
     private void ReinitEntity(EntityUid uid)
@@ -112,6 +121,11 @@ public sealed class UsedShipReinitSystem : EntitySystem
         // Saved in server time too: the battery would not charge until the new round outlives the old one.
         if (TryComp<BatterySelfRechargerComponent>(uid, out var recharger))
             recharger.NextAutoRecharge = TimeSpan.Zero;
+
+        // The solutions container comes back from YAML, but the manager cache is filled only by insert
+        // events. Without this, beakers still hold their reagents and every transfer reports them empty.
+        if (TryComp<SolutionManagerComponent>(uid, out var solutions))
+            _solutions.RebuildSolutionCache((uid, solutions));
         /// Forge-Change-End
 
         ResetUpgradeBaselines(uid);

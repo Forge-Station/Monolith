@@ -67,7 +67,7 @@ public sealed partial class ForgeArmorPlateComponent : Component
     [DataField(required: true), AutoNetworkedField]
     public float MaxDurability = 150f;
 
-    /// <summary>Current durability. Starts at <see cref="MaxDurability"/> when negative.</summary>
+    /// <summary>Current durability. Negative means a full plate: filled on startup and sent to the client.</summary>
     [DataField, AutoNetworkedField]
     public float Durability = -1f;
 

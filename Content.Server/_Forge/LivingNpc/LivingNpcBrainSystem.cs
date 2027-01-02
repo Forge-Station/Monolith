@@ -8,7 +8,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Content.Shared._WF.Wolfmed.Consciousness;
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared._White.Standing;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Buckle.Components;

@@ -1,0 +1,84 @@
+- type: roleLoadout
+  id: JobWGAsfEnvoy
+  groups:
+  - WGAsfJumpsuitService
+  - WGAsfHeadEnvoy
+  - WGAsfNeckEnvoy
+  - WGAsfOuterEnvoy
+  - WGAsfGloves
+  - WGAsfBackpack
+  - MercenaryGlasses
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+
+- type: roleLoadout
+  id: JobWGAsfEnforcer
+  groups:
+  - WGAsfJumpsuitService
+  - WGAsfHeadEnforcer
+  - WGAsfNeck
+  - WGAsfGloves
+  - WGAsfBackpack
+  - MercenaryGlasses
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+
+- type: roleLoadout
+  id: JobWGAsfFieldResearcher
+  groups:
+  - WGAsfJumpsuitResearcher
+  - WGAsfHead
+  - WGAsfNeck
+  - WGAsfGloves
+  - WGAsfBackpack
+  - MercenaryGlasses
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+
+- type: roleLoadout
+  id: JobWGAsfColonist
+  groups:
+  - WGAsfJumpsuitColonist
+  - WGAsfHead
+  - WGAsfNeck
+  - WGAsfGlovesColonist
+  - WGAsfBackpack
+  - MercenaryGlasses
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates

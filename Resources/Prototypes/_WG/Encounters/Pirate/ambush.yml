@@ -1,0 +1,182 @@
+# A hauler in open space with a pirate ship lying off it. The hauler makes its own distress call on the common channel at
+# once; the attack only begins when a player comes within a kilometre and a half, so somebody is there to see it.
+- type: wgEncounter
+  id: WGEncounterPirateAmbush
+  leash: 2500
+  name: wg-encounter-name-ambush
+  announcement: wg-encounter-announce-ambush
+  announcementSender: wg-encounter-sender-traffic
+  announceOnRadio: true
+  announcer: hauler
+  start: Scheduled
+  category: Distress
+  icon: Skull
+  cost: 2
+  startRadius: 1500
+  rewards:
+  - side: freight
+    spesos: 24000
+    thanks: wg-encounter-reward-thanks-hauler
+  minPlayers: 4
+  cooldown: 2700
+  duration: 2400
+  manifests: [ WGManifestGeneral, WGManifestFood ]
+  ships:
+  - key: hauler
+    navigation: WGCrewNavigationFreight
+    vessel: Piva
+    side: freight
+    profile: WGCrewProfileHauler
+    company: TSFCivilian
+    cargo: 4
+    docking: Warn
+    disengage: Deter
+    objectives:
+    - kind: Hold
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    # Retrofitted civilian hulls at the low tiers, gunships from tier 3, the full black-market line from tier 4.
+    tiers:
+    - minTier: 0
+      vessels: [ Spessbite, Victoria, Sakuratsu, Pillbox, Noble, Caracara, Takeaway ]
+      skills: [ Green ]
+      retrofit: WGPirateRetrofitLight
+    - minTier: 2
+      vessels: [ Peregrine, Shuilian, Arribane, Autumn, Zeros, WGDredger ]
+      skills: [ Green, Regular ]
+      retrofit: WGPirateRetrofitMedium
+    - minTier: 3
+      vessels: [ Windreign, Zhuangzi, Rosetta, WGDredger, Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular ]
+      retrofit: WGPirateRetrofitHeavy
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Regular, Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    offset: 0, 450
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    objectives:
+    - kind: Attack
+      target: hauler
+
+# The same ambush on a bigger scale, for more players: a large freighter with its guns and shields, and a raider with a
+# wingman on it. The freighter makes its own call, as before.
+- type: wgEncounter
+  id: WGEncounterPirateAmbushLarge
+  leash: 2500
+  name: wg-encounter-name-ambush-large
+  announcement: wg-encounter-announce-ambush-large
+  announcementSender: wg-encounter-sender-traffic
+  announceOnRadio: true
+  announcer: hauler
+  start: Scheduled
+  category: Distress
+  icon: Skull
+  cost: 3
+  weight: 0.5
+  startRadius: 1800
+  rewards:
+  - side: freight
+    spesos: 44000
+    thanks: wg-encounter-reward-thanks-hauler
+  minPlayers: 7
+  cooldown: 3300
+  duration: 2700
+  manifests: [ WGManifestGeneral, WGManifestIndustrial, WGManifestParts, WGManifestMedical ]
+  ships:
+  - key: hauler
+    navigation: WGCrewNavigationFreight
+    vessels: [ Olympus, Autumn, Windreign ]
+    side: freight
+    profile: WGCrewProfileHauler
+    company: TSFCivilian
+    deckhands: 3
+    guards: 1
+    cargo: 12
+    docking: Warn
+    disengage: Deter
+    objectives:
+    - kind: Hold
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    # Retrofitted civilian hulls at the low tiers, gunships from tier 3, the full black-market line from tier 4.
+    tiers:
+    - minTier: 0
+      vessels: [ Spessbite, Victoria, Sakuratsu, Pillbox, Noble, Caracara, Takeaway ]
+      skills: [ Green ]
+      retrofit: WGPirateRetrofitLight
+    - minTier: 2
+      vessels: [ Peregrine, Shuilian, Arribane, Autumn, Zeros, WGDredger ]
+      skills: [ Green, Regular ]
+      retrofit: WGPirateRetrofitMedium
+    - minTier: 3
+      vessels: [ Windreign, Zhuangzi, Rosetta, WGDredger, Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular ]
+      retrofit: WGPirateRetrofitHeavy
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Regular, Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    offset: 0, 600
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    deckhands: 2
+    objectives:
+    - kind: Attack
+      target: hauler
+  - key: wing
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    tiers:
+    - minTier: 0
+      vessels: [ Horsefly, Tick ]
+      skills: [ Green ]
+      retrofit: WGPirateRetrofitLight
+    - minTier: 2
+      vessels: [ Horsefly, Tick, Carrion ]
+      skills: [ Green, Regular ]
+      retrofit: WGPirateRetrofitMedium
+    - minTier: 3
+      vessels: [ Carrion, Hazel, Horsefly, Tick ]
+      skills: [ Regular ]
+      retrofit: WGPirateRetrofitHeavy
+    - minTier: 4
+      vessels: [ Carrion, Horsefly, Tick, Hazel ]
+      skills: [ Regular, Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Carrion, Horsefly, Tick, Hazel ]
+      skills: [ Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 200, 650
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    objectives:
+    - kind: Attack
+      target: hauler

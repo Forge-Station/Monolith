@@ -42,15 +42,15 @@
     m_tail_tiger_secondary_BEHIND: m_tail_tiger_secondary_FRONT
     m_tail_tiger_tertiary_BEHIND: m_tail_tiger_tertiary_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
       state: m_tail_tiger_primary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
       state: m_tail_tiger_secondary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - split art
       state: m_tail_tiger_tertiary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
       state: m_tail_tiger_primary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
       state: m_tail_tiger_secondary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Felinid/tiger_tail.rsi # WOLFGATE - south frame on TailBehind
       state: m_tail_tiger_tertiary_BEHIND

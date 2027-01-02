@@ -1,0 +1,47 @@
+- type: entity
+  parent: IDCardStandard
+  id: WGAsfEnvoyIDCard
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Misc/id_cards.rsi
+    layers:
+    - state: asfbase
+    - state: idasfenvoy
+  - type: PresetIdCard
+    job: WGAsfEnvoy
+
+- type: entity
+  parent: IDCardStandard
+  id: WGAsfEnforcerIDCard
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Misc/id_cards.rsi
+    layers:
+    - state: asfbase
+    - state: idasfenforcer
+  - type: PresetIdCard
+    job: WGAsfEnforcer
+
+- type: entity
+  parent: IDCardStandard
+  id: WGAsfFieldResearcherIDCard
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Misc/id_cards.rsi
+    layers:
+    - state: asfbase
+    - state: idasfresearcher
+  - type: PresetIdCard
+    job: WGAsfFieldResearcher
+
+- type: entity
+  parent: IDCardStandard
+  id: WGAsfColonistIDCard
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Misc/id_cards.rsi
+    layers:
+    - state: asfbase
+    - state: idasfcolonist
+  - type: PresetIdCard
+    job: WGAsfColonist

@@ -1,0 +1,40 @@
+- type: htnCompound
+  id: WGRemadeHuntCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: MeleeCombatCompound
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: WGRemadeHunt
+    tasks:
+    - !type:HTNPrimitiveTask
+      # The Director owns this key and clears it when the Remade gets there. Letting the move drop it when the plan ended,
+      # which a one-task plan does at once, left a Remade that took a single step towards what it heard and then wandered.
+      operator: !type:MoveToOperator
+        pathfindInPlanning: false
+        targetKey: WGRemadeHunt
+        removeKeyOnFinish: false
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleCompound
+
+- type: htnCompound
+  id: WGRemadeInfectorCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGPickCorpseOperator
+        targetKey: WGRemadeCorpse
+        coordinatesKey: WGRemadeCorpseCoordinates
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        pathfindInPlanning: false
+        targetKey: WGRemadeCorpseCoordinates
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      operator: !type:WGReanimateOperator
+        targetKey: WGRemadeCorpse
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGRemadeHuntCompound

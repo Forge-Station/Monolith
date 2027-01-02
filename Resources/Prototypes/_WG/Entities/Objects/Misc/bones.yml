@@ -1,0 +1,96 @@
+# Bone field scenery: the same sprites as the imported bones, recoloured to bleached bone.
+- type: entity
+  id: WGCarcinomaBoneHorn
+  parent: TgStatueBoneRib
+  name: bone horn
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones.rsi
+
+- type: entity
+  id: WGCarcinomaBoneHornTurned
+  parent: TgStatueBoneRib2
+  name: bone horn
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones.rsi
+
+- type: entity
+  id: WGCarcinomaBoneSkull
+  parent: TgStatueBoneSkull
+  name: bone skull
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones.rsi
+
+- type: entity
+  id: WGCarcinomaBoneSkullHalf
+  parent: TgBoneSkullHalf
+  name: cracked skull
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones.rsi
+
+- type: entity
+  id: WGCarcinomaBoneSkullHalfTurned
+  parent: TgBoneSkullHalf2
+  name: cracked skull
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones.rsi
+
+- type: entity
+  id: WGCarcinomaBoneLong
+  parent: CoyoteChompBonesLbone
+  name: long bone
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones_64x64.rsi
+
+- type: entity
+  id: WGCarcinomaBoneRibs
+  parent: CoyoteChompBonesLribs
+  name: rib bones
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones_64x64.rsi
+
+- type: entity
+  id: WGCarcinomaBoneRibsTall
+  parent: CoyoteChompBonesLribs1
+  name: rib bones
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones_64x64.rsi
+
+- type: entity
+  id: WGCarcinomaBoneSkullGreat
+  parent: CoyoteChompBonesLskullW
+  name: great skull
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/bones_64x64.rsi
+
+- type: entity
+  id: WGCarcinomaBoneLumpOne
+  parent: CoyoteChompBonesLrock
+  name: calcified lump
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/lumps.rsi
+
+- type: entity
+  id: WGCarcinomaBoneLumpTwo
+  parent: CoyoteChompBonesLrock2
+  name: calcified lump
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/lumps.rsi
+
+- type: entity
+  id: WGCarcinomaBoneLumpThree
+  parent: CoyoteChompBonesLrock4
+  name: calcified lump
+  components:
+  - type: Sprite
+    sprite: _WG/Planets/BoneField/lumps.rsi

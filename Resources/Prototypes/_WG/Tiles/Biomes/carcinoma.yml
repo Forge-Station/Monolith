@@ -1,0 +1,69 @@
+# Scab crust where a blood lake meets the shore.
+- type: tile
+  id: WGFloorFleshScab
+  parent: NovaFloorMeatFresh
+  sprite: /Textures/_WG/Planets/BoneField/scab_shore.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+# The bone field's ground: calcified flesh at the base, bleached bone plates and cartilage patches on top. The ids keep
+# their old Meaty/Spine/Straight names, which the planet's layers and tests already use.
+- type: tile
+  id: WGFloorFleshBoneMeaty
+  parent: NovaFloorBoneMeaty
+  sprite: /Textures/_WG/Planets/BoneField/calcified_flesh.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+- type: tile
+  id: WGFloorFleshBoneSpine
+  parent: NovaFloorBoneSpine
+  sprite: /Textures/_WG/Planets/BoneField/bleached_bone.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+- type: tile
+  id: WGFloorFleshBoneStraight
+  parent: NovaFloorBoneStraight
+  sprite: /Textures/_WG/Planets/BoneField/cartilage.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+# Dried blood round the groves.
+- type: tile
+  id: WGFloorFleshCrust
+  parent: ChompFloorOutdoorsRocksCetus
+  sprite: /Textures/_WG/Planets/BoneField/dried_crust.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+# Dark wet ground of the meat marsh.
+- type: tile
+  id: WGFloorFleshMarshMud
+  parent: FloorPlanetDirtCrocus
+  sprite: /Textures/_WG/Planets/BoneField/marsh_mud.png
+  variants: 5
+  placementVariants: [1, 1, 1, 1, 1]
+  weather: true
+
+- type: tile
+  id: WGFloorFleshMarshDirt
+  parent: PolarisFloorOutdoorsDirt
+  sprite: /Textures/_WG/Planets/BoneField/marsh_scab.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+
+# Clotted blood; the surface no longer uses it (its rivers are lakes now), but the Gut's clot floor is built on it.
+- type: tile
+  id: WGFloorFleshRiverBank
+  parent: NovaFloorMeatFresh
+  sprite: /Textures/_WG/Planets/BoneField/clotted_blood.png
+  variants: 5
+  placementVariants: [1, 1, 1, 1, 1]
+  weather: true

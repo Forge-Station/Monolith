@@ -1,9 +1,0 @@
-- type: wfAugmentShape
-  id: WFAugmentShapeFelionoidLHand
-  baseSprites:
-  - MobFelionoidLHand
-
-- type: wfAugmentShape
-  id: WFAugmentShapeFelionoidRHand
-  baseSprites:
-  - MobFelionoidRHand

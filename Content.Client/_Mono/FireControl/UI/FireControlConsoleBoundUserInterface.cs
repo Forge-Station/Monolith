@@ -4,8 +4,8 @@
 using Content.Shared._Forge.ShipAmmo; // Forge-Change
 using Content.Shared._Lua.AmmoLoader; // Forge-Change
 using Content.Shared._Mono.FireControl;
-using Content.Shared._WF.ShipShields; // WOLFGATE(ShipShields)
-using Content.Shared._WF.AsteroidMining; // WOLFGATE(AsteroidMining)
+using Content.Shared._WG.ShipShields; // WOLFGATE(ShipShields)
+using Content.Shared._WG.AsteroidMining; // WOLFGATE(AsteroidMining)
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 using Robust.Shared.Map;
@@ -111,10 +111,10 @@ public sealed class FireControlConsoleBoundUserInterface : BoundUserInterface
 
         if (message is ShipAmmoConsoleStateMessage ammoState) // Forge-Change
             _window?.ForgeUpdateAmmo(ammoState.State);
-        if (message is WFShipShieldHelmUpdateMessage update)
-            _window?.WfUpdateShields(update.ShieldShunt);
-        if (message is WFMiningBeamGunneryUpdateMessage mining) // WOLFGATE(AsteroidMining): the mining laser panel's scan
-            _window?.WfUpdateMining(mining.State);
+        if (message is WGShipShieldHelmUpdateMessage update)
+            _window?.WgUpdateShields(update.ShieldShunt);
+        if (message is WGMiningBeamGunneryUpdateMessage mining) // WOLFGATE(AsteroidMining): the mining laser panel's scan
+            _window?.WgUpdateMining(mining.State);
     }
     // WOLFGATE END
 

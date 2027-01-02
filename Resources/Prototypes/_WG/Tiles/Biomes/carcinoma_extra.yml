@@ -1,0 +1,14 @@
+# Exterior flesh terrain accepts weather without exposing indoor station flesh floors.
+- type: tile
+  id: WGFloorFlesh
+  parent: FloorFlesh
+  weather: true
+# Preserve the riverbed's indestructible terrain using the visually verified rust-red iron-sand artwork.
+- type: tile
+  id: WGBloodOceanSeabed
+  parent: FloorAsteroidIronsand
+  indestructible: true
+  footstepSounds:
+    collection: FootstepWater
+  barestepSounds:
+    collection: FootstepWater

@@ -2,9 +2,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Onyx.Wounds;
-using Content.Shared._WF.ArmorSpecialization;
-using Content.Shared._WF.SoftShield;
-using Content.Shared._WF.Wolfmed.Armor;
+using Content.Shared._WG.ArmorSpecialization;
+using Content.Shared._WG.SoftShield;
+using Content.Shared._WG.Wolfmed.Armor;
 using Content.Shared.Armor;
 using Content.Shared.Body.Part;
 using Content.Shared.Chemistry.Components;
@@ -99,7 +99,7 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         SubscribeLocalEvent<ArmorComponent, MapInitEvent>(OnArmorMapInit);
         SubscribeLocalEvent<ForgePlateCarrierComponent, ArmorExamineEvent>(OnArmorExamine);
         SubscribeLocalEvent<ForgePlateCarrierComponent, InventoryRelayedEvent<PartDamageModifyEvent>>(OnPartDamageModify,
-            after: [typeof(WFSoftShieldSystem), typeof(WFArmorSpecializationSystem)],
+            after: [typeof(WGSoftShieldSystem), typeof(WGArmorSpecializationSystem)],
             before: [typeof(WolfmedPartArmorSystem)]);
         SubscribeLocalEvent<ForgePlateCarrierComponent, InventoryRelayedEvent<RefreshMovementSpeedModifiersEvent>>(OnRefreshSpeed);
         SubscribeLocalEvent<ForgePlateCarrierComponent, GotEquippedEvent>(OnCarrierEquipped);

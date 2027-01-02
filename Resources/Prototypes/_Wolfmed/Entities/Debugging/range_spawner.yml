@@ -2,7 +2,7 @@
 # generator writes the mob prototype into it. Spawns on map init and deletes itself.
 - type: entity
   name: range spawner
-  id: WFWolfmedRangeSpawner
+  id: WGWolfmedRangeSpawner
   parent: MarkerBase
   suffix: DEBUG, Wolfmed range
   components:

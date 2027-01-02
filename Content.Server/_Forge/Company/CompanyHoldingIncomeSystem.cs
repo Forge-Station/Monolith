@@ -1,10 +1,10 @@
 using Content.Server._Mono.Company;
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Server.GameTicking;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.GameTicking;
 using System.Threading.Tasks;
 using Robust.Shared.Configuration;
@@ -25,7 +25,7 @@ public sealed class CompanyHoldingIncomeSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private CompanyManager _companies = default!;
     [Dependency] private ServerGameTicker _ticker = default!;
-    [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private WGSectorTerritorySystem _territory = default!;
 
     private static readonly TimeSpan FlushInterval = TimeSpan.FromMinutes(1);
     private static readonly TimeSpan StationSaveInterval = TimeSpan.FromSeconds(5);
@@ -109,7 +109,7 @@ public sealed class CompanyHoldingIncomeSystem : EntitySystem
             return;
 
         var map = _territory.SectorMap;
-        foreach (var faction in _proto.EnumeratePrototypes<WFSectorFactionPrototype>())
+        foreach (var faction in _proto.EnumeratePrototypes<WGSectorFactionPrototype>())
         {
             if (faction.Company is not { } company)
                 continue;

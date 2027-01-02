@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[3]
-SOURCE = ROOT / "Resources/Textures/_WF/Stylesheets/Interface/Wolfgate/Style"
+SOURCE = ROOT / "Resources/Textures/_WG/Stylesheets/Interface/Wolfgate/Style"
 OUT = ROOT / "Resources/Textures/_Forge/Interface/NewYear"
 
 GOLD = (255, 210, 122)

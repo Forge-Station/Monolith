@@ -1,0 +1,68 @@
+- type: loadout
+  id: WGAsfLoadoutUniformService
+  equipment:
+    jumpsuit: WGAsfClothingUniformService
+
+- type: loadout
+  id: WGAsfLoadoutUniformColonist
+  equipment:
+    jumpsuit: WGAsfClothingUniformColonist
+
+- type: loadout
+  id: WGAsfLoadoutUniformResearcher
+  equipment:
+    jumpsuit: WGAsfClothingUniformResearcher
+
+- type: loadout
+  id: WGAsfLoadoutUniformCasual
+  equipment:
+    jumpsuit: WGAsfClothingUniformCasual
+
+- type: loadout
+  id: WGAsfLoadoutUniformMedic
+  equipment:
+    jumpsuit: WGAsfClothingUniformMedic
+
+- type: loadout
+  id: WGAsfLoadoutUniformFormal
+  equipment:
+    jumpsuit: WGAsfClothingUniformFormal
+
+- type: loadoutGroup
+  id: WGAsfJumpsuitService
+  name: loadout-group-contractor-jumpsuit
+  loadouts:
+  - WGAsfLoadoutUniformService
+  - WGAsfLoadoutUniformFormal
+  - WGAsfLoadoutUniformCasual
+  - WGAsfLoadoutUniformColonist
+  - WGAsfLoadoutUniformResearcher
+  - WGAsfLoadoutUniformMedic
+  fallbacks:
+  - WGAsfLoadoutUniformService
+
+- type: loadoutGroup
+  id: WGAsfJumpsuitResearcher
+  name: loadout-group-contractor-jumpsuit
+  loadouts:
+  - WGAsfLoadoutUniformResearcher
+  - WGAsfLoadoutUniformMedic
+  - WGAsfLoadoutUniformService
+  - WGAsfLoadoutUniformFormal
+  - WGAsfLoadoutUniformCasual
+  - WGAsfLoadoutUniformColonist
+  fallbacks:
+  - WGAsfLoadoutUniformResearcher
+
+- type: loadoutGroup
+  id: WGAsfJumpsuitColonist
+  name: loadout-group-contractor-jumpsuit
+  loadouts:
+  - WGAsfLoadoutUniformColonist
+  - WGAsfLoadoutUniformService
+  - WGAsfLoadoutUniformCasual
+  - WGAsfLoadoutUniformFormal
+  - WGAsfLoadoutUniformResearcher
+  - WGAsfLoadoutUniformMedic
+  fallbacks:
+  - WGAsfLoadoutUniformColonist

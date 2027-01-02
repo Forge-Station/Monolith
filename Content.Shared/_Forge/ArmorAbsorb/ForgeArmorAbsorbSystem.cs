@@ -1,6 +1,6 @@
 using Content.Shared._Forge.ArmorPlates;
 using Content.Shared._Onyx.Wounds;
-using Content.Shared._WF.Wolfmed.Wounds;
+using Content.Shared._WG.Wolfmed.Wounds;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.FixedPoint;

@@ -1,2 +1,2 @@
-ent-WFSurgeryRepairSynthCore = Ремонт ядра синтетика
-ent-WFSurgeryStepRepairSynthCore = Перепрошить ядро синтетика
+ent-WGSurgeryRepairSynthCore = Ремонт ядра синтетика
+ent-WGSurgeryStepRepairSynthCore = Перепрошить ядро синтетика

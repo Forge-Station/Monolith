@@ -3,15 +3,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairChassisEyes
+  id: WGSurgeryRepairChassisEyes
   name: Repair Optics
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepOpenServicePanel
-    - WFSurgeryStepRepairChassisEyes
-    - WFSurgeryStepCloseServicePanel
+    - WGSurgeryStepOpenServicePanel
+    - WGSurgeryStepRepairChassisEyes
+    - WGSurgeryStepCloseServicePanel
   - type: SurgeryPartCondition
     part: Head
   - type: WolfmedSurgeryOrganDamagedCondition
@@ -22,15 +22,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairChassisPump
+  id: WGSurgeryRepairChassisPump
   name: Repair Pump
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepOpenServicePanel
-    - WFSurgeryStepRepairChassisPump
-    - WFSurgeryStepCloseServicePanel
+    - WGSurgeryStepOpenServicePanel
+    - WGSurgeryStepRepairChassisPump
+    - WGSurgeryStepCloseServicePanel
   - type: SurgeryPartCondition
     part: Torso
   - type: WolfmedSurgeryOrganDamagedCondition
@@ -42,15 +42,15 @@
 # A synth keeps its pump in the heart slot.
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairSynthPump
+  id: WGSurgeryRepairSynthPump
   name: Repair Pump
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepOpenServicePanel
-    - WFSurgeryStepRepairSynthPump
-    - WFSurgeryStepCloseServicePanel
+    - WGSurgeryStepOpenServicePanel
+    - WGSurgeryStepRepairSynthPump
+    - WGSurgeryStepCloseServicePanel
   - type: SurgeryPartCondition
     part: Torso
   - type: WolfmedSurgeryOrganDamagedCondition
@@ -61,7 +61,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepOpenServicePanel
+  id: WGSurgeryStepOpenServicePanel
   name: Unbolt the service panel
   categories: [ HideSpawnMenu ]
   components:
@@ -78,7 +78,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepRepairChassisBase
+  id: WGSurgeryStepRepairChassisBase
   name: Re-calibrate the component
   abstract: true
   categories: [ HideSpawnMenu ]
@@ -94,8 +94,8 @@
   - type: SurgeryStepEmoteEffect
 
 - type: entity
-  parent: WFSurgeryStepRepairChassisBase
-  id: WFSurgeryStepRepairChassisEyes
+  parent: WGSurgeryStepRepairChassisBase
+  id: WGSurgeryStepRepairChassisEyes
   name: Re-calibrate the optics
   categories: [ HideSpawnMenu ]
   components:
@@ -104,8 +104,8 @@
     amount: 5
 
 - type: entity
-  parent: WFSurgeryStepRepairChassisBase
-  id: WFSurgeryStepRepairChassisPump
+  parent: WGSurgeryStepRepairChassisBase
+  id: WGSurgeryStepRepairChassisPump
   name: Re-calibrate the pump
   categories: [ HideSpawnMenu ]
   components:
@@ -114,8 +114,8 @@
     amount: 5
 
 - type: entity
-  parent: WFSurgeryStepRepairChassisBase
-  id: WFSurgeryStepRepairSynthPump
+  parent: WGSurgeryStepRepairChassisBase
+  id: WGSurgeryStepRepairSynthPump
   name: Re-calibrate the pump
   categories: [ HideSpawnMenu ]
   components:
@@ -125,7 +125,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepCloseServicePanel
+  id: WGSurgeryStepCloseServicePanel
   name: Weld the service panel shut
   categories: [ HideSpawnMenu ]
   components:

@@ -3,15 +3,15 @@
 
 - type: entity
   parent: Tourniquet
-  id: WFWolfmedTourniquetBorg
+  id: WGWolfmedTourniquetBorg
   suffix: Borg
   components:
   - type: Tourniquet
     consumed: false
 
 - type: entity
-  parent: WFWolfmedSplint
-  id: WFWolfmedSplintBorg
+  parent: WGWolfmedSplint
+  id: WGWolfmedSplintBorg
   suffix: Borg
   components:
   - type: WolfmedSplint

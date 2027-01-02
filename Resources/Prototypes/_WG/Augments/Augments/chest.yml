@@ -1,0 +1,119 @@
+- type: wgAugment
+  id: WGAugmentCyberChest
+  name: wg-augment-cyber-chest
+  description: wg-augment-cyber-chest-desc
+  icon: { sprite: Objects/Specific/Robotics/cyborg_parts.rsi, state: borg_chest }
+  slot: Chest
+  kind: Plating
+  styled: true
+  implantSlots: 3
+  price: 400000
+
+- type: wgAugment
+  id: WGAugmentDermalArmor
+  name: wg-augment-dermal-armor
+  description: wg-augment-dermal-armor-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: armor-chest }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonDermalArmorPDV
+  price: 600000
+
+- type: wgAugment
+  id: WGAugmentHaloBurst
+  name: wg-augment-halo-burst
+  description: wg-augment-halo-burst-desc
+  icon: { sprite: Objects/Weapons/Grenades/shrapnelgrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WGAutosurgeonHaloBurst
+  price: 2500000
+  order: 20
+
+- type: wgAugment
+  id: WGAugmentHaloStun
+  name: wg-augment-halo-stun
+  description: wg-augment-halo-stun-desc
+  icon: { sprite: Objects/Weapons/Grenades/stingergrenade.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WGAutosurgeonHaloStun
+  price: 1500000
+  order: 20
+
+- type: wgAugment
+  id: WGAugmentMuscleFibers
+  name: wg-augment-muscle-fibers
+  description: wg-augment-muscle-fibers-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: muscule }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: AutosurgeonMuscleFibersMieyo
+  price: 500000
+
+- type: wgAugment
+  id: WGAugmentOpticalCamo
+  name: wg-augment-optical-camo
+  description: wg-augment-optical-camo-desc
+  icon: { sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon } # WOLFGATE(Augments): mod_modules.rsi is not in this repo
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WGAutosurgeonOpticalCamo
+  price: 1500000
+  order: 20
+
+- type: wgAugment
+  id: WGAugmentShoulderCannon
+  name: wg-augment-shoulder-cannon
+  description: wg-augment-shoulder-cannon-desc
+  icon: { sprite: _WG/Augments/shoulder_cannon.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WGAutosurgeonShoulderCannon
+  price: 2000000
+  order: 20
+
+- type: wgAugment
+  id: WGAugmentAdrenalBooster
+  name: wg-augment-adrenal-booster
+  description: wg-augment-adrenal-booster-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: booster }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WGAutosurgeonAdrenalBooster
+  price: 600000
+  speciesBlacklist: [ Oni ]
+
+- type: wgAugment
+  id: WGAugmentHoloProjector
+  name: wg-augment-holo-projector
+  description: wg-augment-holo-projector-desc
+  icon: { sprite: _WG/Augments/holo_projector.rsi, state: icon }
+  slot: Chest
+  kind: Upgrade
+  autosurgeon: WGAutosurgeonHoloProjector
+  price: 800000
+
+- type: wgAugment
+  id: WGAugmentNutrimentPump
+  name: wg-augment-nutriment-pump
+  description: wg-augment-nutriment-pump-desc
+  icon: { sprite: _WG/Augments/implants.rsi, state: nutriment_pump }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WGAutosurgeonNutrimentPump
+  price: 200000
+
+- type: wgAugment
+  id: WGAugmentReviver
+  name: wg-augment-reviver
+  description: wg-augment-reviver-desc
+  icon: { sprite: _WG/Augments/implants.rsi, state: reviver }
+  slot: Chest
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WGAutosurgeonReviver
+  price: 1200000

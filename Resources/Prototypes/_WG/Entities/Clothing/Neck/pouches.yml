@@ -1,0 +1,123 @@
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCDropPouchDropPouch
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCDropPouchDropPouchBlack
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch_black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch_black.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCDropPouchDropPouchRcm
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch_rcm.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/drop_pouch_rcm.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCDropPouchGrenadePouch
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/grenade_pouch.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/grenade_pouch.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCDropPouchMl66aPouch
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/ml66a_pouch.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/drop_pouch/ml66a_pouch.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCLegPouch
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/leg_pouch/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/leg_pouch/black.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: black
+      look: WGRMCLookLegPouchBlack
+    - name: classic
+      look: WGRMCLookLegPouchClassic
+    - name: desert
+      look: WGRMCLookLegPouchDesert
+    - name: jungle
+      look: WGRMCLookLegPouchJungle
+    - name: snow
+      look: WGRMCLookLegPouchSnow
+    - name: urban
+      look: WGRMCLookLegPouchUrban
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCArmorPouchesMag
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/mag.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/mag.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCArmorPouchesDrum
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/drum.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/drum.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCArmorPouchesNade
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/nade.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/nade.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCArmorPouchesShell
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/shell.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/shell.rsi
+
+- type: entity
+  parent: WGRMCNeckPouchBase
+  id: WGRMCArmorPouchesPouch
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/pouch.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armor_pouches/pouch.rsi

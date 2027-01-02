@@ -1,0 +1,69 @@
+# A TSF patrol ship has been jumped by pirates and calls for backup. Shoot the pirates and the TSF ship takes you
+# for an ally and pays when they are beaten; TSF players get military credits as well. Shoot the TSF ship and the
+# pirates leave you be, but they pay nothing: what you can take off the wreck is the reward.
+- type: wgEncounter
+  id: WGEncounterBackupRequest
+  leash: 2500
+  name: wg-encounter-name-backup
+  announcement: wg-encounter-announce-backup
+  announceOnRadio: true
+  announcer: patrol
+  start: Scheduled
+  category: Distress
+  cost: 3
+  weight: 2
+  minPlayers: 3
+  cooldown: 2700
+  duration: 2700
+  startRadius: 2000
+  minDistance: 2500
+  maxDistance: 4000
+  rewards:
+  - side: tsf
+    spesos: 48000
+    credits: 30
+    creditEntity: FederationMilitaryCredit1
+    creditCompanies: [ TSF, TSFCivilian ]
+    thanks: wg-encounter-reward-thanks-tsf
+  ships:
+  - key: patrol
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    side: tsf
+    faction: TSFMC
+    company: TSF
+    profile: WGCrewProfileTsf
+    objectives:
+    - kind: Attack
+      target: raider
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    offset: 0, 500
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    deckhands: 3
+    objectives:
+    - kind: Attack
+      target: patrol
+  - key: wing
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 180, 520
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    objectives:
+    - kind: Attack
+      target: patrol

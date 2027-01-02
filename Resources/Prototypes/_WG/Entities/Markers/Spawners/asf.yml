@@ -1,0 +1,39 @@
+- type: entity
+  parent: SpawnPointJobBase
+  id: WGAsfSpawnPointEnvoy
+  components:
+  - type: SpawnPoint
+    job_id: WGAsfEnvoy
+  - type: Sprite
+    sprite: _WG/Asf/Structures/Banners/federation.rsi
+    state: asf-federation-banner
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: WGAsfSpawnPointEnforcer
+  components:
+  - type: SpawnPoint
+    job_id: WGAsfEnforcer
+  - type: Sprite
+    sprite: _WG/Asf/Structures/Banners/federation.rsi
+    state: asf-federation-banner
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: WGAsfSpawnPointFieldResearcher
+  components:
+  - type: SpawnPoint
+    job_id: WGAsfFieldResearcher
+  - type: Sprite
+    sprite: _WG/Asf/Structures/Banners/federation.rsi
+    state: asf-federation-banner
+
+- type: entity
+  parent: SpawnPointJobBase
+  id: WGAsfSpawnPointColonist
+  components:
+  - type: SpawnPoint
+    job_id: WGAsfColonist
+  - type: Sprite
+    sprite: _WG/Asf/Structures/Banners/federation.rsi
+    state: asf-federation-banner

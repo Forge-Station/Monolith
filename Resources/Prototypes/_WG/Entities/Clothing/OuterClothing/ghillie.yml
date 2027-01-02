@@ -1,0 +1,33 @@
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCGhillie
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/ghillie/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/ghillie/jungle.rsi
+  - type: WGGhillieSuit
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookGhillieJungle
+    - name: desert
+      look: WGRMCLookGhillieDesert
+    - name: snow
+      look: WGRMCLookGhillieSnow
+    - name: urban
+      look: WGRMCLookGhillieUrban
+    - name: classic
+      look: WGRMCLookGhillieClassic
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCGhillieUDEP
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/ghillie_udep.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/ghillie_udep.rsi
+  - type: WGGhillieSuit

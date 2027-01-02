@@ -1,0 +1,15 @@
+- type: latheRecipe
+  id: WGSectorBeaconFlatpack
+  result: WGSectorBeaconFlatpack
+  categories:
+  - Tools
+  completetime: 8
+  materials:
+    Steel: 2000
+    Glass: 800
+    Gold: 400
+    Silver: 200
+- type: latheRecipePack
+  id: WGSectorBeaconPack
+  recipes:
+  - WGSectorBeaconFlatpack

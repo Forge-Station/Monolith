@@ -1,0 +1,55 @@
+- type: biomeTemplate
+  id: WGThrasciasSlimeZone
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGThrasciasSlimePatch
+    threshold: 0.7
+    noise: { seed: 431, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WGCavernSlimeZoneThrascias
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGCavernSlimeGrottoThrascias
+    threshold: 0.67
+    noise: { seed: -7506, noiseType: OpenSimplex2, frequency: 0.03 }
+# The rime ends at the crystal field: the pools' noise turned over, so the tile is laid only below the field's threshold.
+- type: biomeTemplate
+  id: WGThrasciasSlimePatch
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGFloorThrasciasRimeIce
+    invert: true
+    threshold: -0.9
+    noise: { seed: 3, noiseType: OpenSimplex2, frequency: 0.004, fractalType: Ridged, octaves: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGFloorThrasciasRimeIce]
+    entities: [WGThrasciasRimeMound, WGThrasciasRimeMoundSmall]
+    threshold: 0.88
+    noise: { seed: 433, noiseType: OpenSimplex2, frequency: 1 }
+# An ice-gallery grotto: rime floor lit by rime thistles and crystals, with a plasma lake under the surface's.
+- type: biomeTemplate
+  id: WGCavernSlimeGrottoThrascias
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGCavernFloorThrasciasRimeIce
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorThrasciasRimeIce]
+    entities: [WGCavernRimeThistle]
+    threshold: 0.88
+    noise: { seed: 435, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorThrasciasRimeIce]
+    entities: [CrystalCyan, CrystalBlue]
+    threshold: 0.95
+    noise: { seed: 436, noiseType: OpenSimplex2, frequency: 2.5 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorThrasciasRimeIce]
+    entities: [WGThrasciasRimeMound, WGThrasciasRimeMoundSmall]
+    threshold: 0.9
+    noise: { seed: 434, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorThrasciasRimeIce]
+    entities: [FloorLiquidPlasmaEntity]
+    threshold: 0.95
+    noise: { seed: -7934, noiseType: OpenSimplex2, frequency: 0.004, fractalType: Ridged, octaves: 1 }

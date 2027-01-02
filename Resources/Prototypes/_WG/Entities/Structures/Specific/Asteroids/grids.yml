@@ -1,0 +1,55 @@
+# region Grids
+- type: entity
+  id: WGAsteroidGridBase
+  abstract: true
+  name: asteroid
+  components:
+  - type: MapGrid
+  - type: LinkedLifecycleGridParent
+  - type: GCAbleObject
+    queue: WGAsteroids
+  - type: ProtectedGrid
+    preventFloorRemoval: true
+    preventFloorPlacement: true
+    preventRCDUse: true
+    preventArtifactTriggers: true
+  - type: IFF
+    flags: HideLabel, HideLabelAlways, AlwaysShowColor
+    color: "#d67e27"
+  - type: WGAdminRadarUnlabelled
+  - type: WGAsteroidGridVisuals
+  - type: DetectedAtRangeMultiplier
+    visualBias: 1024
+
+- type: entity
+  parent: WGAsteroidGridBase
+  id: WGAsteroidSmall
+  suffix: Small
+  components:
+  - type: WGAsteroidGrid
+    rock: WGAsteroidRockSmall
+
+- type: entity
+  parent: WGAsteroidGridBase
+  id: WGAsteroidMedium
+  suffix: Medium
+  components:
+  - type: WGAsteroidGrid
+    rock: WGAsteroidRockMedium
+
+- type: entity
+  parent: WGAsteroidGridBase
+  id: WGAsteroidLarge
+  suffix: Large
+  components:
+  - type: WGAsteroidGrid
+    rock: WGAsteroidRockLarge
+
+- type: entity
+  parent: WGAsteroidGridBase
+  id: WGAsteroidHuge
+  suffix: Huge
+  components:
+  - type: WGAsteroidGrid
+    rock: WGAsteroidRockHuge
+# endregion

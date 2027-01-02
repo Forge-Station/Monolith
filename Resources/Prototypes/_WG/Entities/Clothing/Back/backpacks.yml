@@ -1,0 +1,19 @@
+#region Asf
+- type: entity
+  parent: ClothingBackpack
+  id: WGAsfClothingBackpack
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Back/backpack.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Back/backpack.rsi
+
+# WOLFGATE(Asf): satchel was referenced by the ASF loadout and vendor but never defined
+- type: entity
+  parent: ClothingBackpackSatchel
+  id: WGAsfClothingBackpackSatchel
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Back/satchel.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Back/satchel.rsi

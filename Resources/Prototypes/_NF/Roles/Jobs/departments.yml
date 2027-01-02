@@ -35,7 +35,7 @@
   weight: 115 # Mono
   roles:
   - PirateCaptain
-  - WFPdvJarrah # WOLFGATE(PdvMedic): PDV field medic
+  - WGPdvJarrah # WOLFGATE(PdvMedic): PDV field medic
   - Pirate
   # - PdvBorg # Forge-Change: moved to the Empire department
   - PDVTarkhan

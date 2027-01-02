@@ -1,0 +1,13 @@
+- type: entity
+  parent: MarkerBase
+  id: WGAugmentScavengeSpawner
+  name: scavenged augment spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
+      state: r_arm-combined
+  - type: WGAugmentScavengeSpawner
+    table: !type:NestedSelector
+      tableId: WGAugmentScavengeTable

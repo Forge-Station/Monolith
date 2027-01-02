@@ -1,0 +1,23 @@
+- type: latheRecipe
+  parent: BaseGoldCircuitboardRecipe
+  id: WGWeaponTurretMiningBeamCircuitboard
+  result: WGWeaponTurretMiningBeamCircuitboard
+  completetime: 8
+  materials:
+    Steel: 1500
+    Plasteel: 600
+    Glass: 1000
+    Gold: 500
+    Silver: 400
+    Plasma: 800
+- type: latheRecipe
+  parent: BaseCircuitboardRecipe
+  id: WGWeaponTurretMiningLaserSmallCircuitboard
+  result: WGWeaponTurretMiningLaserSmallCircuitboard
+  completetime: 6
+  materials:
+    Steel: 600
+    Glass: 500
+    Plastic: 300
+    Gold: 200
+    Plasma: 300

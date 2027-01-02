@@ -4,7 +4,7 @@ using Content.Server.Mind;
 using Content.Server.Roles.Jobs;
 using Content.Shared._NF.Bank.BUI;
 using Content.Shared._NF.Bank.Components;
-using Content.Shared._WF.StationRoles;
+using Content.Shared._WG.StationRoles;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Server.Popups;
@@ -102,7 +102,7 @@ public sealed partial class AutoSalarySystem : EntitySystem
     }
 
     /// <summary>
-    /// A <see cref="WfStationSalaryPrototype"/> keyed by the job id pays hourly and, when the account
+    /// A <see cref="WgStationSalaryPrototype"/> keyed by the job id pays hourly and, when the account
     /// name is a sector account, draws that wage first. Otherwise the job's own salary is used.
     /// </summary>
     private bool TryGetPay(EntityUid body, out string jobId, out int wage, out TimeSpan interval, out SectorBankAccount? account)
@@ -116,7 +116,7 @@ public sealed partial class AutoSalarySystem : EntitySystem
             return false;
 
         jobId = job.ID;
-        if (_proto.TryIndex<WfStationSalaryPrototype>(job.ID, out var salary))
+        if (_proto.TryIndex<WgStationSalaryPrototype>(job.ID, out var salary))
         {
             wage = salary.Wage;
             if (!string.IsNullOrWhiteSpace(salary.Account)

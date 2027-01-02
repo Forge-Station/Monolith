@@ -881,7 +881,7 @@ public sealed partial class ChatUIController : UIController
         }
 
         // WOLFGATE(WolfChem) START: chat seen through the local player's high, before tags split the message text
-        if (_ent.EntitySysManager.TryGetEntitySystem<Content.Client._WF.WolfChem.Narcotics.WFDrugChatSystem>(out var drugChat))
+        if (_ent.EntitySysManager.TryGetEntitySystem<Content.Client._WG.WolfChem.Narcotics.WGDrugChatSystem>(out var drugChat))
             drugChat.Distort(msg);
         // WOLFGATE END
 

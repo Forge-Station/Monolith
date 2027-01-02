@@ -12,11 +12,11 @@
     body_dragonwings_BEHIND: body_dragonwings_FRONT
     body_dragonwings_membrane_BEHIND: body_dragonwings_membrane_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - split art
     state: body_dragonwings_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - split art
     state: body_dragonwings_membrane_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - south frame on TailBehind
     state: body_dragonwings_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_RMC14/Mobs/Customization/reptilian.rsi # WOLFGATE - south frame on TailBehind
     state: body_dragonwings_membrane_BEHIND

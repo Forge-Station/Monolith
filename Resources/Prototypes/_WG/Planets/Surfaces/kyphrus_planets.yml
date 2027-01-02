@@ -1,0 +1,194 @@
+# Remaining Kyphrus worlds, on existing art and biome templates; gravity and temperature are gameplay tuning.
+# Thrascias deliberately has a solid frozen surface despite its ice-giant sector sprite.
+# No biome marker layers: ore comes from the Mono ore spawners each biome lays (see planet_surfaces.yml).
+
+- type: wgPlanetSurface
+  id: WGSurfaceFervidus
+  planetType: PlanetFervidus
+  ground: WGFervidusSurface
+  airLayers: 3
+  cloudLayer: false
+  orbitRange: 2000
+  buildAtRoundStart: true
+  sanctioned: true
+  climate: wg-planet-scan-climate-fervidus
+  hazards:
+  - wg-planet-scan-hazard-ash-storms
+  - wg-planet-scan-hazard-lava
+  - wg-planet-scan-hazard-wildlife
+  gravity: 0.9
+  radius: 256
+  pois: WGPoisFervidus
+  seed: 20260914
+  networkComponents:
+  - type: MapAtmosphere
+    space: false
+    mixture:
+      volume: 2500
+      immutable: true
+      temperature: 373.15
+      moles: [0, 75, 25]
+  groundComponents:
+  - type: CEZLevelRoof
+  - type: CEZGroundLayer
+  airComponents:
+  - type: MapLight
+    ambientLightColor: "#a87866"
+  - type: Gravity
+    enabled: true
+    inherent: true
+  orbitComponents:
+  - type: MapLight
+    ambientLightColor: "#2a3340"
+- type: planet
+  id: WGFervidusSurface
+  biome: WGBiomeFervidus
+  mapName: wg-planet-fervidus-surface
+  mapLight: "#c48b71"
+  atmosphere:
+    volume: 2500
+    immutable: true
+    temperature: 373.15
+    moles: [0, 75, 25]
+- type: wgPlanetSurface
+  id: WGSurfaceMerak
+  planetType: PlanetMerak
+  ground: WGMerakSurface
+  airLayers: 3
+  cloudLayer: false
+  orbitRange: 2000
+  buildAtRoundStart: true
+  sanctioned: true
+  climate: wg-planet-scan-climate-merak
+  hazards:
+  - wg-planet-scan-hazard-dust-storms
+  - wg-planet-scan-hazard-wildlife
+  gravity: 1.15
+  radius: 320
+  pois: WGPoisMerak
+  seed: 20260915
+  networkComponents:
+  - type: MapAtmosphere
+    space: false
+    mixture:
+      volume: 2500
+      immutable: true
+      # 32 C: the climate's afternoon swing, dust season and sandstorms add 18, short of where animals burn (MerakHeatTest).
+      temperature: 305.15
+      moles: [21.824879, 82.10312]
+  groundComponents:
+  - type: CEZLevelRoof
+  - type: CEZGroundLayer
+  airComponents:
+  - type: MapLight
+    ambientLightColor: "#c4ab80"
+  - type: Gravity
+    enabled: true
+    inherent: true
+  orbitComponents:
+  - type: MapLight
+    ambientLightColor: "#2a3340"
+- type: planet
+  id: WGMerakSurface
+  biome: WGBiomeMerak
+  mapName: wg-planet-merak-surface
+  mapLight: "#dfc396"
+  atmosphere:
+    volume: 2500
+    immutable: true
+    temperature: 305.15
+    moles: [21.824879, 82.10312]
+- type: wgPlanetSurface
+  id: WGSurfaceAerumna
+  planetType: PlanetAerumna
+  ground: WGAerumnaSurface
+  airLayers: 3
+  cloudLayer: false
+  orbitRange: 2000
+  buildAtRoundStart: true
+  sanctioned: true
+  climate: wg-planet-scan-climate-aerumna
+  hazards:
+  - wg-planet-scan-hazard-wildlife
+  gravity: 3
+  radius: 192
+  pois: WGPoisAerumna
+  seed: 20260916
+  networkComponents:
+  - type: MapAtmosphere
+    space: false
+    mixture:
+      volume: 2500
+      immutable: true
+      temperature: 285.15
+      moles: [5, 70, 25]
+  groundComponents:
+  - type: CEZLevelRoof
+  - type: CEZGroundLayer
+  airComponents:
+  - type: MapLight
+    ambientLightColor: "#998374"
+  - type: Gravity
+    enabled: true
+    inherent: true
+  orbitComponents:
+  - type: MapLight
+    ambientLightColor: "#2a3340"
+- type: planet
+  id: WGAerumnaSurface
+  biome: WGBiomeAerumna
+  mapName: wg-planet-aerumna-surface
+  mapLight: "#9f897e"
+  atmosphere:
+    volume: 2500
+    immutable: true
+    temperature: 285.15
+    moles: [5, 70, 25]
+- type: wgPlanetSurface
+  id: WGSurfaceThrascias
+  planetType: PlanetThrascias
+  ground: WGThrasciasSurface
+  airLayers: 3
+  cloudLayer: false
+  orbitRange: 2000
+  buildAtRoundStart: true
+  sanctioned: true
+  climate: wg-planet-scan-climate-thrascias
+  hazards:
+  - wg-planet-scan-hazard-snowstorms
+  - wg-planet-scan-hazard-plasma
+  - wg-planet-scan-hazard-wildlife
+  gravity: 1.25
+  radius: 256
+  pois: WGPoisThrascias
+  seed: 20260917
+  networkComponents:
+  - type: MapAtmosphere
+    space: false
+    mixture:
+      volume: 2500
+      immutable: true
+      temperature: 180
+      moles: [0, 100]
+  groundComponents:
+  - type: CEZLevelRoof
+  - type: CEZGroundLayer
+  airComponents:
+  - type: MapLight
+    ambientLightColor: "#92afc7"
+  - type: Gravity
+    enabled: true
+    inherent: true
+  orbitComponents:
+  - type: MapLight
+    ambientLightColor: "#2a3340"
+- type: planet
+  id: WGThrasciasSurface
+  biome: WGBiomeThrascias
+  mapName: wg-planet-thrascias-surface
+  mapLight: "#b9d5e8"
+  atmosphere:
+    volume: 2500
+    immutable: true
+    temperature: 180
+    moles: [0, 100]

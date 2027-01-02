@@ -1,6 +1,6 @@
 using System.Numerics;
-using Content.Client._WF.Options; // WOLFGATE(Options)
-using Content.Shared._WF.RMCCore.Input; // WOLFGATE(Xenonids)
+using Content.Client._WG.Options; // WOLFGATE(Options)
+using Content.Shared._WG.RMCCore.Input; // WOLFGATE(Xenonids)
 using Content.Client.Stylesheets;
 using Content.Shared.CCVar;
 using Content.Shared.Input;
@@ -136,7 +136,7 @@ namespace Content.Client.Options.UI.Tabs
             };
             // WOLFGATE END
 
-            WfSearchBar.OnTextChanged += args => KeybindSearch.Filter(KeybindsContainer, args.Text); // WOLFGATE(Options): keybind search bar
+            WgSearchBar.OnTextChanged += args => KeybindSearch.Filter(KeybindsContainer, args.Text); // WOLFGATE(Options): keybind search bar
 
             var first = true;
 

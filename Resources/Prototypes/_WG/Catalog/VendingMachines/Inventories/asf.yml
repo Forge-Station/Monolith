@@ -1,0 +1,26 @@
+- type: vendingMachineInventory
+  id: WGAsfDrobeInventory
+  startingInventory:
+    WGAsfClothingBackpack: 10
+    WGAsfClothingBackpackSatchel: 10
+    WGAsfClothingBackpackDuffel: 10
+    WGAsfClothingUniformService: 20
+    WGAsfClothingUniformColonist: 20
+    WGAsfClothingUniformResearcher: 20
+    WGAsfClothingUniformCasual: 20
+    WGAsfClothingUniformMedic: 10
+    WGAsfClothingUniformFormal: 10
+    WGAsfClothingHeadBeret: 15
+    WGAsfClothingHeadCap: 15
+    WGAsfClothingHeadHat: 10
+    WGAsfClothingNeckCapelet: 10
+    WGAsfClothingNeckCape: 10
+    WGAsfClothingOuterGreatcoat: 10
+    WGAsfClothingOuterCoatLab: 10
+    WGAsfClothingOuterRobe: 10
+    WGAsfClothingOuterParade: 5
+    WGAsfClothingOuterEVA: 5
+    WGAsfClothingHeadEVA: 5
+    WGAsfClothingShoesBoots: 20
+    WGAsfClothingHandsGloves: 20
+    WGAsfClothingHeadset: 20

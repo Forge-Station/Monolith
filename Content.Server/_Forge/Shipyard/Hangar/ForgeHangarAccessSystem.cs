@@ -1,8 +1,8 @@
 using System.Linq;
-using Content.Server._WF.ShipAccess;
+using Content.Server._WG.ShipAccess;
 using Content.Server.StationRecords;
 using Content.Server.StationRecords.Systems;
-using Content.Shared._WF.ShipAccess;
+using Content.Shared._WG.ShipAccess;
 using Content.Shared.GameTicking;
 using Content.Shared.StationRecords;
 using Robust.Server.Player;
@@ -22,11 +22,11 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
 
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private StationRecordsSystem _records = default!;
-    [Dependency] private WFShipAccessSystem _access = default!;
-    [Dependency] private WFShipAccessServerSystem _shipAccess = default!;
+    [Dependency] private WGShipAccessSystem _access = default!;
+    [Dependency] private WGShipAccessServerSystem _shipAccess = default!;
 
     /// <summary>Which account's character each record key was issued to this round.</summary>
-    private readonly Dictionary<WFShipAccessKey, (NetUserId User, string Name)> _issued = new();
+    private readonly Dictionary<WGShipAccessKey, (NetUserId User, string Name)> _issued = new();
 
     public override void Initialize()
     {
@@ -50,7 +50,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
 
         _issued[key] = (user, name);
 
-        var query = EntityQueryEnumerator<ForgeHangarTrustedComponent, WFShipAccessComponent>();
+        var query = EntityQueryEnumerator<ForgeHangarTrustedComponent, WGShipAccessComponent>();
         while (query.MoveNext(out var grid, out var trusted, out var access))
         {
             Admit((grid, access), trusted, user, name, body);
@@ -64,7 +64,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
     public List<HangarTrustedPerson> Capture(EntityUid grid)
     {
         var result = new List<HangarTrustedPerson>();
-        if (TryComp<WFShipAccessComponent>(grid, out var access))
+        if (TryComp<WGShipAccessComponent>(grid, out var access))
         {
             var guest = Loc.GetString("ship-access-label-guest");
             foreach (var entry in access.AllowList)
@@ -116,7 +116,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
         var trusted = EnsureComp<ForgeHangarTrustedComponent>(grid);
         trusted.Pending = people.ToList();
 
-        if (!TryComp<WFShipAccessComponent>(grid, out var access))
+        if (!TryComp<WGShipAccessComponent>(grid, out var access))
             return;
 
         foreach (var session in _player.Sessions)
@@ -126,7 +126,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
         }
     }
 
-    private void Admit(Entity<WFShipAccessComponent> ship, ForgeHangarTrustedComponent trusted, NetUserId user, string name, EntityUid body)
+    private void Admit(Entity<WGShipAccessComponent> ship, ForgeHangarTrustedComponent trusted, NetUserId user, string name, EntityUid body)
     {
         var index = trusted.Pending.FindIndex(p => p.UserId == user.UserId && p.CharacterName == name);
         if (index < 0 || !_access.TryGetWornCard(body, out var card) || !_access.TryGetKey(card, out var key))
@@ -140,7 +140,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
         var children = Transform(ship.Owner).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (HasComp<WFDoorAccessRuleComponent>(child) && person.Doors.Any(door => IsAt(child, door)))
+            if (HasComp<WGDoorAccessRuleComponent>(child) && person.Doors.Any(door => IsAt(child, door)))
                 _shipAccess.SetDoorPlayer(ship, child, key, true);
         }
 
@@ -151,7 +151,7 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
     /// Finds the player behind a listed key. A key that moved since spawn, as a ship buyer's does, is matched by
     /// the name on its record.
     /// </summary>
-    private bool TryIdentify(WFShipAccessKey key, out NetUserId user, out string name)
+    private bool TryIdentify(WGShipAccessKey key, out NetUserId user, out string name)
     {
         if (_issued.TryGetValue(key, out var issued))
         {
@@ -172,13 +172,13 @@ public sealed partial class ForgeHangarAccessSystem : EntitySystem
         return true;
     }
 
-    private List<HangarDoorRef> DoorsListing(EntityUid grid, WFShipAccessKey key)
+    private List<HangarDoorRef> DoorsListing(EntityUid grid, WGShipAccessKey key)
     {
         var doors = new List<HangarDoorRef>();
         var children = Transform(grid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (!TryComp<WFDoorAccessRuleComponent>(child, out var rule) || !rule.Players.Contains(key))
+            if (!TryComp<WGDoorAccessRuleComponent>(child, out var rule) || !rule.Players.Contains(key))
                 continue;
 
             var position = Transform(child).LocalPosition;

@@ -1,4 +1,4 @@
-using Content.Shared._WF.CustomMarkings;
+using Content.Shared._WG.CustomMarkings;
 
 namespace Content.Shared._Forge.Protogen;
 

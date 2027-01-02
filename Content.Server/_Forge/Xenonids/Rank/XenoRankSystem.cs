@@ -1,7 +1,7 @@
 using Content.Server.Players.PlayTimeTracking;
 using Content.Shared._Forge.CCVars;
-using Content.Shared._WF.Xenonids;
-using Content.Shared._WF.Xenonids.Rank;
+using Content.Shared._WG.Xenonids;
+using Content.Shared._WG.Xenonids.Rank;
 using Content.Shared.Mind;
 using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Roles;

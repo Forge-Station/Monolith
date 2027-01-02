@@ -4,8 +4,8 @@
 # breathing and drains the brain). The liver clears it slowly; antitoxin clears it fast.
 - type: wolfmedConsciousnessCause
   id: Toxin
-  alertDowned: WFWolfmedDownedToxin
-  alertOut: WFWolfmedOutToxin
+  alertDowned: WGWolfmedDownedToxin
+  alertOut: WGWolfmedOutToxin
   blockerName: wolfmed-cause-toxin
   titleDowned: wolfmed-cause-toxin-title
   titleOut: wolfmed-cause-toxin-title-out
@@ -22,7 +22,7 @@
 # Radiation sickness: Downed past wolfmed.consc_rad_down. It never knocks out; it kills through the blood.
 - type: wolfmedConsciousnessCause
   id: Radiation
-  alertDowned: WFWolfmedDownedRadiation
+  alertDowned: WGWolfmedDownedRadiation
   blockerName: wolfmed-cause-radiation
   titleDowned: wolfmed-cause-radiation-title
   symptom: wolfmed-cause-radiation-symptom
@@ -36,8 +36,8 @@
 # cold is the Arrest cause with its own source.
 - type: wolfmedConsciousnessCause
   id: Cold
-  alertDowned: WFWolfmedDownedCold
-  alertOut: WFWolfmedOutCold
+  alertDowned: WGWolfmedDownedCold
+  alertOut: WGWolfmedOutCold
   blockerName: wolfmed-cause-cold
   titleDowned: wolfmed-cause-cold-title
   titleOut: wolfmed-cause-cold-title-out
@@ -55,8 +55,8 @@
 # Heat exhaustion (Downed) and heat stroke (Unconscious, with its own brain drain). A fire's grace only delays it.
 - type: wolfmedConsciousnessCause
   id: Heat
-  alertDowned: WFWolfmedDownedHeat
-  alertOut: WFWolfmedOutHeat
+  alertDowned: WGWolfmedDownedHeat
+  alertOut: WGWolfmedOutHeat
   blockerName: wolfmed-cause-heat
   titleDowned: wolfmed-cause-heat-title
   titleOut: wolfmed-cause-heat-title-out
@@ -75,7 +75,7 @@
 # sepsis under the line. Not Dying: only the organ damage that follows kills, through the failing lungs.
 - type: wolfmedConsciousnessCause
   id: SepticShock
-  alertOut: WFWolfmedOutSepticShock
+  alertOut: WGWolfmedOutSepticShock
   blockerName: wolfmed-cause-septicshock
   titleOut: wolfmed-cause-septicshock-title-out
   symptom: wolfmed-cause-septicshock-symptom

@@ -5,7 +5,7 @@ using System.Reflection; // Forge-Change
 using System.Threading; // WOLFGATE: AsyncLocal for the returned-pair guard
 using Content.Client.IoC;
 using Content.Client.Parallax.Managers;
-//using Content.IntegrationTests.Tests._WF.Vehicles;
+//using Content.IntegrationTests.Tests._WG.Vehicles;
 using Content.Client.Sprite;
 using Content.IntegrationTests.Tests.Destructible;
 using Content.IntegrationTests.Tests.DeviceNetwork;
@@ -86,7 +86,7 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair, IAsyncDis
 
     protected override async Task ApplySettings(IIntegrationInstance instance, PairSettings n)
     {
-        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WF.") == true; // Forge-Change
+        var wolfgate = TestContext.CurrentContext.Test.ClassName?.Contains(".Tests._WG.") == true; // Forge-Change
         var next = (PoolSettings)n;
         await base.ApplySettings(instance, next);
         var cfg = instance.CfgMan;

@@ -15,8 +15,8 @@
   icon: JobIconGodfather
   alwaysUseSpawner: true
   supervisors: job-supervisors-nobody
-  # WOLFGATE(ReaverCampaign): Underground crew fly the neutral WFUnderground company, so the Reavers leave them alone
-  assignedCompany: WFUnderground
+  # WOLFGATE(ReaverCampaign): Underground crew fly the neutral WGUnderground company, so the Reavers leave them alone
+  assignedCompany: WGUnderground
   displayWeight: 150
   accessGroups:
   - GeneralAccess

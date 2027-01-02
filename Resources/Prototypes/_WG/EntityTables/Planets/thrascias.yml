@@ -1,0 +1,41 @@
+# ---- Spawner tables, one per region ------------------------------------------------------------------------------
+
+- type: entityTable
+  id: WGFaunaThrasciasTundra
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdSnowGrouse
+      weight: 3
+    - id: WGMobThrasciasPenguin
+      weight: 4
+    - id: WGMobThrasciasSnowFox
+      weight: 3
+    - id: MobArgocyteSlurva
+      weight: 2
+- type: entityTable
+  id: WGFaunaThrasciasIce
+  table: !type:GroupSelector
+    children:
+    - id: WGMobThrasciasFrostBear
+      weight: 4
+    - id: MobArgocyteBarrier
+      weight: 2
+    - id: WGMobThrasciasYeti
+      weight: 1
+- type: entityTable
+  id: WGFaunaThrasciasCrystal
+  table: !type:GroupSelector
+    children:
+    - id: WGMobThrasciasCrystalCrab
+- type: entityTable
+  id: WGFaunaThrasciasBoreal
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdSnowGrouse
+      weight: 2
+    - id: WGMobThrasciasSnowSpider
+      weight: 4
+    - id: WGMobThrasciasSnowFox
+      weight: 1

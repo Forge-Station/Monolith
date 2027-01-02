@@ -1,6 +1,0 @@
-- type: wfAugment
-  id: WFAugmentScrubberLiver
-  slot: Liver
-  kind: Organ
-  organ: WFAugmentScrubberLiver
-  price: 150000

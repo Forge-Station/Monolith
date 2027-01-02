@@ -1,0 +1,119 @@
+# Contractors and their stations. Helios and the Underground post no station work.
+
+- type: wgContractor
+  id: WGContractorCaelPort
+  name: wg-contractor-cael-port
+  description: wg-contractor-cael-port-desc
+  employer: wg-contractor-cael-port-employer
+  color: "#37946e"
+  stations: [ Frontier, Icarus ] # Forge-Change: Icarus is our central station
+  offers: 5
+  order: 0
+
+- type: wgContractor
+  id: WGContractorCaelMarshals
+  name: wg-contractor-cael-marshals
+  description: wg-contractor-cael-marshals-desc
+  employer: wg-contractor-cael-marshals-employer
+  color: "#4d8fd6"
+  stations: [ Frontier, Icarus ] # Forge-Change: Icarus is our central station
+  offers: 3
+  order: 1
+
+- type: wgContractor
+  id: WGContractorMMC
+  name: wg-contractor-mmc
+  description: wg-contractor-mmc-desc
+  employer: wg-contractor-mmc-employer
+  color: "#d9d9d9"
+  stations: [ Hokkaido ]
+  offers: 4
+  order: 2
+
+- type: wgContractor
+  id: WGContractorSevastopol
+  name: wg-contractor-sevastopol
+  description: wg-contractor-sevastopol-desc
+  employer: wg-contractor-sevastopol-employer
+  color: "#009dff"
+  stations: [ Sevastopol ]
+  offers: 3
+  order: 3
+
+- type: wgContractor
+  id: WGContractorStellarBlessing
+  name: wg-contractor-stellar-blessing
+  description: wg-contractor-stellar-blessing-desc
+  employer: wg-contractor-stellar-blessing-employer
+  color: "#5fb0e0"
+  stations: [ TSFMCIndustry ]
+  offers: 3
+  order: 4
+
+- type: wgContractor
+  id: WGContractorHalcyon
+  name: wg-contractor-halcyon
+  description: wg-contractor-halcyon-desc
+  employer: wg-contractor-halcyon-employer
+  color: "#5b7fe0"
+  stations: [ TSFMCHalcyon ]
+  offers: 3
+  order: 5
+
+- type: wgContractor
+  id: WGContractorCamelot
+  name: wg-contractor-camelot
+  description: wg-contractor-camelot-desc
+  employer: wg-contractor-camelot-employer
+  color: "#d0573f"
+  stations: [ USSPCamelot ]
+  offers: 3
+  order: 6
+
+- type: wgContractor
+  id: WGContractorAnomalousLab
+  name: wg-contractor-anomalous-lab
+  description: wg-contractor-anomalous-lab-desc
+  employer: wg-contractor-anomalous-lab-employer
+  color: "#a07fff"
+  stations: [ AnomalousLab ]
+  offers: 3
+  order: 7
+
+# Faction boards: members only.
+
+- type: wgContractor
+  id: WGContractorTSFRequisitions
+  name: wg-contractor-tsf-requisitions
+  description: wg-contractor-tsf-requisitions-desc
+  employer: wg-contractor-tsf-requisitions-employer
+  color: "#6fb6ff"
+  stations: [ TSFMCHalcyon ] # Forge-Change: Forge Halcyon, map TSFChalcyonForge
+  board: TSF
+  companies: [ TSF, TSFHighComm ]
+  offers: 4
+  order: 10
+
+- type: wgContractor
+  id: WGContractorUSSPCommissariat
+  name: wg-contractor-ussp-commissariat
+  description: wg-contractor-ussp-commissariat-desc
+  employer: wg-contractor-ussp-commissariat-employer
+  color: "#d0573f"
+  stations: [ RenegateFortress ] # Forge-Change: ВКР, not Camelot
+  board: Renegate
+  companies: [ Renegates ]
+  offers: 4
+  order: 11
+
+- type: wgContractor
+  id: WGContractorPDVQuartermaster
+  name: wg-contractor-pdv-quartermaster
+  description: wg-contractor-pdv-quartermaster-desc
+  employer: wg-contractor-pdv-quartermaster-employer
+  color: "#d4a83a"
+  stations: [ EmpireOutpost ] # Forge-Change: СИВ, not Helios
+  board: SIV
+  companies: [ Imperial ]
+  offers: 4
+  order: 12

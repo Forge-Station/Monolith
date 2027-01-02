@@ -171,8 +171,8 @@
     fuelCost: 0
     doAfterDelay: 4
     damageContainers:
-    - WFSiliconWolfmed
-    - WFInorganicWolfmed
+    - WGSiliconWolfmed
+    - WGInorganicWolfmed
     damage:
       types:
         Blunt: -15
@@ -744,7 +744,7 @@
   # - type: EarthDigging # Frontier
   - type: Shovel
   - type: ToolTileCompatible # Frontier
-  - type: WFSnowShovel # WOLFGATE(GroundCover): clears snow cover
+  - type: WGSnowShovel # WOLFGATE(GroundCover): clears snow cover
 
 - type: entity
   parent: BaseItem

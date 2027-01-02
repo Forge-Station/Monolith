@@ -2943,7 +2943,7 @@ entities:
     - type: Transform
       pos: 3.5,-10.5
       parent: 1
-- proto: WFAbductCellChair
+- proto: WGAbductCellChair
   entities:
   - uid: 519
     components:

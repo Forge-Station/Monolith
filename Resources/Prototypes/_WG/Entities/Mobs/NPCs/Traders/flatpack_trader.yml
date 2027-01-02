@@ -1,0 +1,16 @@
+- type: entity
+  id: WGTraderFlatpack
+  parent: WGBaseTrader
+  name: Marcus Delgado
+  description: Machine flatpack wholesaler; ships fabricators and station hardware flat-packed.
+  suffix: Trader, Flatpack
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderFlatpackProfile
+  - type: Loadout
+    prototypes: [ WGTraderFlatpackGear ]
+  - type: Trader
+    dialogue: WGTraderFlatpackDialogue
+  - type: TraderShop
+    vendors: [ FlatpackVendPremium ]

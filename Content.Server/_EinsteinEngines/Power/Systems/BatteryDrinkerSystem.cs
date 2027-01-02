@@ -4,7 +4,7 @@ using Content.Shared.DoAfter;
 using Content.Shared.Power.Components;
 using Content.Shared._EinsteinEngines.Silicon;
 using Content.Shared._EinsteinEngines.Silicon.Components; // WOLFGATE
-using Content.Shared._WF.Power; // WOLFGATE
+using Content.Shared._WG.Power; // WOLFGATE
 using Content.Shared.Verbs;
 using Robust.Shared.Utility;
 using Content.Server._EinsteinEngines.Silicon.Charge;

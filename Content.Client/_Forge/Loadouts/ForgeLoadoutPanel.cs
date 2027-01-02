@@ -1,10 +1,10 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client._WF.Loadouts;
+using Content.Client._WG.Loadouts;
 using Content.Client.Lobby;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._NF.Bank;
-using Content.Shared._WF.Roles;
+using Content.Shared._WG.Roles;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;

@@ -1,0 +1,6 @@
+- type: startingGear
+  id: WGCavernGearTrappedMiner
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    head: ClothingHeadHatHardhatYellow
+    shoes: ClothingShoesBootsWork

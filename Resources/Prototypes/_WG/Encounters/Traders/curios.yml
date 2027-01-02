@@ -1,0 +1,34 @@
+# A dealer in antiques and curiosities: one of each, priced to the piece. Two guards.
+- type: wgEncounter
+  id: WGEncounterCuriosTrader
+  name: wg-encounter-name-trader-curios
+  announcement: wg-encounter-announce-trader-curios
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Traffic
+  icon: Coins
+  cost: 1
+  weight: 1
+  cooldown: 3000
+  duration: 3600
+  minDistance: 1500
+  maxDistance: 3000
+  ships:
+  - key: trader
+    navigation: WGCrewNavigationFreight
+    vessel: Kestrel
+    side: trader
+    profile: WGCrewProfileHauler
+    captain: false
+    deckhands: 0
+    guards: 2
+    roles: [ WGCrewPilot, WGCrewDeckhand ]
+    passengers: [ WGTraderCurios ]
+    skill: Regular
+    wander: 4
+    wanderRadius: 2500
+    wanderPause: 300
+    boarding: Ignore
+    docking: Ignore
+    disengage: Deter
+    distress: true

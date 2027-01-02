@@ -1,0 +1,84 @@
+- type: microwaveMealRecipe
+  id: RecipeWGUmbralCapSoup
+  name: umbral cap soup recipe
+  result: FoodSoupMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGUmbralCap: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGOssuaryMarrowCapSoup
+  name: marrow cap soup recipe
+  result: FoodSoupMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGMarrowCap: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGRimeCapSoup
+  name: rime cap soup recipe
+  result: WGFoodSoupFrozenFungus
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGRimeCap: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGCaveCapSoup
+  name: wg-recipe-cave-cap-soup
+  result: WGFoodSoupCaveCap
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGCaveCapMushroom: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGCinderCapSoup
+  name: wg-recipe-cinder-cap-soup
+  result: WGFoodSoupCinderCap
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGCinderCapMushroom: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGMarrowCapSoup
+  name: wg-recipe-marrow-cap-soup
+  result: WGFoodSoupMarrowCap
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGMarrowCapMushroom: 2
+  recipeType:
+  - Oven
+  - Microwave

@@ -1,7 +1,7 @@
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 using Robust.Shared.Prototypes;
@@ -14,7 +14,7 @@ public sealed partial class CompanyHexObjectivesCommand : LocalizedEntityCommand
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private CompanyHexObjectiveSystem _objectives = default!;
-    [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private WGSectorTerritorySystem _territory = default!;
 
     public override string Command => "companyobjectives";
 
@@ -29,8 +29,8 @@ public sealed partial class CompanyHexObjectivesCommand : LocalizedEntityCommand
         }
 
         var company = member.CompanyName;
-        WFSectorFactionPrototype? faction = null;
-        foreach (var proto in _prototypes.EnumeratePrototypes<WFSectorFactionPrototype>())
+        WGSectorFactionPrototype? faction = null;
+        foreach (var proto in _prototypes.EnumeratePrototypes<WGSectorFactionPrototype>())
         {
             if (proto.PlayerBeacons && proto.Company == company)
             {

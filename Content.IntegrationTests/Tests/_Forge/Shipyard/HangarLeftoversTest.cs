@@ -2,7 +2,7 @@
 using System.Linq;
 using Content.Server._Mono.Cleanup;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.Shipyard;
 using Content.Shared.Mind;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Timing;

@@ -1,0 +1,76 @@
+# Cavern wildlife: one marker and one table per world, sharing an id. Markers sit on chamber floors and feed the
+# planet population system, so the planet caps apply below ground too.
+
+- type: entityTable
+  id: WGCavernFaunaAsclepiu
+  table: !type:GroupSelector
+    children:
+    - id: MobBat
+      weight: 5
+    - id: MobFrog
+      weight: 3
+    - id: MobMouse
+      weight: 2
+    - id: MobSnake
+      weight: 2
+    - id: MobGiantSpider
+      weight: 1
+- type: entityTable
+  id: WGCavernFaunaFervidus
+  table: !type:GroupSelector
+    children:
+    - id: WGMobArgocyteSlurvaBasalt
+      weight: 4
+    - id: WGMobArgocyteCrawlerBasalt
+      weight: 4
+    - id: WGMobArgocyteSwiperBasalt
+      weight: 2
+    - id: MobWatcherMagmawing
+      weight: 1
+- type: entityTable
+  id: WGCavernFaunaMerak
+  table: !type:GroupSelector
+    children:
+    - id: MobLizard
+      weight: 3
+    - id: MobSnake
+      weight: 3
+    - id: MobPurpleSnake
+      weight: 1
+    - id: MobGiantSpider
+      weight: 1
+- type: entityTable
+  id: WGCavernFaunaAerumna
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCavernDeepBat
+      weight: 4
+    - id: WGMobCavernUmbralSpider
+      weight: 3
+    - id: MobArgocyteSlurva
+      weight: 3
+- type: entityTable
+  id: WGCavernFaunaThrascias
+  table: !type:GroupSelector
+    children:
+    - id: MobArgocyteSlurva
+      weight: 4
+    - id: MobArgocyteBarrier
+      weight: 2
+    - id: MobPenguin
+      weight: 2
+    - id: MobWatcherIcewing
+      weight: 1
+    - id: MobBearSpace
+      weight: 1
+- type: entityTable
+  id: WGCavernFaunaCarcinoma
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 3
+    - id: WGMobFleshTick
+      weight: 4
+    - id: MobFleshAssimilatedMiner
+      weight: 1

@@ -1,7 +1,7 @@
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Shared._Forge.Leviathans.Components;
 using Content.Shared._Forge.Trade;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Map;
@@ -12,7 +12,7 @@ namespace Content.Server._Forge.Trade;
 public sealed partial class NcContractSystem : EntitySystem
 {
     [Dependency] private readonly MobStateSystem _leviathanHuntMobState = default!;
-    [Dependency] private readonly WFSectorTerritorySystem _leviathanHuntTerritory = default!;
+    [Dependency] private readonly WGSectorTerritorySystem _leviathanHuntTerritory = default!;
 
     private readonly List<EntityUid> _leviathanHuntCandidateScratch = new();
 
@@ -234,8 +234,8 @@ public sealed partial class NcContractSystem : EntitySystem
         if (map == MapId.Nullspace || xform.MapID != map)
             return Loc.GetString("nc-store-contract-leviathan-hunt-callsign-unknown");
 
-        var cell = WFSectorHex.CellOf(_xform.GetWorldPosition(xform), _leviathanHuntTerritory.CellSize);
-        return WFSectorHex.Callsign(cell);
+        var cell = WGSectorHex.CellOf(_xform.GetWorldPosition(xform), _leviathanHuntTerritory.CellSize);
+        return WGSectorHex.Callsign(cell);
     }
 
     private sealed class LeviathanHuntObjectiveHandler : ContractObjectiveHandlerBase

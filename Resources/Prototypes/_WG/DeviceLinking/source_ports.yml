@@ -1,0 +1,4 @@
+- type: sourcePort
+  id: WGDrydockCraneSender
+  name: drydock-port-name-crane-sender
+  description: drydock-port-description-crane-sender

@@ -4,7 +4,7 @@ using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
-using Content.Shared._WF.CCVar;
+using Content.Shared._WG.CCVar;
 using Robust.Client.UserInterface.Controls;
 
 namespace Content.Client.Lobby.UI;
@@ -103,14 +103,14 @@ public sealed partial class HumanoidProfileEditor
         panel.OnCustomJobTitleRequested += job =>
         {
             var roleId = LoadoutSystem.GetJobPrototype(job.ID);
-            if (!_prototypeManager.TryIndex<Content.Shared._WF.Roles.CustomJobTitlePrototype>(roleId, out var rules) ||
+            if (!_prototypeManager.TryIndex<Content.Shared._WG.Roles.CustomJobTitlePrototype>(roleId, out var rules) ||
                 LoadoutFor(job.ID) is not { } loadout)
             {
                 return;
             }
 
             CloseCustomJobTitle();
-            _customJobTitleWindow = new Content.Client._WF.Roles.CustomJobTitleWindow(job.LocalizedName, loadout.CustomJobTitle, rules);
+            _customJobTitleWindow = new Content.Client._WG.Roles.CustomJobTitleWindow(job.LocalizedName, loadout.CustomJobTitle, rules);
             _customJobTitleWindow.OnTitleChanged += title =>
             {
                 if (Profile == null || loadout.CustomJobTitle == title)

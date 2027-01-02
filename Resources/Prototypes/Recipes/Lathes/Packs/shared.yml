@@ -40,9 +40,9 @@
   - CableMVStack
   - CableHVStack
   # WOLFGATE START: power cord coils
-  - WFPowerCordCoilHV
-  - WFPowerCordCoilMV
-  - WFPowerCordCoilLV
+  - WGPowerCordCoilHV
+  - WGPowerCordCoilMV
+  - WGPowerCordCoilLV
   # WOLFGATE END
 
 ## Dynamic

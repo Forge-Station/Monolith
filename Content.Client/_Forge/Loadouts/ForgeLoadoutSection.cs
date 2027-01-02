@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Client._WF.Loadouts;
+using Content.Client._WG.Loadouts;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 

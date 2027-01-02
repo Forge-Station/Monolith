@@ -22,14 +22,14 @@
 # before a finishing shot lands.
 
 - type: entity
-  id: WFWolfmedBaseTorso
+  id: WGWolfmedBaseTorso
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 200 # revival pass: 250 -> 200
     # WOLFGATE (EVISC): what the overflow past that cap buys, now that D9 spends it on nothing else.
-    eviscerationProfile: WFWolfmedEviscerationDefault
+    eviscerationProfile: WGWolfmedEviscerationDefault
     # M3 (plan §8): what one hit, after armour, has to exceed to reach the organs; the excess is split across
     # them by weight. Read on the whole hit, so a saturated torso behaves exactly like a fresh one.
     organReach:
@@ -40,14 +40,14 @@
       Shock: 15
 
 - type: entity
-  id: WFWolfmedBaseHead
+  id: WGWolfmedBaseHead
   abstract: true
   components:
   - type: WolfmedBodyPart
     # Forge-Change-Start: smaller head aim target (default 0.1) so headshots are less common
     aimSize: 0.05
     # Forge-Change-End
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 100 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds:
       Slash: 200
@@ -67,11 +67,11 @@
       Shock: 15
 
 - type: entity
-  id: WFWolfmedBaseLeftArm
+  id: WGWolfmedBaseLeftArm
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 100 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: &wolfmedArmThresholds
       Slash: 130
@@ -87,21 +87,21 @@
       Blunt: 10
 
 - type: entity
-  id: WFWolfmedBaseRightArm
+  id: WGWolfmedBaseRightArm
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 100 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: *wolfmedArmThresholds
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseLeftHand
+  id: WGWolfmedBaseLeftHand
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 60 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: &wolfmedHandThresholds
       Slash: 70
@@ -111,21 +111,21 @@
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseRightHand
+  id: WGWolfmedBaseRightHand
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 60 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: *wolfmedHandThresholds
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseLeftLeg
+  id: WGWolfmedBaseLeftLeg
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 100 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: &wolfmedLegThresholds
       Slash: 150
@@ -135,21 +135,21 @@
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseRightLeg
+  id: WGWolfmedBaseRightLeg
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 100 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: *wolfmedLegThresholds
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseLeftFoot
+  id: WGWolfmedBaseLeftFoot
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 60 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: &wolfmedFootThresholds
       Slash: 80
@@ -159,11 +159,11 @@
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)
 
 - type: entity
-  id: WFWolfmedBaseRightFoot
+  id: WGWolfmedBaseRightFoot
   abstract: true
   components:
   - type: WolfmedBodyPart
-    fractureProfile: WFWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
+    fractureProfile: WGWolfmedFractureProfile # WOLFGATE (W0 balance): Wolfgate thresholds, see fractures.yml
     maxDamage: 60 # revival pass: stored damage stops here; the rest is overflow (severing, wound ladders)
     amputationThresholds: *wolfmedFootThresholds
     dismembermentFinishingDamage: *wolfmedLimbFinishingDamage # WOLFGATE (P3 balance, M3)

@@ -77,9 +77,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_default_BEHIND: tail_default_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_default_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_default_BEHIND
 
 - type: marking
@@ -94,13 +94,13 @@
     tail_nub_BEHIND: tail_nub_FRONT
     tail_nub_overlay_BEHIND: tail_nub_overlay_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_nub_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_nub_overlay_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_nub_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_nub_overlay_BEHIND
 
 - type: marking
@@ -113,9 +113,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_feathers_BEHIND: tail_feathers_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_feathers_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_feathers_BEHIND
 
 - type: marking
@@ -128,11 +128,11 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_feathers_BEHIND: tail_feathers_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_feathers_FRONT
   - sprite: _Obelisk/Mobs/Customization/hydrakin_parts.rsi
     state: tail_feathers_overlay
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_feathers_BEHIND
 
 - type: marking
@@ -145,9 +145,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_spiny_BEHIND: tail_spiny_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
     state: tail_spiny_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: tail_spiny_BEHIND
 
 - type: marking
@@ -162,13 +162,13 @@
     tail_spiny_BEHIND: tail_spiny_FRONT
     tail_spiny_overlay_BEHIND: tail_spiny_overlay_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
     state: tail_spiny_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art, anatomy zone only
     state: tail_spiny_overlay_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: tail_spiny_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: tail_spiny_overlay_BEHIND
 
 - type: marking
@@ -181,9 +181,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_fins_BEHIND: tail_fins_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_fins_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_fins_BEHIND
 
 - type: marking
@@ -198,13 +198,13 @@
     tail_fins_BEHIND: tail_fins_FRONT
     tail_fins_overlay_BEHIND: tail_fins_overlay_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_fins_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_fins_overlay_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_fins_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_fins_overlay_BEHIND
 
 - type: marking
@@ -219,13 +219,13 @@
     tail_feathers_seer_BEHIND: tail_feathers_seer_FRONT
     tail_feathers_seer_overlay_BEHIND: tail_feathers_seer_overlay_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_feathers_seer_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_feathers_seer_overlay_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_feathers_seer_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_feathers_seer_overlay_BEHIND
 
 - type: marking
@@ -238,9 +238,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_feathers_seer_BEHIND: tail_feathers_seer_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - split art
     state: tail_feathers_seer_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Obelisk/Mobs/Customization/hydrakin_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_feathers_seer_BEHIND
 
 # Ears

@@ -6,71 +6,71 @@
 # showMenu is off: these are meant to be left by bleeding, not painted by a mapper.
 
 - type: decal
-  id: WFWolfmedBloodFloor1
+  id: WGWolfmedBloodFloor1
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor1
 
 - type: decal
-  id: WFWolfmedBloodFloor2
+  id: WGWolfmedBloodFloor2
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor2
 
 - type: decal
-  id: WFWolfmedBloodFloor3
+  id: WGWolfmedBloodFloor3
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor3
 
 - type: decal
-  id: WFWolfmedBloodFloor4
+  id: WGWolfmedBloodFloor4
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor4
 
 - type: decal
-  id: WFWolfmedBloodFloor5
+  id: WGWolfmedBloodFloor5
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor5
 
 - type: decal
-  id: WFWolfmedBloodFloor6
+  id: WGWolfmedBloodFloor6
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor6
 
 - type: decal
-  id: WFWolfmedBloodFloor7
+  id: WGWolfmedBloodFloor7
   tags: [ "station", "dirty" ]
   defaultCleanable: true
   defaultCustomColor: true
   showMenu: false
   sprite:
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: floor7

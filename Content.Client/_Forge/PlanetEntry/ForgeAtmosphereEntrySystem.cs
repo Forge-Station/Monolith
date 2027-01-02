@@ -1,5 +1,5 @@
 using Content.Shared._CE.ZLevels.Core.Components;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.Planets;
 using Content.Shared.Camera;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -133,7 +133,7 @@ public sealed class ForgeAtmosphereEntrySystem : EntitySystem
             || xform.MapUid is not { } map
             || grid == map
             || !HasComp<MapGridComponent>(grid)
-            || HasComp<WFDetachedTerrainComponent>(grid)
+            || HasComp<WGDetachedTerrainComponent>(grid)
             || !TryComp<CEZPhysicsComponent>(grid, out var zPhysics)
             || !TryGetAltitude(map, zPhysics, out var altitude, out var air))
         {
@@ -175,8 +175,8 @@ public sealed class ForgeAtmosphereEntrySystem : EntitySystem
             air = lower;
             local = Math.Clamp(zPhysics.LocalPosition, 0f, 1f);
         }
-        else if (HasComp<WFPlanetLayerComponent>(map)
-                 && !HasComp<WFOrbitLayerComponent>(map)
+        else if (HasComp<WGPlanetLayerComponent>(map)
+                 && !HasComp<WGOrbitLayerComponent>(map)
                  && !HasComp<CEZGroundLayerComponent>(map))
         {
             local = 0f;
@@ -195,7 +195,7 @@ public sealed class ForgeAtmosphereEntrySystem : EntitySystem
             if (current.MapAbove is not { } above || !TryComp<CEZMapComponent>(above, out var aboveZ))
                 return false;
 
-            if (HasComp<WFOrbitLayerComponent>(above))
+            if (HasComp<WGOrbitLayerComponent>(above))
             {
                 if (aboveZ.Depth <= 0)
                     return false;

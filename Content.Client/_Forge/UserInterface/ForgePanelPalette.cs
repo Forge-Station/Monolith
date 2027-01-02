@@ -1,6 +1,6 @@
 using Content.Client._Forge.NewYear;
-using Content.Client._WF.Stylesheets;
-using Content.Shared._WF.CCVar;
+using Content.Client._WG.Stylesheets;
+using Content.Shared._WG.CCVar;
 using Robust.Shared.Configuration;
 
 namespace Content.Client._Forge.UserInterface;

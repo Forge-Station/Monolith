@@ -8,11 +8,11 @@
   description: light-HME-modsuit-chestplate-desc
   categories: [ HideSpawnMenu ]
   components:
-  - type: WFStasisWeave
-  - type: WFWoundWard
-    examine: wf-armor-spec-trauma-gel-examine
+  - type: WGStasisWeave
+  - type: WGWoundWard
+    examine: wg-armor-spec-trauma-gel-examine
     blocks:
-    - WFWolfmedArterialBleedWound
+    - WGWolfmedArterialBleedWound
   - type: Appearance
   - type: AllowSuitStorage
   - type: Sprite
@@ -90,8 +90,8 @@
   description: heavy-HME-modsuit-chestplate-desc
   categories: [ HideSpawnMenu ]
   components:
-  - type: WFBlastLiner
-  - type: WFLimbLock
+  - type: WGBlastLiner
+  - type: WGLimbLock
     breakthrough: 60
   - type: Appearance
   - type: AllowSuitStorage
@@ -172,8 +172,8 @@
   description: Reinforced repair plating with full radiation shielding when sealed.
   categories: [ HideSpawnMenu ]
   components:
-  - type: WFServoAssist
-  - type: WFHaulFrame
+  - type: WGServoAssist
+  - type: WGHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Modsuits/omnissiamod.rsi
     layers:

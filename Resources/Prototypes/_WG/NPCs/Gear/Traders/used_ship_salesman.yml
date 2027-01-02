@@ -1,0 +1,5 @@
+- type: startingGear
+  id: WGTraderUsedShipsGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerRed
+    shoes: ClothingShoesColorBlack

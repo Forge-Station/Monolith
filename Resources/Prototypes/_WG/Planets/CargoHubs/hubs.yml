@@ -1,0 +1,35 @@
+# Planetside cargo hubs: depots A and B built on a world's ground some rounds. Maps are written by
+# Tools/_WG/PlanetCargoHubs/hubs.py, which prints each map's footprint and socket.
+
+- type: wgPlanetCargoHub
+  id: WGCargoHubTriple
+  site:
+    mapPath: /Maps/_WG/PlanetCargoHubs/cargo_hub_triple.yml
+    name: wg-planet-cargo-hub-a
+    footprint: -40,-29,40,29
+    connection: Roadside
+    sockets:
+    - offset: -14,-29
+      direction: South
+  surfaces:
+  - WGSurfaceAsclepiu
+  - WGSurfaceMerak
+  - WGSurfaceFervidus
+  - WGSurfaceThrascias
+  - WGSurfaceAerumna
+- type: wgPlanetCargoHub
+  id: WGCargoHubTwin
+  site:
+    mapPath: /Maps/_WG/PlanetCargoHubs/cargo_hub_twin.yml
+    name: wg-planet-cargo-hub-b
+    footprint: -27,-29,27,29
+    connection: Roadside
+    sockets:
+    - offset: 0,-29
+      direction: South
+  surfaces:
+  - WGSurfaceAsclepiu
+  - WGSurfaceMerak
+  - WGSurfaceFervidus
+  - WGSurfaceThrascias
+  - WGSurfaceAerumna

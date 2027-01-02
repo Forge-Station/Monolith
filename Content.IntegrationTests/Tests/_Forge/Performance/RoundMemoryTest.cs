@@ -5,7 +5,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Forge.Performance;
 using Content.Server.GameTicking;
-using Content.Shared._WF.CCVar;
+using Content.Shared._WG.CCVar;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.CCVar;
 using Content.Shared.Mobs;

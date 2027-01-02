@@ -16,7 +16,7 @@ using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
 using Content.Shared.HealthExaminable;
 using Content.Shared._Onyx.Wounds; // WOLFGATE(Wolfmed): Wolfmed wound hosts own their own bleeding.
-using Content.Server._WF.Wolfmed.Consciousness; // WOLFGATE(Wolfmed): CONSC
+using Content.Server._WG.Wolfmed.Consciousness; // WOLFGATE(Wolfmed): CONSC
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
@@ -31,10 +31,10 @@ namespace Content.Server.Body.Systems;
 public sealed partial class BloodstreamSystem : EntitySystem
 {
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private Content.Server._WF.Dormancy.WFDormancySystem _wfDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
+    [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;
-    [Dependency] private Content.Shared._WF.Wolfmed.Wounds.WolfmedBleedGateSystem _wfBleedGate = default!; // WOLFGATE(Wolfmed)
+    [Dependency] private Content.Shared._WG.Wolfmed.Wounds.WolfmedBleedGateSystem _wgBleedGate = default!; // WOLFGATE(Wolfmed)
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private DamageableSystem _damageableSystem = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
@@ -46,7 +46,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     [Dependency] private AlertsSystem _alertsSystem = default!;
     [Dependency] private ForensicsSystem _forensicsSystem = default!;
     [Dependency] private WolfmedConsciousnessSystem _wolfmedConsciousness = default!; // WOLFGATE(Wolfmed): CONSC
-    [Dependency] private Content.Server._WF.Wolfmed.Life.WolfmedLifeSystem _wolfmedLife = default!; // WOLFGATE(Wolfmed): M3
+    [Dependency] private Content.Server._WG.Wolfmed.Life.WolfmedLifeSystem _wolfmedLife = default!; // WOLFGATE(Wolfmed): M3
 
     public override void Initialize()
     {
@@ -81,7 +81,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             return;
 
         // WOLFGATE(Wolfmed) START: salted food and water must not form saline
-        if (Content.Server._WF.Wolfmed.Medical.WolfmedOralAbsorptionSystem.BlockedInBody(args.Reaction))
+        if (Content.Server._WG.Wolfmed.Medical.WolfmedOralAbsorptionSystem.BlockedInBody(args.Reaction))
         {
             args.Cancelled = true;
             return;
@@ -132,7 +132,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 continue;
 
             bloodstream.NextUpdate += bloodstream.UpdateInterval;
-            if (_wfDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
+            if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
 
             if (!_solutionContainerSystem.ResolveSolution(uid, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution))
                 continue;
@@ -184,12 +184,12 @@ public sealed partial class BloodstreamSystem : EntitySystem
             {
                 // If they're healthy, we'll try and heal some bloodloss instead.
                 // WOLFGATE(Wolfmed) START: skip the damage pipeline when there is no bloodloss to heal.
-                var wfBloodHeal = bloodstream.BloodlossHealDamage * bloodPercentage;
-                if (Content.Server._WF.Wolfmed.Damage.WolfmedHealCheck.WouldHeal(CompOrNull<DamageableComponent>(uid), wfBloodHeal))
+                var wgBloodHeal = bloodstream.BloodlossHealDamage * bloodPercentage;
+                if (Content.Server._WG.Wolfmed.Damage.WolfmedHealCheck.WouldHeal(CompOrNull<DamageableComponent>(uid), wgBloodHeal))
                 // WOLFGATE END
                 _damageableSystem.TryChangeDamage(
                     uid,
-                    wfBloodHeal, // WOLFGATE(Wolfmed): was BloodlossHealDamage * bloodPercentage, computed above.
+                    wgBloodHeal, // WOLFGATE(Wolfmed): was BloodlossHealDamage * bloodPercentage, computed above.
                     ignoreResistances: true, interruptsDoAfters: false);
 
                 // WOLFGATE(Wolfmed) START: nothing to remove when low blood added no drunk or stutter time.
@@ -260,7 +260,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         var oldBleedAmount = ent.Comp.BleedAmount;
         var total = bloodloss.GetTotal();
         var totalFloat = total.Float();
-        if (totalFloat > 0 && !_wfBleedGate.CanStartBleeding(ent)) // WOLFGATE(Wolfmed): the body or its gear refused the bleed; cautery still works.
+        if (totalFloat > 0 && !_wgBleedGate.CanStartBleeding(ent)) // WOLFGATE(Wolfmed): the body or its gear refused the bleed; cautery still works.
             return;
 
         TryModifyBleedAmount(ent, totalFloat, ent);

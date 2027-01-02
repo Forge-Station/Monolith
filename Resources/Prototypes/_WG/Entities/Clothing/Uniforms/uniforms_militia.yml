@@ -1,0 +1,9 @@
+- type: entity
+  parent: ClothingUniformJumpsuitNfsdTacCream
+  id: WGRMCUniformMilitia
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Uniforms/uniform_militia.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Uniforms/uniform_militia.rsi

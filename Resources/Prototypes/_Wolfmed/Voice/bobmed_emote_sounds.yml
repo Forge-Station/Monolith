@@ -4,47 +4,47 @@
 # Unsexed bodies use the male set, as VocalSystem does for humans.
 
 - type: emoteSounds
-  id: WFWolfmedMaleEmotes
+  id: WGWolfmedMaleEmotes
   params:
     variation: 0.125
   sounds:
-    WFWolfmedSneeze:
-      collection: WFWolfmedSneezeMale
-    WFWolfmedSnore:
-      collection: WFWolfmedSnore
-    WFWolfmedSniff:
-      collection: WFWolfmedSniffMale
-    WFWolfmedGulp:
-      collection: WFWolfmedGulp
+    WGWolfmedSneeze:
+      collection: WGWolfmedSneezeMale
+    WGWolfmedSnore:
+      collection: WGWolfmedSnore
+    WGWolfmedSniff:
+      collection: WGWolfmedSniffMale
+    WGWolfmedGulp:
+      collection: WGWolfmedGulp
     # The SEPSIS package's condition emotes (wired by the orchestrator after the merge).
-    WFWolfmedCough:
-      collection: WFWolfmedCoughMale
-    WFWolfmedCoughBlood:
-      collection: WFWolfmedCoughMale
-    WFWolfmedChoke:
-      collection: WFWolfmedChokeMale
-    WFWolfmedRetch:
-      collection: WFWolfmedRetch
+    WGWolfmedCough:
+      collection: WGWolfmedCoughMale
+    WGWolfmedCoughBlood:
+      collection: WGWolfmedCoughMale
+    WGWolfmedChoke:
+      collection: WGWolfmedChokeMale
+    WGWolfmedRetch:
+      collection: WGWolfmedRetch
 
 - type: emoteSounds
-  id: WFWolfmedFemaleEmotes
+  id: WGWolfmedFemaleEmotes
   params:
     variation: 0.125
   sounds:
-    WFWolfmedSneeze:
-      collection: WFWolfmedSneezeFemale
-    WFWolfmedSnore:
-      collection: WFWolfmedSnore
-    WFWolfmedSniff:
-      collection: WFWolfmedSniffFemale
-    WFWolfmedGulp:
-      collection: WFWolfmedGulp
+    WGWolfmedSneeze:
+      collection: WGWolfmedSneezeFemale
+    WGWolfmedSnore:
+      collection: WGWolfmedSnore
+    WGWolfmedSniff:
+      collection: WGWolfmedSniffFemale
+    WGWolfmedGulp:
+      collection: WGWolfmedGulp
     # The SEPSIS package's condition emotes (wired by the orchestrator after the merge).
-    WFWolfmedCough:
-      collection: WFWolfmedCoughFemale
-    WFWolfmedCoughBlood:
-      collection: WFWolfmedCoughFemale
-    WFWolfmedChoke:
-      collection: WFWolfmedChokeFemale
-    WFWolfmedRetch:
-      collection: WFWolfmedRetch
+    WGWolfmedCough:
+      collection: WGWolfmedCoughFemale
+    WGWolfmedCoughBlood:
+      collection: WGWolfmedCoughFemale
+    WGWolfmedChoke:
+      collection: WGWolfmedChokeFemale
+    WGWolfmedRetch:
+      collection: WGWolfmedRetch

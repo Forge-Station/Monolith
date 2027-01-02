@@ -1,0 +1,75 @@
+# The exotic dealers: an armourer with ship guns that never reach a catalogue and a systems broker with shields and drives,
+# travelling together on a Blackhawk corvette with four veteran guards aboard and two mercenary gunboats on escort. Rare,
+# dear, and well protected: the guns alone are worth a raid, which is what the escort is for. Like every trader they let
+# anyone come alongside and only drive attackers off.
+- type: wgEncounter
+  id: WGEncounterExoticTrader
+  name: wg-encounter-name-trader-exotic
+  announcement: wg-encounter-announce-trader-exotic
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Traffic
+  icon: Coins
+  cost: 2
+  weight: 0.35
+  cooldown: 4800
+  duration: 3600
+  minPlayers: 6
+  minDistance: 1500
+  maxDistance: 3000
+  ships:
+  - key: trader
+    navigation: WGCrewNavigationFreight
+    vessels: [ Xinhua, Petra, Hornet ]
+    side: trader
+    company: blackhawkpmc
+    profile: WGCrewProfileMercenary
+    captain: false
+    deckhands: 0
+    guards: 4
+    roles: [ WGCrewPilot, WGCrewGunner, WGCrewDeckhand ]
+    passengers: [ WGTraderArmourer, WGTraderSystemsBroker ]
+    skill: Veteran
+    wander: 4
+    wanderRadius: 2500
+    wanderPause: 300
+    boarding: Ignore
+    docking: Ignore
+    disengage: Deter
+    distress: true
+  - key: escort
+    navigation: WGCrewNavigationWarship
+    vessels: [ Venom, Yukikaze, Kite ]
+    offset: 150, 0
+    side: trader
+    company: blackhawkpmc
+    profile: WGCrewProfileMercenary
+    captain: false
+    deckhands: 0
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    skill: Veteran
+    evades: false
+    distress: false
+    disengage: Deter
+    disengageRange: 1500
+    objectives:
+    - kind: Escort
+      target: trader
+  - key: escort2
+    navigation: WGCrewNavigationWarship
+    vessels: [ Venom, Yukikaze, Kite ]
+    offset: -150, 0
+    side: trader
+    company: blackhawkpmc
+    profile: WGCrewProfileMercenary
+    captain: false
+    deckhands: 0
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    skill: Veteran
+    evades: false
+    distress: false
+    disengage: Deter
+    disengageRange: 1500
+    objectives:
+    - kind: Escort
+      target: trader

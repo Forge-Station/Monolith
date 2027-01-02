@@ -1,0 +1,69 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGRMCCoatService
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_service/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_service/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookCoatServiceJungle
+    - name: desert
+      look: WGRMCLookCoatServiceDesert
+    - name: snow
+      look: WGRMCLookCoatServiceSnow
+    - name: classic
+      look: WGRMCLookCoatServiceClassic
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGRMCCoatTanker
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_tanker.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_tanker.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCCoatPilot
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_pilot.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_pilot.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGRMCCoatDressEnlisted
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_enlisted.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_enlisted.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGRMCCoatDressSenior
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_senior.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_senior.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGRMCCoatDressGeneral
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_general.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_dress_general.rsi

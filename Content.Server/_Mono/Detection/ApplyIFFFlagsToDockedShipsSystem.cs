@@ -1,6 +1,6 @@
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
-using Content.Server._WF.Shuttles;
+using Content.Server._WG.Shuttles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
 

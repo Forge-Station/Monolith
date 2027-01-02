@@ -872,93 +872,93 @@
   - RenegatesTierHigh
 
 - type: accessLevel
-  id: WFAdsTierLow
+  id: WGAdsTierLow
   name: id-card-access-level-company-tier-low
 
 - type: accessLevel
-  id: WFAdsTierMedium
+  id: WGAdsTierMedium
   name: id-card-access-level-company-tier-medium
 
 - type: accessLevel
-  id: WFAdsTierHigh
+  id: WGAdsTierHigh
   name: id-card-access-level-company-tier-high
 
 - type: accessGroup
-  id: WFAdsTierLow
+  id: WGAdsTierLow
   tags:
-  - WFAdsTierLow
+  - WGAdsTierLow
 
 - type: accessGroup
-  id: WFAdsTierMedium
+  id: WGAdsTierMedium
   tags:
-  - WFAdsTierLow
-  - WFAdsTierMedium
+  - WGAdsTierLow
+  - WGAdsTierMedium
 
 - type: accessGroup
-  id: WFAdsTierHigh
+  id: WGAdsTierHigh
   tags:
-  - WFAdsTierLow
-  - WFAdsTierMedium
-  - WFAdsTierHigh
+  - WGAdsTierLow
+  - WGAdsTierMedium
+  - WGAdsTierHigh
 
 - type: accessLevel
-  id: WFUndergroundTierLow
+  id: WGUndergroundTierLow
   name: id-card-access-level-company-tier-low
 
 - type: accessLevel
-  id: WFUndergroundTierMedium
+  id: WGUndergroundTierMedium
   name: id-card-access-level-company-tier-medium
 
 - type: accessLevel
-  id: WFUndergroundTierHigh
+  id: WGUndergroundTierHigh
   name: id-card-access-level-company-tier-high
 
 - type: accessGroup
-  id: WFUndergroundTierLow
+  id: WGUndergroundTierLow
   tags:
-  - WFUndergroundTierLow
+  - WGUndergroundTierLow
 
 - type: accessGroup
-  id: WFUndergroundTierMedium
+  id: WGUndergroundTierMedium
   tags:
-  - WFUndergroundTierLow
-  - WFUndergroundTierMedium
+  - WGUndergroundTierLow
+  - WGUndergroundTierMedium
 
 - type: accessGroup
-  id: WFUndergroundTierHigh
+  id: WGUndergroundTierHigh
   tags:
-  - WFUndergroundTierLow
-  - WFUndergroundTierMedium
-  - WFUndergroundTierHigh
+  - WGUndergroundTierLow
+  - WGUndergroundTierMedium
+  - WGUndergroundTierHigh
 
 - type: accessLevel
-  id: WFAsfTierLow
+  id: WGAsfTierLow
   name: id-card-access-level-company-tier-low
 
 - type: accessLevel
-  id: WFAsfTierMedium
+  id: WGAsfTierMedium
   name: id-card-access-level-company-tier-medium
 
 - type: accessLevel
-  id: WFAsfTierHigh
+  id: WGAsfTierHigh
   name: id-card-access-level-company-tier-high
 
 - type: accessGroup
-  id: WFAsfTierLow
+  id: WGAsfTierLow
   tags:
-  - WFAsfTierLow
+  - WGAsfTierLow
 
 - type: accessGroup
-  id: WFAsfTierMedium
+  id: WGAsfTierMedium
   tags:
-  - WFAsfTierLow
-  - WFAsfTierMedium
+  - WGAsfTierLow
+  - WGAsfTierMedium
 
 - type: accessGroup
-  id: WFAsfTierHigh
+  id: WGAsfTierHigh
   tags:
-  - WFAsfTierLow
-  - WFAsfTierMedium
-  - WFAsfTierHigh
+  - WGAsfTierLow
+  - WGAsfTierMedium
+  - WGAsfTierHigh
 
 

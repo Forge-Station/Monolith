@@ -5,14 +5,14 @@
   description: Infamously one of the most reliable combat tacsuits the black market has to offer, developed by Ullman Industries. "Heads-up display sold separately!" # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFAblativeCoat
+  - type: WGAblativeCoat
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation.
-  - type: WFWoundWard
-    examine: wf-armor-spec-insulation-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-examine
     blocks:
-    - WFWolfmedInternalBurnWound
-    - WFWolfmedShortCircuitWound
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_enforcer.rsi
   - type: Clothing
@@ -54,7 +54,7 @@
   description: Based on the infamous MKI design, with versatility in mind. This is Ullman Industries' top-of-the-line combat suit. Whether it be slipping away from the feds, taking out the competition, or serving your corporate overlords, this marvel of engineering will make sure that you get it done. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFSuitThrusters
+  - type: WGSuitThrusters
   # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_enforcermkii.rsi
@@ -75,7 +75,7 @@
         Radiation: 0.4
         Shock: 0.8
         Caustic: 0.6
-  # - type: WFSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
+  # - type: WGSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
   - type: PersonalShield
     # Forge-Change-Start: values of the main branch
     shield:
@@ -131,17 +131,17 @@
   description: A protective hardsuit worn by black market engineering specialists. Developed by Ullman Industries.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFServoAssist
+  - type: WGServoAssist
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): insulation and crush rating.
-  - type: WFWoundWard
-    examine: wf-armor-spec-insulation-crush-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-insulation-crush-examine
     blocks:
-    - WFWolfmedInternalBurnWound
-    - WFWolfmedShortCircuitWound
+    - WGWolfmedInternalBurnWound
+    - WGWolfmedShortCircuitWound
     hardens:
       InternalBleedingWound: 2
-      WFWolfmedCrushInjuryWound: 2
+      WGWolfmedCrushInjuryWound: 2
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_engineer.rsi # Ullman sprites
   - type: Clothing
@@ -182,14 +182,14 @@
   description: A voidsuit made for black-market pilots. Developed by Ullman Industries. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFSuitThrusters
+  - type: WGSuitThrusters
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): shock absorbers.
-  - type: WFWoundWard
-    examine: wf-armor-spec-shock-absorbers-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-shock-absorbers-examine
     hardens:
-      WFWolfmedConcussionWound: 2
-      WFWolfmedOrganContusionWound: 2
+      WGWolfmedConcussionWound: 2
+      WGWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_pilot.rsi
   - type: Clothing
@@ -232,7 +232,7 @@
   components:
   - type: ForgeAutoHelmet # Forge-Change
   # WOLFGATE(ArmorSpecialization): ricochet plating.
-  - type: WFArmorDeflect # WOLFGATE(ArmorDeflection): light rounds ricochet off the plate.
+  - type: WGArmorDeflect # WOLFGATE(ArmorDeflection): light rounds ricochet off the plate.
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ullman_industries_director.rsi # Ullman sprites
   - type: Clothing

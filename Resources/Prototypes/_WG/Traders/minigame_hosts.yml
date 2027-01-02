@@ -1,0 +1,145 @@
+# Vesna Kade, the card and dice dealer at Caelestinus Central.
+- type: humanoidProfile
+  id: WGMinigameDealerProfile
+  profile:
+    name: Vesna Kade
+    species: Human
+    age: 34
+    sex: Female
+    gender: Female
+    appearance:
+      hair: HumanHairBun
+      hairColor:
+        - "#2B1B14"
+      facialHair: FacialHairShaved
+      facialHairColor: "#2B1B14"
+      eyeColor: "#4A6B3A"
+      skinColor: "#D8A982"
+- type: traderDialogue
+  id: WGMinigameDealerDialogue
+  greeting: wg-minigame-dealer-greeting
+  farewell: wg-minigame-dealer-farewell
+  options:
+  - prompt: wg-minigame-dealer-prompt-cards
+    response: wg-minigame-dealer-response-cards
+    action: PlayMinigame
+    argument: "0"
+  - prompt: wg-minigame-dealer-prompt-dice
+    response: wg-minigame-dealer-response-dice
+    action: PlayMinigame
+    argument: "1"
+  - prompt: wg-minigame-dealer-prompt-lock
+    response: wg-minigame-dealer-response-lock
+    action: PlayMinigame
+    argument: "2"
+  - prompt: wg-minigame-prompt-rules
+    response: wg-minigame-dealer-response-rules
+# Old Tamsin, who trades in riddles, memory games and ore piles at Caelestinus Central.
+- type: humanoidProfile
+  id: WGMinigameSageProfile
+  profile:
+    name: Old Tamsin
+    species: Human
+    age: 71
+    sex: Female
+    gender: Female
+    appearance:
+      hair: HumanHairLong2
+      hairColor:
+        - "#B8B4AE"
+      facialHair: FacialHairShaved
+      facialHairColor: "#B8B4AE"
+      eyeColor: "#5B6F7A"
+      skinColor: "#C79C7A"
+- type: traderDialogue
+  id: WGMinigameSageDialogue
+  greeting: wg-minigame-sage-greeting
+  farewell: wg-minigame-sage-farewell
+  options:
+  - prompt: wg-minigame-sage-prompt-riddles
+    response: wg-minigame-sage-response-riddles
+    action: PlayMinigame
+    argument: "0"
+  - prompt: wg-minigame-sage-prompt-memory
+    response: wg-minigame-sage-response-memory
+    action: PlayMinigame
+    argument: "1"
+  - prompt: wg-minigame-sage-prompt-ore
+    response: wg-minigame-sage-response-ore
+    action: PlayMinigame
+    argument: "2"
+  - prompt: wg-minigame-prompt-rules
+    response: wg-minigame-sage-response-rules
+# Dusty Rourke, a roadside gambler who sits at the inn's tables on the planets. Cheap, easy games.
+- type: humanoidProfile
+  id: WGMinigameGamblerProfile
+  profile:
+    name: Dusty Rourke
+    species: Human
+    age: 45
+    sex: Male
+    gender: Male
+    appearance:
+      hair: HumanHairLongBedhead
+      hairColor:
+        - "#6B4E2E"
+      facialHair: HumanFacialHairFullbeard
+      facialHairColor: "#6B4E2E"
+      eyeColor: "#3A2A20"
+      skinColor: "#B98A64"
+- type: traderDialogue
+  id: WGMinigameGamblerDialogue
+  greeting: wg-minigame-gambler-greeting
+  farewell: wg-minigame-gambler-farewell
+  options:
+  - prompt: wg-minigame-gambler-prompt-ore
+    response: wg-minigame-gambler-response-ore
+    action: PlayMinigame
+    argument: "0"
+  - prompt: wg-minigame-gambler-prompt-dice
+    response: wg-minigame-gambler-response-dice
+    action: PlayMinigame
+    argument: "1"
+  - prompt: wg-minigame-gambler-prompt-cards
+    response: wg-minigame-gambler-response-cards
+    action: PlayMinigame
+    argument: "2"
+  - prompt: wg-minigame-prompt-rules
+    response: wg-minigame-gambler-response-rules
+# Ezra Holloway, the Old Wise Miner: a hermit deep in the caves who plays Ore Piles and Liar's Dice for ore and tools
+# instead of cash. Left for the cave encounters to place, with a crate or table in front of him for the stake.
+- type: humanoidProfile
+  id: WGMinigameOldMinerProfile
+  profile:
+    name: Ezra Holloway
+    species: Human
+    age: 78
+    sex: Male
+    gender: Male
+    appearance:
+      hair: HumanHairBalding
+      hairColor:
+        - "#D6D2CC"
+      facialHair: HumanFacialHairDwarf
+      facialHairColor: "#D6D2CC"
+      eyeColor: "#6B4E2E"
+      skinColor: "#C4936E"
+- type: traderDialogue
+  id: WGMinigameOldMinerDialogue
+  greeting: wg-minigame-miner-greeting
+  farewell: wg-minigame-miner-farewell
+  options:
+  - prompt: wg-minigame-miner-prompt-ore-easy
+    response: wg-minigame-miner-response-ore-easy
+    action: PlayMinigame
+    argument: "0"
+  - prompt: wg-minigame-miner-prompt-dice
+    response: wg-minigame-miner-response-dice
+    action: PlayMinigame
+    argument: "1"
+  - prompt: wg-minigame-miner-prompt-ore-hard
+    response: wg-minigame-miner-response-ore-hard
+    action: PlayMinigame
+    argument: "2"
+  - prompt: wg-minigame-prompt-rules
+    response: wg-minigame-miner-response-rules

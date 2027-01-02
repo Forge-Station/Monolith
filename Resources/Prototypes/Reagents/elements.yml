@@ -179,7 +179,7 @@
       # WOLFGATE(Species) START: iron poisons a body on Avali blood, whatever its heart (Starlight)
       - !type:HealthChange
         conditions:
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: true
         damage:
@@ -194,7 +194,7 @@
           type: Arachnid
           shouldHave: false
         # WOLFGATE(Species) START: iron doesn't build Avali blood either; it poisons a body on it
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: false
         # WOLFGATE END

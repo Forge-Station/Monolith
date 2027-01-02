@@ -53,7 +53,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             return _cfg.GetCVar(ForgeCCVars.FtlSameMapJumps);
         // Forge-Change-End
 
-        if (!WfAllowFTL(shuttleUid, mapUid)) // WOLFGATE(Planets): you only FTL out of a planet network from orbit, and never FTL into an orbit layer.
+        if (!WgAllowFTL(shuttleUid, mapUid)) // WOLFGATE(Planets): you only FTL out of a planet network from orbit, and never FTL into an orbit layer.
             return false;
 
         if (!TryComp<FTLDestinationComponent>(mapUid, out var destination) || !destination.Enabled)

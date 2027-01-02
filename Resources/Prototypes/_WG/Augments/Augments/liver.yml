@@ -1,0 +1,6 @@
+- type: wgAugment
+  id: WGAugmentScrubberLiver
+  slot: Liver
+  kind: Organ
+  organ: WGAugmentScrubberLiver
+  price: 150000

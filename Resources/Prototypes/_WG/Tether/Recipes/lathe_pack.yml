@@ -1,0 +1,10 @@
+# Forge-Change: restored from Wolfgate, lost when the _WG prototypes were reorganised
+- type: latheRecipePack
+  id: WGTetherStatic
+  recipes:
+  - WGRopeHempCoil
+  - WGRopeSyntheticCoil
+  - WGRopeBungeeCoil
+  - WGRopeSteelCableCoil
+  - WGRopeTowCableCoil
+  - WGTetherInstaller

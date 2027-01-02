@@ -1,0 +1,9 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeHarpyLLeg
+  baseSprites:
+  - MobHarpyLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeHarpyRLeg
+  baseSprites:
+  - MobHarpyRLeg

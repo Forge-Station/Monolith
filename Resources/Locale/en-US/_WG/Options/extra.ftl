@@ -1,0 +1,16 @@
+ui-options-wg-interface = Interface
+ui-options-wg-window-popout = Show the pop-out button on windows
+ui-options-wg-effects = Effects
+ui-options-wg-heat-haze = Heat haze over hot air
+ui-options-wg-heat-haze-strength = Heat haze strength
+ui-options-wg-shockwave = Explosion shockwave distortion
+ui-options-wg-shockwave-strength = Shockwave strength
+ui-options-wg-medical = Medical
+ui-options-wg-crit-heartbeat = Heartbeat sound while critical
+ui-options-wg-dying-effects = Dying screen effects
+ui-options-wg-synthetic-hud = Diagnostics readout for synthetic bodies
+ui-options-wg-synthetic-hud-scale = Diagnostics readout text size
+ui-options-wg-audio = Audio
+ui-options-wg-internet-sound-volume = Admin radio volume
+ui-options-wg-jukebox-volume = Jukebox volume
+ui-options-wg-soundtrack-mute = Silence background music near a jukebox or instrument

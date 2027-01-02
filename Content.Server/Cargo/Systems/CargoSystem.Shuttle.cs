@@ -97,7 +97,7 @@ public sealed partial class CargoSystem
         // End Frontier
 
         // WOLFGATE(CargoSales) START: a pallet that would be refused pays nothing, so it shows nothing
-        if (WfRefuseOverLimit(uid, WfWithContents(toSell)))
+        if (WgRefuseOverLimit(uid, WgWithContents(toSell)))
             amount = 0;
         // WOLFGATE END
 
@@ -330,7 +330,7 @@ public sealed partial class CargoSystem
         }
 
         // WOLFGATE(CargoSales) START: the MaxPerSale check runs apart from the alert
-        if (WfRefuseOverLimit(consoleUid, allEntsToDelete))
+        if (WgRefuseOverLimit(consoleUid, allEntsToDelete))
             return false;
         // WOLFGATE END
 
@@ -488,7 +488,7 @@ public sealed partial class CargoSystem
                 /// taking the goods off again here paid next to nothing for a finished bounty
                 // WOLFGATE(TradeGoods): materials pay what the station's stock makes them worth
                 if (!IsBountyComplete(ent, out _))
-                    price += _wfMaterials.WfPalletAdjustment(ent, gridUid);
+                    price += _wgMaterials.WgPalletAdjustment(ent, gridUid);
                 /// Forge-Change-End
 
                 var station = _station.GetOwningStation(ent);

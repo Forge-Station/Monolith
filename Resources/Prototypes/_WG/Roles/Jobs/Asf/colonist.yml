@@ -1,0 +1,29 @@
+- type: job
+  id: WGAsfColonist
+  name: wg-asf-job-colonist
+  description: wg-asf-job-colonist-description
+  playTimeTracker: JobWGAsfColonist
+  setPreference: false # Forge-Change: job disabled
+  startingGear: WGAsfColonistGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: JobIconWGAsfColonist
+  supervisors: wg-asf-job-supervisors-envoy
+  assignedCompany: WGAsf
+  canBeAntag: false
+  weight: 10
+  displayWeight: 10
+  accessGroups:
+  - GeneralAccess
+  - WGAsfCrew
+
+- type: startingGear
+  id: WGAsfColonistGear
+  equipment:
+    shoes: WGAsfClothingShoesBoots
+    ears: WGAsfClothingHeadset
+    id: WGAsfColonistPDA
+    belt: ClothingBeltUtilityFilled
+  storage:
+    back:
+    - RadioHandheldNF

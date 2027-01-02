@@ -1,4 +1,4 @@
-using Content.Shared._WF.Wolfmed.Wounds;
+using Content.Shared._WG.Wolfmed.Wounds;
 using Content.Shared.EntityEffects;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Prototypes;

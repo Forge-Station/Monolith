@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using Content.Client._Forge.NewYear;
-using Content.Client._WF.Stylesheets;
+using Content.Client._WG.Stylesheets;
 using NUnit.Framework;
 
 namespace Content.Tests._Forge.NewYear;

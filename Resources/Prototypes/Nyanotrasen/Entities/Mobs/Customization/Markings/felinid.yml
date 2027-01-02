@@ -103,13 +103,13 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     basic_tail_tip_BEHIND: basic_tail_tip_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_tail_tip_FRONT
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_even
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_odd
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_tail_tip_BEHIND
 
 - type: marking
@@ -124,17 +124,17 @@
     basic_tail_tip_BEHIND: basic_tail_tip_FRONT
     basic_bow_BEHIND: basic_bow_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_tail_tip_FRONT
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_even
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_odd
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_bow_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_tail_tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_bow_BEHIND
 
 - type: marking
@@ -149,17 +149,17 @@
     basic_tail_tip_BEHIND: basic_tail_tip_FRONT
     basic_bell_BEHIND: basic_bell_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_tail_tip_FRONT
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_even
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_odd
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_bell_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_tail_tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_bell_BEHIND
 
 - type: marking
@@ -176,19 +176,19 @@
     basic_bow_BEHIND: basic_bow_FRONT
     basic_bell_BEHIND: basic_bell_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_tail_tip_FRONT
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_even
   - sprite: Nyanotrasen/Mobs/Customization/felinid_tails.rsi
     state: basic_tail_stripes_odd
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_bow_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - split art
     state: basic_bell_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_tail_tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_bow_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Nyanotrasen/Mobs/Customization/felinid_tails.rsi # WOLFGATE - south frame on TailBehind
     state: basic_bell_BEHIND

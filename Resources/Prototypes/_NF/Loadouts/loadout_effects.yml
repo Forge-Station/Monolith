@@ -7,7 +7,7 @@
     - SlimePerson
     - Vox
 # WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
-  - !type:WFBiotypeLoadoutEffect
+  - !type:WGBiotypeLoadoutEffect
     biotypes:
     - Organic
 
@@ -40,7 +40,7 @@
     - Ariral # Forge-Change wega ariral
     - Synth # Forge-Change
 # WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
-  - !type:WFBiotypeLoadoutEffect
+  - !type:WGBiotypeLoadoutEffect
     biotypes:
     - Organic
 

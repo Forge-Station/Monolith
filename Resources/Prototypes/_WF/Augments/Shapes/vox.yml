@@ -1,9 +1,0 @@
-- type: wfAugmentShape
-  id: WFAugmentShapeVoxLHand
-  baseSprites:
-  - MobVoxLHand
-
-- type: wfAugmentShape
-  id: WFAugmentShapeVoxRHand
-  baseSprites:
-  - MobVoxRHand

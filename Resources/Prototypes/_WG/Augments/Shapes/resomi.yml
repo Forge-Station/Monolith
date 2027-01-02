@@ -1,0 +1,39 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiLArm
+  baseSprites:
+  - MobResomiLArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiLFoot
+  baseSprites:
+  - MobResomiLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiLHand
+  baseSprites:
+  - MobResomiLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiLLeg
+  baseSprites:
+  - MobResomiLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiRArm
+  baseSprites:
+  - MobResomiRArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiRFoot
+  baseSprites:
+  - MobResomiRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiRHand
+  baseSprites:
+  - MobResomiRHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeResomiRLeg
+  baseSprites:
+  - MobResomiRLeg

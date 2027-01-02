@@ -1,4 +1,4 @@
-using Content.Shared._WF.Biotype;
+using Content.Shared._WG.Biotype;
 using System.IO;
 using System.Linq;
 using System.Numerics;
@@ -36,7 +36,7 @@ namespace Content.Shared.Humanoid;
 /// </summary>
 public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 {
-    [Dependency] private SharedWFBiotypeSystem _biotype = default!;
+    [Dependency] private SharedWGBiotypeSystem _biotype = default!;
     [Dependency] private IConfigurationManager _cfgManager = default!;
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -429,7 +429,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
 
         humanoid.EyeColor = eyeColor;
         humanoid.CustomSpeciesName = profile.CustomSpeciesName;
-        humanoid.CustomMarkings = new List<Content.Shared._WF.CustomMarkings.CustomMarking>(profile.CustomMarkings); // Forge-Change: custom marks of the profile reach the body
+        humanoid.CustomMarkings = new List<Content.Shared._WG.CustomMarkings.CustomMarking>(profile.CustomMarkings); // Forge-Change: custom marks of the profile reach the body
         // End WOLFGATE
 
         SetSkinColor(uid, profile.Appearance.SkinColor, false, verify: !profile.MismatchedParts); // WOLFGATE(Species): Mismatched parts lets the skin take any colour

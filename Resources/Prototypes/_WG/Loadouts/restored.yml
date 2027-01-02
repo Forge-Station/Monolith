@@ -1,0 +1,954 @@
+# Prototypes/Loadouts/Miscellaneous/trinkets.yml loadout BikeHorn
+- type: loadout
+  id: BikeHorn
+  storage:
+    back:
+    - BikeHorn
+# Smokeables
+
+# Prototypes/_NF/Loadouts/Jobs/Contractor/survival.yml loadout ContractorBoxSurvivalNFVaporExtended
+- type: loadout
+  id: ContractorBoxSurvivalNFVaporExtended
+  name: extended-water-vapor survival box
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: WaterBreather
+  storage:
+    back:
+    - BoxSurvivalMonoVaporExtended
+# Prototypes/_Mono/Loadouts/Contractor/tools.yml loadout ContractorTapeRecorder
+# Forge-Change-delete: TapeRecorder code not ported
+#- type: loadout
+#  id: ContractorTapeRecorder
+#  effects:
+#  - !type:GroupLoadoutEffect
+#    proto: ContractorT1
+#  price: 0 # Mono - 0<600. Consistency with other loadout items.
+#  storage:
+#    back:
+#    - TapeRecorderFilled # Mono - Other loadout items aren't useless by default.
+# Prototypes/_NF/Loadouts/Jobs/Nfsd/survival.yml loadout NfsdBoxSurvivalNfsdVapor
+- type: loadout
+  id: NfsdBoxSurvivalNfsdVapor
+  name: extended-water-vapor survival box
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: WaterBreather
+  storage:
+    back:
+    - BoxSurvivalMonoVaporExtended
+# Prototypes/_Mono/Loadouts/PDV/shoes.yml loadout PDVAdvancedTacticalMagboots
+- type: loadout
+  id: PDVAdvancedTacticalMagboots
+  equipment:
+    shoes: ClothingShoesBootsMagPDVAdvanced
+# Prototypes/_Mono/Loadouts/PDV/belt.yml loadout PDVClothingBeltWebbingInfantry
+- type: loadout
+  id: PDVClothingBeltWebbingInfantry
+  equipment:
+    belt: ClothingBeltPDVInfantry
+# Prototypes/_Mono/Loadouts/PDV/eyes.yml loadout PDVClothingEyesPGlassesSecurity
+- type: loadout
+  id: PDVClothingEyesPGlassesSecurity
+  equipment:
+    eyes: ClothingEyesGlassesSecurityPrescription
+# Prototypes/_Mono/Loadouts/PDV/jumpsuit.yml loadout PDVClothingJumpsuitInfantryCrocus
+- type: loadout
+  id: PDVClothingJumpsuitInfantryCrocus
+  equipment:
+    jumpsuit: ClothingUniformPDVInfantryCrocus
+# Prototypes/_Mono/Loadouts/PDV/neck.yml loadout PDVClothingNeckWearableCameraPDV
+- type: loadout
+  id: PDVClothingNeckWearableCameraPDV
+  equipment:
+    neck: ClothingNeckWearableCameraPDV
+# Prototypes/_Mono/Loadouts/PDV/outer.yml loadout PDVClothingOuterArmorCV67
+- type: loadout
+  id: PDVClothingOuterArmorCV67
+  equipment:
+    outerClothing: ClothingOuterHardsuitVizier
+# Prototypes/_Mono/Loadouts/PDV/outer.yml loadout PDVClothingOuterArmorInfantry
+- type: loadout
+  id: PDVClothingOuterArmorInfantry
+  equipment:
+    outerClothing: ClothingOuterArmorBPVestLightPDV
+# Prototypes/_Mono/Loadouts/PDV/head.yml loadout PDVInfantryHelmet
+- type: loadout
+  id: PDVInfantryHelmet
+  equipment:
+    head: ClothingHeadHelmetCombatPDV
+# Prototypes/_Mono/Loadouts/TSFMC/jumpsuit.yml loadout TsfmcClothingJumpsuitType47DCrocus
+- type: loadout
+  id: TsfmcClothingJumpsuitType47DCrocus
+  equipment:
+    jumpsuit: ClothingUniformTSFMCDesertCrocus
+# Prototypes/_Mono/Loadouts/TSFMC/jumpsuit.yml loadout TsfmcClothingJumpsuitType47F
+- type: loadout
+  id: TsfmcClothingJumpsuitType47F
+  equipment:
+    jumpsuit: ClothingUniformTSFMCForest
+# Prototypes/_Mono/Loadouts/TSFMC/jumpsuit.yml loadout TsfmcClothingJumpsuitType47FCrocus
+- type: loadout
+  id: TsfmcClothingJumpsuitType47FCrocus
+  equipment:
+    jumpsuit: ClothingUniformTSFMCForestCrocus
+# Prototypes/_Mono/Loadouts/TSFMC/neck.yml loadout TsfmcClothingNeckWearableCameraTSF
+- type: loadout
+  id: TsfmcClothingNeckWearableCameraTSF
+  equipment:
+    neck: ClothingNeckWearableCameraTSF
+# Prototypes/_Mono/Loadouts/TSFMC/outer.yml loadout TsfmcClothingOuterHardsuitColonel
+- type: loadout
+  id: TsfmcClothingOuterHardsuitColonel
+  equipment:
+    outerClothing: ClothingOuterHardsuitNfsdSheriff
+# Prototypes/_Mono/Loadouts/TSFMC/eyes.yml loadout TsfmcCommanderGlasses
+- type: loadout
+  id: TsfmcCommanderGlasses
+  equipment:
+    eyes: ClothingEyesTSFOfficerGlasses
+# Prototypes/_WG/Species/Loadouts/survival.yml loadout WGLoadoutSpeciesAvaliAutoInjector
+- type: loadout
+  id: WGLoadoutSpeciesAvaliAutoInjector
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: WGEffectSpeciesAvali
+  storage:
+    back:
+    - AvaliAutoInjector
+# Prototypes/_DV/Loadouts/Miscellaneous/survival.yml loadoutEffectGroup WaterBreather
+- type: loadoutEffectGroup
+  id: WaterBreather
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Feroxi
+# WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
+  - !type:WGBiotypeLoadoutEffect
+    biotypes:
+    - Organic
+- type: loadoutGroup
+  id: FugitiveFirearm
+  name: loadout-group-weapon
+  minLimit: 0
+  loadouts:
+  - MercenaryAk220Loadout
+  - FugitiveTypewriterLoadout
+  - MercenaryLeeEnfieldLoadout
+  - MercenaryVulcanCLoadout
+  - MercenaryMosinLoadout
+- type: loadout #Keyboard
+  id: FugitiveTypewriterLoadout
+  price: 25000
+  storage:
+    back:
+    - WeaponSubMachineGunTypewriter
+- type: loadoutGroup
+  id: FugitivePDA
+  name: loadout-group-contractor-id
+  minLimit: 1
+  loadouts:
+  - FugitivePDA
+- type: loadout
+  id: FugitivePDA
+  equipment:
+    id: ContractorPDAFugitive
+- type: loadoutGroup
+  id: FugitiveEars
+  name: loadout-group-contractor-ears
+  hidden: true # No point in showing this, it gets auto-selected.
+  minLimit: 1
+  loadouts:
+  - FugitiveHeadset
+  fallbacks:
+  - FugitiveHeadset
+# todo: add slightly higher quality but illegal firearms, rn this is just Merc but with Iroh removed
+
+- type: loadout
+  id: FugitiveHeadset
+  equipment:
+    ears: ClothingHeadsetAltSyndicate
+- type: loadoutGroup
+  id: FugitiveOuterClothing
+  name: loadout-group-contractor-outerclothing
+  minLimit: 0
+  loadouts:
+  - ContractorClothingOuterHardsuitUIEngineer
+  - ContractorClothingOuterHardsuitUIPilot
+  - MercenaryClothingOuterHardsuitMercenaryWarlord
+  # WOLFGATE(MeridianClothing) START: Meridian Rift clothing, written by Tools/_WG/MeridianClothing/port.py
+  - WGMeridianLoadoutClothingSuitApronOveralls
+  - WGMeridianLoadoutClothingSuitApronOverallsLoneskirt
+  - WGMeridianLoadoutClothingSuitApronWaders
+  - WGMeridianLoadoutClothingSuitAshwalkermantle
+  - WGMeridianLoadoutClothingSuitAshwalkermantleCape
+  - WGMeridianLoadoutClothingSuitAutumn
+  - WGMeridianLoadoutClothingSuitBigJacket
+  - WGMeridianLoadoutClothingSuitBlackfurrich
+  - WGMeridianLoadoutClothingSuitBlastwave
+  - WGMeridianLoadoutClothingSuitBluetag
+  - WGMeridianLoadoutClothingSuitBritishOfficer
+  - WGMeridianLoadoutClothingSuitBrownbattlecoat
+  - WGMeridianLoadoutClothingSuitBrownfurrich
+  - WGMeridianLoadoutClothingSuitBrownfurrichCream
+  - WGMeridianLoadoutClothingSuitBrownfurrichWhite
+  - WGMeridianLoadoutClothingSuitCorgisuitEn
+  - WGMeridianLoadoutClothingSuitCossack
+  - WGMeridianLoadoutClothingSuitCropJacket
+  - WGMeridianLoadoutClothingSuitCropJacketLong
+  - WGMeridianLoadoutClothingSuitCropJacketShortsleeve
+  - WGMeridianLoadoutClothingSuitCropJacketShortsleeveLong
+  - WGMeridianLoadoutClothingSuitCropJacketSleeveless
+  - WGMeridianLoadoutClothingSuitCropJacketSleevelessLong
+  - WGMeridianLoadoutClothingSuitDaggerMantle
+  - WGMeridianLoadoutClothingSuitDuster
+  - WGMeridianLoadoutClothingSuitDutchjacketsr
+  - WGMeridianLoadoutClothingSuitFallsparka
+  - WGMeridianLoadoutClothingSuitFlakjack
+  - WGMeridianLoadoutClothingSuitFrenchtrench
+  - WGMeridianLoadoutClothingSuitHazardvest
+  - WGMeridianLoadoutClothingSuitHazardvestPress
+  - WGMeridianLoadoutClothingSuitHeartSweater
+  - WGMeridianLoadoutClothingSuitHoodedBeeCostume
+  - WGMeridianLoadoutClothingSuitHoodedEtherealRaincoat
+  - WGMeridianLoadoutClothingSuitHoodedFlashsuit
+  - WGMeridianLoadoutClothingSuitHoodedIanCostume
+  - WGMeridianLoadoutClothingSuitHoodedLeather
+  - WGMeridianLoadoutClothingSuitHoodedSharkCostume
+  - WGMeridianLoadoutClothingSuitHoodedShorkCostume
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatCustom
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatEva
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatNova
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatNovaChristmas
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatNovaChristmasGreen
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatNovaNarsie
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatNovaRatvar
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatPullover
+  - WGMeridianLoadoutClothingSuitHoodedWintercoatZipup
+  - WGMeridianLoadoutClothingSuitJacketBlazer
+  - WGMeridianLoadoutClothingSuitJacketBomber
+  - WGMeridianLoadoutClothingSuitJacketCapjacket
+  - WGMeridianLoadoutClothingSuitJacketCroptop
+  - WGMeridianLoadoutClothingSuitJacketFancy
+  - WGMeridianLoadoutClothingSuitJacketFrontierColonist
+  - WGMeridianLoadoutClothingSuitJacketFrontierColonistShort
+  - WGMeridianLoadoutClothingSuitJacketHaori
+  - WGMeridianLoadoutClothingSuitJacketHenchmenCoat
+  - WGMeridianLoadoutClothingSuitJacketLeatherColourable
+  - WGMeridianLoadoutClothingSuitJacketLettermanSyndie
+  - WGMeridianLoadoutClothingSuitJacketLongRobe
+  - WGMeridianLoadoutClothingSuitJacketMiljacket
+  - WGMeridianLoadoutClothingSuitJacketOversized
+  - WGMeridianLoadoutClothingSuitJacketPrimitiveCatgirlCoat
+  - WGMeridianLoadoutClothingSuitJacketPuffer
+  - WGMeridianLoadoutClothingSuitJacketPufferVest
+  - WGMeridianLoadoutClothingSuitJacketStraightJacket
+  - WGMeridianLoadoutClothingSuitJacketTailcoat
+  - WGMeridianLoadoutClothingSuitJacketTailcoatBritish
+  - WGMeridianLoadoutClothingSuitJacketTailcoatCommunist
+  - WGMeridianLoadoutClothingSuitJacketTailcoatMagician
+  - WGMeridianLoadoutClothingSuitJacketTailcoatPlasmaman
+  - WGMeridianLoadoutClothingSuitJacketTailcoatUsa
+  - WGMeridianLoadoutClothingSuitKimjacket
+  - WGMeridianLoadoutClothingSuitKoreacoat
+  - WGMeridianLoadoutClothingSuitModernwintercoatthing
+  - WGMeridianLoadoutClothingSuitMothcoat
+  - WGMeridianLoadoutClothingSuitMothcoatWinter
+  - WGMeridianLoadoutClothingSuitMush
+  - WGMeridianLoadoutClothingSuitNovaFurredTrenchcoat
+  - WGMeridianLoadoutClothingSuitNovaOvercoat
+  - WGMeridianLoadoutClothingSuitNovaSweater
+  - WGMeridianLoadoutClothingSuitNovaSweaterBow
+  - WGMeridianLoadoutClothingSuitPillowSuit
+  - WGMeridianLoadoutClothingSuitPizzaleader
+  - WGMeridianLoadoutClothingSuitRedtag
+  - WGMeridianLoadoutClothingSuitTailoredJacket
+  - WGMeridianLoadoutClothingSuitTailoredJacketShort
+  - WGMeridianLoadoutClothingSuitTexas
+  - WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacket
+  - WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketBadge
+  - WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketPlain
+  - WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketStripe
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaCardigan
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaColorableBomber
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaColorableBomberTcomm
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaCorrectionsOfficer
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaFlannel
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelAqua
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelBrown
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelGags
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodie
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBranded
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedCti
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedMu
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedNrti
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedSmw
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieTrim
+  - WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieTrimAlt
+  - WGMeridianLoadoutClothingSuitToggleJacketSweater
+  - WGMeridianLoadoutClothingSuitToggleJacketTrenchcoat
+  - WGMeridianLoadoutClothingSuitToggleOwlwings
+  - WGMeridianLoadoutClothingSuitToggleOwlwingsGriffinwings
+  - WGMeridianLoadoutClothingSuitTogglePeacoat
+  - WGMeridianLoadoutClothingSuitToggleSuspenders
+  - WGMeridianLoadoutClothingSuitToggleTrackjacket
+  - WGMeridianLoadoutClothingSuitTrenchblack
+  - WGMeridianLoadoutClothingSuitTrenchbrown
+  - WGMeridianLoadoutClothingSuitUrban
+  - WGMeridianLoadoutClothingSuitUtilityBeekeeperSuit
+  - WGMeridianLoadoutClothingSuitUtilityFireCeTailcoat
+  - WGMeridianLoadoutClothingSuitVarsity
+  - WGMeridianLoadoutClothingSuitVictoriantailcoatbutler
+  - WGMeridianLoadoutClothingSuitWarmCoat
+  - WGMeridianLoadoutClothingSuitWarmSweater
+  - WGMeridianLoadoutClothingSuitWoolcoat
+  - WGMeridianLoadoutClothingSuitWornshirt
+  # WOLFGATE END
+  subgroups:
+  - MercenaryOuterClothing
+  - MonoMercenaryOuterClothing
+  - ContractorOuterClothing
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitWornshirt
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitWornshirt
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitWoolcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitWoolcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitWarmSweater
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitWarmSweater
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitWarmCoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitWarmCoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitVictoriantailcoatbutler
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitVictoriantailcoatbutler
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitVarsity
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitVarsity
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitUtilityFireCeTailcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitUtilityFireCeTailcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitUtilityBeekeeperSuit
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitUtilityBeekeeperSuit
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitUrban
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitUrban
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTrenchbrown
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTrenchbrown
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTrenchblack
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTrenchblack
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleTrackjacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleTrackjacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleSuspenders
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleSuspenders
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTogglePeacoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTogglePeacoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleOwlwingsGriffinwings
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleOwlwingsGriffinwings
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleOwlwings
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleOwlwings
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketTrenchcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketTrenchcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketSweater
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketSweater
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieTrimAlt
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieTrimAlt
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieTrim
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieTrim
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedSmw
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieBrandedSmw
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedNrti
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieBrandedNrti
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedMu
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieBrandedMu
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBrandedCti
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieBrandedCti
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodieBranded
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodieBranded
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaHoodie
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaHoodie
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelGags
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaFlannelGags
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelBrown
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaFlannelBrown
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaFlannelAqua
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaFlannelAqua
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaFlannel
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaFlannel
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaCorrectionsOfficer
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaCorrectionsOfficer
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaColorableBomberTcomm
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaColorableBomberTcomm
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaColorableBomber
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaColorableBomber
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketNovaCardigan
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketNovaCardigan
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketStripe
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketCroptopBomberJacketStripe
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketPlain
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketCroptopBomberJacketPlain
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacketBadge
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketCroptopBomberJacketBadge
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitToggleJacketCroptopBomberJacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitToggleJacketCroptopBomberJacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTexas
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTexas
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTailoredJacketShort
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTailoredJacketShort
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitTailoredJacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitTailoredJacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitRedtag
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitRedtag
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitPizzaleader
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitPizzaleader
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitPillowSuit
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitPillowSuit
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitNovaSweaterBow
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitNovaSweaterBow
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitNovaSweater
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitNovaSweater
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitNovaOvercoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitNovaOvercoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitNovaFurredTrenchcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitNovaFurredTrenchcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitMush
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitMush
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitMothcoatWinter
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitMothcoatWinter
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitMothcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitMothcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitModernwintercoatthing
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitModernwintercoatthing
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitKoreacoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitKoreacoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitKimjacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitKimjacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoatUsa
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoatUsa
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoatPlasmaman
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoatPlasmaman
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoatMagician
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoatMagician
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoatCommunist
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoatCommunist
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoatBritish
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoatBritish
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketTailcoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketTailcoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketStraightJacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketStraightJacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketPufferVest
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketPufferVest
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketPuffer
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketPuffer
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketPrimitiveCatgirlCoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketPrimitiveCatgirlCoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketOversized
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketOversized
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketMiljacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketMiljacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketLongRobe
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketLongRobe
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketLettermanSyndie
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketLettermanSyndie
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketLeatherColourable
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketLeatherColourable
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketHenchmenCoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketHenchmenCoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketHaori
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketHaori
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketFrontierColonistShort
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketFrontierColonistShort
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketFrontierColonist
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketFrontierColonist
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketFancy
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketFancy
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketCroptop
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketCroptop
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketCapjacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketCapjacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketBomber
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketBomber
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitJacketBlazer
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitJacketBlazer
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatZipup
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatZipup
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatPullover
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatPullover
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatNovaRatvar
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatNovaRatvar
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatNovaNarsie
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatNovaNarsie
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatNovaChristmasGreen
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatNovaChristmasGreen
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatNovaChristmas
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatNovaChristmas
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatNova
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatNova
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatEva
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatEva
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedWintercoatCustom
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedWintercoatCustom
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedShorkCostume
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedShorkCostume
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedSharkCostume
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedSharkCostume
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedLeather
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedLeather
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedIanCostume
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedIanCostume
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedFlashsuit
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedFlashsuit
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedEtherealRaincoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedEtherealRaincoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHoodedBeeCostume
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHoodedBeeCostume
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHeartSweater
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHeartSweater
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHazardvestPress
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHazardvestPress
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitHazardvest
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitHazardvest
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitFrenchtrench
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitFrenchtrench
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitFlakjack
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitFlakjack
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitFallsparka
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitFallsparka
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitDutchjacketsr
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitDutchjacketsr
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitDuster
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitDuster
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitDaggerMantle
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitDaggerMantle
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacketSleevelessLong
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacketSleevelessLong
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacketSleeveless
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacketSleeveless
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacketShortsleeveLong
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacketShortsleeveLong
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacketShortsleeve
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacketShortsleeve
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacketLong
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacketLong
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCropJacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCropJacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCossack
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCossack
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitCorgisuitEn
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitCorgisuitEn
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBrownfurrichWhite
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBrownfurrichWhite
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBrownfurrichCream
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBrownfurrichCream
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBrownfurrich
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBrownfurrich
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBrownbattlecoat
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBrownbattlecoat
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBritishOfficer
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBritishOfficer
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBluetag
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBluetag
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBlastwave
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBlastwave
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBlackfurrich
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBlackfurrich
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitBigJacket
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitBigJacket
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitAutumn
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitAutumn
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitAshwalkermantleCape
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitAshwalkermantleCape
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitAshwalkermantle
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitAshwalkermantle
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitApronWaders
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitApronWaders
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitApronOverallsLoneskirt
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitApronOverallsLoneskirt
+- type: loadout
+  id: WGMeridianLoadoutClothingSuitApronOveralls
+  price: 0
+  equipment:
+    outerClothing: WGMeridianClothingSuitApronOveralls
+- type: loadout
+  id: ContractorClothingOuterHardsuitUIEngineer
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 7500
+  equipment:
+    outerClothing: ClothingOuterHardsuitUllmanEngineer
+- type: loadoutEffectGroup
+  id: WGEffectSpeciesAvali
+  effects:
+  - !type:SpeciesLoadoutEffect
+    species:
+    - Avali

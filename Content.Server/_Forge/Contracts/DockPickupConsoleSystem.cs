@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Server._WF.Contracts;
+using Content.Server._WG.Contracts;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
@@ -27,10 +27,10 @@ public sealed partial class DockPickupConsoleSystem : EntitySystem
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private TurfSystem _turf = default!;
-    [Dependency] private WFContractSystem _contracts = default!;
+    [Dependency] private WGContractSystem _contracts = default!;
 
     private static readonly ProtoId<TagPrototype> Catwalk = "Catwalk";
-    private static readonly EntProtoId Console = "WFContractPickupConsole";
+    private static readonly EntProtoId Console = "WGContractPickupConsole";
 
     /// <summary>How many tiles are walked from a dock in search of a place.</summary>
     private const int SearchTiles = 150;

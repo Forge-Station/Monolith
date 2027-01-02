@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Server._FarHorizons.StarSystem;
-using Content.Server._WF.TradeGoods.Components;
+using Content.Server._WG.TradeGoods.Components;
 using Robust.Shared.Map;
 
 namespace Content.Server._Forge.SectorSpacing;
@@ -42,7 +42,7 @@ public sealed partial class SectorSpacingSystem : EntitySystem
     /// </summary>
     public bool ClearOfStations(MapId map, Vector2 position, float distance)
     {
-        var query = AllEntityQuery<WFTradeStationComponent, TransformComponent>();
+        var query = AllEntityQuery<WGTradeStationComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var xform))
         {
             if (xform.MapID == map && Vector2.Distance(_transform.GetWorldPosition(uid), position) < distance)

@@ -1,4 +1,4 @@
-using Content.Server._WF.Wolfmed.Life;
+using Content.Server._WG.Wolfmed.Life;
 using Content.Shared._Forge.CCVars;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;

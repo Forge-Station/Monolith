@@ -22,7 +22,7 @@
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-traumaticshock-name
   description: alerts-wolfmed-downed-traumaticshock-desc

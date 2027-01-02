@@ -1,7 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
-using Content.Shared._WF.Xenonids.Neurotoxin;
+using Content.Shared._WG.Xenonids.Neurotoxin;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 

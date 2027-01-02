@@ -1,19 +1,19 @@
 #nullable enable
 using System.Linq;
 using Content.Client._Forge.RoundSetup;
-using Content.Client._WF.RoundSetup;
+using Content.Client._WG.RoundSetup;
 using Content.IntegrationTests.Pair;
 using Content.Server._Forge.Shipyard.Hangar;
 using Content.Server._NF.SectorServices;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Server._WF.RoundSetup;
-using Content.Server._WF.ShipAccess;
-using Content.Shared._WF.ShipAccess;
+using Content.Server._WG.RoundSetup;
+using Content.Server._WG.ShipAccess;
+using Content.Shared._WG.ShipAccess;
 using Content.Server.GameTicking;
 using Content.Shared._Mono.Ships.Components;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._NF.Shipyard.Prototypes;
-using Content.Shared._WF.RoundSetup;
+using Content.Shared._WG.RoundSetup;
 using Content.Shared.Access.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
@@ -29,7 +29,7 @@ namespace Content.IntegrationTests.Tests._Forge.Shipyard;
 /// deed with the stored voucher flags, and the vessel leaves the hangar.
 /// </summary>
 [TestFixture]
-[TestOf(typeof(WFRoundSetupSystem))]
+[TestOf(typeof(WGRoundSetupSystem))]
 public sealed class HangarCrewLaunchTest
 {
     private const string Design = "Druid";
@@ -95,19 +95,19 @@ public sealed class HangarCrewLaunchTest
 
             await pair.Client.WaitPost(() => hangar.Create(vesselId, string.Empty, string.Empty));
             await pair.RunTicksSync(pair.SecondsToTicks(0.5f));
-            var state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.Refresh));
+            var state = await Request(pair, new WGRoundSetupRequest(WGRoundSetupAction.Refresh));
             var lobby = OwnLobby(state);
             Assert.Multiple(() =>
             {
-                Assert.That(lobby.Scenario, Is.EqualTo(WFRoundScenario.Ship));
+                Assert.That(lobby.Scenario, Is.EqualTo(WGRoundScenario.Ship));
                 Assert.That(lobby.Hangar, Is.True);
                 Assert.That(lobby.Vessel, Is.EqualTo(Design));
                 Assert.That(lobby.ShipName, Is.EqualTo("Stored Hull"));
                 Assert.That(state.Payment, Is.Null, "A hangar launch has nothing to pay.");
             });
 
-            state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.SelectJob) { LobbyId = lobby.Id, Job = "Contractor" });
-            state = await Request(pair, new WFRoundSetupRequest(WFRoundSetupAction.ConfirmJoin) { LobbyId = lobby.Id });
+            state = await Request(pair, new WGRoundSetupRequest(WGRoundSetupAction.SelectJob) { LobbyId = lobby.Id, Job = "Contractor" });
+            state = await Request(pair, new WGRoundSetupRequest(WGRoundSetupAction.ConfirmJoin) { LobbyId = lobby.Id });
             Assert.That(OwnLobby(state).Started, Is.True, state.Message);
             Assert.That(OwnLobby(state).Members.Single().Spawned, Is.True);
 
@@ -118,7 +118,7 @@ public sealed class HangarCrewLaunchTest
                 var body = player.AttachedEntity!.Value;
                 var hull = em.GetComponent<TransformComponent>(body).GridUid;
                 Assert.That(hull, Is.Not.Null);
-                Assert.That(em.GetComponent<WFShipScenarioComponent>(hull!.Value).LobbyId, Is.EqualTo(lobby.Id));
+                Assert.That(em.GetComponent<WGShipScenarioComponent>(hull!.Value).LobbyId, Is.EqualTo(lobby.Id));
                 Assert.That(em.GetComponent<ShipOwnershipComponent>(hull.Value).OwnerUserId, Is.EqualTo(player.UserId));
 
                 Assert.That(server.System<SharedIdCardSystem>().TryFindIdCard(body, out var card), Is.True);
@@ -135,8 +135,8 @@ public sealed class HangarCrewLaunchTest
 
                 // A real spawn is enough for the hangar to remember whose card is listed on another ship.
                 var other = server.System<SharedMapSystem>().CreateMap(out _);
-                var ship = new Entity<WFShipAccessComponent>(other, em.EnsureComponent<WFShipAccessComponent>(other));
-                Assert.That(server.System<WFShipAccessServerSystem>().TryAddCard(ship, card.Owner, "Tester"), Is.True);
+                var ship = new Entity<WGShipAccessComponent>(other, em.EnsureComponent<WGShipAccessComponent>(other));
+                Assert.That(server.System<WGShipAccessServerSystem>().TryAddCard(ship, card.Owner, "Tester"), Is.True);
                 var remembered = server.System<ForgeHangarAccessSystem>().Capture(other).Single();
                 Assert.That(remembered.UserId, Is.EqualTo(player.UserId.UserId));
                 server.EntMan.DeleteEntity(other);
@@ -154,9 +154,9 @@ public sealed class HangarCrewLaunchTest
         await pair.CleanReturnAsync();
     }
 
-    private static async Task<WFRoundSetupState> Request(TestPair pair, WFRoundSetupRequest request)
+    private static async Task<WGRoundSetupState> Request(TestPair pair, WGRoundSetupRequest request)
     {
-        var system = pair.Client.System<WFRoundSetupClientSystem>();
+        var system = pair.Client.System<WGRoundSetupClientSystem>();
         await pair.RunTicksSync(pair.SecondsToTicks(0.25f));
         await pair.Client.WaitPost(() =>
         {
@@ -164,7 +164,7 @@ public sealed class HangarCrewLaunchTest
             system.Send(request);
         });
         await pair.RunTicksSync(pair.SecondsToTicks(0.5f));
-        WFRoundSetupState? state = null;
+        WGRoundSetupState? state = null;
         await pair.Client.WaitAssertion(() =>
         {
             Assert.That(system.State, Is.Not.Null);
@@ -173,7 +173,7 @@ public sealed class HangarCrewLaunchTest
         return state!;
     }
 
-    private static WFRoundSetupLobby OwnLobby(WFRoundSetupState state)
+    private static WGRoundSetupLobby OwnLobby(WGRoundSetupState state)
     {
         Assert.That(state.OwnLobby, Is.Not.Null, state.Message);
         return state.Lobbies.Single(lobby => lobby.Id == state.OwnLobby);

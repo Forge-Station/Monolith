@@ -1,0 +1,16 @@
+- type: entity
+  id: WGTraderSalvage
+  parent: WGBaseTrader
+  name: Reeva Okafor
+  description: Runs the salvage equipment stall; drills, crushers and mining gear for the field.
+  suffix: Trader, Salvage
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderSalvageProfile
+  - type: Loadout
+    prototypes: [ WGTraderSalvageGear ]
+  - type: Trader
+    dialogue: WGTraderSalvageDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineSalvagePOI ]

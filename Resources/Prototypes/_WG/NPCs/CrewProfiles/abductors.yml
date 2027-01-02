@@ -1,0 +1,31 @@
+# The Ashfall Reavers' pirate crew, armed to take people alive.
+- type: wgCrewProfile
+  id: WGCrewProfileAbductor
+  firstNames: WGNamesPirateFirst
+  lastNames: WGNamesPirateLast
+  hullSwaps:
+    WGWallDurasteel: WallPlastitanium
+    WGWallDurasteelDiagonal: WallPlastitaniumDiagonal
+    WGWallDurasteelCapital: WallPlastitaniumCapital
+    WGWallDurasteelDiagonalCapital: WallPlastitaniumDiagonalCapital
+  components:
+  - type: WGCrewNonLethal
+  - type: PirateAccent
+  - type: WGCrewSuitUp
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  skills: [ Green, Regular, Regular, Veteran ]
+  loadouts:
+    WGCrewCaptain: [ WGCrewAbductorGear ]
+    WGCrewPilot: [ WGCrewAbductorGear ]
+    WGCrewGunner: [ WGCrewAbductorGear ]
+    WGCrewRadioOperator: [ WGCrewAbductorGear ]
+    WGCrewMarine: [ WGCrewAbductorGear ]
+    WGCrewEngineer: [ WGCrewAbductorGear ]
+    WGCrewDeckhand: [ WGCrewAbductorGear ]

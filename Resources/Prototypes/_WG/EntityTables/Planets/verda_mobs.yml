@@ -1,0 +1,110 @@
+# ---- Fauna tables ----
+# Each has a spawner placed by its region's biome layer (HideSpawnMenu markers, like WGFaunaAsclepiu).
+
+# A herd is a buck and one or two does; one animal in ten is a charger.
+- type: entityTable
+  id: WGFaunaVerdaDeerHerd
+  table: !type:AllSelector
+    children:
+    - !type:GroupSelector
+      children:
+      - id: WGMobVerdaDeer
+        weight: 9
+      - id: WGMobVerdaDeerCharger
+        weight: 1
+    - !type:GroupSelector
+      rolls: !type:RangeNumberSelector
+        range: 1, 2
+      children:
+      - id: WGMobVerdaDoe
+        weight: 9
+      - id: WGMobVerdaDeerCharger
+        weight: 1
+- type: entityTable
+  id: WGFaunaVerdaMeadow
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdVerdaSongbird
+      weight: 3
+    - !type:NestedSelector
+      tableId: WGFaunaVerdaDeerHerd
+      weight: 4
+    - id: MobFox
+      weight: 3
+    - id: MobLizard
+      weight: 2
+- type: entityTable
+  id: WGFaunaVerdaWoods
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdVerdaSongbird
+      weight: 3
+    - !type:NestedSelector
+      tableId: WGFaunaVerdaDeerHerd
+      weight: 4
+    - id: MobFox
+      weight: 4
+    - id: MobLizard
+      weight: 1
+# Bees hang about the wildflowers.
+- type: entityTable
+  id: WGFaunaVerdaBees
+  table: !type:AllSelector
+    children:
+    - id: MobBee
+      rolls: !type:RangeNumberSelector
+        range: 2, 3
+# Snakes lie up in the tall grass.
+- type: entityTable
+  id: WGFaunaVerdaGrass
+  table: !type:AllSelector
+    children:
+    - id: MobSnake
+- type: entityTable
+  id: WGFaunaVerdaShore
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdAsclepiuGull
+      weight: 3
+    - id: MobFrog
+      weight: 5
+      rolls: !type:RangeNumberSelector
+        range: 1, 2
+    - id: MobCrab
+      weight: 3
+- type: entityTable
+  id: WGFaunaVerdaScar
+  table: !type:GroupSelector
+    children:
+    - id: WGMobVerdaDeerTwoHeaded
+      weight: 3
+    - id: WGMobVerdaScarRat
+      weight: 4
+      rolls: !type:RangeNumberSelector
+        range: 2, 3
+    - id: MobLizard
+      weight: 2
+    - id: MobSnake
+      weight: 1
+# The rat king and his pack: placed rarely, in the middle of a scar.
+- type: entityTable
+  id: WGFaunaVerdaRatKing
+  table: !type:AllSelector
+    children:
+    - id: WGMobVerdaRatKing
+    - id: WGMobVerdaScarRat
+      rolls: !type:ConstantNumberSelector
+        value: 3
+- type: entityTable
+  id: WGFaunaVerdaSnow
+  table: !type:GroupSelector
+    children:
+    - id: MobPenguin
+      weight: 5
+      rolls: !type:RangeNumberSelector
+        range: 2, 3
+    - id: WGMobVerdaFrostBear
+      weight: 2

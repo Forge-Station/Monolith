@@ -7067,7 +7067,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 7.5,13.5
-- proto: WFComputerVehicleShopExpeditionary
+- proto: WGComputerVehicleShopExpeditionary
   entities:
   - uid: 1028
     components:
@@ -7081,7 +7081,7 @@ entities:
       startingCharge: 50
     - type: ApcPowerReceiverBattery
       enabled: True
-- proto: WFVehicleDeliveryPad
+- proto: WGVehicleDeliveryPad
   entities:
   - uid: 1029
     components:

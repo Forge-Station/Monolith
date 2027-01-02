@@ -14,7 +14,7 @@ using Content.Shared.IdentityManagement; // Frontier
 using Content.Shared.NPC; // Frontier
 using Content.Server._NF.Salvage; // Frontier
 using Content.Server.Shuttles.Components;
-using Content.Shared._WF.CCVar; // WOLFGATE(PlanetExpeditions)
+using Content.Shared._WG.CCVar; // WOLFGATE(PlanetExpeditions)
 
 namespace Content.Server.Salvage;
 
@@ -53,7 +53,7 @@ public sealed partial class SalvageSystem
             return;
 
         // WOLFGATE(PlanetExpeditions) START: a site mission is claimed in place, with no jump
-        if (WfTryClaimPlanetMission(uid, component, station.Value, data, missionparams))
+        if (WgTryClaimPlanetMission(uid, component, station.Value, data, missionparams))
             return;
 
         // Planet mode never FTL-jumps a generated map. Stale non-board offers are refused instead.
@@ -61,7 +61,7 @@ public sealed partial class SalvageSystem
             && _cfgManager.GetCVar(PlanetCVars.PlanetNetworks))
         {
             PlayDenySound(uid, component);
-            _popupSystem.PopupEntity(Loc.GetString("wf-expedition-claim-requires-site"), uid, PopupType.MediumCaution);
+            _popupSystem.PopupEntity(Loc.GetString("wg-expedition-claim-requires-site"), uid, PopupType.MediumCaution);
             data.NextOffer = _timing.CurTime;
             UpdateConsoles(station.Value, data);
             return;
@@ -176,7 +176,7 @@ public sealed partial class SalvageSystem
             return;
 
         // WOLFGATE(PlanetExpeditions) START: finishing a site mission gives it up
-        if (WfTryFinishPlanetMission(station.Value, data))
+        if (WgTryFinishPlanetMission(station.Value, data))
             return;
         // WOLFGATE END
 

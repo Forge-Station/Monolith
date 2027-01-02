@@ -2,7 +2,7 @@ using System.Linq;
 using Content.Server.Body.Components;
 using Content.Shared._Onyx.Body.Systems;
 using Content.Shared._Shitmed.Cybernetics;
-using Content.Shared._WF.Wolfmed.Body;
+using Content.Shared._WG.Wolfmed.Body;
 using Content.Shared.Body.Systems;
 using Content.Shared.EntityEffects;
 using Content.Shared.FixedPoint;

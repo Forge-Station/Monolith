@@ -1,0 +1,59 @@
+- type: startingGear
+  id: WGStrangerGearSquatter
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterWinterCoat
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsWork
+    pocket1: KitchenKnife
+
+- type: startingGear
+  id: WGStrangerGearDealer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterCoatBomber
+    eyes: ClothingEyesGlassesSunglasses
+    shoes: ClothingShoesColorBrown
+    pocket1: KitchenKnife
+
+- type: startingGear
+  id: WGStrangerGearMugger
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterCoatJensen
+    mask: ClothingMaskBandBlack
+    gloves: ClothingHandsGlovesFingerless
+    shoes: ClothingShoesBootsWork
+    pocket1: Machete
+
+- type: startingGear
+  id: WGStrangerGearPreacher
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitChaplain
+    outerClothing: ClothingOuterHoodieChaplain
+    shoes: ClothingShoesColorBrown
+
+- type: startingGear
+  id: WGStrangerGearConspiracist
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    outerClothing: ClothingOuterCoatTrench
+    head: ClothingHeadTinfoil
+    shoes: ClothingShoesColorBrown
+
+- type: startingGear
+  id: WGStrangerGearBeggar
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterWinterCoat
+    gloves: ClothingHandsGlovesFingerless
+    neck: ClothingNeckScarfStripedRed
+
+- type: startingGear
+  id: WGStrangerGearStalker
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlack
+    outerClothing: ClothingOuterCoatTrench
+    head: ClothingHeadHatFedoraBrown
+    shoes: ClothingShoesColorBrown
+    pocket1: CombatKnife

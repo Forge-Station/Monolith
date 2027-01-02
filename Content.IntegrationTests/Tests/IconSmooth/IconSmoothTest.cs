@@ -3,7 +3,7 @@ using Content.Client.IconSmoothing;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
 using Content.IntegrationTests.Utility;
-using Content.Shared._WF.Xenonids.Weeds; // Forge-Change
+using Content.Shared._WG.Xenonids.Weeds; // Forge-Change
 using Content.Shared.Fluids.Components;
 using Content.Shared.Maps;
 using Robust.Shared.GameObjects;

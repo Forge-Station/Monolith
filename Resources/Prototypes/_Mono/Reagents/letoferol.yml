@@ -9,7 +9,7 @@
   worksOnTheDead: true
   metabolisms:
     # WOLFGATE(Synthetics) START: a synthetic chassis takes it too, shorting out while flesh grows over the frame
-    WFContaminant:
+    WGContaminant:
       metabolismRate: 0.2
       effects:
       - !type:HealthChange
@@ -41,7 +41,7 @@
           min: 4
         type: Local
         visualType: MediumCaution
-        messages: [ "wf-synth-contaminant-1", "wf-synth-contaminant-2", "wf-synth-contaminant-3" ]
+        messages: [ "wg-synth-contaminant-1", "wg-synth-contaminant-2", "wg-synth-contaminant-3" ]
         probability: 0.2
     # WOLFGATE END
     Poison:
@@ -114,7 +114,7 @@
       tags: [ ChimeraFloor ]
   metabolisms:
     # WOLFGATE(Synthetics) START: a synthetic chassis takes it too, shorting out while flesh grows over the frame
-    WFContaminant:
+    WGContaminant:
       metabolismRate: 0.2
       effects:
       - !type:HealthChange
@@ -146,7 +146,7 @@
           min: 4
         type: Local
         visualType: MediumCaution
-        messages: [ "wf-synth-contaminant-1", "wf-synth-contaminant-2", "wf-synth-contaminant-3" ]
+        messages: [ "wg-synth-contaminant-1", "wg-synth-contaminant-2", "wg-synth-contaminant-3" ]
         probability: 0.2
     # WOLFGATE END
     Poison:

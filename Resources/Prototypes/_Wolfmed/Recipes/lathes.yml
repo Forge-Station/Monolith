@@ -2,8 +2,8 @@
 # to make more than the two the surgical crate ships. Costed beside Ointment and Gauze in the same pack.
 
 - type: latheRecipe
-  id: WFWolfmedSkinGraft
-  result: WFWolfmedSkinGraft
+  id: WGWolfmedSkinGraft
+  result: WGWolfmedSkinGraft
   completetime: 2
   materials:
     Plastic: 50
@@ -12,8 +12,8 @@
 # Playtest 5: the plain suture, one a print like the bruise pack and gauze beside it. A needle's worth of steel and
 # a spool of thread.
 - type: latheRecipe
-  id: WFWolfmedSuture
-  result: WFWolfmedSuture1
+  id: WGWolfmedSuture
+  result: WGWolfmedSuture1
   completetime: 1
   materials:
     Steel: 25
@@ -22,6 +22,6 @@
 # Playtest 5, ITEMS: the empty synthetic repair kit sits with the other empty kits in EmptyMedkitsStatic, at their cost.
 - type: latheRecipe
   parent: Medkit
-  id: WFMedkitSynthetic
-  result: WFMedkitSynthetic
-  name: lathe-recipe-WFMedkitSynthetic-name
+  id: WGMedkitSynthetic
+  result: WGMedkitSynthetic
+  name: lathe-recipe-WGMedkitSynthetic-name

@@ -1,0 +1,20 @@
+<Control
+    xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
+    xmlns:crew="clr-namespace:Content.Client._WG.NpcCrew"
+    xmlns:vehiclecrew="clr-namespace:Content.Client._WG.NpcVehicleCrew"
+    xmlns:encounters="clr-namespace:Content.Client._WG.Encounters"
+    xmlns:planets="clr-namespace:Content.Client._WG.Planets.Administration"
+    Margin="4"
+    MinSize="50 50">
+    <BoxContainer Orientation="Vertical">
+        <GridContainer Columns="3">
+            <cc:UICommandButton Command="wg_crew" Text="{Loc wg-crew-setup-title}" WindowType="{x:Type crew:WGCrewSetupWindow}" />
+            <cc:UICommandButton Command="wg_vehiclecrew" Text="{Loc wg-vehiclecrew-panel-title}" WindowType="{x:Type vehiclecrew:WGVehicleCrewPanel}" />
+            <cc:UICommandButton Command="wg_encounter" Text="{Loc wg-encounter-admin-title}" WindowType="{x:Type encounters:WGEncounterWindow}" />
+            <cc:CommandButton Command="rpannounce" Text="{Loc wg-announce-button}" />
+            <cc:UICommandButton Command="planetcontrol" Text="{Loc wg-admin-tab-planet-control}" WindowType="{x:Type planets:PlanetControlWindow}" />
+        </GridContainer>
+    </BoxContainer>
+</Control>

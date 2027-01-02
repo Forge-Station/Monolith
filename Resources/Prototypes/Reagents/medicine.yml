@@ -346,7 +346,7 @@
       - !type:HealthChange
         # WOLFGATE(Species) START: dexalin doesn't heal a body on Avali blood, which is ammonia-based, whatever its heart (Starlight)
         conditions:
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: false
         # WOLFGATE END
@@ -368,7 +368,7 @@
       # WOLFGATE(Species) START: dexalin poisons a body on Avali blood (Starlight), scaled to Mono's 0.2 rate so a unit still does 3/2/2
       - !type:HealthChange
         conditions:
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: true
         damage:
@@ -413,7 +413,7 @@
       - !type:HealthChange
         # WOLFGATE(Species) START: dexalin plus doesn't heal a body on Avali blood, which is ammonia-based, whatever its heart (Starlight)
         conditions:
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: false
         # WOLFGATE END
@@ -442,7 +442,7 @@
       # WOLFGATE(Species) START: dexalin plus poisons a body on Avali blood harder than dexalin (Starlight; lethal dose 15u)
       - !type:HealthChange
         conditions:
-        - !type:WFBloodReagent
+        - !type:WGBloodReagent
           reagent: AvaliBlood
           shouldHave: true
         damage:
@@ -915,19 +915,19 @@
       effects:
         - !type:ModifyBloodLevel
           conditions:
-          - !type:WFBloodReagent
+          - !type:WGBloodReagent
             reagent: AvaliBlood
             shouldHave: false
           amount: 6
         - !type:ModifyBleedAmount
           conditions:
-          - !type:WFBloodReagent
+          - !type:WGBloodReagent
             reagent: AvaliBlood
             shouldHave: true
           amount: 2
         - !type:HealthChange
           conditions:
-          - !type:WFBloodReagent
+          - !type:WGBloodReagent
             reagent: AvaliBlood
             shouldHave: true
           damage:

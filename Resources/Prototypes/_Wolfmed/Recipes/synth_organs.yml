@@ -2,54 +2,54 @@
 # with the ordinary remove and insert organ surgeries. The ccu is left out: it is the synth.
 
 - type: latheRecipePack
-  id: WFSynthOrgansStatic
+  id: WGSynthOrgansStatic
   recipes:
-  - WFOrganSynthEyes
-  - WFOrganSynthEars
-  - WFOrganSynthTongue
-  - WFOrganSynthHeart
-  - WFOrganSynthLungs
-  - WFOrganSynthStomach
-  - WFOrganSynthLiver
-  - WFOrganSynthKidneys
-  - WFOrganRadCollector # Synthetics: the chassis radiation collector (_WF/Synthetics/rad_collector.yml)
+  - WGOrganSynthEyes
+  - WGOrganSynthEars
+  - WGOrganSynthTongue
+  - WGOrganSynthHeart
+  - WGOrganSynthLungs
+  - WGOrganSynthStomach
+  - WGOrganSynthLiver
+  - WGOrganSynthKidneys
+  - WGOrganRadCollector # Synthetics: the chassis radiation collector (_WG/Synthetics/rad_collector.yml)
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthEyes
+  id: WGOrganSynthEyes
   result: OrganSynthEyes
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthEars
+  id: WGOrganSynthEars
   result: OrganSynthEars
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthTongue
+  id: WGOrganSynthTongue
   result: OrganSynthTongue
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthHeart
+  id: WGOrganSynthHeart
   result: OrganSynthHeart
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthLungs
+  id: WGOrganSynthLungs
   result: OrganSynthLungs
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthStomach
+  id: WGOrganSynthStomach
   result: OrganSynthStomach
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthLiver
+  id: WGOrganSynthLiver
   result: OrganSynthLiver
 
 - type: latheRecipe
   parent: BaseIPCOrganRecipe
-  id: WFOrganSynthKidneys
+  id: WGOrganSynthKidneys
   result: OrganSynthKidneys

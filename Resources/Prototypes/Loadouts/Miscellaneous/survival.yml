@@ -7,7 +7,7 @@
     - SlimePerson
     - Vox
 # WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
-  - !type:WFBiotypeLoadoutEffect
+  - !type:WGBiotypeLoadoutEffect
     biotypes:
     - Organic
 
@@ -28,7 +28,7 @@
     - Felionoid # Wolfgate: ported from HardLight/Starlight
     - Avali # Wolfgate: ported from HardLight/Starlight
 # WOLFGATE(Biotype): the box is for flesh bodies, whatever the species
-  - !type:WFBiotypeLoadoutEffect
+  - !type:WGBiotypeLoadoutEffect
     biotypes:
     - Organic
 

@@ -52,7 +52,7 @@
     recipeCategories:
     - TradeCrates
     components:
-    - WFTradeOrigin
+    - WGTradeOrigin
 ```
 
 ## Несколько профилей

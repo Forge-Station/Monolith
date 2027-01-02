@@ -1,0 +1,298 @@
+- type: entity
+  parent: WGRMCBackpackMarineMedic
+  id: WGRMCLookBackpackMarineMedicJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineMedic
+  id: WGRMCLookBackpackMarineMedicSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_medic/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineTech
+  id: WGRMCLookBackpackMarineTechJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineTech
+  id: WGRMCLookBackpackMarineTechSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_tech/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineWelder
+  id: WGRMCLookBackpackMarineWelderJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineWelder
+  id: WGRMCLookBackpackMarineWelderSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_welder/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineRadio
+  id: WGRMCLookBackpackMarineRadioJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineRadio
+  id: WGRMCLookBackpackMarineRadioSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_radio/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineMortar
+  id: WGRMCLookBackpackMarineMortarJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarineMortar
+  id: WGRMCLookBackpackMarineMortarSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine_mortar/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarineLarge
+  id: WGRMCLookSatchelMarineLargeJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarineLarge
+  id: WGRMCLookSatchelMarineLargeSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_large/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarineMedic
+  id: WGRMCLookSatchelMarineMedicJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarineMedic
+  id: WGRMCLookSatchelMarineMedicSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine_medic/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCChestRigIntel
+  id: WGRMCLookChestRigIntelDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/desert.rsi
+
+- type: entity
+  parent: WGRMCChestRigIntel
+  id: WGRMCLookChestRigIntelSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/chest_rig_intel/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarine
+  id: WGRMCLookBackpackMarineJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackMarine
+  id: WGRMCLookBackpackMarineSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_marine/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarine
+  id: WGRMCLookSatchelMarineJungleDesertClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/jungle-desert-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/jungle-desert-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/jungle-desert-classic.rsi
+
+- type: entity
+  parent: WGRMCSatchelMarine
+  id: WGRMCLookSatchelMarineSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/satchel_marine/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBackpackSmock
+  id: WGRMCLookBackpackSmockJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBackpackSmock
+  id: WGRMCLookBackpackSmockSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/snow.rsi
+
+- type: entity
+  parent: WGRMCBackpackSmock
+  id: WGRMCLookBackpackSmockUrbanDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/urban-desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/urban-desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Back/backpack_smock/urban-desert.rsi

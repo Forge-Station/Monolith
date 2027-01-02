@@ -1,0 +1,47 @@
+# The Contracts PDA app.
+- type: entity
+  parent: NFBasePDACartridge
+  id: WGContractsCartridge
+  name: contracts cartridge
+  description: A PDA program tracking the contracts you took at a contract board.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-q
+  - type: Icon
+    sprite: Objects/Devices/cartridge.rsi
+    state: cart-q
+  - type: UIFragment
+    ui: !type:ContractsUi
+  - type: Cartridge
+    programName: wg-contract-program-name
+    icon: { sprite: Objects/Misc/clipboard.rsi, state: clipboard_paper }
+    readonly: true
+  - type: WGContractCartridge
+  - type: StaticPrice
+    price: 50
+    vendPrice: 500
+
+# The Market PDA app: live chute prices, sector alerts and the hold.
+- type: entity
+  parent: NFBasePDACartridge
+  id: WGMarketCartridge
+  name: market cartridge
+  description: A PDA program listing what every station's turn-in chute pays right now, and the reason for each price.
+  components:
+  - type: Sprite
+    sprite: _WG/TradeGoods/market.rsi
+    state: cart-market
+  - type: Icon
+    sprite: _WG/TradeGoods/market.rsi
+    state: cart-market
+  - type: UIFragment
+    ui: !type:MarketUi
+  - type: Cartridge
+    programName: wg-market-program-name
+    icon: { sprite: _WG/TradeGoods/market.rsi, state: icon }
+    readonly: true
+  - type: WGMarketCartridge
+  - type: StaticPrice
+    price: 50
+    vendPrice: 500

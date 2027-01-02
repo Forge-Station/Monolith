@@ -1,0 +1,92 @@
+# ASF ship vouchers, coilguns and field modsuits are researched on Lantern Post's server and printed at its fabricator, like other factions' LPCs.
+
+- type: techDiscipline
+  id: WGAsf
+  name: wg-asf-research-discipline
+  color: "#A66BE0"
+  icon:
+    sprite: _WG/Asf/Interface/research_disciplines.rsi
+    state: asf
+  tierPrerequisites:
+    1: 0
+    2: 0.5
+    3: 0.5
+  uiName: ASF
+- type: technology
+  id: WGAsfLPCCivilian
+  name: wg-asf-research-lpc-civilian
+  entityIcon: WGAsfVoucherCivilian
+  discipline: WGAsf
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - WGAsfVoucherCivilian
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: -5, -7
+- type: technology
+  id: WGAsfLPCEscort
+  name: wg-asf-research-lpc-escort
+  entityIcon: WGAsfVoucherEscort
+  discipline: WGAsf
+  tier: 1
+  cost: 20000
+  recipeUnlocks:
+  - WGAsfVoucherEscort
+  technologyPrerequisites:
+  - WGAsfLPCCivilian
+  position: -6, -7
+- type: technology
+  id: WGAsfLPCLodestar
+  name: wg-asf-research-lpc-lodestar
+  entityIcon: WGAsfVoucherLodestar
+  discipline: WGAsf
+  tier: 2
+  cost: 40000
+  recipeUnlocks:
+  - WGAsfVoucherLodestar
+  technologyPrerequisites:
+  - WGAsfLPCEscort
+  - UniversalMaterialResearchT2
+  position: -6, -15
+- type: technology
+  id: WGAsfCoilArms
+  name: wg-asf-research-coil-arms
+  entityIcon: WGAsfWeaponRifleCoil
+  discipline: WGAsf
+  tier: 1
+  cost: 15000
+  recipeUnlocks:
+  - WGAsfWeaponPistolCoil
+  - WGAsfWeaponRifleCoil
+  - WGAsfMagazinePistolCoil
+  - WGAsfMagazineRifleCoil
+  - WGAsfBoxCoilSlug
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: -4, -7
+- type: technology
+  id: WGAsfFieldModsuit
+  name: wg-asf-research-field-modsuit
+  entityIcon: WGAsfClothingModsuitField
+  discipline: WGAsf
+  tier: 1
+  cost: 20000 # as the TSF M82c's basic equipment
+  recipeUnlocks:
+  - WGAsfClothingModsuitField
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: -3, -7
+- type: technology
+  id: WGAsfAegisModsuit
+  name: wg-asf-research-aegis-modsuit
+  entityIcon: WGAsfClothingModsuitAegis
+  discipline: WGAsf
+  tier: 2
+  cost: 45000
+  recipeUnlocks:
+  - WGAsfClothingModsuitAegis
+  technologyPrerequisites:
+  - WGAsfFieldModsuit
+  - UniversalMaterialResearchT2
+  position: -4, -15

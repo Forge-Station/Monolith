@@ -1,0 +1,53 @@
+- type: entity
+  id: WGAsfGunRack
+  parent: StructureGunRack
+  suffix: ASF, Empty
+  components:
+  - type: Sprite
+    layers:
+    - state: base-gun
+      color: "#3E2C52"
+    - state: base-gun-decal
+      color: "#A66BE0"
+
+- type: entity
+  id: WGAsfGunRackFilled
+  parent: WGAsfGunRack
+  suffix: ASF, Filled, Coil rifles
+  components:
+  - type: ContainerFill
+    containers:
+      weapon1:
+      - WGAsfWeaponRifleCoil
+      weapon2:
+      - WGAsfWeaponRifleCoil
+      weapon3:
+      - WGAsfWeaponRifleCoil
+
+- type: entity
+  id: WGAsfPistolRack
+  parent: StructurePistolRack
+  suffix: ASF, Empty
+  components:
+  - type: Sprite
+    layers:
+    - state: base-pistol
+      color: "#3E2C52"
+    - state: base-pistol-decal
+      color: "#A66BE0"
+
+- type: entity
+  id: WGAsfPistolRackFilled
+  parent: WGAsfPistolRack
+  suffix: ASF, Filled, Coil pistols
+  components:
+  - type: ContainerFill
+    containers:
+      weapon1:
+      - WGAsfWeaponPistolCoil
+      weapon2:
+      - WGAsfWeaponPistolCoil
+      weapon3:
+      - WGAsfWeaponPistolCoil
+      weapon4:
+      - WGAsfWeaponPistolCoil

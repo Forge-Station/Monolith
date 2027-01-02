@@ -28,5 +28,5 @@ public sealed class DockingPortState
     // End Frontier
 
     /// <summary>The raider grid whose docking clamps hold this port's joint.</summary>
-    public NetEntity? WfClampedBy;
+    public NetEntity? WgClampedBy;
 }

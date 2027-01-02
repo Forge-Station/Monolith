@@ -34,9 +34,9 @@
   description: The standard combat suit for the Armed Trauma Unit. It has an integrated limited-range mass scanner in the helmet.
   components:
   # WOLFGATE(ArmorSpecialization): auto-tourniquet, plasma reserve and steady hands.
-  - type: WFSteadyHands
-  - type: WFPlasmaReserve
-  - type: WFAutoTourniquet
+  - type: WGSteadyHands
+  - type: WGPlasmaReserve
+  - type: WGAutoTourniquet
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_hardsuit.rsi # Forge-change
   - type: Item
@@ -82,12 +82,12 @@
   components:
   - type: ForgeAutoHelmet # Forge-Change
   # WOLFGATE(ArmorSpecialization): trauma gel, plasma reserve and emergency stasis weave.
-  - type: WFStasisWeave
-  - type: WFPlasmaReserve
-  - type: WFWoundWard
-    examine: wf-armor-spec-trauma-gel-examine
+  - type: WGStasisWeave
+  - type: WGPlasmaReserve
+  - type: WGWoundWard
+    examine: wg-armor-spec-trauma-gel-examine
     blocks:
-    - WFWolfmedArterialBleedWound
+    - WGWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tti_commander_hardsuit.rsi # Forge-change
   - type: Item

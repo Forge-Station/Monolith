@@ -1,4 +1,0 @@
-- type: vendingMachineInventory
-  id: WFFenceInventory
-  startingInventory:
-    WFTradeGoodContraband: 4294967295 # Infinite

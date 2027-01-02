@@ -61,13 +61,13 @@
     vulp_BEHIND: vulp_FRONT
     vulp-tip_BEHIND: vulp-tip_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp-tip_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp-tip_BEHIND
 
 - type: marking
@@ -82,11 +82,11 @@
     vulp_BEHIND: vulp_FRONT
     vulp-fade_BEHIND: vulp-fade_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp-fade_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/Vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp-fade_BEHIND

@@ -1,0 +1,39 @@
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCArmorMilitiaHauberk
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_hauberk.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_hauberk.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCArmorMilitiaPartial
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_partial.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_partial.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCArmorMilitiaBrace
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_brace.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_brace.rsi
+
+- type: entity
+  parent: ClothingOuterArmorBPVestLight
+  id: WGRMCArmorMilitiaVest
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_vest.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/armor_militia_vest.rsi

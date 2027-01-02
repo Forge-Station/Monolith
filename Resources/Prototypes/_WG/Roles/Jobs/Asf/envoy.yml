@@ -1,0 +1,29 @@
+- type: job
+  id: WGAsfEnvoy
+  name: wg-asf-job-envoy
+  description: wg-asf-job-envoy-description
+  playTimeTracker: JobWGAsfEnvoy
+  setPreference: false # Forge-Change: job disabled
+  startingGear: WGAsfEnvoyGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: JobIconWGAsfEnvoy
+  supervisors: wg-asf-job-supervisors-council
+  assignedCompany: WGAsf
+  canBeAntag: false
+  weight: 40
+  displayWeight: 40
+  accessGroups:
+  - GeneralAccess
+  - WGAsfCommand
+
+- type: startingGear
+  id: WGAsfEnvoyGear
+  equipment:
+    shoes: WGAsfClothingShoesBoots
+    ears: WGAsfClothingHeadset
+    id: WGAsfEnvoyPDA
+  storage:
+    back:
+    - RadioHandheldNF
+    - WGAsfVoucherEscort

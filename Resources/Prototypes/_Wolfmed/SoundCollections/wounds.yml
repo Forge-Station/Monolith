@@ -6,18 +6,18 @@
 
 # Something tears flesh: slashes, bites, avulsions.
 - type: soundCollection
-  id: WFWolfmedWoundFlesh
+  id: WGWolfmedWoundFlesh
   files:
   - /Audio/Weapons/bladeslice.ogg
   - /Audio/Weapons/Xeno/alien_claw_flesh1.ogg
   - /Audio/Weapons/Xeno/alien_claw_flesh2.ogg
   - /Audio/Weapons/Xeno/alien_claw_flesh3.ogg
   # Playtest 4: Bleeding/blood1-3 were NovaSector's slash-wound sounds. The owner's Bobstation drips replaced them
-  # under the same names (WFWolfmedBloodDrip), and a drip is not a cut, so they left this collection.
+  # under the same names (WGWolfmedBloodDrip), and a drip is not a cut, so they left this collection.
 
 # Something punches through it: gunshots, shrapnel, stabs.
 - type: soundCollection
-  id: WFWolfmedWoundPierce
+  id: WGWolfmedWoundPierce
   files:
   - /Audio/Weapons/Guns/Hits/bullet_meat1.ogg
   - /Audio/Weapons/Guns/Hits/bullet_meat2.ogg
@@ -26,7 +26,7 @@
 
 # A heavy dull hit: bruises, crush injuries, contusions.
 - type: soundCollection
-  id: WFWolfmedWoundBlunt
+  id: WGWolfmedWoundBlunt
   files:
   - /Audio/Effects/hit_kick.ogg
   - /Audio/Weapons/genhit1.ogg
@@ -35,7 +35,7 @@
 
 # A bone going. Fractures and dislocations.
 - type: soundCollection
-  id: WFWolfmedWoundBone
+  id: WGWolfmedWoundBone
   files:
   - /Audio/Effects/snap.ogg
   - /Audio/Effects/chopstickbreak.ogg
@@ -43,14 +43,14 @@
 
 # Heat on skin: burns, charring, cauterisation, chemical burns.
 - type: soundCollection
-  id: WFWolfmedWoundBurn
+  id: WGWolfmedWoundBurn
   files:
   - /Audio/Effects/sizzle.ogg
   - /Audio/Effects/lightburn.ogg
 
 # Current going somewhere it should not.
 - type: soundCollection
-  id: WFWolfmedWoundShock
+  id: WGWolfmedWoundShock
   files:
   - /Audio/Effects/sparks1.ogg
   - /Audio/Effects/sparks2.ogg
@@ -59,16 +59,16 @@
 
 # A chassis taking a hit. Dents, breaches, servo damage.
 - type: soundCollection
-  id: WFWolfmedWoundChassis
+  id: WGWolfmedWoundChassis
   files:
-  - /Audio/_WF/Weapons/Impacts/impact_metal_03.ogg
-  - /Audio/_WF/Weapons/Impacts/impact_metal_07.ogg
-  - /Audio/_WF/Weapons/Impacts/impact_metal_11.ogg
-  - /Audio/_WF/Weapons/Impacts/impact_metal_15.ogg
+  - /Audio/_WG/Weapons/Impacts/impact_metal_03.ogg
+  - /Audio/_WG/Weapons/Impacts/impact_metal_07.ogg
+  - /Audio/_WG/Weapons/Impacts/impact_metal_11.ogg
+  - /Audio/_WG/Weapons/Impacts/impact_metal_15.ogg
 
 # A structural member in a chassis giving way: the mechanical fracture.
 - type: soundCollection
-  id: WFWolfmedWoundFrame
+  id: WGWolfmedWoundFrame
   files:
   - /Audio/Effects/metal_crunch.ogg
   - /Audio/Effects/metal_break1.ogg
@@ -77,14 +77,14 @@
 # --- Dismemberment (V2) -----------------------------------------------------------------------------
 
 - type: soundCollection
-  id: WFWolfmedDismemberOrganic
+  id: WGWolfmedDismemberOrganic
   files:
   - /Audio/Effects/gib1.ogg
   - /Audio/Effects/gib2.ogg
   - /Audio/Effects/gib3.ogg
 
 - type: soundCollection
-  id: WFWolfmedDismemberMechanical
+  id: WGWolfmedDismemberMechanical
   files:
   - /Audio/Effects/metal_break2.ogg
   - /Audio/Effects/metal_break4.ogg
@@ -94,35 +94,35 @@
 # --- Interactions (the five do-afters phase 8 left silent) ------------------------------------------
 
 - type: soundCollection
-  id: WFWolfmedToolProbe
+  id: WGWolfmedToolProbe
   files:
   - /Audio/_Shitmed/Medical/Surgery/hemostat1.ogg
   - /Audio/_Shitmed/Medical/Surgery/retractor1.ogg
 
 - type: soundCollection
-  id: WFWolfmedToolExtract
+  id: WGWolfmedToolExtract
   files:
   - /Audio/Effects/Fluids/splat.ogg
 
 - type: soundCollection
-  id: WFWolfmedJointStrain
+  id: WGWolfmedJointStrain
   files:
   - /Audio/Effects/thudswoosh.ogg
 
 - type: soundCollection
-  id: WFWolfmedCauteryBegin
+  id: WGWolfmedCauteryBegin
   files:
   - /Audio/_Shitmed/Medical/Surgery/cautery1.ogg
   - /Audio/_Shitmed/Medical/Surgery/cautery2.ogg
 
 - type: soundCollection
-  id: WFWolfmedClothUnwrap
+  id: WGWolfmedClothUnwrap
   files:
   - /Audio/Effects/unwrap.ogg
   - /Audio/Items/Handcuffs/rope_takeoff.ogg
 
 - type: soundCollection
-  id: WFWolfmedPanelBeat
+  id: WGWolfmedPanelBeat
   files:
   - /Audio/Effects/metal_thud1.ogg
   - /Audio/Effects/metal_thud2.ogg
@@ -132,25 +132,25 @@
 
 # A wound throwing blood through the skin. New files, imported with the splatter art.
 - type: soundCollection
-  id: WFWolfmedBleedSpurt
+  id: WGWolfmedBleedSpurt
   files:
-  # Wet sounds only. Bleeding/blood1-6 are the light-bleed drips (WFWolfmedBloodDrip).
-  - /Audio/_WF/Wolfmed/Bleeding/splatter.ogg
+  # Wet sounds only. Bleeding/blood1-6 are the light-bleed drips (WGWolfmedBloodDrip).
+  - /Audio/_WG/Wolfmed/Bleeding/splatter.ogg
   # Playtest 4: the owner's arterial sprays alongside the splatter.
-  - /Audio/_WF/Wolfmed/Bleeding/artery3.ogg
+  - /Audio/_WG/Wolfmed/Bleeding/artery3.ogg
 
 # An open stump, which is wetter and comes with the bone.
 - type: soundCollection
-  id: WFWolfmedBleedStump
+  id: WGWolfmedBleedStump
   files:
-  - /Audio/_WF/Wolfmed/Bleeding/splatter.ogg
-  - /Audio/_WF/Wolfmed/Bleeding/artery3.ogg
-  - /Audio/_WF/Wolfmed/Bleeding/crackandbleed.ogg
+  - /Audio/_WG/Wolfmed/Bleeding/splatter.ogg
+  - /Audio/_WG/Wolfmed/Bleeding/artery3.ogg
+  - /Audio/_WG/Wolfmed/Bleeding/crackandbleed.ogg
   - /Audio/Effects/Fluids/splat.ogg
 
 # A chassis losing fluid: pressure escaping, nothing wet.
 - type: soundCollection
-  id: WFWolfmedLeakHiss
+  id: WGWolfmedLeakHiss
   files:
   - /Audio/Items/hiss.ogg
   - /Audio/Effects/spray.ogg

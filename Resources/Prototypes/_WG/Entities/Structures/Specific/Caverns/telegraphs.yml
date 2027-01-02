@@ -1,0 +1,12 @@
+# What gives an encounter away before it is in sight (WGCavernTelegraphSystem). Creatures carry their own
+# WGCavernTelegraph (horrors.yml, people.yml); these are the props.
+
+# A lantern burning at the edge of the Lamplighter's lair, which dies with a fizzle as a player comes near.
+- type: entity
+  parent: GoonLantern
+  id: WGCavernOmenLantern
+  suffix: Lamplighter omen
+  components:
+  - type: WGCavernOmenLight
+    sound:
+      collection: WGCavernEncounterOmenFizzle

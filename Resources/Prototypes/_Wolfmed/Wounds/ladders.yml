@@ -9,33 +9,33 @@
 # scars, evisceration, necrosis, frostbite, chemical and internal burns, and every mechanical wound.
 
 - type: wolfmedWoundLadder
-  id: WFWolfmedLadderCut
+  id: WGWolfmedLadderCut
   tiers:
   - SlashWound
-  - WFWolfmedArterialBleedWound
-  - WFWolfmedAvulsionWound
+  - WGWolfmedArterialBleedWound
+  - WGWolfmedAvulsionWound
 
 # Melee punctures and gunfire share one hole: a bullet into a stab wound makes it a gunshot wound. The two rungs that
 # hold an object sit at the top so a lodged round or fragment is never folded away. A wound only climbs into them while
 # something is lodged in it, so a gunshot that keeps getting worse stays a gunshot.
 - type: wolfmedWoundLadder
-  id: WFWolfmedLadderPuncture
+  id: WGWolfmedLadderPuncture
   tiers:
-  - WFWolfmedGrazeWound
+  - WGWolfmedGrazeWound
   - PiercingWound
-  - WFWolfmedGunshotWound
-  - WFWolfmedShrapnelWound
-  - WFWolfmedLodgedRoundWound
+  - WGWolfmedGunshotWound
+  - WGWolfmedShrapnelWound
+  - WGWolfmedLodgedRoundWound
 
 - type: wolfmedWoundLadder
-  id: WFWolfmedLadderBlunt
+  id: WGWolfmedLadderBlunt
   tiers:
   - BluntWound
-  - WFWolfmedCrushInjuryWound
+  - WGWolfmedCrushInjuryWound
 
 # One bleed inside a part, however many organs failed in it.
 - type: wolfmedWoundLadder
-  id: WFWolfmedLadderInternalBleeding
+  id: WGWolfmedLadderInternalBleeding
   dismembers: false
   tiers:
   - InternalBleedingWound

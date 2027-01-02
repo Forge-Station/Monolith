@@ -507,10 +507,10 @@
     - Syringe
     # WOLFGATE(Wolfmed): the field items Wolfmed's wound and IPC treatments call for
     - Suture10Lingering
-    - WFWolfmedTourniquetBorg
-    - WFWolfmedSplintBorg
-    - WFWolfmedAntisepticSpray
-    - WFWolfmedHydraulicFluidPack
+    - WGWolfmedTourniquetBorg
+    - WGWolfmedSplintBorg
+    - WGWolfmedAntisepticSpray
+    - WGWolfmedHydraulicFluidPack
     - CableApcStackLingering10
   - type: BorgModuleIcon
     icon: { sprite: Interface/Actions/actions_borg.rsi, state: treatment-module }
@@ -847,7 +847,7 @@
     - BoneGel
     # WOLFGATE(Wolfmed): fracture setting and burn grafting
     - Bonesetter
-    - WFWolfmedSkinGraft
+    - WGWolfmedSkinGraft
     # Frontier -> GoobStation -> Monolith: droppable borg items
   - type: DroppableBorgModule
     moduleId: Surgery
@@ -879,7 +879,7 @@
     - BoneGel
     # WOLFGATE(Wolfmed): fracture setting and burn grafting
     - Bonesetter
-    - WFWolfmedSkinGraft
+    - WGWolfmedSkinGraft
     # Frontier -> GoobStation -> Monolith: droppable borg items
   - type: DroppableBorgModule
     moduleId: Surgery

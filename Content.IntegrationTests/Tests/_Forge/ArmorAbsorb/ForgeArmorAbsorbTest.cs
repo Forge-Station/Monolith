@@ -6,7 +6,7 @@ using Content.IntegrationTests.Fixtures;
 using Content.Server.Projectiles;
 using Content.Shared._Forge.ArmorAbsorb;
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared._WF.Wolfmed.Targeting;
+using Content.Shared._WG.Wolfmed.Targeting;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.FixedPoint;

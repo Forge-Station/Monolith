@@ -1,50 +1,50 @@
 # The autodoc's library. The base program ships on the machine; the other four need their disk in the slot.
 
 - type: autodocProgram
-  id: WFWolfmedAutodocProgramBase
+  id: WGWolfmedAutodocProgramBase
   name: wolfmed-autodoc-program-base
   surgeries:
   # Getting in and out.
   - SurgeryOpenIncision
   - SurgeryOpenRibcage
   - SurgeryCloseIncision
-  - WFSurgeryCloseEvisceration
+  - WGSurgeryCloseEvisceration
   # Tending.
   - SurgeryTendWoundsBrute
   - SurgeryTendWoundsBurn
-  - WFSurgeryTendWoundsBruteDeep
-  - WFSurgeryTendWoundsBurnDeep
-  - WFSurgeryGraftSkin
-  - WFSurgeryRemoveNecroticFlesh
+  - WGSurgeryTendWoundsBruteDeep
+  - WGSurgeryTendWoundsBurnDeep
+  - WGSurgeryGraftSkin
+  - WGSurgeryRemoveNecroticFlesh
   # Bleeding.
-  - WFSurgeryStopBleeding
-  - WFSurgeryStopInternalBleeding
-  - WFSurgeryRepairArtery
-  - WFSurgeryRepairTendon
+  - WGSurgeryStopBleeding
+  - WGSurgeryStopInternalBleeding
+  - WGSurgeryRepairArtery
+  - WGSurgeryRepairTendon
   # Bone and joints.
-  - WFSurgeryMendFracture
-  - WFSurgeryHealAmputationConsequence
-  - WFSurgeryRelocateJoint
+  - WGSurgeryMendFracture
+  - WGSurgeryHealAmputationConsequence
+  - WGSurgeryRelocateJoint
   # What is still stuck in the patient. Blocks every other treatment on its part until it is out.
-  - WFSurgeryRemoveEmbeddedObjects
+  - WGSurgeryRemoveEmbeddedObjects
   # Organ repair in place. Removal and insertion need the transplant disk.
-  - WFSurgeryHealHeart
-  - WFSurgeryHealLungs
-  - WFSurgeryHealLiver
-  - WFSurgeryHealStomach
-  - WFSurgeryHealKidneys
+  - WGSurgeryHealHeart
+  - WGSurgeryHealLungs
+  - WGSurgeryHealLiver
+  - WGSurgeryHealStomach
+  - WGSurgeryHealKidneys
   # Xenomorph larva, listed only while the patient carries one.
-  - WFSurgeryAlienEmbryoRemoval
+  - WGSurgeryAlienEmbryoRemoval
   # Mechanical.
-  - WFSurgeryWeldChassisBreach
-  - WFSurgeryWeldChassis
-  - WFSurgeryRewireChassis
-  - WFSurgeryReplaceServo
+  - WGSurgeryWeldChassisBreach
+  - WGSurgeryWeldChassis
+  - WGSurgeryRewireChassis
+  - WGSurgeryReplaceServo
   # Last resort.
   - SurgeryRemovePart
 
 - type: autodocProgram
-  id: WFWolfmedAutodocProgramTransplant
+  id: WGWolfmedAutodocProgramTransplant
   name: wolfmed-autodoc-program-transplant
   surgeries:
   - SurgeryRemoveHeart
@@ -55,12 +55,12 @@
   - SurgeryInsertLiver
   - SurgeryRemoveStomach
   - SurgeryInsertStomach
-  - WFSurgeryRemoveKidneys
-  - WFSurgeryInsertKidneys
+  - WGSurgeryRemoveKidneys
+  - WGSurgeryInsertKidneys
   - SurgeryInsertPump
 
 - type: autodocProgram
-  id: WFWolfmedAutodocProgramLimb
+  id: WGWolfmedAutodocProgramLimb
   name: wolfmed-autodoc-program-limb
   surgeries:
   - SurgeryAttachLeftArm
@@ -74,7 +74,7 @@
   - SurgeryAttachHands
 
 - type: autodocProgram
-  id: WFWolfmedAutodocProgramNeuro
+  id: WGWolfmedAutodocProgramNeuro
   name: wolfmed-autodoc-program-neuro
   surgeries:
   - SurgeryAttachHead
@@ -84,18 +84,18 @@
   - SurgeryInsertBorgBrain
   - SurgeryRemoveEyes
   - SurgeryInsertEyes
-  - WFSurgeryHealBrain
-  - WFSurgeryRepairBrain
+  - WGSurgeryHealBrain
+  - WGSurgeryRepairBrain
   # A slime's brain is the core in its torso.
-  - WFSurgeryHealSlimeCore
-  - WFSurgeryRepairSlimeCore
-  - WFSurgeryHealEyes
+  - WGSurgeryHealSlimeCore
+  - WGSurgeryRepairSlimeCore
+  - WGSurgeryHealEyes
   # M6: a machine's core, the positronic brain's repair (OD10). The IPC's is in the chassis, a synth's in the head.
-  - WFSurgeryRepairCore
-  - WFSurgeryRepairSynthCore
+  - WGSurgeryRepairCore
+  - WGSurgeryRepairSynthCore
 
 - type: autodocProgram
-  id: WFWolfmedAutodocProgramCavity
+  id: WGWolfmedAutodocProgramCavity
   name: wolfmed-autodoc-program-cavity
   surgeries:
   - SurgeryInsertItem
@@ -124,34 +124,34 @@
   antibiotic: 15
 
 - type: autodocProcedure
-  id: WFSurgeryWeldChassisBreach
+  id: WGSurgeryWeldChassisBreach
   anaesthetic: 0
   antibiotic: 0
 
 - type: autodocProcedure
-  id: WFSurgeryReplaceServo
+  id: WGSurgeryReplaceServo
   anaesthetic: 0
   antibiotic: 0
 
 # Playtest 3 IPC 2: a welder and a coil from the outside. Nothing is opened, so nothing is dosed.
 - type: autodocProcedure
-  id: WFSurgeryWeldChassis
+  id: WGSurgeryWeldChassis
   anaesthetic: 0
   antibiotic: 0
 
 - type: autodocProcedure
-  id: WFSurgeryRewireChassis
+  id: WGSurgeryRewireChassis
   anaesthetic: 0
   antibiotic: 0
 
 # M6: a chassis has no blood to dose.
 - type: autodocProcedure
-  id: WFSurgeryRepairCore
+  id: WGSurgeryRepairCore
   anaesthetic: 0
   antibiotic: 0
 
 - type: autodocProcedure
-  id: WFSurgeryRepairSynthCore
+  id: WGSurgeryRepairSynthCore
   anaesthetic: 0
   antibiotic: 0
 
@@ -161,15 +161,15 @@
 # never pushes past it. The sedation cap only ever bounded the sedatives, and a long brain repair poisoned a patient
 # with analgesic.
 - type: autodocReagents
-  id: WFWolfmedAutodocReagents
+  id: WGWolfmedAutodocReagents
   reagents:
-  - reagent: WFWolfmedOpiate
+  - reagent: WGWolfmedOpiate
     role: Anaesthetic
     safeUnits: 12 # poison from 15
-  - reagent: WFWolfmedAnalgesic
+  - reagent: WGWolfmedAnalgesic
     role: Anaesthetic
     safeUnits: 18 # poison from 20
-  - reagent: WFWolfmedStim
+  - reagent: WGWolfmedStim
     role: Fluid
     safeUnits: 8 # poison from 10
   - reagent: Spaceacillin
@@ -182,7 +182,7 @@
   - reagent: Blood
     role: Fluid
   # Playtest 3 IPC 2: a chassis's own fluid, and only a chassis's. Oil is not on the list, so an oil pack stays put.
-  - reagent: WFWolfmedHydraulicFluid
+  - reagent: WGWolfmedHydraulicFluid
     role: Fluid
     machine: true
   - reagent: Dexalin

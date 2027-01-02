@@ -1,0 +1,19 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeChitinidLFoot
+  baseSprites:
+  - MobChitinidLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeChitinidLHand
+  baseSprites:
+  - MobChitinidLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeChitinidRFoot
+  baseSprites:
+  - MobChitinidRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeChitinidRHand
+  baseSprites:
+  - MobChitinidRHand

@@ -2,7 +2,7 @@
 # each replaces the last. Placeholder icons (art debt), as the M1a ones are.
 
 - type: alert
-  id: WFWolfmedFaintHeadBlow
+  id: WGWolfmedFaintHeadBlow
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -12,21 +12,21 @@
   description: alerts-wolfmed-faint-head-blow-desc
 
 - type: alert
-  id: WFWolfmedDownedBrain
+  id: WGWolfmedDownedBrain
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-brain-name
   description: alerts-wolfmed-downed-brain-desc
 
 - type: alert
-  id: WFWolfmedDownedCore
+  id: WGWolfmedDownedCore
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-core-name
   description: alerts-wolfmed-downed-core-desc

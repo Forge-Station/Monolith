@@ -6923,7 +6923,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: 7.5,-8.5
-- proto: WFWeaponTurretMiningLaserSmall
+- proto: WGWeaponTurretMiningLaserSmall
   entities:
   - uid: 993
     components:
@@ -6949,7 +6949,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -1.5,12.5
-- proto: WFComputerTractorBeam
+- proto: WGComputerTractorBeam
   entities:
   - uid: 803
     components:
@@ -6960,14 +6960,14 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: WFPlushieMedMoth
+- proto: WGPlushieMedMoth
   entities:
   - uid: 669
     components:
     - type: Transform
       parent: 1
       pos: 5.671797,-13.269725
-- proto: WFTractorBeamEmitterSmall
+- proto: WGTractorBeamEmitterSmall
   entities:
   - uid: 998
     components:

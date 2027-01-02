@@ -1,0 +1,38 @@
+- type: entityTable
+  id: WGStrangersHouse
+  table: !type:GroupSelector
+    children:
+    - id: WGStrangerDealer
+      weight: 3
+    - id: WGStrangerConspiracist
+      weight: 2
+    - id: WGStrangerStalker
+      weight: 1
+
+- type: entityTable
+  id: WGStrangersCamp
+  table: !type:GroupSelector
+    children:
+    - id: WGStrangerMugger
+      weight: 2
+    - id: WGStrangerPreacher
+      weight: 2
+    - id: WGStrangerBeggar
+      weight: 3
+
+- type: entityTable
+  id: WGStrangers
+  table: !type:GroupSelector
+    children:
+    - id: WGStrangerDealer
+      weight: 3
+    - id: WGStrangerMugger
+      weight: 2
+    - id: WGStrangerPreacher
+      weight: 2
+    - id: WGStrangerConspiracist
+      weight: 2
+    - id: WGStrangerBeggar
+      weight: 3
+    - id: WGStrangerStalker
+      weight: 1

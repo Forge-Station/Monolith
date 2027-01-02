@@ -1,0 +1,119 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandRedArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/red_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/red_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandAlphaArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/alpha_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/alpha_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandBravoArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/bravo_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/bravo_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandCharlieArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/charlie_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/charlie_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandDeltaArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/delta_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/delta_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandEchoArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/echo_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/echo_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandFoxtrotArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/foxtrot_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/foxtrot_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandSquadArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/squad_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/squad_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandMedArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/med_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/med_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandMedGreenArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/med_green_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/med_green_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandEngiArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/engi_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/engi_armband.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCArmbandMpArmband
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/mp_armband.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/armband/mp_armband.rsi

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Content.Client._WF.Voice; // Partial of the Wolfgate synthesizer, so the namespace is theirs.
+namespace Content.Client._WG.Voice; // Partial of the Wolfgate synthesizer, so the namespace is theirs.
 
 /// <summary>Russian letters. Without them Cyrillic text renders as silence.</summary>
 public sealed partial class SpeechVoiceSynth

@@ -1,0 +1,43 @@
+#region Asf
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGAsfClothingOuterGreatcoat
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/OuterClothing/greatcoat.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/OuterClothing/greatcoat.rsi
+  - type: TemperatureProtection
+    heatingCoefficient: 0.1
+    coolingCoefficient: 0.1
+
+- type: entity
+  parent: ClothingOuterCoatLab
+  id: WGAsfClothingOuterCoatLab
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/OuterClothing/labcoat.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/OuterClothing/labcoat.rsi
+
+- type: entity
+  parent: [ClothingOuterStorageFoldableBaseOpened, WGAsfClothingOuterCoatLab]
+  id: WGAsfClothingOuterCoatLabOpened
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGAsfClothingOuterParade
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/OuterClothing/parade.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/OuterClothing/parade.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGAsfClothingOuterRobe
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/OuterClothing/robe.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/OuterClothing/robe.rsi

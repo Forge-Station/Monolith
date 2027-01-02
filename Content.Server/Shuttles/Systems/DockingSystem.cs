@@ -444,7 +444,7 @@ namespace Content.Server.Shuttles.Systems
 
             var dock = (dockEnt.Value, dockComp);
 
-            if (WfClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
+            if (WgClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
                 return;
 
             if (!CanUndock(dock))
@@ -569,7 +569,7 @@ namespace Content.Server.Shuttles.Systems
 
                 var dock = (dockEnt.Value, dockComp);
 
-                if (WfClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
+                if (WgClampHolds(uid, dock)) // Forge-Change: raider docking clamps refuse the undock
                     continue;
 
                 if (!CanUndock(dock))

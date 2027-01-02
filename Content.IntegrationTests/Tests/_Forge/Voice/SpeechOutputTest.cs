@@ -1,9 +1,9 @@
-using Content.Client._WF.Voice;
+using Content.Client._WG.Voice;
 using Content.Server._Forge.Voice;
 using Content.Server.Chat.Systems;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Voice;
-using Content.Shared._WF.Voice;
+using Content.Shared._WG.Voice;
 using Content.Shared.Chat;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;

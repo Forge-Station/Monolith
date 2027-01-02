@@ -10010,7 +10010,7 @@ entities:
       anchored: True
     - type: Physics
       bodyType: Static
-- proto: WFComputerVehicleShopExpeditionary
+- proto: WGComputerVehicleShopExpeditionary
   entities:
   - uid: 1383
     components:
@@ -10021,7 +10021,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: WFVehicleDeliveryPad
+- proto: WGVehicleDeliveryPad
   entities:
   - uid: 1384
     components:

@@ -489,17 +489,17 @@
     mothtruebutterfly2_BEHIND: mothtruebutterfly2_FRONT
     mothtruebutterfly3_BEHIND: mothtruebutterfly3_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: mothtruebutterfly1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: mothtruebutterfly2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: mothtruebutterfly3_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: mothtruebutterfly1_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: mothtruebutterfly2_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: mothtruebutterfly3_BEHIND
 
 - type: marking
@@ -518,17 +518,17 @@
     rhinobeetle2_BEHIND: rhinobeetle2_FRONT
     rhinobeetle3_BEHIND: rhinobeetle3_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: rhinobeetle1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: rhinobeetle2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: rhinobeetle3_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: rhinobeetle1_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: rhinobeetle2_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: rhinobeetle3_BEHIND
 
 - type: marking
@@ -547,17 +547,17 @@
     glasswing2_BEHIND: glasswing2_FRONT
     glasswing3_BEHIND: glasswing3_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: glasswing1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: glasswing2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: glasswing3_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: glasswing1_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: glasswing2_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: glasswing3_BEHIND
 
 - type: marking
@@ -576,17 +576,17 @@
     bee2_BEHIND: bee2_FRONT
     bee3_BEHIND: bee3_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: bee1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: bee2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: bee3_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: bee1_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: bee2_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: bee3_BEHIND
 
 - type: marking
@@ -613,9 +613,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     mothfirefly1_BEHIND: mothfirefly1_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/animatedmarkings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/animatedmarkings.rsi # WOLFGATE - split art
     state: mothfirefly1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/animatedmarkings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/animatedmarkings.rsi # WOLFGATE - south frame on TailBehind
     state: mothfirefly1_BEHIND
   shader: unshaded
 
@@ -631,9 +631,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     mothfirefly2_BEHIND: mothfirefly2_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: mothfirefly2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: mothfirefly2_BEHIND
 
 - type: marking
@@ -652,17 +652,17 @@
     beetle2_BEHIND: beetle2_FRONT
     beetle3_BEHIND: beetle3_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: beetle1_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: beetle2_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: beetle3_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: beetle1_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: beetle2_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: beetle3_BEHIND
 
 - type: marking
@@ -712,11 +712,11 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     snoth1_BEHIND: snoth1_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - split art, anatomy zone only
     state: snoth1_FRONT
   - sprite: _Impstation/Mobs/Customization/markingsbundle1.rsi
     state: snoth2
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/markingsbundle1.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: snoth1_BEHIND
 
 - type: marking

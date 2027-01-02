@@ -1,5 +1,5 @@
 - type: constructionGraph
-  id: WFWolfmedMakeshiftSuture
+  id: WGWolfmedMakeshiftSuture
   start: start
   graph:
   - node: start
@@ -14,4 +14,4 @@
         doAfter: 2
 
   - node: suture
-    entity: WFWolfmedMakeshiftSuture5
+    entity: WGWolfmedMakeshiftSuture5

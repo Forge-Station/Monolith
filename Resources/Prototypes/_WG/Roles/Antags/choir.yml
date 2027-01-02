@@ -1,0 +1,7 @@
+# Lists a Choir player as an antagonist in admin tools.
+- type: antag
+  id: WGChoirAntag
+  name: wg-choir-antag-name
+  antagonist: true
+  setPreference: false
+  objective: wg-choir-antag-objective

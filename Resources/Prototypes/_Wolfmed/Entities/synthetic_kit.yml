@@ -4,7 +4,7 @@
 # first aid sprite's unused grey state.
 - type: entity
   parent: BaseStorageItem
-  id: WFMedkitSynthetic
+  id: WGMedkitSynthetic
   name: synthetic repair kit
   description: A grey field kit for synthetic crew. Tools to patch a chassis and fluid to refill it.
   components:
@@ -30,8 +30,8 @@
 
 # 11 of the 12 cells. The kit's own price leaves its contents out, so the vend price is set for what is inside.
 - type: entity
-  parent: WFMedkitSynthetic
-  id: WFMedkitSyntheticFilled
+  parent: WGMedkitSynthetic
+  id: WGMedkitSyntheticFilled
   suffix: Filled
   components:
   - type: StorageFill
@@ -40,7 +40,7 @@
     - id: WelderMini
     - id: Wrench
     - id: Multitool
-    - id: WFWolfmedHydraulicFluidPack
+    - id: WGWolfmedHydraulicFluidPack
       amount: 2
   - type: StaticPrice
     price: 0

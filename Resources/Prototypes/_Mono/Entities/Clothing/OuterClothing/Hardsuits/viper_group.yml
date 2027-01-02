@@ -5,13 +5,13 @@
   description: A combat hardsuit adorned with signature markings of the Viper Group. The armor is remarkably flexible for the protection it offers.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFPainDampener
+  - type: WGPainDampener
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): trauma gel.
-  - type: WFWoundWard
-    examine: wf-armor-spec-trauma-gel-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-trauma-gel-examine
     blocks:
-    - WFWolfmedArterialBleedWound
+    - WGWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_standard.rsi
   - type: Item
@@ -61,12 +61,12 @@
   description: A combat medical hardsuit adorned with signature markings of the Viper Group. The armor features various reinforced plating in vital areas.
   components:
   # WOLFGATE(ArmorSpecialization): tendon guards, plasma reserve and steady hands.
-  - type: WFSteadyHands
-  - type: WFPlasmaReserve
-  - type: WFWoundWard
-    examine: wf-armor-spec-tendon-ward-examine
+  - type: WGSteadyHands
+  - type: WGPlasmaReserve
+  - type: WGWoundWard
+    examine: wg-armor-spec-tendon-ward-examine
     blocks:
-    - WFWolfmedTendonCutWound
+    - WGWolfmedTendonCutWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_medic.rsi
   - type: Item
@@ -116,13 +116,13 @@
   components:
   - type: ForgeAutoHelmet # Forge-Change
   # Forge-Change-Start: a trait combination of its own
-  - type: WFWoundWard
-    examine: wf-armor-spec-tendon-ward-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-tendon-ward-examine
     blocks:
-    - WFWolfmedTendonCutWound
+    - WGWolfmedTendonCutWound
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): limb lock.
-  - type: WFLimbLock
+  - type: WGLimbLock
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_juggernaut.rsi
   - type: Item
@@ -174,10 +174,10 @@
   description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features an energy shield projector integrated into the suit. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFWoundWard
-    examine: wf-armor-spec-concussion-ward-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
     blocks:
-    - WFWolfmedConcussionWound
+    - WGWolfmedConcussionWound
   # Forge-Change-End
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_shield.rsi
@@ -208,7 +208,7 @@
     sprintModifier: 0.75
   - type: HeldSpeedModifier
   # Mono - Shielding comps
-  # - type: WFSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
+  # - type: WGSoftShield # WOLFGATE(SoftShield): hard shields are retired; brute damage bleeds through the field dampened. # Forge-Change: a hard shield again, it stops hits outright
   - type: PersonalShield
     visuals:
       fillLevel: 0.2

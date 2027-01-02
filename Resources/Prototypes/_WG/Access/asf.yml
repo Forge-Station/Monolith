@@ -1,0 +1,45 @@
+- type: accessLevel
+  id: WGAsf
+  name: wg-asf-access-crew
+
+- type: accessLevel
+  id: WGAsfBridge
+  name: wg-asf-access-bridge
+
+- type: accessLevel
+  id: WGAsfSecurity
+  name: wg-asf-access-security
+
+- type: accessLevel
+  id: WGAsfCommand
+  name: wg-asf-access-command
+
+# Colonist
+- type: accessGroup
+  id: WGAsfCrew
+  tags:
+  - WGAsf
+
+# Field Researcher
+- type: accessGroup
+  id: WGAsfResearch
+  tags:
+  - WGAsf
+  - WGAsfBridge
+
+# Enforcer
+- type: accessGroup
+  id: WGAsfSecurity
+  tags:
+  - WGAsf
+  - WGAsfBridge
+  - WGAsfSecurity
+
+# Envoy
+- type: accessGroup
+  id: WGAsfCommand
+  tags:
+  - WGAsf
+  - WGAsfBridge
+  - WGAsfSecurity
+  - WGAsfCommand

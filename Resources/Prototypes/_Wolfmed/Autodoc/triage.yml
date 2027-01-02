@@ -3,7 +3,7 @@
 # and the pod's disks unlock. Nothing here is a procedure an operator could not queue by hand.
 
 - type: autodocTriage
-  id: WFWolfmedAutodocTriage
+  id: WGWolfmedAutodocTriage
   steps:
   # Playtest 4, IV: blood out of the blood reservoir, started first and running beside everything below. It queues
   # nothing; with no blood loaded for a patient who needs it the pod says NO BLOOD LOADED.
@@ -20,69 +20,69 @@
   # 2. Anything still lodged in a part. WolfmedEmbeddedObjectComponent refuses every treatment on the wound
   # it is in, so a round left in the torso makes every other procedure on that torso hopeless.
   - surgeries:
-    - WFSurgeryRemoveEmbeddedObjects
+    - WGSurgeryRemoveEmbeddedObjects
 
   # 3. What is emptying the patient fastest.
   - ignorePodWounds: true
     surgeries:
-    - WFSurgeryRepairArtery
-    - WFSurgeryStopInternalBleeding
+    - WGSurgeryRepairArtery
+    - WGSurgeryStopInternalBleeding
 
   # 4. Then the rest of the bleeding. A part whose only wounds the pod made is skipped: surgery leaves an
   # incision and a sutured slash of its own, and treating those would have the pod re-plan after every run.
   - ignorePodWounds: true
     surgeries:
-    - WFSurgeryStopBleeding
+    - WGSurgeryStopBleeding
 
   # 5. An open abdomen: not fatal this second, but everything after it is worse with the organs out.
   - surgeries:
-    - WFSurgeryCloseEvisceration
+    - WGSurgeryCloseEvisceration
 
   # 5a. Dead tissue in the torso or head: it feeds the sepsis that is damaging the organs below.
   - surgeries:
-    - WFSurgeryRemoveNecroticFlesh
+    - WGSurgeryRemoveNecroticFlesh
 
   # 6. Organ repair in place. Removal and insertion need a hand at the tray, so the planner skips them.
   - surgeries:
-    - WFSurgeryHealHeart
-    - WFSurgeryHealLungs
-    - WFSurgeryHealLiver
-    - WFSurgeryHealStomach
-    - WFSurgeryHealKidneys
-    - WFSurgeryRepairBrain
-    - WFSurgeryHealBrain
-    - WFSurgeryRepairSlimeCore
-    - WFSurgeryHealSlimeCore
-    - WFSurgeryHealEyes
-    - WFSurgeryRepairCore
-    - WFSurgeryRepairSynthCore
+    - WGSurgeryHealHeart
+    - WGSurgeryHealLungs
+    - WGSurgeryHealLiver
+    - WGSurgeryHealStomach
+    - WGSurgeryHealKidneys
+    - WGSurgeryRepairBrain
+    - WGSurgeryHealBrain
+    - WGSurgeryRepairSlimeCore
+    - WGSurgeryHealSlimeCore
+    - WGSurgeryHealEyes
+    - WGSurgeryRepairCore
+    - WGSurgeryRepairSynthCore
 
   # 7. Joints back in their sockets before the bones under them are opened.
   - surgeries:
-    - WFSurgeryRelocateJoint
+    - WGSurgeryRelocateJoint
 
   # 8. Bones.
   - surgeries:
-    - WFSurgeryMendFracture
-    - WFSurgeryHealAmputationConsequence
+    - WGSurgeryMendFracture
+    - WGSurgeryHealAmputationConsequence
 
   # 9. Deep tissue before shallow: the deep surgeries are the ones gauze cannot reach.
   - ignorePodWounds: true
     surgeries:
-    - WFSurgeryTendWoundsBruteDeep
-    - WFSurgeryTendWoundsBurnDeep
+    - WGSurgeryTendWoundsBruteDeep
+    - WGSurgeryTendWoundsBurnDeep
 
   # 10. Everything else on the surface.
   - ignorePodWounds: true
     surgeries:
     - SurgeryTendWoundsBrute
     - SurgeryTendWoundsBurn
-    - WFSurgeryGraftSkin
-    - WFSurgeryRepairTendon
+    - WGSurgeryGraftSkin
+    - WGSurgeryRepairTendon
 
   # 11. Synthetic bodies.
   - categories:
-    - WFWolfmedAutodocCategoryMechanical
+    - WGWolfmedAutodocCategoryMechanical
 
   # 12. Putting parts and organs back. The planner skips every one of these unless the delivery tray
   # already holds something that fits, so it never queues a procedure it cannot finish alone.
@@ -101,7 +101,7 @@
     - SurgeryInsertLungs
     - SurgeryInsertLiver
     - SurgeryInsertStomach
-    - WFSurgeryInsertKidneys
+    - WGSurgeryInsertKidneys
     - SurgeryInsertBrain
     - SurgeryInsertEyes
     - SurgeryInsertPump

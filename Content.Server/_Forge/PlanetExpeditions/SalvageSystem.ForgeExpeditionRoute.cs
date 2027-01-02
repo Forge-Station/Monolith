@@ -1,14 +1,14 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server._Forge.PlanetExpeditions;
-using Content.Server._WF.PlanetExpeditions;
-using Content.Server._WF.PlanetPois;
-using Content.Server._WF.Planets.Hop;
+using Content.Server._WG.PlanetExpeditions;
+using Content.Server._WG.PlanetPois;
+using Content.Server._WG.Planets.Hop;
 using Content.Server.NPC.HTN;
 using Content.Server.Shuttles.Components;
 using Content.Shared.CCVar;
 using Content.Shared._Forge.PlanetExpeditions;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.Planets;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map;
 
@@ -22,7 +22,7 @@ namespace Content.Server.Salvage;
 /// </summary>
 public sealed partial class SalvageSystem
 {
-    [Dependency] private WFPlanetHopSystem _forgeHop = default!;
+    [Dependency] private WGPlanetHopSystem _forgeHop = default!;
 
     private static readonly TimeSpan ForgeRouteCheckInterval = TimeSpan.FromSeconds(0.25);
     private static readonly TimeSpan ForgeRouteRetryDelay = TimeSpan.FromSeconds(5);
@@ -42,7 +42,7 @@ public sealed partial class SalvageSystem
     private TimeSpan _forgeRouteNextCheck;
 
     /// <summary>Starts flying the console's hull to the station's claimed world once its site is armed.</summary>
-    private void ForgePlotExpeditionRoute(EntityUid station, EntityUid console, WFPlanetExpeditionActive active)
+    private void ForgePlotExpeditionRoute(EntityUid station, EntityUid console, WGPlanetExpeditionActive active)
     {
         if (Transform(console).GridUid is not { } hull || !HasComp<ShuttleComponent>(hull))
             return;
@@ -64,7 +64,7 @@ public sealed partial class SalvageSystem
 
         _forgeRouteNextCheck = _timing.CurTime + ForgeRouteCheckInterval;
 
-        var query = EntityQueryEnumerator<ForgeExpeditionRouteComponent, WFPlanetExpeditionComponent>();
+        var query = EntityQueryEnumerator<ForgeExpeditionRouteComponent, WGPlanetExpeditionComponent>();
         while (query.MoveNext(out var station, out var route, out var expedition))
         {
             if (expedition.Active is not { } active
@@ -112,7 +112,7 @@ public sealed partial class SalvageSystem
     private void ForgeRoutePlot(
         EntityUid station,
         ForgeExpeditionRouteComponent route,
-        WFPlanetExpeditionActive active,
+        WGPlanetExpeditionActive active,
         Entity<ShuttleComponent> hull,
         EntityUid orbitMap,
         float orbitRange)
@@ -173,7 +173,7 @@ public sealed partial class SalvageSystem
             route.Stage = ForgeExpeditionRouteStage.Cruising;
             route.LastRefusal = null;
             ForgeSetAutopilotMark(hull, target);
-            WfAnnounce(station, active, Loc.GetString("forge-expedition-route-cruise",
+            WgAnnounce(station, active, Loc.GetString("forge-expedition-route-cruise",
                 ("world", Name(active.Body)),
                 ("km", MathF.Round(jump / 1000f, 1))));
             return;
@@ -200,7 +200,7 @@ public sealed partial class SalvageSystem
 
         route.Stage = ForgeExpeditionRouteStage.Jumping;
         route.LastRefusal = null;
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-route-jump",
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-route-jump",
             ("world", Name(active.Body)),
             ("km", MathF.Round(jump / 1000f, 1)),
             ("seconds", (int) MathF.Ceiling(_shuttle.DefaultStartupTime + travel))));
@@ -213,7 +213,7 @@ public sealed partial class SalvageSystem
     private void ForgeRouteCruise(
         EntityUid station,
         ForgeExpeditionRouteComponent route,
-        WFPlanetExpeditionActive active,
+        WGPlanetExpeditionActive active,
         Entity<ShuttleComponent> hull,
         float orbitRange)
     {
@@ -244,7 +244,7 @@ public sealed partial class SalvageSystem
 
         // The autopilot let go short of the world: someone took the stick.
         RemCompDeferred<ForgeExpeditionRouteComponent>(station);
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-route-pilot-took-over", ("world", Name(active.Body))));
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-route-pilot-took-over", ("world", Name(active.Body))));
     }
 
     /// <summary>A helm on the hull with the Mono autopilot.</summary>
@@ -272,7 +272,7 @@ public sealed partial class SalvageSystem
     }
 
     /// <summary>Marks the claiming hull with its world, so the helm shows the zone and the crew gets hints.</summary>
-    private void ForgeMarkExpeditionTarget(EntityUid station, EntityUid hull, WFPlanetExpeditionActive active)
+    private void ForgeMarkExpeditionTarget(EntityUid station, EntityUid hull, WGPlanetExpeditionActive active)
     {
         var target = EnsureComp<ForgeExpeditionTargetComponent>(hull);
         target.Station = station;
@@ -328,7 +328,7 @@ public sealed partial class SalvageSystem
     private void ForgeRouteInsert(
         EntityUid station,
         ForgeExpeditionRouteComponent route,
-        WFPlanetExpeditionActive active,
+        WGPlanetExpeditionActive active,
         Entity<ShuttleComponent> hull,
         EntityUid orbitMap,
         float orbitRange,
@@ -363,14 +363,14 @@ public sealed partial class SalvageSystem
 
         route.Stage = ForgeExpeditionRouteStage.Inserting;
         route.LastRefusal = null;
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-route-orbit", ("world", Name(active.Body))));
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-route-orbit", ("world", Name(active.Body))));
     }
 
     /// <summary>The hop is over: the hull is parked in orbit over the site and the descent is the crew's.</summary>
     private void ForgeRouteCheckOrbit(
         EntityUid station,
         ForgeExpeditionRouteComponent route,
-        WFPlanetExpeditionActive active,
+        WGPlanetExpeditionActive active,
         EntityUid orbitMap,
         string siteName)
     {
@@ -386,13 +386,13 @@ public sealed partial class SalvageSystem
         }
 
         RemCompDeferred<ForgeExpeditionRouteComponent>(station);
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-route-in-orbit",
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-route-in-orbit",
             ("world", Name(active.Body)),
             ("site", Loc.GetString(siteName))));
     }
 
     /// <summary>Radios why the route is held up (once per reason) and retries later, or gives it to the pilot.</summary>
-    private void ForgeRouteRefused(EntityUid station, ForgeExpeditionRouteComponent route, WFPlanetExpeditionActive active, string reason)
+    private void ForgeRouteRefused(EntityUid station, ForgeExpeditionRouteComponent route, WGPlanetExpeditionActive active, string reason)
     {
         route.Failures++;
         route.NextAttempt = _timing.CurTime + ForgeRouteRetryDelay;
@@ -400,7 +400,7 @@ public sealed partial class SalvageSystem
         if (route.Failures >= ForgeRouteMaxFailures)
         {
             RemCompDeferred<ForgeExpeditionRouteComponent>(station);
-            WfAnnounce(station, active, Loc.GetString("forge-expedition-route-manual",
+            WgAnnounce(station, active, Loc.GetString("forge-expedition-route-manual",
                 ("world", Name(active.Body)),
                 ("reason", reason)));
             return;
@@ -410,12 +410,12 @@ public sealed partial class SalvageSystem
             return;
 
         route.LastRefusal = reason;
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-route-held", ("reason", reason)));
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-route-held", ("reason", reason)));
     }
 
     /// <summary>The world's orbit layer and range, and the site's middle and name.</summary>
     private bool ForgeTryGetRouteTarget(
-        WFPlanetExpeditionActive active,
+        WGPlanetExpeditionActive active,
         out EntityUid orbitMap,
         out float orbitRange,
         out Vector2 siteMiddle,
@@ -427,10 +427,10 @@ public sealed partial class SalvageSystem
         siteName = null;
 
         if (TerminatingOrDeleted(active.Body)
-            || !TryComp<WFSectorPlanetComponent>(active.Body, out var sector)
+            || !TryComp<WGSectorPlanetComponent>(active.Body, out var sector)
             || !TryGetEntity(sector.OrbitMap, out var orbit)
-            || !TryComp<WFOrbitLayerComponent>(orbit, out var orbitComp)
-            || !TryComp<WFPlanetPoiComponent>(active.Ground, out var record)
+            || !TryComp<WGOrbitLayerComponent>(orbit, out var orbitComp)
+            || !TryComp<WGPlanetPoiComponent>(active.Ground, out var record)
             || (uint) active.SiteIndex >= (uint) record.Sites.Count)
         {
             return false;
@@ -450,7 +450,7 @@ public sealed partial class SalvageSystem
         if (map == orbitMap)
             return true;
 
-        var network = CompOrNull<WFPlanetLayerComponent>(orbitMap)?.Network;
-        return network != null && CompOrNull<WFPlanetLayerComponent>(map)?.Network == network;
+        var network = CompOrNull<WGPlanetLayerComponent>(orbitMap)?.Network;
+        return network != null && CompOrNull<WGPlanetLayerComponent>(map)?.Network == network;
     }
 }

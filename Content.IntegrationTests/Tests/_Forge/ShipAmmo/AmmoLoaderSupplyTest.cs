@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Content.Server._WF.Traders;
+using Content.Server._WG.Traders;
 using Content.Server.Cargo.Systems;
-using Content.Shared._WF.Traders;
+using Content.Shared._WG.Traders;
 using Content.Shared.Construction.Components;
 using Content.Shared.Lathe;
 using Content.Shared.Lathe.Prototypes;
@@ -62,7 +62,7 @@ public sealed class AmmoLoaderSupplyTest
                 }
             });
 
-            var trader = entMan.SpawnEntity("WFTraderFlatpack", map.GridCoords);
+            var trader = entMan.SpawnEntity("WGTraderFlatpack", map.GridCoords);
             var offer = entMan.System<TraderShopSystem>().GetStock((trader, entMan.GetComponent<TraderShopComponent>(trader)))
                 .Single(entry => entry.Item == SmallFlatpack);
             var loader = entMan.SpawnEntity("AmmoLoaderSmall", map.GridCoords);

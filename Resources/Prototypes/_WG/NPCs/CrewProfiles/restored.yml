@@ -1,0 +1,29 @@
+- type: wgCrewProfile
+  id: WGVehicleCrewProfilePirate
+  firstNames: WGNamesPirateFirst
+  lastNames: WGNamesPirateLast
+  hullSwaps:
+    WGWallDurasteel: WallPlastitanium
+    WGWallDurasteelDiagonal: WallPlastitaniumDiagonal
+    WGWallDurasteelCapital: WallPlastitaniumCapital
+    WGWallDurasteelDiagonalCapital: WallPlastitaniumDiagonalCapital
+  components:
+  - type: PirateAccent
+  - type: WGCrewSuitUp
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  - WGMobCrewBodyMoth
+  skills: [ Green, Regular, Regular, Veteran ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewPirateHand ]
+    WGVehicleDriver: [ WGCrewPirateOfficer, WGCrewPirateHand ]
+    WGVehicleGunner: [ WGCrewPirateOfficer, WGCrewPirateHand ]
+    WGVehicleTrooper: [ WGCrewPirateRifle, WGCrewPirateBruiser, WGCrewPirateHand ]

@@ -1,9 +1,0 @@
-- type: wfAugmentShape
-  id: WFAugmentShapeThavenLHand
-  baseSprites:
-  - MobThavenLHand
-
-- type: wfAugmentShape
-  id: WFAugmentShapeThavenRHand
-  baseSprites:
-  - MobThavenRHand

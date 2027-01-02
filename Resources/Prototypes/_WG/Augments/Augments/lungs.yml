@@ -1,0 +1,6 @@
+- type: wgAugment
+  id: WGAugmentInternalAirSystem
+  slot: Lungs
+  kind: Organ
+  organ: OrganInternalAirSystem
+  price: 150000

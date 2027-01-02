@@ -1,0 +1,27 @@
+# The survival box a synthetic body is issued in place of the breather boxes: no air, food or medicine, but a spare
+# cell, fluid and cable for the faults a chassis runs into, and the standard flares, crowbar and mass scanner.
+
+- type: loadoutEffectGroup
+  id: WGSyntheticBody
+  effects:
+  - !type:WGBiotypeLoadoutEffect
+    biotypes:
+    - Synthetic
+- type: loadout
+  id: WGEmergencySynthetic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: WGSyntheticBody
+  storage:
+    back:
+    - WGBoxSurvivalSynthetic
+# The contractor-style groups are hidden and filled from fallbacks, so the box there hides rather than shows its gate.
+- type: loadout
+  id: WGContractorBoxSurvivalSynthetic
+  name: synthetic survival box
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: WGSyntheticBody
+  storage:
+    back:
+    - WGBoxSurvivalSynthetic

@@ -1,4 +1,4 @@
-using Content.Shared._WF.RMCCore.Input; // WOLFGATE(Xenonids)
+using Content.Shared._WG.RMCCore.Input; // WOLFGATE(Xenonids)
 using Content.Shared.Input;
 using Robust.Shared.Input;
 

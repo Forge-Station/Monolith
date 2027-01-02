@@ -1,0 +1,119 @@
+# The ids name no colouring word, so the planet map reads the crystal as rock like the ground round it.
+- type: tile
+  id: WGFloorAerumnaPinkCrystal
+  parent: WGFloorAerumnaCrystalBed
+  name: tiles-wg-aerumna-pink-crystal
+  sprite: /Textures/_WG/WildSlimes/Aerumna/pink_crystal.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+  transparent: true
+# The geode chamber floor: the same crystal, solid, since nothing lies below the Umbral Deeps.
+- type: tile
+  id: WGCavernFloorAerumnaPinkCrystal
+  parent: WGFloorAerumnaPinkCrystal
+  sprite: /Textures/_WG/WildSlimes/Aerumna/pink_crystal_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+# The ids say "flesh" so the planet map colours the jelly as flesh.
+- type: tile
+  id: WGFloorFleshJelly
+  parent: WGFloorFlesh
+  name: tiles-wg-flesh-jelly
+  sprite: /Textures/_WG/WildSlimes/Tiles/flesh_jelly.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+  transparent: true
+  footstepSounds:
+    collection: FootstepBlood
+# The grotto floor: the same jelly, solid, since nothing lies below the Gut.
+- type: tile
+  id: WGCavernFloorFleshJelly
+  parent: WGFloorFleshJelly
+  sprite: /Textures/_WG/WildSlimes/Tiles/flesh_jelly_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+# The ids name no colouring word, so the planet map reads the glass as rock like the ash crust round it.
+- type: tile
+  id: WGFloorFervidusObsidianGlass
+  parent: WGFloorFervidusAshRock
+  name: tiles-wg-fervidus-obsidian-glass
+  sprite: /Textures/_WG/WildSlimes/Fervidus/obsidian_glass.png
+  variants: 8
+  placementVariants: [1, 1, 1, 1, 1, 1, 1, 1]
+  weather: true
+  transparent: true
+# The vault floor: the same glass, solid, since nothing lies below the Cinder Vaults.
+- type: tile
+  id: WGCavernFloorFervidusObsidianGlass
+  parent: WGFloorFervidusObsidianGlass
+  sprite: /Textures/_WG/WildSlimes/Fervidus/obsidian_glass_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+# The id says "sand" so the planet map colours the glass as desert.
+- type: tile
+  id: WGFloorMerakGlassSand
+  parent: WGFloorMerakGoldSand
+  name: tiles-wg-merak-glass-sand
+  sprite: /Textures/_WG/WildSlimes/Merak/Tiles/glass_sand.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+  transparent: true
+  deconstructTools: []
+# The grotto floor: the same glass, solid, since nothing lies below the Sandstone Galleries.
+- type: tile
+  id: WGCavernFloorMerakGlassSand
+  parent: WGFloorMerakGlassSand
+  sprite: /Textures/_WG/WildSlimes/Merak/Tiles/glass_sand_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+# The id says "ice" so the planet map colours the rime as snow and ice. Bluer and cloudier than the clear lake ice.
+- type: tile
+  id: WGFloorThrasciasRimeIce
+  parent: WGFloorThrasciasClearIce
+  name: tiles-wg-thrascias-rime-ice
+  sprite: /Textures/_WG/WildSlimes/Thrascias/Tiles/rime_ice.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+  transparent: true
+# The grotto floor: the same rime, solid, since nothing lies below the Rime Galleries.
+- type: tile
+  id: WGCavernFloorThrasciasRimeIce
+  parent: WGFloorThrasciasRimeIce
+  sprite: /Textures/_WG/WildSlimes/Thrascias/Tiles/rime_ice_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+# The id says "water" so the planet map colours the pond jelly as water.
+- type: tile
+  id: WGFloorVerdaWaterJelly
+  parent: WGFloorVerdaPondMud
+  name: tiles-wg-verda-water-jelly
+  sprite: /Textures/_WG/WildSlimes/Verda/Tiles/water_jelly.png
+  variants: 4
+  placementVariants: [1, 1, 1, 1]
+  weather: true
+  transparent: true
+  footstepSounds:
+    collection: FootstepWater
+# The grotto floor: the same jelly, solid, since nothing lies below the Underkarst.
+- type: tile
+  id: WGCavernFloorVerdaWaterJelly
+  parent: WGFloorVerdaWaterJelly
+  sprite: /Textures/_WG/WildSlimes/Verda/Tiles/water_jelly_cavern.png
+  transparent: false
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""

@@ -1,0 +1,29 @@
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WGRMCCoatSnow
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WGRMCCoatSnowGreen
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow_green.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow_green.rsi
+
+- type: entity
+  parent: ClothingOuterWinterCoat
+  id: WGRMCCoatSnowNavy
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow_navy.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/OuterClothing/coat_snow_navy.rsi

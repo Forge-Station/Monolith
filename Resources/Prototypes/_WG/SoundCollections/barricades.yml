@@ -1,0 +1,12 @@
+- type: soundCollection
+  id: CMEntrenchingRustle
+  files:
+  - /Audio/_WG/Barricades/rustle1.ogg
+  - /Audio/_WG/Barricades/rustle2.ogg
+  - /Audio/_WG/Barricades/rustle3.ogg
+  - /Audio/_WG/Barricades/rustle4.ogg
+  - /Audio/_WG/Barricades/rustle5.ogg
+- type: soundCollection
+  id: CMEntrenchingThud
+  files:
+  - /Audio/_WG/Barricades/thud.ogg

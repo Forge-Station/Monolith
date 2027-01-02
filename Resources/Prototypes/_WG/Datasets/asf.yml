@@ -1,0 +1,5 @@
+- type: localizedDataset
+  id: WGAsfDrobeAds
+  values:
+    prefix: wg-asf-drobe-ad-
+    count: 4

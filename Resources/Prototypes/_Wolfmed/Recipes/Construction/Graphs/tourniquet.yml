@@ -1,5 +1,5 @@
 - type: constructionGraph
-  id: WFWolfmedMakeshiftTourniquet
+  id: WGWolfmedMakeshiftTourniquet
   start: start
   graph:
   - node: start
@@ -15,4 +15,4 @@
         doAfter: 3
 
   - node: tourniquet
-    entity: WFWolfmedMakeshiftTourniquet
+    entity: WGWolfmedMakeshiftTourniquet

@@ -1,0 +1,25 @@
+- type: loadout
+  id: WGAsfLoadoutGloves
+  equipment:
+    gloves: WGAsfClothingHandsGloves
+
+- type: loadout
+  id: WGAsfLoadoutGlovesInsulated
+  equipment:
+    gloves: ClothingHandsGlovesColorYellow
+
+- type: loadoutGroup
+  id: WGAsfGloves
+  name: loadout-group-contractor-gloves
+  minLimit: 0
+  loadouts:
+  - WGAsfLoadoutGloves
+
+- type: loadoutGroup
+  id: WGAsfGlovesColonist
+  name: loadout-group-contractor-gloves
+  loadouts:
+  - WGAsfLoadoutGlovesInsulated
+  - WGAsfLoadoutGloves
+  fallbacks:
+  - WGAsfLoadoutGlovesInsulated

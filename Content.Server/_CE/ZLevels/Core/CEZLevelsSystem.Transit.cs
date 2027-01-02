@@ -89,7 +89,7 @@ public sealed partial class CEZLevelsSystem
         }
 
         EnsureComp<CEZPhysicsComponent>(grid);
-        WfRefreshOrbitParking(grid, mapUid); // WOLFGATE(Planets): a grid on a planet orbit layer holds its height instead of sinking.
+        WgRefreshOrbitParking(grid, mapUid); // WOLFGATE(Planets): a grid on a planet orbit layer holds its height instead of sinking.
 
         if (!HasComp<CEZGridFallerComponent>(grid))
         {
@@ -103,7 +103,7 @@ public sealed partial class CEZLevelsSystem
         Entity<CEZMapComponent, MapComponent> targetMap,
         int offset)
     {
-        if (WfRefusesLevelHop(grid, (targetMap.Owner, targetMap.Comp1))) // WOLFGATE(Planets): hulls leave orbit through transit and never hop below ground.
+        if (WgRefusesLevelHop(grid, (targetMap.Owner, targetMap.Comp1))) // WOLFGATE(Planets): hulls leave orbit through transit and never hop below ground.
             return false;
 
         var movedGrids = CollectGridSet(grid);
@@ -356,7 +356,7 @@ public sealed partial class CEZLevelsSystem
             var worldPos = _transform.GetWorldPosition(xform);
             var worldRot = _transform.GetWorldRotation(xform);
 
-            WfDestroyRiderContacts(gridUid); // WOLFGATE(Planets): riders' contacts with the old map must not survive the move.
+            WgDestroyRiderContacts(gridUid); // WOLFGATE(Planets): riders' contacts with the old map must not survive the move.
             // The map change wipes joints and can reset momentum, so save and restore it.
             var linVel = Vector2.Zero;
             var angVel = 0f;
@@ -416,7 +416,7 @@ public sealed partial class CEZLevelsSystem
         if (xform.MapUid is not { } currentMap)
             return false;
 
-        if (!WfIsFlyableGrid(grid)) // WOLFGATE(Planets): planet ground is the map's own grid; moving it stops physics server-wide. Ported from https://github.com/VanguardControl/Wolfgate/pull/571
+        if (!WgIsFlyableGrid(grid)) // WOLFGATE(Planets): planet ground is the map's own grid; moving it stops physics server-wide. Ported from https://github.com/VanguardControl/Wolfgate/pull/571
             return false;
 
         if (HasComp<CEZTransitMapComponent>(currentMap))
@@ -434,7 +434,7 @@ public sealed partial class CEZLevelsSystem
         {
             foreach (var member in layer.Grids)
             {
-                if (!WfIsFlyableGrid(member))
+                if (!WgIsFlyableGrid(member))
                     return false;
             }
         }
@@ -444,7 +444,7 @@ public sealed partial class CEZLevelsSystem
         // the BOTTOM layer, climbing needs one above the TOP layer. Every interior
         // layer's gap is bounded by its neighbours' source maps, so only the two
         // extremes can fail.
-        var hasBelow = TryMapDown(layers[0].SourceMap, out var wfBelow) && !WfClosedToHulls(wfBelow); // WOLFGATE(Planets): hulls never descend below a planet's ground.
+        var hasBelow = TryMapDown(layers[0].SourceMap, out var wgBelow) && !WgClosedToHulls(wgBelow); // WOLFGATE(Planets): hulls never descend below a planet's ground.
         var hasAbove = TryMapUp(layers[^1].SourceMap, out _);
 
         var goDown = hasBelow && !(preferUpperGap && hasAbove);
@@ -564,7 +564,7 @@ public sealed partial class CEZLevelsSystem
                 // Orbit tops a planet stack and is somewhere to arrive, not a ceiling to hang under: a held
                 // climb pops out into it instead of pinning the hull at the top of the last gap until the key is let
                 // go.
-                if (WfIsOrbitLayer(topUpper) && TryExitTransit(grid))
+                if (WgIsOrbitLayer(topUpper) && TryExitTransit(grid))
                     return true;
                 // WOLFGATE END
 
@@ -733,7 +733,7 @@ public sealed partial class CEZLevelsSystem
             }
             else
             {
-                if (old.LowerMap is not { } newUpper || !TryMapDown(newUpper, out var below) || WfClosedToHulls(below)) // WOLFGATE(Planets): a descending convoy lands on the ground instead of hopping below it.
+                if (old.LowerMap is not { } newUpper || !TryMapDown(newUpper, out var below) || WgClosedToHulls(below)) // WOLFGATE(Planets): a descending convoy lands on the ground instead of hopping below it.
                     return false;
 
                 plans.Add((oldMap, below.Owner, newUpper, -1, below.Comp.Depth));
@@ -818,7 +818,7 @@ public sealed partial class CEZLevelsSystem
             plans.Add((convoyMap, destination, destZMap.Depth));
         }
 
-        if (up) WfClearOrbitArrival(plans); // WOLFGATE(Planets): a climb into orbit arrives clear of parked grids instead of exploding into them. Ported from https://github.com/VanguardControl/Wolfgate/pull/914
+        if (up) WgClearOrbitArrival(plans); // WOLFGATE(Planets): a climb into orbit arrives clear of parked grids instead of exploding into them. Ported from https://github.com/VanguardControl/Wolfgate/pull/914
 
         foreach (var (convoyMap, destination, depth) in plans)
         {
@@ -837,8 +837,8 @@ public sealed partial class CEZLevelsSystem
 
                 // Landing on a grid causes an explosion. Don't do that.
                 _shuttle.Smimsh(gridUid, explodeGrids: true, ignoredGrids: movedGrids);
-                WfClearLandingObstacles(gridUid, clearance: WFSetDownClearance, grownOnly: true); // WOLFGATE(Planets): a hull that sets down breaks the trees and rocks it would rest against
-                WfBreakLandedContacts(gridUid); // WOLFGATE(Planets): whatever else the hull came down wedged on goes too, however it got there
+                WgClearLandingObstacles(gridUid, clearance: WGSetDownClearance, grownOnly: true); // WOLFGATE(Planets): a hull that sets down breaks the trees and rocks it would rest against
+                WgBreakLandedContacts(gridUid); // WOLFGATE(Planets): whatever else the hull came down wedged on goes too, however it got there
             }
 
             // The set has left; a transit map only ever hosts one set.

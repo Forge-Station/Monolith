@@ -108,7 +108,7 @@ public sealed partial class PathfindingSystem
             // Would be better to handle that though this was safer and max it's taking is like 1-2ms every half-second.
             // WOLFGATE(Planets) START: a planet layer builds only the dirty chunks near someone, a slice an update
             // var dirt = new GridPathfindingChunk[comp.DirtyChunks.Count];
-            var building = WfChunksToBuild(uid, comp);
+            var building = WgChunksToBuild(uid, comp);
             if (building.Count == 0)
                 continue;
 
@@ -223,7 +223,7 @@ public sealed partial class PathfindingSystem
             }
 
             // comp.DirtyChunks.Clear(); // WOLFGATE(Planets): what wasn't built this update stays dirty
-            WfClearBuilt(comp, building); // WOLFGATE(Planets)
+            WgClearBuilt(comp, building); // WOLFGATE(Planets)
         }
     }
 
@@ -302,7 +302,7 @@ public sealed partial class PathfindingSystem
             var aabb = _lookup.GetAABBNoContainer(ev.Sender, ev.NewPosition.Position, ev.NewRotation);
             DirtyChunkArea(gridUid.Value, aabb);
             // WOLFGATE(Vehicles) START: a vehicle leaving a chunk frees the tiles its hull blocked there
-            //if (oldGridUid == gridUid && WfCoversTiles(ev.Sender))
+            //if (oldGridUid == gridUid && WgCoversTiles(ev.Sender))
             //    DirtyChunkArea(gridUid.Value, _lookup.GetAABBNoContainer(ev.Sender, ev.OldPosition.Position, ev.OldRotation));
             // WOLFGATE END
         }

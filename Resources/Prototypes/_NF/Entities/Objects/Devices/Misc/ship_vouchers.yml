@@ -93,4 +93,4 @@
     - Brig # odd, but potentially restricts cadets in lieu of a security guard-only access level
     # WOLFGATE: Judges can redeem Roswell with the standard station guard voucher.
     vessels:
-    - WFRoswell
+    - WGRoswell

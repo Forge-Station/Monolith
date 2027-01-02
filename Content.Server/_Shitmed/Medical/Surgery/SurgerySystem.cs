@@ -25,13 +25,13 @@ using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared.Verbs;
-using Content.Shared._WF.Biotype; // Forge-Change
+using Content.Shared._WG.Biotype; // Forge-Change
 
 namespace Content.Server._Shitmed.Medical.Surgery;
 
 public sealed partial class SurgerySystem : SharedSurgerySystem
 {
-    [Dependency] private SharedWFBiotypeSystem _biotype = default!; // Forge-Change
+    [Dependency] private SharedWGBiotypeSystem _biotype = default!; // Forge-Change
     [Dependency] private BodySystem _body = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private IConfigurationManager _config = default!;
@@ -112,7 +112,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
             return;
 
         if (user == target && !_config.GetCVar(CCVars.CanOperateOnSelf)
-            && _biotype.GetBiotype(user) != WFBiotype.Synthetic) // Forge-Change: machines may service themselves
+            && _biotype.GetBiotype(user) != WGBiotype.Synthetic) // Forge-Change: machines may service themselves
         {
             _popup.PopupEntity(Loc.GetString("surgery-error-self-surgery"), user, user);
             return;

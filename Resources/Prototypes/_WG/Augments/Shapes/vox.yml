@@ -1,0 +1,9 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeVoxLHand
+  baseSprites:
+  - MobVoxLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeVoxRHand
+  baseSprites:
+  - MobVoxRHand

@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Content.IntegrationTests.Tests._WF.Planets;
-using Content.Server._WF.Planets;
-using Content.Server._WF.Planets.Bounds;
-using Content.Shared._WF.CCVar;
-using Content.Shared._WF.Planets;
+using Content.IntegrationTests.Tests._WG.Planets;
+using Content.Server._WG.Planets;
+using Content.Server._WG.Planets.Bounds;
+using Content.Shared._WG.CCVar;
+using Content.Shared._WG.Planets;
 using Content.Shared.Damage.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -19,12 +19,12 @@ namespace Content.IntegrationTests.Tests._Forge.Performance;
 /// it is deleted. Run by hand.
 /// </summary>
 [TestFixture, Explicit]
-[TestOf(typeof(WFPlanetNetworkSystem))]
+[TestOf(typeof(WGPlanetNetworkSystem))]
 public sealed class PlanetMemoryTest
 {
-    [TestCase("WFSurfaceAerumna", 2)]
-    [TestCase("WFSurfaceMerak", 1)]
-    [TestCase("WFSurfaceAsclepiu", 1)]
+    [TestCase("WGSurfaceAerumna", 2)]
+    [TestCase("WGSurfaceMerak", 1)]
+    [TestCase("WGSurfaceAsclepiu", 1)]
     public async Task Weigh(string surface, int cycles)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
@@ -64,8 +64,8 @@ public sealed class PlanetMemoryTest
     /// Eight people walk the same round over a world again and again, leaving long enough between stops for the ground
     /// behind them to be put away. Whatever a later lap adds over an earlier one is a leak.
     /// </summary>
-    [TestCase("WFSurfaceMerak", 5)]
-    [TestCase("WFSurfaceCarcinoma", 5)]
+    [TestCase("WGSurfaceMerak", 5)]
+    [TestCase("WGSurfaceCarcinoma", 5)]
     public async Task Patrol(string surface, int laps)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
@@ -82,7 +82,7 @@ public sealed class PlanetMemoryTest
             server.CfgMan.SetCVar(PlanetCVars.TerrainUnloadBudget, 100f);
             server.CfgMan.SetCVar(PlanetCVars.SiteStashIdle, 4f);
             server.CfgMan.SetCVar(PlanetCVars.SiteStashBudget, 100f);
-            ground = census.Layers.First(entMan.HasComponent<WFPlanetPreloadedComponent>);
+            ground = census.Layers.First(entMan.HasComponent<WGPlanetPreloadedComponent>);
             foreach (var session in sessions)
             {
                 var walker = entMan.SpawnEntity("MobHuman", new EntityCoordinates(ground, Vector2.Zero));

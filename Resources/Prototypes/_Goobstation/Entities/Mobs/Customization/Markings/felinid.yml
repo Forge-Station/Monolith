@@ -10,11 +10,11 @@
     base_fox_tail_BEHIND: base_fox_tail_FRONT
     base_fox_tail_tip_BEHIND: base_fox_tail_tip_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - split art
     state: base_fox_tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - split art
     state: base_fox_tail_tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - south frame on TailBehind
     state: base_fox_tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Felinid/foxtail.rsi # WOLFGATE - south frame on TailBehind
     state: base_fox_tail_tip_BEHIND

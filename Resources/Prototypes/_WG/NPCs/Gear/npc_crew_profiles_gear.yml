@@ -1,0 +1,309 @@
+# Working clothes for civilian crews: no pressure suits, and weapons only where noted. A crew profile picks one per
+# crewman from its pool for that role.
+
+- type: startingGear
+  id: WGCrewHaulerHandCargo
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargo
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadHatCargosoft
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerHandHazard
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorOrange
+    outerClothing: ClothingOuterVestHazard
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadHatHardhatYellow
+    gloves: ClothingHandsGlovesColorYellow
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerHandOveralls
+  equipment:
+    jumpsuit: ClothingUniformOveralls
+    shoes: ClothingShoesBootsWork
+    gloves: ClothingHandsGlovesFingerless
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerHandEngineer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitEngineering
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadHatHardhatOrange
+    belt: ClothingBeltUtility
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerHandWinter
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterWinterCargo
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+# The odd hand keeps something heavy in a pocket.
+- type: startingGear
+  id: WGCrewHaulerHandWrench
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesBootsWork
+    head: ClothingHeadBandRed
+    pocket1: Wrench
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerHandCrowbar
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    shoes: ClothingShoesBootsJack
+    pocket1: Crowbar
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerOfficerPlain
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitQM
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerOfficerBomber
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    outerClothing: ClothingOuterCoatBomber
+    shoes: ClothingShoesBootsJack
+    head: ClothingHeadHatBeret
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerOfficerCoat
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartender
+    outerClothing: ClothingOuterCoatJensen
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+# The one gun aboard, with one spare magazine.
+- type: startingGear
+  id: WGCrewHaulerOfficerSidearm
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBlue
+    outerClothing: ClothingOuterCoatBomber
+    shoes: ClothingShoesBootsJack
+    head: ClothingHeadHatCapcap
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerGuardSidearm
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenary
+    outerClothing: ClothingOuterArmorBasic
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+- type: startingGear
+  id: WGCrewHaulerGuardCarbine
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMercenary
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetBasic
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleLecter
+    pocket1: Magazine68x52mmCaseless
+    ears: WGCrewHeadset
+# A TSF fleet auxiliary: uniformed, disciplined, every hand armed with at least a sidearm, guards with carbines.
+- type: startingGear
+  id: WGCrewTsfHand
+  equipment:
+    jumpsuit: ClothingUniformTSFMCEngi
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHatUtilityTsfmc
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadsetTsf
+    id: TsfEngiIDCard
+- type: startingGear
+  id: WGCrewTsfOfficer
+  equipment:
+    jumpsuit: ClothingUniformTSFMCDress
+    shoes: ClothingShoesBootsCombat
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadsetTsf
+    id: SergeantIDCard
+- type: startingGear
+  id: WGCrewTsfGuard
+  equipment:
+    jumpsuit: ClothingUniformTSFMC
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetBasic
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleLecter
+    belt: WeaponPistolMk58
+    pocket1: Magazine68x52mmCaseless
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadsetTsf
+    id: DeputyIDCard
+# A Phaethon Dynasty navy crew: the Vanguard's field suits and berets, every hand with a sidearm, guards in helmets and
+# vests with a Vympel. No hardsuits, and no faction-issue gear a Federation player could turn in for credits.
+- type: startingGear
+  id: WGCrewPdvHand
+  equipment:
+    jumpsuit: ClothingUniformPDVInfantry
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHatNfsdBeretBrown
+    belt: WeaponPistolViper
+    pocket1: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetPdv
+    id: PDVRakhshanIDCard
+- type: startingGear
+  id: WGCrewPdvOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitNfsdTacCream
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHatNfsdBeretCream
+    belt: WeaponPistolViper
+    pocket1: Magazine9x19mmPistolFMJ
+    pocket2: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetPdv
+    id: PDVDenasvarIDCard
+- type: startingGear
+  id: WGCrewPdvGuard
+  equipment:
+    jumpsuit: ClothingUniformPDVInfantry
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetCombatPDV
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleVympel
+    belt: WeaponPistolViper
+    pocket1: Magazine556x45mmFMJ
+    pocket2: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetPdv
+    id: PDVAsvaranIDCard
+# Reavers: pirate slops and bandanas, a tricorn on the officers, and whatever armour they took off the last crew.
+- type: startingGear
+  id: WGCrewPirateHand
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirateSlops
+    shoes: ClothingShoesBootsPirate
+    head: ClothingHeadBandRed
+    gloves: ClothingHandsGlovesFingerless
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+    id: PirateIDCard
+- type: startingGear
+  id: WGCrewPirateBruiser
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirate
+    outerClothing: ClothingOuterArmorBasic
+    head: ClothingHeadHatPirates
+    eyes: ClothingEyesEyepatch
+    shoes: ClothingShoesBootsPirate
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Crowbar
+    ears: WGCrewHeadset
+    id: PirateIDCard
+- type: startingGear
+  id: WGCrewPirateRifle
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirate
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadBandBlack
+    shoes: ClothingShoesBootsPirate
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleLecter
+    pocket1: Magazine68x52mmCaseless
+    pocket2: Magazine68x52mmCaseless
+    ears: WGCrewHeadset
+    id: PirateIDCard
+- type: startingGear
+  id: WGCrewPirateOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPirate
+    outerClothing: ClothingOuterCoatPirateCaptain
+    head: ClothingHeadHatPirateTricord
+    shoes: ClothingShoesBootsPirate
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+    id: PirateIDCard
+# Remnants of the Union's fleet: still in uniform, still armed, nobody's friends.
+- type: startingGear
+  id: WGCrewUsspHand
+  equipment:
+    jumpsuit: ClothingUniformUSSP
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHelmetCombatUSSP
+    belt: WeaponPistolMk32
+    pocket1: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetUssp
+    id: USSPRiflemanIDCard
+- type: startingGear
+  id: WGCrewUsspOfficer
+  equipment:
+    jumpsuit: ClothingUniformServiceDressUSSP
+    outerClothing: ClothingOuterCoatUSSP
+    shoes: ClothingShoesBootsCombat
+    head: ClothingHeadHatUSSPOfficerCap
+    belt: WeaponPistolMk32
+    pocket1: Magazine9x19mmPistolFMJ
+    pocket2: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetUssp
+    id: USSPSergeantIDCard
+- type: startingGear
+  id: WGCrewUsspGuard
+  equipment:
+    jumpsuit: ClothingUniformUSSP
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetHeavyUSSP
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesColorBlack
+    back: WeaponRifleAk
+    belt: WeaponPistolMk32
+    pocket1: Magazine762x39mmFMJ
+    pocket2: Magazine9x19mmPistolFMJ
+    ears: WGCrewHeadsetUssp
+    id: USSPRiflemanIDCard
+# A mercenary crew: Blackhawk contractors in company fatigues, every hand armed, guards in plate with a Lecter. Hired
+# muscle for whoever pays, which is to say the traders they escort.
+- type: startingGear
+  id: WGCrewMercHand
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryContractor
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+    id: MercenaryIDCard
+- type: startingGear
+  id: WGCrewMercOfficer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryContractorTac
+    outerClothing: ClothingOuterArmorBulletproof
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesGlassesSunglasses
+    belt: WeaponPistolMk58
+    pocket1: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+    id: MercenaryIDCard
+- type: startingGear
+  id: WGCrewMercGuard
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryContractorTac
+    outerClothing: ClothingOuterArmorBulletproof
+    head: ClothingHeadHelmetBasic
+    shoes: ClothingShoesBootsCombat
+    gloves: ClothingHandsGlovesCombat
+    back: WeaponRifleLecter
+    belt: WeaponPistolMk58
+    pocket1: Magazine68x52mmCaseless
+    pocket2: Magazine45_ACPPistolFMJ
+    ears: WGCrewHeadset
+    id: MercenaryIDCard

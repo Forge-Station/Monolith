@@ -3,7 +3,7 @@
               xmlns:controls="https://spacestation14.io"
               xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
               xmlns:controls1="clr-namespace:Content.Client.UserInterface.Controls"
-              xmlns:wf="clr-namespace:Content.Client._WF.Planets"
+              xmlns:wg="clr-namespace:Content.Client._WG.Planets"
               xmlns:shields="clr-namespace:Content.Client._Crescent.ShipShields.UI"
               xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client">
                 <!-- Mono - wrap -->
@@ -142,8 +142,8 @@
                             TextAlign="Center"
                             StyleClasses="ButtonSquare"
                             ToggleMode="True"/>
-                    <!-- WOLFGATE(Planets): enter/leave planet orbit, which needs no FTL drive (xmlns:wf above). -->
-                    <wf:WFOrbitButton Name="WfOrbitButton"/>
+                    <!-- WOLFGATE(Planets): enter/leave planet orbit, which needs no FTL drive (xmlns:wg above). -->
+                    <wg:WGOrbitButton Name="WgOrbitButton"/>
                         </controls:BoxContainer>
                     </controls:PanelContainer>
                     <!-- Frontier - Inertia dampener controls-->

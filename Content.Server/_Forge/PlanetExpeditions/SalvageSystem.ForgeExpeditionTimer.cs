@@ -1,7 +1,7 @@
-using Content.Server._WF.PlanetExpeditions;
-using Content.Server._WF.Planets;
+using Content.Server._WG.PlanetExpeditions;
+using Content.Server._WG.Planets;
 using Content.Shared._Forge.PlanetExpeditions;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.Planets;
 
 namespace Content.Server.Salvage;
 
@@ -24,7 +24,7 @@ public sealed partial class SalvageSystem
         _forgeNextTimerUpdate = _timing.CurTime + ForgeTimerInterval;
         _forgeTimers.Clear();
 
-        var missions = EntityQueryEnumerator<WFPlanetExpeditionComponent>();
+        var missions = EntityQueryEnumerator<WGPlanetExpeditionComponent>();
         while (missions.MoveNext(out _, out var comp))
         {
             // The clock only starts once the crew has arrived.
@@ -63,11 +63,11 @@ public sealed partial class SalvageSystem
         }
     }
 
-    private void ForgeCollectTimer(WFPlanetExpeditionActive active)
+    private void ForgeCollectTimer(WGPlanetExpeditionActive active)
     {
-        if (CompOrNull<WFPlanetLayerComponent>(active.Ground)?.Network is not { } net ||
+        if (CompOrNull<WGPlanetLayerComponent>(active.Ground)?.Network is not { } net ||
             !TryGetEntity(net, out var network) ||
-            !TryComp<WFPlanetNetworkComponent>(network, out var comp))
+            !TryComp<WGPlanetNetworkComponent>(network, out var comp))
             return;
 
         ForgeSetTimer(comp.GroundMap, active);
@@ -84,7 +84,7 @@ public sealed partial class SalvageSystem
         }
     }
 
-    private void ForgeSetTimer(EntityUid map, WFPlanetExpeditionActive active)
+    private void ForgeSetTimer(EntityUid map, WGPlanetExpeditionActive active)
     {
         if (TerminatingOrDeleted(map))
             return;

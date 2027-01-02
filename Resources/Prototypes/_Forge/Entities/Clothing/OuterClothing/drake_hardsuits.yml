@@ -35,11 +35,11 @@
   id: ClothingOuterHardsuitDrakeMk4
   suffix: Drake
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-mining-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-mining-examine
     hardens:
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedOrganContusionWound: 2
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk4.rsi
   - type: Clothing
@@ -84,12 +84,12 @@
   id: ClothingOuterHardsuitDrakeMk8
   suffix: Drake
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-mining-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-mining-examine
     hardens:
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedOrganContusionWound: 2
-  - type: WFWildlifePadding
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedOrganContusionWound: 2
+  - type: WGWildlifePadding
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk8.rsi
   - type: Clothing
@@ -145,12 +145,12 @@
   id: ClothingOuterHardsuitDrakeMk16
   suffix: Drake
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-mining-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-mining-examine
     hardens:
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedOrganContusionWound: 2
-  - type: WFHaulFrame
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedOrganContusionWound: 2
+  - type: WGHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/drake_mk16.rsi
   - type: Clothing

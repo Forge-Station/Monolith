@@ -1,0 +1,49 @@
+- type: entity
+  id: WGFaunaAsclepiu
+  parent: MarkerBase
+  name: asclepiu wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaAsclepiu
+- type: entity
+  id: WGFaunaFervidus
+  parent: MarkerBase
+  name: fervidus wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaFervidus
+# The table is in Life/aerumna.yml, with the other regions'.
+- type: entity
+  id: WGFaunaAerumna
+  parent: MarkerBase
+  name: aerumna wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaAerumna
+- type: entity
+  id: WGFaunaAerumnaHive
+  parent: MarkerBase
+  name: aerumna hive spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaAerumnaHive
+- type: entity
+  id: WGFaunaThrascias
+  parent: MarkerBase
+  name: thrascias wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaThrascias
+- type: entity
+  id: WGFaunaMerak
+  parent: MarkerBase
+  name: desert wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: MonoPlanetmapFaunaDesert

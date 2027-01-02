@@ -1,0 +1,41 @@
+- type: biomeTemplate
+  id: WGCarcinomaSlimeZone
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGCarcinomaSlimePatch
+    threshold: 0.86
+    noise: { seed: 131, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WGCavernSlimeZoneCarcinoma
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGCavernSlimeGrottoCarcinoma
+    threshold: 0.83
+    noise: { seed: -7818, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WGCarcinomaSlimePatch
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGFloorFleshJelly
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGFloorFleshJelly]
+    entities: [WGCarcinomaJellyMound, WGCarcinomaJellyMoundSmall]
+    threshold: 0.88
+    noise: { seed: 133, noiseType: OpenSimplex2, frequency: 1 }
+- type: biomeTemplate
+  id: WGCavernSlimeGrottoCarcinoma
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGCavernFloorFleshJelly
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorFleshJelly]
+    entities: [WGCavernNerveCluster]
+    threshold: 0.96
+    noise: { seed: 135, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorFleshJelly]
+    entities: [WGCarcinomaJellyMound, WGCarcinomaJellyMoundSmall]
+    threshold: 0.88
+    noise: { seed: 134, noiseType: OpenSimplex2, frequency: 1 }

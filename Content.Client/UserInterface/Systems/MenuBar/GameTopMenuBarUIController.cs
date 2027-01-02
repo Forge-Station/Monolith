@@ -1,5 +1,5 @@
 using Content.Client._Common.Consent.UI; // WOLFGATE(Genitals)
-using Content.Client._WF.SectorControl; // WOLFGATE(SectorControl)
+using Content.Client._WG.SectorControl; // WOLFGATE(SectorControl)
 using Content.Client.UserInterface.Systems.Actions;
 using Content.Client.UserInterface.Systems.Admin;
 using Content.Client.UserInterface.Systems.Bwoink;
@@ -27,7 +27,7 @@ public sealed partial class GameTopMenuBarUIController : UIController
     [Dependency] private ActionUIController _action = default!;
     [Dependency] private SandboxUIController _sandbox = default!;
     [Dependency] private GuidebookUIController _guidebook = default!;
-    [Dependency] private WFSectorMapUIController _sectorMap = default!; // WOLFGATE(SectorControl): sector map button
+    [Dependency] private WGSectorMapUIController _sectorMap = default!; // WOLFGATE(SectorControl): sector map button
     [Dependency] private EmotesUIController _emotes = default!;
     [Dependency] private LanguageMenuUIController _language = default!;
 

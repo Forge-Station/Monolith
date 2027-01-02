@@ -4,7 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._Forge.ShipWeapons;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.Shipyard;
 using Content.Server.Power.Components;
 using Content.Shared.Power.Components;
 using Content.Shared.Weapons.Ranged.Components;
@@ -22,7 +22,7 @@ namespace Content.IntegrationTests.Tests._Forge.Shipyard;
 [TestOf(typeof(UsedShipReinitSystem))]
 public sealed class HangarShipGunTest
 {
-    private static readonly EntProtoId MiningLaser = "WFWeaponTurretMiningBeam";
+    private static readonly EntProtoId MiningLaser = "WGWeaponTurretMiningBeam";
     private static readonly EntProtoId LockedGun = "WeaponTurretType35";
 
     [Test]

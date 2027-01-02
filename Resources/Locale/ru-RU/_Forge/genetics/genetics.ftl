@@ -667,10 +667,10 @@ genetics-order-heavy = Ген слишком тяжёлый: нагрузка {$
 genetics-order-done = Заказ выполнен: {$reward} талеров.
 
 # Контракты
-wf-contractor-gene-bank = Генный банк
-wf-contractor-gene-bank-desc = Собирает кассеты с редкими генами. Платит за точный рецепт, а не за количество.
-wf-contractor-gene-bank-employer = медицинские центры сектора
-wf-contract-gene-bank-title = {$gene}
-wf-contract-gene-bank-gene-brief = Банку нужна кассета с этим геном. Ветвь: {$source}. Положите её в ящик контракта и закройте его на {$destination}.
-wf-contract-gene-bank-tuned-brief = Нужна кассета с доведённым геном. Ветвь: {$source}. Тяга не считается. Положите её в ящик контракта и закройте его на {$destination}.
-wf-contract-gene-bank-hybrid-brief = Нужна кассета с гибридом. Пара: {$source}. Положите её в ящик контракта и закройте его на {$destination}.
+wg-contractor-gene-bank = Генный банк
+wg-contractor-gene-bank-desc = Собирает кассеты с редкими генами. Платит за точный рецепт, а не за количество.
+wg-contractor-gene-bank-employer = медицинские центры сектора
+wg-contract-gene-bank-title = {$gene}
+wg-contract-gene-bank-gene-brief = Банку нужна кассета с этим геном. Ветвь: {$source}. Положите её в ящик контракта и закройте его на {$destination}.
+wg-contract-gene-bank-tuned-brief = Нужна кассета с доведённым геном. Ветвь: {$source}. Тяга не считается. Положите её в ящик контракта и закройте его на {$destination}.
+wg-contract-gene-bank-hybrid-brief = Нужна кассета с гибридом. Пара: {$source}. Положите её в ящик контракта и закройте его на {$destination}.

@@ -4,63 +4,63 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryStopBleeding
+  id: WGSurgeryStopBleeding
   name: Stop Bleeding
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepSutureBleeding
+    - WGSurgeryStepSutureBleeding
   - type: WolfmedSurgeryWoundCondition
     state: Open
     bleeding: true
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryStopInternalBleeding
+  id: WGSurgeryStopInternalBleeding
   name: Stop Internal Bleeding
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepStopInternalBleeding
+    - WGSurgeryStepStopInternalBleeding
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
     internalBleeding: true
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryMendFracture
+  id: WGSurgeryMendFracture
   name: Mend Fracture
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepSetBone
-    - WFSurgeryStepMendFracture
+    - WGSurgeryStepSetBone
+    - WGSurgeryStepMendFracture
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryFractureCondition
     minGrade: Hairline
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealAmputationConsequence
+  id: WGSurgeryHealAmputationConsequence
   name: Repair Amputation Damage
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepHealAmputationConsequence
+    - WGSurgeryStepHealAmputationConsequence
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
     woundPrototype: AmputationConsequenceWound
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryTendWoundsBruteDeep
+  id: WGSurgeryTendWoundsBruteDeep
   name: Tend Deep Bruise Wounds
   categories: [ HideSpawnMenu ]
   components:
@@ -75,7 +75,7 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryTendWoundsBurnDeep
+  id: WGSurgeryTendWoundsBurnDeep
   name: Tend Deep Burn Wounds
   categories: [ HideSpawnMenu ]
   components:
@@ -95,14 +95,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealHeart
+  id: WGSurgeryHealHeart
   name: Heal Heart
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealHeart
+    - WGSurgeryStepHealHeart
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -111,14 +111,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealLungs
+  id: WGSurgeryHealLungs
   name: Heal Lungs
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealLungs
+    - WGSurgeryStepHealLungs
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -127,14 +127,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealLiver
+  id: WGSurgeryHealLiver
   name: Heal Liver
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealLiver
+    - WGSurgeryStepHealLiver
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -143,14 +143,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealStomach
+  id: WGSurgeryHealStomach
   name: Heal Stomach
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealStomach
+    - WGSurgeryStepHealStomach
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -159,14 +159,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealKidneys
+  id: WGSurgeryHealKidneys
   name: Heal Kidneys
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealKidneys
+    - WGSurgeryStepHealKidneys
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -176,7 +176,7 @@
 # Kidneys can be swapped like the other torso organs; Shitmed ships no kidney surgeries.
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRemoveKidneys
+  id: WGSurgeryRemoveKidneys
   name: Remove Kidneys
   categories: [ HideSpawnMenu ]
   components:
@@ -190,11 +190,11 @@
     part: Torso
   - type: SurgeryOrganCondition
     organ:
-    - type: WFKidneys
+    - type: WGKidneys
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryInsertKidneys
+  id: WGSurgeryInsertKidneys
   name: Insert Kidneys
   categories: [ HideSpawnMenu ]
   components:
@@ -202,7 +202,7 @@
     requirement: SurgeryOpenRibcage
     steps:
     - SurgeryStepSawBones
-    - WFSurgeryStepInsertKidneys
+    - WGSurgeryStepInsertKidneys
     - SurgeryStepSealOrganWound
   - type: SurgeryOrganSlotCondition
     organSlot: kidneys
@@ -210,13 +210,13 @@
     part: Torso
   - type: SurgeryOrganCondition
     organ:
-    - type: WFKidneys
+    - type: WGKidneys
     inverse: true
     reattaching: true
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealBrain
+  id: WGSurgeryHealBrain
   name: Heal Brain
   categories: [ HideSpawnMenu ]
   components:
@@ -224,7 +224,7 @@
     requirement: SurgeryOpenIncision
     steps:
     - SurgeryStepSawBones
-    - WFSurgeryStepHealBrain
+    - WGSurgeryStepHealBrain
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Head
@@ -233,7 +233,7 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealEyes
+  id: WGSurgeryHealEyes
   name: Heal Eyes
   categories: [ HideSpawnMenu ]
   components:
@@ -241,7 +241,7 @@
     requirement: SurgeryOpenIncision
     steps:
     - SurgeryStepSawBones
-    - WFSurgeryStepHealEyes
+    - WGSurgeryStepHealEyes
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Head
@@ -252,48 +252,48 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairArtery
+  id: WGSurgeryRepairArtery
   name: Repair Severed Artery
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepClampArtery
-    - WFSurgeryStepRepairArtery
+    - WGSurgeryStepClampArtery
+    - WGSurgeryStepRepairArtery
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedArterialBleedWound
+    woundPrototype: WGWolfmedArterialBleedWound
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairTendon
+  id: WGSurgeryRepairTendon
   name: Repair Severed Tendon
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepRepairTendon
+    - WGSurgeryStepRepairTendon
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedTendonCutWound
+    woundPrototype: WGWolfmedTendonCutWound
 
 # Burns (W4) ------------------------------------------------------------------
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryGraftSkin
+  id: WGSurgeryGraftSkin
   name: Graft Burned Tissue
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepGraftSkin
+    - WGSurgeryStepGraftSkin
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedCharringWound
+    woundPrototype: WGWolfmedCharringWound
 
 # Necrosis (W5) ---------------------------------------------------------------
 # A torso or a head cannot be amputated, so dead tissue there is cut out and grafted over. A dead limb still has to
@@ -301,15 +301,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRemoveNecroticFlesh
+  id: WGSurgeryRemoveNecroticFlesh
   name: Remove Necrotic Flesh
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepRemoveNecroticFlesh
-    - WFSurgeryStepGraftNecroticFlesh
+    - WGSurgeryStepRemoveNecroticFlesh
+    - WGSurgeryStepGraftNecroticFlesh
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryNecrosisCondition
     parts: [ Torso, Head ]
@@ -321,15 +321,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryReplaceServo
+  id: WGSurgeryReplaceServo
   name: Replace Damaged Servo
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepReplaceServo
+    - WGSurgeryStepReplaceServo
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedServoDamageWound
+    woundPrototype: WGWolfmedServoDamageWound
 
 # Evisceration (EVISC) --------------------------------------------------------
 # Neither carries a `requirement`: the belly or the casing is already open, and WolfmedEviscerationSystem
@@ -342,29 +342,29 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryCloseEvisceration
+  id: WGSurgeryCloseEvisceration
   name: Close Evisceration
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepClampEvisceration
-    - WFSurgeryStepCloseEvisceration
+    - WGSurgeryStepClampEvisceration
+    - WGSurgeryStepCloseEvisceration
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedEviscerationWound
+    woundPrototype: WGWolfmedEviscerationWound
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryWeldChassisBreach
+  id: WGSurgeryWeldChassisBreach
   name: Weld Chassis Breach
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepSeatChassisPlating
-    - WFSurgeryStepWeldChassisBreach
+    - WGSurgeryStepSeatChassisPlating
+    - WGSurgeryStepWeldChassisBreach
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedChassisBreachWound
+    woundPrototype: WGWolfmedChassisBreachWound
 
 # Chassis repair (playtest 3 IPC round 2) -------------------------------------
 # A hand welder and a cable coil, as procedures. Neither opens anything: both tools work from the outside. The weld
@@ -372,42 +372,42 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryWeldChassis
+  id: WGSurgeryWeldChassis
   name: Weld Chassis
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepWeldChassis
+    - WGSurgeryStepWeldChassis
   - type: WolfmedSurgeryWoundCondition
     mechanical: true
     woundPrototypes:
     - IpcMechanicalDamageWound
-    - WFWolfmedDentWound
-    - WFWolfmedBreachWound
+    - WGWolfmedDentWound
+    - WGWolfmedBreachWound
     - CyberneticMechanicalDamageWound
 
 # ElectricalWound is flesh's too, so this one lists only on a machine part.
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRewireChassis
+  id: WGSurgeryRewireChassis
   name: Rewire
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepRewireChassis
+    - WGSurgeryStepRewireChassis
   - type: WolfmedSurgeryWoundCondition
     mechanical: true
     woundPrototypes:
-    - WFWolfmedShortCircuitWound
+    - WGWolfmedShortCircuitWound
     - ElectricalWound
 
 # Brain repair (BRAIN) --------------------------------------------------------
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairBrain
+  id: WGSurgeryRepairBrain
   name: Repair Brain
   categories: [ HideSpawnMenu ]
   components:
@@ -415,11 +415,11 @@
     requirement: SurgeryOpenIncision
     steps:
     - SurgeryStepSawBones
-    - WFSurgeryStepRepairBrain
+    - WGSurgeryStepRepairBrain
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Head
-  # M4 (OD16): a synth's brain slot holds its core, which WFSurgeryRepairSynthCore (synth_core.yml) repairs.
+  # M4 (OD16): a synth's brain slot holds its core, which WGSurgeryRepairSynthCore (synth_core.yml) repairs.
   - type: SurgeryBodyComponentCondition
     components:
     - type: SynthBattery
@@ -437,28 +437,28 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRemoveEmbeddedObjects
+  id: WGSurgeryRemoveEmbeddedObjects
   name: Remove Embedded Objects
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenIncision
     steps:
-    - WFSurgeryStepExtractEmbedded
+    - WGSurgeryStepExtractEmbedded
     - SurgeryStepSealTendWound
   - type: WolfmedSurgeryEmbeddedCondition
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRelocateJoint
+  id: WGSurgeryRelocateJoint
   name: Relocate Joint
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepRelocateJoint
+    - WGSurgeryStepRelocateJoint
   - type: WolfmedSurgeryWoundCondition
-    woundPrototype: WFWolfmedDislocationWound
+    woundPrototype: WGWolfmedDislocationWound
 
 # Core repair (M2, OD10) ------------------------------------------------------
 # The positronic core's answer to brain repair: a destroyed core put back together where it sits, so the chassis's
@@ -467,15 +467,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairCore
+  id: WGSurgeryRepairCore
   name: Repair Positronic Core
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     steps:
-    - WFSurgeryStepUnseatCore
-    - WFSurgeryStepRepairCore
-    - WFSurgeryStepReseatCore
+    - WGSurgeryStepUnseatCore
+    - WGSurgeryStepRepairCore
+    - WGSurgeryStepReseatCore
   - type: SurgeryPartCondition
     part: Torso
   - type: WolfmedSurgeryOrganDamagedCondition

@@ -1,4 +1,4 @@
-using Content.Client._WF.Stylesheets;
+using Content.Client._WG.Stylesheets;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Timing;
 

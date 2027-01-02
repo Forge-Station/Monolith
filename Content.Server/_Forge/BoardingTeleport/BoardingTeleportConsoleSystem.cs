@@ -14,7 +14,7 @@ using Content.Shared.Pinpointer;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Shuttles.BUIStates;
-using Content.Shared._WF.Shuttles;
+using Content.Shared._WG.Shuttles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
 using Content.Shared.Shuttles.UI.MapObjects;
@@ -251,7 +251,7 @@ public sealed partial class BoardingTeleportConsoleSystem : EntitySystem
             default,
             new List<ShuttleBeaconObject>(),
             new List<ShuttleExclusionObject>(),
-            WFFtlDriveStatus.Missing,
+            WGFtlDriveStatus.Missing,
             default, ShuttleBioScanStatus.None, false,
             default, default, ShuttleCloakingStatus.None, ShuttleConsoleMapScreenMode.BioScan);
 

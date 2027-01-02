@@ -1,0 +1,16 @@
+- type: entity
+  id: WGTraderClothes
+  parent: WGBaseTrader
+  name: Wilhelmina Farrow
+  description: Runs the clothing stall; sturdy uniforms and work boots.
+  suffix: Trader, Clothes
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderClothesProfile
+  - type: Loadout
+    prototypes: [ WGTraderClothesGear ]
+  - type: Trader
+    dialogue: WGTraderClothesDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineClothing ]

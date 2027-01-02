@@ -1,7 +1,7 @@
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.TTS;
 using Content.Shared._Forge.Voice;
-using Content.Shared._WF.Voice;
+using Content.Shared._WG.Voice;
 using Content.Shared.Speech;
 using Robust.Shared.Configuration;
 using Robust.Shared.Player;

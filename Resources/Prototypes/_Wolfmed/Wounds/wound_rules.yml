@@ -21,9 +21,9 @@
 # Heat the frame cannot shed fast enough. The wound cools itself, so the threshold is what it takes to
 # push a part past working temperature, not what it takes to melt it.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechOverheating
+  id: WGWolfmedRuleMechOverheating
   priority: 99
-  wound: WFWolfmedOverheatingWound
+  wound: WGWolfmedOverheatingWound
   damageTypes: [ Heat ]
   minDamage: 3 # Synthetics playtest: at 8 an armoured chassis never warmed, and lasers never put it down
   severityMultiplier: 0.8
@@ -34,9 +34,9 @@
 
 # Current through the casing.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechShortCircuit
+  id: WGWolfmedRuleMechShortCircuit
   priority: 98
-  wound: WFWolfmedShortCircuitWound
+  wound: WGWolfmedShortCircuitWound
   damageTypes: [ Shock ]
   minDamage: 3 # Synthetics playtest: armour no longer stops the finding, as it never stops a flesh burn
   severityMultiplier: 0.7
@@ -47,9 +47,9 @@
 
 # Blunt force on something that does not bruise.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechDent
+  id: WGWolfmedRuleMechDent
   priority: 94
-  wound: WFWolfmedDentWound
+  wound: WGWolfmedDentWound
   damageTypes: [ Blunt ]
   minDamage: 3 # Synthetics playtest: armour no longer stops the finding, as it never stops a bruise
   severityMultiplier: 0.9
@@ -63,9 +63,9 @@
 # attempt event - until it has been pulled out. The three `causes` filters partition every hit exactly
 # once, so no hit can ever match two of them and pay for the breach twice.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechBreachFragment
+  id: WGWolfmedRuleMechBreachFragment
   priority: 93
-  wound: WFWolfmedBreachWound
+  wound: WGWolfmedBreachWound
   damageTypes: [ Piercing ]
   causes: [ Explosion, Fragment ]
   minDamage: 2 # explosion damage is split across parts, so the per-part share is small
@@ -75,15 +75,15 @@
   continue: true
   capabilities: [ Mechanical ]
   embedded:
-    item: WFWolfmedShrapnelFragment
+    item: WGWolfmedShrapnelFragment
     minCount: 1
     maxCount: 2
     maxTotal: 6
 
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechBreachRound
+  id: WGWolfmedRuleMechBreachRound
   priority: 92
-  wound: WFWolfmedBreachWound
+  wound: WGWolfmedBreachWound
   damageTypes: [ Piercing ]
   causes: [ Projectile ]
   minDamage: 8
@@ -93,13 +93,13 @@
   continue: true
   capabilities: [ Mechanical ]
   embedded:
-    item: WFWolfmedSpentRound
+    item: WGWolfmedSpentRound
 
 # Everything that is not a round or a fragment: a blade, a claw, a thrown crate, a vent. Nothing stays in.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechBreachSlash
+  id: WGWolfmedRuleMechBreachSlash
   priority: 91
-  wound: WFWolfmedBreachWound
+  wound: WGWolfmedBreachWound
   damageTypes: [ Slash ]
   minDamage: 8
   severityMultiplier: 0.8
@@ -109,9 +109,9 @@
   capabilities: [ Mechanical ]
 
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechBreachPiercing
+  id: WGWolfmedRuleMechBreachPiercing
   priority: 90
-  wound: WFWolfmedBreachWound
+  wound: WGWolfmedBreachWound
   damageTypes: [ Piercing ]
   causes: [ Melee, Unarmed, Bite, Thrown, Environmental, Surgery, Hitscan ]
   minDamage: 8
@@ -124,9 +124,9 @@
 # Deep enough to have cut the actuator behind the panel. A limb only, like the tendon rule it mirrors:
 # there is no servo in a torso or a head to sever.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleMechServoDamage
+  id: WGWolfmedRuleMechServoDamage
   priority: 89
-  wound: WFWolfmedServoDamageWound
+  wound: WGWolfmedServoDamageWound
   damageTypes: [ Slash, Piercing ]
   minDamage: 16
   severityMultiplier: 0.5
@@ -144,18 +144,18 @@
 # Cold does not burn, it freezes. Below the floor it is an ordinary burn wound, which is what a brush with
 # vacuum should be.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleFrostbite
+  id: WGWolfmedRuleFrostbite
   priority: 96
-  wound: WFWolfmedFrostbiteWound
+  wound: WGWolfmedFrostbiteWound
   damageTypes: [ Cold ]
   minDamage: 8
   capabilities: [ Biological ]
 
 # Acid that is still on the skin. Replaces the burn wound; the residue is what makes it worth telling apart.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleChemicalBurn
+  id: WGWolfmedRuleChemicalBurn
   priority: 96
-  wound: WFWolfmedChemicalBurnWound
+  wound: WGWolfmedChemicalBurnWound
   damageTypes: [ Caustic ]
   minDamage: 12 # the burn wound's own Caustic reopen threshold: below it a splash is just a burn
   capabilities: [ Biological ]
@@ -163,9 +163,9 @@
 # Current through the body. Added to the electrical wound, not in place of it: the burn on the skin and the
 # damage along the path are two findings.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleInternalBurn
+  id: WGWolfmedRuleInternalBurn
   priority: 96
-  wound: WFWolfmedInternalBurnWound
+  wound: WGWolfmedInternalBurnWound
   damageTypes: [ Shock ]
   minDamage: 15
   severityMultiplier: 0.6
@@ -180,9 +180,9 @@
 
 # A crushing blow. Replaces the ordinary blunt wound: at this size the bruise IS the crush injury.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleCrushInjury
+  id: WGWolfmedRuleCrushInjury
   priority: 95
-  wound: WFWolfmedCrushInjuryWound
+  wound: WGWolfmedCrushInjuryWound
   damageTypes: [ Blunt ]
   minDamage: 30
   continue: true
@@ -191,7 +191,7 @@
 # Crushed tissue bleeds where nobody can see it. M3 (OD15): a band, not a roll. Every blow of 40 or more
 # bleeds inside (it was 40% of blows from 30), so a medic can read it off the size of the hit.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleCrushInternalBleed
+  id: WGWolfmedRuleCrushInternalBleed
   priority: 90
   wound: InternalBleedingWound
   damageTypes: [ Blunt ]
@@ -206,9 +206,9 @@
 # A knock to the head. Lower threshold than a crush: it takes far less to rattle a brain than to crush a
 # limb, and the concussion is added to whatever the skull itself took.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleConcussion
+  id: WGWolfmedRuleConcussion
   priority: 85
-  wound: WFWolfmedConcussionWound
+  wound: WGWolfmedConcussionWound
   damageTypes: [ Blunt ]
   minDamage: 15
   severityMultiplier: 0.6
@@ -220,9 +220,9 @@
 
 # A blow to the chest that reached something inside it.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleOrganContusion
+  id: WGWolfmedRuleOrganContusion
   priority: 80
-  wound: WFWolfmedOrganContusionWound
+  wound: WGWolfmedOrganContusionWound
   damageTypes: [ Blunt ]
   minDamage: 20
   severityMultiplier: 0.5
@@ -234,9 +234,9 @@
 
 # A joint wrenched out of its socket by a heavy swing.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleDislocation
+  id: WGWolfmedRuleDislocation
   priority: 76
-  wound: WFWolfmedDislocationWound
+  wound: WGWolfmedDislocationWound
   damageTypes: [ Blunt ]
   minDamage: 18
   severityMultiplier: 0.4
@@ -249,9 +249,9 @@
 # Or by the landing. A thrown body and a fall both arrive as blunt damage with no weapon behind it, so the
 # threshold is lower: there is no armour-shaped way to take half a landing.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleDislocationThrown
+  id: WGWolfmedRuleDislocationThrown
   priority: 75
-  wound: WFWolfmedDislocationWound
+  wound: WGWolfmedDislocationWound
   damageTypes: [ Blunt ]
   causes: [ Thrown, Environmental ]
   minDamage: 10
@@ -269,9 +269,9 @@
 
 # A bite tears tissue out rather than cutting it. Replaces the plain cut or puncture.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleAvulsion
+  id: WGWolfmedRuleAvulsion
   priority: 80
-  wound: WFWolfmedAvulsionWound
+  wound: WGWolfmedAvulsionWound
   damageTypes: [ Slash, Piercing ]
   causes: [ Bite ]
   minDamage: 6
@@ -280,9 +280,9 @@
 # A cut deep enough to open an artery. Added to the cut rather than replacing it, and `continue` lets the
 # tendon rule roll on the same swing: one bad hit can do both.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleArterialBleedSlash
+  id: WGWolfmedRuleArterialBleedSlash
   priority: 70
-  wound: WFWolfmedArterialBleedWound
+  wound: WGWolfmedArterialBleedWound
   damageTypes: [ Slash ]
   minDamage: 22
   severityMultiplier: 0.5
@@ -293,9 +293,9 @@
 
 # A puncture has to be deeper again to reach one.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleArterialBleedPiercing
+  id: WGWolfmedRuleArterialBleedPiercing
   priority: 69
-  wound: WFWolfmedArterialBleedWound
+  wound: WGWolfmedArterialBleedWound
   damageTypes: [ Piercing ]
   minDamage: 30
   severityMultiplier: 0.5
@@ -306,9 +306,9 @@
 
 # A limb only. A tendon in the torso or the head is not a thing a medic can splint around.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleTendonCut
+  id: WGWolfmedRuleTendonCut
   priority: 60
-  wound: WFWolfmedTendonCutWound
+  wound: WGWolfmedTendonCutWound
   damageTypes: [ Slash ]
   minDamage: 16
   severityMultiplier: 0.5
@@ -322,37 +322,37 @@
 # Explosions and buckshot leave fragments in the flesh. Explosion damage is split across parts, so the
 # per-part share is small; the floor is deliberately low.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleShrapnel
+  id: WGWolfmedRuleShrapnel
   priority: 50
-  wound: WFWolfmedShrapnelWound
+  wound: WGWolfmedShrapnelWound
   damageTypes: [ Piercing ]
   causes: [ Explosion, Fragment ]
   minDamage: 2
   capabilities: [ Biological ]
   embedded:
-    item: WFWolfmedShrapnelFragment
+    item: WGWolfmedShrapnelFragment
     minCount: 1
     maxCount: 2
     maxTotal: 6
 
 # A rifle-weight round sometimes stays in. A roll, not a rule: most heavy hits go through.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleLodgedRoundHeavy
+  id: WGWolfmedRuleLodgedRoundHeavy
   priority: 40
-  wound: WFWolfmedLodgedRoundWound
+  wound: WGWolfmedLodgedRoundWound
   damageTypes: [ Piercing ]
   causes: [ Projectile ]
   minDamage: 18
   chance: 0.35
   capabilities: [ Biological ]
   embedded:
-    item: WFWolfmedSpentRound
+    item: WGWolfmedSpentRound
 
 # A lighter one sometimes does.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleLodgedRound
+  id: WGWolfmedRuleLodgedRound
   priority: 30
-  wound: WFWolfmedLodgedRoundWound
+  wound: WGWolfmedLodgedRoundWound
   damageTypes: [ Piercing ]
   causes: [ Projectile ]
   minDamage: 7
@@ -360,16 +360,16 @@
   chance: 0.2
   capabilities: [ Biological ]
   embedded:
-    item: WFWolfmedSpentRound
+    item: WGWolfmedSpentRound
 
 # Otherwise it went through. P6 admits Hitscan here and in the graze below, and nowhere else in this
 # section: the fork's only Piercing hitscan is railgun and coilgun fire (Magnum45, Coilgun134x92mm,
 # Hitscan145x114mm), which is hypervelocity and leaves nothing behind, so it gets the through-and-through
 # wound but never a lodged round. Lasers are Heat, so none of these Piercing rules ever sees one.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleGunshot
+  id: WGWolfmedRuleGunshot
   priority: 20
-  wound: WFWolfmedGunshotWound
+  wound: WGWolfmedGunshotWound
   damageTypes: [ Piercing ]
   causes: [ Projectile, Hitscan ]
   minDamage: 7
@@ -377,9 +377,9 @@
 
 # A round that barely caught the limb.
 - type: wolfmedWoundRule
-  id: WFWolfmedRuleGraze
+  id: WGWolfmedRuleGraze
   priority: 10
-  wound: WFWolfmedGrazeWound
+  wound: WGWolfmedGrazeWound
   damageTypes: [ Piercing ]
   causes: [ Projectile, Hitscan ]
   maxDamage: 7

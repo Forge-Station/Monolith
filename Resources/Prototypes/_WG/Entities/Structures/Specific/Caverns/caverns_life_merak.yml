@@ -1,0 +1,24 @@
+- type: entity
+  parent: FoodSoupMushroom
+  id: WGFoodSoupMarrowCap
+- type: entity
+  id: WGCavernFaunaMerakHalls
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaMerakHalls
+- type: entity
+  id: WGCavernFaunaMerakFossils
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaMerakFossils
+- type: entity
+  id: WGCavernFaunaMerakRuins
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaMerakRuins

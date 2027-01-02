@@ -1,0 +1,74 @@
+# Thrascias's living world: snow and ice wildlife by region, and plants that do things.
+# Tundra: penguins and snow foxes. Pack ice: frost bears and the rare yeti. Crystal fields: crystal crabs, frost pods
+# and glowing blooms. Boreal pockets: snow spiders and whipvines. Names and descriptions are in
+# Resources/Locale/en-US/_WG/Planets/life_thrascias.ftl.
+
+# ---- Wildlife ---------------------------------------------------------------------------------------------------
+
+# The air here has no oxygen and runs far below freezing, so the air-breathing natives don't breathe it or feel the
+# cold. Each sets its own Temperature: a parent's own value would win over this one's.
+- type: entity
+  abstract: true
+  id: WGThrasciasNoBreath
+  components:
+  - type: BreathingImmunity
+- type: entity
+  id: WGFaunaThrasciasTundra
+  parent: MarkerBase
+  name: thrascias tundra wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaThrasciasTundra
+- type: entity
+  id: WGFaunaThrasciasIce
+  parent: MarkerBase
+  name: thrascias pack ice wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaThrasciasIce
+- type: entity
+  id: WGFaunaThrasciasCrystal
+  parent: MarkerBase
+  name: thrascias crystal field wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaThrasciasCrystal
+- type: entity
+  id: WGFaunaThrasciasBoreal
+  parent: MarkerBase
+  name: thrascias boreal wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaThrasciasBoreal
+- type: entity
+  parent: FoodBowlBase
+  id: WGFoodSoupFrozenFungus
+  components:
+  - type: Tag
+    tags:
+    - Soup
+  - type: FlavorProfile
+    flavors:
+    - mushroom
+  - type: Sprite
+    layers:
+    - state: bowl
+    - state: mushroom
+      color: "#cfe6ff"
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 30
+        reagents:
+        - ReagentId: Nutriment
+          Quantity: 6
+        - ReagentId: Vitamin
+          Quantity: 4
+        - ReagentId: Water
+          Quantity: 5
+        - ReagentId: WGWarmBroth
+          Quantity: 8

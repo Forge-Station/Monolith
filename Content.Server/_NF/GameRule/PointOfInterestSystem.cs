@@ -1,8 +1,8 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server._NF.Trade;
-using Content.Server._WF.SectorControl.Systems; // WOLFGATE(SectorControl): faction homes
-using Content.Server._WF.TradeGoods.Components; // WOLFGATE(TradeGoods)
+using Content.Server._WG.SectorControl.Systems; // WOLFGATE(SectorControl): faction homes
+using Content.Server._WG.TradeGoods.Components; // WOLFGATE(TradeGoods)
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
 using Content.Server._Forge.SectorSpacing; // Forge-Change
@@ -16,7 +16,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Server._NF.Station.Systems;
 using Robust.Shared.EntitySerialization.Systems;
-using Content.Server._WF.PlanetCargoHubs; // WOLFGATE(PlanetCargoHubs)
+using Content.Server._WG.PlanetCargoHubs; // WOLFGATE(PlanetCargoHubs)
 
 namespace Content.Server._NF.GameRule;
 
@@ -34,8 +34,8 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private StationRenameWarpsSystems _renameWarps = default!;
     [Dependency] private ServerStationSystem _station = default!;
-    [Dependency] private WFPlanetCargoHubSystem _wfCargoHubs = default!; // WOLFGATE(PlanetCargoHubs)
-    [Dependency] private WFSectorCompanyHomeSystem _homes = default!; // WOLFGATE(SectorControl)
+    [Dependency] private WGPlanetCargoHubSystem _wgCargoHubs = default!; // WOLFGATE(PlanetCargoHubs)
+    [Dependency] private WGSectorCompanyHomeSystem _homes = default!; // WOLFGATE(SectorControl)
     [Dependency] private SectorSpacingSystem _spacing = default!; // Forge-Change
 
     /// <summary>Prototype distances are written for the old sector. This spreads every POI out with the field.</summary>
@@ -89,7 +89,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         for (int i = 0; i < depotCount && depotPrototypes.Count > 0; i++)
         {
             // WOLFGATE(PlanetCargoHubs) START: a depot built on a planet this round gets no space station
-            if (_wfCargoHubs.IsPlanetside(i))
+            if (_wgCargoHubs.IsPlanetside(i))
             {
                 rotationOffset += rotation;
                 continue;
@@ -310,7 +310,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         _meta.SetEntityName(loadedGrid.Value, stationName, meta);
 
         EntityManager.AddComponents(loadedGrid.Value, proto.AddComponents);
-        EnsureComp<WFTradeStationComponent>(loadedGrid.Value).Id = proto.ID; // WOLFGATE(TradeGoods): stations take their economy role from their POI
+        EnsureComp<WGTradeStationComponent>(loadedGrid.Value).Id = proto.ID; // WOLFGATE(TradeGoods): stations take their economy role from their POI
         _homes.ClaimPoi(loadedGrid.Value, proto.PlacementTags); // WOLFGATE(SectorControl): faction stations paint their hex
 
         // Rename warp points after set up if needed

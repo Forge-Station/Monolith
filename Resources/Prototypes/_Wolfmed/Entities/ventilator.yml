@@ -2,12 +2,12 @@
 # stand onto them) and it breathes for them while the tank lasts. Sprites are NovaSector's anesthetic tank stand.
 - type: entity
   parent: [BaseStructureDynamic, StructureWheeled]
-  id: WFWolfmedVentilator
+  id: WGWolfmedVentilator
   name: ventilator
   description: A wheeled stand that breathes for a patient from a gas tank. It keeps the brain fed while the lungs can't. It does nothing for a stopped heart.
   components:
   - type: Sprite
-    sprite: _WF/Wolfmed/Medical/ventilator.rsi
+    sprite: _WG/Wolfmed/Medical/ventilator.rsi
     noRot: true
     layers:
     - state: ventilator
@@ -17,7 +17,7 @@
     - state: mask_on
       map: [ "enum.WolfmedVentilatorLayers.Mask" ]
   - type: Icon
-    sprite: _WF/Wolfmed/Medical/ventilator.rsi
+    sprite: _WG/Wolfmed/Medical/ventilator.rsi
     state: icon
   - type: Appearance
   # The states keep Nova's names: mask_on is the mask on the stand, mask_off is the mask off it and on a patient.

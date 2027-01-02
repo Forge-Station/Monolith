@@ -10,7 +10,7 @@ using Content.Server._Forge.ShipWorkshop;
 using Content.Server._Forge.Sponsor;
 using Content.Server._Mono.Shipyard;
 using Content.Server._NF.Shipyard.Components;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.Shipyard;
 using Content.Server.Research.Systems;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.Shipyard.Hangar;

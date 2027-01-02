@@ -1,0 +1,69 @@
+- type: wgAugmentStyle
+  id: WGAugmentStyleZhenkov
+  name: wg-augment-style-zhenkov
+  sprites:
+    LLeg: WGMobAugmentZhenkovLLeg
+    RLeg: WGMobAugmentZhenkovRLeg
+    LFoot: WGMobAugmentZhenkovLFoot
+    RFoot: WGMobAugmentZhenkovRFoot
+  digitigrade:
+    LLeg: WGMobAugmentZhenkovLLegDigi
+    RLeg: WGMobAugmentZhenkovRLegDigi
+    LFoot: WGMobAugmentZhenkovLFootDigi
+    RFoot: WGMobAugmentZhenkovRFootDigi
+  fitted:
+    WGAugmentShapeAvaliLFoot: WGMobAugmentZhenkovAvaliLFoot
+    WGAugmentShapeAvaliLLeg: WGMobAugmentZhenkovAvaliLLeg
+    WGAugmentShapeAvaliRFoot: WGMobAugmentZhenkovAvaliRFoot
+    WGAugmentShapeAvaliRLeg: WGMobAugmentZhenkovAvaliRLeg
+    WGAugmentShapeChitinidLFoot: WGMobAugmentZhenkovChitinidLFoot
+    WGAugmentShapeChitinidRFoot: WGMobAugmentZhenkovChitinidRFoot
+    WGAugmentShapeDionaLFoot: WGMobAugmentZhenkovDionaLFoot
+    WGAugmentShapeDionaLLeg: WGMobAugmentZhenkovDionaLLeg
+    WGAugmentShapeDionaRFoot: WGMobAugmentZhenkovDionaRFoot
+    WGAugmentShapeDionaRLeg: WGMobAugmentZhenkovDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentZhenkovHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentZhenkovHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentZhenkovMothLFoot
+    WGAugmentShapeMothRFoot: WGMobAugmentZhenkovMothRFoot
+    WGAugmentShapeProtogenLLeg: WGMobAugmentZhenkovProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentZhenkovProtogenRLeg
+    WGAugmentShapeResomiLFoot: WGMobAugmentZhenkovResomiLFoot
+    WGAugmentShapeResomiLLeg: WGMobAugmentZhenkovResomiLLeg
+    WGAugmentShapeResomiRFoot: WGMobAugmentZhenkovResomiRFoot
+    WGAugmentShapeResomiRLeg: WGMobAugmentZhenkovResomiRLeg
+
+- type: wgAugmentStyle
+  id: WGAugmentStyleZhenkovDark
+  name: wg-augment-style-zhenkov-dark
+  sprites:
+    LLeg: WGMobAugmentZhenkovDarkLLeg
+    RLeg: WGMobAugmentZhenkovDarkRLeg
+    LFoot: WGMobAugmentZhenkovDarkLFoot
+    RFoot: WGMobAugmentZhenkovDarkRFoot
+  digitigrade:
+    LLeg: WGMobAugmentZhenkovDarkLLegDigi
+    RLeg: WGMobAugmentZhenkovDarkRLegDigi
+    LFoot: WGMobAugmentZhenkovDarkLFootDigi
+    RFoot: WGMobAugmentZhenkovDarkRFootDigi
+  fitted:
+    WGAugmentShapeAvaliLFoot: WGMobAugmentZhenkovDarkAvaliLFoot
+    WGAugmentShapeAvaliLLeg: WGMobAugmentZhenkovDarkAvaliLLeg
+    WGAugmentShapeAvaliRFoot: WGMobAugmentZhenkovDarkAvaliRFoot
+    WGAugmentShapeAvaliRLeg: WGMobAugmentZhenkovDarkAvaliRLeg
+    WGAugmentShapeChitinidLFoot: WGMobAugmentZhenkovDarkChitinidLFoot
+    WGAugmentShapeChitinidRFoot: WGMobAugmentZhenkovDarkChitinidRFoot
+    WGAugmentShapeDionaLFoot: WGMobAugmentZhenkovDarkDionaLFoot
+    WGAugmentShapeDionaLLeg: WGMobAugmentZhenkovDarkDionaLLeg
+    WGAugmentShapeDionaRFoot: WGMobAugmentZhenkovDarkDionaRFoot
+    WGAugmentShapeDionaRLeg: WGMobAugmentZhenkovDarkDionaRLeg
+    WGAugmentShapeHarpyLLeg: WGMobAugmentZhenkovDarkHarpyLLeg
+    WGAugmentShapeHarpyRLeg: WGMobAugmentZhenkovDarkHarpyRLeg
+    WGAugmentShapeMothLFoot: WGMobAugmentZhenkovDarkMothLFoot
+    WGAugmentShapeMothRFoot: WGMobAugmentZhenkovDarkMothRFoot
+    WGAugmentShapeProtogenLLeg: WGMobAugmentZhenkovDarkProtogenLLeg
+    WGAugmentShapeProtogenRLeg: WGMobAugmentZhenkovDarkProtogenRLeg
+    WGAugmentShapeResomiLFoot: WGMobAugmentZhenkovDarkResomiLFoot
+    WGAugmentShapeResomiLLeg: WGMobAugmentZhenkovDarkResomiLLeg
+    WGAugmentShapeResomiRFoot: WGMobAugmentZhenkovDarkResomiRFoot
+    WGAugmentShapeResomiRLeg: WGMobAugmentZhenkovDarkResomiRLeg

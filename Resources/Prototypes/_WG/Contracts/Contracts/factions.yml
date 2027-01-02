@@ -1,0 +1,518 @@
+# Faction board work: members only, faction credits on top, costs standing with rivals.
+
+# --- TSF Naval Requisitions (Halcyon) ---
+
+- type: wgContract
+  id: WGContractTSFFactionPatrol
+  contractor: WGContractorTSFRequisitions
+  category: Bounty
+  tier: 2
+  title: wg-contract-tsf-faction-patrol
+  briefing: wg-contract-tsf-faction-patrol-brief
+  reward: 27500, 35000
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 2
+  credits: 15
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSmuggler, WGContractTargetClaimJumper ]
+    minDistance: 3500
+    maxDistance: 5500
+
+- type: wgContract
+  id: WGContractTSFFactionSweep
+  contractor: WGContractorTSFRequisitions
+  category: Bounty
+  tier: 3
+  title: wg-contract-tsf-faction-sweep
+  briefing: wg-contract-tsf-faction-sweep-brief
+  reward: 50000, 62500
+  deposit: 3000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  credits: 30
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRaiderPair ]
+    minDistance: 4000
+    maxDistance: 6500
+
+- type: wgContract
+  id: WGContractTSFFactionMateriel
+  contractor: WGContractorTSFRequisitions
+  category: Supply
+  tier: 2
+  title: wg-contract-tsf-faction-materiel
+  briefing: wg-contract-tsf-faction-materiel-brief
+  reward: 12500, 17500
+  minutes: 55
+  weight: 1.5
+  credits: 10
+  creditEntity: FederationMilitaryCredit1
+  harms:
+    WGContractorUSSPCommissariat: 1
+    WGContractorPDVQuartermaster: 2
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goods:
+    - stack: Plasteel
+      count: 20, 40
+    - stack: Steel
+      count: 60, 100
+    - stack: Uranium
+      count: 10, 20
+    - entity: MedkitBruteFilled
+      count: 3, 6
+
+- type: wgContract
+  id: WGContractTSFFactionColonyRun
+  contractor: WGContractorTSFRequisitions
+  category: Hauling
+  tier: 2
+  title: wg-contract-tsf-faction-colony-run
+  briefing: wg-contract-tsf-faction-colony-run-brief
+  reward: 13750, 17500
+  minutes: 50
+  weight: 1.5
+  credits: 10
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractCourier
+    package: WGContractFreightSupplies
+    count: 2, 4
+    from: Contractor
+    to: Other
+    destinations: [ WGContractorStellarBlessing ]
+    perPackage: 2250
+    perKilometre: 1625
+
+- type: wgContract
+  id: WGContractTSFFactionConvoy
+  contractor: WGContractorTSFRequisitions
+  category: Escort
+  tier: 2
+  title: wg-contract-tsf-faction-convoy
+  briefing: wg-contract-tsf-faction-convoy-brief
+  reward: 20000, 25000
+  deposit: 1000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  credits: 15
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractEscort
+    encounters: [ WGContractEscortLight ]
+    destinations: [ WGContractorStellarBlessing, WGContractorCaelPort ]
+    perKilometre: 1250
+
+- type: wgContract
+  id: WGContractTSFFactionRecorder
+  contractor: WGContractorTSFRequisitions
+  category: Salvage
+  tier: 2
+  title: wg-contract-tsf-faction-recorder
+  briefing: wg-contract-tsf-faction-recorder-brief
+  reward: 17500, 22500
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1
+  credits: 8
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractRecovery
+    item: WGContractFlightRecorder
+    minDistance: 3500
+    maxDistance: 5500
+    wrecks:
+    - /Maps/Salvage/security-chunk.yml
+    - /Maps/Salvage/medium-crashed-shuttle.yml
+
+# --- USSP Commissariat (Camelot) ---
+
+- type: wgContract
+  id: WGContractUSSPFactionRations
+  contractor: WGContractorUSSPCommissariat
+  category: Supply
+  tier: 1
+  title: wg-contract-ussp-faction-rations
+  briefing: wg-contract-ussp-faction-rations-brief
+  reward: 8750, 12000
+  minutes: 55
+  weight: 2
+  # Forge-Change-Start: faction uplink currency
+  credits: 8
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goods:
+    - entity: FoodBreadPlain
+      count: 6, 12
+    - entity: FoodMeat
+      count: 10, 20
+    - entity: DrinkWaterBottleFull
+      count: 10, 20
+
+- type: wgContract
+  id: WGContractUSSPFactionReactor
+  contractor: WGContractorUSSPCommissariat
+  category: Supply
+  tier: 2
+  title: wg-contract-ussp-faction-reactor
+  briefing: wg-contract-ussp-faction-reactor-brief
+  reward: 16250, 21250
+  deposit: 1000
+  minutes: 60
+  weight: 1.5
+  # Forge-Change-Start: faction uplink currency
+  credits: 10
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  harms:
+    WGContractorTSFRequisitions: 1
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goods:
+    - stack: Uranium
+      count: 15, 25
+    - stack: Plasma
+      count: 20, 40
+    - stack: Plasteel
+      count: 20, 30
+
+- type: wgContract
+  id: WGContractUSSPFactionDefence
+  contractor: WGContractorUSSPCommissariat
+  category: Bounty
+  tier: 3
+  title: wg-contract-ussp-faction-defence
+  briefing: wg-contract-ussp-faction-defence-brief
+  reward: 60000, 70000
+  deposit: 3000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 30
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRaiderPair ]
+    minDistance: 4000
+    maxDistance: 6500
+
+- type: wgContract
+  id: WGContractUSSPFactionSmugglers
+  contractor: WGContractorUSSPCommissariat
+  category: Bounty
+  tier: 2
+  title: wg-contract-ussp-faction-smugglers
+  briefing: wg-contract-ussp-faction-smugglers-brief
+  reward: 32500, 40000
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 1.5
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSmuggler ]
+    minDistance: 3500
+    maxDistance: 5500
+
+- type: wgContract
+  id: WGContractUSSPFactionConvoy
+  contractor: WGContractorUSSPCommissariat
+  category: Escort
+  tier: 2
+  title: wg-contract-ussp-faction-convoy
+  briefing: wg-contract-ussp-faction-convoy-brief
+  reward: 22500, 28750
+  deposit: 1000
+  minutes: 70
+  crewBonus: 0.25
+  weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  objective: !type:WGContractEscort
+    encounters: [ WGContractEscortLight ]
+    perKilometre: 1125
+
+# --- PDV Quartermaster (Helios) ---
+
+- type: wgContract
+  id: WGContractPDVFactionPrize
+  contractor: WGContractorPDVQuartermaster
+  category: Bounty
+  tier: 2
+  title: wg-contract-pdv-faction-prize
+  briefing: wg-contract-pdv-faction-prize-brief
+  reward: 27500, 35000
+  deposit: 1000
+  minutes: 55
+  crewBonus: 0.25
+  weight: 2
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: ImperialMark1
+  # Forge-Change-End
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetSmuggler, WGContractTargetClaimJumper ]
+    minDistance: 3500
+    maxDistance: 5500
+
+- type: wgContract
+  id: WGContractPDVFactionRivals
+  contractor: WGContractorPDVQuartermaster
+  category: Bounty
+  tier: 3
+  title: wg-contract-pdv-faction-rivals
+  briefing: wg-contract-pdv-faction-rivals-brief
+  reward: 50000, 62500
+  deposit: 3000
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 30
+  creditEntity: ImperialMark1
+  # Forge-Change-End
+  objective: !type:WGContractBounty
+    encounters: [ WGContractTargetRaiderPair ]
+    minDistance: 4000
+    maxDistance: 6500
+
+- type: wgContract
+  id: WGContractPDVFactionArmoury
+  contractor: WGContractorPDVQuartermaster
+  category: Supply
+  tier: 2
+  title: wg-contract-pdv-faction-armoury
+  briefing: wg-contract-pdv-faction-armoury-brief
+  reward: 15000, 20000
+  minutes: 60
+  weight: 1.5
+  # Forge-Change-Start: faction uplink currency
+  credits: 10
+  creditEntity: ImperialMark1
+  # Forge-Change-End
+  harms:
+    WGContractorTSFRequisitions: 2
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goods:
+    - stack: Plasteel
+      count: 20, 40
+    - stack: Plastitanium
+      count: 10, 20
+    - stack: PdvComposite
+      count: 10, 20
+    - stack: Uranium
+      count: 10, 20
+
+- type: wgContract
+  id: WGContractPDVFactionSalvage
+  contractor: WGContractorPDVQuartermaster
+  category: Salvage
+  tier: 2
+  title: wg-contract-pdv-faction-salvage
+  briefing: wg-contract-pdv-faction-salvage-brief
+  reward: 18750, 23750
+  minutes: 60
+  crewBonus: 0.25
+  weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 8
+  creditEntity: ImperialMark1
+  # Forge-Change-End
+  objective: !type:WGContractRecovery
+    item: WGContractCargoManifest
+    minDistance: 3500
+    maxDistance: 5500
+    wrecks:
+    - /Maps/Salvage/cargo-1.yml
+    - /Maps/Salvage/hauling-shuttle.yml
+    - /Maps/Salvage/small-cargo.yml
+
+# --- Faction crew work ---
+
+- type: wgContract
+  id: WGContractTSFFactionOre
+  contractor: WGContractorTSFRequisitions
+  category: Mining
+  tier: 2
+  title: wg-contract-tsf-faction-ore
+  briefing: wg-contract-tsf-faction-ore-brief
+  reward: 36000, 45000
+  deposit: 2000
+  minutes: 90
+  minCrew: 3
+  crewBonus: 0.35
+  weight: 1
+  credits: 20
+  creditEntity: FederationMilitaryCredit1
+  harms:
+    WGContractorUSSPCommissariat: 1
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goodsCap: 30000
+    goods:
+    - stack: SteelOre
+      count: 160, 220
+    - stack: PlasmaOre
+      count: 50, 80
+    - stack: UraniumOre
+      count: 40, 60
+
+- type: wgContract
+  id: WGContractTSFFactionAnomaly
+  contractor: WGContractorTSFRequisitions
+  category: Science
+  tier: 3
+  title: wg-contract-tsf-faction-anomaly
+  briefing: wg-contract-tsf-faction-anomaly-brief
+  reward: 40000, 50000
+  deposit: 2500
+  minutes: 65
+  minCrew: 2
+  crewBonus: 0.35
+  weight: 1
+  credits: 25
+  creditEntity: FederationMilitaryCredit1
+  objective: !type:WGContractSurvey
+    count: 2, 3
+    perAnomaly: 5000
+    minDistance: 4000
+    maxDistance: 6000
+    anomalies: [ AnomalyFlesh, AnomalyGravity, AnomalyElectricity, AnomalyPyroclastic ]
+    infestation:
+    - entity: MobFleshJaredSalvage
+      count: 2, 4
+    - entity: MobFleshGolemSalvage
+      count: 1, 2
+    wrecks:
+    - /Maps/Salvage/security-chunk.yml
+    - /Maps/Salvage/medium-pirate.yml
+    - /Maps/Salvage/outpost-arm.yml
+
+- type: wgContract
+  id: WGContractUSSPFactionOre
+  contractor: WGContractorUSSPCommissariat
+  category: Mining
+  tier: 2
+  title: wg-contract-ussp-faction-ore
+  briefing: wg-contract-ussp-faction-ore-brief
+  reward: 36000, 45000
+  deposit: 2000
+  minutes: 90
+  minCrew: 3
+  crewBonus: 0.35
+  weight: 1
+  # Forge-Change-Start: faction uplink currency
+  credits: 20
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  harms:
+    WGContractorTSFRequisitions: 1
+  objective: !type:WGContractSupply
+    pick: 2
+    premium: 1.5
+    goodsCap: 30000
+    goods:
+    - stack: SteelOre
+      count: 160, 220
+    - stack: Coal
+      count: 120, 160
+    - stack: UraniumOre
+      count: 40, 60
+
+# --- Ammunition drives: faction boards, costing standing with rivals ---
+
+- type: wgContract
+  id: WGContractTSFFactionAmmo
+  contractor: WGContractorTSFRequisitions
+  category: Supply
+  tier: 2
+  title: wg-contract-tsf-faction-ammo
+  briefing: wg-contract-tsf-faction-ammo-brief
+  reward: 15000, 20000
+  minutes: 55
+  weight: 1.2
+  credits: 15
+  creditEntity: FederationMilitaryCredit1
+  harms:
+    WGContractorUSSPCommissariat: 1
+    WGContractorPDVQuartermaster: 1
+  objective: !type:WGContractSupply
+    premium: 1.25
+    goods:
+    - entity: BoxMagazine
+      name: wg-contract-goods-magazine-boxes
+      count: 6, 10
+      value: 400
+
+- type: wgContract
+  id: WGContractUSSPFactionAmmo
+  contractor: WGContractorUSSPCommissariat
+  category: Supply
+  tier: 2
+  title: wg-contract-ussp-faction-ammo
+  briefing: wg-contract-ussp-faction-ammo-brief
+  reward: 15000, 20000
+  minutes: 55
+  weight: 1.2
+  # Forge-Change-Start: faction uplink currency
+  credits: 15
+  creditEntity: RenegadeScrip1
+  # Forge-Change-End
+  harms:
+    WGContractorTSFRequisitions: 1
+  objective: !type:WGContractSupply
+    premium: 1.25
+    goods:
+    - entity: BoxMagazine
+      name: wg-contract-goods-magazine-boxes
+      count: 6, 10
+      value: 400
+
+- type: wgContract
+  id: WGContractTSFFactionHull
+  contractor: WGContractorTSFRequisitions
+  category: Salvage
+  tier: 3
+  title: wg-contract-tsf-faction-hull
+  briefing: wg-contract-tsf-faction-hull-brief
+  reward: 40000, 50000
+  deposit: 2500
+  minutes: 75
+  minCrew: 2
+  crewBonus: 0.25
+  weight: 1
+  credits: 25
+  creditEntity: FederationMilitaryCredit1
+  requires:
+  - tag: WGTowRope
+    name: wg-contract-requires-rope
+  - entity: WGTetherInstaller
+    name: wg-contract-requires-tether-installer
+  objective: !type:WGContractTow
+    minDistance: 3500
+    maxDistance: 5500
+    stationClearance: 2500
+    infestation:
+    - entity: MobFleshJaredSalvage
+      count: 1, 3
+    wrecks:
+    - /Maps/Salvage/security-chunk.yml
+    - /Maps/Salvage/medium-pirate.yml
+    - /Maps/Salvage/small-syndicate.yml

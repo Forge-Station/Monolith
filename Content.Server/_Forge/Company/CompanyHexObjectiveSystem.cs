@@ -1,13 +1,13 @@
 using System.Threading.Tasks;
 using Content.Server._Mono.Company;
-using Content.Server._WF.SectorControl;
-using Content.Server._WF.SectorControl.Components;
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl;
+using Content.Server._WG.SectorControl.Components;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.GameTicking;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -26,7 +26,7 @@ public sealed partial class CompanyHexObjectiveSystem : EntitySystem
     [Dependency] private CompanyManager _companies = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private ServerGameTicker _ticker = default!;
-    [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private WGSectorTerritorySystem _territory = default!;
     [Dependency] private CompanyHexSiegeSystem _siege = default!;
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(15);
@@ -62,7 +62,7 @@ public sealed partial class CompanyHexObjectiveSystem : EntitySystem
     public void Check()
     {
         var map = _territory.SectorMap;
-        foreach (var faction in _prototypes.EnumeratePrototypes<WFSectorFactionPrototype>())
+        foreach (var faction in _prototypes.EnumeratePrototypes<WGSectorFactionPrototype>())
         {
             if (!faction.PlayerBeacons || faction.Company is not { } company)
                 continue;
@@ -92,9 +92,9 @@ public sealed partial class CompanyHexObjectiveSystem : EntitySystem
     /// The cells a faction has held away from home for a goal's time, far enough out and with the goal's waves beaten,
     /// with no contest or dispute on them.
     /// </summary>
-    public List<WFSectorCell> SteadyCells(MapId map, ProtoId<WFSectorFactionPrototype> faction, CompanyHexObjectivePrototype objective)
+    public List<WGSectorCell> SteadyCells(MapId map, ProtoId<WGSectorFactionPrototype> faction, CompanyHexObjectivePrototype objective)
     {
-        var steady = new List<WFSectorCell>();
+        var steady = new List<WGSectorCell>();
         if (_territory.Territory(map) is not { } territory)
             return steady;
 
@@ -115,18 +115,18 @@ public sealed partial class CompanyHexObjectiveSystem : EntitySystem
         return steady;
     }
 
-    private bool HasHomeSource(WFSectorClaim claim)
+    private bool HasHomeSource(WGSectorClaim claim)
     {
         foreach (var source in claim.Sources)
         {
-            if (HasComp<WFSectorCompanyHomeComponent>(source))
+            if (HasComp<WGSectorCompanyHomeComponent>(source))
                 return true;
         }
 
         return false;
     }
 
-    private async Task Pay(ProtoId<CompanyPrototype> company, CompanyHexObjectivePrototype objective, List<WFSectorCell> cells)
+    private async Task Pay(ProtoId<CompanyPrototype> company, CompanyHexObjectivePrototype objective, List<WGSectorCell> cells)
     {
         if (!await _companies.TryDepositBank(company, objective.Reward))
         {
@@ -136,7 +136,7 @@ public sealed partial class CompanyHexObjectiveSystem : EntitySystem
         }
 
         var name = _prototypes.TryIndex(company, out var proto) ? proto.Name : company.Id;
-        var callsigns = string.Join(", ", cells.ConvertAll(WFSectorHex.Callsign));
+        var callsigns = string.Join(", ", cells.ConvertAll(WGSectorHex.Callsign));
         var text = Loc.GetString("company-hex-objective-complete",
             ("company", name),
             ("objective", Loc.GetString(objective.Name)),

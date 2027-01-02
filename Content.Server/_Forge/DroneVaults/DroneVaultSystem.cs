@@ -3,8 +3,8 @@ using Content.Server._Forge.SectorSpacing;
 using Content.Server._Mono.Cleanup;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
-using Content.Server._WF.SectorControl.Systems;
-using Content.Shared._WF.Lattice;
+using Content.Server._WG.SectorControl.Systems;
+using Content.Shared._WG.Lattice;
 using Content.Shared._Forge.DroneVaults;
 using Content.Shared.Damage;
 using Content.Shared.Dataset;
@@ -41,7 +41,7 @@ public sealed partial class DroneVaultSystem : EntitySystem
     [Dependency] private SharedShuttleSystem _shuttle = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tag = default!;
-    [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private WGSectorTerritorySystem _territory = default!;
 
     /// <summary>
     /// Blackboard key of the vault a guard returns to.
@@ -342,7 +342,7 @@ public sealed partial class DroneVaultSystem : EntitySystem
     /// </summary>
     public bool CanTarget(EntityUid? grid, EntityUid target)
     {
-        if (HasComp<WFLatticeAnchorStationComponent>(Transform(target).GridUid))
+        if (HasComp<WGLatticeAnchorStationComponent>(Transform(target).GridUid))
             return false;
 
         if (grid is not { } own)

@@ -1,0 +1,246 @@
+- type: entity
+  parent: WGRMCBeltMarine
+  id: WGRMCLookBeltMarineDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltMarine
+  id: WGRMCLookBeltMarineJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBeltMarine
+  id: WGRMCLookBeltMarineSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_marine/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBeltSparePouch
+  id: WGRMCLookBeltSparePouchDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltSparePouch
+  id: WGRMCLookBeltSparePouchJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBeltSparePouch
+  id: WGRMCLookBeltSparePouchSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_spare_pouch/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBeltMedicBag
+  id: WGRMCLookBeltMedicBagDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltMedicBag
+  id: WGRMCLookBeltMedicBagJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBeltMedicBag
+  id: WGRMCLookBeltMedicBagSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_medic_bag/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBeltMortar
+  id: WGRMCLookBeltMortarDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltMortar
+  id: WGRMCLookBeltMortarJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBeltMortar
+  id: WGRMCLookBeltMortarSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_mortar/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBeltHeavyGunner
+  id: WGRMCLookBeltHeavyGunnerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltHeavyGunner
+  id: WGRMCLookBeltHeavyGunnerJungleClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/jungle-classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/jungle-classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/jungle-classic.rsi
+
+- type: entity
+  parent: WGRMCBeltHeavyGunner
+  id: WGRMCLookBeltHeavyGunnerSnowUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/snow-urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/snow-urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_heavy_gunner/snow-urban.rsi
+
+- type: entity
+  parent: WGRMCBeltHolster
+  id: WGRMCLookBeltHolsterClassicJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/classic-jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/classic-jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/classic-jungle.rsi
+
+- type: entity
+  parent: WGRMCBeltHolster
+  id: WGRMCLookBeltHolsterDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/desert.rsi
+
+- type: entity
+  parent: WGRMCBeltHolster
+  id: WGRMCLookBeltHolsterSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/snow.rsi
+
+- type: entity
+  parent: WGRMCBeltHolster
+  id: WGRMCLookBeltHolsterUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Belt/belt_holster/urban.rsi

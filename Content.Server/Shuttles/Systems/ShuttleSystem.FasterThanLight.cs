@@ -257,16 +257,16 @@ public sealed partial class ShuttleSystem
         }
 
         // WOLFGATE(Planets) START: a hull mid-hop can't jump, nor can a ship docked to one
-        if (HasComp<Content.Server._WF.Planets.Hop.WFPlanetHopComponent>(shuttleUid))
+        if (HasComp<Content.Server._WG.Planets.Hop.WGPlanetHopComponent>(shuttleUid))
         {
-            reason = Loc.GetString("wf-orbit-hopping");
+            reason = Loc.GetString("wg-orbit-hopping");
             return false;
         }
 
         // Planet ground is the map's own grid: jumping it would move the whole world.
         if (HasComp<MapComponent>(shuttleUid))
         {
-            reason = Loc.GetString("wf-liftoff-refused-ground");
+            reason = Loc.GetString("wg-liftoff-refused-ground");
             return false;
         }
         // WOLFGATE END
@@ -395,7 +395,7 @@ public sealed partial class ShuttleSystem
         float? hyperspaceTime = null,
         string? priorityTag = null)
     {
-        if (WfRefusesFtlDeparture(shuttleUid)) // WOLFGATE(Planets): the docking branch never calls TrySetupFTL, so it asks the same gate.
+        if (WgRefusesFtlDeparture(shuttleUid)) // WOLFGATE(Planets): the docking branch never calls TrySetupFTL, so it asks the same gate.
             return;
 
         // TODO: Validation
@@ -604,7 +604,7 @@ public sealed partial class ShuttleSystem
     {
         component = null;
 
-        if (WfRefusesFtlDeparture(uid)) // WOLFGATE(Planets): a planet is left from orbit, never from the surface, the air or mid-transit.
+        if (WgRefusesFtlDeparture(uid)) // WOLFGATE(Planets): a planet is left from orbit, never from the surface, the air or mid-transit.
             return false;
 
         if (HasComp<FTLComponent>(uid))
@@ -1528,7 +1528,7 @@ public sealed partial class ShuttleSystem
                     continue;
                 }
 
-                if (WfSetDownOn(uid, ent, mapUid.Value)) // WOLFGATE(Planets): a hull coming down on a planet hurts a mob under it and shoves it clear, and gibs nobody
+                if (WgSetDownOn(uid, ent, mapUid.Value)) // WOLFGATE(Planets): a hull coming down on a planet hurts a mob under it and shoves it clear, and gibs nobody
                     continue;
 
                 if (_bodyQuery.TryGetComponent(ent, out var mob))

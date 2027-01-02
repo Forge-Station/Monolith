@@ -1,0 +1,28 @@
+# Bile at the edges of the acid pools.
+- type: decal
+  id: WGCavernBile1
+  defaultCleanable: true
+  sprite:
+    sprite: Fluids/vomit_toxin.rsi
+    state: vomit_toxin-0
+
+- type: decal
+  id: WGCavernBile2
+  defaultCleanable: true
+  sprite:
+    sprite: Fluids/vomit_toxin.rsi
+    state: vomit_toxin-1
+
+- type: decal
+  id: WGCavernBile3
+  defaultCleanable: true
+  sprite:
+    sprite: Fluids/vomit_toxin.rsi
+    state: vomit_toxin-2
+
+- type: decal
+  id: WGCavernBile4
+  defaultCleanable: true
+  sprite:
+    sprite: Fluids/vomit_toxin.rsi
+    state: vomit_toxin-3

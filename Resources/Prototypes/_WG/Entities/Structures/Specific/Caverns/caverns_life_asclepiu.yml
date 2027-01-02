@@ -1,0 +1,40 @@
+- type: entity
+  parent: FoodSoupMushroom
+  id: WGFoodSoupCaveCap
+- type: entity
+  parent: BaseBullet
+  id: WGCaveAcidGlob
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    layers:
+    - state: bullet
+      shader: unshaded
+      color: "#a8e06a"
+  - type: Projectile
+    damage:
+      types:
+        Caustic: 6
+  - type: TimedDespawn
+    lifetime: 2.5
+- type: entity
+  id: WGCavernFaunaAsclepiuHalls
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaAsclepiuHalls
+- type: entity
+  id: WGCavernFaunaAsclepiuGrottos
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaAsclepiuGrottos
+- type: entity
+  id: WGCavernFaunaAsclepiuHollows
+  parent: MarkerBase
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGCavernFaunaAsclepiuHollows

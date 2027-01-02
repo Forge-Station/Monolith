@@ -1,0 +1,77 @@
+- type: entity
+  id: WGPoiFuelTrader
+  parent: WGBaseTrader
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderFuelTechnicianProfile
+  - type: Loadout
+    prototypes: [ WGTraderFuelTechnicianGear ]
+  - type: Trader
+    dialogue: WGPoiFuelDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineFuelVend, VendingMachineYouToolPOI ]
+
+- type: entity
+  id: WGPoiMechanic
+  parent: WGBaseTrader
+  suffix: Trader, Mechanic
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGPoiMechanicProfile
+  - type: Loadout
+    prototypes: [ WGPoiMechanicGear ]
+  # No weapon and no fighting: the brain only stands about, and runs when TraderFleeSystem names somewhere to run to.
+  - type: HTN
+    rootTask:
+      task: WGTraderCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: Trader
+    dialogue: WGPoiMechanicDialogue
+    killable: true
+  - type: WGCowardice
+  - type: TraderShop
+    vendors: [ WGTraderStockMechanic ]
+  - type: TraderVehicleRepair
+
+- type: entity
+  id: WGPoiInnkeeper
+  parent: WGBaseTrader
+  suffix: Trader, Innkeeper
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGPoiInnkeeperProfile
+  - type: Loadout
+    prototypes: [ WGPoiInnkeeperGear ]
+  - type: HTN
+    rootTask:
+      task: WGTraderDevourCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: Trader
+    dialogue: WGPoiInnkeeperDialogue
+    killable: true
+  - type: WGCowardice
+    cowardice: 0.4
+  - type: TraderShop
+    vendors: [ WGTraderStockInn ]
+  # Organs, never a brain (it carries a mind).
+  - type: TraderGoodsPayment
+    whitelist:
+      components:
+      - Organ
+    blacklist:
+      components:
+      - MindContainer
+    rate: 0.5
+  - type: Devourer
+    foodPreference: Humanoid
+    whitelist:
+      components:
+      - HumanoidAppearance
+  - type: TraderDevour

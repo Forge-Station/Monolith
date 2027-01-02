@@ -1,0 +1,101 @@
+- type: tile
+  id: WGFloorVerdaMeadowGrass
+  parent: FloorGrassLight
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaForestGrass
+  parent: FloorGrassDark
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+# Lake shores: marsh grass, then mud, then wet sand at the waterline.
+- type: tile
+  id: WGFloorVerdaMarshGrass
+  parent: GoonFloorSwampgrass
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaMarshMud
+  parent: PolarisFloorOutdoorsMud
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaShoreSand
+  parent: RMCPlanetSandWet
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+# The mud ring round a pond, kept apart from the lake shore's so only ponds' rings take their reeds.
+- type: tile
+  id: WGFloorVerdaPondMud
+  parent: PolarisFloorOutdoorsMud
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+# The irradiated scars: dead ground in four tones.
+- type: tile
+  id: WGFloorVerdaScarDirt
+  parent: PolarisFloorOutdoorsDirt
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaScarDirtPatch
+  parent: CitFloorSpooktimeDirtpatch
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaScarWiltedGrass
+  parent: FloorPlanetGrassCrocus
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaScarAshDirt
+  parent: ChompFloorOutdoorsLavalandAsh
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorPlanetDirt
+  deconstructTools: []
+
+- type: tile
+  id: WGFloorVerdaSnowRough
+  parent: GoonFloorSnowrough
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: FloorDirt
+  deconstructTools: [ Digging ]

@@ -1,0 +1,18 @@
+- type: wgAugment
+  id: WGAugmentCyberRightLeg
+  name: wg-augment-cyber-leg
+  description: wg-augment-cyber-leg-desc
+  slot: RightLeg
+  kind: Limb
+  part: WGAugmentRightLeg
+  styled: true
+
+- type: wgAugment
+  id: WGAugmentSpeedRightLeg
+  slot: RightLeg
+  kind: Limb
+  part: SpeedRightLeg
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10

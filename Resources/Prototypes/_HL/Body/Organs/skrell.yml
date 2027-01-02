@@ -1,7 +1,7 @@
 - type: entity
   id: OrganSkrellStomach
   # WOLFGATE(Wolfmed): Wolfmed stomach data, so the organ can be hurt, scanned and treated
-  parent: [BaseAnimalOrgan, WFWolfmedOrganStomach]
+  parent: [BaseAnimalOrgan, WGWolfmedOrganStomach]
   name: stomach
   description: "Now you can sea food! Gross."
   components:
@@ -40,7 +40,7 @@
 
 - type: entity
   id: OrganSkrellLungs
-  parent: [BaseHumanOrgan, WFWolfmedOrganLungs] # WOLFGATE(Wolfmed): M4: OD16 parity, Wolfmed lung data (plan 9.2 group C)
+  parent: [BaseHumanOrgan, WGWolfmedOrganLungs] # WOLFGATE(Wolfmed): M4: OD16 parity, Wolfmed lung data (plan 9.2 group C)
   name: lungs
   description: "These used to be not needed as much in the not-too-distant past where gills were more relied on instead."
   components:
@@ -87,7 +87,7 @@
 
 - type: entity
   id: OrganSkrellHeart
-  parent: [BaseArachnidOrgan, WFWolfmedOrganHeart] # WOLFGATE(Wolfmed): M4: OD16 parity, Wolfmed heart data (plan 9.2 group C)
+  parent: [BaseArachnidOrgan, WGWolfmedOrganHeart] # WOLFGATE(Wolfmed): M4: OD16 parity, Wolfmed heart data (plan 9.2 group C)
   name: heart
   description: "A squishy little biological pump for amphibians."
   components:
@@ -119,7 +119,7 @@
 - type: entity
   id: OrganSkrellLiver
   # WOLFGATE(Wolfmed): Wolfmed liver data, so the organ can be hurt, scanned and treated
-  parent: [BaseHumanOrgan, WFWolfmedOrganLiver]
+  parent: [BaseHumanOrgan, WGWolfmedOrganLiver]
   name: liver
   description: "Don't let the crows get to this."
   components:
@@ -146,7 +146,7 @@
 - type: entity
   id: OrganSkrellKidneys
   # WOLFGATE(Wolfmed): Wolfmed kidneys data, so the organ can be hurt, scanned and treated
-  parent: [BaseHumanOrgan, WFWolfmedOrganKidneys]
+  parent: [BaseHumanOrgan, WGWolfmedOrganKidneys]
   name: kidneys
   description: "Very good at turning water into... a less-pleasant kind of water."
   components:
@@ -175,7 +175,7 @@
 
 - type: entity
   id: OrganSkrellBrain
-  parent: [BaseHumanOrganUnGibbable, WFWolfmedOrganBrain] # WOLFGATE(Wolfmed): M4: OD16 parity, brain clock (plan 9.2 group C)
+  parent: [BaseHumanOrganUnGibbable, WGWolfmedOrganBrain] # WOLFGATE(Wolfmed): M4: OD16 parity, brain clock (plan 9.2 group C)
   name: brain
   description: "The source of incredible, unending intelligence. Ribbit."
   components:
@@ -223,7 +223,7 @@
 - type: entity
   id: OrganSkrellEyes
   # WOLFGATE(Wolfmed): Wolfmed eyes data, so the organ can be hurt, scanned and treated
-  parent: [BaseHumanOrgan, WFWolfmedOrganEyes]
+  parent: [BaseHumanOrgan, WGWolfmedOrganEyes]
   name: eyes
   description: "Two big ol' springtime peepers."
   components:

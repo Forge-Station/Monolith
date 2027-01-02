@@ -1,0 +1,139 @@
+- type: entity
+  id: WGFaunaCarcinomaBone
+  parent: MarkerBase
+  name: bone field wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaCarcinomaBone
+- type: entity
+  id: WGFaunaCarcinomaMarsh
+  parent: MarkerBase
+  name: meat marsh wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaCarcinomaMarsh
+- type: entity
+  id: WGFaunaCarcinomaHive
+  parent: MarkerBase
+  name: hive pocket wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaCarcinomaHive
+- type: entity
+  id: WGFaunaCarcinomaShore
+  parent: MarkerBase
+  name: scab shore wildlife spawner
+  categories: [HideSpawnMenu]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaCarcinomaShore
+# A splinter of bone with an edge: it cuts, barely, and does for lancing a blister.
+- type: entity
+  parent: BaseKnife
+  id: WGBoneShard
+  components:
+  - type: Sprite
+    sprite: Objects/Weapons/Melee/shiv.rsi
+    state: icon
+    color: "#e6d8c2"
+  - type: Item
+    size: Small
+    sprite: Objects/Weapons/Melee/shiv.rsi
+  - type: MeleeWeapon
+    attackRate: 1.2
+    damage:
+      types:
+        Slash: 6
+  - type: Scalpel
+    speed: 0.3
+# Bone fields: a pile with marrow-stained shards, loose enough to pull by hand.
+- type: entity
+  parent: WGCarcinomaBoneLong
+  id: WGCarcinomaBonePile
+  components:
+  - type: Sprite
+    layers:
+    - state: lbone
+      color: "#e6c3b3"
+      map: ["pile"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WGRegrowingHarvestVisuals.Harvested:
+        pile:
+          True: { color: "#cfc8bd" }
+          False: { color: "#e6c3b3" }
+  - type: WGRegrowingHarvest
+    regrowTime: 900
+    harvestTime: 2
+    harvestSound:
+      collection: WGFloraVineSnap
+    table: !type:AllSelector
+      children:
+      - id: WGBoneShard
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Groves: a bush of meat-fruit.
+- type: entity
+  parent: GoonShrub
+  id: WGCarcinomaMeatFruitBush
+  components:
+  - type: Sprite
+    layers:
+    - state: shrub
+      color: "#b8505f"
+      map: ["bush"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WGRegrowingHarvestVisuals.Harvested:
+        bush:
+          True: { color: "#7d4a52" }
+          False: { color: "#b8505f" }
+  - type: WGRegrowingHarvest
+    regrowTime: 900
+    harvestSound:
+      collection: WGFloraWetSquelch
+    table: !type:AllSelector
+      children:
+      - id: WGMeatFruit
+        amount: !type:RangeNumberSelector
+          range: 1, 2
+# Tendon forest: a strand that coils round whoever walks onto it and holds them for two seconds.
+- type: entity
+  parent: WGCarcinomaTendons
+  id: WGCarcinomaTendonVine
+  components:
+  - type: Sprite
+    layers:
+    - state: kudzu_11
+      color: "#c0506a"
+      map: ["vine"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WGReactiveFloraVisuals.State:
+        vine:
+          Idle: { scale: "1,1", color: "#c0506a" }
+          Armed: { scale: "1.15,1.15", color: "#ff7186" }
+          Spent: { scale: "1,1", color: "#c0506a" }
+  - type: WGReactiveFlora
+    behaviour: Grab
+    range: 1.2
+    cooldown: 10
+    checkInterval: 0.5
+    holdTime: 2
+    heldSpeed: 0
+    cutFreeDamage: 12
+    damage:
+      types:
+        Blunt: 2
+    sound:
+      collection: WGFloraGrab
+    releaseSound:
+      collection: WGFloraVineSnap
+    popup: wg-flora-vine-grabs
+    ignoreFactions: [Chimera, AberrantFleshExpeditionNF]

@@ -44,7 +44,7 @@ using Content.Client._Forge.JoinQueue; // Forge-Change
 using Content.Client._Forge.Sponsor; // Forge-Change
 using Content.Client._Mono.Company; // Mono
 using Content.Client.Corvax.ExportSprites; // Corvax-Wiki
-using Content.Client._WF.GameHub;
+using Content.Client._WG.GameHub;
 
 namespace Content.Client.Entry
 {
@@ -188,7 +188,7 @@ public override void PostInit()
             _chatManager.Initialize();
             _clientPreferencesManager.Initialize();
             _clientConsentManager.Initialize(); // WOLFGATE - consent system
-            IoCManager.Resolve<WFGameDataManager>().Initialize();
+            IoCManager.Resolve<WGGameDataManager>().Initialize();
             _euiManager.Initialize();
             _voteManager.Initialize();
             _userInterfaceManager.SetDefaultTheme("SS14DefaultTheme");

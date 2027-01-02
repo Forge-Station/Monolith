@@ -1,0 +1,19 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeMothLFoot
+  baseSprites:
+  - MobMothLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothLHand
+  baseSprites:
+  - MobMothLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothRFoot
+  baseSprites:
+  - MobMothRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeMothRHand
+  baseSprites:
+  - MobMothRHand

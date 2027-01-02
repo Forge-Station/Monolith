@@ -1,5 +1,5 @@
-using Content.Client._WF.Voice;
-using Content.Shared._WF.Voice;
+using Content.Client._WG.Voice;
+using Content.Shared._WG.Voice;
 using NUnit.Framework;
 
 namespace Content.Tests._Forge.Voice;

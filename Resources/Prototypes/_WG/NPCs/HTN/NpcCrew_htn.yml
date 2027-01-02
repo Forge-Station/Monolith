@@ -1,0 +1,217 @@
+# The crew root: fight, then work the duty the WGCrewDuty key names, then idle. The planner replans every half
+# second and swaps to an earlier branch as soon as it is valid. Station operators only fight their own attackers
+# and resume their job afterwards. Every duty starts by holstering; the fight starts by drawing.
+- type: htnCompound
+  id: WGCrewCompound
+  branches:
+  - preconditions:
+    - !type:WGCrewMayFightPrecondition
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGDrawWeaponOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:WGReloadOperator
+    - !type:HTNCompoundTask
+      task: WGCrewFightCompound
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGCrewWorkOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:WGHolsterWeaponOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewWorkDestination
+        rangeKey: InteractRange
+        removeKeyOnFinish: false
+    - !type:HTNPrimitiveTask
+      operator: !type:WGCrewWorkOperator
+        perform: true
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGCrewReturnOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewReturn
+        rangeKey: WGCrewPostRange
+  - preconditions:
+    - !type:KeyEqualsPrecondition
+      key: WGCrewDuty
+      value: Pilot
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGHolsterWeaponOperator
+    - !type:HTNCompoundTask
+      task: WGCrewPilotCompound
+  - preconditions:
+    - !type:KeyEqualsPrecondition
+      key: WGCrewDuty
+      value: Gunnery
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGHolsterWeaponOperator
+    - !type:HTNCompoundTask
+      task: WGCrewGunneryCompound
+  - preconditions:
+    - !type:KeyEqualsPrecondition
+      key: WGCrewDuty
+      value: Guard
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGHolsterWeaponOperator
+    - !type:HTNCompoundTask
+      task: WGCrewGuardCompound
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGHolsterWeaponOperator
+    - !type:HTNCompoundTask
+      task: WGCrewIdleCompound
+
+# Shoot while the gun in hand has ammo, otherwise close in. Both fail without a target, which fails the fight branch.
+- type: htnCompound
+  id: WGCrewFightCompound
+  branches:
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGCrewRangedCompound
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGCrewMeleeCompound
+
+# Gunnery: walk to an available console and operate it until interrupted.
+- type: htnCompound
+  id: WGCrewGunneryCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGPickGunneryOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewGunneryCoordinates
+        rangeKey: InteractRange
+        removeKeyOnFinish: false
+    - !type:HTNPrimitiveTask
+      operator: !type:WGTakeGunneryOperator
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGCrewIdleCompound
+
+# Guard: return to the assigned post, then idle nearby.
+- type: htnCompound
+  id: WGCrewGuardCompound
+  branches:
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: WGCrewPost
+    - !type:CoordinatesNotInRangePrecondition
+      targetKey: WGCrewPost
+      rangeKey: WGCrewPostRange
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewPost
+        rangeKey: WGCrewPostRange
+        removeKeyOnFinish: false
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGCrewIdleCompound
+
+# Pilot: walk to the helm and take it; WGPilotDutySystem flies the orders from there. No usable helm: idle, and take
+# one as soon as the planner finds it.
+- type: htnCompound
+  id: WGCrewPilotCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGPickHelmOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewHelmCoords
+        rangeKey: InteractRange
+        removeKeyOnFinish: false
+    - !type:HTNPrimitiveTask
+      operator: !type:WGTakeHelmOperator
+  # No way to the square helm (a sealed cabin, a blocked passage): fly from the nearest one rather than not at all.
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGPickHelmOperator
+        anyHelm: true
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewHelmCoords
+        rangeKey: InteractRange
+        removeKeyOnFinish: false
+    - !type:HTNPrimitiveTask
+      operator: !type:WGTakeHelmOperator
+  - tasks:
+    - !type:HTNCompoundTask
+      task: WGCrewIdleCompound
+
+# Idle at the assigned station instead of wandering across connected docks.
+- type: htnCompound
+  id: WGCrewIdleCompound
+  branches:
+  - preconditions:
+    - !type:KeyExistsPrecondition
+      key: WGCrewPost
+    - !type:CoordinatesNotInRangePrecondition
+      targetKey: WGCrewPost
+      rangeKey: WGCrewPostRange
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        targetKey: WGCrewPost
+        rangeKey: WGCrewPostRange
+        removeKeyOnFinish: false
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:RandomOperator
+        targetKey: IdleTime
+        minKey: MinimumIdleTime
+        maxKey: MaximumIdleTime
+    - !type:HTNPrimitiveTask
+      operator: !type:WaitOperator
+        key: IdleTime
+
+# Inventory reload/fallback is handled by WGCrewWeaponSystem; no loose weapon scavenging.
+- type: htnCompound
+  id: WGCrewRangedCompound
+  branches:
+  - preconditions:
+    - !type:WGCrewLoadedGunPrecondition
+    tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGCrewTargetOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: true
+        removeKeyOnFinish: false
+        targetKey: TargetCoordinates
+        pathfindKey: TargetPathfind
+        stopOnLineOfSight: true
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      operator: !type:GunOperator
+        targetKey: Target
+
+- type: htnCompound
+  id: WGCrewMeleeCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:WGCrewTargetOperator
+    - !type:HTNPrimitiveTask
+      operator: !type:MoveToOperator
+        shutdownState: PlanFinished
+        pathfindInPlanning: true
+        removeKeyOnFinish: false
+        targetKey: TargetCoordinates
+        pathfindKey: TargetPathfind
+        rangeKey: MeleeRange
+    - !type:HTNPrimitiveTask
+      operator: !type:MeleeOperator
+        targetKey: Target
+      preconditions:
+      - !type:TargetInRangePrecondition
+        targetKey: Target
+        rangeKey: MeleeRange

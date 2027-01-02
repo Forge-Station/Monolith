@@ -1,0 +1,58 @@
+# A Dynasty supply run: a Layak corvette with materiel in its stern bay under gunboat escort. It holds its course whatever
+# happens, warns ships of the Dynasty's enemies off at a kilometre and fires on them inside four hundred metres.
+- type: wgEncounter
+  id: WGEncounterPdvTransport
+  avoidStations: [ TSF ]
+  name: wg-encounter-name-pdv-transport
+  announcement: wg-encounter-announce-pdv-transport
+  announceOnRadio: true
+  start: Scheduled
+  category: Patrol
+  cost: 3
+  weight: 1
+  minPlayers: 6
+  placement: Circuit
+  cooldown: 3600
+  duration: 5400
+  route:
+    minStops: 1
+    maxStops: 2
+    dwellMin: 180
+    dwellMax: 300
+  manifests: [ WGManifestArms, WGManifestArms, WGManifestIndustrial, WGManifestIndustrial, WGManifestParts ]
+  ships:
+  - key: transport
+    navigation: WGCrewNavigationWarship
+    vessel: Layak
+    skill: Green
+    side: pdv
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    deckhands: 2
+    guards: 2
+    cargo: 16
+    flyRoute: true
+    evades: false
+    disengage: Deter
+    disengageRange: 1200
+    warnRange: 800
+    attackRange: 300
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+  - key: escort
+    navigation: WGCrewNavigationWarship
+    vessels: [ Kynda, Gadfly ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 150, 0
+    side: pdv
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    disengage: Deter
+    disengageRange: 1200
+    objectives:
+    - kind: Escort
+      target: transport

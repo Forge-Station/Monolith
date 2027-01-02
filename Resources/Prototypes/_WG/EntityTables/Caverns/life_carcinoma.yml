@@ -1,0 +1,45 @@
+# ---- Spawner tables, one per hall -------------------------------------------------------------------------------
+
+- type: entityTable
+  id: WGCavernFaunaCarcinomaStomach
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCavernBileSlug
+      weight: 5
+    - id: WGMobFleshTick
+      weight: 3
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 3
+    - id: MobFleshAssimilatedMiner
+      weight: 0.5
+- type: entityTable
+  id: WGCavernFaunaCarcinomaNerve
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCavernAntibody
+      weight: 6
+    - id: WGMobFleshTick
+      weight: 2
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 2
+- type: entityTable
+  id: WGCavernFaunaCarcinomaOssuary
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCarcinomaBurrower
+      weight: 6
+    - id: WGMobFleshTick
+      weight: 2
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 2
+- type: entityTable
+  id: WGCavernFaunaCarcinomaBlood
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCavernBloodLeech
+      weight: 6
+    - id: WGMobCarcinomaSlurva
+      weight: 2

@@ -56,13 +56,13 @@
     vulp_tail_BEHIND: vulp_tail_FRONT
     vulp_tail_inner_BEHIND: vulp_tail_inner_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: vulp_tail_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: vulp_tail_inner_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_tail_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_tail_inner_BEHIND
 
 - type: marking
@@ -88,13 +88,13 @@
     wolf_tail_BEHIND: wolf_tail_FRONT
     wolf_tail_inner_BEHIND: wolf_tail_inner_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: wolf_tail_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: wolf_tail_inner_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: wolf_tail_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: wolf_tail_inner_BEHIND
 
 - type: marking
@@ -129,13 +129,13 @@
     tail_fox_waggin_BEHIND: tail_fox_waggin_FRONT
     tail_fox_inner_waggin_BEHIND: tail_fox_inner_waggin_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: tail_fox_waggin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: tail_fox_inner_waggin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: tail_fox_waggin_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: tail_fox_inner_waggin_BEHIND
 
 - type: marking
@@ -150,13 +150,13 @@
     tail_wolf_waggin_BEHIND: tail_wolf_waggin_FRONT
     tail_wolf_inner_waggin_BEHIND: tail_wolf_inner_waggin_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: tail_wolf_waggin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - split art
       state: tail_wolf_inner_waggin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: tail_wolf_waggin_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/vulpkanin.rsi # WOLFGATE - south frame on TailBehind
       state: tail_wolf_inner_waggin_BEHIND
 
 - type: marking
@@ -171,13 +171,13 @@
     vulp_wag_BEHIND: vulp_wag_FRONT
     vulp_wag-tip_BEHIND: vulp_wag-tip_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag-tip_FRONT #fade
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag-tip_BEHIND
 
 - type: marking
@@ -192,13 +192,13 @@
     vulp_wag_BEHIND: vulp_wag_FRONT
     vulp_wag-tip_BEHIND: vulp_wag-tip_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag-tip_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag-tip_BEHIND
 
 - type: marking
@@ -213,13 +213,13 @@
     vulp_wag_BEHIND: vulp_wag_FRONT
     vulp_wag-fade_BEHIND: vulp_wag-fade_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag-fade_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag-fade_BEHIND
 
 - type: marking
@@ -234,13 +234,13 @@
     vulp_wag_BEHIND: vulp_wag_FRONT
     vulp_wag-tip_BEHIND: vulp_wag-tip_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: vulp_wag-tip_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: vulp_wag-tip_BEHIND
 
 - type: marking
@@ -255,13 +255,13 @@
     fox_wag_BEHIND: fox_wag_FRONT
     fox_wag-fade_BEHIND: fox_wag-fade_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: fox_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: fox_wag-fade_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: fox_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: fox_wag-fade_BEHIND
 
 - type: marking
@@ -276,13 +276,13 @@
     fox_wag_BEHIND: fox_wag_FRONT
     fox_wag-tip_BEHIND: fox_wag-tip_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: fox_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: fox_wag-tip_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: fox_wag_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: fox_wag-tip_BEHIND
 
 - type: marking
@@ -295,9 +295,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     bushfluff_wag_BEHIND: bushfluff_wag_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - split art
       state: bushfluff_wag_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_Starlight/Mobs/Customization/vulpkanin/tail_markings.rsi # WOLFGATE - south frame on TailBehind
       state: bushfluff_wag_BEHIND
 
 - type: marking

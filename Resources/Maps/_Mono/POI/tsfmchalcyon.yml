@@ -36225,14 +36225,14 @@ entities:
     - type: Transform
       parent: 1
       pos: 5.5,24.5
-- proto: WFVendingMachineTraderHalcyon
+- proto: WGVendingMachineTraderHalcyon
   entities:
   - uid: 10711
     components:
     - type: Transform
       parent: 1
       pos: -10.5,-6.5
-- proto: WFVendingMachineTsfOutfitter
+- proto: WGVendingMachineTsfOutfitter
   entities:
   - uid: 10720
     components:
@@ -70811,7 +70811,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -11.5,-31.5
-- proto: WFContractBoardTSF
+- proto: WGContractBoardTSF
   entities:
   - uid: 10712
     components:
@@ -71259,7 +71259,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 14.420189,30.568787
-- proto: WFContractCargoPad
+- proto: WGContractCargoPad
   entities:
   - uid: 10713
     components:

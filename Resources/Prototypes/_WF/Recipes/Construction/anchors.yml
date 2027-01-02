@@ -1,5 +1,0 @@
-- type: constructionGraph
-  id: WFLatticeAnchorShield
-  start: shield
-  graph:
-  - node: shield

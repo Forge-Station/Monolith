@@ -89,7 +89,7 @@
         # Other Forge-Change
         - id: SchoolgirlUniformSpawner
           prob: 0.23
-        - id: WFAugmentScavengeSpawner # WOLFGATE(Augments): scavenged cyberware, the dearer the rarer
+        - id: WGAugmentScavengeSpawner # WOLFGATE(Augments): scavenged cyberware, the dearer the rarer
           prob: 0.0015 # WOLFGATE(Augments)
       Plating: *floor
       Lattice:

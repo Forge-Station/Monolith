@@ -1,0 +1,105 @@
+# Raiders sit on a station's approaches. While they hold them the station is blockaded: its supply lines are cut,
+# freighters stay away and it pays relief prices. Driving them off lifts it and pays whoever did.
+- type: wgEncounter
+  id: WGEncounterStationBlockade
+  avoidStations: [ Helios, PDV, Caelestinus ]
+  leash: 2500
+  name: wg-encounter-name-station-blockade
+  announcement: wg-encounter-announce-station-blockade
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Threat
+  icon: Skull
+  cost: 2
+  weight: 1.5
+  minPlayers: 4
+  placement: Station
+  standoff: 1500
+  blockades: true
+  cooldown: 3600
+  duration: 3600
+  rewards:
+  - side: pirates
+    spesos: 40000
+  ships:
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    tiers:
+    - minTier: 0
+      vessels: [ Spessbite, Victoria, Sakuratsu, Pillbox, Noble, Caracara, Takeaway ]
+      skills: [ Green ]
+      retrofit: WGPirateRetrofitLight
+    - minTier: 2
+      vessels: [ Peregrine, Shuilian, Arribane, Autumn, Zeros, WGDredger ]
+      skills: [ Green, Regular ]
+      retrofit: WGPirateRetrofitMedium
+    - minTier: 3
+      vessels: [ Windreign, Zhuangzi, Rosetta, WGDredger, Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular ]
+      retrofit: WGPirateRetrofitHeavy
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Regular, Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    warnRange: 1000
+    attackRange: 500
+    zoneLines: wg-encounter-blockade-zone
+    zoneTargets: Everyone
+    disengage: Deter
+    disengageRange: 1500
+    objectives:
+    - kind: Circle
+      target: "@origin"
+      range: 700
+  - key: wing
+    navigation: WGCrewNavigationRaider
+    vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+    tiers:
+    - minTier: 0
+      vessels: [ Spessbite, Victoria, Sakuratsu, Pillbox, Noble, Caracara, Takeaway ]
+      skills: [ Green ]
+      retrofit: WGPirateRetrofitLight
+    - minTier: 2
+      vessels: [ Peregrine, Shuilian, Arribane, Autumn, Zeros, WGDredger ]
+      skills: [ Green, Regular ]
+      retrofit: WGPirateRetrofitMedium
+    - minTier: 3
+      vessels: [ Windreign, Zhuangzi, Rosetta, WGDredger, Kalisto, Metis, Bastion, Garm ]
+      skills: [ Regular ]
+      retrofit: WGPirateRetrofitHeavy
+    - minTier: 4
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Regular, Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    - minTier: 5
+      vessels: [ Kalisto, Metis, Mudskipper, Scallywag ]
+      skills: [ Veteran ]
+      retrofit: WGPirateRetrofitGrime
+    offset: 0, 450
+    side: pirates
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    warnRange: 1000
+    attackRange: 500
+    zoneLines: wg-encounter-blockade-zone
+    zoneTargets: Everyone
+    disengage: Deter
+    disengageRange: 1500
+    objectives:
+    - kind: Circle
+      target: "@origin"
+      range: 700

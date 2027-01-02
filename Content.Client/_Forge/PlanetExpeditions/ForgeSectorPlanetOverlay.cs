@@ -3,7 +3,7 @@ using Content.Client._FarHorizons.StarSystem;
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.Planets;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
@@ -64,11 +64,11 @@ public sealed class ForgeSectorPlanetOverlay : Robust.Client.Graphics.Overlay
         }
 
         var eye = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
-        var query = _entMan.AllEntityQueryEnumerator<WFSectorPlanetComponent, TransformComponent>();
+        var query = _entMan.AllEntityQueryEnumerator<WGSectorPlanetComponent, TransformComponent>();
         while (query.MoveNext(out var body, out var sector, out var xform))
         {
             if (xform.MapUid != args.MapUid || sector.Surface is not { } surfaceId
-                || !_proto.TryIndex(surfaceId, out WFPlanetSurfacePrototype? surface))
+                || !_proto.TryIndex(surfaceId, out WGPlanetSurfacePrototype? surface))
             {
                 continue;
             }
@@ -100,8 +100,8 @@ public sealed class ForgeSectorPlanetOverlay : Robust.Client.Graphics.Overlay
         foreach (var (body, distance) in _visible)
         {
             var (planet, shader) = _shaders[body];
-            var sector = _entMan.GetComponent<WFSectorPlanetComponent>(body);
-            if (sector.Surface is not { } surfaceId || !_proto.TryIndex(surfaceId, out WFPlanetSurfacePrototype? surface))
+            var sector = _entMan.GetComponent<WGSectorPlanetComponent>(body);
+            if (sector.Surface is not { } surfaceId || !_proto.TryIndex(surfaceId, out WGPlanetSurfacePrototype? surface))
                 continue;
 
             var range = surface.OrbitRange;

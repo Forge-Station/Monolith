@@ -1,0 +1,39 @@
+# Forge-Change: Russian translation of the Wolfgate NPC dialogue and encounter strings.
+wg-ship-squatter-verb-talk = Поговорить
+
+wg-ship-squatter-board-1 = Эй! Теперь это мой корабль.
+wg-ship-squatter-board-2 = Право сквоттера. Почитай на досуге.
+wg-ship-squatter-board-3 = Ноги вытирай. Я тут живу.
+wg-ship-squatter-board-4 = В следующий раз стучись.
+wg-ship-squatter-board-5 = Кто первый нашёл, того и тапки.
+wg-ship-squatter-near-1 = На лежанку не наступи.
+wg-ship-squatter-near-2 = Не обращай внимания. Я никуда не уйду.
+wg-ship-squatter-near-3 = На мебель не пялься. Она моя.
+wg-ship-squatter-talked-1 = Не-а.
+wg-ship-squatter-talked-2 = Не уйду.
+wg-ship-squatter-talked-3 = Спроси ещё раз. Ответ тот же.
+wg-ship-squatter-talked-4 = Право сквоттера, дружище.
+wg-ship-squatter-gift-1 = Оставь деньги себе. Я остаюсь.
+wg-ship-squatter-gift-2 = Не купишь. Мне тут нравится.
+wg-ship-squatter-angry-1 = Так. Ну всё!
+wg-ship-squatter-angry-2 = Нападение на домовладельца!
+wg-ship-squatter-angry-3 = Выселение отменяется!
+wg-ship-squatter-calm-1 = На чём я остановился? Ах да. Мой корабль.
+wg-ship-squatter-calm-2 = Ладно. Замнём это дело.
+wg-ship-squatter-beat-1 = Не лезь в мой дом.
+wg-ship-squatter-beat-2 = И лежи, не вставай.
+wg-ship-squatter-beat-3 = В следующий раз стучись.
+
+wg-ship-squatter-dialogue-claim = Теперь это мой корабль. Право сквоттера. Я не уйду.
+wg-ship-squatter-dialogue-ask = Убирайся с моего корабля.
+wg-ship-squatter-dialogue-please = Ну пожалуйста? Я же по-хорошему.
+wg-ship-squatter-dialogue-money = А как насчёт денег?
+wg-ship-squatter-dialogue-threat = Уходи, а не то хуже будет.
+wg-ship-squatter-dialogue-who = Ты кто такой?
+wg-ship-squatter-dialogue-back = Давай ещё раз.
+wg-ship-squatter-dialogue-bye = Неважно.
+wg-ship-squatter-dialogue-ask-reply = Твой корабль? Я тут живу. У меня и лежанка есть, и всё такое.
+wg-ship-squatter-dialogue-please-reply = Очень вежливо. Всё равно нет.
+wg-ship-squatter-dialogue-money-reply = Оставь себе. Дом за деньги не купишь.
+wg-ship-squatter-dialogue-threat-reply = Делай что хочешь. Право сквоттера.
+wg-ship-squatter-dialogue-who-reply = Тот, кто тут живёт. А ты кто?

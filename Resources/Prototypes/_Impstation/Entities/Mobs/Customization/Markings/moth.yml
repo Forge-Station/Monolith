@@ -126,9 +126,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     wings_backstabbed_BEHIND: wings_backstabbed_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/moth.rsi # WOLFGATE - split art, anatomy zone only
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/moth.rsi # WOLFGATE - split art, anatomy zone only
     state: wings_backstabbed_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/moth.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Impstation/Mobs/Customization/moth.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
     state: wings_backstabbed_BEHIND
 
 - type: marking

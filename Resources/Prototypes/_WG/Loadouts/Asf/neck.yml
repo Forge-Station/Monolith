@@ -1,0 +1,25 @@
+- type: loadout
+  id: WGAsfLoadoutCapelet
+  equipment:
+    neck: WGAsfClothingNeckCapelet
+
+- type: loadout
+  id: WGAsfLoadoutCape
+  equipment:
+    neck: WGAsfClothingNeckCape
+
+- type: loadoutGroup
+  id: WGAsfNeckEnvoy
+  name: loadout-group-contractor-neck
+  loadouts:
+  - WGAsfLoadoutCapelet
+  - WGAsfLoadoutCape
+  fallbacks:
+  - WGAsfLoadoutCapelet
+
+- type: loadoutGroup
+  id: WGAsfNeck
+  name: loadout-group-contractor-neck
+  minLimit: 0
+  loadouts:
+  - WGAsfLoadoutCapelet

@@ -1,12 +1,12 @@
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
-using Content.IntegrationTests.Tests._WF.Wolfmed.Scenarios;
-using Content.Server._WF.Wolfmed.Life;
-using Content.Server._WF.Wolfmed.Consciousness;
+using Content.IntegrationTests.Tests._WG.Wolfmed.Scenarios;
+using Content.Server._WG.Wolfmed.Life;
+using Content.Server._WG.Wolfmed.Consciousness;
 using Content.Shared._Forge.CCVars;
-using Content.Shared._WF.Wolfmed.CCVar;
-using Content.Shared._WF.Wolfmed.Consciousness;
+using Content.Shared._WG.Wolfmed.CCVar;
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.Damage;
 using NUnit.Framework;
 using Robust.Shared.GameObjects;

@@ -160,7 +160,7 @@
     channels:
     - Trinary
   - type: Bloodstream
-    bloodReagent: WFWolfmedHydraulicFluid
+    bloodReagent: WGWolfmedHydraulicFluid
     bloodMaxVolume: 300
     bloodRefreshAmount: 0.5
     bloodlossDamage:

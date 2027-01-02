@@ -2,7 +2,7 @@
 
 - type: entity
   parent: CrateMedical
-  id: WFCrateWolfmedDebug
+  id: WGCrateWolfmedDebug
   name: wolfmed debug crate
   suffix: DEBUG
   description: Every item, tool and drug that treats a wound. For testing.
@@ -25,11 +25,11 @@
       amount: 3
     - id: MedicalPatchMakeshift
       amount: 3
-    - id: WFWolfmedSplint
+    - id: WGWolfmedSplint
       amount: 3
-    - id: WFWolfmedSplintImprovised
+    - id: WGWolfmedSplintImprovised
       amount: 2
-    - id: WFWolfmedSkinGraft
+    - id: WGWolfmedSkinGraft
       amount: 3
     # Surgery
     - id: Scalpel
@@ -47,9 +47,9 @@
     - id: CableApcStack
     - id: Wrench
     - id: NaniteApplicator
-    - id: WFWolfmedHydraulicFluidPack
+    - id: WGWolfmedHydraulicFluidPack
     # Washing and cleaning
-    - id: WFWolfmedAntisepticSpray
+    - id: WGWolfmedAntisepticSpray
       amount: 2
     - id: SprayBottleWater
     - id: SprayBottleSpaceCleaner
@@ -57,23 +57,23 @@
     # Drugs
     - id: Syringe
       amount: 4
-    - id: WFSpaceacillinChemistryBottle
+    - id: WGSpaceacillinChemistryBottle
       amount: 2
     - id: EthanolChemistryBottle
-    - id: WFWolfmedDebugBottleOsteogen
-    - id: WFWolfmedDebugBottleIbuprofen
-    - id: WFWolfmedDebugBottleTramadol
-    - id: WFWolfmedDebugBottleKetorolac
-    - id: WFWolfmedDebugBottleOxycodone
-    - id: WFWolfmedAnalgesicPill
+    - id: WGWolfmedDebugBottleOsteogen
+    - id: WGWolfmedDebugBottleIbuprofen
+    - id: WGWolfmedDebugBottleTramadol
+    - id: WGWolfmedDebugBottleKetorolac
+    - id: WGWolfmedDebugBottleOxycodone
+    - id: WGWolfmedAnalgesicPill
       amount: 3
-    - id: WFWolfmedOpiateChemistryBottle
-    - id: WFWolfmedStimPen
+    - id: WGWolfmedOpiateChemistryBottle
+    - id: WGWolfmedStimPen
       amount: 2
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedDebugBottleOsteogen
+  id: WGWolfmedDebugBottleOsteogen
   suffix: DEBUG, osteogen
   categories: [ HideSpawnMenu ]
   components:
@@ -89,7 +89,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedDebugBottleIbuprofen
+  id: WGWolfmedDebugBottleIbuprofen
   suffix: DEBUG, ibuprofen
   categories: [ HideSpawnMenu ]
   components:
@@ -105,7 +105,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedDebugBottleTramadol
+  id: WGWolfmedDebugBottleTramadol
   suffix: DEBUG, tramadol
   categories: [ HideSpawnMenu ]
   components:
@@ -121,7 +121,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedDebugBottleKetorolac
+  id: WGWolfmedDebugBottleKetorolac
   suffix: DEBUG, ketorolac
   categories: [ HideSpawnMenu ]
   components:
@@ -137,7 +137,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedDebugBottleOxycodone
+  id: WGWolfmedDebugBottleOxycodone
   suffix: DEBUG, oxycodone
   categories: [ HideSpawnMenu ]
   components:

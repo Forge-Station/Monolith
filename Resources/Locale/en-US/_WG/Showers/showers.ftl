@@ -1,0 +1,22 @@
+wg-shower-turned-on = Turned on.
+wg-shower-turned-off = Turned off.
+wg-shower-dry = {CAPITALIZE(THE($shower))} is dry!
+wg-shower-adjust-start = You start adjusting the temperature valve...
+wg-shower-adjusted = You set the water to {$temperature}.
+wg-shower-mode-set = Auto shut-off set to {$mode}.
+wg-shower-reclaimer-on = You reconnect the water recycler.
+wg-shower-reclaimer-off = You disconnect the water recycler. It will only spray what you fill it with.
+wg-shower-temperature-normal = warm
+wg-shower-temperature-freezing = freezing
+wg-shower-temperature-boiling = scalding
+wg-shower-mode-until-empty = run until empty
+wg-shower-mode-timed = run for 15 seconds or until empty
+wg-shower-mode-forever = keep running and restart once refilled
+wg-shower-examine-temperature = The thermostat is set to [color=lightblue]{$temperature}[/color]. A screwdriver adjusts it.
+wg-shower-examine-mode = The auto shut-off is programmed to {$mode}. A multitool changes it.
+wg-shower-examine-reclaimer = A water recycler is connected. A crowbar disconnects it.
+wg-shower-examine-volume = {$volume}/{$max}u of liquid in the tank.
+wg-shower-feel-normal = The water is pleasantly warm.
+wg-shower-feel-freezing = The water is freezing!
+wg-shower-feel-boiling = The water is scalding!
+wg-shower-feel-dirty = This water doesn't feel clean.

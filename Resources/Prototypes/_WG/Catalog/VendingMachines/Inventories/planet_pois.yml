@@ -1,0 +1,31 @@
+- type: vendingMachineInventory
+  id: WGTraderMechanicInventory
+  startingInventory:
+    WGVehicleBeaconATV: 4
+    WGVehicleBeaconCivTruck1: 2
+    WGVehicleBeaconCivTruck: 2
+    WGVehicleBeaconCivVan: 2
+    WGVehicleBeaconVan: 1
+    WGVehicleRepairKit: 6
+    JugWeldingFuel: 4
+    WelderIndustrial: 2
+    Wrench: 3
+    Crowbar: 3
+
+- type: vendingMachineInventory
+  id: WGTraderInnInventory
+  startingInventory:
+    FoodSoupStew: 10
+    FoodPieMeat: 4
+    FoodBreadMeat: 4
+    FoodBurgerHuman: 2
+    DrinkBeerBottleFull: 10
+    DrinkAleBottleFull: 6
+    DrinkWineBottleFull: 3
+    DrinkWaterBottleFull: 10
+    OrganHumanHeart: 1
+    OrganHumanLiver: 2
+    OrganHumanKidneys: 2
+    OrganHumanLungs: 1
+    OrganHumanEyes: 2
+    OrganHumanStomach: 1

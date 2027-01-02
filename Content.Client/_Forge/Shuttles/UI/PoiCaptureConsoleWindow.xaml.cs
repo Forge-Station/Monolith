@@ -50,7 +50,7 @@ public sealed partial class PoiCaptureConsoleWindow : FancyWindow,
     }
 
     /// <summary>The Access tab, for the BUI to wire its messages.</summary>
-    public Content.Client._WF.ShipAccess.ShipAccessScreen Access => AccessScreen;
+    public Content.Client._WG.ShipAccess.ShipAccessScreen Access => AccessScreen;
 
     /// <summary>Points the grid view and the access tab at the POI the console stands on.</summary>
     public void SetConsole(EntityUid console, EntityUid? grid)

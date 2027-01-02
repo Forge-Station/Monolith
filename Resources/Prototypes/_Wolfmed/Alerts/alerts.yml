@@ -2,11 +2,11 @@
 # septic shock (wolfmed.septic_shock_at), the same icon with the pain HUD's flashing red border.
 
 - type: alert
-  id: WFWolfmedSepsis
+  id: WGWolfmedSepsis
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/sepsis.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/sepsis.rsi
     state: sepsis
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/sepsis.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/sepsis.rsi
     state: septicshock
   minSeverity: 0
   maxSeverity: 1
@@ -17,11 +17,11 @@
 # category: on a wound host the condition alerts replace the stock health alerts (plan §5.2).
 
 - type: alert
-  id: WFWolfmedDowned
+  id: WGWolfmedDowned
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-name
   description: alerts-wolfmed-downed-desc
@@ -31,27 +31,27 @@
 # downed for every Downed alert, the stock critical, bleed and breathing icons for the rest.
 
 - type: alert
-  id: WFWolfmedDownedPain
+  id: WGWolfmedDownedPain
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-pain-name
   description: alerts-wolfmed-downed-pain-desc
 
 - type: alert
-  id: WFWolfmedDownedFrame
+  id: WGWolfmedDownedFrame
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-frame-name
   description: alerts-wolfmed-downed-frame-desc
 
 - type: alert
-  id: WFWolfmedFaintPain
+  id: WGWolfmedFaintPain
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -61,7 +61,7 @@
   description: alerts-wolfmed-faint-pain-desc
 
 - type: alert
-  id: WFWolfmedDownedBlood
+  id: WGWolfmedDownedBlood
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -71,7 +71,7 @@
   description: alerts-wolfmed-downed-blood-desc
 
 - type: alert
-  id: WFWolfmedOutBlood
+  id: WGWolfmedOutBlood
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -81,17 +81,17 @@
   description: alerts-wolfmed-out-blood-desc
 
 - type: alert
-  id: WFWolfmedDownedOil
+  id: WGWolfmedDownedOil
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-oil-name
   description: alerts-wolfmed-downed-oil-desc
 
 - type: alert
-  id: WFWolfmedOutOil
+  id: WGWolfmedOutOil
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -101,7 +101,7 @@
   description: alerts-wolfmed-out-oil-desc
 
 - type: alert
-  id: WFWolfmedDownedHypoxia
+  id: WGWolfmedDownedHypoxia
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -111,7 +111,7 @@
   description: alerts-wolfmed-downed-hypoxia-desc
 
 - type: alert
-  id: WFWolfmedOutHypoxia
+  id: WGWolfmedOutHypoxia
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -121,17 +121,17 @@
   description: alerts-wolfmed-out-hypoxia-desc
 
 - type: alert
-  id: WFWolfmedDownedSedation
+  id: WGWolfmedDownedSedation
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-sedation-name
   description: alerts-wolfmed-downed-sedation-desc
 
 - type: alert
-  id: WFWolfmedOutSedation
+  id: WGWolfmedOutSedation
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -141,27 +141,27 @@
   description: alerts-wolfmed-out-sedation-desc
 
 - type: alert
-  id: WFWolfmedDownedLegs
+  id: WGWolfmedDownedLegs
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-legs-name
   description: alerts-wolfmed-downed-legs-desc
 
 - type: alert
-  id: WFWolfmedDownedCrash
+  id: WGWolfmedDownedCrash
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/downed.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/downed.rsi
     state: downed
   name: alerts-wolfmed-downed-crash-name
   description: alerts-wolfmed-downed-crash-desc
 
 - type: alert
-  id: WFWolfmedOutArrest
+  id: WGWolfmedOutArrest
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -171,7 +171,7 @@
   description: alerts-wolfmed-out-arrest-desc
 
 - type: alert
-  id: WFWolfmedOutShutdown
+  id: WGWolfmedOutShutdown
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -185,7 +185,7 @@
 # takes it off.
 
 - type: alert
-  id: WFWolfmedCantBreatheAir
+  id: WGWolfmedCantBreatheAir
   category: Breathing
   icons:
   - sprite: /Textures/_Crescent/Interface/Alerts/breathing.rsi
@@ -194,7 +194,7 @@
   description: alerts-wolfmed-cant-breathe-air-desc
 
 - type: alert
-  id: WFWolfmedCantBreatheLungs
+  id: WGWolfmedCantBreatheLungs
   category: Breathing
   icons:
   - sprite: /Textures/_Crescent/Interface/Alerts/breathing.rsi
@@ -207,31 +207,31 @@
 # A category of its own, so it never replaces the health doll. A machine gets the same icons with sensor wording.
 
 - type: alertCategory
-  id: WFWolfmedPain
+  id: WGWolfmedPain
 
 - type: alert
-  id: WFWolfmedPain
-  category: WFWolfmedPain
+  id: WGWolfmedPain
+  category: WGWolfmedPain
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain0
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain1
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain2
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain3
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain4
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain5
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain6
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain7
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: paindowned
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: paindd
   minSeverity: 0
   maxSeverity: 9
@@ -239,28 +239,28 @@
   description: alerts-wolfmed-pain-desc
 
 - type: alert
-  id: WFWolfmedPainMechanical
-  category: WFWolfmedPain
+  id: WGWolfmedPainMechanical
+  category: WGWolfmedPain
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain0
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain1
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain2
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain3
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain4
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain5
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain6
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: pain7
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: paindowned
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/pain.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/pain.rsi
     state: paindd
   minSeverity: 0
   maxSeverity: 9
@@ -271,20 +271,20 @@
 # Playtest 5: the condition alert while septic shock holds the patient out (Health category, like every condition
 # alert). The sepsis alert above keeps its own slot beside it.
 - type: alert
-  id: WFWolfmedOutSepticShock
+  id: WGWolfmedOutSepticShock
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/sepsis.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/sepsis.rsi
     state: septicshock
   name: alerts-wolfmed-out-septicshock-name
   description: alerts-wolfmed-out-septicshock-desc
 
 # A drip or a suit plasma line is in the patient; walking off rips or pulls it out (tgstation's iv_connected).
 - type: alert
-  id: WFWolfmedIvConnected
+  id: WGWolfmedIvConnected
   icons:
-  - sprite: /Textures/_WF/Wolfmed/Interface/Alerts/iv_connected.rsi
+  - sprite: /Textures/_WG/Wolfmed/Interface/Alerts/iv_connected.rsi
     state: iv_connected
   name: alerts-wolfmed-iv-connected-name
   description: alerts-wolfmed-iv-connected-desc

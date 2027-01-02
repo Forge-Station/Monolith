@@ -1,0 +1,8 @@
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: WGAsfClothingShoesBoots
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Shoes/boots.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Shoes/boots.rsi

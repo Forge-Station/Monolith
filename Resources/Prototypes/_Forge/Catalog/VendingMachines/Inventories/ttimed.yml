@@ -22,24 +22,24 @@
     BoxFolderMedicalDoctor: 12
     MedTekCartridge: 3
     # Forge-Change-Start: match NanoMed Plus for the new surgery, plus painkiller pens
-    WFWolfmedSkinGraft: 2
-    WFWolfmedAntisepticSpray: 3
-    WFWolfmedAnalgesicPill: 6
-    WFWolfmedOpiateChemistryBottle: 2
-    WFWolfmedStimPen: 2
-    WFWolfmedNaloxonePen: 2
-    WFWolfmedSplint: 4
+    WGWolfmedSkinGraft: 2
+    WGWolfmedAntisepticSpray: 3
+    WGWolfmedAnalgesicPill: 6
+    WGWolfmedOpiateChemistryBottle: 2
+    WGWolfmedStimPen: 2
+    WGWolfmedNaloxonePen: 2
+    WGWolfmedSplint: 4
     Tourniquet: 4
     MedicatedSuture: 2
-    WFWolfmedSuture: 4
+    WGWolfmedSuture: 4
     RegenerativeMesh: 2
-    WFWolfmedAnalgesicPillCanister: 3
-    WFWolfmedIbuprofenPillCanister: 2
-    WFWolfmedKetorolacPillCanister: 2
-    WFWolfmedTramadolChemistryBottle: 2
-    WFWolfmedOxycodoneChemistryBottle: 1
-    WFWolfmedOsteogenPillCanister: 3
-    WFWolfmedOsteogenChemistryBottle: 2
+    WGWolfmedAnalgesicPillCanister: 3
+    WGWolfmedIbuprofenPillCanister: 2
+    WGWolfmedKetorolacPillCanister: 2
+    WGWolfmedTramadolChemistryBottle: 2
+    WGWolfmedOxycodoneChemistryBottle: 1
+    WGWolfmedOsteogenPillCanister: 3
+    WGWolfmedOsteogenChemistryBottle: 2
     ForgeRegenerinPillCanister: 3
     ForgeCoagulinPen: 3
     ForgeCoagulinChemistryBottle: 1
@@ -50,10 +50,10 @@
     Hemostat: 1
     Bonesetter: 1
     BoneGel: 1
-    WFWolfmedIvDripFlatpack: 2
-    WFWolfmedVentilatorFlatpack: 2
-    WFWolfmedAnalgesicPen: 6
-    WFWolfmedOpiatePen: 2
+    WGWolfmedIvDripFlatpack: 2
+    WGWolfmedVentilatorFlatpack: 2
+    WGWolfmedAnalgesicPen: 6
+    WGWolfmedOpiatePen: 2
     # Forge-Change-End
   contrabandInventory:
     FoodApple: 1

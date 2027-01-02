@@ -362,7 +362,7 @@ namespace Content.Server.VendingMachines
             if (priceVend > 0.0) // if vending price exists, overwrite it.
                 totalPrice = (int) priceVend;
 
-            totalPrice = WfTradeBuyPrice(uid, proto, totalPrice); // WOLFGATE(TradeGoods): trade vendors charge the station's live price
+            totalPrice = WgTradeBuyPrice(uid, proto, totalPrice); // WOLFGATE(TradeGoods): trade vendors charge the station's live price
             return totalPrice;
         }
         // Forge-Change-End

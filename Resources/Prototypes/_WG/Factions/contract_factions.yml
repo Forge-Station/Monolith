@@ -1,0 +1,22 @@
+# Sides that may help each other's contracts. A company in none is its own side.
+
+- type: wgContractFaction
+  id: WGContractFactionTSF
+  companies: [ TSF, TSFHighComm ]
+
+# - type: wgContractFaction
+#   id: WGContractFactionPDV
+#   companies: [ PDV, PDVCivilian, PDVHighComm ]
+
+- type: wgContractFaction
+  id: WGContractFactionUSSP
+  companies: [ USSP ]
+
+# Forge-Change: the sides that actually spawn.
+- type: wgContractFaction
+  id: WGContractFactionRenegate
+  companies: [ Renegates ]
+
+- type: wgContractFaction
+  id: WGContractFactionSIV
+  companies: [ Imperial ]

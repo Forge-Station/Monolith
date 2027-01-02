@@ -3,7 +3,7 @@ using System.Numerics;
 using Content.IntegrationTests.Pair;
 using Content.Server._Forge.Shipyard.Demand;
 using Content.Server._NF.SectorServices;
-using Content.Server._WF.RoundSetup;
+using Content.Server._WG.RoundSetup;
 using Content.Server.Preferences.Managers;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Systems;
@@ -139,7 +139,7 @@ public sealed class ShipDemandConsoleTest
         var player = pair.Player!;
         var em = server.EntMan;
         var demand = server.System<ShipDemandSystem>();
-        var ships = server.System<WFShipScenarioSystem>();
+        var ships = server.System<WGShipScenarioSystem>();
         var preferences = server.ResolveDependency<IServerPreferencesManager>();
         var vessel = server.ProtoMan.Index<VesselPrototype>(Design);
         const int lobby = 987654;
@@ -162,7 +162,7 @@ public sealed class ShipDemandConsoleTest
             var risen = demand.GetPrice(vessel);
             Assert.That(risen, Is.GreaterThan(quote));
 
-            var parts = new[] { new WFShipScenarioSystem.Contribution(player, slot, quote) };
+            var parts = new[] { new WGShipScenarioSystem.Contribution(player, slot, quote) };
             Assert.That(ships.TryCharge(lobby, player, parts, out reason, quote), Is.True, reason);
             Assert.That(ships.TryCharge(lobby, player, parts, out reason, quote), Is.True, "A repeated charge is a no-op.");
             var balance = ((HumanoidCharacterProfile) preferences.GetPreferences(player.UserId).SelectedCharacter).BankBalance;

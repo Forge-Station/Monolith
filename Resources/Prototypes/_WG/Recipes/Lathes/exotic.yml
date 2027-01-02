@@ -1,0 +1,26 @@
+- type: latheRecipePack
+  id: WGLatticeStatic
+  recipes:
+  - WGFlatpackLatticeStabiliser
+  - WGLatticeCharm
+  - WGFlatpackLatticeRelay
+- type: latheRecipe
+  id: WGFlatpackLatticeStabiliser
+  result: WGFlatpackLatticeStabiliser
+  categories:
+  - Tools
+  completetime: 12
+  materials:
+    Steel: 2000
+    Plasteel: 500
+    Gold: 300
+    WGExoticMatter: 500
+- type: latheRecipe
+  id: WGLatticeCharm
+  result: WGLatticeCharm
+  categories:
+  - Tools
+  completetime: 4
+  materials:
+    Gold: 100
+    WGExoticMatter: 100

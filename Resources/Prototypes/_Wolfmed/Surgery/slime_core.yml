@@ -4,14 +4,14 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryHealSlimeCore
+  id: WGSurgeryHealSlimeCore
   name: Heal Slime Core
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepHealSlimeCore
+    - WGSurgeryStepHealSlimeCore
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
@@ -20,35 +20,35 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryRepairSlimeCore
+  id: WGSurgeryRepairSlimeCore
   name: Repair Slime Core
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepRepairSlimeCore
+    - WGSurgeryStepRepairSlimeCore
     - SurgeryStepSealOrganWound
   - type: SurgeryPartCondition
     part: Torso
   - type: WolfmedSurgeryOrganDamagedCondition
     slot: core
-    # As WFSurgeryRepairBrain: any damaged core, a destroyed one included.
+    # As WGSurgeryRepairBrain: any damaged core, a destroyed one included.
     anyDamage: true
 
 - type: entity
-  parent: WFSurgeryStepHealOrganBase
-  id: WFSurgeryStepHealSlimeCore
+  parent: WGSurgeryStepHealOrganBase
+  id: WGSurgeryStepHealSlimeCore
   name: Heal the core
   categories: [ HideSpawnMenu ]
   components:
   - type: WolfmedSurgeryOrganHealEffect
     slot: core
-    amount: 3 # as WFSurgeryStepHealBrain
+    amount: 3 # as WGSurgeryStepHealBrain
 
 - type: entity
-  parent: WFSurgeryStepRepairBrain
-  id: WFSurgeryStepRepairSlimeCore
+  parent: WGSurgeryStepRepairBrain
+  id: WGSurgeryStepRepairSlimeCore
   name: Repair the core
   categories: [ HideSpawnMenu ]
   components:

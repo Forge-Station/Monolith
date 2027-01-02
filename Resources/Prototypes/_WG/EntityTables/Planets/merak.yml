@@ -1,0 +1,61 @@
+# Merak's living desert: a wildlife table per region, and plants that do something (_WG/LivingWorld components).
+# The sand maws are Merak's sarlacc and stay as they are (_WG/SandMaw); nothing here repeats them.
+
+# Dunes: the desert tarantula lies in wait. Sparse; half the time nothing comes.
+- type: entityTable
+  id: WGFaunaMerakDunes
+  table: !type:GroupSelector
+    children:
+    - id: WGMobDesertTarantula
+      weight: 1
+    - !type:NoneSelector
+      weight: 1
+# Badlands: lizards, and the odd cobra in the rock shade.
+- type: entityTable
+  id: WGFaunaMerakBadlands
+  table: !type:GroupSelector
+    children:
+    - id: MobLizard
+      weight: 3
+    - id: MobCobraSpace
+      weight: 1
+# Cactus fields: kangaroos.
+- type: entityTable
+  id: WGFaunaMerakCactus
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdGlassSwift
+      weight: 1
+    - id: MobKangarooPlanet
+      weight: 1
+# Gravel flats: ore crabs, placed in a band round the ore outcrops.
+- type: entityTable
+  id: WGFaunaMerakFlats
+  table: !type:GroupSelector
+    children:
+    - id: MobIronCrab
+      weight: 3
+    - id: MobQuartzCrab
+      weight: 2
+# Oases: goats and crabs.
+- type: entityTable
+  id: WGFaunaMerakOasis
+  table: !type:GroupSelector
+    children:
+    # A bird flock (_WG/Birds); the leader spawns the rest.
+    - id: WGMobBirdGlassSwift
+      weight: 3
+    - id: MobGoat
+      weight: 3
+    - id: MobCrab
+      weight: 3
+# A separate, very rare oasis site: a mimic posing as a crate, and most visits find nothing.
+- type: entityTable
+  id: WGFaunaMerakMimic
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCrateMimic
+      weight: 1
+    - !type:NoneSelector
+      weight: 2

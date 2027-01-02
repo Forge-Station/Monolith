@@ -1,6 +1,6 @@
 # What a wound sounds like, what a limb coming off sounds and looks like, and what a hit throws off a body
 # (V124: V1, V2, V4). One shipped profile; WolfmedWoundSfxSystem indexes it by id, so all of this is
-# retuned by editing this file. Every sound is a _WF collection from SoundCollections/wounds.yml.
+# retuned by editing this file. Every sound is a _WG collection from SoundCollections/wounds.yml.
 #
 # woundSounds is ordered: the first entry whose filters match wins. Fractures and dislocations come first
 # because they are Blunt wounds that must not sound like a bruise; the mechanical block comes before the
@@ -10,19 +10,19 @@
 # stage in the same tick something hit the body, so infection, necrosis and healing stay silent.
 
 - type: wolfmedSfxProfile
-  id: WFWolfmedSfxDefault
+  id: WGWolfmedSfxDefault
   minSeverity: 5
   soundInterval: 0.4
   debrisInterval: 0.25
 
   woundSounds:
-  # Bone. Claimed with no sound: WolfmedBodySoundSystem plays WFWolfmedBoneCrack whenever a fracture appears or its
+  # Bone. Claimed with no sound: WolfmedBodySoundSystem plays WGWolfmedBoneCrack whenever a fracture appears or its
   # grade rises (playtest 4), hit or not, and a second bone sound here would double it.
   - wounds: [ BoneFractureWound ]
 
-  - wounds: [ WFWolfmedDislocationWound ]
+  - wounds: [ WGWolfmedDislocationWound ]
     sound:
-      collection: WFWolfmedWoundBone
+      collection: WGWolfmedWoundBone
       params:
         volume: -2
         variation: 0.12
@@ -30,7 +30,7 @@
   # A structural member in a chassis giving way.
   - wounds: [ CyberneticFrameFractureWound ]
     sound:
-      collection: WFWolfmedWoundFrame
+      collection: WGWolfmedWoundFrame
       params:
         variation: 0.12
 
@@ -38,14 +38,14 @@
   - tissue: Mechanical
     damageTypes: [ Shock ]
     sound:
-      collection: WFWolfmedWoundShock
+      collection: WGWolfmedWoundShock
       params:
         volume: -3
         variation: 0.12
 
   - tissue: Mechanical
     sound:
-      collection: WFWolfmedWoundChassis
+      collection: WGWolfmedWoundChassis
       params:
         volume: -4
         variation: 0.15
@@ -54,7 +54,7 @@
   - tissue: Organic
     damageTypes: [ Shock ]
     sound:
-      collection: WFWolfmedWoundShock
+      collection: WGWolfmedWoundShock
       params:
         volume: -3
         variation: 0.12
@@ -62,7 +62,7 @@
   - tissue: Organic
     damageTypes: [ Heat, Cold, Caustic ]
     sound:
-      collection: WFWolfmedWoundBurn
+      collection: WGWolfmedWoundBurn
       params:
         volume: -2
         variation: 0.12
@@ -70,7 +70,7 @@
   - tissue: Organic
     damageTypes: [ Piercing ]
     sound:
-      collection: WFWolfmedWoundPierce
+      collection: WGWolfmedWoundPierce
       params:
         volume: -4
         variation: 0.15
@@ -78,7 +78,7 @@
   - tissue: Organic
     damageTypes: [ Slash ]
     sound:
-      collection: WFWolfmedWoundFlesh
+      collection: WGWolfmedWoundFlesh
       params:
         volume: -4
         variation: 0.15
@@ -88,7 +88,7 @@
     damageTypes: [ Blunt ]
     minSeverity: 10
     sound:
-      collection: WFWolfmedWoundBlunt
+      collection: WGWolfmedWoundBlunt
       params:
         volume: -6
         variation: 0.15
@@ -96,37 +96,37 @@
   # A limb coming off. The spill is the body's own reagent, so an IPC puts hydraulic fluid on the deck.
   organicDismemberment:
     sound:
-      collection: WFWolfmedDismemberOrganic
+      collection: WGWolfmedDismemberOrganic
       params:
         variation: 0.1
-    effect: WFWolfmedBloodMistLarge
+    effect: WGWolfmedBloodMistLarge
     spillVolume: 25
 
   mechanicalDismemberment:
     sound:
-      collection: WFWolfmedDismemberMechanical
+      collection: WGWolfmedDismemberMechanical
       params:
         variation: 0.1
-    effect: WFWolfmedSparkBurstLarge
+    effect: WGWolfmedSparkBurstLarge
     spillVolume: 10
 
   # Debris tiers, largest first: the first tier the hit clears is the one spawned.
   # FIX1: the organic tiers are read with the bleeding a hit opened, not with the wound's severity, and
   # hitSplatter.minBleedIncrease is the floor now, so the smallest tier starts at nothing.
   organicDebris:
-  - effect: WFWolfmedBloodMistLarge
+  - effect: WGWolfmedBloodMistLarge
     minSeverity: 15
-  - effect: WFWolfmedBloodMistMedium
+  - effect: WGWolfmedBloodMistMedium
     minSeverity: 6
-  - effect: WFWolfmedBloodMistSmall
+  - effect: WGWolfmedBloodMistSmall
     minSeverity: 0
 
   mechanicalDebris:
-  - effect: WFWolfmedSparkBurstLarge
+  - effect: WGWolfmedSparkBurstLarge
     minSeverity: 25
-  - effect: WFWolfmedSparkBurstMedium
+  - effect: WGWolfmedSparkBurstMedium
     minSeverity: 12
-  - effect: WFWolfmedSparkBurstSmall
+  - effect: WGWolfmedSparkBurstSmall
     minSeverity: 4
 
   # G1. Flesh throws this instead of the mist above; the mist stays as the fallback for a body with no
@@ -137,7 +137,7 @@
   # and the distance bands read the same figure, so a bleed a gunshot opens travels further than a knick.
   # The burst budget is what keeps automatic fire to a few sprays a second.
   hitSplatter:
-    effect: WFWolfmedHitSplatter
+    effect: WGWolfmedHitSplatter
     travel: 1.1
     states: [ hitsplatter1_free, hitsplatter2_free, hitsplatter3_free ]
     minBleedIncrease: 1
@@ -150,16 +150,16 @@
       tiles: 2
     - minSeverity: 0
       tiles: 1
-    wallSplat: WFWolfmedBloodSplatWall
+    wallSplat: WGWolfmedBloodSplatWall
     wallStates: [ splatter1, splatter2, splatter3, splatter4, splatter5, splatter6 ]
     floorDecals:
-    - WFWolfmedBloodFloor1
-    - WFWolfmedBloodFloor2
-    - WFWolfmedBloodFloor3
-    - WFWolfmedBloodFloor4
-    - WFWolfmedBloodFloor5
-    - WFWolfmedBloodFloor6
-    - WFWolfmedBloodFloor7
+    - WGWolfmedBloodFloor1
+    - WGWolfmedBloodFloor2
+    - WGWolfmedBloodFloor3
+    - WGWolfmedBloodFloor4
+    - WGWolfmedBloodFloor5
+    - WGWolfmedBloodFloor6
+    - WGWolfmedBloodFloor7
     maxPerTile: 3
 
   # G2. An arterial bleed or an open stump throws blood every few seconds on its own. majorRate is what an
@@ -174,17 +174,17 @@
     severity: 14
     spillVolume: 2
     sound:
-      collection: WFWolfmedBleedSpurt
+      collection: WGWolfmedBleedSpurt
       params:
         volume: -4
         variation: 0.12
     stumpSound:
-      collection: WFWolfmedBleedStump
+      collection: WGWolfmedBleedStump
       params:
         volume: -2
         variation: 0.12
     mechanicalSound:
-      collection: WFWolfmedLeakHiss
+      collection: WGWolfmedLeakHiss
       params:
         volume: -3
         variation: 0.15
@@ -194,7 +194,7 @@
     minDamage: 10
     interval: 5
     jitter: 3
-    effect: WFWolfmedSparkBurstSmall
+    effect: WGWolfmedSparkBurstSmall
     sound:
       collection: sparks
       params:

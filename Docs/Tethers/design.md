@@ -1,12 +1,12 @@
 # Tethers, rope, harpoons, power cords
 
-Module name `Tether`. Folders: `Content.{Shared,Server,Client}/_WF/Tether/`, `Content.IntegrationTests/Tests/_WF/Tether/`,
-`Resources/Prototypes/_WF/Tether/`, `Resources/Locale/en-US/_WF/tether/`, `Resources/Textures/_WF/Tether/`.
-Namespaces `Content.*._WF.Tether`. Do not reuse the names TetherGun, Tethered, GrapplingGun (taken upstream).
+Module name `Tether`. Folders: `Content.{Shared,Server,Client}/_WG/Tether/`, `Content.IntegrationTests/Tests/_WG/Tether/`,
+`Resources/Prototypes/_WG/Tether/`, `Resources/Locale/en-US/_WG/tether/`, `Resources/Textures/_WG/Tether/`.
+Namespaces `Content.*._WG.Tether`. Do not reuse the names TetherGun, Tethered, GrapplingGun (taken upstream).
 
-Conventions: new code only in `_WF` folders. Any edit to a non-`_WF` file is wrapped in `// WOLFGATE` (one line) or
+Conventions: new code only in `_WG` folders. Any edit to a non-`_WG` file is wrapped in `// WOLFGATE` (one line) or
 `// WOLFGATE START: reason` / `// WOLFGATE END`. No licence headers. Comments are short precise summaries, matching
-`Content.*/_WF/SafetyDepositBox` and `_WF/TractorBeam`. Client and shared types must be in the sandbox whitelist
+`Content.*/_WG/SafetyDepositBox` and `_WG/TractorBeam`. Client and shared types must be in the sandbox whitelist
 (no BinaryWriter, Process, etc). Only one system may make a directed subscription for a given component+event pair;
 check for an existing subscriber before subscribing on upstream components.
 
@@ -71,12 +71,12 @@ Client `RopeOverlay` (WorldSpaceBelowFOV, model on `TractorBeamOverlay`, DrawPri
 - Draw as a quad strip (two triangles per segment, mitred normals), darker outline pass under a lighter core.
 - Carried ropes (A -> player) use the same renderer with Length = coil reach.
 
-Tests (`Content.IntegrationTests/Tests/_WF/Tether/RopeTest.cs`): two small dynamic grids joined by a rope, push one
+Tests (`Content.IntegrationTests/Tests/_WG/Tether/RopeTest.cs`): two small dynamic grids joined by a rope, push one
 away, assert separation never exceeds Length * (1 + maxStretch) + tolerance and that the other grid gets dragged;
 slack rope applies no force; break force breaks; deleting an end removes the rope; coil interaction consumes units.
 Put pure maths (spring, clamp, verlet step) in static shared/client helpers so they can be unit tested cheaply.
 Use [TestPrototypes] for test rope types. Pair tests fail on unrelated db.ef sqlite warnings on some machines:
-check an existing `_WF/TractorBeam` test first to tell the difference.
+check an existing `_WG/TractorBeam` test first to tell the difference.
 
 ## 2. Content (stage 2A): rope types, anchor eye, installer
 
@@ -96,7 +96,7 @@ shows remaining installs, click a tile within range 3 -> 1.5 s doafter -> spawns
 the same steel as manual construction. Refuses tiles that already hold an eye or are space. Uses grapple gun
 sounds (`/Audio/Weapons/Guns/MagIn/kinetic_reload.ogg`, `/Audio/Weapons/Guns/Gunshots/harpoon.ogg`).
 
-Sprites: generate simple RSIs with a Python + Pillow script kept in `Tools/_WF/` (32x32, cassette-futurism palette,
+Sprites: generate simple RSIs with a Python + Pillow script kept in `Tools/_WG/` (32x32, cassette-futurism palette,
 see the grappling gun and cable coil RSIs for scale), with valid meta.json (licence CC-BY-SA-3.0, copyright
 "Wolfgate"). Coils need count-threshold states like cable coils.
 
@@ -146,5 +146,5 @@ receives power and loses it when the cord breaks.
 ## Gate (final)
 
 Merge stage branches, `dotnet build -c DebugOpt`, Release YAML linter, headless server start, run every
-`_WF.Tether` test (rerun any Skipped test on its own), fix what is found. See memory notes on the YAML validation
+`_WG.Tether` test (rerun any Skipped test on its own), fix what is found. See memory notes on the YAML validation
 workflow and CRLF traps.

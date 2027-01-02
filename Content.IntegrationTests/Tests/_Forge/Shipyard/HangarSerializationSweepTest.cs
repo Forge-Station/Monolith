@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Shared._WF.SafetyDepositBox.Components;
+using Content.Shared._WG.SafetyDepositBox.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.MagicMirror;
 using Robust.Shared.EntitySerialization;

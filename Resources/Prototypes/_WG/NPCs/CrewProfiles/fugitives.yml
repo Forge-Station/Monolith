@@ -1,0 +1,59 @@
+# Outlaw crews wear what the Reavers wear and fight only whoever attacks them, marines included.
+- type: wgCrewProfile
+  id: WGCrewProfileFugitive
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  - WGMobCrewBodyMoth
+  skills: [ Green, Regular ]
+  # Outlaws fly plastitanium as the Reavers do (WGCrewProfilePirate).
+  hullSwaps:
+    WGWallDurasteel: WallPlastitanium
+    WGWallDurasteelDiagonal: WallPlastitaniumDiagonal
+    WGWallDurasteelCapital: WallPlastitaniumCapital
+    WGWallDurasteelDiagonalCapital: WallPlastitaniumDiagonalCapital
+  engagement:
+    WGCrewDeckhand: WhenAttacked
+    WGCrewMarine: WhenAttacked
+  loadouts:
+    WGCrewDeckhand: [ WGCrewPirateHand, WGCrewPirateHand, WGCrewPirateBruiser ]
+    WGCrewEngineer: [ WGCrewPirateHand ]
+    WGCrewMarine: [ WGCrewPirateBruiser, WGCrewPirateHand ]
+    WGCrewPilot: [ WGCrewPirateOfficer ]
+    WGCrewRadioOperator: [ WGCrewPirateOfficer ]
+    WGCrewCaptain: [ WGCrewPirateOfficer ]
+    WGCrewGunner: [ WGCrewPirateHand, WGCrewPirateOfficer ]
+
+# The hard cases: armour and rifles on the hands as well as the guards.
+- type: wgCrewProfile
+  id: WGCrewProfileFugitiveArmed
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Veteran, Elite ]
+  hullSwaps:
+    WGWallDurasteel: WallPlastitanium
+    WGWallDurasteelDiagonal: WallPlastitaniumDiagonal
+    WGWallDurasteelCapital: WallPlastitaniumCapital
+    WGWallDurasteelDiagonalCapital: WallPlastitaniumDiagonalCapital
+  engagement:
+    WGCrewDeckhand: WhenAttacked
+    WGCrewMarine: WhenAttacked
+  loadouts:
+    WGCrewDeckhand: [ WGCrewPirateBruiser, WGCrewPirateRifle ]
+    WGCrewEngineer: [ WGCrewPirateBruiser ]
+    WGCrewMarine: [ WGCrewPirateRifle, WGCrewPirateRifle, WGCrewPirateBruiser ]
+    WGCrewPilot: [ WGCrewPirateOfficer ]
+    WGCrewRadioOperator: [ WGCrewPirateOfficer ]
+    WGCrewCaptain: [ WGCrewPirateOfficer ]
+    WGCrewGunner: [ WGCrewPirateBruiser, WGCrewPirateOfficer ]

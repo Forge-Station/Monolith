@@ -1,0 +1,47 @@
+- type: entity
+  id: WGFleshPustule
+  name: Fleshy Postules
+  description: A swollen sac of meat, taut with skittering shapes.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Sprite
+    drawdepth: FloorObjects
+    layers:
+    - sprite: _Mono/Mobs/Aliens/cortical_borer_egg.rsi
+      state: icon
+      color: "#d65f6d"
+      map: ["enum.WGFleshPustuleVisualLayers.Closed"]
+    - sprite: Fluids/gibblet.rsi
+      state: gibblet-4
+      color: "#8f2635"
+      visible: false
+      map: ["enum.WGFleshPustuleVisualLayers.Popped"]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WGFleshPustuleVisuals.Bursted:
+        enum.WGFleshPustuleVisualLayers.Closed:
+          True: { visible: false }
+          False: { visible: true }
+        enum.WGFleshPustuleVisualLayers.Popped:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      trigger:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.8
+        hard: false
+        density: 100
+        mask:
+        - ItemMask
+        layer:
+        - SlipLayer
+  - type: WGFleshPustule

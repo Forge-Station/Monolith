@@ -1,0 +1,175 @@
+# An independent freighter's crew: every kind of spacer in working clothes. Hands fight only whoever attacks them; the officers defend
+# themselves, and one of them may have the ship's only gun. One hand in five is a coward who runs for the bridge instead.
+- type: wgCrewProfile
+  id: WGCrewProfileHauler
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyMoth
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  skills: [ Green, Green, Regular ]
+  engagement:
+    WGCrewDeckhand: WhenAttacked
+  cowards:
+    WGCrewDeckhand: 0.2
+  loadouts:
+    WGCrewDeckhand:
+    - WGCrewHaulerHandCargo
+    - WGCrewHaulerHandCargo
+    - WGCrewHaulerHandHazard
+    - WGCrewHaulerHandOveralls
+    - WGCrewHaulerHandEngineer
+    - WGCrewHaulerHandWinter
+    - WGCrewHaulerHandWrench
+    - WGCrewHaulerHandCrowbar
+    WGCrewEngineer: [ WGCrewHaulerHandEngineer, WGCrewHaulerHandWrench ]
+    WGCrewPilot:
+    - WGCrewHaulerOfficerPlain
+    - WGCrewHaulerOfficerBomber
+    - WGCrewHaulerOfficerCoat
+    WGCrewRadioOperator:
+    - WGCrewHaulerOfficerPlain
+    - WGCrewHaulerOfficerBomber
+    - WGCrewHaulerOfficerCoat
+    - WGCrewHaulerOfficerSidearm
+    WGCrewGunner:
+    - WGCrewHaulerOfficerPlain
+    - WGCrewHaulerOfficerBomber
+    - WGCrewHaulerHandEngineer
+    WGCrewCaptain:
+    - WGCrewHaulerOfficerBomber
+    - WGCrewHaulerOfficerCoat
+    - WGCrewHaulerOfficerSidearm
+    - WGCrewHaulerOfficerSidearm
+    WGCrewMarine:
+    - WGCrewHaulerGuardSidearm
+    - WGCrewHaulerGuardSidearm
+    - WGCrewHaulerGuardCarbine
+- type: wgCrewProfile
+  id: WGCrewProfileTsf
+  firstNames: WGNamesTsfFirst
+  lastNames: WGNamesTsfLast
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Green, Regular, Regular ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewTsfHand ]
+    WGCrewEngineer: [ WGCrewTsfHand ]
+    WGCrewPilot: [ WGCrewTsfOfficer ]
+    WGCrewRadioOperator: [ WGCrewTsfOfficer ]
+    WGCrewCaptain: [ WGCrewTsfOfficer ]
+    WGCrewGunner: [ WGCrewTsfOfficer ]
+    WGCrewMarine: [ WGCrewTsfGuard ]
+- type: wgCrewProfile
+  id: WGCrewProfilePdv
+  firstNames: WGNamesPdvFirst
+  lastNames: WGNamesPdvLast
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Green, Regular, Regular ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewPdvHand ]
+    WGCrewEngineer: [ WGCrewPdvHand ]
+    WGCrewPilot: [ WGCrewPdvOfficer ]
+    WGCrewRadioOperator: [ WGCrewPdvOfficer ]
+    WGCrewCaptain: [ WGCrewPdvOfficer ]
+    WGCrewGunner: [ WGCrewPdvOfficer ]
+    WGCrewMarine: [ WGCrewPdvGuard ]
+- type: wgCrewProfile
+  id: WGCrewProfilePirate
+  firstNames: WGNamesPirateFirst
+  lastNames: WGNamesPirateLast
+  # Pirates never fly durasteel: any durasteel plating is swapped for plain plastitanium when they crew a hull.
+  hullSwaps:
+    WGWallDurasteel: WallPlastitanium
+    WGWallDurasteelDiagonal: WallPlastitaniumDiagonal
+    WGWallDurasteelCapital: WallPlastitaniumCapital
+    WGWallDurasteelDiagonalCapital: WallPlastitaniumDiagonalCapital
+  components:
+  - type: PirateAccent
+  - type: WGCrewSuitUp
+  - type: PressureImmunity
+  - type: BreathingImmunity
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  - WGMobCrewBodyRodentia
+  - WGMobCrewBodyArachnid
+  - WGMobCrewBodyMoth
+  skills: [ Green, Regular, Regular, Veteran ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewPirateHand, WGCrewPirateHand, WGCrewPirateBruiser, WGCrewPirateRifle ]
+    WGCrewEngineer: [ WGCrewPirateHand ]
+    WGCrewMarine: [ WGCrewPirateRifle, WGCrewPirateBruiser ]
+    WGCrewPilot: [ WGCrewPirateOfficer ]
+    WGCrewRadioOperator: [ WGCrewPirateOfficer ]
+    WGCrewCaptain: [ WGCrewPirateOfficer ]
+    WGCrewGunner: [ WGCrewPirateOfficer, WGCrewPirateHand ]
+- type: wgCrewProfile
+  id: WGCrewProfileUssp
+  firstNames: WGNamesUsspFirst
+  lastNames: WGNamesUsspLast
+  components:
+  - type: RussianAccent
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyReptilian
+  skills: [ Regular, Regular, Veteran ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewUsspHand ]
+    WGCrewEngineer: [ WGCrewUsspHand ]
+    WGCrewPilot: [ WGCrewUsspOfficer ]
+    WGCrewRadioOperator: [ WGCrewUsspOfficer ]
+    WGCrewCaptain: [ WGCrewUsspOfficer ]
+    WGCrewGunner: [ WGCrewUsspOfficer ]
+    WGCrewMarine: [ WGCrewUsspGuard ]
+- type: wgCrewProfile
+  id: WGCrewProfileMercenary
+  bodies:
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyHuman
+  - WGMobCrewBodyReptilian
+  - WGMobCrewBodyDwarf
+  - WGMobCrewBodyVulpkanin
+  - WGMobCrewBodyTajaran
+  skills: [ Regular, Veteran, Veteran ]
+  loadouts:
+    WGCrewDeckhand: [ WGCrewMercHand ]
+    WGCrewEngineer: [ WGCrewMercHand ]
+    WGCrewPilot: [ WGCrewMercOfficer ]
+    WGCrewRadioOperator: [ WGCrewMercOfficer ]
+    WGCrewCaptain: [ WGCrewMercOfficer ]
+    WGCrewGunner: [ WGCrewMercOfficer ]
+    WGCrewMarine: [ WGCrewMercGuard ]

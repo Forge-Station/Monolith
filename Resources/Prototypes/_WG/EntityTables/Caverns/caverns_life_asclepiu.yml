@@ -1,0 +1,30 @@
+# ---- Fauna tables ----
+# One marker per zone, placed in the zone's chambers (HideSpawnMenu markers, like WGCavernFaunaAsclepiu).
+
+# Dripstone halls: bats on the ceiling and crabs among the stalagmites.
+- type: entityTable
+  id: WGCavernFaunaAsclepiuHalls
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCavePaleBat
+      weight: 5
+    - id: WGMobCaveCrab
+      weight: 3
+# Flooded grottos: frogs and crabs by the water.
+- type: entityTable
+  id: WGCavernFaunaAsclepiuGrottos
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCaveFrog
+      weight: 5
+    - id: WGMobCaveCrab
+      weight: 3
+# Mushroom hollows: spiders in the webs, a bat or two.
+- type: entityTable
+  id: WGCavernFaunaAsclepiuHollows
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCaveSpider
+      weight: 4
+    - id: WGMobCavePaleBat
+      weight: 2

@@ -3,12 +3,12 @@
 # only needs its target to have fixtures, so the wheeled IV drip unpacks onto the tile like the janicart does.
 - type: entity
   parent: BaseNFFlatpack
-  id: WFMachineAutodocFlatpack
+  id: WGMachineAutodocFlatpack
   name: autodoc flatpack
   description: A flatpack used for constructing an autodoc.
   components:
   - type: Flatpack
-    entity: WFMachineAutodoc
+    entity: WGMachineAutodoc
   - type: Sprite
     layers:
     - state: medical_lathe
@@ -20,24 +20,24 @@
 
 - type: entity
   parent: BaseNFFlatpack
-  id: WFWolfmedIvDripFlatpack
+  id: WGWolfmedIvDripFlatpack
   name: IV drip flatpack
   description: A flatpack used for constructing an IV drip.
   components:
   - type: Flatpack
-    entity: WFWolfmedIvDrip
+    entity: WGWolfmedIvDrip
   - type: Sprite
     layers:
     - state: medical_lathe
 
 - type: entity
   parent: BaseNFFlatpack
-  id: WFWolfmedVentilatorFlatpack
+  id: WGWolfmedVentilatorFlatpack
   name: ventilator flatpack
   description: A flatpack used for constructing a ventilator.
   components:
   - type: Flatpack
-    entity: WFWolfmedVentilator
+    entity: WGWolfmedVentilator
   - type: Sprite
     layers:
     - state: medical_lathe

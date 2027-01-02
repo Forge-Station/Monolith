@@ -38,11 +38,11 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window.UndockAllRequest += OnUndockAllRequest;
         _window.ToggleFTLLockRequest += OnToggleFTLLockRequest;
         NfOpen(); // Frontier
-        WfOpen(); // WOLFGATE(Shuttles)
-        WfAccessOpen(); // WOLFGATE(ShipAccess)
-        WfShieldOpen(); // WOLFGATE(ShipShields): route shield allocation requests through the helm.
-        WfCockpitAutoEnter(); // WOLFGATE(Cockpit): enter the cockpit by itself when the helm opens while buckled.
-        WfHailOpen(); // WOLFGATE(Hailing): the hail window and its requests
+        WgOpen(); // WOLFGATE(Shuttles)
+        WgAccessOpen(); // WOLFGATE(ShipAccess)
+        WgShieldOpen(); // WOLFGATE(ShipShields): route shield allocation requests through the helm.
+        WgCockpitAutoEnter(); // WOLFGATE(Cockpit): enter the cockpit by itself when the helm opens while buckled.
+        WgHailOpen(); // WOLFGATE(Hailing): the hail window and its requests
     }
 
     private void OnToggleFTLLockRequest(List<NetEntity> dockEntities, bool enabled)

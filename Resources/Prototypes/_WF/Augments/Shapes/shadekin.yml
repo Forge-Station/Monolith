@@ -1,9 +1,0 @@
-- type: wfAugmentShape
-  id: WFAugmentShapeShadekinLHand
-  baseSprites:
-  - MobShadekinLHand
-
-- type: wfAugmentShape
-  id: WFAugmentShapeShadekinRHand
-  baseSprites:
-  - MobShadekinRHand

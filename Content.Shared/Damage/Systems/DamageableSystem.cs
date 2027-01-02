@@ -5,7 +5,7 @@ using Content.Shared.Body.Systems;
 using Content.Shared.CCVar;
 using Content.Shared.Chemistry;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared._WF.Wolfmed.Compat; // WOLFGATE(Wolfmed): Wolfmed routing seam event (DamageDealtEvent).
+using Content.Shared._WG.Wolfmed.Compat; // WOLFGATE(Wolfmed): Wolfmed routing seam event (DamageDealtEvent).
 using Content.Shared._Onyx.Wounds; // WOLFGATE(Wolfmed): Wolfmed routing seam gate (WoundHostComponent).
 using Content.Shared.Explosion.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -22,7 +22,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using System.Linq;
 using static Content.Shared.Damage.DamageableSystem;
-using Content.Shared._WF.RMCCore.Damage; // WOLFGATE(RMCCore)
+using Content.Shared._WG.RMCCore.Damage; // WOLFGATE(RMCCore)
 
 namespace Content.Shared.Damage
 {

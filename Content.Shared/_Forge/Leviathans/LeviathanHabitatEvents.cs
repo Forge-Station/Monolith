@@ -1,4 +1,4 @@
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
@@ -12,5 +12,5 @@ public sealed class ForgeLeviathanHabitatEvent : EntityEventArgs
 {
     public MapId Map;
     public float CellSize = 3000f;
-    public List<WFSectorCell> Cells = new();
+    public List<WGSectorCell> Cells = new();
 }

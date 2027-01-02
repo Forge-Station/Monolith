@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._WF.Species;
+using Content.Shared._WG.Species;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;

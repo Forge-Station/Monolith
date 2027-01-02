@@ -1,0 +1,30 @@
+# Forge-Change: Russian translation of the Wolfgate story and campaign strings.
+wg-betrayal-area-door = у двери «{$door}»
+wg-betrayal-area-grid = на борту {$ship}
+wg-betrayal-area-unknown = где-то в темноте
+wg-betrayal-lure-1 = ...помогите... я {$area}... пожалуйста...
+wg-betrayal-lure-2 = ...есть тут кто-нибудь... {$area}... больно...
+wg-betrayal-lure-3 = ...прошу... я {$area}... не бросайте меня...
+wg-betrayal-lure-4 = ...не могу пошевелиться... {$area}... кто-нибудь...
+wg-betrayal-lure-5 = ...их уже нет... я {$area}... скорее сюда...
+wg-betrayal-lure-6 = ...я {$area}... так холодно... пожалуйста...
+wg-betrayal-announce-1 = Эвакуационный шаттл стыкуется к Аванпосту Фронтира через 2 минуты. Пройдите в зал отбытия.
+wg-betrayal-announce-2 = Обнаружена разгерметизация на 3-й палубе. Загерметизируйте скафандры и ожидайте спасения.
+wg-betrayal-announce-3 = Всему экипажу: карантин снят. Вернитесь на свои посты.
+wg-betrayal-announce-4 = Аванпост Фронтира переведён в режим изоляции. Не приближайтесь к стыковочному кольцу.
+wg-betrayal-announce-5 = Аварийный шаттл прибудет через 90 секунд. Посадка в порядке живой очереди.
+wg-betrayal-announce-6 = Медицинские бригады уже в пути. Оставайтесь на месте.
+wg-betrayal-announce-7 = Отказ энергоснабжения по всему сектору. Спасательная операция задерживается.
+wg-betrayal-announce-8 = Это запись. Никто не придёт.
+wg-betrayal-pda-wrap = [color=#6a9fd6]\[КПК\] {$name}:[/color] {$message}
+wg-betrayal-pda-1 = Куда все подевались? Никого не могу найти.
+wg-betrayal-pda-2 = Тут холодно. Приди за мной.
+wg-betrayal-pda-3 = Я за дверью. Открой.
+wg-betrayal-pda-4 = Ты видел, что они со мной сделали?
+wg-betrayal-pda-5 = Не доверяй свету.
+wg-betrayal-pda-6 = Я слышу твои шаги. Подожди меня.
+wg-betrayal-pda-7 = Меня починили. Приходи посмотреть.
+wg-betrayal-pda-8 = Ты бросил меня там.
+wg-betrayal-drop = Ваша рука сама разжимается и роняет предмет: { $item }.
+wg-betrayal-nosebleed = У вас идёт кровь из носа.
+wg-betrayal-twitch = Ваше тело дёргается без вашего участия.

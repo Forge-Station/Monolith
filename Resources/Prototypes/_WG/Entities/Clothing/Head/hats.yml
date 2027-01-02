@@ -1,0 +1,42 @@
+#region Asf
+- type: entity
+  parent: ClothingHeadBase
+  id: WGAsfClothingHeadBeret
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Head/beret.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Head/beret.rsi
+  - type: Tag
+    tags:
+    - ClothMade
+    - HamsterWearable
+    - WhitelistChameleon
+    - PetWearable
+
+- type: entity
+  parent: ClothingHeadBase
+  id: WGAsfClothingHeadBeretPlumed
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Head/beret_plumed.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Head/beret_plumed.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: WGAsfClothingHeadCap
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Head/cap.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Head/cap.rsi
+
+- type: entity
+  parent: ClothingHeadBase
+  id: WGAsfClothingHeadHat
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Head/hat.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Head/hat.rsi

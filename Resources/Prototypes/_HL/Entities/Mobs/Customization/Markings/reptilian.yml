@@ -33,13 +33,13 @@
     naga_primary_BEHIND: naga_primary_FRONT
     naga_secondary_BEHIND: naga_secondary_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_primary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_secondary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_primary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_secondary_BEHIND
 
 - type: marking
@@ -56,17 +56,17 @@
     naga_striped_secondary_BEHIND: naga_striped_secondary_FRONT
     naga_striped_tertiary_BEHIND: naga_striped_tertiary_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_striped_primary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_striped_secondary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_striped_tertiary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_striped_primary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_striped_secondary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_striped_tertiary_BEHIND
 
 - type: marking
@@ -83,17 +83,17 @@
     naga_rattlesnake_secondary_BEHIND: naga_rattlesnake_secondary_FRONT
     naga_rattlesnake_tertiary_BEHIND: naga_rattlesnake_tertiary_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_rattlesnake_primary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_rattlesnake_secondary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - split art, anatomy zone only
       state: naga_rattlesnake_tertiary_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_rattlesnake_primary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_rattlesnake_secondary_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/naga.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: naga_rattlesnake_tertiary_BEHIND
 
 # Xeno Spines
@@ -146,9 +146,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     xeno_curl_BEHIND: xeno_curl_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
     state: xeno_curl_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
     state: xeno_curl_BEHIND
 
 - type: marking
@@ -161,9 +161,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     xeno_spike_BEHIND: xeno_spike_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
     state: xeno_spike_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
     state: xeno_spike_BEHIND
 
 - type: marking
@@ -176,7 +176,7 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     xeno_spined_BEHIND: xeno_spined_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - split art
     state: xeno_spined_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_HL/Mobs/Customization/Reptilian/xeno_tails.rsi # WOLFGATE - south frame on TailBehind
     state: xeno_spined_BEHIND

@@ -1,7 +1,7 @@
 ﻿using Content.Client.Gameplay;
 using Content.Client.Lobby; // WOLFGATE(InRoundCreator)
-using Content.Client._WF.Roadmap; // WOLFGATE(Roadmap)
-using Content.Client._WF.SectorControl; // WOLFGATE(SectorControl)
+using Content.Client._WG.Roadmap; // WOLFGATE(Roadmap)
+using Content.Client._WG.SectorControl; // WOLFGATE(SectorControl)
 using Content.Client.UserInterface.Controls;
 using Content.Client.UserInterface.Systems.Guidebook;
 using Content.Client.UserInterface.Systems.Info;
@@ -84,7 +84,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         _escapeWindow.SectorMapButton.OnPressed += _ =>
         {
             CloseEscapeWindow();
-            UIManager.GetUIController<WFSectorMapUIController>().ToggleWindow();
+            UIManager.GetUIController<WGSectorMapUIController>().ToggleWindow();
         };
         // WOLFGATE END
 

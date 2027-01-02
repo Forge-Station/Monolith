@@ -116,7 +116,7 @@ namespace Content.Client.VendingMachines.UI
                     var baseCost = serverPrices != null && serverPrices.TryGetValue(entry.ID, out var syncedPrice)
                         ? syncedPrice
                         : GetPrice(entry, prototype, priceModifier);
-                    cost = WfLivePrice(entry.ID, baseCost); // WOLFGATE(TradeGoods): trade vendors show the station's live price
+                    cost = WgLivePrice(entry.ID, baseCost); // WOLFGATE(TradeGoods): trade vendors show the station's live price
                 }
 
                 string itemText;

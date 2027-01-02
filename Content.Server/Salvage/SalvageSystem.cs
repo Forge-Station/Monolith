@@ -57,7 +57,7 @@ namespace Content.Server.Salvage
             InitializeExpeditions();
             InitializeMagnet();
             InitializeRunner();
-            WfInitializePlanetExpeditions(); // WOLFGATE(PlanetExpeditions)
+            WgInitializePlanetExpeditions(); // WOLFGATE(PlanetExpeditions)
         }
 
         // Frontier
@@ -81,7 +81,7 @@ namespace Content.Server.Salvage
             ForgeUpdateFtlLockedBoards(); // Forge-Change
             UpdateMagnet();
             UpdateRunner();
-            WfUpdatePlanetExpeditions(); // WOLFGATE(PlanetExpeditions)
+            WgUpdatePlanetExpeditions(); // WOLFGATE(PlanetExpeditions)
         }
     }
 }

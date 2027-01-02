@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseFlatpack
+  id: WGFlatpackLatticeRelay
+  components:
+  - type: Flatpack
+    entity: WGLatticeRelayAnchor
+  - type: StaticPrice
+    price: 25000

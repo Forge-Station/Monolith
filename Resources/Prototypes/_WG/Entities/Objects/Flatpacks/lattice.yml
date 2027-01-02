@@ -1,0 +1,8 @@
+- type: entity
+  parent: BaseFlatpack
+  id: WGFlatpackLatticeStabiliser
+  components:
+  - type: Flatpack
+    entity: WGLatticeStabiliser
+  - type: StaticPrice
+    price: 6000

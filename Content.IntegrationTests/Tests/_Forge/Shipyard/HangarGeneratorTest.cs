@@ -1,6 +1,6 @@
 #nullable enable
 using System.Numerics;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.Shipyard;
 using Content.Server._NF.Shipyard.Systems;
 using Content.Server.Power.Components;
 using Content.Server.Power.Generator;

@@ -1,0 +1,13 @@
+- type: startingGear
+  id: WGCrewAbductorGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    shoes: ClothingShoesColorBlack
+    ears: WGCrewHeadset
+    outerClothing: ClothingOuterHardsuitSpatio
+    head: ClothingHeadHelmetHardsuitSpatio
+    mask: ClothingMaskBreath
+    suitstorage: OxygenTankFilled
+    belt: WGCrewAbductorBaton
+    pocket1: Handcuffs
+    pocket2: Handcuffs

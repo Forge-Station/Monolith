@@ -480,7 +480,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         // WOLFGATE: a trader hosting this console may refuse to buy ships back.
-        var attemptEv = new _WF.Shipyard.ShipyardConsoleActionAttemptEvent(player, _WF.Shipyard.ShipyardConsoleAction.Sell);
+        var attemptEv = new _WG.Shipyard.ShipyardConsoleActionAttemptEvent(player, _WG.Shipyard.ShipyardConsoleAction.Sell);
         RaiseLocalEvent(uid, ref attemptEv);
         if (attemptEv.Cancelled)
             return;
@@ -965,7 +965,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         // Forge-Change: bare hulls are on every console; a voucher or an NPC dealer offers only its own list.
-        var offerSelfBuild = voucher == null && !HasComp<Content.Shared._WF.Traders.TraderComponent>(uid);
+        var offerSelfBuild = voucher == null && !HasComp<Content.Shared._WG.Traders.TraderComponent>(uid);
 
         foreach (var vessel in _prototypeManager.EnumeratePrototypes<VesselPrototype>())
         {
@@ -1206,7 +1206,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         // WOLFGATE: a trader hosting this console may refuse to touch an existing deed.
-        var attemptEv = new _WF.Shipyard.ShipyardConsoleActionAttemptEvent(player, _WF.Shipyard.ShipyardConsoleAction.UnassignDeed);
+        var attemptEv = new _WG.Shipyard.ShipyardConsoleActionAttemptEvent(player, _WG.Shipyard.ShipyardConsoleAction.UnassignDeed);
         RaiseLocalEvent(uid, ref attemptEv);
         if (attemptEv.Cancelled)
             return;

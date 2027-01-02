@@ -5,14 +5,14 @@
   description: The standard combat suit of USSP naval operations.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFHaulFrame
+  - type: WGHaulFrame
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): spall liner.
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_combat.rsi
   #- type: Item # Forge-change
@@ -59,14 +59,14 @@
   description: An old model of USSP combat suit that is still in use on the front lines. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFPainDampener
+  - type: WGPainDampener
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): sealed layer.
-  - type: WFWoundWard
-    examine: wf-armor-spec-sealed-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
     blocks:
-    - WFWolfmedChemicalBurnWound
-    - WFWolfmedFrostbiteWound
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_combat_light.rsi
   - type: Item
@@ -112,14 +112,14 @@
   description: An old model of USSP combat suit that is still in use on the front lines. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFBlastLiner
+  - type: WGBlastLiner
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): sealed layer.
-  - type: WFWoundWard
-    examine: wf-armor-spec-sealed-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
     blocks:
-    - WFWolfmedChemicalBurnWound
-    - WFWolfmedFrostbiteWound
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_combat_light_officer.rsi
   - type: Item
@@ -165,10 +165,10 @@
   description: A new prototype combat suit using the old L-10 as a baseline. It has an integrated mass scanner in its helmet. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # Forge-Change-Start: a trait combination of its own
-  - type: WFSuitThrusters
+  - type: WGSuitThrusters
   # Forge-Change-End
   # WOLFGATE(ArmorSpecialization): pain dampener.
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_combat_lightmk2.rsi
   - type: Item
@@ -213,11 +213,11 @@
   description: A highly decorated hardsuit with upgraded mobility and lighter, higher-quality armor plates, for conveying orders quickly on the front line, or for staying cool on parade. # WOLFGATE(ArmorBalance): grammar pass.
   components:
   # WOLFGATE(ArmorSpecialization): concussion ward and pain dampener.
-  - type: WFWoundWard
-    examine: wf-armor-spec-concussion-ward-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
     blocks:
-    - WFWolfmedConcussionWound
-  - type: WFPainDampener
+    - WGWolfmedConcussionWound
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_commissar_parade.rsi
   - type: Item
@@ -264,14 +264,14 @@
   components:
   # WOLFGATE(ArmorSpecialization): concussion ward and pain dampener.
   # Forge-Change-Start: a trait combination of its own
-  - type: WFWoundWard
-    examine: wf-armor-spec-overseer-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-overseer-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
-    - WFWolfmedConcussionWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+    - WGWolfmedConcussionWound
   # Forge-Change-End
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/ussp_officer_combat.rsi
   #- type: Item # Forge-change

@@ -1,0 +1,31 @@
+- type: job
+  id: WGAsfFieldResearcher
+  name: wg-asf-job-field-researcher
+  description: wg-asf-job-field-researcher-description
+  playTimeTracker: JobWGAsfFieldResearcher
+  setPreference: false # Forge-Change: job disabled
+  startingGear: WGAsfFieldResearcherGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: JobIconWGAsfFieldResearcher
+  supervisors: wg-asf-job-supervisors-envoy
+  assignedCompany: WGAsf
+  canBeAntag: false
+  weight: 20
+  displayWeight: 20
+  accessGroups:
+  - GeneralAccess
+  - WGAsfResearch
+
+- type: startingGear
+  id: WGAsfFieldResearcherGear
+  equipment:
+    shoes: WGAsfClothingShoesBoots
+    ears: WGAsfClothingHeadset
+    id: WGAsfFieldResearcherPDA
+    outerClothing: WGAsfClothingOuterCoatLab
+  storage:
+    back:
+    - RadioHandheldNF
+    - HandheldHealthAnalyzer
+    - AnomalyScanner

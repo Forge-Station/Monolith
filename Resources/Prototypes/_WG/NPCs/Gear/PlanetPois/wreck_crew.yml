@@ -1,0 +1,65 @@
+- type: startingGear
+  id: WGWreckCrewGearVerdaFarmer
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitHydroponics
+    outerClothing: ClothingOuterApronBotanist
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearVerdaHauler
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCargo
+    outerClothing: ClothingOuterVestHazard
+    head: ClothingHeadHatHardhatYellow
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearMerakDrifter
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+    outerClothing: ClothingOuterCoatBomber
+    head: ClothingHeadHatCowboyBrown
+    eyes: ClothingEyesGlassesSunglasses
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearMerakHauler
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorOrange
+    neck: ClothingNeckScarfStripedRed
+    head: ClothingHeadBandRed
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearFervidus
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitAtmos
+    outerClothing: ClothingOuterSuitFire
+    head: ClothingHeadHelmetFire
+    mask: ClothingMaskGas
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearThrascias
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorGrey
+    outerClothing: ClothingOuterWinterMiner
+    head: ClothingHeadHatHoodWinterDefault
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesBootsWinter
+- type: startingGear
+  id: WGWreckCrewGearAerumnaMiner
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    outerClothing: ClothingOuterHardsuitSalvage
+    mask: ClothingMaskBreath
+    shoes: ClothingShoesBootsWork
+- type: startingGear
+  id: WGWreckCrewGearAerumnaScientist
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitScientist
+    outerClothing: ClothingOuterCoatLab
+    mask: ClothingMaskBreath
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WGWreckCrewGearCarcinoma
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMedicalDoctor
+    mask: ClothingMaskGas
+    gloves: ClothingHandsGlovesColorBlack
+    shoes: ClothingShoesColorBlack

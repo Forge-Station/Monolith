@@ -156,7 +156,7 @@
         - id: ClothingShoesCult
       # WOLFGATE(WolfChem) START: neuroware sticks turn up in maintenance lockers
       - !type:NestedSelector
-        tableId: WFNeurowareStickLoot
+        tableId: WGNeurowareStickLoot
       # WOLFGATE END
       # Gloves
       - !type:GroupSelector

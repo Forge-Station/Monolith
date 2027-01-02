@@ -1,0 +1,36 @@
+# Dead growth gets flesh names so the planet map doesn't paint the grove edges as vegetation.
+- type: entity
+  id: WGFleshSnagMahogany
+  parent: NebulaTreeDeadMahogany
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.
+
+- type: entity
+  id: WGFleshSnagYew
+  parent: NebulaTreeDeadYew
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.
+
+- type: entity
+  id: WGFleshSnagWalnut
+  parent: NebulaTreeDeadWalnut
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.
+
+- type: entity
+  id: WGFleshSnagBarren
+  parent: ShiptestTreeDeadBarren
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.
+
+- type: entity
+  id: WGFleshSnagBurnedOne
+  parent: CoyoteFloraBurnedtree1
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.
+
+- type: entity
+  id: WGFleshSnagBurnedThree
+  parent: CoyoteFloraBurnedtree3
+  name: withered limb
+  description: A dead trunk, stripped and stiff. Whatever grew it has moved on.

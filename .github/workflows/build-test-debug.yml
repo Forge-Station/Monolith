@@ -99,36 +99,36 @@ jobs:
         - core-b
         include:
         - shard: forge-wolfmed-core-a
-          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
         - shard: forge-wolfmed-core-b
-          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ 'Tests[.]_WF[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.]Wolfmed[.]' && test !~ 'Tests[.]_WG[.]Wolfmed[.]Scenarios[.]' && test !~ 'Tests[.]_WG[.]Wolfmed[.]Wolfmed[A-L]' && test !~ ShipyardTest"
         - shard: forge-wolfmed-scenarios
-          where: "test =~ 'Tests[.]_WF[.]Wolfmed[.]Scenarios[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.]Wolfmed[.]Scenarios[.]' && test !~ ShipyardTest"
         # Whole worlds built per test: split Planets from PlanetPois/Caverns/LivingWorld so each fits in runner memory.
         - shard: forge-planets
-          where: "test =~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.]Planets[.]' && test !~ ShipyardTest"
         - shard: forge-world
-          where: "test =~ 'Tests[.]_WF[.](Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]' && test !~ 'Tests[.]_WF[.]Planets[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.](Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw)[.]' && test !~ 'Tests[.]_WG[.]Planets[.]' && test !~ ShipyardTest"
         - shard: forge-combat-a
-          where: "test =~ 'Tests[.]_WF[.](Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|Xenonids)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.](Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|Xenonids)[.]' && test !~ ShipyardTest"
         - shard: forge-combat-b
-          where: "test =~ 'Tests[.]_WF[.](ReaverCampaign|SectorControl)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.](ReaverCampaign|SectorControl)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-a
-          where: "test =~ 'Tests[.]_WF[.][A-M]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.][A-M]' && test !~ 'Tests[.]_WG[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-b
-          where: "test =~ 'Tests[.]_WF[.][N-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.][N-S]' && test !~ 'Tests[.]_WG[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-rest-c
-          where: "test =~ 'Tests[.]_WF[.]' && test !~ 'Tests[.]_WF[.][A-S]' && test !~ 'Tests[.]_WF[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.]' && test !~ 'Tests[.]_WG[.][A-S]' && test !~ 'Tests[.]_WG[.](Wolfmed|Planet[A-Za-z]*|Caverns|LivingWorld|SandMaw|Encounters|NpcCrew|NpcIntents|NpcFacing|AdsIncursion|ReaverCampaign|SectorControl|Xenonids|WildSlimes|Xenobiology|RoundSetup)[.]' && test !~ ShipyardTest"
         - shard: forge-xenobiology
-          where: "test =~ 'Tests[.]_WF[.](WildSlimes|Xenobiology)[.]' && test !~ ShipyardTest"
+          where: "test =~ 'Tests[.]_WG[.](WildSlimes|Xenobiology)[.]' && test !~ ShipyardTest"
         # Upstream and other forks, plus RoundSetup; Content.Tests runs once on core-a.
         - shard: core-presets
           where: "test =~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
         - shard: core-a
-          where: "test !~ 'Tests[.]_WF[.]' && test =~ 'Tests[.][A-M]' && test !~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
+          where: "test !~ 'Tests[.]_WG[.]' && test =~ 'Tests[.][A-M]' && test !~ 'Tests[.]GameRules[.]AllGamePresetsStartTest[.]' && test !~ ShipyardTest"
           unit: true
         - shard: core-b
-          where: "((test !~ 'Tests[.]_WF[.]' && test !~ 'Tests[.][A-M]') || test =~ 'Tests[.]_WF[.]RoundSetup[.]') && test !~ ShipyardTest"
+          where: "((test !~ 'Tests[.]_WG[.]' && test !~ 'Tests[.][A-M]') || test =~ 'Tests[.]_WG[.]RoundSetup[.]') && test !~ ShipyardTest"
     # Past the 25 minute hang timeout below, only a lost runner is still going.
     timeout-minutes: 45
     # WOLFGATE END
@@ -184,7 +184,7 @@ jobs:
     # A shard that peaks past the runner's memory slows down instead of losing the runner.
     - name: Add swap
       run: |
-        swap=/mnt/wf.swap
+        swap=/mnt/wg.swap
         sudo fallocate -l 6G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap" \
           || echo "::warning::No swap added"
         free -m
@@ -211,7 +211,7 @@ jobs:
         $env:DOTNET_GCHeapHardLimit = '0x2A0000000'
         New-Item -ItemType Directory -Force test_results | Out-Null
         $stop = "$env:RUNNER_TEMP/memory_watch.stop"
-        try { Start-Process bash -ArgumentList @("Tools/_WF/Ci/memory_watch.sh", $stop) -NoNewWindow } catch { Write-Host "No memory watcher: $_" }
+        try { Start-Process bash -ArgumentList @("Tools/_WG/Ci/memory_watch.sh", $stop) -NoNewWindow } catch { Write-Host "No memory watcher: $_" }
         dotnet test --no-build --configuration DebugOpt Content.IntegrationTests/Content.IntegrationTests.csproj --blame-hang-timeout 25m --blame-hang-dump-type none --results-directory "$(pwd)/test_results/blame" -- "NUnit.Where=$env:SHARD_WHERE" NUnit.AssemblySelectLimit=100000 NUnit.ConsoleOut=0 NUnit.MapWarningTo=Failed NUnit.TestOutputXml="logs" NUnit.WorkDirectory="$(pwd)/test_results"
         $code = $LASTEXITCODE
         New-Item -ItemType File -Force $stop | Out-Null

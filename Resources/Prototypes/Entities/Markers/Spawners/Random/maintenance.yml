@@ -119,7 +119,7 @@
       - id: RubberChicken
       # WOLFGATE(WolfChem) START: neuroware sticks turn up in maintenance
       - !type:NestedSelector
-        tableId: WFNeurowareStickLoot
+        tableId: WGNeurowareStickLoot
       # WOLFGATE END
       # Cult
       - !type:AllSelector

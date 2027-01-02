@@ -67,7 +67,7 @@
 | `ShieldGeneratorForgeTSFHeavy` | tier 3 | 118 800 | 2 178 | 55 | 1.06 | 58 310/174 960 | 63 | 0.4 |
 | `ShieldGeneratorForgeEmpireHeavy` | tier 3 | 118 800 | 2 178 | 55 | 1.06 | 58 310/174 960 | 63 | 0.4 |
 | `ShieldGeneratorMedium` | ADS/TSF ONLY  SCI VOUCHER SHIPS ONLY | 125 000 | 1 250 | 100 | 1.05 | 40 000/120 000 | 80 | 0.5 |
-| `WFReaverHubShieldGenerator` | REAVER HUB | 125 000 | 1 250 | 100 | 1.05 | 40 000/120 000 | 80 | 0.5 |
+| `WGReaverHubShieldGenerator` | REAVER HUB | 125 000 | 1 250 | 100 | 1.05 | 40 000/120 000 | 80 | 0.5 |
 | `ShieldGeneratorFSG275P` | tier 2  partial absorption | 130 000 | 780 | 167 | 1.04 | 42 000/122 000 | 100 | 0.5 |
 | `ShieldGeneratorPOIBio` | POI ONLY | 150 000 | 650 | 231 | 1 | 80 000/150 000 | 65 | 0.0 |
 | `ShieldGeneratorFSG420` | tier 3 | 180 000 | 1 800 | 100 | 1.06 | 60 000/180 000 | 120 | 0.4 |
@@ -85,10 +85,10 @@
 | `ShieldGeneratorForgeEmpirePrismatic` | tier 3 | 257 400 | 1 584 | 162 | 1.05 | 71 280/213 840 | 112 | 0.4 |
 | `ShieldGeneratorFSG870R` | tier 4 | 264 000 | 3 540 | 75 | 1.05 | 82 000/246 000 | 170 | 0.4 |
 | `ShieldGeneratorPOI` | POI ONLY | 300 000 | 3 000 | 100 | 1 | 100 000/300 000 | 200 | 0.0 |
-| `WFAsfShieldGenerator` | POI ONLY | 300 000 | 3 000 | 100 | 1 | 100 000/300 000 | 200 | 0.0 |
+| `WGAsfShieldGenerator` | POI ONLY | 300 000 | 3 000 | 100 | 1 | 100 000/300 000 | 200 | 0.0 |
 | `ShieldGeneratorFSG900P` | tier 4 | 390 000 | 2 250 | 173 | 0.97 | 100 000/300 000 | 240 | 0.3 |
 | `ShieldGeneratorFSG950M` | tier 4 | 465 000 | 1 020 | 456 | 0.93 | 118 000/354 000 | 200 | 0.3 |
-| `WFLatticeAnchorShield` | Lattice | 500 000 | 2 000 | 250 | 1 | 80 000/150 000 | 30 | 0.0 |
+| `WGLatticeAnchorShield` | Lattice | 500 000 | 2 000 | 250 | 1 | 80 000/150 000 | 30 | 0.0 |
 | `ShieldGeneratorForgeMedusaVeil` | tier 5  Leviathan | 560 000 | 3 000 | 187 | 1.02 | 120 000/360 000 | 170 | 0.35 |
 | `ShieldGeneratorForgeWormCoil` | tier 5  Leviathan | 580 000 | 2 800 | 207 | 1.0 | 125 000/375 000 | 180 | 0.25 |
 | `ShieldGeneratorForgeDrakeMantle` | tier 5  Leviathan | 650 000 | 5 200 | 125 | 0.95 | 130 000/390 000 | 140 | 0.35 |
@@ -97,7 +97,7 @@
 
 ## 2. Корабельные орудия
 
-Источники: `_Mono/Entities/SpaceArtillery/**`, `_Forge/Entities/Objects/ShuttleWeapons/**`, `_WF/**`.
+Источники: `_Mono/Entities/SpaceArtillery/**`, `_Forge/Entities/Objects/ShuttleWeapons/**`, `_WG/**`.
 Варианты `Portable`, `Infinite`, `Station` опущены (отличаются скоростью снаряда/магазином).
 
 ### Таблица корабельных орудий (по убыванию устойчивого DPS по щиту)
@@ -135,12 +135,12 @@
 | `WeaponTurretAdderScattercannon` | 250 | 80 | 5/s | 400 | 15 | — / — / — / — |
 | `WeaponTurretScythe` | 40000 | 251 | burst 3@20/s cd2 | 359 | 300 | — / — / — / — |
 | `WeaponTurretVanyk` | 4000 | 439 | 0.8/s | 351 |  | — / — / — / — |
-| `WFAsfTurretFlutter` | 3500 | 250 | burst 3@12/s cd2 | 346 | 300 | — / — / — / — |
-| `WFLatticeWardenLance` | 0 | 161 | burst 10@10/s cd4 | 329 | 100 | — / — / — / — |
+| `WGAsfTurretFlutter` | 3500 | 250 | burst 3@12/s cd2 | 346 | 300 | — / — / — / — |
+| `WGLatticeWardenLance` | 0 | 161 | burst 10@10/s cd4 | 329 | 100 | — / — / — / — |
 | `WeaponTurretTartarus` | 175000 | 721 | 0.4/s | 288 | 5000 | — / — / — / — |
 | `WeaponTurretFragment` | 20000 | 270 | 1/s | 270 | 1000 | — / — / — / — |
 | `WeaponTurretDravonFlak` | 900 | 177 | 1.5/s | 266 |  | — / — / — / — |
-| `WFAsfTurretHummingbird` | 17500 | 570 | 0.4/s | 228 | 10000 | — / — / — / — |
+| `WGAsfTurretHummingbird` | 17500 | 570 | 0.4/s | 228 | 10000 | — / — / — / — |
 | `WeaponTurretSunder` | 30000 | 185 | 1.2/s | 222 | 500 | — / — / — / — |
 | `WeaponTurretType241` | 50000 | 114 | burst 136@13/s cd60 | 220 | 300 | — / — / — / — |
 | `WeaponTurretCyrexaHomingCluster` | 15000 | 1014 | burst 2@2/s cd10 | 193 |  | — / — / — / — |

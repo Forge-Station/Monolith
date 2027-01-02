@@ -1,5 +1,5 @@
-using Content.Shared._WF.Xenonids.Maturing;
-using Content.Shared._WF.Xenonids.Rank;
+using Content.Shared._WG.Xenonids.Maturing;
+using Content.Shared._WG.Xenonids.Rank;
 using Content.Shared.Mind;
 using Content.Shared.NameModifier.EntitySystems;
 using Content.Shared.Roles;

@@ -1,6 +1,6 @@
 #nullable enable
 using System.Linq;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.Shipyard;
 using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;

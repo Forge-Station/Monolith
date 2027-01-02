@@ -1,9 +1,0 @@
-- type: startingGear
-  id: WFDrydockDockmasterGear
-  equipment:
-    jumpsuit: ClothingUniformJumpsuitChiefEngineer
-    outerClothing: ClothingOuterVestHazard
-    head: ClothingHeadHatHardhatOrange
-    ears: ClothingHeadsetEngineering
-    shoes: ClothingShoesBootsWork
-    gloves: ClothingHandsGlovesColorBlack

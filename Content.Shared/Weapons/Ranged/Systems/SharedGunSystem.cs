@@ -27,7 +27,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Content.Shared.Whitelist;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
-using Content.Shared._WF.Tether.Harpoon; // WOLFGATE: manned turret gun relay
+using Content.Shared._WG.Tether.Harpoon; // WOLFGATE: manned turret gun relay
 using Content.Shared.Weapons.Hitscan.Events;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
@@ -149,7 +149,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     private void OnShootRequest(RequestShootEvent msg, EntitySessionEventArgs args)
     {
         // WOLFGATE: one path for both sides that links predicted projectiles. ShootRequested (with the mech and
-        // Goob burst-target handling that used to live here) is in _WF/Weapons/Ranged/Systems/SharedGunSystem.Prediction.cs.
+        // Goob burst-target handling that used to live here) is in _WG/Weapons/Ranged/Systems/SharedGunSystem.Prediction.cs.
         // The client already fired this shot from GunSystem.Update on its first-time tick, so it only replays it here.
         if (_netManager.IsClient && Timing.IsFirstTimePredicted)
             return;

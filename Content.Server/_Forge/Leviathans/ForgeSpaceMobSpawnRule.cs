@@ -1,4 +1,4 @@
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Server.StationEvents.Events;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Map;
@@ -26,7 +26,7 @@ public sealed partial class ForgeSpaceMobSpawnRuleComponent : Component
 
 public sealed partial class ForgeSpaceMobSpawnRule : StationEventSystem<ForgeSpaceMobSpawnRuleComponent>
 {
-    [Dependency] private readonly WFSectorTerritorySystem _territory = default!;
+    [Dependency] private readonly WGSectorTerritorySystem _territory = default!;
 
     protected override void Started(
         Entity<ForgeSpaceMobSpawnRuleComponent, GameRuleComponent> rule,

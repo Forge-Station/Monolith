@@ -1,5 +1,5 @@
 using Content.Client._Forge.Shuttles.UI;
-using Content.Shared._WF.ShipAccess;
+using Content.Shared._WG.ShipAccess;
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Events;
 using JetBrains.Annotations;
@@ -35,17 +35,17 @@ public sealed class PoiCaptureConsoleBoundUserInterface : BoundUserInterface
 
         // Forge: the Access tab speaks the shuttle console's ship access messages on this console's key.
         var access = _window.Access;
-        access.ModeChanged += mode => SendMessage(new WFShipAccessSetModeMessage(mode));
-        access.LockedChanged += locked => SendMessage(new WFShipAccessSetLockedMessage(locked));
-        access.AddRequested += target => SendMessage(new WFShipAccessAddPlayerMessage(target));
-        access.RemoveRequested += key => SendMessage(new WFShipAccessRemoveMessage(key));
-        access.BuilderChanged += (key, builder) => SendMessage(new WFShipAccessSetBuilderMessage(key, builder));
-        access.DoorRuleChanged += (door, rule) => SendMessage(new WFShipAccessSetDoorRuleMessage(door, rule));
-        access.AllDoorRulesChanged += rule => SendMessage(new WFShipAccessSetAllDoorRulesMessage(rule));
-        access.DoorPlayerChanged += (door, key, listed) => SendMessage(new WFShipAccessSetDoorPlayerMessage(door, key, listed));
-        access.CodesRequested += () => SendMessage(new WFShipAccessRequestCodesMessage());
-        access.ShipCodeChanged += code => SendMessage(new WFShipAccessSetShipCodeMessage(code));
-        access.DoorCodeChanged += (door, code) => SendMessage(new WFShipAccessSetDoorCodeMessage(door, code));
+        access.ModeChanged += mode => SendMessage(new WGShipAccessSetModeMessage(mode));
+        access.LockedChanged += locked => SendMessage(new WGShipAccessSetLockedMessage(locked));
+        access.AddRequested += target => SendMessage(new WGShipAccessAddPlayerMessage(target));
+        access.RemoveRequested += key => SendMessage(new WGShipAccessRemoveMessage(key));
+        access.BuilderChanged += (key, builder) => SendMessage(new WGShipAccessSetBuilderMessage(key, builder));
+        access.DoorRuleChanged += (door, rule) => SendMessage(new WGShipAccessSetDoorRuleMessage(door, rule));
+        access.AllDoorRulesChanged += rule => SendMessage(new WGShipAccessSetAllDoorRulesMessage(rule));
+        access.DoorPlayerChanged += (door, key, listed) => SendMessage(new WGShipAccessSetDoorPlayerMessage(door, key, listed));
+        access.CodesRequested += () => SendMessage(new WGShipAccessRequestCodesMessage());
+        access.ShipCodeChanged += code => SendMessage(new WGShipAccessSetShipCodeMessage(code));
+        access.DoorCodeChanged += (door, code) => SendMessage(new WGShipAccessSetDoorCodeMessage(door, code));
 
         _window.SetConsole(Owner, EntMan.GetComponentOrNull<TransformComponent>(Owner)?.GridUid);
     }

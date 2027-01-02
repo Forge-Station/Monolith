@@ -505,7 +505,7 @@ public enum LogType
     /// <summary>
     /// Anatomy organs and settings.
     /// </summary>
-    WFAnatomy = 12490, // WOLFGATE - anatomy organs and settings
+    WGAnatomy = 12490, // WOLFGATE - anatomy organs and settings
 
     /// <summary>
     /// A rotary phone call was started, answered or hung up.

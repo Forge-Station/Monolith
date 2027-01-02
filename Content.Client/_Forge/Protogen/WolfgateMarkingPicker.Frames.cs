@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Client._WF.Stylesheets;
+using Content.Client._WG.Stylesheets;
 using Content.Shared._Forge.Protogen;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Prototypes;
@@ -8,7 +8,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Utility;
 
 // A partial of the marking picker, so it has to share the picker's namespace.
-namespace Content.Client._WF.Humanoid;
+namespace Content.Client._WG.Humanoid;
 
 /// <summary>
 /// Body frame picker for Protogen. A frame is one of the former subspecies: picking it switches the character to

@@ -1,0 +1,37 @@
+
+- type: guideEntry
+  id: WGLoreChoir
+  name: wg-lore-entry-choir
+  lore: true # Forge-Change: WGLoreForbidden parent was not ported
+  text: "/ServerInfo/_WG/LoreBook/Threats/Choir.xml"
+  unease: 0.35
+
+- type: guideEntry
+  id: WGLatticeGuide
+  name: guide-entry-wg-lattice
+  text: "/ServerInfo/_WG/Lattice/Guidebook/Lattice.xml"
+  priority: 9
+
+# A Lore button on examine for the Lattice's things.
+- type: wgLoreLink
+  id: WGLoreLinkLattice
+  entry: WGLoreLattice
+  entities:
+  - WGLatticeAnchorCoreAlpha
+  - WGLatticeAnchorCoreBeta
+  - WGLatticeAnchorCoreGamma
+  - WGLatticeAnchorCoreDelta
+  - WGLatticeAnchorCoreEpsilon
+  - WGLatticeAnchorCoreZeta
+  - WGLatticeAnchorShield
+  - WGLatticeRelayAnchor
+  - WGFlatpackLatticeRelay
+
+- type: wgLoreLink
+  id: WGLoreLinkUnmooring
+  entry: WGLoreUnmooring
+  entities:
+  - WGMaterialExoticMatter
+  - WGLatticeStabiliser
+  - WGFlatpackLatticeStabiliser
+  - WGLatticeCharm

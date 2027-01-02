@@ -79,7 +79,7 @@ binds:
   type: State
   key: F
 # WOLFGATE(LandingGuide): landing guide toggle while piloting
-- function: WFToggleLandingGuide
+- function: WGToggleLandingGuide
   type: State
   key: J
 - function: CameraRotateLeft

@@ -118,17 +118,17 @@ public sealed record SalvageMissionParams : IComparable<SalvageMissionParams>
     [ViewVariables(VVAccess.ReadWrite)] public DifficultyRating Difficulty;
 
     // WOLFGATE(PlanetExpeditions) START: shared on-demand planet missions
-    [ViewVariables] public string? WfSite;
-    [ViewVariables] public string? WfWorld;
+    [ViewVariables] public string? WgSite;
+    [ViewVariables] public string? WgWorld;
 
     /// <summary>Minutes added to the mission clock when the site continues one floor down.</summary>
-    [ViewVariables] public int WfExtraMinutes;
+    [ViewVariables] public int WgExtraMinutes;
 
     /// <summary>Surface prototype spawned when this shared offer is claimed.</summary>
-    [ViewVariables] public string? WfSurface;
+    [ViewVariables] public string? WgSurface;
 
     /// <summary>Another crew already claimed this shared offer.</summary>
-    [ViewVariables] public bool WfTaken;
+    [ViewVariables] public bool WgTaken;
     // WOLFGATE END
 
     public int CompareTo(SalvageMissionParams? other)

@@ -1,0 +1,70 @@
+# Prototypes/_WG/Remade/structures.yml wgRemadeGrowth WGRemadeNest
+- type: wgRemadeGrowth
+  id: WGRemadeNest
+  entity: WGRemadeNest
+  cost: 110
+  minStage: Rapture
+  site: Rear
+  weight: 1
+  maxAlive: 1
+  alivePerStage: 1
+  sameDistance: 8
+  workSeconds: 10
+  growSeconds: 150
+# Prototypes/_WG/Remade/roster.yml wgRemadeMob WGRemadeHopper
+- type: wgRemadeMob
+  id: WGRemadeHopper
+  entity: WGRemadeHopper
+  cost: 38
+  minStage: Growth
+  spawnWeight: 7
+  # A dead animal under 30 kg rises as this.
+  animalWeight: 1
+  animalMaxMass: 29.9
+# Prototypes/_WG/Remade/variants.yml wgRemadeMob WGRemadeHopperFennec
+- type: wgRemadeMob
+  id: WGRemadeHopperFennec
+  entity: WGRemadeHopperFennec
+  cost: 55
+  minStage: Growth
+  spawnWeight: 3.5
+# Prototypes/_WG/Remade/roster.yml wgRemadeMob WGRemadeLeaper
+- type: wgRemadeMob
+  id: WGRemadeLeaper
+  entity: WGRemadeLeaper
+  cost: 65
+  minStage: Growth
+  spawnWeight: 3
+  conversionWeight: 2
+  lightArmourAndLegs: true
+# Prototypes/_WG/Remade/roster.yml wgRemadeMob WGRemadeLurker
+- type: wgRemadeMob
+  id: WGRemadeLurker
+  entity: WGRemadeLurker
+  cost: 55
+  minStage: Harvest
+  # DS13 picks a lurker's look at 1 to 0.1 (plain, hound); the hound is in variants.yml.
+  spawnWeight: 1.82
+  # One of 30 kg or more rises as this.
+  animalWeight: 1
+  animalMinMass: 30
+# AI
+
+# Closes in until it sees the target from the hold range, then stands and lets its abilities fire, backing off when pressed.
+
+# Prototypes/_WG/Remade/roster.yml wgRemadeMob WGRemadeSpitter
+- type: wgRemadeMob
+  id: WGRemadeSpitter
+  entity: WGRemadeSpitter
+  cost: 45
+  minStage: Growth
+  spawnWeight: 4
+  conversionWeight: 3
+  conversionSex: Female
+# Prototypes/_WG/Remade/elites.yml wgRemadeMob WGRemadeTwitcher
+- type: wgRemadeMob
+  id: WGRemadeTwitcher
+  entity: WGRemadeTwitcher
+  cost: 150
+  minStage: Harvest
+  spawnWeight: 2.5

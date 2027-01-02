@@ -1,0 +1,82 @@
+
+# The Dynasty's frigate patrol.
+- type: wgEncounter
+  id: WGEncounterPdvFrigatePatrol
+  avoidStations: [ TSF, Caelestinus ]
+  name: wg-encounter-name-pdv-frigate-patrol
+  announcement: wg-encounter-announce-pdv-frigate-patrol
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Patrol
+  icon: Flag
+  cost: 4
+  weight: 0.4
+  minPlayers: 6
+  placement: Station
+  standoff: 900
+  cooldown: 5400
+  duration: 2400
+  ships:
+  - key: lead
+    navigation: WGCrewNavigationWarship
+    vessels: [ Kortik, Europa, Saintie ]
+    deckhands: 3
+    guards: 2
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    iffColor: "#ffae3d"
+    objectives:
+    - kind: Circle
+      target: "@origin"
+      range: 900
+  - key: wing
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 160, 0
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead
+  - key: wing2
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: -160, 0
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead

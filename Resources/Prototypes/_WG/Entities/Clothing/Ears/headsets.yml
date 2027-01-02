@@ -1,0 +1,88 @@
+- type: entity
+  parent: ClothingHeadsetGrey
+  id: WGCrewHeadset
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - WGEncryptionKeyCrewIntercom
+
+# The navies' crews wear their own services' headsets, with the faction channel's key beside the common ones.
+- type: entity
+  parent: ClothingHeadsetTsfmc
+  id: WGCrewHeadsetTsf
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyNfsd
+      - WGEncryptionKeyCrewIntercom
+
+- type: entity
+  parent: ClothingHeadsetFreelance
+  id: WGCrewHeadsetPdv
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyFreelance
+      - WGEncryptionKeyCrewIntercom
+
+- type: entity
+  parent: ClothingHeadsetUSSP
+  id: WGCrewHeadsetUssp
+  suffix: NPC crew
+  components:
+  - type: WGCrewRadio
+  - type: TelecomExempt
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyTraffic
+      - EncryptionKeyUssp
+      - WGEncryptionKeyCrewIntercom
+
+- type: entity
+  parent: WGCrewHeadset
+  id: WGAsfClothingHeadset
+  components:
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/science.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/science.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - WGAsfEncryptionKey
+
+- type: entity
+  parent: ClothingHeadset
+  id: ClothingHeadsetTsfCivilian
+  name: TSF radio
+  components:
+  - type: Sprite # Forge-Change: the item icon had no RSI
+    sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - EncryptionKeyCommon
+      - EncryptionKeyNfsd

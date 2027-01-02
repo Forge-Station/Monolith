@@ -1,0 +1,51 @@
+- type: wgAugment
+  id: WGAugmentCyberRightArm
+  name: wg-augment-cyber-arm
+  description: wg-augment-cyber-arm-desc
+  slot: RightArm
+  kind: Limb
+  part: WGAugmentRightArm
+  styled: true
+
+- type: wgAugment
+  id: WGAugmentJawsOfLifeRightArm
+  slot: RightArm
+  kind: Limb
+  part: JawsOfLifeRightArm
+  styled: true
+  price: 200000
+  implantSlots: 2
+  order: 10
+
+- type: wgAugment
+  id: WGAugmentRightMantisBlade
+  name: wg-augment-mantis-blade-right
+  description: wg-augment-mantis-blade-desc
+  icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon-mirrored }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: AutosurgeonRightMantisBladeMieyo
+  price: 800000
+
+- type: wgAugment
+  id: WGAugmentRightToolArm
+  name: wg-augment-tool-arm
+  description: wg-augment-tool-arm-desc
+  icon: { sprite: _WG/Augments/tool_arm.rsi, state: implant }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WGAutosurgeonRightToolArm
+  price: 300000
+
+- type: wgAugment
+  id: WGAugmentRightArmLaser
+  name: wg-augment-arm-laser
+  description: wg-augment-arm-laser-desc
+  icon: { sprite: _WG/Augments/arm_laser.rsi, state: icon }
+  slot: RightArm
+  kind: Upgrade
+  host: Synthetic
+  autosurgeon: WGAutosurgeonRightArmLaser
+  price: 1200000

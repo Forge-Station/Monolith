@@ -79,7 +79,7 @@ namespace Content.Server.NPC.Systems
         public void OnNPCMapInit(EntityUid uid, HTNComponent component, MapInitEvent args)
         {
             component.Blackboard.SetValue(NPCBlackboard.Owner, uid);
-            EntityManager.System<Content.Server._WF.PlanetNatives.WFPlanetNativeSystem>().TryMark(uid); // WOLFGATE(PlanetNatives): NPCs born on a planet leave each other alone.
+            EntityManager.System<Content.Server._WG.PlanetNatives.WGPlanetNativeSystem>().TryMark(uid); // WOLFGATE(PlanetNatives): NPCs born on a planet leave each other alone.
             WakeNPC(uid, component);
         }
 
@@ -192,9 +192,9 @@ namespace Content.Server.NPC.Systems
                 /// Forge-Change-Start: hooks lost when the vehicles were cut. Without them distant crews never reach their helm.
                 // WOLFGATE(NpcCrew): ship crews with something to do must work even without nearby player bodies.
                 // var hasNearbyPlayer = false;
-                var hasNearbyPlayer = EntityManager.System<Content.Server._WF.NpcCrew.Systems.WFCrewSleepSystem>().StaysAwake(npcUid);
+                var hasNearbyPlayer = EntityManager.System<Content.Server._WG.NpcCrew.Systems.WGCrewSleepSystem>().StaysAwake(npcUid);
                 // WOLFGATE(Waypoints): a helm on autopilot flies on with nobody living near, such as an admin ghost at it.
-                hasNearbyPlayer |= EntityManager.System<Content.Server._WF.Waypoints.WFWaypointSystem>().AutopilotEngaged(npcUid, htn);
+                hasNearbyPlayer |= EntityManager.System<Content.Server._WG.Waypoints.WGWaypointSystem>().AutopilotEngaged(npcUid, htn);
                 /// Forge-Change-End
 
                 var minDistance = htn.SleepPlayerCheckRangeOverride ?? _playerPauseDistance; // Mono

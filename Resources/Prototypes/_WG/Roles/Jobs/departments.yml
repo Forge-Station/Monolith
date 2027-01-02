@@ -1,0 +1,12 @@
+- type: department
+  id: WGAsf
+  name: wg-asf-department
+  description: wg-asf-department-description
+  color: "#A66BE0"
+  weight: 60
+  roles:
+  - WGAsfEnvoy
+  - WGAsfEnforcer
+  - WGAsfFieldResearcher
+  - WGAsfColonist
+  primary: false

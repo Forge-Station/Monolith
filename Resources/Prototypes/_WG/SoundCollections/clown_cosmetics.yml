@@ -1,0 +1,7 @@
+- type: soundCollection
+  id: WGFootstepBoots
+  files:
+  - /Audio/_WG/ClownCosmetics/Footsteps/boots1.ogg
+  - /Audio/_WG/ClownCosmetics/Footsteps/boots2.ogg
+  - /Audio/_WG/ClownCosmetics/Footsteps/boots3.ogg
+  - /Audio/_WG/ClownCosmetics/Footsteps/boots4.ogg

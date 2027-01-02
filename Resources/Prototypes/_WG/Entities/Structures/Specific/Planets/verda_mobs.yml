@@ -1,0 +1,64 @@
+- type: entity
+  id: WGFaunaVerdaMeadow
+  parent: MarkerBase
+  name: verda meadow wildlife spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaMeadow
+- type: entity
+  id: WGFaunaVerdaWoods
+  parent: MarkerBase
+  name: verda woodland wildlife spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaWoods
+- type: entity
+  id: WGFaunaVerdaBees
+  parent: MarkerBase
+  name: verda bee spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaBees
+- type: entity
+  id: WGFaunaVerdaGrass
+  parent: MarkerBase
+  name: verda tall grass spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaGrass
+- type: entity
+  id: WGFaunaVerdaShore
+  parent: MarkerBase
+  name: verda shore wildlife spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaShore
+- type: entity
+  id: WGFaunaVerdaScar
+  parent: MarkerBase
+  name: verda scar wildlife spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaScar
+- type: entity
+  id: WGFaunaVerdaRatKing
+  parent: MarkerBase
+  name: verda rat king spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaRatKing
+- type: entity
+  id: WGFaunaVerdaSnow
+  parent: MarkerBase
+  name: verda highland wildlife spawner
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WGPlanetFaunaSpawner
+    table: WGFaunaVerdaSnow

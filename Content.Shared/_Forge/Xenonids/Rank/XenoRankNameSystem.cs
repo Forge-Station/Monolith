@@ -1,6 +1,6 @@
-using Content.Shared._WF.Xenonids.Maturing;
-using Content.Shared._WF.Xenonids.Name;
-using Content.Shared._WF.Xenonids.Rank;
+using Content.Shared._WG.Xenonids.Maturing;
+using Content.Shared._WG.Xenonids.Name;
+using Content.Shared._WG.Xenonids.Rank;
 using Content.Shared.NameModifier.EntitySystems;
 
 namespace Content.Shared._Forge.Xenonids.Rank;

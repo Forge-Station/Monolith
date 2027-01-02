@@ -1,0 +1,16 @@
+# Thin POI layout for planets spawned when an expedition is claimed. One clearable site, no settlements.
+- type: wgPlanetPoiTable
+  id: WGPoisExpeditionMission
+  minCount: 1
+  maxCount: 1
+  spacing: 48
+  edgeMargin: 48
+  centreClear: 32
+  footprint: 24
+  difficulty: Moderate
+  entries:
+  - dungeon: WGPoiAsclepiuResearch
+    name: wg-poi-expedition-site
+    connection: Isolated
+    minCount: 1
+    maxCount: 1

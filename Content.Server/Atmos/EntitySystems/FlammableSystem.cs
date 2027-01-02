@@ -440,7 +440,7 @@ namespace Content.Server.Atmos.EntitySystems
             }
             _fireEvents.Clear();
 
-            if (WfSkipSweep()) // WOLFGATE(Dormancy): the once-a-second sweep runs ten times a second, not every tick.
+            if (WgSkipSweep()) // WOLFGATE(Dormancy): the once-a-second sweep runs ten times a second, not every tick.
                 return;
 
             var curTime = _timing.CurTime;

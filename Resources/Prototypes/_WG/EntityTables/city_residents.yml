@@ -1,0 +1,10 @@
+# Mostly ordinary residents, with the odd dealer, conspiracy nut or stalker among them.
+- type: entityTable
+  id: WGCityResidents
+  table: !type:GroupSelector
+    children:
+    - id: WGCityResident
+      weight: 17
+    - !type:NestedSelector
+      tableId: WGStrangersHouse
+      weight: 3

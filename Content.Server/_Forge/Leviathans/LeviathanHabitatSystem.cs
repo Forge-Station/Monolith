@@ -1,8 +1,8 @@
 using System.Linq;
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Shared._Forge.Leviathans;
 using Content.Shared._Forge.Leviathans.Components;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
@@ -21,13 +21,13 @@ public sealed class LeviathanHabitatSystem : EntitySystem
     [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly MobStateSystem _mobState = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly WFSectorTerritorySystem _territory = default!;
+    [Dependency] private readonly WGSectorTerritorySystem _territory = default!;
 
     private static readonly TimeSpan SyncInterval = TimeSpan.FromSeconds(2);
 
     private TimeSpan _nextSync;
-    private readonly HashSet<WFSectorCell> _cells = new();
-    private readonly HashSet<WFSectorCell> _lastSent = new();
+    private readonly HashSet<WGSectorCell> _cells = new();
+    private readonly HashSet<WGSectorCell> _lastSent = new();
     private MapId _lastMap = MapId.Nullspace;
     private float _lastCellSize;
 
@@ -92,7 +92,7 @@ public sealed class LeviathanHabitatSystem : EntitySystem
             if (xform.MapID != map || _mobState.IsDead(uid, mob))
                 continue;
 
-            _cells.Add(WFSectorHex.CellOf(_transform.GetWorldPosition(xform), cellSize));
+            _cells.Add(WGSectorHex.CellOf(_transform.GetWorldPosition(xform), cellSize));
         }
 
         if (!force

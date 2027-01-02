@@ -1,7 +1,7 @@
 using Content.Server._Forge.PlanetExpeditions;
-using Content.Server._WF.PlanetExpeditions;
-using Content.Server._WF.Planets;
-using Content.Server._WF.Planets.Hop;
+using Content.Server._WG.PlanetExpeditions;
+using Content.Server._WG.Planets;
+using Content.Server._WG.Planets.Hop;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
@@ -21,7 +21,7 @@ public sealed partial class SalvageSystem
     private static readonly TimeSpan ForgeWorldLifetime = TimeSpan.FromHours(1);
     private static readonly TimeSpan ForgeWorldEmptyDelay = TimeSpan.FromMinutes(2);
 
-    private readonly List<(EntityUid Station, WFPlanetExpeditionActive Active)> _forgeLingering = new();
+    private readonly List<(EntityUid Station, WGPlanetExpeditionActive Active)> _forgeLingering = new();
     private readonly HashSet<EntityUid> _forgeWarnedWorlds = new();
 
     /// <summary>Worlds past their time that are only waiting for the players to leave.</summary>
@@ -41,7 +41,7 @@ public sealed partial class SalvageSystem
         _forgeNextWorldRecheck = TimeSpan.Zero;
     }
 
-    private void ForgeKeepWorld(EntityUid station, WFPlanetExpeditionActive active)
+    private void ForgeKeepWorld(EntityUid station, WGPlanetExpeditionActive active)
     {
         var latest = _timing.CurTime + ForgeWorldLifetime;
         if (active.EndTime > latest)
@@ -51,7 +51,7 @@ public sealed partial class SalvageSystem
         ForgeCloseWorld(active);
 
         var minutes = (int) Math.Ceiling(Math.Max(0, (active.EndTime - _timing.CurTime).TotalMinutes));
-        WfAnnounce(station, active, Loc.GetString("forge-expedition-world-stays", ("minutes", minutes)));
+        WgAnnounce(station, active, Loc.GetString("forge-expedition-world-stays", ("minutes", minutes)));
     }
 
     private void ForgeUpdateLingeringWorlds()
@@ -103,7 +103,7 @@ public sealed partial class SalvageSystem
     }
 
     /// <summary>Deletes a claim's own world now, or keeps it until the last player has left it.</summary>
-    private void ForgeDisposeWorld(EntityUid station, WFPlanetExpeditionActive active)
+    private void ForgeDisposeWorld(EntityUid station, WGPlanetExpeditionActive active)
     {
         // A borrowed sector world always stays.
         if (!active.OwnsWorld)
@@ -121,23 +121,23 @@ public sealed partial class SalvageSystem
         ForgeAnnounceHeld(station, active);
     }
 
-    private void ForgeCloseWorld(WFPlanetExpeditionActive active)
+    private void ForgeCloseWorld(WGPlanetExpeditionActive active)
     {
-        if (TryComp<WFPlanetNetworkComponent>(active.Network, out var network) && !TerminatingOrDeleted(network.OrbitMap))
+        if (TryComp<WGPlanetNetworkComponent>(active.Network, out var network) && !TerminatingOrDeleted(network.OrbitMap))
             EnsureComp<ForgeClosedWorldComponent>(network.OrbitMap);
     }
 
-    private void ForgeAnnounceHeld(EntityUid station, WFPlanetExpeditionActive active)
+    private void ForgeAnnounceHeld(EntityUid station, WGPlanetExpeditionActive active)
     {
         if (_forgeHeldWorlds.Add(active.Network))
             ForgeAnnounceWorld(station, active, Loc.GetString("forge-expedition-world-held"));
     }
 
     /// <summary>The claiming station may be gone by now: a sold ship leaves its world behind.</summary>
-    private void ForgeAnnounceWorld(EntityUid station, WFPlanetExpeditionActive active, string text)
+    private void ForgeAnnounceWorld(EntityUid station, WGPlanetExpeditionActive active, string text)
     {
         if (!TerminatingOrDeleted(station))
-            WfAnnounce(station, active, text);
+            WgAnnounce(station, active, text);
     }
 
     /// <summary>True when this claim spawned the body and still has to delete it.</summary>
@@ -156,16 +156,16 @@ public sealed partial class SalvageSystem
     /// Whether deleting the world would hurt anyone: another claim flies to it, or a player is on one of its layers,
     /// falling or climbing between them, or aboard a hull hopping into them.
     /// </summary>
-    private bool ForgeWorldInUse(WFPlanetExpeditionActive active)
+    private bool ForgeWorldInUse(WGPlanetExpeditionActive active)
     {
-        var claims = EntityQueryEnumerator<WFPlanetExpeditionComponent>();
+        var claims = EntityQueryEnumerator<WGPlanetExpeditionComponent>();
         while (claims.MoveNext(out var claim))
         {
             if (claim.Active is { } other && other != active && other.Network == active.Network)
                 return true;
         }
 
-        if (!TryComp<WFPlanetNetworkComponent>(active.Network, out var network))
+        if (!TryComp<WGPlanetNetworkComponent>(active.Network, out var network))
             return false;
 
         var maps = new HashSet<EntityUid>(network.Layers);
@@ -186,11 +186,11 @@ public sealed partial class SalvageSystem
             if (xform.MapUid is { } map && maps.Contains(map))
                 return true;
 
-            return TryComp<WFPlanetHopComponent>(xform.GridUid, out var hop) && maps.Contains(hop.TargetMap);
+            return TryComp<WGPlanetHopComponent>(xform.GridUid, out var hop) && maps.Contains(hop.TargetMap);
         }
 
         // Connected players, alive or not; a ghost loses nothing with the world.
-        foreach (var session in _wfPlayers.Sessions)
+        foreach (var session in _wgPlayers.Sessions)
         {
             if (session.AttachedEntity is { } player && !HasComp<GhostComponent>(player) && OnWorld(Transform(player)))
                 return true;
@@ -207,14 +207,14 @@ public sealed partial class SalvageSystem
         return false;
     }
 
-    private void ForgeDeleteWorld(WFPlanetExpeditionActive active)
+    private void ForgeDeleteWorld(WGPlanetExpeditionActive active)
     {
         // A borrowed sector world always stays.
         if (!active.OwnsWorld)
             return;
 
         if (active.Network != default && !TerminatingOrDeleted(active.Network))
-            _wfNetworks.DeleteNetwork(active.Network);
+            _wgNetworks.DeleteNetwork(active.Network);
 
         if (active.Body != default && !TerminatingOrDeleted(active.Body))
             QueueDel(active.Body);

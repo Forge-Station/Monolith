@@ -1,0 +1,15 @@
+- type: entity
+  parent: Thruster
+  id: WGAsfThruster
+  suffix: ASF
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Structures/thruster.rsi
+
+- type: entity
+  parent: ThrusterLarge
+  id: WGAsfThrusterLarge
+  suffix: ASF
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Structures/thruster_large.rsi

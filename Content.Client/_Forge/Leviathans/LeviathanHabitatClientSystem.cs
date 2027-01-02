@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Shared._Forge.Leviathans;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.GameTicking;
 using Robust.Shared.Map;
 
@@ -15,9 +15,9 @@ public sealed class LeviathanHabitatClientSystem : EntitySystem
 
     public MapId Map { get; private set; } = MapId.Nullspace;
     public float CellSize { get; private set; } = 3000f;
-    public IReadOnlyList<WFSectorCell> Cells => _cells;
+    public IReadOnlyList<WGSectorCell> Cells => _cells;
 
-    private readonly List<WFSectorCell> _cells = new();
+    private readonly List<WGSectorCell> _cells = new();
     private readonly List<HabitatPaint> _paint = new();
 
     public override void Initialize()
@@ -42,8 +42,8 @@ public sealed class LeviathanHabitatClientSystem : EntitySystem
         var corners = new Vector2[6];
         foreach (var cell in _cells)
         {
-            WFSectorHex.Corners(cell, CellSize, corners);
-            var centre = WFSectorHex.Centre(cell, CellSize);
+            WGSectorHex.Corners(cell, CellSize, corners);
+            var centre = WGSectorHex.Centre(cell, CellSize);
             var triangles = new Vector2[18];
             var outline = new Vector2[12];
             for (var i = 0; i < 6; i++)
@@ -79,12 +79,12 @@ public sealed class LeviathanHabitatClientSystem : EntitySystem
 
     public readonly struct HabitatPaint
     {
-        public readonly WFSectorCell Cell;
+        public readonly WGSectorCell Cell;
         public readonly Vector2 Centre;
         public readonly Vector2[] Fill;
         public readonly Vector2[] Outline;
 
-        public HabitatPaint(WFSectorCell cell, Vector2 centre, Vector2[] fill, Vector2[] outline)
+        public HabitatPaint(WGSectorCell cell, Vector2 centre, Vector2[] fill, Vector2[] outline)
         {
             Cell = cell;
             Centre = centre;

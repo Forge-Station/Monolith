@@ -1,4 +1,0 @@
-- type: latheRecipe
-  parent: BaseIPCOrganRecipe
-  id: WFOrganRadCollector
-  result: WFOrganRadCollector

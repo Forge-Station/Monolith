@@ -1,0 +1,12 @@
+# The Choir's mark over a member's head: a white C on red, seen by ghosts, admins and other members.
+- type: factionIcon
+  id: WGChoirFaction
+  priority: 11
+  visibleToGhosts: true
+  showTo:
+    components:
+    - ShowAntagIcons
+    - WGChoirMember
+  icon:
+    sprite: /Textures/_WG/Lattice/choir_icon.rsi
+    state: choir

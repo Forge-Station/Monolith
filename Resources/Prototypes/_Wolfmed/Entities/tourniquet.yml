@@ -4,18 +4,18 @@
 
 - type: entity
   parent: Tourniquet
-  id: WFWolfmedMakeshiftTourniquet
+  id: WGWolfmedMakeshiftTourniquet
   name: makeshift tourniquet
   description: A strip torn from a jumpsuit and twisted tight around a stick. Stops a limb bleeding, until a hard knock shakes it loose.
   components:
   - type: Sprite
-    sprite: _WF/Wolfmed/Medical/makeshift_tourniquet.rsi
+    sprite: _WG/Wolfmed/Medical/makeshift_tourniquet.rsi
   - type: Item
-    sprite: _WF/Wolfmed/Medical/makeshift_tourniquet.rsi
+    sprite: _WG/Wolfmed/Medical/makeshift_tourniquet.rsi
   - type: Tourniquet
     delay: 3
   - type: WolfmedMakeshiftTourniquet
     slipDamage: 15
   - type: Construction
-    graph: WFWolfmedMakeshiftTourniquet
+    graph: WGWolfmedMakeshiftTourniquet
     node: tourniquet

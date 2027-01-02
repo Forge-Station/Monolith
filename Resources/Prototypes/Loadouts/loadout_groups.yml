@@ -76,8 +76,8 @@
   - EmergencyNitrogen
   - EmergencyOxygen
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: GroupEVATank
@@ -478,8 +478,8 @@
   - EmergencyNitrogenClown
   - EmergencyOxygenClown
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: MimeHead
@@ -536,8 +536,8 @@
   - EmergencyNitrogenMime
   - EmergencyOxygenMime
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: MusicianJumpsuit
@@ -823,8 +823,8 @@
   - EmergencyNitrogenExtended
   - EmergencyOxygenExtended
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 # Science
 - type: loadoutGroup
@@ -1106,8 +1106,8 @@
   - EmergencyNitrogenSecurity
   - EmergencyOxygenSecurity
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: SecurityStar
@@ -1297,8 +1297,8 @@
   - EmergencyNitrogenMedical
   - EmergencyOxygenMedical
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 # Wildcards
 - type: loadoutGroup
@@ -1341,8 +1341,8 @@
   - EmergencyNitrogenSyndicate
   - EmergencyOxygenSyndicate
   - LoadoutSpeciesVoxNitrogen
-  - WFLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
-  - WFEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGLoadoutSpeciesAvaliAutoInjector # WOLFGATE(Species): Avali auto-injector, like the Vox tank
+  - WGEmergencySynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: GroupSpeciesBreathTool

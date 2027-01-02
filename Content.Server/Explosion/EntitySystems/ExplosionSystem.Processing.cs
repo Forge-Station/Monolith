@@ -2,7 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Explosion.Components;
-using Content.Server._WF.Wolfmed.Explosion; // WOLFGATE(Wolfmed): HOOK 22
+using Content.Server._WG.Wolfmed.Explosion; // WOLFGATE(Wolfmed): HOOK 22
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
 using Content.Shared.Database;
@@ -23,7 +23,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using TimedDespawnComponent = Robust.Shared.Spawners.TimedDespawnComponent;
-using Content.Shared._WF.RMCCore.Explosion; // WOLFGATE(RMCCore)
+using Content.Shared._WG.RMCCore.Explosion; // WOLFGATE(RMCCore)
 
 namespace Content.Server.Explosion.EntitySystems;
 
@@ -570,7 +570,7 @@ public sealed partial class ExplosionSystem
             return;
 
         // WOLFGATE(Planets) START: a blast leaves a planet's ground, not station plating, lattice or a hole under a player's floor.
-        if (_wfPlanetTileBreak.BlastTile(tileRef, tileDef) is { } ground)
+        if (_wgPlanetTileBreak.BlastTile(tileRef, tileDef) is { } ground)
         {
             if (ground != tileRef.Tile)
                 damagedTiles.Add((tileRef.GridIndices, ground));

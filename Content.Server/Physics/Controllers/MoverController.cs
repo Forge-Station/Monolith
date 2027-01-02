@@ -34,7 +34,7 @@ public sealed partial class MoverController : SharedMoverController
     private readonly Dictionary<EntityUid, (Vector2 LinearInput, float AngularInput, Vector2 Force, float Torque)> _shuttlePropulsion = new();
 
     [Dependency] private EntityQuery<ActiveInputMoverComponent> _activeQuery = default!;
-    [Dependency] private Content.Server._WF.Dormancy.WFDormancySystem _wfDormancy = default!; // WOLFGATE(Dormancy): skips movers at rest nobody is near
+    [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips movers at rest nobody is near
     [Dependency] private EntityQuery<DroneConsoleComponent> _droneQuery = default!;
     [Dependency] private EntityQuery<ShuttleComponent> _shuttleQuery = default!;
     [Dependency] private EntityQuery<GhostComponent> _ghostQuery = default!;
@@ -205,7 +205,7 @@ public sealed partial class MoverController : SharedMoverController
                 continue; // Frontier
 
             // WOLFGATE(Dormancy) START: an NPC at rest with no input on planet ground no player is near has nothing to move
-            if (activeComp.RelayedFrom == null && moverComp.HeldMoveButtons == MoveButtons.None && _wfDormancy.MoverSleeps(uid))
+            if (activeComp.RelayedFrom == null && moverComp.HeldMoveButtons == MoveButtons.None && _wgDormancy.MoverSleeps(uid))
                 continue;
             // WOLFGATE END
 
@@ -449,7 +449,7 @@ public sealed partial class MoverController : SharedMoverController
             dir = dir - dirCompVel + scaledComp;
         }
 
-        return dir * shuttle.AccelerationMultiplier * WfAtmosphereManeuvering(xform.Owner); // WOLFGATE(Planets): planet lift and cargo load scale thrust
+        return dir * shuttle.AccelerationMultiplier * WgAtmosphereManeuvering(xform.Owner); // WOLFGATE(Planets): planet lift and cargo load scale thrust
     }
 
     /// <summary>

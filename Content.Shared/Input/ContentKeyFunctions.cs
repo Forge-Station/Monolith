@@ -11,7 +11,7 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction AltActivateItemInWorld = "AltActivateItemInWorld";
         public static readonly BoundKeyFunction Drop = "Drop";
         public static readonly BoundKeyFunction ExamineEntity = "ExamineEntity";
-        public static readonly BoundKeyFunction WFOfferItem = "WFOfferItem";
+        public static readonly BoundKeyFunction WGOfferItem = "WGOfferItem";
         public static readonly BoundKeyFunction FocusChat = "FocusChatInputWindow";
         public static readonly BoundKeyFunction FocusLocalChat = "FocusLocalChatWindow";
         public static readonly BoundKeyFunction FocusEmote = "FocusEmote";
@@ -166,18 +166,18 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction MappingEyedropperTile = "MappingEyedropperTile";
         public static readonly BoundKeyFunction MappingEyedropperDecal = "MappingEyedropperDecal";
         // WOLFGATE(MappingTools) START: Select tool, clipboard and undo keys for the mapping tools
-        public static readonly BoundKeyFunction WFMappingEnableSelect = "WFMappingEnableSelect";
-        public static readonly BoundKeyFunction WFMappingSelect = "WFMappingSelect";
-        public static readonly BoundKeyFunction WFMappingSelectCancel = "WFMappingSelectCancel";
-        public static readonly BoundKeyFunction WFMappingCopy = "WFMappingCopy";
-        public static readonly BoundKeyFunction WFMappingCut = "WFMappingCut";
-        public static readonly BoundKeyFunction WFMappingPaste = "WFMappingPaste";
-        public static readonly BoundKeyFunction WFMappingDelete = "WFMappingDelete";
-        public static readonly BoundKeyFunction WFMappingRotate = "WFMappingRotate";
-        public static readonly BoundKeyFunction WFMappingMirror = "WFMappingMirror";
-        public static readonly BoundKeyFunction WFMappingMirrorVertical = "WFMappingMirrorVertical";
-        public static readonly BoundKeyFunction WFMappingUndo = "WFMappingUndo";
-        public static readonly BoundKeyFunction WFMappingRedo = "WFMappingRedo";
+        public static readonly BoundKeyFunction WGMappingEnableSelect = "WGMappingEnableSelect";
+        public static readonly BoundKeyFunction WGMappingSelect = "WGMappingSelect";
+        public static readonly BoundKeyFunction WGMappingSelectCancel = "WGMappingSelectCancel";
+        public static readonly BoundKeyFunction WGMappingCopy = "WGMappingCopy";
+        public static readonly BoundKeyFunction WGMappingCut = "WGMappingCut";
+        public static readonly BoundKeyFunction WGMappingPaste = "WGMappingPaste";
+        public static readonly BoundKeyFunction WGMappingDelete = "WGMappingDelete";
+        public static readonly BoundKeyFunction WGMappingRotate = "WGMappingRotate";
+        public static readonly BoundKeyFunction WGMappingMirror = "WGMappingMirror";
+        public static readonly BoundKeyFunction WGMappingMirrorVertical = "WGMappingMirrorVertical";
+        public static readonly BoundKeyFunction WGMappingUndo = "WGMappingUndo";
+        public static readonly BoundKeyFunction WGMappingRedo = "WGMappingRedo";
         // WOLFGATE END
 
         public static readonly BoundKeyFunction NanoChatNavigateUpUnread = "NanoChatNavigateUpUnread";

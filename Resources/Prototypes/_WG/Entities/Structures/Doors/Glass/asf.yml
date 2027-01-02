@@ -1,0 +1,8 @@
+- type: entity
+  parent: AirlockScienceGlass
+  id: WGAsfAirlockGlass
+  suffix: ASF, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ WGAsfDoorElectronics ]

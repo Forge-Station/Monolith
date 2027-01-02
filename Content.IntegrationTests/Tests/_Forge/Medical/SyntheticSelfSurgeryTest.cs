@@ -1,13 +1,13 @@
 #nullable enable
 using System.Linq;
 using Content.IntegrationTests.Pair;
-using Content.IntegrationTests.Tests._WF.Wolfmed;
+using Content.IntegrationTests.Tests._WG.Wolfmed;
 using Content.Server.Atmos.Components;
 using Content.Server.Station.Systems;
 using Content.Server.Temperature.Components;
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery;
-using Content.Shared._WF.Biotype;
+using Content.Shared._WG.Biotype;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.FixedPoint;
@@ -24,17 +24,17 @@ namespace Content.IntegrationTests.Tests._Forge.Medical;
 [TestFixture]
 public sealed class SyntheticSelfSurgeryTest : WolfmedGameTest
 {
-    private const string Surgery = "WFSurgeryReplaceServo";
-    private const string Step = "WFSurgeryStepReplaceServo";
-    private const string Wound = "WFWolfmedServoDamageWound";
+    private const string Surgery = "WGSurgeryReplaceServo";
+    private const string Step = "WGSurgeryStepReplaceServo";
+    private const string Wound = "WGWolfmedServoDamageWound";
 
     public override PoolSettings PoolSettings => PsDisconnected;
 
     /// <summary>The whole way a player goes: lie down, coil in hand, open the window on oneself, finish the step.</summary>
-    [TestCase("IPC", WFBiotype.Default)]
-    [TestCase("Protogen", WFBiotype.Default)]
-    [TestCase("Human", WFBiotype.Synthetic)]
-    public async Task SyntheticOperatesOnSelf(string species, WFBiotype biotype)
+    [TestCase("IPC", WGBiotype.Default)]
+    [TestCase("Protogen", WGBiotype.Default)]
+    [TestCase("Human", WGBiotype.Synthetic)]
+    public async Task SyntheticOperatesOnSelf(string species, WGBiotype biotype)
     {
         var map = await CreateTestMap();
         EntityUid body = default, leg = default;
@@ -68,12 +68,12 @@ public sealed class SyntheticSelfSurgeryTest : WolfmedGameTest
         var map = await CreateTestMap();
         await Server.WaitAssertion(() =>
         {
-            var body = SpawnPatient("Human", WFBiotype.Organic, map.GridCoords);
+            var body = SpawnPatient("Human", WGBiotype.Organic, map.GridCoords);
             Assert.That(TryOpenOnSelf(body), Is.False);
         });
     }
 
-    private EntityUid SpawnPatient(string species, WFBiotype biotype, Robust.Shared.Map.EntityCoordinates coordinates)
+    private EntityUid SpawnPatient(string species, WGBiotype biotype, Robust.Shared.Map.EntityCoordinates coordinates)
     {
         var profile = HumanoidCharacterProfile.RandomWithSpecies(species).WithBiotype(biotype);
         var body = SEntMan.System<StationSpawningSystem>().SpawnPlayerMob(coordinates, job: null, profile, station: null);

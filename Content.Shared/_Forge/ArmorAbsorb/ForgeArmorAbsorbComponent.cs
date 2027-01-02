@@ -8,7 +8,7 @@ namespace Content.Shared._Forge.ArmorAbsorb;
 
 /// <summary>
 /// Worn armour that light rounds stick in: a projectile whose damage of one type is at or under the threshold is
-/// stopped and deals nothing. The ricochet's twin (WFArmorDeflect), but the round stays in the armour. Armour-piercing
+/// stopped and deals nothing. The ricochet's twin (WGArmorDeflect), but the round stays in the armour. Armour-piercing
 /// rounds always get through.
 /// </summary>
 [RegisterComponent, NetworkedComponent]

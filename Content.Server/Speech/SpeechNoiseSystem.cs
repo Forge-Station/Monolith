@@ -2,7 +2,7 @@ using Robust.Shared.Audio;
 using Content.Server.Chat;
 using Content.Server.Chat.Systems;
 using Content.Shared.Speech;
-using Content.Shared._WF.Voice; // WOLFGATE(Voice)
+using Content.Shared._WG.Voice; // WOLFGATE(Voice)
 using Content.Server._Forge.Voice; // Forge-Change
 using Content.Shared._Forge.Voice; // Forge-Change
 using Robust.Shared.Audio.Systems;

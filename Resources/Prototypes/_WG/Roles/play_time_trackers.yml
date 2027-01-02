@@ -1,0 +1,11 @@
+- type: playTimeTracker
+  id: JobWGAsfEnvoy
+
+- type: playTimeTracker
+  id: JobWGAsfEnforcer
+
+- type: playTimeTracker
+  id: JobWGAsfFieldResearcher
+
+- type: playTimeTracker
+  id: JobWGAsfColonist

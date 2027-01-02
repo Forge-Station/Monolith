@@ -5,13 +5,13 @@
   name: HV-2 light jagernaut hardsuit
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFBlastLiner
-  - type: WFLimbLock
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGBlastLiner
+  - type: WGLimbLock
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight.rsi
   - type: Clothing
@@ -56,12 +56,12 @@
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
   - type: ForgeAutoHelmet
-  - type: WFWoundWard
-    examine: wf-armor-spec-overseer-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-overseer-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
-    - WFWolfmedConcussionWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+    - WGWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_commander.rsi
   - type: Clothing
@@ -101,7 +101,7 @@
   name: HV-2i light jagernaut hardsuit
   description: A hardsuit issued to Imperial Inquisitor operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empirelight_violet.rsi
   - type: Clothing
@@ -126,12 +126,12 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFServoAssist
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGServoAssist
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light.rsi
   - type: Item
@@ -178,13 +178,13 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFPlasmaReserve
-  - type: WFSteadyHands
-  - type: WFWoundWard
-    examine: wf-armor-spec-sealed-examine
+  - type: WGPlasmaReserve
+  - type: WGSteadyHands
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-examine
     blocks:
-    - WFWolfmedChemicalBurnWound
-    - WFWolfmedFrostbiteWound
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing
@@ -230,7 +230,7 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.90
     sprintModifier: 0.90
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_inq.rsi
   - type: Clothing
@@ -247,12 +247,12 @@
   suffix: Empire
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFAutoTourniquet
-  - type: WFWoundWard
-    examine: wf-armor-spec-shock-absorbers-examine
+  - type: WGAutoTourniquet
+  - type: WGWoundWard
+    examine: wg-armor-spec-shock-absorbers-examine
     hardens:
-      WFWolfmedConcussionWound: 2
-      WFWolfmedOrganContusionWound: 2
+      WGWolfmedConcussionWound: 2
+      WGWolfmedOrganContusionWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium.rsi
   - type: Clothing
@@ -301,7 +301,7 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.87
     sprintModifier: 0.87
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_inquisitor.rsi
   - type: Clothing
@@ -327,11 +327,11 @@
   description: A hardsuit issued to Imperial Inquisitor Squad operating in low-pressure and high-risk environments.
   components:
   - type: ForgeAutoHelmet
-  - type: WFWoundWard
-    examine: wf-armor-spec-commander-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-commander-examine
     blocks:
-    - WFWolfmedConcussionWound
-    - WFWolfmedArterialBleedWound
+    - WGWolfmedConcussionWound
+    - WGWolfmedArterialBleedWound
     hardens: {} # the parent's ward is replaced, not extended
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_medium_lord.rsi
@@ -375,9 +375,9 @@
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
   - type: ForgeAutoHelmet
-  - type: WFBlastLiner
-  - type: WFArmorDeflect
-  - type: WFLimbLock
+  - type: WGBlastLiner
+  - type: WGArmorDeflect
+  - type: WGLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy.rsi
   - type: Clothing
@@ -425,10 +425,10 @@
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
   - type: ForgeAutoHelmet
-  - type: WFWoundWard
-    examine: wf-armor-spec-concussion-ward-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-concussion-ward-examine
     blocks:
-    - WFWolfmedConcussionWound
+    - WGWolfmedConcussionWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_lord.rsi
   - type: Clothing
@@ -462,7 +462,7 @@
   suffix: DO NOT MAP
   description: A hardsuit issued to Imperial guardian operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFPainDampener
+  - type: WGPainDampener
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_heavy_inq.rsi
   - type: Clothing
@@ -484,8 +484,8 @@
   suffix: Empire
   description: Higaris Victories' military prototype 9, codenamed «Vigilance». A high-tech reflect suit developed by Higaris Victories for special operations. Partial reflect capabilities against laser weapons.
   components:
-  - type: WFEmpHardened
-  - type: WFAblativeCoat
+  - type: WGEmpHardened
+  - type: WGAblativeCoat
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_vigilance.rsi
   - type: Clothing
@@ -538,11 +538,11 @@
   suffix: Empire
   description: Higaris Victories' military prototype 0-4, codenamed «Militant».
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_militant.rsi
   - type: Clothing
@@ -614,13 +614,13 @@
   suffix: Empire
   description: Higaris Victories' military prototype 33R, codenamed «Imperceptible».
   components:
-  - type: WFSteadyHands
-  - type: WFWoundWard
+  - type: WGSteadyHands
+  - type: WGWoundWard
     examine: forge-armor-spec-spall-tendon-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
-    - WFWolfmedTendonCutWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+    - WGWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_stealh.rsi
   - type: Clothing
@@ -666,9 +666,9 @@
   suffix: Empire
   description: A light hardsuit issued to Imperial guardian commander operating in low-pressure and high-risk environments.
   components:
-  - type: WFPlasmaReserve
-  - type: WFSteadyHands
-  - type: WFStasisWeave
+  - type: WGPlasmaReserve
+  - type: WGSteadyHands
+  - type: WGStasisWeave
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/empire_light_medic.rsi
   - type: Clothing

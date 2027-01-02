@@ -1,0 +1,26 @@
+wg-expedition-window-site = Site:
+wg-expedition-window-site-value = { $site } on { $world }
+wg-expedition-window-waiting = No planet expeditions listed yet. Wait for the next offer.
+wg-expedition-window-taken = Taken
+
+wg-expedition-site-taken = Another crew has already claimed that expedition.
+wg-expedition-site-unusable = That site can't be worked. Fresh offers are coming.
+wg-expedition-claim-requires-site = That offer is not a planet expedition. Wait for a fresh listing.
+wg-expedition-already-busy = Finish your current expedition before claiming another.
+wg-expedition-no-sector-map = No sector map to place the planet on.
+wg-expedition-planet-failed = Failed to generate that planet. Try another offer.
+wg-expedition-cannot-cancel = This expedition cannot be cancelled. Fly there and clear it, or fail by the clock.
+wg-expedition-generating = Generating { $world }. Reach the site within { $travel } minutes once it is ready; the mission clock starts when you arrive.
+wg-expedition-claimed = Expedition claimed: { $site } on { $world }. Reach it within { $travel } minutes; the { $minutes }-minute clock starts when you get there. It is marked on your radar.
+wg-expedition-arrived = Expedition site reached. { $minutes } minutes to clear it.
+wg-expedition-travel-warning = { $minutes } minutes left to reach the expedition site.
+wg-expedition-never-arrived = Expedition failed: nobody reached the site.
+wg-expedition-completed = Expedition completed. The site is cleared.
+wg-expedition-failed = Expedition failed.
+wg-expedition-out-of-time = Expedition failed: out of time.
+wg-expedition-abandoned = Expedition abandoned.
+wg-expedition-lost-before-arrival = Expedition failed: the site was wiped before anyone arrived.
+wg-expedition-wild-spotted = Uncontracted expedition detected on { $world }. It is not on the console. Clear the site and the pay is left there.
+wg-expedition-wild-completed = Uncontracted expedition cleared. The pay is on the site.
+wg-expedition-wild-failed = Uncontracted expedition failed.
+wg-expedition-wild-lost = Uncontracted expedition went quiet before anyone reached it.

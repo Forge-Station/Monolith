@@ -154,9 +154,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     whitescale_forked_tailfin_BEHIND: whitescale_forked_tailfin_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: whitescale_forked_tailfin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: whitescale_forked_tailfin_BEHIND
 
 - type: marking
@@ -176,9 +176,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     huescale_forked_tailfin_BEHIND: huescale_forked_tailfin_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: huescale_forked_tailfin_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: huescale_forked_tailfin_BEHIND
 
 - type: marking
@@ -200,13 +200,13 @@
     peacock_tail_feathers_BEHIND: peacock_tail_feathers_FRONT
     peacock_tail_eyes_BEHIND: peacock_tail_eyes_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - split art
       state: peacock_tail_feathers_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - split art
       state: peacock_tail_eyes_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - south frame on TailBehind
       state: peacock_tail_feathers_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails48x48.rsi # WOLFGATE - south frame on TailBehind
       state: peacock_tail_eyes_BEHIND
 
 - type: marking
@@ -228,13 +228,13 @@
     haven_tone_1_BEHIND: haven_tone_1_FRONT
     haven_tone_2_BEHIND: haven_tone_2_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: haven_tone_1_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: haven_tone_2_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: haven_tone_1_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: haven_tone_2_BEHIND
 
 - type: marking
@@ -254,9 +254,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     forked_long_BEHIND: forked_long_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: forked_long_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: forked_long_BEHIND
 
 - type: marking
@@ -276,9 +276,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     swallow_tail_BEHIND: swallow_tail_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - split art, anatomy zone only
       state: swallow_tail_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_EE/Mobs/Customization/Harpy/harpy_tails.rsi # WOLFGATE - anatomy zone of the south frame on TailBehind
       state: swallow_tail_BEHIND
 
 - type: marking

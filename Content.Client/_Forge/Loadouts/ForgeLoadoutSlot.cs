@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client._Forge.UserInterface;
-using Content.Client._WF.Loadouts;
+using Content.Client._WG.Loadouts;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;

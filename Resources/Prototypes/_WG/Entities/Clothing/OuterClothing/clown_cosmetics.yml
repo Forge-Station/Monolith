@@ -1,0 +1,19 @@
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGClothingOuterCoatJokester
+  components:
+  - type: Sprite
+    sprite: _WG/ClownCosmetics/Clothing/OuterClothing/Coats/clown_jokestercoat.rsi
+  - type: Clothing
+    sprite: _WG/ClownCosmetics/Clothing/OuterClothing/Coats/clown_jokestercoat.rsi
+
+- type: entity
+  parent: ClothingOuterStorageBase
+  id: WGClothingOuterCoatPufferMime
+  components:
+  - type: Sprite
+    sprite: _WG/ClownCosmetics/Clothing/OuterClothing/Coats/big_puffercoat_mime.rsi
+  - type: Clothing
+    slots:
+      - OUTERCLOTHING
+    sprite: _WG/ClownCosmetics/Clothing/OuterClothing/Coats/big_puffercoat_mime.rsi

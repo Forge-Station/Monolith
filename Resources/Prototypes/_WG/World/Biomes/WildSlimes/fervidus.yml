@@ -1,0 +1,58 @@
+- type: biomeTemplate
+  id: WGFervidusSlimeZone
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGFervidusSlimePatch
+    threshold: 0.86
+    noise: { seed: 231, noiseType: OpenSimplex2, frequency: 0.03 }
+- type: biomeTemplate
+  id: WGCavernSlimeZoneFervidus
+  layers:
+  - !type:BiomeMetaLayer
+    template: WGCavernSlimeGrottoFervidus
+    threshold: 0.83
+    noise: { seed: -7688, noiseType: OpenSimplex2, frequency: 0.03 }
+# Glass with obsidian rubble, ember lichen and the odd orange crystal on it.
+- type: biomeTemplate
+  id: WGFervidusSlimePatch
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGFloorFervidusObsidianGlass
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGFloorFervidusObsidianGlass]
+    entities: [TGMCObsidian]
+    threshold: 0.9
+    noise: { seed: 233, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGFloorFervidusObsidianGlass]
+    entities: [WGCavernEmberLichen]
+    threshold: 0.94
+    noise: { seed: 234, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGFloorFervidusObsidianGlass]
+    entities: [CrystalOrange]
+    threshold: 0.97
+    noise: { seed: 235, noiseType: OpenSimplex2, frequency: 1 }
+# The vault: glass round a magma pool that lights it red, with ember lichen and rubble.
+- type: biomeTemplate
+  id: WGCavernSlimeGrottoFervidus
+  layers:
+  - !type:BiomeTileLayer
+    tile: WGCavernFloorFervidusObsidianGlass
+    threshold: -1
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorFervidusObsidianGlass]
+    entities: [TGMCObsidian]
+    threshold: 0.92
+    noise: { seed: 236, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorFervidusObsidianGlass]
+    entities: [WGCavernEmberLichen]
+    threshold: 0.9
+    noise: { seed: 237, noiseType: OpenSimplex2, frequency: 1 }
+  - !type:BiomeEntityLayer
+    allowedTiles: [WGCavernFloorFervidusObsidianGlass]
+    entities: [FloorLavaEntity]
+    threshold: 0.6
+    noise: { seed: 238, noiseType: OpenSimplex2, frequency: 0.12 }

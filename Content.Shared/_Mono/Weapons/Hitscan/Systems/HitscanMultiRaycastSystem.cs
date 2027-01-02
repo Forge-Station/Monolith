@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Shared._Mono.Weapons.Hitscan.Components;
-using Content.Shared._WF.ShipShields;
+using Content.Shared._WG.ShipShields;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Weapons.Hitscan.Events;
@@ -34,7 +34,7 @@ public sealed partial class HitscanMultiRaycastSystem : EntitySystem
         var mapCoords = _transform.ToMapCoordinates(args.FromCoordinates);
         var ray = new CollisionRay(mapCoords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
         var rayCastResults = _physics.IntersectRay(mapCoords.MapId, ray, ent.Comp.MaxDistance, shooter, false)
-            .Where(hit => !HasComp<WFShipShieldVisualsComponent>(hit.HitEntity));
+            .Where(hit => !HasComp<WGShipShieldVisualsComponent>(hit.HitEntity));
 
         var hitDistances = new Dictionary<EntityUid, float>();
         var hitCount = 0;
@@ -70,7 +70,7 @@ public sealed partial class HitscanMultiRaycastSystem : EntitySystem
             Canceled = _net.IsClient,
         };
 
-        var shieldTrace = new WFShipShieldHitscanTraceEvent(ent.Owner, trace) { HitDistances = hitDistances };
+        var shieldTrace = new WGShipShieldHitscanTraceEvent(ent.Owner, trace) { HitDistances = hitDistances };
         RaiseLocalEvent(ref shieldTrace);
         trace = shieldTrace.Trace;
         foreach (var hitEntity in trace.HitEntities)

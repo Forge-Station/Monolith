@@ -4,7 +4,7 @@ using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.FixedPoint;
 using Content.Shared._Onyx.Body;
-using Content.Shared._WF.Wolfmed.Body; // WOLFGATE(Wolfmed): D8, organ health lives on WolfmedOrganComponent.
+using Content.Shared._WG.Wolfmed.Body; // WOLFGATE(Wolfmed): D8, organ health lives on WolfmedOrganComponent.
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared._Onyx.Wounds;
@@ -29,7 +29,7 @@ namespace Content.Shared._Onyx.Body.Systems
         [Dependency] private SharedBodySystem _body = default!;
         [Dependency] private WoundSystem _wounds = default!;
         [Dependency] private MobStateSystem _mobState = default!;
-        [Dependency] private Content.Server._WF.Wolfmed.Body.WolfmedOrganFailureSystem _wfFailure = default!; // WOLFGATE(Wolfmed): revival pass
+        [Dependency] private Content.Server._WG.Wolfmed.Body.WolfmedOrganFailureSystem _wgFailure = default!; // WOLFGATE(Wolfmed): revival pass
 
         public override void Update(float frameTime)
         {
@@ -60,7 +60,7 @@ namespace Content.Shared._Onyx.Body.Systems
                     continue;
 
                 // WOLFGATE(Wolfmed): revival pass, a failed organ stays in at 0 health for the heal surgery.
-                if (_wfFailure.Keep((uid, organ, slotted)))
+                if (_wgFailure.Keep((uid, organ, slotted)))
                     continue;
 
                 DestroyOrgan((uid, organ, slotted));

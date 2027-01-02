@@ -1,0 +1,75 @@
+# region Clusters
+# Worldgen swaps each ore tile asteroid for one of these (see replacement.yml). It fills its mass budget with rocks
+# of its kind, a few of them rare metallic ones, then removes itself. Spawned by hand it fills the default budget.
+- type: entity
+  id: WGAsteroidClusterBase
+  abstract: true
+  name: asteroid cluster
+  description: Fills itself with asteroids of its kind, then disappears.
+  placement:
+    mode: PlaceFree
+  components:
+  - type: Sprite
+    sprite: Markers/cross.rsi
+    state: green
+  - type: WGAsteroidCluster
+    composition: WGAsteroidRock
+    rareComposition: WGAsteroidMetallic
+    # Inside 30 km only about a third of fields appear. Past 30 km a cluster is heavier and 15% more often metallic.
+    rareChance: 0.01
+    rareChancePerKm: 0.0035
+    # By count: medium and large rocks lead, so a cluster is a few big grids rather than many small ones.
+    sizes:
+      WGAsteroidSmall: 2
+      WGAsteroidMedium: 4
+      WGAsteroidLarge: 3
+      WGAsteroidHuge: 1
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterRock
+  suffix: Rock
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidRock
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterIce
+  suffix: Ice
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidIce
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterBasalt
+  suffix: Basalt
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidBasalt
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterSand
+  suffix: Sand
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidSand
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterChromite
+  suffix: Chromite
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidChromite
+
+- type: entity
+  parent: WGAsteroidClusterBase
+  id: WGAsteroidClusterAndesite
+  suffix: Andesite
+  components:
+  - type: WGAsteroidCluster
+    composition: WGAsteroidAndesite
+# endregion

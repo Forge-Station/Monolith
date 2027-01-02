@@ -1,4 +1,4 @@
-using Content.Client._WF.Stylesheets;
+using Content.Client._WG.Stylesheets;
 
 namespace Content.Client._Forge.NewYear;
 
@@ -35,7 +35,7 @@ public static class ForgeNewYearSkin
         Id = Id,
         Name = "forge-ui-style-new-year",
         TexturePath = TextureRoot + "Style/",
-        HudTheme = "WFTheme",
+        HudTheme = "WGTheme",
         DisplayFonts = Display,
         MenuFonts = Display,
         MonoFonts = Mono,

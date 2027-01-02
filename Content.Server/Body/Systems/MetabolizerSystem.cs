@@ -21,8 +21,8 @@ namespace Content.Server.Body.Systems
     public sealed partial class MetabolizerSystem : EntitySystem
     {
         [Dependency] private IGameTiming _gameTiming = default!;
-        [Dependency] private Content.Server._WF.Dormancy.WFDormancySystem _wfDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
-        private readonly List<(EntityUid Uid, MetabolizerComponent Component)> _wfDue = new(); // WOLFGATE(Wolfmed): reused due list
+        [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips NPC bodies nobody is near
+        private readonly List<(EntityUid Uid, MetabolizerComponent Component)> _wgDue = new(); // WOLFGATE(Wolfmed): reused due list
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IRobustRandom _random = default!;
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
@@ -85,7 +85,7 @@ namespace Content.Server.Body.Systems
 
             // WOLFGATE(Wolfmed) START: reuse one list and buffer only the metabolizers that are due.
             // var metabolizers = new ValueList<(EntityUid Uid, MetabolizerComponent Component)>(Count<MetabolizerComponent>());
-            var metabolizers = _wfDue;
+            var metabolizers = _wgDue;
             metabolizers.Clear();
             // WOLFGATE END
             var query = EntityQueryEnumerator<MetabolizerComponent>();
@@ -103,7 +103,7 @@ namespace Content.Server.Body.Systems
                     continue;
 
                 metab.NextUpdate += metab.UpdateInterval;
-                if (_wfDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
+                if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
                 TryMetabolize((uid, metab));
             }
         }

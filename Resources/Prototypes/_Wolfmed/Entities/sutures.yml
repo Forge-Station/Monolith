@@ -12,21 +12,21 @@
 - type: entity
   abstract: true
   parent: BaseHealingItem
-  id: WFWolfmedBaseSuture
+  id: WGWolfmedBaseSuture
   components:
   - type: Tag
     tags:
     - Brutepack
   - type: Sprite
-    sprite: _WF/Wolfmed/Medical/sutures.rsi
+    sprite: _WG/Wolfmed/Medical/sutures.rsi
   - type: Appearance
   - type: Item
     heldPrefix: medicated-suture
     storedRotation: -90
 
 - type: entity
-  parent: WFWolfmedBaseSuture
-  id: WFWolfmedSuture
+  parent: WGWolfmedBaseSuture
+  id: WGWolfmedSuture
   name: suture
   suffix: Full
   description: A curved needle and a spool of plain surgical thread. Closes cuts and punctures and stops their bleeding, more slowly than a medicated suture.
@@ -57,7 +57,7 @@
         volume: 1.0
         variation: 0.125
   - type: Stack
-    stackType: WFWolfmedSuture
+    stackType: WGWolfmedSuture
     count: 15
     baseLayer: base
     layerStates:
@@ -68,8 +68,8 @@
     price: 5 # a little over the 4 its print costs; the kits and free loadout belts carry a stack
 
 - type: entity
-  parent: WFWolfmedSuture
-  id: WFWolfmedSuture1
+  parent: WGWolfmedSuture
+  id: WGWolfmedSuture1
   suffix: Single
   components:
   - type: Sprite
@@ -81,8 +81,8 @@
     count: 1
 
 - type: entity
-  parent: WFWolfmedBaseSuture
-  id: WFWolfmedMakeshiftSuture
+  parent: WGWolfmedBaseSuture
+  id: WGWolfmedMakeshiftSuture
   name: makeshift suture
   suffix: Full
   description: A rod filed to a point and thread pulled from cloth, blackened with whatever was to hand. It closes a cut, slowly, and leaves it dirty.
@@ -114,7 +114,7 @@
         volume: 1.0
         variation: 0.125
   - type: Stack
-    stackType: WFWolfmedMakeshiftSuture
+    stackType: WGWolfmedMakeshiftSuture
     count: 15
     baseLayer: base
     layerStates:
@@ -124,13 +124,13 @@
   - type: StackPrice
     price: 1
   - type: Construction
-    graph: WFWolfmedMakeshiftSuture
+    graph: WGWolfmedMakeshiftSuture
     node: suture
 
 # What one rod and one cloth make.
 - type: entity
-  parent: WFWolfmedMakeshiftSuture
-  id: WFWolfmedMakeshiftSuture5
+  parent: WGWolfmedMakeshiftSuture
+  id: WGWolfmedMakeshiftSuture5
   suffix: 5
   components:
   - type: Sprite
@@ -142,15 +142,15 @@
     count: 5
 
 - type: stack
-  id: WFWolfmedSuture
+  id: WGWolfmedSuture
   name: wolfmed-stack-suture
-  icon: { sprite: _WF/Wolfmed/Medical/sutures.rsi, state: suture_3 }
-  spawn: WFWolfmedSuture1
+  icon: { sprite: _WG/Wolfmed/Medical/sutures.rsi, state: suture_3 }
+  spawn: WGWolfmedSuture1
   maxCount: 15
 
 - type: stack
-  id: WFWolfmedMakeshiftSuture
+  id: WGWolfmedMakeshiftSuture
   name: wolfmed-stack-makeshift-suture
-  icon: { sprite: _WF/Wolfmed/Medical/sutures.rsi, state: suture_tar_3 }
-  spawn: WFWolfmedMakeshiftSuture
+  icon: { sprite: _WG/Wolfmed/Medical/sutures.rsi, state: suture_tar_3 }
+  spawn: WGWolfmedMakeshiftSuture
   maxCount: 15

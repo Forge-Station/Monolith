@@ -1,0 +1,35 @@
+- type: entity
+  parent: AirlockScience
+  id: WGAsfAirlock
+  suffix: ASF, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ WGAsfDoorElectronics ]
+
+- type: entity
+  parent: AirlockScience
+  id: WGAsfAirlockCommand
+  suffix: ASF Command, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ WGAsfDoorElectronicsCommand ]
+
+- type: entity
+  parent: AirlockScience
+  id: WGAsfAirlockBridge
+  suffix: ASF Bridge, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ WGAsfDoorElectronicsBridge ]
+
+- type: entity
+  parent: AirlockScience
+  id: WGAsfAirlockSecurity
+  suffix: ASF Security, Locked
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ WGAsfDoorElectronicsSecurity ]

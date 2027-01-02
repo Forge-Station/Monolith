@@ -1,6 +1,6 @@
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Forge.Weapons;
-using Content.Shared._WF.ShipShields;
+using Content.Shared._WG.ShipShields;
 using Content.Shared.Weapons.Hitscan.Components;
 
 // Forge: partial of the Crescent shield system, so it keeps that namespace to reach the shared private helpers.
@@ -9,15 +9,15 @@ namespace Content.Server._Crescent.ShipShields;
 public sealed partial class ShipShieldsSystem
 {
     /// <summary>
-    /// Hitscan beams are clipped at the shield perimeter by <see cref="WFShipShieldHitscanSystem"/>;
+    /// Hitscan beams are clipped at the shield perimeter by <see cref="WGShipShieldHitscanSystem"/>;
     /// this charges the emitter pool with the beam's damage, the same way projectiles are charged.
     /// </summary>
     private void InitializeForgeHitscan()
     {
-        SubscribeLocalEvent<ShipShieldComponent, WFShipShieldHitscanImpactEvent>(OnForgeShieldHitscanImpact);
+        SubscribeLocalEvent<ShipShieldComponent, WGShipShieldHitscanImpactEvent>(OnForgeShieldHitscanImpact);
     }
 
-    private void OnForgeShieldHitscanImpact(EntityUid uid, ShipShieldComponent component, ref WFShipShieldHitscanImpactEvent args)
+    private void OnForgeShieldHitscanImpact(EntityUid uid, ShipShieldComponent component, ref WGShipShieldHitscanImpactEvent args)
     {
         if (component.Source is not { } source || !_emitterQuery.TryGetComponent(source, out var emitter))
             return;
@@ -43,8 +43,8 @@ public sealed partial class ShipShieldsSystem
         AdjustEmitterLoad(source, emitter);
 
         ReportWolfgateShieldAttack(component, added, null, args.Gun, args.Shooter);
-        var impactStrength = WFShipShieldEffects.ImpactStrength(added,
-            WFShipShieldEffects.EffectiveCapacity(emitter.DamageLimit, emitter.MaxDraw, emitter.PowerModifier, emitter.DamageExp));
+        var impactStrength = WGShipShieldEffects.ImpactStrength(added,
+            WGShipShieldEffects.EffectiveCapacity(emitter.DamageLimit, emitter.MaxDraw, emitter.PowerModifier, emitter.DamageExp));
         WolfgateShieldImpact(uid, args.Position, impactStrength);
     }
 }

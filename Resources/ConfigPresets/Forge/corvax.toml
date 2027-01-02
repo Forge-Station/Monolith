@@ -45,7 +45,7 @@ fov_color = "#000000FF"
 expedition_cooldown = 300.0
 
 # Planet expedition consoles need networks: sites on worlds, orbit/descent, no FTL claim jump.
-[wf]
+[wg]
 planet_networks = true
 
 [audio]

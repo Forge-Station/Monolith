@@ -1,5 +1,5 @@
 using Content.Shared._Crescent.ShipShields;
-using Content.Shared._WF.ShipShields;
+using Content.Shared._WG.ShipShields;
 using Robust.Client.ResourceManagement;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -28,7 +28,7 @@ public sealed class ShipShieldOverlay : Overlay
     private readonly List<DrawVertexUV2DColor> _hullVerts = new(256);
     private readonly List<EntityUid> _staleHulls = new();
     private readonly Texture _shieldTexture;
-    private readonly Dictionary<EntityUid, WFShipShieldRadarGeometry> _hulls = new();
+    private readonly Dictionary<EntityUid, WGShipShieldRadarGeometry> _hulls = new();
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
@@ -88,7 +88,7 @@ public sealed class ShipShieldOverlay : Overlay
     /// <summary>Draws the padded hull, including a shunted gap, in the generator colour.</summary>
     private bool DrawHull(DrawingHandleWorld handle, EntityUid uid, ShipShieldVisualsComponent generatorVisuals, TransformComponent xform)
     {
-        if (!_entManager.TryGetComponent<WFShipShieldVisualsComponent>(uid, out var hull) || hull.Contours.Length == 0)
+        if (!_entManager.TryGetComponent<WGShipShieldVisualsComponent>(uid, out var hull) || hull.Contours.Length == 0)
             return false;
         if (hull.Grid is not { } grid || !_entManager.TryGetComponent<TransformComponent>(grid, out var gridXform) ||
             gridXform.MapID != xform.MapID)
@@ -96,11 +96,11 @@ public sealed class ShipShieldOverlay : Overlay
 
         if (!_hulls.TryGetValue(uid, out var outline))
         {
-            outline = new WFShipShieldRadarGeometry();
+            outline = new WGShipShieldRadarGeometry();
             _hulls.Add(uid, outline);
         }
 
-        _entManager.TryGetComponent<WFShipShieldShuntComponent>(uid, out var allocation);
+        _entManager.TryGetComponent<WGShipShieldShuntComponent>(uid, out var allocation);
         outline.Update(hull.Contours, allocation?.Center ?? Vector2.Zero,
             allocation?.DirectionRadians ?? 0f, allocation?.Concentration ?? 0f,
             allocation?.ArcRadians ?? MathF.Tau);
@@ -109,7 +109,7 @@ public sealed class ShipShieldOverlay : Overlay
 
         var world = _transform.GetWorldMatrix(gridXform);
         var center = Vector2.Transform(allocation?.Center ?? Vector2.Zero, world);
-        var color = WFShipShieldEffects.HealthColor(hull.Health, generatorVisuals.ShieldColor);
+        var color = WGShipShieldEffects.HealthColor(hull.Health, generatorVisuals.ShieldColor);
         foreach (var segment in outline.Segments)
         {
             var start = Vector2.Transform(segment.Start, world);

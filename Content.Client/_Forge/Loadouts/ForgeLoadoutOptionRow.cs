@@ -1,4 +1,4 @@
-using Content.Client._WF.Loadouts;
+using Content.Client._WG.Loadouts;
 using Content.Shared._NF.Bank;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;

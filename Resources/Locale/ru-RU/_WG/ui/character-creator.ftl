@@ -1,0 +1,1 @@
+wg-creator-slots = Персонажи

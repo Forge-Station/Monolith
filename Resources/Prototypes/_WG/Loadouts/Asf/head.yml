@@ -1,0 +1,47 @@
+- type: loadout
+  id: WGAsfLoadoutBeretPlumed
+  equipment:
+    head: WGAsfClothingHeadBeretPlumed
+
+- type: loadout
+  id: WGAsfLoadoutBeret
+  equipment:
+    head: WGAsfClothingHeadBeret
+
+- type: loadout
+  id: WGAsfLoadoutCap
+  equipment:
+    head: WGAsfClothingHeadCap
+
+- type: loadout
+  id: WGAsfLoadoutHat
+  equipment:
+    head: WGAsfClothingHeadHat
+
+- type: loadoutGroup
+  id: WGAsfHeadEnvoy
+  name: loadout-group-contractor-head
+  loadouts:
+  - WGAsfLoadoutBeretPlumed
+  - WGAsfLoadoutBeret
+  - WGAsfLoadoutCap
+  - WGAsfLoadoutHat
+  fallbacks:
+  - WGAsfLoadoutBeretPlumed
+
+- type: loadoutGroup
+  id: WGAsfHeadEnforcer
+  name: loadout-group-contractor-head
+  loadouts:
+  - WGAsfLoadoutBeret
+  - WGAsfLoadoutCap
+  fallbacks:
+  - WGAsfLoadoutBeret
+
+- type: loadoutGroup
+  id: WGAsfHead
+  name: loadout-group-contractor-head
+  minLimit: 0
+  loadouts:
+  - WGAsfLoadoutBeret
+  - WGAsfLoadoutCap

@@ -1,0 +1,19 @@
+wg-chat-tabs-default-all = All
+wg-chat-tabs-default-local = Local
+wg-chat-tabs-default-radio = Radio
+wg-chat-tabs-default-ooc = OOC
+
+wg-chat-tabs-new-name = New tab
+wg-chat-tabs-unread = { $name } ({ $count })
+wg-chat-tabs-add = Add a tab
+wg-chat-tabs-tab-tooltip = Right-click to edit this tab
+wg-chat-tabs-settings-name = Tab name
+wg-chat-tabs-settings-channels = Channels shown
+wg-chat-tabs-settings-all = All
+wg-chat-tabs-settings-none = None
+wg-chat-tabs-settings-move-left = Move left
+wg-chat-tabs-settings-move-right = Move right
+wg-chat-tabs-settings-delete = Delete tab
+wg-chat-tabs-window-title = Chat
+wg-chat-tabs-popped-out = The chat log is in its own window.
+wg-chat-tabs-dock-button = Dock

@@ -667,10 +667,10 @@ genetics-order-heavy = The gene is too heavy: load {$load}, the order takes up t
 genetics-order-done = Order filled: {$reward} credits.
 
 # Contracts
-wf-contractor-gene-bank = Gene Bank
-wf-contractor-gene-bank-desc = Collects cassettes of rare genes. It pays for an exact recipe, not for bulk.
-wf-contractor-gene-bank-employer = the sector's medical centers
-wf-contract-gene-bank-title = {$gene}
-wf-contract-gene-bank-gene-brief = The bank needs a cassette of this gene. Branch: {$source}. Put it in the contract crate and close the crate on {$destination}.
-wf-contract-gene-bank-tuned-brief = A cassette of a tuned gene is wanted. Branch: {$source}. The promoter does not count. Put it in the contract crate and close the crate on {$destination}.
-wf-contract-gene-bank-hybrid-brief = A cassette of a hybrid is wanted. Pair: {$source}. Put it in the contract crate and close the crate on {$destination}.
+wg-contractor-gene-bank = Gene Bank
+wg-contractor-gene-bank-desc = Collects cassettes of rare genes. It pays for an exact recipe, not for bulk.
+wg-contractor-gene-bank-employer = the sector's medical centers
+wg-contract-gene-bank-title = {$gene}
+wg-contract-gene-bank-gene-brief = The bank needs a cassette of this gene. Branch: {$source}. Put it in the contract crate and close the crate on {$destination}.
+wg-contract-gene-bank-tuned-brief = A cassette of a tuned gene is wanted. Branch: {$source}. The promoter does not count. Put it in the contract crate and close the crate on {$destination}.
+wg-contract-gene-bank-hybrid-brief = A cassette of a hybrid is wanted. Pair: {$source}. Put it in the contract crate and close the crate on {$destination}.

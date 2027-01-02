@@ -1,7 +1,7 @@
 #nullable enable
 using System.Linq;
 using Content.Server._Forge.Contracts;
-using Content.Server._WF.Contracts;
+using Content.Server._WG.Contracts;
 using Content.Server.Station.Systems;
 using Content.Shared.Maps;
 using Robust.Shared.ContentPack;
@@ -56,7 +56,7 @@ public sealed class DockPickupConsoleTest
 
         await server.WaitAssertion(() =>
         {
-            var contracts = entMan.System<WFContractSystem>();
+            var contracts = entMan.System<WGContractSystem>();
             var had = contracts.HasPickupConsole(station);
             var place = entMan.System<DockPickupConsoleSystem>().FindPlace(station);
             TestContext.Out.WriteLine($"{path}: had one {had}, place {place?.Coordinates.Position}, facing {place?.Rotation.GetCardinalDir()}");

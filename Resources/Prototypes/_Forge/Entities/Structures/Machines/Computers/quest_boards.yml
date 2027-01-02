@@ -1,7 +1,7 @@
 # Forge quest boards: the Wolfgate contract board on 3x3 map screens.
 - type: entity
   abstract: true
-  parent: WFContractBoard
+  parent: WGContractBoard
   id: ForgeBaseQuestBoard
   components:
   - type: Fixtures
@@ -32,7 +32,7 @@
     - state: computer
     - state: quest_ads
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: Central
   - type: PointLight
     color: "#e8828c"
@@ -50,7 +50,7 @@
     - state: computer
     - state: quest_empire
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: SIV
   - type: PointLight
     color: "#ab7a52"
@@ -68,7 +68,7 @@
     - state: computer
     - state: quest_hive
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: Central
   - type: PointLight
     color: "#5918a8"
@@ -86,7 +86,7 @@
     - state: computer
     - state: quest_nt
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: Central
   - type: PointLight
     color: "#1f9a2a"
@@ -104,7 +104,7 @@
     - state: computer
     - state: quest_renegate
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: Renegate
   - type: PointLight
     color: "#6B2D2D"
@@ -122,7 +122,7 @@
     - state: computer
     - state: quest_tsf
       shader: unshaded
-  - type: WFContractBoard
+  - type: WGContractBoard
     board: TSF
   - type: PointLight
     color: "#047ABD"

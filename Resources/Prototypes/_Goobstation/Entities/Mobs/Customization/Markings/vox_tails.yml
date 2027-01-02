@@ -9,9 +9,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_animated_BEHIND: tail_animated_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
     state: tail_animated_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_animated_BEHIND
 
 - type: marking
@@ -56,9 +56,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_big_animated_BEHIND: tail_big_animated_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
     state: tail_big_animated_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_big_animated_BEHIND
     
 
@@ -83,9 +83,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_spikes_animated_BEHIND: tail_spikes_animated_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
     state: tail_spikes_animated_FRONT 
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_spikes_animated_BEHIND
     
 - type: marking
@@ -129,7 +129,7 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_split_animated_BEHIND: tail_split_animated_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - split art
     state: tail_split_animated_FRONT 
-  - sprite: _WF/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/Mobs/Customization/vox_parts.rsi # WOLFGATE - south frame on TailBehind
     state: tail_split_animated_BEHIND

@@ -3,13 +3,13 @@
 
 - type: construction
   name: makeshift suture
-  id: WFWolfmedMakeshiftSuture
-  graph: WFWolfmedMakeshiftSuture
+  id: WGWolfmedMakeshiftSuture
+  graph: WGWolfmedMakeshiftSuture
   startNode: start
   targetNode: suture
   category: construction-category-tools
   description: A rod filed to a needle and thread pulled from cloth. Closes cuts slowly and leaves them dirty; clean them after.
   icon:
-    sprite: _WF/Wolfmed/Medical/sutures.rsi
+    sprite: _WG/Wolfmed/Medical/sutures.rsi
     state: suture_tar_2
   objectType: Item

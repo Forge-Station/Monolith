@@ -1,0 +1,39 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLArm
+  baseSprites:
+  - MobDionaLArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLFoot
+  baseSprites:
+  - MobDionaLFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLHand
+  baseSprites:
+  - MobDionaLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaLLeg
+  baseSprites:
+  - MobDionaLLeg
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRArm
+  baseSprites:
+  - MobDionaRArm
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRFoot
+  baseSprites:
+  - MobDionaRFoot
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRHand
+  baseSprites:
+  - MobDionaRHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeDionaRLeg
+  baseSprites:
+  - MobDionaRLeg

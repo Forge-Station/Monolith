@@ -1,0 +1,15 @@
+wg-round-setup-error-description = Описание — до 512 символов без неподдерживаемых управляющих знаков.
+wg-round-setup-saved-open-help = Откройте сценарий, чтобы увидеть описание, корабль и роли.
+wg-round-setup-back-create = К созданию экипажа
+wg-round-setup-back-saved = К сохранённым сценариям
+wg-round-setup-saved-personal-job = Ваша должность: { $job } · { $title }
+wg-round-setup-saved-role = { $role } · { $job } · мест: { $count }
+wg-round-setup-invite-players = Пригласить игроков
+wg-round-setup-send-invitation = Отправить приглашение
+wg-round-setup-invite-help = Приглашать можно игроков онлайн, которые ждут входа в раунд и не состоят в другом экипаже.
+wg-round-setup-invite-none = Некого пригласить
+wg-round-setup-invite-none-help = Подходящих игроков нет. Игрок должен быть онлайн, ждать входа в раунд и не состоять в экипаже.
+wg-round-setup-invite-select-help = Выберите персонажа, которого хотите пригласить.
+wg-round-setup-invite-send-help = Отправьте приглашение выбранному персонажу. Оно принимается в настройке экипажа.
+wg-round-setup-invite-response-help = Игрок открывает ваш экипаж в настройке экипажа, выбирает свободную роль и принимает приглашение.
+wg-round-setup-invite-reopen-help = Включите «Разрешить вход во время раунда» и сохраните настройки, прежде чем приглашать ещё.

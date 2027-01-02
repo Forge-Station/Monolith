@@ -6,7 +6,7 @@
 # makes it read as blood rather than water.
 
 - type: entity
-  id: WFWolfmedBloodMistSmall
+  id: WGWolfmedBloodMistSmall
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
@@ -23,8 +23,8 @@
     - HideContextMenu
 
 - type: entity
-  parent: WFWolfmedBloodMistSmall
-  id: WFWolfmedBloodMistMedium
+  parent: WGWolfmedBloodMistSmall
+  id: WGWolfmedBloodMistMedium
   components:
   - type: TimedDespawn
     lifetime: 0.5
@@ -33,8 +33,8 @@
     state: splatter-4
 
 - type: entity
-  parent: WFWolfmedBloodMistSmall
-  id: WFWolfmedBloodMistLarge
+  parent: WGWolfmedBloodMistSmall
+  id: WGWolfmedBloodMistLarge
   components:
   - type: TimedDespawn
     lifetime: 0.6
@@ -46,7 +46,7 @@
 
 - type: entity
   parent: EffectSparks
-  id: WFWolfmedSparkBurstSmall
+  id: WGWolfmedSparkBurstSmall
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn
@@ -56,7 +56,7 @@
 
 - type: entity
   parent: EffectSparks
-  id: WFWolfmedSparkBurstMedium
+  id: WGWolfmedSparkBurstMedium
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -64,7 +64,7 @@
 
 - type: entity
   parent: EffectSparks
-  id: WFWolfmedSparkBurstLarge
+  id: WGWolfmedSparkBurstLarge
   categories: [ HideSpawnMenu ]
   components:
   - type: TimedDespawn

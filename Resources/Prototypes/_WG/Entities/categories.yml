@@ -1,0 +1,25 @@
+- type: entityCategory
+  id: WGVehicles
+  name: wg-vehicles-entity-category
+
+# streets
+# Hand-written: the spawn-menu category and the two tile bases the generated tile files parent to.
+
+- type: entityCategory
+  id: WGStreets
+  name: wg-streets-entity-category
+- type: entityCategory
+  id: WGStreetsBuildings
+  name: wg-streets-entity-category-buildings
+- type: entityCategory
+  id: WGStreetsFurniture
+  name: wg-streets-entity-category-furniture
+- type: entityCategory
+  id: WGStreetsLighting
+  name: wg-streets-entity-category-lighting
+- type: entityCategory
+  id: WGStreetsSigns
+  name: wg-streets-entity-category-signs
+- type: entityCategory
+  id: WGStreetsYards
+  name: wg-streets-entity-category-yards

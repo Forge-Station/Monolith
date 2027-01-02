@@ -1,0 +1,13 @@
+- type: shader
+  id: WGIntoxication
+  kind: source
+  path: "/Textures/_WG/WolfChem/Narcotics/Shaders/intoxication.swsl"
+- type: shader
+  id: WGIntoxicationTrail
+  kind: source
+  path: "/Textures/_WG/WolfChem/Narcotics/Shaders/intoxication_trail.swsl"
+# How a running program looks through a synthetic's optics (WGIntoxicationOverlay draws it for a neuroware host).
+- type: shader
+  id: WGNeuroware
+  kind: source
+  path: "/Textures/_WG/WolfChem/Neuroware/Shaders/neuroware.swsl"

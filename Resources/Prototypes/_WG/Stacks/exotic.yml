@@ -1,0 +1,6 @@
+- type: stack
+  id: WGExoticMatter
+  name: wg-material-exotic-matter
+  icon: { sprite: Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
+  spawn: WGMaterialExoticMatter1
+  maxCount: 10

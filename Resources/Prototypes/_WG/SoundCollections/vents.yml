@@ -1,0 +1,12 @@
+- type: soundCollection
+  id: WGVentInhale
+  files:
+  - /Audio/_WG/PlanetVents/inhale/gon_breath2.ogg
+  - /Audio/_WG/PlanetVents/inhale/gon_breath4.ogg
+
+- type: soundCollection
+  id: WGVentExhale
+  files:
+  - /Audio/_WG/PlanetVents/exhale/gas_hiss.ogg
+  - /Audio/_WG/PlanetVents/exhale/gon_breath1.ogg
+  - /Audio/_WG/PlanetVents/exhale/gon_breath3.ogg

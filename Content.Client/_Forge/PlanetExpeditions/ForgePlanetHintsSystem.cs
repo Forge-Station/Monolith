@@ -1,8 +1,8 @@
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._Forge.CCVars;
 using Content.Shared._Forge.PlanetExpeditions;
-using Content.Shared._WF.LandingGuide;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.LandingGuide;
+using Content.Shared._WG.Planets;
 using Content.Shared.Input;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -107,7 +107,7 @@ public sealed class ForgePlanetHintsSystem : EntitySystem
         var ascend = Key(ContentKeyFunctions.ShuttleAscend);
 
         // On a world's layers.
-        if (TryComp<WFOrbitLayerComponent>(map, out var orbit))
+        if (TryComp<WGOrbitLayerComponent>(map, out var orbit))
         {
             var world = BodyName(orbit.Planet);
             return (Hint.InOrbit,
@@ -116,7 +116,7 @@ public sealed class ForgePlanetHintsSystem : EntitySystem
         }
 
         if (HasComp<CEZTransitMapComponent>(map)
-            || HasComp<WFPlanetLayerComponent>(map) && !HasComp<CEZGroundLayerComponent>(map)
+            || HasComp<WGPlanetLayerComponent>(map) && !HasComp<CEZGroundLayerComponent>(map)
                && !(TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0))
         {
             return (Hint.Descent,
@@ -124,10 +124,10 @@ public sealed class ForgePlanetHintsSystem : EntitySystem
                 Loc.GetString("forge-planet-hint-descent-body",
                     ("descend", descend),
                     ("ascend", ascend),
-                    ("guide", Key(WFLandingGuideKeys.WFToggleLandingGuide))));
+                    ("guide", Key(WGLandingGuideKeys.WGToggleLandingGuide))));
         }
 
-        if (HasComp<WFPlanetLayerComponent>(map))
+        if (HasComp<WGPlanetLayerComponent>(map))
         {
             return (Hint.Landed,
                 Loc.GetString("forge-planet-hint-landed-heading"),
@@ -136,11 +136,11 @@ public sealed class ForgePlanetHintsSystem : EntitySystem
 
         // In the sector: inside a world's orbit zone, or bound for one.
         var hullPos = _transform.GetWorldPosition(hull);
-        var bodies = AllEntityQuery<WFSectorPlanetComponent, TransformComponent>();
+        var bodies = AllEntityQuery<WGSectorPlanetComponent, TransformComponent>();
         while (bodies.MoveNext(out var body, out var sector, out var bodyXform))
         {
             if (bodyXform.MapUid != map || sector.Surface is not { } surfaceId
-                || !_proto.TryIndex(surfaceId, out WFPlanetSurfacePrototype? surface))
+                || !_proto.TryIndex(surfaceId, out WGPlanetSurfacePrototype? surface))
             {
                 continue;
             }

@@ -4,12 +4,12 @@
 
 - type: entity
   parent: BaseItem
-  id: WFWolfmedSplint
+  id: WGWolfmedSplint
   name: splint
   description: A moulded polymer brace with two straps. Holds a broken limb still so it stops grinding itself apart.
   components:
   - type: Sprite
-    sprite: _WF/Wolfmed/Objects/Medical/splint.rsi
+    sprite: _WG/Wolfmed/Objects/Medical/splint.rsi
     state: splint
   - type: Item
     size: Small
@@ -31,13 +31,13 @@
 # The thing you make when medbay is out. A rod and a bandage do the same job, more slowly and with less
 # left of the bandage.
 - type: entity
-  parent: WFWolfmedSplint
-  id: WFWolfmedSplintImprovised
+  parent: WGWolfmedSplint
+  id: WGWolfmedSplintImprovised
   name: improvised splint
   description: A metal rod bound to a limb with torn cloth. Crude, and better than a bone moving on its own.
   components:
   - type: Sprite
-    sprite: _WF/Wolfmed/Objects/Medical/splint.rsi
+    sprite: _WG/Wolfmed/Objects/Medical/splint.rsi
     state: splint-improvised
   - type: WolfmedSplint
     delay: 7
@@ -45,5 +45,5 @@
   - type: StaticPrice
     price: 5
   - type: Construction
-    graph: WFWolfmedSplintImprovised
+    graph: WGWolfmedSplintImprovised
     node: splint

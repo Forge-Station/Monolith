@@ -1,0 +1,30 @@
+- type: startingGear
+  id: WGMinigameDealerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitBartender
+    outerClothing: ClothingOuterVest
+    neck: ClothingNeckTieRed
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WGMinigameSageGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLibrarian
+    outerClothing: ClothingOuterCoatGentle
+    eyes: ClothingEyesGlasses
+    shoes: ClothingShoesColorBlack
+- type: startingGear
+  id: WGMinigameGamblerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTshirtJeans
+    outerClothing: ClothingOuterCoatBomber
+    head: ClothingHeadHatCowboyBrown
+    shoes: ClothingShoesBootsCowboyBrown
+- type: startingGear
+  id: WGMinigameOldMinerGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSalvageSpecialist
+    outerClothing: ClothingOuterWinterMiner
+    head: ClothingHeadHatHardhatYellow
+    neck: ClothingNeckScarfStripedBrown
+    gloves: ClothingHandsGlovesColorBrown
+    shoes: ClothingShoesBootsSalvage

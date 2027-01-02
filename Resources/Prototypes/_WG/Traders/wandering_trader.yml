@@ -1,0 +1,88 @@
+- type: traderDialogue
+  id: WGTraderWandererDialogue
+  greeting: trader-wanderer-greeting
+  farewell: trader-wanderer-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-wanderer-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-wanderer-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderSurplusDialogue
+  greeting: trader-surplus-greeting
+  farewell: trader-surplus-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-surplus-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-surplus-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderCuriosDialogue
+  greeting: trader-curios-greeting
+  farewell: trader-curios-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-curios-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-curios-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderMedicDialogue
+  greeting: trader-medic-greeting
+  farewell: trader-medic-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-medic-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-medic-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderShipwrightDialogue
+  greeting: trader-shipwright-greeting
+  farewell: trader-shipwright-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-shipwright-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-shipwright-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderFenceDialogue
+  greeting: trader-fence-greeting
+  farewell: trader-fence-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-fence-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-fence-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderArmourerDialogue
+  greeting: trader-armourer-greeting
+  farewell: trader-armourer-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-armourer-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-armourer-response-who
+    action: None
+- type: traderDialogue
+  id: WGTraderSystemsBrokerDialogue
+  greeting: trader-systems-greeting
+  farewell: trader-systems-farewell
+  options:
+  - prompt: trader-wanderer-prompt-shop
+    response: trader-systems-response-shop
+    action: OpenShop
+  - prompt: trader-wanderer-prompt-who
+    response: trader-systems-response-who
+    action: None

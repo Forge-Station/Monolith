@@ -489,7 +489,7 @@ public sealed partial class SuitSensorSystem : EntitySystem
             [SuitSensorConstants.NET_NAME] = status.Name,
             [SuitSensorConstants.NET_JOB] = status.Job,
             [SuitSensorConstants.NET_JOB_ICON] = status.JobIcon,
-            [SuitSensorConstants.NET_WF_COMPANY_RANK] = status.WFCompanyRank, // WOLFGATE(Companies)
+            [SuitSensorConstants.NET_WG_COMPANY_RANK] = status.WGCompanyRank, // WOLFGATE(Companies)
             [SuitSensorConstants.NET_JOB_DEPARTMENTS] = status.JobDepartments,
             [SuitSensorConstants.NET_IS_ALIVE] = status.IsAlive,
             [SuitSensorConstants.NET_SUIT_SENSOR_UID] = status.SuitSensorUid,
@@ -539,8 +539,8 @@ public sealed partial class SuitSensorSystem : EntitySystem
             TotalDamageThreshold = totalDamageThreshold,
             Coordinates = coords,
         };
-        if (payload.TryGetValue(SuitSensorConstants.NET_WF_COMPANY_RANK, out int wfCompanyRank)) // WOLFGATE(Companies)
-            status.WFCompanyRank = wfCompanyRank; // WOLFGATE(Companies)
+        if (payload.TryGetValue(SuitSensorConstants.NET_WG_COMPANY_RANK, out int wgCompanyRank)) // WOLFGATE(Companies)
+            status.WGCompanyRank = wgCompanyRank; // WOLFGATE(Companies)
         return status;
     }
 

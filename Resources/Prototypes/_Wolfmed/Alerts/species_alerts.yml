@@ -1,7 +1,7 @@
 # M4: the Critical alerts for thermal shutdown and circulatory collapse (plan §3.11, §9). Art debt: stock icons.
 
 - type: alert
-  id: WFWolfmedOutCoreHeat
+  id: WGWolfmedOutCoreHeat
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:
@@ -11,7 +11,7 @@
   description: alerts-wolfmed-out-core-heat-desc
 
 - type: alert
-  id: WFWolfmedOutCollapse
+  id: WGWolfmedOutCollapse
   category: Health
   clickEvent: !type:WolfmedConditionAlertEvent
   icons:

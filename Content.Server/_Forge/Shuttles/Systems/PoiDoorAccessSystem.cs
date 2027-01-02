@@ -1,9 +1,9 @@
 using Content.Server._Mono.Company;
-using Content.Server._WF.ShipAccess;
+using Content.Server._WG.ShipAccess;
 using Content.Server.Shuttles.Components;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.ShipAccess;
+using Content.Shared._WG.ShipAccess;
 using Robust.Server.Player;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
@@ -23,8 +23,8 @@ public sealed class PoiDoorAccessSystem : EntitySystem
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private CompanyManager _companies = default!;
-    [Dependency] private WFShipAccessSystem _access = default!;
-    [Dependency] private WFShipAccessServerSystem _shipAccess = default!;
+    [Dependency] private WGShipAccessSystem _access = default!;
+    [Dependency] private WGShipAccessServerSystem _shipAccess = default!;
 
     private static readonly TimeSpan SyncInterval = TimeSpan.FromSeconds(2);
 
@@ -79,7 +79,7 @@ public sealed class PoiDoorAccessSystem : EntitySystem
         if (capture.CaptureLeaderUserId is { } leader)
             editors.Add(leader);
 
-        var keys = new List<WFShipAccessKey>();
+        var keys = new List<WGShipAccessKey>();
         if (members.TryGetValue(owner, out var list))
         {
             foreach (var (session, mob) in list)

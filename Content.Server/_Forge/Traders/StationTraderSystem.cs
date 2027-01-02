@@ -1,9 +1,9 @@
 using Content.Server._NF.Tools.Components;
 using Content.Shared.NPC;
 using Content.Server.NPC.HTN;
-using Content.Server._WF.Cowardice;
+using Content.Server._WG.Cowardice;
 using Content.Shared._Forge.LivingNpc.Components;
-using Content.Shared._WF.Traders;
+using Content.Shared._WG.Traders;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Storage.Components;
@@ -31,7 +31,7 @@ public sealed partial class StationTraderSystem : EntitySystem
     {
         RemComp<HTNComponent>(trader);
         RemComp<ActiveNPCComponent>(trader);
-        RemComp<WFCowardiceComponent>(trader);
+        RemComp<WGCowardiceComponent>(trader);
     }
 
     /// <summary>Makes the counter of a trader that cannot be killed as lasting as the trader.</summary>

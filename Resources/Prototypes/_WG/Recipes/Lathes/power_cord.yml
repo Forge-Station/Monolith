@@ -1,0 +1,25 @@
+# Cord coils are made a metre at a time, like cable. Registered into the CablesStatic pack.
+
+- type: latheRecipe
+  id: WGPowerCordCoilHV
+  result: PowerCordCoilHV1
+  categories:
+  - Parts
+  completetime: 0.2
+  materials:
+    Steel: 40
+    Plastic: 20
+- type: latheRecipe
+  parent: WGPowerCordCoilHV
+  id: WGPowerCordCoilMV
+  result: PowerCordCoilMV1
+  materials:
+    Steel: 30
+    Plastic: 20
+- type: latheRecipe
+  parent: WGPowerCordCoilHV
+  id: WGPowerCordCoilLV
+  result: PowerCordCoilLV1
+  materials:
+    Steel: 20
+    Plastic: 20

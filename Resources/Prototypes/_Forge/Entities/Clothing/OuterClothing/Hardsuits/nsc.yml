@@ -3,7 +3,7 @@
   id: ClothingOuterHardsuitNexusWorker
   suffix: Нексус
   components:
-  - type: WFHaulFrame
+  - type: WGHaulFrame
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_worker_hardsuit.rsi
     state: icon
@@ -28,7 +28,7 @@
   id: ClothingOuterHardsuitNexusMilT1
   suffix: Нексус
   components:
-  - type: WFBlastLiner
+  - type: WGBlastLiner
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_t1_mil_hardsuit.rsi
     state: icon
@@ -68,7 +68,7 @@
   suffix: Нексус
   components:
   - type: ForgeAutoHelmet
-  - type: WFServoAssist
+  - type: WGServoAssist
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_t2_mil_hardsuit.rsi
   - type: Clothing
@@ -102,12 +102,12 @@
   id: ClothingOuterHardsuitNexusMilT3
   suffix: Нексус
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-bone-plating-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-bone-plating-examine
     hardens:
       InternalBleedingWound: 2
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedDislocationWound: 2
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/nexus_t3_mil_hardsuit.rsi
     state: icon

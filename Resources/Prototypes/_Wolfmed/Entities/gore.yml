@@ -7,7 +7,7 @@
 # washes it off or its clock runs out.
 
 - type: entity
-  id: WFWolfmedHitSplatter
+  id: WGWolfmedHitSplatter
   categories: [ HideSpawnMenu ]
   components:
   - type: WolfmedHitSplatter
@@ -20,7 +20,7 @@
     # with the grid) the spray flew off at the camera's angle from the true line. The client turns the sprite
     # against the entity's world rotation each frame instead.
     noRot: false
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: hitsplatter1_free
   - type: Tag
     tags:
@@ -29,7 +29,7 @@
 # Where the spray hits a wall or a window. An entity and not a decal: decals draw on the floor layer,
 # under walls, so a decal on a wall tile would be invisible.
 - type: entity
-  id: WFWolfmedBloodSplatWall
+  id: WGWolfmedBloodSplatWall
   name: blood
   description: Someone was standing in the wrong place.
   categories: [ HideSpawnMenu ]
@@ -45,7 +45,7 @@
     # Not noRot and no direction override: the server turns the entity itself, snapped to the grid's axes, and
     # the ordinary directional rendering does the rest for every camera angle.
     noRot: false
-    sprite: _WF/Wolfmed/Effects/blood_splatter.rsi
+    sprite: _WG/Wolfmed/Effects/blood_splatter.rsi
     state: splatter1
   - type: Tag
     tags:

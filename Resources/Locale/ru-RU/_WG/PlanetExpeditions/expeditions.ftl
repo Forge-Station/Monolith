@@ -1,0 +1,26 @@
+wg-expedition-window-site = Точка:
+wg-expedition-window-site-value = { $site }, { $world }
+wg-expedition-window-waiting = Планетарных экспедиций пока нет. Дождитесь следующего предложения.
+wg-expedition-window-taken = Уже взята
+
+wg-expedition-site-taken = Эту экспедицию уже взял другой экипаж.
+wg-expedition-site-unusable = На этой точке негде работать. Скоро будут новые предложения.
+wg-expedition-claim-requires-site = Это не планетарная экспедиция. Дождитесь нового списка.
+wg-expedition-already-busy = Сначала закончите текущую экспедицию.
+wg-expedition-no-sector-map = Нет секторной карты, чтобы разместить планету.
+wg-expedition-planet-failed = Не удалось сгенерировать планету. Возьмите другое предложение.
+wg-expedition-cannot-cancel = Эту экспедицию нельзя отменить. Летите и зачищайте — или провал по таймеру.
+wg-expedition-generating = Генерация { $world }. Когда точка будет готова, доберитесь за { $travel } мин.; отсчёт миссии начнётся по прибытии.
+wg-expedition-claimed = Экспедиция взята: { $site }, { $world }. Доберитесь за { $travel } мин. Отсчёт в { $minutes } мин. начнётся на месте. Точка отмечена на радаре.
+wg-expedition-arrived = Точка экспедиции достигнута. На зачистку { $minutes } мин.
+wg-expedition-travel-warning = До точки экспедиции осталось { $minutes } мин.
+wg-expedition-never-arrived = Экспедиция провалена: до точки никто не добрался.
+wg-expedition-completed = Экспедиция завершена. Точка зачищена.
+wg-expedition-failed = Экспедиция провалена.
+wg-expedition-out-of-time = Экспедиция провалена: время вышло.
+wg-expedition-abandoned = Экспедиция брошена.
+wg-expedition-lost-before-arrival = Экспедиция провалена: точку зачистили до вашего прибытия.
+wg-expedition-wild-spotted = На { $world } обнаружена экспедиция без контракта. В консоли её нет. Зачистите точку, награда останется там.
+wg-expedition-wild-completed = Экспедиция без контракта зачищена. Награда на точке.
+wg-expedition-wild-failed = Экспедиция без контракта провалена.
+wg-expedition-wild-lost = Экспедиция без контракта затихла до того, как кто-то до неё добрался.

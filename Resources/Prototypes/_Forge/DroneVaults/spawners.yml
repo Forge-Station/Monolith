@@ -124,7 +124,7 @@
       ForgeDroneEmpT2: 2
 
 # No vaults in space a faction holds.
-- type: wfDroneSources
+- type: wgDroneSources
   id: ForgeDroneVaults
   spawners:
   - ForgeDroneVaultSpawnerT1

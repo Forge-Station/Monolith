@@ -12,9 +12,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_BEHIND: tail_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
     state: tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
     state: tail_BEHIND
 
 - type: marking
@@ -27,9 +27,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_anim_BEHIND: tail_anim_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
     state: tail_anim_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
     state: tail_anim_BEHIND
 
 - type: marking
@@ -42,11 +42,11 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     tail_BEHIND: tail_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
     state: tail_FRONT
   - sprite: _Goobstation/Mobs/Customization/Tajaran/tail_markings.rsi
     state: tail_rings
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
     state: tail_BEHIND
 
 - type: marking
@@ -61,13 +61,13 @@
     tail_anim_BEHIND: tail_anim_FRONT
     tail_anim_rings_BEHIND: tail_anim_rings_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - split art
     state: tail_anim_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tail_markings.rsi # WOLFGATE - split art
     state: tail_anim_rings_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tails.rsi # WOLFGATE - south frame on TailBehind
     state: tail_anim_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: tail_anim_rings_BEHIND
 
 - type: marking
@@ -82,13 +82,13 @@
     m_tail_leopard_primary_BEHIND: m_tail_leopard_primary_FRONT
     m_tail_leopard_tertiary_BEHIND: m_tail_leopard_tertiary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
     state: m_tail_leopard_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
     state: m_tail_leopard_tertiary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
     state: m_tail_leopard_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
     state: m_tail_leopard_tertiary_BEHIND
 
 - type: marking
@@ -103,13 +103,13 @@
     m_tail_leopard_primary_wag_BEHIND: m_tail_leopard_primary_wag_FRONT
     m_tail_leopard_tertiary_wag_BEHIND: m_tail_leopard_tertiary_wag_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
     state: m_tail_leopard_primary_wag_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - split art
     state: m_tail_leopard_tertiary_wag_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
     state: m_tail_leopard_primary_wag_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_Goobstation/Mobs/Customization/Tajaran/leopard_tail.rsi # WOLFGATE - south frame on TailBehind
     state: m_tail_leopard_tertiary_wag_BEHIND
 
 # Tajaran Ears

@@ -1,5 +1,5 @@
 - type: constructionGraph
-  id: WFWolfmedSplintImprovised
+  id: WGWolfmedSplintImprovised
   start: start
   graph:
   - node: start
@@ -14,4 +14,4 @@
         doAfter: 1
 
   - node: splint
-    entity: WFWolfmedSplintImprovised
+    entity: WGWolfmedSplintImprovised

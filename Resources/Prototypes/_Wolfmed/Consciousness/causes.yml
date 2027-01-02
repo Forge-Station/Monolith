@@ -4,8 +4,8 @@
 
 - type: wolfmedConsciousnessCause
   id: Pain
-  alertDowned: WFWolfmedDownedPain
-  alertDownedMechanical: WFWolfmedDownedFrame
+  alertDowned: WGWolfmedDownedPain
+  alertDownedMechanical: WGWolfmedDownedFrame
   blockerName: wolfmed-cause-pain
   symptom: wolfmed-cause-pain-symptom
   help: wolfmed-cause-pain-help
@@ -17,7 +17,7 @@
 
 - type: wolfmedConsciousnessCause
   id: PainFaint
-  alertOut: WFWolfmedFaintPain
+  alertOut: WGWolfmedFaintPain
   blockerName: wolfmed-cause-pain-faint
   titleOut: wolfmed-cause-pain-faint-title
   symptom: wolfmed-cause-pain-faint-symptom
@@ -29,8 +29,8 @@
 
 - type: wolfmedConsciousnessCause
   id: Blood
-  alertDowned: WFWolfmedDownedBlood
-  alertOut: WFWolfmedOutBlood
+  alertDowned: WGWolfmedDownedBlood
+  alertOut: WGWolfmedOutBlood
   blockerName: wolfmed-cause-blood
   symptom: wolfmed-cause-blood-symptom
   help: wolfmed-cause-blood-help
@@ -43,8 +43,8 @@
 
 - type: wolfmedConsciousnessCause
   id: Oil
-  alertDowned: WFWolfmedDownedOil
-  alertOut: WFWolfmedOutOil
+  alertDowned: WGWolfmedDownedOil
+  alertOut: WGWolfmedOutOil
   blockerName: wolfmed-cause-oil
   titleOut: wolfmed-cause-oil-title-out
   symptom: wolfmed-cause-oil-symptom
@@ -59,8 +59,8 @@
 
 - type: wolfmedConsciousnessCause
   id: Hypoxia
-  alertDowned: WFWolfmedDownedHypoxia
-  alertOut: WFWolfmedOutHypoxia
+  alertDowned: WGWolfmedDownedHypoxia
+  alertOut: WGWolfmedOutHypoxia
   blockerName: wolfmed-cause-hypoxia
   titleDowned: wolfmed-cause-hypoxia-title-downed
   symptom: wolfmed-cause-hypoxia-symptom
@@ -82,8 +82,8 @@
 
 - type: wolfmedConsciousnessCause
   id: Sedation
-  alertDowned: WFWolfmedDownedSedation
-  alertOut: WFWolfmedOutSedation
+  alertDowned: WGWolfmedDownedSedation
+  alertOut: WGWolfmedOutSedation
   blockerName: wolfmed-cause-sedation
   titleDowned: wolfmed-cause-sedation-title-downed
   symptom: wolfmed-cause-sedation-symptom
@@ -97,7 +97,7 @@
 
 - type: wolfmedConsciousnessCause
   id: Legs
-  alertDowned: WFWolfmedDownedLegs
+  alertDowned: WGWolfmedDownedLegs
   blockerName: wolfmed-cause-legs
   symptom: wolfmed-cause-legs-symptom
   help: wolfmed-cause-legs-help
@@ -107,7 +107,7 @@
 
 - type: wolfmedConsciousnessCause
   id: Crash
-  alertDowned: WFWolfmedDownedCrash
+  alertDowned: WGWolfmedDownedCrash
   blockerName: wolfmed-cause-crash
   symptom: wolfmed-cause-crash-symptom
   help: wolfmed-cause-crash-help
@@ -116,7 +116,7 @@
 
 - type: wolfmedConsciousnessCause
   id: Arrest
-  alertOut: WFWolfmedOutArrest
+  alertOut: WGWolfmedOutArrest
   blockerName: wolfmed-cause-arrest
   titleOut: wolfmed-cause-arrest-title
   symptom: wolfmed-cause-arrest-symptom
@@ -138,7 +138,7 @@
 - type: wolfmedConsciousnessCause
   id: Shutdown
   dying: true # Playtest 5: a shut-down chassis may let go; nothing runs out, but nobody may come
-  alertOut: WFWolfmedOutShutdown
+  alertOut: WGWolfmedOutShutdown
   blockerName: wolfmed-cause-shutdown
   titleOut: wolfmed-cause-shutdown-title
   symptom: wolfmed-cause-shutdown-symptom

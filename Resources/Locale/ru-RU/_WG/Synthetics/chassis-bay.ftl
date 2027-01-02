@@ -1,0 +1,23 @@
+wg-chassis-bay-verb-open = Открыть отсек шасси
+wg-chassis-bay-verb-close = Закрыть отсек шасси
+wg-chassis-bay-verb-pull = Извлечь { ACCUSATIVE($item) }
+wg-chassis-bay-examine-open = [color=yellow]Отсек шасси { GENITIVE($target) } открыт.[/color]
+wg-chassis-bay-opening-self = Вы начинаете отпирать свой отсек шасси.
+wg-chassis-bay-closing-self = Вы начинаете запирать свой отсек шасси.
+wg-chassis-bay-opening = Вы начинаете отпирать отсек шасси { GENITIVE($target) }.
+wg-chassis-bay-closing = Вы начинаете запирать отсек шасси { GENITIVE($target) }.
+wg-chassis-bay-opening-other = { CAPITALIZE(THE($user)) } начинает отпирать ваш отсек шасси.
+wg-chassis-bay-closing-other = { CAPITALIZE(THE($user)) } начинает запирать ваш отсек шасси.
+wg-chassis-bay-opened = Крышка отсека шасси откидывается.
+wg-chassis-bay-closed = Крышка отсека шасси защёлкивается.
+wg-chassis-bay-pulling = Вы начинаете расшатывать и вынимать { ACCUSATIVE($item) }.
+wg-chassis-bay-pulling-other = { CAPITALIZE(THE($user)) } начинает извлекать ваш компонент ({ $item }).
+wg-chassis-bay-pulled = Вы извлекаете { ACCUSATIVE($item) }.
+wg-chassis-bay-pulled-other = Ваш компонент ({ $item }) извлечён.
+wg-chassis-bay-installing = Вы начинаете устанавливать { ACCUSATIVE($item) }.
+wg-chassis-bay-installed = Вы устанавливаете { ACCUSATIVE($item) }.
+wg-chassis-bay-installed-other = В ваше шасси установлен компонент: { $item }.
+wg-chassis-bay-closed-refusal = Отсек шасси закрыт.
+wg-chassis-bay-no-torso = Отсутствует торс для открытия отсека.
+wg-chassis-bay-no-slot = В этом шасси нет места для такого компонента.
+wg-chassis-bay-slot-full = Этот разъём уже занят.

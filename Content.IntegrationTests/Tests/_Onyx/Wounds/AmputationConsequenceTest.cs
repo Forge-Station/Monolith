@@ -7,7 +7,7 @@ using Content.Server._Shitmed.Medical.Surgery; // WOLFGATE(Wolfmed): GetSingleto
 using Content.Shared._Onyx.Wounds;
 using Content.Shared._Shitmed.Medical.Surgery; // WOLFGATE(Wolfmed): SurgeryStepEvent.
 using Content.Shared._Shitmed.Medical.Surgery.Conditions; // WOLFGATE(Wolfmed): SurgeryValidEvent, the HOOK 25 seam.
-using Content.Shared._WF.Wolfmed.Compat; // WOLFGATE(Wolfmed): D12, GetAllDamage/SetDamage live on the compat facade.
+using Content.Shared._WG.Wolfmed.Compat; // WOLFGATE(Wolfmed): D12, GetAllDamage/SetDamage live on the compat facade.
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Damage;
@@ -27,7 +27,7 @@ namespace Content.IntegrationTests.Tests._Onyx.Wounds;
 /// <list type="bullet">
 /// <item>SurgicalHealRemovesConsequenceAndUnblocksTest - RESTORED. Phase 3's skip was correct only while
 /// D7 left Onyx's surgery out and nothing could clear the wound; WP12-4/WP12-5 re-expressed the cure on
-/// Shitmed's step system (WolfmedSurgeryTreatWoundEffect + WFSurgeryHealAmputationConsequence) and HOOK 25
+/// Shitmed's step system (WolfmedSurgeryTreatWoundEffect + WGSurgeryHealAmputationConsequence) and HOOK 25
 /// made the block real. Onyx's `graph.TryAttachPart(torso, spare) Is.False` half is asserted through
 /// SurgeryValidEvent instead, because P4-D18 deliberately leaves SharedBodySystem.CanAttachPart
 /// ungated - see WolfmedReattachTest for the full block/unblock pair.</item>
@@ -261,7 +261,7 @@ public sealed class AmputationConsequenceTest : GameTest
             });
 
             // WolfmedWoundSurgeryTest's bare step carrying the same WolfmedSurgeryTreatWoundEffect that
-            // WFSurgeryStepHealAmputationConsequence ships with (WP12-5).
+            // WGSurgeryStepHealAmputationConsequence ships with (WP12-5).
             var step = entities.SpawnEntity("WolfmedStepHealAmputation", map.GridCoords);
             var ev = new SurgeryStepEvent(body, body, torso, new List<EntityUid>(), step);
             entities.EventBus.RaiseLocalEvent(step, ref ev);

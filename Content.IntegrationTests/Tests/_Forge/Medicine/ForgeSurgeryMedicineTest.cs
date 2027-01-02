@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.IntegrationTests.Fixtures;
-using Content.Server._WF.Wolfmed.Life;
+using Content.Server._WG.Wolfmed.Life;
 using Content.Shared._Forge.Medicine;
 using Content.Shared._Onyx.Body.Systems;
 using Content.Shared._Onyx.Wounds;
-using Content.Shared._WF.Wolfmed.Body;
+using Content.Shared._WG.Wolfmed.Body;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -32,8 +32,8 @@ public sealed class ForgeSurgeryMedicineTest : GameTest
         {
             var wounds = SEntMan.System<WoundSystem>();
             var body = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
-            var small = wounds.CreateOrMergeWound(Part(body, BodyPartType.Arm), "WFWolfmedGunshotWound", 3)!.Value;
-            var large = wounds.CreateOrMergeWound(Part(body, BodyPartType.Leg), "WFWolfmedGunshotWound", 40)!.Value;
+            var small = wounds.CreateOrMergeWound(Part(body, BodyPartType.Arm), "WGWolfmedGunshotWound", 3)!.Value;
+            var large = wounds.CreateOrMergeWound(Part(body, BodyPartType.Leg), "WGWolfmedGunshotWound", 40)!.Value;
 
             Metabolise(body, "ForgeRegenerin", 12);
             Assert.Multiple(() =>
@@ -105,7 +105,7 @@ public sealed class ForgeSurgeryMedicineTest : GameTest
         {
             var body = SEntMan.SpawnEntity("MobHuman", map.GridCoords);
             var wound = SEntMan.System<WoundSystem>()
-                .CreateOrMergeWound(Part(body, BodyPartType.Head), "WFWolfmedConcussionWound", 20)!.Value;
+                .CreateOrMergeWound(Part(body, BodyPartType.Head), "WGWolfmedConcussionWound", 20)!.Value;
             Metabolise(body, "ForgeCerebrin", 40);
             Assert.That(SEntMan.GetComponent<WoundComponent>(wound).Severity, Is.LessThan(FixedPoint2.New(16)));
         });

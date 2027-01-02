@@ -1,0 +1,9 @@
+#region Asf
+- type: entity
+  parent: ClothingHandsButcherable
+  id: WGAsfClothingHandsGloves
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Hands/gloves.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Hands/gloves.rsi

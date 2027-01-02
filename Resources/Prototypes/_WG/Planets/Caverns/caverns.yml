@@ -1,0 +1,158 @@
+# One cavern under each world, built at depth -1 with its planet network while wg.caverns is on.
+# Mouths: each hole is grown from its own seed to the world's style and size range (CAVERNS_DESIGN.md 3.3).
+# Avoid also lists each world's rock-outcrop spawner, so no mouth is walled in by an outcrop.
+
+- type: wgCavern
+  id: WGCavernAsclepiu
+  surface: WGSurfaceAsclepiu
+  name: wg-cavern-asclepiu-name
+  level: WGCavernAsclepiuLevel
+  seedOffset: 7901
+  roofColor: "#070a08"
+  shaftLight: 0.5
+  ambience: WGCavernAmbienceAsclepiu
+  mouths:
+    style: Blob
+    minTiles: 14
+    maxTiles: 30
+    elongation: 1.6
+    roughness: 0.35
+    cellSize: 96
+    groundTiles: [FloorPlanetGrass, FloorPlanetDirt, FloorSnow, WGFloorVerdaMeadowGrass, WGFloorVerdaForestGrass, WGFloorVerdaSnowRough]
+    avoid: [MonoFloorWaterEntity, MonoPlanetmapOreBase, MonoPlanetmapOreSnow]
+    landingTile: WGCavernFloorPoolbed
+    landingEntity: MonoFloorWaterEntity
+    shade: WGCavernShadeAsclepiu
+    stairs: WGCavernStairsAsclepiu
+    rim: [FloraRockSolid]
+    rimCount: 2
+- type: wgCavern
+  id: WGCavernFervidus
+  surface: WGSurfaceFervidus
+  name: wg-cavern-fervidus-name
+  level: WGCavernFervidusLevel
+  seedOffset: 7919
+  roofColor: "#1c0803"
+  shaftLight: 0.45
+  ambience: WGCavernAmbienceFervidus
+  mouths:
+    style: Blob
+    minTiles: 8
+    maxTiles: 18
+    elongation: 1.8
+    roughness: 0.3
+    cellSize: 96
+    groundTiles: [FloorBasalt, WGFloorFervidusAshDust, WGFloorFervidusAshRock, WGFloorFervidusAshDirt]
+    avoid:
+    - FloorLavaEntity
+    - MonoPlanetmapOreBasalt
+    - CoyoteFloraBurnedtree1
+    #- CoyoteFloraBurnedtree2
+    - CoyoteFloraBurnedtree3
+    #- CoyoteFloraBurnedtree5
+    #- ShiptestTreeDeadHell
+    #- GoonFakeobjectRockpile
+    #- GoonFakeobjectRockpileBig
+    #- CMRockBlackGroundDense
+    #- CMRockBlackGroundDense3
+    #- TgFloraRockVolcano
+    #- TgFloraRockSideriteGrowth
+    landingTile: WGCavernFloorAsh
+    shade: WGCavernShadeFervidus
+    stairs: WGCavernStairsFervidus
+    rim: [BasaltOne, BasaltThree]
+- type: wgCavern
+  id: WGCavernMerak
+  surface: WGSurfaceMerak
+  name: wg-cavern-merak-name
+  level: WGCavernMerakLevel
+  seedOffset: 7927
+  roofColor: "#120d07"
+  shaftLight: 0.55
+  ambience: WGCavernAmbienceMerak
+  mouths:
+    style: Round
+    minTiles: 12
+    maxTiles: 28
+    elongation: 1.25
+    roughness: 0.1
+    cellSize: 96
+    groundTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand, WGFloorMerakDarkSand, WGFloorMerakRedDesertSand, WGFloorMerakDesertGravel]
+    avoid: [MonoFloorWaterEntity, MonoPlanetmapOreSandRich, WGMerakSpittingCactus]
+    landingTile: WGCavernFloorSandDrift
+    shade: WGCavernShadeMerak
+    stairs: WGCavernStairsMerak
+    rim: [FloraRockSolidPlanet]
+    rimCount: 2
+- type: wgCavern
+  id: WGCavernAerumna
+  surface: WGSurfaceAerumna
+  name: wg-cavern-aerumna-name
+  level: WGCavernAerumnaLevel
+  seedOffset: 7933
+  roofColor: "#050408"
+  ambience: WGPlanetAmbienceAerumnaCavern
+  shaftLight: 0.3
+  mouths:
+    style: Rift
+    minTiles: 9
+    maxTiles: 22
+    riftWidth: 2
+    cellSize: 128
+    groundTiles: [FloorChromite, WGFloorAerumnaClay, WGFloorAerumnaClayRock, WGFloorAerumnaDusk, WGFloorAerumnaShroud, WGFloorAerumnaHive]
+    avoid: [MonoFloorWaterEntity, MonoPlanetmapOreChromite, GoonSetpiecesRootwall, WallXenoResin, DoorXenoResin]
+    landingTile: WGCavernFloorChromiteScree
+    shade: WGCavernShadeAerumna
+    stairs: WGCavernStairsAerumna
+    rim: [ShadowBasaltOne, ShadowBasaltThree, CrystalPink]
+- type: wgCavern
+  id: WGCavernThrascias
+  surface: WGSurfaceThrascias
+  name: wg-cavern-thrascias-name
+  level: WGCavernThrasciasLevel
+  seedOffset: 7937
+  roofColor: "#060c12"
+  ambience: WGPlanetAmbienceThrasciasCavern
+  shaftLight: 0.5
+  mouths:
+    style: Round
+    minTiles: 7
+    maxTiles: 14
+    elongation: 1.5
+    roughness: 0.3
+    cellSize: 96
+    groundTiles:
+    - FloorSnow
+    - WGFloorThrasciasSnowRough
+    - WGFloorThrasciasSnowCalm
+    - WGFloorThrasciasFrozenDirt
+    - WGFloorThrasciasPackIce
+    - WGFloorThrasciasRoughIce
+    - WGFloorThrasciasClearIce
+    avoid: [FloorLiquidPlasmaEntity, MonoPlanetmapOreSnow, BayCrystal, ChompQuartz]
+    landingTile: WGCavernFloorSnowdrift
+    shade: WGCavernShadeThrascias
+    stairs: WGCavernStairsThrascias
+    rim: [CrystalCyan]
+- type: wgCavern
+  id: WGCavernCarcinoma
+  surface: WGSurfaceCarcinoma
+  name: wg-cavern-carcinoma-name
+  level: WGCavernCarcinomaLevel
+  seedOffset: 7949
+  roofColor: "#140306"
+  ambience: WGPlanetAmbienceCarcinomaCavern
+  shaftLight: 0.4
+  mouths:
+    style: Blob
+    minTiles: 8
+    maxTiles: 20
+    elongation: 1.5
+    roughness: 0.45
+    cellSize: 80
+    groundTiles: [WGFloorFlesh]
+    avoid: [WGBloodRiver, WallMeat, GoonSetpiecesHive, ChompResin, PolarisResin, WGCarcinomaBoneLumpOne, WGCarcinomaBoneLumpTwo, WGCarcinomaBoneLumpThree, WGCarcinomaPimple, WGCarcinomaTendonVine, WGCarcinomaWeepingPolyp]
+    landingTile: WGCavernFloorGut
+    shade: WGCavernShadeCarcinoma
+    stairs: WGCavernStairsCarcinoma
+    rim: [WGFleshPolyp]

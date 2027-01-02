@@ -1,0 +1,31 @@
+- type: wgAugment
+  id: WGAugmentPainEditor
+  name: wg-augment-pain-editor
+  description: wg-augment-pain-editor-desc
+  icon: { sprite: _Mono/Objects/Misc/cybernetics.rsi, state: cranial_aug }
+  slot: Head
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WGAutosurgeonPainEditor
+  price: 400000
+
+- type: wgAugment
+  id: WGAugmentReflexBooster
+  name: wg-augment-reflex-booster
+  description: wg-augment-reflex-booster-desc
+  icon: { sprite: _WG/Augments/reflex_booster.rsi, state: icon }
+  slot: Head
+  kind: Upgrade
+  host: Organic
+  autosurgeon: WGAutosurgeonReflexBooster
+  price: 1000000
+
+- type: wgAugment
+  id: WGAugmentIatricMonitor
+  name: wg-augment-iatric-monitor
+  description: wg-augment-iatric-monitor-desc
+  icon: { sprite: _WG/Augments/implants.rsi, state: iatric_monitor }
+  slot: Head
+  kind: Upgrade
+  autosurgeon: WGAutosurgeonIatricMonitor
+  price: 150000

@@ -1,0 +1,250 @@
+# One player-beacon faction per company. The sector map paints a claimed cell in this colour
+# and names the company. NPC campaign factions stay separate, so a player beacon cannot join their claims.
+
+- type: wgSectorFaction
+  id: WGSectorBeaconAetherionDynamics
+  name: wg-sector-faction-aetheriondynamics
+  color: "#7E72B2"
+  company: AetherionDynamics
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconCerberusSurplusProvisions
+  name: wg-sector-faction-cerberussurplusprovisions
+  color: "#aa1010"
+  company: CerberusSurplusProvisions
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconCivilDefenseMilita
+  name: wg-sector-faction-civildefensemilita
+  color: "#666600"
+  company: CivilDefenseMilita
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconColonial
+  name: wg-sector-faction-colonial
+  color: "#334e6d"
+  company: Colonial
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconDarkMatterEnterprises
+  name: wg-sector-faction-darkmatterenterprises
+  color: "#BF00B9"
+  company: DarkMatterEnterprises
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconDrakeIndustries
+  name: wg-sector-faction-drakeindustries
+  color: "#C97D7D"
+  company: DrakeIndustries
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconHarmonyMedicalEnterprises
+  name: wg-sector-faction-harmonymedicalenterprises
+  color: "#FC7303"
+  company: HarmonyMedicalEnterprises
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconHorizonEnergy
+  name: wg-sector-faction-horizonenergy
+  color: "#69E37F"
+  company: HorizonEnergy
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconImperial
+  name: wg-sector-faction-imperial
+  color: "#ab7a52"
+  company: Imperial
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconMD
+  name: wg-sector-faction-md
+  color: "#00d1a0"
+  company: MD
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconMMC
+  name: wg-sector-faction-mmc
+  color: "#EEEEEE"
+  company: MMC
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconMidnightArmsCo
+  name: wg-sector-faction-midnightarmsco
+  color: "#FF2E2E"
+  company: MidnightArmsCo
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconNexus
+  name: wg-sector-faction-nexus
+  color: "#0f3b62"
+  company: Nexus
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconNosskeEienResearchandDevelopment
+  name: wg-sector-faction-nosskeeienresearchanddevelopment
+  color: "#9573AF"
+  company: NosskeEienResearchandDevelopment
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconPDV
+  name: wg-sector-faction-pdv
+  color: "#D2B48C"
+  company: PDV
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconPLXCOR
+  name: wg-sector-faction-plxcor
+  color: "#B500B5"
+  company: PLXCOR
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconRedSailCorsairs
+  name: wg-sector-faction-redsailcorsairs
+  color: "#930000"
+  company: RedSailCorsairs
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconRenegates
+  name: wg-sector-faction-renegates
+  color: "#6B2D2D"
+  company: Renegates
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconSteelHammerManufacturing
+  name: wg-sector-faction-steelhammermanufacturing
+  color: "#92a2a1"
+  company: SteelHammerManufacturing
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconTSF
+  name: wg-sector-faction-tsf
+  color: "#047ABD"
+  company: TSF
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconTSFHighComm
+  name: wg-sector-faction-tsfhighcomm
+  color: "#008CE3"
+  company: TSFHighComm
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconTechnicLogistic
+  name: wg-sector-faction-techniclogistic
+  color: "#83489d"
+  company: TechnicLogistic
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconTheHive
+  name: wg-sector-faction-thehive
+  color: "#5918a8"
+  company: TheHive
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconTheViperGroup
+  name: wg-sector-faction-thevipergroup
+  color: "#B82121"
+  company: TheViperGroup
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconUSSP
+  name: wg-sector-faction-ussp
+  color: "#B01340"
+  company: USSP
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconUllmanIndustries
+  name: wg-sector-faction-ullmanindustries
+  color: "#52326A"
+  company: UllmanIndustries
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconUniversalStatesOfAmerica
+  name: wg-sector-faction-universalstatesofamerica
+  color: "#0A3161"
+  company: UniversalStatesOfAmerica
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconWGAds
+  name: wg-sector-faction-wfads
+  color: "#9B4DFF"
+  company: WGAds
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconWGAsf
+  name: wg-sector-faction-wfasf
+  color: "#A66BE0"
+  company: WGAsf
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconWGUnderground
+  name: wg-sector-faction-wfunderground
+  color: "#991111"
+  company: WGUnderground
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconblackhawkpmc
+  name: wg-sector-faction-blackhawkpmc
+  color: "#419E23"
+  company: blackhawkpmc
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorBeaconpaycheckbratva
+  name: wg-sector-faction-paycheckbratva
+  color: "#971f47"
+  company: paycheckbratva
+  playerBeacons: true
+
+- type: wgSectorFaction
+  id: WGSectorFactionReavers
+  name: wg-sector-faction-reavers
+  color: "#D84A3A"
+  company: WGAshfallReavers
+  blockades: true
+  neutralCompanies:
+  - WGUnderground
+  neutralStations:
+  - Underground
+  enteredNotice: wg-reaver-notice-entered
+  leftNotice: wg-reaver-notice-left
+
+# The Automated Defense System holds ground but never a station's cell, so it can't blockade: stations stay safe harbours.
+- type: wgSectorFaction
+  id: WGSectorFactionAds
+  name: wg-sector-faction-ads
+  color: "#9B4DFF"
+  company: WGAds
+  blockades: false
+  enteredNotice: wg-ads-notice-entered
+  leftNotice: wg-ads-notice-left
+

@@ -1,0 +1,34 @@
+ent-WGRemadeNest = nest
+    .desc = A lump of flesh that slowly makes the dead get up. It never holds more than a couple at a time.
+wg-remade-snare-trip = Something coils round your legs and drags you down!
+wg-remade-maw-warn-self = The maw stretches out to grab you! Get off it now!
+wg-remade-maw-warn-other = The maw stretches out to grab {THE($target)}!
+wg-remade-maw-grab = The maw drags {THE($target)} into itself!
+wg-remade-maw-bite = The maw bites {THE($target)}.
+wg-remade-maw-limb = The maw tears a limb off {THE($target)} and swallows it!
+wg-remade-maw-pull = You get hold of {THE($target)} and start pulling.
+wg-remade-maw-struggle = You wrench against the maw.
+wg-remade-maw-freed = {CAPITALIZE(THE($target))} comes free of the maw.
+wg-remade-eye-watched = A shiver runs down your spine. You are being watched.
+
+
+ent-WGCorruptionBranch = branch
+    .desc = A knot of grey flesh that pushes the growth outward. Cut it down and what it fed starves.
+ent-WGCorruptionRoot = root
+    .desc = A fat root sunk into the deck. It feeds the growth around it. Cut it down and what it fed starves.
+ent-WGCorruptionPropagator = propagator
+    .desc = A swollen lump the size of a man's chest. The growth spreads a long way from it. Kill it and the growth around it starves.
+ent-WGRemadeLamp = glowing nodule
+    .desc = A sickly yellow lump that gives off a weak light.
+ent-WGRemadeEye = eye
+    .desc = It knows you. It turns to follow you, and the dead hear about it.
+ent-WGRemadeCyst = cyst
+    .desc = A fat sac stuck to the wall. It spits a bio-bomb at anything that walks across its front, then takes a while to refill.
+ent-WGRemadeCystBomb = bio-bomb
+    .desc = A wriggling thing that looks ready to burst.
+ent-WGRemadeSnare = snare
+    .desc = A coil of flesh on the deck. Step on it at a run and it drags you down. Walk round it, or burn it.
+ent-WGRemadeMaw = maw
+    .desc = A mass of wet teeth. Stand on it and it takes three seconds to grab you. It bites off arms and legs and eats the dead. Pull someone free, or kill it.
+ent-WGRemadeHarvester = harvester
+    .desc = It soaks up everything alive or dead around it for the stone. Kill it.

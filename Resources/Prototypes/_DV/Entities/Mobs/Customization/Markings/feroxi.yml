@@ -20,11 +20,11 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     feroxi-tail_BEHIND: feroxi-tail_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
 
 - type: marking
@@ -121,9 +121,9 @@
   colorLinks: # WOLFGATE - both halves of a tail share one colour
     feroxi-tail_BEHIND: feroxi-tail_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
 
 - type: marking
@@ -138,13 +138,13 @@
     feroxi-tail_BEHIND: feroxi-tail_FRONT
     feroxi-tail-stripes_BEHIND: feroxi-tail-stripes_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
 
 - type: marking
@@ -159,17 +159,17 @@
     feroxi-tail_BEHIND: feroxi-tail_FRONT
     feroxi-tail-stripes_BEHIND: feroxi-tail-stripes_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal-stripes
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
 
 - type: marking
@@ -188,21 +188,21 @@
     feroxi-tail-bottom-tip_BEHIND: feroxi-tail-bottom-tip_FRONT
     feroxi-tail-second-dorsal-tip_BEHIND: feroxi-tail-second-dorsal-tip_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-second-dorsal-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-second-dorsal-tip_BEHIND
 
 - type: marking
@@ -221,25 +221,25 @@
     feroxi-tail-bottom-tip_BEHIND: feroxi-tail-bottom-tip_FRONT
     feroxi-tail-second-dorsal-tip_BEHIND: feroxi-tail-second-dorsal-tip_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-second-dorsal-tip_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal-tip
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-second-dorsal-tip_BEHIND
 
 - type: marking
@@ -260,29 +260,29 @@
     feroxi-tail-bottom-tip_BEHIND: feroxi-tail-bottom-tip_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal-stripes
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -303,25 +303,25 @@
     feroxi-tail-bottom-tip_BEHIND: feroxi-tail-bottom-tip_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -336,13 +336,13 @@
     feroxi-tail_BEHIND: feroxi-tail_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -357,15 +357,15 @@
     feroxi-tail_BEHIND: feroxi-tail_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -382,17 +382,17 @@
     feroxi-tail-stripes_BEHIND: feroxi-tail-stripes_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -409,21 +409,21 @@
     feroxi-tail-stripes_BEHIND: feroxi-tail-stripes_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-stripes_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal-stripes
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-stripes_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -444,25 +444,25 @@
     feroxi-tail-second-dorsal-tip_BEHIND: feroxi-tail-second-dorsal-tip_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-second-dorsal-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-second-dorsal-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 - type: marking
@@ -483,29 +483,29 @@
     feroxi-tail-second-dorsal-tip_BEHIND: feroxi-tail-second-dorsal-tip_FRONT
     feroxi-tail-under_BEHIND: feroxi-tail-under_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-top-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-bottom-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-second-dorsal-tip_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - split art
     state: feroxi-tail-under_FRONT
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal
   - sprite: _DV/Mobs/Customization/Feroxi/tail_markings.rsi
     state: feroxi-dorsal-tip
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-top-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-bottom-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-second-dorsal-tip_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_DV/Mobs/Customization/Feroxi/tail_markings.rsi # WOLFGATE - south frame on TailBehind
     state: feroxi-tail-under_BEHIND
 
 # Body Markings

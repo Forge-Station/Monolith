@@ -1,0 +1,69 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieBlack
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/black.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieBlue
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/blue.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/blue.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieGold
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/gold.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/gold.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieGreen
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/green.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/green.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieHorrible
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/horrible.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/horrible.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTiePurple
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/purple.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/purple.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCTieRed
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/red.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/tie/red.rsi

@@ -1,6 +1,6 @@
-using Content.Client._WF.CustomMarkings;
+using Content.Client._WG.CustomMarkings;
 using Content.Shared._Forge.Protogen;
-using Content.Shared._WF.CustomMarkings;
+using Content.Shared._WG.CustomMarkings;
 using Content.Shared.Humanoid;
 using Robust.Client.GameObjects;
 using Robust.Shared.Timing;

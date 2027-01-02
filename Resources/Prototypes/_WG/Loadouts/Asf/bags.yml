@@ -1,0 +1,24 @@
+- type: loadout
+  id: WGAsfLoadoutBackpack
+  equipment:
+    back: WGAsfClothingBackpack
+
+- type: loadout
+  id: WGAsfLoadoutSatchel
+  equipment:
+    back: WGAsfClothingBackpackSatchel
+
+- type: loadout
+  id: WGAsfLoadoutDuffel
+  equipment:
+    back: WGAsfClothingBackpackDuffel
+
+- type: loadoutGroup
+  id: WGAsfBackpack
+  name: loadout-group-contractor-backpack
+  loadouts:
+  - WGAsfLoadoutBackpack
+  - WGAsfLoadoutSatchel
+  - WGAsfLoadoutDuffel
+  fallbacks:
+  - WGAsfLoadoutBackpack

@@ -7,8 +7,8 @@
 # keeps its own terse ones here.
 
 - type: syntheticHudLine
-  id: WFSyntheticHudDent
-  wound: WFWolfmedDentWound
+  id: WGSyntheticHudDent
+  wound: WGWolfmedDentWound
   line: wolfmed-synthetic-line-dent
   severity: Info
   minSeverity: 10
@@ -17,8 +17,8 @@
   advice: wolfmed-synthetic-advice-dent
 
 - type: syntheticHudLine
-  id: WFSyntheticHudBreach
-  wound: WFWolfmedBreachWound
+  id: WGSyntheticHudBreach
+  wound: WGWolfmedBreachWound
   line: wolfmed-synthetic-line-breach
   severity: Warn
   escalateAt: 60
@@ -26,8 +26,8 @@
   advice: wolfmed-synthetic-advice-breach
 
 - type: syntheticHudLine
-  id: WFSyntheticHudShortCircuit
-  wound: WFWolfmedShortCircuitWound
+  id: WGSyntheticHudShortCircuit
+  wound: WGWolfmedShortCircuitWound
   line: wolfmed-synthetic-line-short-circuit
   severity: Warn
   escalateAt: 50
@@ -35,8 +35,8 @@
   advice: wolfmed-synthetic-advice-short-circuit
 
 - type: syntheticHudLine
-  id: WFSyntheticHudServo
-  wound: WFWolfmedServoDamageWound
+  id: WGSyntheticHudServo
+  wound: WGWolfmedServoDamageWound
   line: wolfmed-synthetic-line-servo
   severity: Crit
   escalateAt: 30
@@ -44,8 +44,8 @@
   advice: wolfmed-synthetic-advice-servo
 
 - type: syntheticHudLine
-  id: WFSyntheticHudOverheating
-  wound: WFWolfmedOverheatingWound
+  id: WGSyntheticHudOverheating
+  wound: WGWolfmedOverheatingWound
   line: wolfmed-synthetic-line-overheating
   severity: Warn
   escalateAt: 45
@@ -53,8 +53,8 @@
   advice: wolfmed-synthetic-advice-overheating
 
 - type: syntheticHudLine
-  id: WFSyntheticHudChassisBreach
-  wound: WFWolfmedChassisBreachWound
+  id: WGSyntheticHudChassisBreach
+  wound: WGWolfmedChassisBreachWound
   line: wolfmed-synthetic-line-chassis-breach
   severity: Fail
   advice: wolfmed-synthetic-advice-chassis-breach
@@ -62,7 +62,7 @@
 # The generic chassis total, which every damaged part carries. It only earns a row once the part is really
 # hurt, or it would fill the readout on its own and push the specific findings off the bottom.
 - type: syntheticHudLine
-  id: WFSyntheticHudFrame
+  id: WGSyntheticHudFrame
   wound: IpcMechanicalDamageWound
   line: wolfmed-synthetic-line-frame
   severity: Info
@@ -74,42 +74,42 @@
 # Conditions -------------------------------------------------------------------
 
 - type: syntheticHudLine
-  id: WFSyntheticHudFallback
+  id: WGSyntheticHudFallback
   condition: Fallback
   line: wolfmed-synthetic-line-fallback
   severity: Warn
   advice: wolfmed-synthetic-advice-fallback
 
 - type: syntheticHudLine
-  id: WFSyntheticHudLowFluid
+  id: WGSyntheticHudLowFluid
   condition: LowFluid
   line: wolfmed-synthetic-line-low-fluid
   severity: Crit
   advice: wolfmed-synthetic-advice-low-fluid
 
 - type: syntheticHudLine
-  id: WFSyntheticHudShutdown
+  id: WGSyntheticHudShutdown
   condition: Shutdown
   line: wolfmed-synthetic-line-shutdown
   severity: Fail
   advice: wolfmed-synthetic-advice-shutdown
 
 - type: syntheticHudLine
-  id: WFSyntheticHudBrainDamage
+  id: WGSyntheticHudBrainDamage
   condition: BrainDamage
   line: wolfmed-synthetic-line-core-degraded
   severity: Crit
   advice: wolfmed-synthetic-advice-core
 
 - type: syntheticHudLine
-  id: WFSyntheticHudBrainDestroyed
+  id: WGSyntheticHudBrainDestroyed
   condition: BrainDestroyed
   line: wolfmed-synthetic-line-core-offline
   severity: Fail
   advice: wolfmed-synthetic-advice-core
 
 - type: syntheticHudLine
-  id: WFSyntheticHudPartDisabled
+  id: WGSyntheticHudPartDisabled
   condition: PartDisabled
   line: wolfmed-synthetic-line-actuator-offline
   severity: Fail
@@ -117,21 +117,21 @@
 
 # Synthetics: a limb the chassis panel isolated. Deliberate, so it is a note rather than a failure.
 - type: syntheticHudLine
-  id: WFSyntheticHudPartIsolated
+  id: WGSyntheticHudPartIsolated
   condition: PartIsolated
   line: wolfmed-synthetic-line-isolated
   severity: Info
   advice: wolfmed-synthetic-advice-isolated
 
 - type: syntheticHudLine
-  id: WFSyntheticHudPartMissing
+  id: WGSyntheticHudPartMissing
   condition: PartMissing
   line: wolfmed-synthetic-line-limb-detached
   severity: Fail
   advice: wolfmed-synthetic-advice-limb
 
 - type: syntheticHudLine
-  id: WFSyntheticHudEmbedded
+  id: WGSyntheticHudEmbedded
   condition: Embedded
   line: wolfmed-synthetic-line-embedded
   severity: Warn
@@ -139,7 +139,7 @@
 
 # M2 (OD10): a repaired positronic core carries no brain trauma; the readout says so for the trauma's length instead.
 - type: syntheticHudLine
-  id: WFSyntheticHudCoreRestored
+  id: WGSyntheticHudCoreRestored
   condition: CoreRestored
   line: wolfmed-synthetic-line-core-restored
   severity: Info
@@ -147,7 +147,7 @@
 
 # M4 (plan §3.11, §5.6): the chassis is heating toward thermal shutdown. Thermal shutdown itself is the cause banner.
 - type: syntheticHudLine
-  id: WFSyntheticHudCoreTempCritical
+  id: WGSyntheticHudCoreTempCritical
   condition: CoreTempCritical
   line: wolfmed-synthetic-line-core-temp-critical
   severity: Crit
@@ -155,7 +155,7 @@
 
 # Flash-burnt optics: a sheet of glass replaces the lenses, the eye surgery does it too.
 - type: syntheticHudLine
-  id: WFSyntheticHudOpticsDamaged
+  id: WGSyntheticHudOpticsDamaged
   condition: OpticsDamaged
   line: wolfmed-synthetic-line-optics
   severity: Warn

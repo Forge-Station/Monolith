@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._WF.NpcCrew;
+using Content.Shared._WG.NpcCrew;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -85,7 +85,7 @@ public sealed partial class NcContractGhostRolePerksSystem : EntitySystem
             WeaponMatches(projectile.Weapon, perks.WeaponPrototypes))
             args.Damage *= perks.ProjectileDamageMultiplier;
 
-        var scale = new WFCrewDamageScaleEvent(args.Origin, args.Damage);
+        var scale = new WGCrewDamageScaleEvent(args.Origin, args.Damage);
         RaiseLocalEvent(ent.Owner, ref scale);
         args.Damage = scale.Damage;
     }

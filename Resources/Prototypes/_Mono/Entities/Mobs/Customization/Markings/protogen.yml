@@ -12,9 +12,9 @@
   colorLinks: # WOLFGATE
     tail_protogen_BEHIND: tail_protogen_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
     state: tail_protogen_FRONT # index 0 keeps the saved single colour
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi
     state: tail_protogen_BEHIND
 
 - type: marking
@@ -31,9 +31,9 @@
   colorLinks: # WOLFGATE
     bushy_tail_protogen_BEHIND: bushy_tail_protogen_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
     state: bushy_tail_protogen_FRONT # index 0 keeps the saved single colour
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi
     state: bushy_tail_protogen_BEHIND
 
 - type: marking
@@ -50,9 +50,9 @@
   colorLinks: # WOLFGATE
     shark_tail_protogen_BEHIND: shark_tail_protogen_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi # WOLFGATE - split art
     state: shark_tail_protogen_FRONT # index 0 keeps the saved single colour
-  - sprite: _WF/Mobs/Customization/protogen_tails.rsi
+  - sprite: _WG/Mobs/Customization/protogen_tails.rsi
     state: shark_tail_protogen_BEHIND
 
 - type: marking

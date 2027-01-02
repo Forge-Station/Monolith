@@ -1,0 +1,31 @@
+- type: entity
+  parent: DoorElectronics
+  id: WGAsfDoorElectronics
+  suffix: ASF, Locked
+  components:
+  - type: AccessReader
+    access: [["WGAsf"]]
+
+- type: entity
+  parent: DoorElectronics
+  id: WGAsfDoorElectronicsBridge
+  suffix: ASF Bridge, Locked
+  components:
+  - type: AccessReader
+    access: [["WGAsfBridge"]]
+
+- type: entity
+  parent: DoorElectronics
+  id: WGAsfDoorElectronicsSecurity
+  suffix: ASF Security, Locked
+  components:
+  - type: AccessReader
+    access: [["WGAsfSecurity"]]
+
+- type: entity
+  parent: DoorElectronics
+  id: WGAsfDoorElectronicsCommand
+  suffix: ASF Command, Locked
+  components:
+  - type: AccessReader
+    access: [["WGAsfCommand"]]

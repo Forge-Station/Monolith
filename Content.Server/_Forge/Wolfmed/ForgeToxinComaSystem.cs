@@ -1,6 +1,6 @@
-using Content.Server._WF.Wolfmed.Life;
+using Content.Server._WG.Wolfmed.Life;
 using Content.Shared._Forge.CCVars;
-using Content.Shared._WF.Wolfmed.Consciousness;
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
 

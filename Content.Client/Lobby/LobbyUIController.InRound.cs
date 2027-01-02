@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._WF.InRoundCreator;
+using Content.Client._WG.InRoundCreator;
 using Content.Client.Gameplay;
 
 namespace Content.Client.Lobby;

@@ -1,0 +1,4 @@
+- type: vendingMachineInventory
+  id: WGFenceInventory
+  startingInventory:
+    WGTradeGoodContraband: 4294967295 # Infinite

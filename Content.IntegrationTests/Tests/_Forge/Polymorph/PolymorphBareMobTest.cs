@@ -19,7 +19,7 @@ public sealed class PolymorphBareMobTest
         await server.WaitAssertion(() =>
         {
             var polymorph = server.System<PolymorphSystem>();
-            var mob = server.EntMan.SpawnEntity("WFRemadeInfector", map.GridCoords);
+            var mob = server.EntMan.SpawnEntity("WGRemadeInfector", map.GridCoords);
             var turned = polymorph.PolymorphEntity(mob, "WizardForcedCluwne");
             Assert.That(turned, Is.Not.Null);
             Assert.That(polymorph.Revert(turned!.Value), Is.EqualTo(mob));

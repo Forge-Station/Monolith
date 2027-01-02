@@ -1,0 +1,7 @@
+- type: startingGear
+  id: WGTraderFlatpackGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitQMFormal
+    outerClothing: ClothingOuterCoatTrench
+    neck: ClothingNeckTieRed
+    shoes: ClothingShoesColorBlack

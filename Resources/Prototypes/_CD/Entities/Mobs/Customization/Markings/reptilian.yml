@@ -12,13 +12,13 @@
     tail_snake_primary_BEHIND: tail_snake_primary_FRONT
     tail_snake_secondary_BEHIND: tail_snake_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
     state: tail_snake_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
     state: tail_snake_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_secondary_BEHIND
 
 - type: marking
@@ -33,13 +33,13 @@
     tail_snake_primary_BEHIND: tail_snake_primary_FRONT
     tail_snake_secondary_BEHIND: tail_snake_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
     state: tail_snake_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
     state: tail_snake_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_secondary_BEHIND
 
 - type: marking
@@ -54,13 +54,13 @@
     tail_snake_primary_BEHIND: tail_snake_primary_FRONT
     tail_snake_secondary_BEHIND: tail_snake_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
     state: tail_snake_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
     state: tail_snake_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_secondary_BEHIND
 
 - type: marking
@@ -75,13 +75,13 @@
     tail_snake_primary_BEHIND: tail_snake_primary_FRONT
     tail_snake_secondary_BEHIND: tail_snake_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
     state: tail_snake_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
     state: tail_snake_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_secondary_BEHIND
 
 # Animated Snake Tails
@@ -98,13 +98,13 @@
     tail_snake_wag_primary_BEHIND: tail_snake_wag_primary_FRONT
     tail_snake_wag_secondary_BEHIND: tail_snake_wag_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
     state: tail_snake_wag_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - split art
     state: tail_snake_wag_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketail.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_secondary_BEHIND
 
 - type: marking
@@ -119,13 +119,13 @@
     tail_snake_wag_primary_BEHIND: tail_snake_wag_primary_FRONT
     tail_snake_wag_secondary_BEHIND: tail_snake_wag_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
     state: tail_snake_wag_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - split art
     state: tail_snake_wag_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailstripe.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_secondary_BEHIND
 
 - type: marking
@@ -140,13 +140,13 @@
     tail_snake_wag_primary_BEHIND: tail_snake_wag_primary_FRONT
     tail_snake_wag_secondary_BEHIND: tail_snake_wag_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
     state: tail_snake_wag_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - split art
     state: tail_snake_wag_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketailunder.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_secondary_BEHIND
 
 - type: marking
@@ -161,11 +161,11 @@
     tail_snake_wag_primary_BEHIND: tail_snake_wag_primary_FRONT
     tail_snake_wag_secondary_BEHIND: tail_snake_wag_secondary_FRONT
   sprites:
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
     state: tail_snake_wag_primary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - split art
     state: tail_snake_wag_secondary_FRONT
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_primary_BEHIND
-  - sprite: _WF/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
+  - sprite: _WG/Mobs/Customization/TailSplit/_CD/Mobs/Customization/snaketaildual.rsi # WOLFGATE - south frame on TailBehind
     state: tail_snake_wag_secondary_BEHIND

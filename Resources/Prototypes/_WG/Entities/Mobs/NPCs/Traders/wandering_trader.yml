@@ -1,0 +1,263 @@
+- type: entity
+  id: WGTraderWanderer
+  parent: WGBaseTrader
+  name: wandering trader
+  description: Sells tools, air and spare gear out of the hold, cheap, until it runs out.
+  suffix: Trader, Wandering
+  components:
+  - type: RandomHumanoidAppearance
+  - type: Loadout
+    prototypes: [ WGTraderWandererGear ]
+  # No weapon and no fighting: the brain only stands about, and runs when TraderFleeSystem names somewhere to run to.
+  - type: HTN
+    rootTask:
+      task: WGTraderCompound
+    blackboard:
+      NavInteract: !type:Bool
+        true
+  - type: Trader
+    dialogue: WGTraderWandererDialogue
+    killable: true
+  - type: WGCowardice
+  - type: TraderShop
+    vendors:
+    - WGTraderStockGeneral
+    priceMultiplier: 0.6
+    randomStock: 14
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+
+- type: entity
+  id: WGTraderStockGeneral
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderGeneralInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+
+- type: entity
+  id: WGTraderStockSurplus
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderSurplusInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+
+# Half the station's markup: the antiques are priced to sell, and still above what a pallet pays for them.
+- type: entity
+  id: WGTraderStockCurios
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderCuriosInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 5
+
+- type: entity
+  id: WGTraderStockMedic
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderMedicInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 3
+
+- type: entity
+  id: WGTraderStockMedicEquipment
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderMedicEquipmentInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+
+- type: entity
+  id: WGTraderStockShipwright
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderShipwrightInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 15
+
+- type: entity
+  id: WGTraderStockFence
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderFenceInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 10
+
+- type: entity
+  id: WGTraderSurplus
+  parent: WGTraderWanderer
+  name: surplus dealer
+  description: Sells what armies no longer want, to anyone who does.
+  suffix: Trader, Military Surplus
+  components:
+  - type: Trader
+    dialogue: WGTraderSurplusDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockSurplus
+    priceMultiplier: 0.85
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+
+- type: entity
+  id: WGTraderCurios
+  parent: WGTraderWanderer
+  name: curio dealer
+  description: Antiques, heirlooms and oddities, each with a story attached.
+  suffix: Trader, Curios
+  components:
+  - type: Trader
+    dialogue: WGTraderCuriosDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockCurios
+    priceMultiplier: 1
+    randomStock: 16
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3
+
+- type: entity
+  id: WGTraderMedic
+  parent: WGTraderWanderer
+  name: medical supplier
+  description: Clinic overstock, sold out of a hold.
+  suffix: Trader, Medical
+  components:
+  - type: Trader
+    dialogue: WGTraderMedicDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockMedic
+    - WGTraderStockMedicEquipment
+    priceMultiplier: 0.9
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 4
+
+- type: entity
+  id: WGTraderShipwright
+  parent: WGTraderWanderer
+  name: shipwright
+  description: Thrusters, drives and hull fittings, hauled out to wherever the ships are.
+  suffix: Trader, Shipwright
+  components:
+  - type: Trader
+    dialogue: WGTraderShipwrightDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockShipwright
+    priceMultiplier: 0.8
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 4
+
+- type: entity
+  id: WGTraderFence
+  parent: WGTraderWanderer
+  name: pirate fence
+  description: Moves goods nobody asks about, at prices nobody argues with.
+  suffix: Trader, Fence
+  components:
+  - type: Trader
+    dialogue: WGTraderFenceDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockFence
+    priceMultiplier: 0.55
+    randomStock: 16
+    stockMin: 1
+    stockMax: 3
+    lootItems: 5
+
+- type: entity
+  id: WGTraderStockArmourer
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderArmourerInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 1.5
+
+- type: entity
+  id: WGTraderStockSystemsBroker
+  parent: VendingMachineAmmo
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: VendingMachine
+    pack: WGTraderSystemsBrokerInventory
+    requiresCash: true
+  - type: MarketModifier
+    mod: 1.5
+
+- type: entity
+  id: WGTraderArmourer
+  parent: WGTraderWanderer
+  name: armourer
+  description: Ship guns that never reach a shipyard catalogue, the hardpoints to mount them on and the rounds to feed them.
+  suffix: Trader, Armourer
+  components:
+  - type: Trader
+    dialogue: WGTraderArmourerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockArmourer
+    priceMultiplier: 1.0
+    randomStock: 14
+    stockMin: 1
+    stockMax: 2
+    lootItems: 3
+
+- type: entity
+  id: WGTraderSystemsBroker
+  parent: WGTraderWanderer
+  name: systems broker
+  description: Shield generators, drives and fittings from yards that don't sell to the public.
+  suffix: Trader, Systems broker
+  components:
+  - type: Trader
+    dialogue: WGTraderSystemsBrokerDialogue
+    killable: true
+  - type: TraderShop
+    vendors:
+    - WGTraderStockSystemsBroker
+    priceMultiplier: 1.0
+    randomStock: 10
+    stockMin: 1
+    stockMax: 1
+    lootItems: 3

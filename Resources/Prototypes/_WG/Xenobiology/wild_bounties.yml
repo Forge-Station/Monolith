@@ -1,0 +1,108 @@
+- type: xenobiologyBounty
+  id: WGBountyUmbralExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-umbral-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyUmbralExtract
+- type: xenobiologyBounty
+  id: WGBountyLumenExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-lumen-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyLumenExtract
+- type: xenobiologyBounty
+  id: WGBountyCarcinomaExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-carcinoma-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyCarcinomaExtract
+- type: xenobiologyBounty
+  id: WGBountyMetastaticExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-metastatic-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyMetastaticExtract
+- type: xenobiologyBounty
+  id: WGBountyCinderExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-cinder-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyCinderExtract
+- type: xenobiologyBounty
+  id: WGBountyObsidianExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-obsidian-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyObsidianExtract
+- type: xenobiologyBounty
+  id: WGBountySandglassExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-sandglass-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologySandglassExtract
+- type: xenobiologyBounty
+  id: WGBountyAmberExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-amber-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyAmberExtract
+- type: xenobiologyBounty
+  id: WGBountyRimeExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-rime-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyRimeExtract
+- type: xenobiologyBounty
+  id: WGBountyAuroraExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-aurora-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyAuroraExtract
+- type: xenobiologyBounty
+  id: WGBountyDewExtract
+  pointsAwarded: 15000
+  entries:
+  - name: bounty-item-wg-dew-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyDewExtract
+- type: xenobiologyBounty
+  id: WGBountyBloomExtract
+  pointsAwarded: 40000
+  entries:
+  - name: bounty-item-wg-bloom-extract
+    amount: 1
+    whitelist:
+      tags:
+      - WGXenobiologyBloomExtract

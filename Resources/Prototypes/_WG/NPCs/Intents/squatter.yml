@@ -1,0 +1,11 @@
+# He only ever beats you down: no gun, no killing blow, and he leaves a downed man be.
+- type: wgNpcIntentSet
+  id: WGIntentsSquatter
+  intents:
+  - kind: BeatDown
+    weight: 1
+  cooldown: 300
+  beatLines:
+  - wg-ship-squatter-beat-1
+  - wg-ship-squatter-beat-2
+  - wg-ship-squatter-beat-3

@@ -175,7 +175,7 @@
                     </controls:PanelContainer.PanelOverride>
                     <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="4">
                         <controls:LineEdit Name="DestinationSearch"
-                                           PlaceHolder="{controls:Loc 'wf-shuttle-destination-search'}"
+                                           PlaceHolder="{controls:Loc 'wg-shuttle-destination-search'}"
                                            HorizontalExpand="True"
                                            Margin="0 0 0 4"/>
                         <controls:BoxContainer Name="HyperspaceDestinations"

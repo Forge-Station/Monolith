@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
-using Content.Shared._WF.CustomMarkings;
+using Content.Shared._WG.CustomMarkings;
 using NUnit.Framework;
 
 namespace Content.Tests.Shared._Forge.Protogen;

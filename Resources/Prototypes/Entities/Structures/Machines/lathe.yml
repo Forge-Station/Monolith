@@ -164,7 +164,7 @@
     unlitRunningState: unlit-building
     staticPacks:
     - ToolsStatic
-    - WFPlanetStatic # WOLFGATE(Planets): landing thruster kits and parachutes.
+    - WGPlanetStatic # WOLFGATE(Planets): landing thruster kits and parachutes.
     - PartsStatic
     - AtmosStatic
     - CablesStatic
@@ -287,8 +287,8 @@
     # Einstein Engines Packs
     - Translators
     - RCD # Mono!
-    - WFXenobiologyTools # WOLFGATE(Xenobiology): slime scanner and xenovac
-    - WFSectorBeaconPack # WOLFGATE(SectorControl): company claim beacons
+    - WGXenobiologyTools # WOLFGATE(Xenobiology): slime scanner and xenovac
+    - WGSectorBeaconPack # WOLFGATE(SectorControl): company claim beacons
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - DynamicAmmoRecipePack
@@ -373,7 +373,7 @@
     - EngineeringBoardsGoob #Goob Factorio port
     - ReactorCircuitboards # FH edit\
     - ServiceBoardsGoob #Forge-Change
-    - WFXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
+    - WGXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
     - ForgeAmmoLoaderBoards # Forge-Change: ship ammo loader boards
   - type: MaterialStorage
     whitelist:
@@ -423,7 +423,7 @@
     - EngineeringBoardsGoob #Goob Factorio port
     - ReactorCircuitboards # FH edit
     - ServiceBoardsGoob #Forge-Change
-    - WFXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
+    - WGXenobiologyBoards # WOLFGATE(Xenobiology): slime grinder and bounty console boards
     - ForgeAmmoLoaderBoards # Forge-Change: ship ammo loader boards
     - ForgeHyperConvectionFSGTier4Boards # Forge — FSG T4 boards (disk-unlocked), hyper imprinter only
     - ForgeHyperConvectionLeviathanT5 # Forge — leviathan organ-gated T5 weapons/shields
@@ -455,7 +455,7 @@
     - MechMiscStatic # Mono
     # Shitmed Change
     - IPCPartsStatic
-    - WFSynthOrgansStatic # WOLFGATE(Wolfmed): replacement synth organs
+    - WGSynthOrgansStatic # WOLFGATE(Wolfmed): replacement synth organs
     dynamicPacks:
     - NanotrasenMechWeapon # Forge-Change: lost in the Wolfgate merge
     - Robotics
@@ -559,7 +559,7 @@
     - StaticAmmoRecipePack
     - StaticGrenades
     - SecurityWeaponsStatic
-    - WFRavagerDroneVouchersStatic # WOLFGATE(OldVessels): Ravager drone LPCs
+    - WGRavagerDroneVouchersStatic # WOLFGATE(OldVessels): Ravager drone LPCs
     dynamicPacks:
     - ForgePublicWeapons # Forge-Change: lost in the Wolfgate merge
     - ForgeTurretKits # Forge-Change: lost in the Wolfgate merge
@@ -685,7 +685,7 @@
     # Shitmed Change
     - SMSurgery
     - SMCybernetics
-    - WFWolfmedAutodocPrograms # WOLFGATE(Wolfmed): AUTODOC: the four program disks, behind the same research as the rest of medbay.
+    - WGWolfmedAutodocPrograms # WOLFGATE(Wolfmed): AUTODOC: the four program disks, behind the same research as the rest of medbay.
     # Einstein Engines Packs
     - Translators # Language
     - TranslatorImplanters # Language
@@ -844,7 +844,7 @@
   - type: Tag
     tags:
     - Structure
-    - WFNoLatheUpgradeKit
+    - WGNoLatheUpgradeKit
   # WOLFGATE END
 
 - type: entity

@@ -1,0 +1,71 @@
+# Two glowcaps cook into mushroom soup like any other foraged mushroom.
+- type: microwaveMealRecipe
+  id: RecipeWGAerumnaGlowcapSoup
+  name: glowcap soup recipe
+  result: FoodSoupMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGAerumnaGlowcap: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGAshShroomSoup
+  name: wg-recipe-ash-shroom-soup
+  result: WGFoodSoupAshcap
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGAshShroom: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGBlossomFizz
+  name: wg-recipe-blossom-fizz
+  result: WGDrinkBlossomFizz
+  time: 10
+  group: Other
+  reagents:
+    Water: 10
+    Sugar: 5
+  solids:
+    WGFireBlossomBloom: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGFrozenFungusSoup
+  name: warming fungus soup recipe
+  result: WGFoodSoupFrozenFungus
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGFrozenFungus: 2
+  recipeType:
+  - Oven
+  - Microwave
+- type: microwaveMealRecipe
+  id: RecipeWGVerdaMushroomSoup
+  name: forest mushroom soup recipe
+  result: WGFoodSoupVerdaMushroom
+  time: 10
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    WGVerdaMushroom: 2
+  recipeType:
+  - Oven
+  - Microwave

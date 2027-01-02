@@ -1,0 +1,55 @@
+# A TSF transport carrying munitions under fighter escort. It holds its course whatever happens, warns ships of
+# other companies off at a kilometre and fires on them inside four hundred metres.
+- type: wgEncounter
+  id: WGEncounterTsfTransport
+  avoidStations: [ Helios, PDV ]
+  name: wg-encounter-name-tsf-transport
+  announcement: wg-encounter-announce-tsf-transport
+  announceOnRadio: true
+  start: Scheduled
+  category: Patrol
+  cost: 3
+  weight: 1
+  minPlayers: 6
+  placement: Circuit
+  cooldown: 3600
+  duration: 5400
+  route:
+    minStops: 1
+    maxStops: 2
+    dwellMin: 180
+    dwellMax: 300
+  manifests: [ WGManifestMunitions, WGManifestMunitions, WGManifestMunitions, WGManifestMedical, WGManifestParts ]
+  ships:
+  - key: transport
+    navigation: WGCrewNavigationWarship
+    vessel: Argent
+    side: tsf
+    faction: TSFMC
+    company: TSF
+    profile: WGCrewProfileTsf
+    deckhands: 2
+    guards: 2
+    cargo: 20
+    flyRoute: true
+    evades: false
+    disengage: Deter
+    disengageRange: 1200
+    warnRange: 1000
+    attackRange: 400
+  - key: escort
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 150, 0
+    side: tsf
+    faction: TSFMC
+    company: TSF
+    profile: WGCrewProfileTsf
+    disengage: Deter
+    disengageRange: 1200
+    objectives:
+    - kind: Escort
+      target: transport

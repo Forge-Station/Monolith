@@ -5,11 +5,11 @@
   name: TSFMC M82c hardsuit
   description: A hardsuit issued to marines operating in low-pressure and high-risk environments. Specialized in bullet protection.
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_kalenval.rsi
   - type: Item
@@ -55,15 +55,15 @@
   name: TSFMC M82b hardsuit
   description: Corpsman variant of the M82c outfitted with caustic and radiological shielding. Some of the blunt-absorbent gel layer is sacrificed for the NBC protection.
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-sealed-spall-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-sealed-spall-examine
     blocks:
-    - WFWolfmedChemicalBurnWound
-    - WFWolfmedFrostbiteWound
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
-  - type: WFSterileWeave
-  - type: WFPlasmaReserve
+    - WGWolfmedChemicalBurnWound
+    - WGWolfmedFrostbiteWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+  - type: WGSterileWeave
+  - type: WGPlasmaReserve
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_low.rsi
   - type: Clothing
@@ -100,12 +100,12 @@
   name: TSFMC M86 Mk.3(R) hardsuit
   description: An armored hardsuit, designed to be an upgrade for the M82 series. The extra general armor gives it significant weight to move around.
   components:
-  - type: WFWoundWard
-    examine: wf-armor-spec-bone-plating-examine
+  - type: WGWoundWard
+    examine: wg-armor-spec-bone-plating-examine
     hardens:
       InternalBleedingWound: 2
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedDislocationWound: 2
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_mid.rsi
   - type: Clothing
@@ -150,16 +150,16 @@
   name: TSFMC M88 Mk.1(T) lightened Juggernaut hardsuit
   description: A lightened Juggernaut hardsuit issued to the TSF for regular operations. More protection, less mobility.
   components:
-  - type: WFLimbLock
-  - type: WFWoundWard
+  - type: WGLimbLock
+  - type: WGWoundWard
     examine: forge-armor-spec-spall-bone-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
     hardens:
       InternalBleedingWound: 2
-      WFWolfmedCrushInjuryWound: 2
-      WFWolfmedDislocationWound: 2
+      WGWolfmedCrushInjuryWound: 2
+      WGWolfmedDislocationWound: 2
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_high.rsi
   - type: Clothing
@@ -204,12 +204,12 @@
   description: A heavy, gilded tacsuit, stripped of its shield but now capable of taking a lot of physical damage. Usually assigned to commanding officers of TSF flagships.
   components:
   - type: ForgeAutoHelmet
-  - type: WFLimbLock
-  - type: WFWoundWard
-    examine: wf-armor-spec-spall-liner-examine
+  - type: WGLimbLock
+  - type: WGWoundWard
+    examine: wg-armor-spec-spall-liner-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_midas.rsi
   - type: Clothing
@@ -324,12 +324,12 @@
   suffix: TSFMC
   description: Prototype of a stealth hardsuit issued to the TSF military forces. With it, special operators can conduct reconnaissance and sabotage without being exposed.
   components:
-  - type: WFWoundWard
+  - type: WGWoundWard
     examine: forge-armor-spec-spall-tendon-examine
     blocks:
-    - WFWolfmedLodgedRoundWound
-    - WFWolfmedShrapnelWound
-    - WFWolfmedTendonCutWound
+    - WGWolfmedLodgedRoundWound
+    - WGWolfmedShrapnelWound
+    - WGWolfmedTendonCutWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_stealth_mark1.rsi
   - type: Clothing
@@ -375,7 +375,7 @@
   suffix: TSFMC
   description: Prototype of a reflect suit issued to the TSF military forces. The suit is capable of long-lasting against laser weapons and partially reflecting them. It also has increased protection from radiation and explosions.
   components:
-  - type: WFAblativeCoat
+  - type: WGAblativeCoat
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_zazhiganie.rsi
   - type: Clothing
@@ -428,12 +428,12 @@
   suffix: TSFMC
   description: An advanced version of the regular TSF M86 hardsuit. Thanks to the new composites, it practically does not restrict movement, although it does not protect as well as the predecessor.
   components:
-  - type: WFAutoTourniquet
-  - type: WFPlasmaReserve
-  - type: WFWoundWard
-    examine: wf-armor-spec-trauma-gel-examine
+  - type: WGAutoTourniquet
+  - type: WGPlasmaReserve
+  - type: WGWoundWard
+    examine: wg-armor-spec-trauma-gel-examine
     blocks:
-    - WFWolfmedArterialBleedWound
+    - WGWolfmedArterialBleedWound
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_medic.rsi
   - type: Clothing
@@ -480,8 +480,8 @@
   description: Prototype of a heavy Juggernaut hardsuit issued to the TSF military forces. The suit is capable of long-lasting against most calibers of firearm ammunition.
   components:
   - type: ForgeAutoHelmet
-  - type: WFArmorDeflect
-  - type: WFLimbLock
+  - type: WGArmorDeflect
+  - type: WGLimbLock
   - type: Sprite
     sprite: _Forge/Clothing/OuterClothing/Hardsuits/tsf_porshen.rsi
   - type: Clothing

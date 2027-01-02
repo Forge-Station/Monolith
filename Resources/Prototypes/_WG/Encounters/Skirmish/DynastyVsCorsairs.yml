@@ -1,0 +1,173 @@
+# Two raider bands settling a score: a Dynasty pair against a RedSail corsair in a heavier hull. Either pays for help against the other.
+- type: wgEncounter
+  id: WGEncounterSkirmishBands
+  leash: 2500
+  name: wg-encounter-name-skirmish-bands
+  announcement: wg-encounter-announce-skirmish-bands
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Threat
+  icon: Swords
+  cost: 2
+  weight: 0.5
+  minPlayers: 3
+  startRadius: 1800
+  cooldown: 3000
+  duration: 1800
+  minDistance: 2500
+  maxDistance: 4500
+  stationClearance: 3000
+  rewards:
+  - side: dynasty
+    spesos: 18000
+    thanks: wg-encounter-reward-thanks-skirmish-pirates
+  - side: corsairs
+    spesos: 22000
+    thanks: wg-encounter-reward-thanks-skirmish-corsairs
+  ships:
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    side: dynasty
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    evades: false
+    iffColor: "#ff5c5c"
+    objectives:
+    - kind: Attack
+      target: corsair
+  - key: wing
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 160, 0
+    side: dynasty
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    evades: false
+    objectives:
+    - kind: Attack
+      target: corsair
+  - key: corsair
+    navigation: WGCrewNavigationRaider
+    vessel: Scallywag
+    offset: 0, 600
+    side: corsairs
+    faction: PirateNF
+    distress: false
+    company: RedSailCorsairs
+    profile: WGCrewProfilePirate
+    deckhands: 1
+    skill: Regular
+    evades: false
+    iffColor: "#c792ff"
+    objectives:
+    - kind: Attack
+      target: raider
+    - kind: Attack
+      target: wing
+
+
+# The same fight with the guard up: every ship warns off and then fires on anything that comes near, the players too, whichever
+# side they are on until they have fought for one. Two raider bands, in the smaller version of it.
+- type: wgEncounter
+  id: WGEncounterHostileSkirmishBands
+  leash: 2500
+  name: wg-encounter-name-skirmish-hostile
+  announcement: wg-encounter-announce-skirmish-hostile
+  announcementSender: wg-encounter-sender-traffic
+  start: Scheduled
+  category: Threat
+  icon: Swords
+  cost: 2
+  weight: 0.5
+  minPlayers: 5
+  startRadius: 1800
+  cooldown: 3600
+  duration: 1800
+  minDistance: 2500
+  maxDistance: 4500
+  stationClearance: 3000
+  rewards:
+  - side: dynasty
+    spesos: 20000
+    thanks: wg-encounter-reward-thanks-skirmish-pirates
+  - side: corsairs
+    spesos: 24000
+    thanks: wg-encounter-reward-thanks-skirmish-corsairs
+  ships:
+  - key: raider
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    side: dynasty
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    evades: false
+    warnRange: 800
+    attackRange: 350
+    zoneLines: wg-encounter-pirate-zone
+    zoneTargets: Everyone
+    iffColor: "#ff5c5c"
+    objectives:
+    - kind: Attack
+      target: corsair
+  - key: wing
+    navigation: WGCrewNavigationRaider
+    vessels: [ Carrion, Horsefly, Tick, Hazel ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 160, 0
+    side: dynasty
+    faction: PirateNF
+    distress: false
+    company: WGAshfallReavers
+    profile: WGCrewProfilePirate
+    skill: Regular
+    evades: false
+    warnRange: 800
+    attackRange: 350
+    zoneLines: wg-encounter-pirate-zone
+    zoneTargets: Everyone
+    objectives:
+    - kind: Attack
+      target: corsair
+  - key: corsair
+    navigation: WGCrewNavigationRaider
+    vessel: Mudskipper
+    offset: 0, 600
+    side: corsairs
+    faction: PirateNF
+    distress: false
+    company: RedSailCorsairs
+    profile: WGCrewProfilePirate
+    deckhands: 1
+    skill: Regular
+    evades: false
+    warnRange: 800
+    attackRange: 350
+    zoneLines: wg-encounter-pirate-zone
+    zoneTargets: Everyone
+    iffColor: "#c792ff"
+    objectives:
+    - kind: Attack
+      target: raider
+    - kind: Attack
+      target: wing

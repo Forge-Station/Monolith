@@ -1,0 +1,157 @@
+# The Dynasty's frigate ship caught by a Federation strike group: five fighters on it at once. As above, with the Vanguard paying.
+- type: wgEncounter
+  id: WGEncounterPdvFrigateUnderAttack
+  leash: 3000
+  name: wg-encounter-name-pdv-frigate
+  announcement: wg-encounter-announce-pdv-frigate
+  announceOnRadio: true
+  announcer: frigate
+  start: Scheduled
+  category: Distress
+  icon: Swords
+  cost: 4
+  weight: 0.8
+  minPlayers: 6
+  requiresWar: true
+  cooldown: 3600
+  duration: 3000
+  startRadius: 2500
+  minDistance: 3000
+  maxDistance: 4500
+  stationClearance: 2500
+  rewards:
+  - side: pdv
+    spesos: 90000
+    credits: 52
+    creditEntity: Doubloon1
+    creditCompanies: [ PDV, PDVCivilian ]
+    thanks: wg-encounter-reward-thanks-pdv
+  ships:
+  - key: frigate
+    navigation: WGCrewNavigationWarship
+    vessels: [ Kortik, Europa, Saintie ]
+    side: pdv
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    iffColor: "#ffae3d"
+    deckhands: 3
+    guards: 2
+    objectives:
+    - kind: Attack
+      target: striker
+  - key: striker
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 0, 750
+    side: tsf
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: TSFMC
+    distress: false
+    company: TSF
+    profile: WGCrewProfileTsf
+    skill: Regular
+    iffColor: "#6fb6ff"
+    objectives:
+    - kind: Attack
+      target: frigate
+  - key: wing
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 700, 250
+    side: tsf
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: TSFMC
+    distress: false
+    company: TSF
+    profile: WGCrewProfileTsf
+    skill: Regular
+    iffColor: "#6fb6ff"
+    objectives:
+    - kind: Attack
+      target: frigate
+  - key: wingtwo
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: -700, 250
+    side: tsf
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: TSFMC
+    distress: false
+    company: TSF
+    profile: WGCrewProfileTsf
+    skill: Regular
+    iffColor: "#6fb6ff"
+    objectives:
+    - kind: Attack
+      target: frigate
+  - key: wingthree
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 650, -350
+    side: tsf
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: TSFMC
+    distress: false
+    company: TSF
+    profile: WGCrewProfileTsf
+    skill: Regular
+    iffColor: "#6fb6ff"
+    objectives:
+    - kind: Attack
+      target: frigate
+  - key: wingfour
+    navigation: WGCrewNavigationWarship
+    vessel: QJ271
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: -650, -350
+    side: tsf
+    disengage: Deter
+    disengageRange: 2000
+    warnRange: 1500
+    attackRange: 1500
+    zoneTargets: AtWar
+    faction: TSFMC
+    distress: false
+    company: TSF
+    profile: WGCrewProfileTsf
+    skill: Regular
+    iffColor: "#6fb6ff"
+    objectives:
+    - kind: Attack
+      target: frigate

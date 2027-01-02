@@ -1,0 +1,35 @@
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconWGAsfEnvoy
+  icon:
+    sprite: /Textures/_WG/Asf/Interface/job_icons.rsi
+    state: Envoy
+  jobName: wg-asf-job-envoy
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconWGAsfEnforcer
+  icon:
+    sprite: /Textures/_WG/Asf/Interface/job_icons.rsi
+    state: Enforcer
+  jobName: wg-asf-job-enforcer
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconWGAsfFieldResearcher
+  icon:
+    sprite: /Textures/_WG/Asf/Interface/job_icons.rsi
+    state: Researcher
+  jobName: wg-asf-job-field-researcher
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconWGAsfColonist
+  icon:
+    sprite: /Textures/_WG/Asf/Interface/job_icons.rsi
+    state: Colonist
+  jobName: wg-asf-job-colonist
+  allowSelection: false

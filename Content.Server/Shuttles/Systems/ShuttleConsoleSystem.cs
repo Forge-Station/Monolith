@@ -2,8 +2,8 @@ using Content.Server._Forge.CloakingShuttle; // Forge-Change - Cloaking
 using Content.Shared.Station.Components;
 using Content.Server._Mono.Ships.Systems;
 using Content.Server._Mono.Shuttles.Components;
-using Content.Server._WF.Shuttles.Systems; // WOLFGATE(Shuttles)
-using Content.Shared._WF.Shuttles; // WOLFGATE(Shuttles)
+using Content.Server._WG.Shuttles.Systems; // WOLFGATE(Shuttles)
+using Content.Shared._WG.Shuttles; // WOLFGATE(Shuttles)
 using Content.Server.Power.EntitySystems;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
@@ -417,7 +417,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 HighlightedRadarColor = comp.HighlightedRadarColor, // Frontier
                 DockType = comp.DockType, // Frontier
                 ReceiveOnly = comp.ReceiveOnly, // Frontier
-                WfClampedBy = WfClampedBy((uid, comp)), // Forge-Change: docking screens show clamped ports
+                WgClampedBy = WgClampedBy((uid, comp)), // Forge-Change: docking screens show clamped ports
             };
 
             gridDocks.Add(state);
@@ -458,7 +458,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 default,
                 new List<ShuttleBeaconObject>(),
                 new List<ShuttleExclusionObject>(),
-                WFFtlDriveStatus.Missing, // WOLFGATE(Shuttles): a console off any grid has no drive
+                WGFtlDriveStatus.Missing, // WOLFGATE(Shuttles): a console off any grid has no drive
                 default, ShuttleBioScanStatus.None, false, // Forge-Change - BioScan
                 default, default, ShuttleCloakingStatus.None, ShuttleConsoleMapScreenMode.BioScan); // Forge-Change - Cloaking
         }
@@ -472,7 +472,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 GetTractorCaptureSources(shuttleGridUid))
             {
                 ShieldShunt = GetWolfgateShieldShuntState(shuttleGridUid),
-                CockpitAutopilotActive = GetWfCockpitAutopilotStatus(entity), // WOLFGATE(Cockpit): report confirmed steering in the initial helm snapshot.
+                CockpitAutopilotActive = GetWgCockpitAutopilotStatus(entity), // WOLFGATE(Cockpit): report confirmed steering in the initial helm snapshot.
             });
             // WOLFGATE END
         }
@@ -485,8 +485,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         UpdateDeferredGridRefreshes(); // Forge-Change
         UpdateTractorCaptureWarnings(frameTime); // WOLFGATE(TractorBeam)
         UpdateWolfgateShieldHelms(frameTime); // WOLFGATE(ShipShields): refresh open helm shield status on visible changes
-        UpdateWfCockpitStatuses(frameTime); // WOLFGATE(Cockpit): keep autopilot lamps current while any helm page is open.
-        UpdateWfFtlDrive(frameTime); // WOLFGATE(Shuttles): keep the FTL page current when a drive is built, removed or loses power
+        UpdateWgCockpitStatuses(frameTime); // WOLFGATE(Cockpit): keep autopilot lamps current while any helm page is open.
+        UpdateWgFtlDrive(frameTime); // WOLFGATE(Shuttles): keep the FTL page current when a drive is built, removed or loses power
 
         var toRemove = new ValueList<(EntityUid, PilotComponent)>();
         var query = EntityQueryEnumerator<PilotComponent>();

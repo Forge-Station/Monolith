@@ -5,8 +5,8 @@ using System.Linq;
 using System.Text;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
-using Content.Server._WF.ChatWebhook; // WOLFGATE(ChatWebhook)
-using Content.Shared._WF.ChatFont; // WOLFGATE(ChatFont)
+using Content.Server._WG.ChatWebhook; // WOLFGATE(ChatWebhook)
+using Content.Shared._WG.ChatFont; // WOLFGATE(ChatFont)
 using Content.Server.Chat.Managers;
 using Content.Server.Discord.DiscordLink;
 using Content.Server.GameTicking;
@@ -277,7 +277,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         // WOLFGATE END
 
         // WOLFGATE(Xenonids): a xeno's radio prefix sends the message to its hive instead
-        if (checkRadioPrefix && EntityManager.System<Content.Server._WF.Xenonids.Hive.XenoHiveChatSystem>().TrySendHiveMessage(source, message))
+        if (checkRadioPrefix && EntityManager.System<Content.Server._WG.Xenonids.Hive.XenoHiveChatSystem>().TrySendHiveMessage(source, message))
             return;
 
         // This message may have a radio prefix, and should then be whispered to the resolved radio channel
@@ -678,7 +678,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
 
-            if (WfCantHear(listener, source, language)) // WOLFGATE(RMCCore): the deaf hear no whispers
+            if (WgCantHear(listener, source, language)) // WOLFGATE(RMCCore): the deaf hear no whispers
                 continue;
 
             // Einstein Engines - Language begin
@@ -984,9 +984,9 @@ public sealed partial class ChatSystem : SharedChatSystem
             var bubbleSource = channel is ChatChannel.Local or ChatChannel.Emotes ? data.BubbleSource ?? source : source; // WOLFGATE(Vehicles): a listener may see the speech bubble on another entity
 
             // WOLFGATE(RMCCore) START: the deaf catch only a few letters of nearby speech
-            if (channel == ChatChannel.Local && WfCantHear(listener, source, language))
+            if (channel == ChatChannel.Local && WgCantHear(listener, source, language))
             {
-                var deaf = WfDeafHeard(source, name, _language.CanUnderstand(listener, language.ID) ? message : obfuscated, language);
+                var deaf = WgDeafHeard(source, name, _language.CanUnderstand(listener, language.ID) ? message : obfuscated, language);
                 _chatManager.ChatMessageToOne(channel, deaf.Message, deaf.Wrapped, bubbleSource, entHideChat, session.Channel, author: author);
                 continue;
             }
@@ -1153,7 +1153,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             ("color", color),
             ("entityName", entityName),
             ("verb", Loc.GetString(verbId)),
-            ("fontType", language.SpeechOverride.FontId ?? CompOrNull<WFChatFontComponent>(source)?.Font ?? speech.FontId), // WOLFGATE(ChatFont): the character's picked font, under a language's own
+            ("fontType", language.SpeechOverride.FontId ?? CompOrNull<WGChatFontComponent>(source)?.Font ?? speech.FontId), // WOLFGATE(ChatFont): the character's picked font, under a language's own
             ("fontSize", language.SpeechOverride.FontSize ?? speech.FontSize),
             ("message", message),
             ("language", languageDisplay));

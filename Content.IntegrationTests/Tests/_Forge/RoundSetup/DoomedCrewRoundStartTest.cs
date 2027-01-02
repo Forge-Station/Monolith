@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Content.IntegrationTests.Pair;
-using Content.Server._WF.RoundSetup;
+using Content.Server._WG.RoundSetup;
 using Content.Server.GameTicking;
-using Content.Shared._WF.RoundSetup;
-using Content.IntegrationTests.Tests._WF.Planets;
-using Content.Shared._WF.ShipAccess;
+using Content.Shared._WG.RoundSetup;
+using Content.IntegrationTests.Tests._WG.Planets;
+using Content.Shared._WG.ShipAccess;
 using Content.Shared.CCVar;
 using Content.Shared.GameTicking;
 using Robust.Shared.GameObjects;
@@ -20,7 +20,7 @@ namespace Content.IntegrationTests.Tests._Forge.RoundSetup;
 /// can still join it afterwards.
 /// </summary>
 [TestFixture]
-[TestOf(typeof(WFRoundSetupSystem))]
+[TestOf(typeof(WGRoundSetupSystem))]
 public sealed class DoomedCrewRoundStartTest
 {
     [Test]
@@ -35,33 +35,33 @@ public sealed class DoomedCrewRoundStartTest
         var guests = await server.AddDummySessions(3);
         await pair.RunTicksSync(10);
 
-        await Request(pair, host, new WFRoundSetupRequest(WFRoundSetupAction.Create) { Scenario = WFRoundScenario.Doomed });
+        await Request(pair, host, new WGRoundSetupRequest(WGRoundSetupAction.Create) { Scenario = WGRoundScenario.Doomed });
         var id = 0;
         await server.WaitAssertion(() =>
         {
             Assert.That(ticker.RunLevel, Is.EqualTo(GameRunLevel.PreRoundLobby));
-            id = LobbyIds(server.System<WFRoundSetupSystem>()).Single();
+            id = LobbyIds(server.System<WGRoundSetupSystem>()).Single();
         });
 
-        await Request(pair, host, new WFRoundSetupRequest(WFRoundSetupAction.UpsertRole)
+        await Request(pair, host, new WGRoundSetupRequest(WGRoundSetupAction.UpsertRole)
         {
             LobbyId = id, Job = "StationEngineer", RoleName = "Engineer", Capacity = 3,
         });
-        await Request(pair, host, new WFRoundSetupRequest(WFRoundSetupAction.Configure)
+        await Request(pair, host, new WGRoundSetupRequest(WGRoundSetupAction.Configure)
         {
-            LobbyId = id, Access = WFLobbyAccess.Public, AllowLateJoin = true,
+            LobbyId = id, Access = WGLobbyAccess.Public, AllowLateJoin = true,
         });
-        await Request(pair, host, new WFRoundSetupRequest(WFRoundSetupAction.SelectJob) { LobbyId = id, Job = "Contractor" });
+        await Request(pair, host, new WGRoundSetupRequest(WGRoundSetupAction.SelectJob) { LobbyId = id, Job = "Contractor" });
         foreach (var guest in guests)
         {
-            await Request(pair, guest, new WFRoundSetupRequest(WFRoundSetupAction.Join) { LobbyId = id });
+            await Request(pair, guest, new WGRoundSetupRequest(WGRoundSetupAction.Join) { LobbyId = id });
         }
 
         // The last guest stays unready.
         var ready = guests.Take(2).Append(host).ToArray();
         foreach (var player in ready)
         {
-            await Request(pair, player, new WFRoundSetupRequest(WFRoundSetupAction.ConfirmJoin) { LobbyId = id });
+            await Request(pair, player, new WGRoundSetupRequest(WGRoundSetupAction.ConfirmJoin) { LobbyId = id });
         }
 
         await server.WaitAssertion(() =>
@@ -86,7 +86,7 @@ public sealed class DoomedCrewRoundStartTest
             Assert.That(guests[2].AttachedEntity, Is.Null);
         }));
 
-        await Request(pair, guests[2], new WFRoundSetupRequest(WFRoundSetupAction.ConfirmJoin) { LobbyId = id });
+        await Request(pair, guests[2], new WGRoundSetupRequest(WGRoundSetupAction.ConfirmJoin) { LobbyId = id });
         await server.WaitAssertion(() => AssertAboard(server.EntMan, guests[2]));
 
         await pair.CleanReturnAsync();
@@ -104,10 +104,10 @@ public sealed class DoomedCrewRoundStartTest
 
         await server.WaitAssertion(() =>
         {
-            var crash = server.System<WFCrashScenarioSystem>();
+            var crash = server.System<WGCrashScenarioSystem>();
             Assert.That(crash.TryPrepare(lobby, out _, out var reason), Is.True, reason);
             Assert.That(crash.TryGetSpawn(lobby, out var spot), Is.True);
-            var access = server.EntMan.GetComponent<WFShipAccessComponent>(spot.EntityId);
+            var access = server.EntMan.GetComponent<WGShipAccessComponent>(spot.EntityId);
             Assert.That(access.OwnerUsers, Is.Empty);
 
             var body = server.EntMan.SpawnEntity("MobHuman", spot);
@@ -126,22 +126,22 @@ public sealed class DoomedCrewRoundStartTest
             return;
 
         var grid = entMan.GetComponent<TransformComponent>(body).GridUid;
-        Assert.That(entMan.HasComponent<WFDoomedScenarioComponent>(grid), Is.True, $"{player.Name} is not aboard the crew's ship.");
+        Assert.That(entMan.HasComponent<WGDoomedScenarioComponent>(grid), Is.True, $"{player.Name} is not aboard the crew's ship.");
     }
 
-    private static IEnumerable<int> LobbyIds(WFRoundSetupSystem system)
+    private static IEnumerable<int> LobbyIds(WGRoundSetupSystem system)
     {
-        var lobbies = typeof(WFRoundSetupSystem).GetField("_lobbies", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system)!;
+        var lobbies = typeof(WGRoundSetupSystem).GetField("_lobbies", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(system)!;
         return (IEnumerable<int>) lobbies.GetType().GetProperty("Keys")!.GetValue(lobbies)!;
     }
 
     /// <summary>
     /// Dummy sessions have no client, so requests go straight to the server's handler.
     /// </summary>
-    private static async Task Request(TestPair pair, ICommonSession player, WFRoundSetupRequest request)
+    private static async Task Request(TestPair pair, ICommonSession player, WGRoundSetupRequest request)
     {
-        var handler = typeof(WFRoundSetupSystem).GetMethod("OnRequest", BindingFlags.Instance | BindingFlags.NonPublic)!;
-        await pair.Server.WaitPost(() => handler.Invoke(pair.Server.System<WFRoundSetupSystem>(),
+        var handler = typeof(WGRoundSetupSystem).GetMethod("OnRequest", BindingFlags.Instance | BindingFlags.NonPublic)!;
+        await pair.Server.WaitPost(() => handler.Invoke(pair.Server.System<WGRoundSetupSystem>(),
             [request, new EntitySessionEventArgs(player)]));
         // Past the per-player rate limit.
         await pair.RunTicksSync(pair.SecondsToTicks(0.5f));

@@ -93,7 +93,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     // WOLFGATE(Performance) START: the sweep divided by the zero interval, so the sweep hand keeps a period of its own.
     // The request gate stays open; the throttle in RadarBlipsSystem owns the refresh rate.
     protected const float RadarSweepPeriod = 1f;
-    private float _wfSweep; // WOLFGATE(Performance): the sweep hand's own timer, since the request accumulator is zeroed each frame
+    private float _wgSweep; // WOLFGATE(Performance): the sweep hand's own timer, since the request accumulator is zeroed each frame
     // WOLFGATE END
     protected float _updateAccumulator = 0f;
 
@@ -138,8 +138,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         OnMouseEntered += HandleMouseEntered;
         OnMouseExited += HandleMouseExited;
-        WfLoadDisplaySettings(); // WOLFGATE(Shuttles): start with the player's saved radar display choices.
-        WfAddPlanetScanner(); // WOLFGATE(PlanetScan): hovering a world opens its scan.
+        WgLoadDisplaySettings(); // WOLFGATE(Shuttles): start with the player's saved radar display choices.
+        WgAddPlanetScanner(); // WOLFGATE(PlanetScan): hovering a world opens its scan.
     }
 
     private void HandleMouseEntered(GUIMouseHoverEventArgs args)
@@ -154,7 +154,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
     public void SetMatrix(EntityCoordinates? coordinates, Angle? angle)
     {
-        _wfRadarOrigin = coordinates; // WOLFGATE(Planets): retain the moving origin while panned.
+        _wgRadarOrigin = coordinates; // WOLFGATE(Planets): retain the moving origin while panned.
         // WOLFGATE(Planets) START: a map-pinned radar must follow travel to another map.
         // Otherwise panning in space permanently hides orbit terrain (and contacts) by retaining the old map.
         if (_wasPanned && coordinates is { } next && _coordinates is { } previous &&
@@ -305,8 +305,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         _radarModeButtons.AddChild(_radarResetButton);
 
         parent.AddChild(_radarModeButtons);
-        AddWfTerrainButton(parent); // WOLFGATE(Planets): terrain toggle overlays the radar, not the settings column.
-        AddWfWaypointControls(parent); // WOLFGATE(Waypoints): the waypoint key and panel overlay the radar.
+        AddWgTerrainButton(parent); // WOLFGATE(Planets): terrain toggle overlays the radar, not the settings column.
+        AddWgWaypointControls(parent); // WOLFGATE(Waypoints): the waypoint key and panel overlay the radar.
         LayoutContainer.SetAnchorAndMarginPreset(_radarModeButtons, LayoutContainer.LayoutPreset.BottomLeft, margin: 10);
     }
 
@@ -364,7 +364,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         protected override void Draw(DrawingHandleScreen handle)
         {
             // WOLFGATE(CombatConsole) START: instrument scopes retain these buttons with the selected console palette.
-            if (WfDrawInstrument(handle))
+            if (WgDrawInstrument(handle))
                 return;
             // WOLFGATE END
             var alpha = DrawMode switch
@@ -477,7 +477,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         // WOLFGATE(Waypoints): a pick takes the click before the cockpit's aim handler or the guns see it.
-        if (WfTryPickWaypoint(args))
+        if (WgTryPickWaypoint(args))
             return;
 
         base.KeyBindDown(args);
@@ -491,14 +491,14 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         _isMouseDown = true;
         _lastMousePos = args.RelativePosition;
-        _wfPressedAt = args.RelativePixelPosition; // WOLFGATE(PlanetSignals): where a click on a world began.
+        _wgPressedAt = args.RelativePixelPosition; // WOLFGATE(PlanetSignals): where a click on a world began.
         TryFireAtPosition(args.RelativePosition);
     }
 
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
         // WOLFGATE(Waypoints): the release of a picking click stays out of the radar's click handling.
-        if (WfTrySwallowPickRelease(args))
+        if (WgTrySwallowPickRelease(args))
             return;
 
         base.KeyBindUp(args);
@@ -513,7 +513,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         _isMouseDown = false;
 
         // WOLFGATE(PlanetSignals): a click on a world lists its signals.
-        if (WfTryOpenPlanetSignals(args.RelativePixelPosition, args.RelativePosition))
+        if (WgTryOpenPlanetSignals(args.RelativePixelPosition, args.RelativePosition))
             return;
 
         var coords = GetMouseEntityCoordinates(args.RelativePosition);
@@ -524,12 +524,12 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     {
         base.FrameUpdate(args);
         // WOLFGATE(Performance) START: the sweep hand turns on its own timer, so it keeps moving while requests are throttled
-        _wfSweep += args.DeltaSeconds;
-        if (_wfSweep >= RadarSweepPeriod)
-            _wfSweep -= RadarSweepPeriod;
+        _wgSweep += args.DeltaSeconds;
+        if (_wgSweep >= RadarSweepPeriod)
+            _wgSweep -= RadarSweepPeriod;
         // WOLFGATE END
-        WfSaveDisplaySettings(); // WOLFGATE(Shuttles): keep a changed radar display choice for the next radar.
-        WfUpdateWaypoints(); // WOLFGATE(Waypoints): keep the panel on the grid's current list.
+        WgSaveDisplaySettings(); // WOLFGATE(Shuttles): keep a changed radar display choice for the next radar.
+        WgUpdateWaypoints(); // WOLFGATE(Waypoints): keep the panel on the grid's current list.
 
         _updateAccumulator += args.DeltaSeconds;
 
@@ -614,14 +614,14 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         DrawBacking(handle);
 
         // WOLFGATE(Planets) START: a grid's map can change between BUI updates (FTL / planet layer travel).
-        if (_wasPanned && _wfRadarOrigin is { } radarOrigin)
+        if (_wasPanned && _wgRadarOrigin is { } radarOrigin)
             SetMatrix(radarOrigin, _rotation);
         // WOLFGATE END
 
         // No data
         if (_coordinates == null || _rotation == null)
         {
-            WfDrawIdleScope(handle); // Forge-Change: a reticle instead of a black panel
+            WgDrawIdleScope(handle); // Forge-Change: a reticle instead of a black panel
             return;
         }
 
@@ -656,7 +656,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         var worldToView = worldToShuttle * shuttleToView;
 
         DrawStarSystem(handle, worldToShuttle, shuttleToView, xform.MapUid); // Far Horizons
-        DrawWfTerrain(handle, worldToView, xform.MapUid); // WOLFGATE(Planets): cached planetary terrain beneath radar contacts.
+        DrawWgTerrain(handle, worldToView, xform.MapUid); // WOLFGATE(Planets): cached planetary terrain beneath radar contacts.
         DrawSectorBorders(handle, worldToView, xform.MapID); // WOLFGATE(SectorControl): faction territory borders beneath radar contacts.
         DrawDroneRings(handle, worldToView, xform.MapUid); // WOLFGATE(DroneRings): draw rings where drones start to spawn.
 
@@ -680,8 +680,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         DrawCircles(handle);
 
-        DrawWfPlanetSignals(handle, worldToView, xform); // WOLFGATE(PlanetSignals): sites and other layers' vessels on a world's radar.
-        //DrawWfVehicleScanner(handle, worldToView); // WOLFGATE(Vehicles): a vehicle scanner marks the vehicle and its position.
+        DrawWgPlanetSignals(handle, worldToView, xform); // WOLFGATE(PlanetSignals): sites and other layers' vessels on a world's radar.
+        //DrawWgVehicleScanner(handle, worldToView); // WOLFGATE(Vehicles): a vehicle scanner marks the vehicle and its position.
         DrawIFFBeacons(handle, worldToView, mapPos, xform.MapUid); // Far Horizons
 
         // Draw shields
@@ -689,8 +689,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         DrawWolfgateShields(handle, xform, worldToView); // WOLFGATE(ShipShields): hull contours and directional coverage on all radar views.
         DrawCrewGroups(handle, xform, worldToView); // WOLFGATE(NpcCrew): Admin tags and battlegroup lines for NPC-crewed ships.
         DrawEncounterMarkers(handle, xform, worldToView); // WOLFGATE(Encounters): Sector markers for visible encounters.
-        DrawWfLatticePhantoms(handle, worldToView, xform.MapUid); // WOLFGATE(Lattice): radar contacts only this player sees.
-        DrawWfWaypoints(handle, worldToView, xform.MapUid); // WOLFGATE(Waypoints): the crew's marked positions.
+        DrawWgLatticePhantoms(handle, worldToView, xform.MapUid); // WOLFGATE(Lattice): radar contacts only this player sees.
+        DrawWgWaypoints(handle, worldToView, xform.MapUid); // WOLFGATE(Waypoints): the crew's marked positions.
 
         // Frontier Corvax: north line drawing
         DrawNorthLine(handle, worldRot);
@@ -745,7 +745,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         // First, figure out which angle to draw.
         // WOLFGATE(Performance) START: this divided by a zero interval and drew the sweep to a NaN point every frame
         // var updateRatio = _updateAccumulator / RadarUpdateInterval;
-        var updateRatio = _wfSweep / RadarSweepPeriod;
+        var updateRatio = _wgSweep / RadarSweepPeriod;
         // WOLFGATE END
 
         Angle angle = updateRatio * Math.Tau;
@@ -837,8 +837,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         #endregion
         DrawForgeNavMarkers(handle, worldToView, xform.MapID);
         DrawForgeVoidWorms(handle, worldToView, xform.MapID, monoViewBounds); // Forge-Change: smooth worm trail
-        DrawWfLatticeDeadZones(handle, worldToView, xform.MapUid); // WOLFGATE(Lattice): the Coda shows only as static on every scanner.
-        DrawWfCoordinateReadout(handle); // WOLFGATE(Waypoints): cursor and scanner coordinates over everything else.
+        DrawWgLatticeDeadZones(handle, worldToView, xform.MapUid); // WOLFGATE(Lattice): the Coda shows only as static on every scanner.
+        DrawWgCoordinateReadout(handle); // WOLFGATE(Waypoints): cursor and scanner coordinates over everything else.
     }
 
     private void DrawGrids(List<Entity<MapGridComponent>> _grids, DrawingHandleScreen handle, Entity<MapGridComponent>? ourGrid, bool renderFill)
@@ -924,7 +924,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                         Loc.GetString($"shuttle-console-signature-infrared")
                         : _detection.HandleUnknownMassLabel(grid.Owner)
                     : _shuttles.GetIFFLabel(grid, self: false, component: iff);
-                labelName = WfLatticeGarble(labelName, gUid); // WOLFGATE(Lattice): contact names garble out past the Lattice's hold.
+                labelName = WgLatticeGarble(labelName, gUid); // WOLFGATE(Lattice): contact names garble out past the Lattice's hold.
 
                 var shouldDrawIFF = ShowIFF && labelName != null;
                 var shouldDrawDetailedIFF = ShowIFFDetailed && shouldDrawIFF; // Mono
@@ -949,7 +949,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
                 if (shouldDrawIFF)
                 {
-                    WfFlushGrids(handle); // WOLFGATE(AsteroidMining): queued outlines go under this label, as before
+                    WgFlushGrids(handle); // WOLFGATE(AsteroidMining): queued outlines go under this label, as before
                     //var gridCentre = Vector2.Transform(gridBody.LocalCenter, curGridToView);
                     //gridCentre.Y = -gridCentre.Y;
 
@@ -1129,9 +1129,9 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             // WOLFGATE END
         }
 
-        WfQueueFieldRocks(handle, worldToView, mapPos.MapId, viewAABB, renderFill); // WOLFGATE(Performance): distant rocks from their field lists
+        WgQueueFieldRocks(handle, worldToView, mapPos.MapId, viewAABB, renderFill); // WOLFGATE(Performance): distant rocks from their field lists
         // WOLFGATE(AsteroidMining) START: per-grid draws moved out of the loop, so its grids batch into one draw call
-        WfFlushGrids(handle);
+        WgFlushGrids(handle);
         if (!renderFill)
             NfDrawBlips(handle, _tempBlipDataList);
 
@@ -1297,7 +1297,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         Box2 viewBounds = new Box2(-dockRadius, -dockRadius, PixelSize.X + dockRadius, PixelSize.Y + dockRadius); // Frontier: Size<PixelSize
         if (_docks.TryGetValue(nent, out var docks))
         {
-            WfFlushGrids(handle); // WOLFGATE(AsteroidMining): docks draw over their grid's queued outline
+            WgFlushGrids(handle); // WOLFGATE(AsteroidMining): docks draw over their grid's queued outline
             foreach (var state in docks)
             {
                 var position = state.Coordinates.Position;

@@ -1,4 +1,4 @@
-using Content.Shared._WF.CCVar;
+using Content.Shared._WG.CCVar;
 using Content.Client._Forge.UserInterface;
 using System.Linq;
 using System.Numerics;

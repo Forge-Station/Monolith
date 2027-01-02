@@ -9,22 +9,22 @@ using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server._Mono.Company;
-using Content.Server._WF.Voice; // WOLFGATE(Voice)
-using Content.Server._WF.Prototypes; // WOLFGATE(Prototypes)
+using Content.Server._WG.Voice; // WOLFGATE(Voice)
+using Content.Server._WG.Prototypes; // WOLFGATE(Prototypes)
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared._Common.Consent; // WOLFGATE(Genitals)
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.Augments; // WOLFGATE(Augments)
-using Content.Shared._WF.Biotype; // WOLFGATE(Biotype)
-using Content.Shared._WF.BloodColour; // WOLFGATE(BloodColour)
-using Content.Shared._WF.ChatFont; // WOLFGATE(ChatFont)
-using Content.Shared._WF.TypingBubble; // WOLFGATE(TypingBubble)
-using Content.Shared._WF.EmoteVoices; // WOLFGATE(EmoteVoices)
-using Content.Shared._WF.CustomMarkings; // WOLFGATE(CustomMarkings)
-using Content.Shared._WF.LegStyle; // WOLFGATE(LegStyle)
-using Content.Shared._WF.Prototypes; // WOLFGATE(Prototypes)
+using Content.Shared._WG.Augments; // WOLFGATE(Augments)
+using Content.Shared._WG.Biotype; // WOLFGATE(Biotype)
+using Content.Shared._WG.BloodColour; // WOLFGATE(BloodColour)
+using Content.Shared._WG.ChatFont; // WOLFGATE(ChatFont)
+using Content.Shared._WG.TypingBubble; // WOLFGATE(TypingBubble)
+using Content.Shared._WG.EmoteVoices; // WOLFGATE(EmoteVoices)
+using Content.Shared._WG.CustomMarkings; // WOLFGATE(CustomMarkings)
+using Content.Shared._WG.LegStyle; // WOLFGATE(LegStyle)
+using Content.Shared._WG.Prototypes; // WOLFGATE(Prototypes)
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Ghost.Roles;
@@ -82,10 +82,10 @@ namespace Content.Server.Database
             // WOLFGATE(Prototypes) START: rows holding renamed prototype ids are saved under the current ids on load.
             var legacyRows = false;
             foreach (var profile in prefs.Profiles)
-                legacyRows |= WFLegacyDbRows.Update(profile);
+                legacyRows |= WGLegacyDbRows.Update(profile);
 
             if (legacyRows)
-                await WFLegacyDbRows.Save(db.DbContext, _opsLog, cancel);
+                await WGLegacyDbRows.Save(db.DbContext, _opsLog, cancel);
             // WOLFGATE END
 
             var maxSlot = prefs.Profiles.Max(p => p.Slot) + 1;
@@ -268,7 +268,7 @@ namespace Content.Server.Database
                         groupLoadouts.Add(new Loadout()
                         {
                             // WOLFGATE(Prototypes): rows saved before a loadout rename load under its current id.
-                            Prototype = WFLegacyPrototypeIds.Resolve(WFLegacyPrototypeIds.Loadouts, profLoadout.LoadoutName),
+                            Prototype = WGLegacyPrototypeIds.Resolve(WGLegacyPrototypeIds.Loadouts, profLoadout.LoadoutName),
                         });
                     }
                 }
@@ -287,7 +287,7 @@ namespace Content.Server.Database
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
-                WFLegacyPrototypeIds.Resolve(WFLegacyPrototypeIds.Species, profile.Species), // WOLFGATE(Prototypes): renamed species ids
+                WGLegacyPrototypeIds.Resolve(WGLegacyPrototypeIds.Species, profile.Species), // WOLFGATE(Prototypes): renamed species ids
                 profile.Age,
                 sex,
                 gender,
@@ -329,14 +329,14 @@ namespace Content.Server.Database
                 MismatchedParts = profile.MismatchedParts, // WOLFGATE(Species)
                 CustomMarkings = CustomMarkingRules.FromStored(profile.CustomMarkings), // WOLFGATE(CustomMarkings)
                 LegStance = (LegStance) profile.LegStance, // WOLFGATE(LegStyle)
-                Biotype = (WFBiotype) profile.Biotype, // WOLFGATE(Biotype)
-                Augments = WFAugmentRules.FromStored(profile.Augments), // WOLFGATE(Augments)
-                AugmentImplants = WFAugmentRules.ImplantsFromStored(profile.Augments), // WOLFGATE(Augments)
-                AugmentUnlocks = WFAugmentRules.UnlocksFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
-                AugmentFound = WFAugmentRules.FoundFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
-                BloodColor = WFBloodColourRules.FromStored(profile.BloodColor), // WOLFGATE(BloodColour)
-                ChatFont = WFChatFontRules.FromStored(profile.ChatFont), // WOLFGATE(ChatFont)
-                TypingIndicator = WFTypingBubbleRules.FromStored(profile.TypingIndicator), // WOLFGATE(TypingBubble)
+                Biotype = (WGBiotype) profile.Biotype, // WOLFGATE(Biotype)
+                Augments = WGAugmentRules.FromStored(profile.Augments), // WOLFGATE(Augments)
+                AugmentImplants = WGAugmentRules.ImplantsFromStored(profile.Augments), // WOLFGATE(Augments)
+                AugmentUnlocks = WGAugmentRules.UnlocksFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
+                AugmentFound = WGAugmentRules.FoundFromStored(profile.AugmentUnlocks), // WOLFGATE(Augments)
+                BloodColor = WGBloodColourRules.FromStored(profile.BloodColor), // WOLFGATE(BloodColour)
+                ChatFont = WGChatFontRules.FromStored(profile.ChatFont), // WOLFGATE(ChatFont)
+                TypingIndicator = WGTypingBubbleRules.FromStored(profile.TypingIndicator), // WOLFGATE(TypingBubble)
                 SpeechVoice = SpeechVoiceJson.FromStored(profile.SpeechVoice), // WOLFGATE(Voice)
                 Voice = string.IsNullOrEmpty(profile.Voice) ? SharedHumanoidAppearanceSystem.DefaultVoice : profile.Voice, // Forge-Change: TTS
             };
@@ -434,11 +434,11 @@ namespace Content.Server.Database
             profile.CustomMarkings = CustomMarkingRules.ToStored(humanoid.CustomMarkings); // WOLFGATE(CustomMarkings)
             profile.LegStance = (int) humanoid.LegStance; // WOLFGATE(LegStyle)
             profile.Biotype = (int) humanoid.Biotype; // WOLFGATE(Biotype)
-            profile.Augments = WFAugmentRules.ToStored(humanoid.Augments, humanoid.AugmentImplants); // WOLFGATE(Augments)
-            profile.AugmentUnlocks = WFAugmentRules.ToStored(humanoid.AugmentUnlocks, humanoid.AugmentFound); // WOLFGATE(Augments)
-            profile.BloodColor = WFBloodColourRules.ToStored(humanoid.BloodColor); // WOLFGATE(BloodColour)
-            profile.ChatFont = WFChatFontRules.ToStored(humanoid.ChatFont); // WOLFGATE(ChatFont)
-            profile.TypingIndicator = WFTypingBubbleRules.ToStored(humanoid.TypingIndicator); // WOLFGATE(TypingBubble)
+            profile.Augments = WGAugmentRules.ToStored(humanoid.Augments, humanoid.AugmentImplants); // WOLFGATE(Augments)
+            profile.AugmentUnlocks = WGAugmentRules.ToStored(humanoid.AugmentUnlocks, humanoid.AugmentFound); // WOLFGATE(Augments)
+            profile.BloodColor = WGBloodColourRules.ToStored(humanoid.BloodColor); // WOLFGATE(BloodColour)
+            profile.ChatFont = WGChatFontRules.ToStored(humanoid.ChatFont); // WOLFGATE(ChatFont)
+            profile.TypingIndicator = WGTypingBubbleRules.ToStored(humanoid.TypingIndicator); // WOLFGATE(TypingBubble)
             profile.ScreamVoice = EmoteVoiceRules.ToStored(humanoid.ScreamVoice); // WOLFGATE(EmoteVoices)
             profile.LaughVoice = EmoteVoiceRules.ToStored(humanoid.LaughVoice); // WOLFGATE(EmoteVoices)
             profile.SpeechVoice = SpeechVoiceJson.ToStored(humanoid.SpeechVoice); // WOLFGATE(Voice)
@@ -2163,8 +2163,8 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .SingleOrDefaultAsync(c => c.UserId == userId);
 
             // WOLFGATE(Prototypes): consent rows holding renamed toggle ids are saved under the current ids on load
-            if (consentSettings != null && WFLegacyDbRows.Update(consentSettings))
-                await WFLegacyDbRows.Save(db.DbContext, _opsLog);
+            if (consentSettings != null && WGLegacyDbRows.Update(consentSettings))
+                await WGLegacyDbRows.Save(db.DbContext, _opsLog);
 
             return consentSettings ?? new();
         }

@@ -1,5 +1,5 @@
-using Content.Client._WF.Stylesheets;
-using Content.Shared._WF.CCVar;
+using Content.Client._WG.Stylesheets;
+using Content.Shared._WG.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.IoC;
 using Robust.Shared.Maths;

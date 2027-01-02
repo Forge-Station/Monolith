@@ -1,0 +1,11 @@
+- type: latheRecipe
+  id: WGFlatpackLatticeRelay
+  result: WGFlatpackLatticeRelay
+  categories:
+  - Tools
+  completetime: 30
+  materials:
+    Steel: 5000
+    Plasteel: 2000
+    Gold: 1000
+    WGExoticMatter: 2000

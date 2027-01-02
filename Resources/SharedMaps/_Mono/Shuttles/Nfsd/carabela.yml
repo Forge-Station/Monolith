@@ -4606,7 +4606,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -9.5,7.5
       parent: 1
-- proto: WFWeaponTurretMiningLaserSmall
+- proto: WGWeaponTurretMiningLaserSmall
   entities:
   - uid: 414
     components:
@@ -4614,7 +4614,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 8.5,12.5
       parent: 1
-- proto: WFComputerMobileDrydock
+- proto: WGComputerMobileDrydock
   entities:
   - uid: 573
     components:
@@ -4624,27 +4624,27 @@ entities:
     - type: DeviceLinkSource
       linkedPorts:
         571:
-        - - WFDrydockCraneSender
-          - WFDrydockCraneReceiver
+        - - WGDrydockCraneSender
+          - WGDrydockCraneReceiver
     - type: ApcPowerReceiver
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: WFMachineChemicalSilo
+- proto: WGMachineChemicalSilo
   entities:
   - uid: 81
     components:
     - type: Transform
       pos: 7.5,8.5
       parent: 1
-- proto: WFMachinePartsSilo
+- proto: WGMachinePartsSilo
   entities:
   - uid: 250
     components:
     - type: Transform
       pos: 7.5,9.5
       parent: 1
-- proto: WFMobileDrydockCrane
+- proto: WGMobileDrydockCrane
   entities:
   - uid: 571
     components:

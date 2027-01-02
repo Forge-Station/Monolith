@@ -1,0 +1,51 @@
+# The thunder is played by the strike itself, at the spot: it outlasts the bolt by seconds.
+- type: soundCollection
+  id: WGThunder
+  files:
+  - /Audio/_WG/Planets/Weather/thunder_1.ogg
+  - /Audio/_WG/Planets/Weather/thunder_2.ogg
+- type: soundCollection
+  id: WGWolfRainLayer
+  files:
+  - /Audio/_WG/WolfWeather/Rain/rain_layer_mixkit2474.ogg
+- type: soundCollection
+  id: WGWolfRainHeavy
+  files:
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_helton_3.ogg
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_helton_7.ogg
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_helton_8.ogg
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_helton_9.ogg
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_mixkit1262_1.ogg
+  - /Audio/_WG/WolfWeather/Rain/rain_heavy_mixkit1262_2.ogg
+- type: soundCollection
+  id: WGWolfWindLight
+  files:
+  - /Audio/_WG/WolfWeather/Wind/wind_light_helton_10.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_light_mixkit2658.ogg
+- type: soundCollection
+  id: WGWolfWindStrong
+  files:
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_344_1.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_344_2.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_helton_2.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_helton_4.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_helton_8.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_helton_10.ogg
+  - /Audio/_WG/WolfWeather/Wind/wind_strong_synth.ogg
+- type: soundCollection
+  id: WGWolfThunderNear
+  files:
+  - /Audio/_WG/WolfWeather/Thunder/thunder_near_inspectorj_3.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_near_mixkit1300.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_near_soundrangers_clap_4.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_near_soundrangers_strike_3.ogg
+- type: soundCollection
+  id: WGWolfThunderFar
+  files:
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_inspectorj_1.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_mixkit1278.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_soundopolis_3.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_soundrangers_3.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_summers_1.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_summers_2.ogg
+  - /Audio/_WG/WolfWeather/Thunder/thunder_far_summers_3.ogg

@@ -1,0 +1,19 @@
+- type: entity
+  id: WGTraderShipyard
+  parent: WGBaseTraderShipyard
+  name: Corwin Ashgrove
+  description: A shipyard sales rep with a pressed collar and a practised smile.
+  suffix: Trader, Shipyard
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderShipyardProfile
+  - type: Loadout
+    prototypes: [ WGTraderShipyardGear ]
+  - type: Trader
+    dialogue: WGTraderShipyardDialogue
+  - type: TraderShipyard
+    consoles:
+    - console: ComputerShipyard
+    - console: ComputerShipyardExpedition
+    - console: ComputerShipyardSr

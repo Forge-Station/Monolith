@@ -71,7 +71,7 @@ namespace Content.Server.Shuttles.Components
         // WOLFGATE(Shuttles) START: use the supplied quiet autopilot disengagement cue.
         // public SoundSpecifier? AutopilotDoneSound = new SoundPathSpecifier("/Audio/Effects/Shuttle/radar_ping.ogg");
         public SoundSpecifier? AutopilotDoneSound = new SoundPathSpecifier(
-            "/Audio/_WF/Shuttles/Autopilot/autopilot_disengaged.ogg", AudioParams.Default.WithVolume(-12f));
+            "/Audio/_WG/Shuttles/Autopilot/autopilot_disengaged.ogg", AudioParams.Default.WithVolume(-12f));
         // WOLFGATE END
         // </Mono>
 

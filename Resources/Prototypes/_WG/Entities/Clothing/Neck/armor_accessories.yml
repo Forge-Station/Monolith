@@ -1,0 +1,129 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCNeckGuard
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/neck_guard/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/neck_guard/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookNeckGuardJungle
+    - name: desert
+      look: WGRMCLookNeckGuardDesert
+    - name: snow
+      look: WGRMCLookNeckGuardSnow
+    - name: urban
+      look: WGRMCLookNeckGuardUrban
+    - name: classic
+      look: WGRMCLookNeckGuardClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCShoulderPads
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/shoulder_pads/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/shoulder_pads/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookShoulderPadsJungle
+    - name: desert
+      look: WGRMCLookShoulderPadsDesert
+    - name: snow
+      look: WGRMCLookShoulderPadsSnow
+    - name: urban
+      look: WGRMCLookShoulderPadsUrban
+    - name: classic
+      look: WGRMCLookShoulderPadsClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCBracers
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/bracers/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/bracers/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookBracersJungle
+    - name: desert
+      look: WGRMCLookBracersDesert
+    - name: snow
+      look: WGRMCLookBracersSnow
+    - name: urban
+      look: WGRMCLookBracersUrban
+    - name: classic
+      look: WGRMCLookBracersClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCThighGuards
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/thigh_guards/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/thigh_guards/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookThighGuardsJungle
+    - name: desert
+      look: WGRMCLookThighGuardsDesert
+    - name: snow
+      look: WGRMCLookThighGuardsSnow
+    - name: urban
+      look: WGRMCLookThighGuardsUrban
+    - name: classic
+      look: WGRMCLookThighGuardsClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCShinGuards
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/shin_guards/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/shin_guards/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookShinGuardsJungle
+    - name: desert
+      look: WGRMCLookShinGuardsDesert
+    - name: snow
+      look: WGRMCLookShinGuardsSnow
+    - name: urban
+      look: WGRMCLookShinGuardsUrban
+    - name: classic
+      look: WGRMCLookShinGuardsClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCGroinPlate
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/groin_plate/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/groin_plate/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookGroinPlateJungle
+    - name: desert
+      look: WGRMCLookGroinPlateDesert
+    - name: snow
+      look: WGRMCLookGroinPlateSnow
+    - name: classic
+      look: WGRMCLookGroinPlateClassic

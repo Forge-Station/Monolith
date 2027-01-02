@@ -3,7 +3,7 @@ using Content.Server._NF.SectorServices;
 using Content.Server.CriminalRecords.Systems;
 using Content.Server.StationRecords.Systems;
 using Content.Shared._Forge.LivingNpc.Components;
-using Content.Shared._WF.Wolfmed.Consciousness;
+using Content.Shared._WG.Wolfmed.Consciousness;
 using Content.Shared.CriminalRecords;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;

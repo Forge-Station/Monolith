@@ -5,5 +5,5 @@
 
 - files: ["Style/button.png", "Style/button_small.png", "Style/checkbox_checked.png", "Style/checkbox_unchecked.png", "Style/hand_slot_highlight.png", "Style/heading.png", "Style/inv_slot_background.png", "Style/lineedit.png", "Style/lobby_shade.png", "Style/menu_panel.png", "Style/nav_button.png", "Style/panel.png", "Style/panel_bordered.png", "Style/pill.png", "Style/pill_bordered.png", "Style/scanlines.png", "Style/search_box.png", "Style/sex_female.png", "Style/sex_male.png", "Style/sex_none.png", "Style/slider_fill.png", "Style/slider_grabber.png", "Style/slider_outline.png", "Style/stripeback.png", "Style/tab_panel.png", "Style/title_rule.png", "Style/tooltip.png", "Style/window_header.png", "Style/window_header_alert.png", "Style/window_panel.png"]
   license: "CC-BY-SA-3.0"
-  copyright: "Recoloured from Resources/Textures/_WF/Stylesheets/Interface/Wolfgate/Style by Tools/_Forge/NewYearLobby/generate_textures.py"
+  copyright: "Recoloured from Resources/Textures/_WG/Stylesheets/Interface/Wolfgate/Style by Tools/_Forge/NewYearLobby/generate_textures.py"
   source: "https://github.com/Aphelion-Moon/Wolfgate"

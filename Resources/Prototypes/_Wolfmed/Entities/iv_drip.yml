@@ -2,12 +2,12 @@
 # patient (a verb or drag the stand onto them) and it feeds them at its flow; take mode draws their blood into a beaker.
 - type: entity
   parent: [BaseStructureDynamic, StructureWheeled]
-  id: WFWolfmedIvDrip
+  id: WGWolfmedIvDrip
   name: IV drip
   description: An IV drip with an infusion pump that can both drain blood into and inject liquids from an attached container.
   components:
   - type: Sprite
-    sprite: _WF/Wolfmed/Medical/iv_drip.rsi
+    sprite: _WG/Wolfmed/Medical/iv_drip.rsi
     noRot: true
     layers:
     - state: iv_drip_injectidle
@@ -19,7 +19,7 @@
       map: [ "enum.WolfmedIvDripLayers.Fill" ]
       visible: false
   - type: Icon
-    sprite: _WF/Wolfmed/Medical/iv_drip.rsi
+    sprite: _WG/Wolfmed/Medical/iv_drip.rsi
     state: iv_drip
   - type: Appearance
   - type: InteractionOutline

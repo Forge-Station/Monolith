@@ -1,0 +1,38 @@
+# The people met in the caverns (WGCavernEncounterSystem lays them out). Names and descriptions are in
+# Locale/en-US/_WG/CavernEncounters/encounters.ftl; they are dressed for the cavern's air by PlanetNpcGear.
+
+# Tunnel raiders: a weak gang of scavengers with shivs and pipe shotguns. They run once badly hurt.
+- type: entity
+  parent: WGMobTunnelRaiderBase
+  id: WGMobTunnelRaider
+  components:
+  - type: Loadout
+    prototypes: [ WGCavernGearRaiderShiv ]
+
+- type: entity
+  parent: WGMobTunnelRaiderBase
+  id: WGMobTunnelRaiderGunner
+  components:
+  - type: WGNpcIntent
+    set: WGIntentsBandit
+    holds: true
+  - type: Loadout
+    prototypes: [ WGCavernGearRaiderGunner ]
+
+# A surveyor who lost his way: wounded, he follows whoever offers to lead him out and pays them on the surface.
+- type: entity
+  parent: WGCavernPersonBase
+  id: WGMobLostSurveyor
+  components:
+  - type: WGCavernSurveyor
+  - type: Loadout
+    prototypes: [ WGCavernGearSurveyor ]
+
+# A miner walled in by a rock fall; dig him out and he pays and walks off.
+- type: entity
+  parent: WGCavernPersonBase
+  id: WGMobTrappedMiner
+  components:
+  - type: WGTrappedMiner
+  - type: Loadout
+    prototypes: [ WGCavernGearTrappedMiner ]

@@ -1,12 +1,12 @@
 - type: entity
   parent: [BaseStructure, ConstructibleMachine]
-  id: WFMachineAutodoc
+  id: WGMachineAutodoc
   name: autodoc
   description: A surgical pod running S.A.M., the Surgical Automation Module. It operates. It does not explain.
   components:
   # The bed is its own layer under the occupant; the lid is a second layer the visualizer raises over them.
   - type: Sprite
-    sprite: _WF/Wolfmed/Structures/autodoc.rsi
+    sprite: _WG/Wolfmed/Structures/autodoc.rsi
     drawdepth: BelowMobs
     layers:
     - state: open
@@ -41,7 +41,7 @@
     - Drill
     - Bonesetter
     - BoneGel
-    - WFWolfmedSkinGraft
+    - WGWolfmedSkinGraft
     - Welder
     - Wrench
     - Screwdriver
@@ -49,7 +49,7 @@
     # M6: the core repair's re-flash step (WolfmedCoreProbe).
     - Multitool
     basePrograms:
-    - WFWolfmedAutodocProgramBase
+    - WGWolfmedAutodocProgramBase
   # The pod scrubs its own tools: without this every step would poison the patient for unsterile surgery.
   - type: Sanitized
   # Playtest 3: the pod's own air. While sealed (an occupant under the lid, power, an intact hull, not emagged) the
@@ -135,7 +135,7 @@
     requiresComplex: false
   - type: ActivatableUIRequiresPower
   - type: Machine
-    board: WFAutodocMachineCircuitboard
+    board: WGAutodocMachineCircuitboard
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -200,10 +200,10 @@
     price: 2500
   - type: GuideHelp
     guides:
-    - WFWolfmedAutodoc
+    - WGWolfmedAutodoc
 
 - type: entity
-  id: WFAutodocMachineCircuitboard
+  id: WGAutodocMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: autodoc machine board
   description: A machine printed circuit board for an autodoc.
@@ -211,7 +211,7 @@
   - type: Sprite
     state: medical
   - type: MachineBoard
-    prototype: WFMachineAutodoc
+    prototype: WGMachineAutodoc
     requirements:
       Manipulator: 4
       MatterBin: 2
@@ -224,7 +224,7 @@
 - type: entity
   abstract: true
   parent: BaseItem
-  id: WFBaseAutodocProgramDisk
+  id: WGBaseAutodocProgramDisk
   name: autodoc program disk
   description: A surgical program for an autodoc. S.A.M. reads it once and remembers.
   components:
@@ -236,52 +236,52 @@
     vendPrice: 15000 # bought from John Wolfgate or a vendor
 
 - type: entity
-  parent: WFBaseAutodocProgramDisk
-  id: WFAutodocProgramDiskTransplant
+  parent: WGBaseAutodocProgramDisk
+  id: WGAutodocProgramDiskTransplant
   name: autodoc program disk (transplant)
   description: Organ removal and insertion, for an autodoc.
   components:
   - type: Sprite
     color: "#b34b4b"
   - type: AutodocProgramDisk
-    program: WFWolfmedAutodocProgramTransplant
+    program: WGWolfmedAutodocProgramTransplant
 
 - type: entity
-  parent: WFBaseAutodocProgramDisk
-  id: WFAutodocProgramDiskLimb
+  parent: WGBaseAutodocProgramDisk
+  id: WGAutodocProgramDiskLimb
   name: autodoc program disk (limb)
   description: Limb attachment and reattachment, for an autodoc.
   components:
   - type: Sprite
     color: "#4b8ab3"
   - type: AutodocProgramDisk
-    program: WFWolfmedAutodocProgramLimb
+    program: WGWolfmedAutodocProgramLimb
 
 - type: entity
-  parent: WFBaseAutodocProgramDisk
-  id: WFAutodocProgramDiskNeuro
+  parent: WGBaseAutodocProgramDisk
+  id: WGAutodocProgramDiskNeuro
   name: autodoc program disk (neuro)
   description: Brain, eye and head surgery, for an autodoc.
   components:
   - type: Sprite
     color: "#9a6fb0"
   - type: AutodocProgramDisk
-    program: WFWolfmedAutodocProgramNeuro
+    program: WGWolfmedAutodocProgramNeuro
 
 - type: entity
-  parent: WFBaseAutodocProgramDisk
-  id: WFAutodocProgramDiskCavity
+  parent: WGBaseAutodocProgramDisk
+  id: WGAutodocProgramDiskCavity
   name: autodoc program disk (cavity)
   description: Cavity implantation and removal, for an autodoc.
   components:
   - type: Sprite
     color: "#b09a4b"
   - type: AutodocProgramDisk
-    program: WFWolfmedAutodocProgramCavity
+    program: WGWolfmedAutodocProgramCavity
 
 - type: entity
   parent: BaseItem
-  id: WFAutodocDefibModule
+  id: WGAutodocDefibModule
   name: autodoc defibrillator module
   description: A cardiac module for an autodoc. With one installed the pod will shock a patient whose heart has stopped.
   components:
@@ -295,7 +295,7 @@
 
 - type: entity
   parent: BaseItem
-  id: WFAutodocAutofixModule
+  id: WGAutodocAutofixModule
   name: autodoc autofix module
   description: A triage module for an autodoc. With one installed the pod decides for itself what a patient needs, and does it.
   components:

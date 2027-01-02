@@ -1,5 +1,5 @@
 using Content.Shared._Forge.CCVars;
-using Content.Shared._WF.CCVar;
+using Content.Shared._WG.CCVar;
 using Robust.Client.UserInterface;
 using Robust.Shared.Configuration;
 

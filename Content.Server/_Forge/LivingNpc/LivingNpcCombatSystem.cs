@@ -1,4 +1,4 @@
-using Content.Server._WF.NpcCrew.Systems;
+using Content.Server._WG.NpcCrew.Systems;
 using Content.Server.NPC.Components;
 using Content.Shared._Forge.LivingNpc;
 using Content.Shared._Forge.LivingNpc.Components;
@@ -23,7 +23,7 @@ public sealed partial class LivingNpcCombatSystem : EntitySystem
     [Dependency] private SharedCombatModeSystem _combat = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedMeleeWeaponSystem _melee = default!;
-    [Dependency] private WFCrewSystem _crew = default!;
+    [Dependency] private WGCrewSystem _crew = default!;
     [Dependency] private WoundDamageRoutingSystem _wounds = default!;
     [Dependency] private IRobustRandom _random = default!;
 

@@ -1,15 +1,15 @@
 using System.Numerics;
 using Content.Server._Mono.NPC.HTN;
-using Content.Server._WF.Encounters.Systems;
-using Content.Server._WF.SectorControl;
-using Content.Server._WF.SectorControl.Components;
-using Content.Server._WF.SectorControl.Systems;
+using Content.Server._WG.Encounters.Systems;
+using Content.Server._WG.SectorControl;
+using Content.Server._WG.SectorControl.Components;
+using Content.Server._WG.SectorControl.Systems;
 using Content.Server.Chat.Managers;
 using Content.Server.NPC.HTN;
 using Content.Server.GameTicking;
 using Content.Shared._Forge.Company;
 using Content.Shared._Mono.Company;
-using Content.Shared._WF.SectorControl;
+using Content.Shared._WG.SectorControl;
 using Content.Shared.GameTicking;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -38,8 +38,8 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
     [Dependency] private IChatManager _chat = default!;
     [Dependency] private ServerGameTicker _ticker = default!;
     [Dependency] private MapLoaderSystem _loader = default!;
-    [Dependency] private WFEncounterSchedulerSystem _scheduler = default!;
-    [Dependency] private WFSectorTerritorySystem _territory = default!;
+    [Dependency] private WGEncounterSchedulerSystem _scheduler = default!;
+    [Dependency] private WGSectorTerritorySystem _territory = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedShuttleSystem _shuttles = default!;
 
@@ -61,7 +61,7 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
     private const float WaveMax = 3000f;
     private const float Clearance = 400f;
 
-    private readonly Dictionary<WFSectorCell, Siege> _sieges = new();
+    private readonly Dictionary<WGSectorCell, Siege> _sieges = new();
     private TimeSpan _nextCheck;
 
     /// <summary>One drone of a wave: its grid, and whether its AI has been seen yet.</summary>
@@ -97,15 +97,15 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
     }
 
     /// <summary>Waves beaten on a hex since it was besieged, or since it was last overrun.</summary>
-    public int Repelled(WFSectorCell cell)
+    public int Repelled(WGSectorCell cell)
     {
         return _sieges.TryGetValue(cell, out var siege) ? siege.Repelled : 0;
     }
 
     /// <summary>Whether a hex is far enough from the origin for a goal's siege.</summary>
-    public bool IsFar(WFSectorCell cell, float minDistance)
+    public bool IsFar(WGSectorCell cell, float minDistance)
     {
-        return WFSectorHex.Centre(cell, _territory.CellSize).Length() >= minDistance;
+        return WGSectorHex.Centre(cell, _territory.CellSize).Length() >= minDistance;
     }
 
     public override void Update(float frameTime)
@@ -126,7 +126,7 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
             return;
 
         // Drop sieges on hexes that changed hands or went home.
-        var lost = new List<WFSectorCell>();
+        var lost = new List<WGSectorCell>();
         foreach (var (cell, siege) in _sieges)
         {
             if (!territory.Claims.TryGetValue(cell, out var claim) || Beacon(claim) == null || FactionCompany(claim) != siege.Company)
@@ -170,7 +170,7 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
     }
 
     /// <summary>The most waves any siege goal of a company asks for on a hex; 0 when no goal covers it.</summary>
-    private int RequiredWaves(ProtoId<CompanyPrototype> company, WFSectorCell cell)
+    private int RequiredWaves(ProtoId<CompanyPrototype> company, WGSectorCell cell)
     {
         var required = 0;
         foreach (var objective in _prototypes.EnumeratePrototypes<CompanyHexObjectivePrototype>())
@@ -182,30 +182,30 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
         return required;
     }
 
-    private ProtoId<CompanyPrototype>? FactionCompany(WFSectorClaim claim)
+    private ProtoId<CompanyPrototype>? FactionCompany(WGSectorClaim claim)
     {
         return _prototypes.TryIndex(claim.Faction, out var faction) ? faction.Company : null;
     }
 
     /// <summary>The beacon that holds a claim, or null for a home station or an unsourced claim.</summary>
-    private EntityUid? Beacon(WFSectorClaim claim)
+    private EntityUid? Beacon(WGSectorClaim claim)
     {
         foreach (var source in claim.Sources)
         {
-            if (HasComp<WFSectorCompanyHomeComponent>(source))
+            if (HasComp<WGSectorCompanyHomeComponent>(source))
                 return null;
         }
 
         foreach (var source in claim.Sources)
         {
-            if (!TerminatingOrDeleted(source) && HasComp<WFSectorBeaconComponent>(source))
+            if (!TerminatingOrDeleted(source) && HasComp<WGSectorBeaconComponent>(source))
                 return source;
         }
 
         return null;
     }
 
-    private void Launch(MapId map, WFSectorCell cell, Siege siege, WFSectorTerritoryComponent territory)
+    private void Launch(MapId map, WGSectorCell cell, Siege siege, WGSectorTerritoryComponent territory)
     {
         var now = _timing.CurTime;
         siege.NextWave = now + TimeSpan.FromMinutes(1);
@@ -242,7 +242,7 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
         siege.Wave = loaded;
         siege.Active = true;
         siege.Deadline = now + WaveDeadline;
-        Notify(siege.Company, Loc.GetString("company-hex-siege-wave", ("callsign", WFSectorHex.Callsign(cell)),
+        Notify(siege.Company, Loc.GetString("company-hex-siege-wave", ("callsign", WGSectorHex.Callsign(cell)),
             ("minutes", (int) WaveDeadline.TotalMinutes), ("drones", loaded.Count)));
     }
 
@@ -295,24 +295,24 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
         return beaten;
     }
 
-    private void Repel(WFSectorCell cell, Siege siege)
+    private void Repel(WGSectorCell cell, Siege siege)
     {
         Clear(siege);
         siege.Repelled++;
         siege.NextWave = _timing.CurTime + WaveInterval;
         if (siege.Repelled >= RequiredWaves(siege.Company, cell))
         {
-            // The drones stay out of a held hex anyway (WFDroneHeldSpaceSystem), and mining is not touched.
+            // The drones stay out of a held hex anyway (WGDroneHeldSpaceSystem), and mining is not touched.
             siege.Pacified = true;
-            Notify(siege.Company, Loc.GetString("company-hex-siege-pacified", ("callsign", WFSectorHex.Callsign(cell))));
+            Notify(siege.Company, Loc.GetString("company-hex-siege-pacified", ("callsign", WGSectorHex.Callsign(cell))));
             return;
         }
 
-        Notify(siege.Company, Loc.GetString("company-hex-siege-repelled", ("callsign", WFSectorHex.Callsign(cell)),
+        Notify(siege.Company, Loc.GetString("company-hex-siege-repelled", ("callsign", WGSectorHex.Callsign(cell)),
             ("count", siege.Repelled)));
     }
 
-    private void Overrun(WFSectorCell cell, Siege siege, WFSectorTerritoryComponent territory)
+    private void Overrun(WGSectorCell cell, Siege siege, WGSectorTerritoryComponent territory)
     {
         var now = _timing.CurTime;
         Clear(siege);
@@ -321,7 +321,7 @@ public sealed partial class CompanyHexSiegeSystem : EntitySystem
         if (territory.Claims.TryGetValue(cell, out var claim))
             claim.Since = now;
 
-        Notify(siege.Company, Loc.GetString("company-hex-siege-overrun", ("callsign", WFSectorHex.Callsign(cell))));
+        Notify(siege.Company, Loc.GetString("company-hex-siege-overrun", ("callsign", WGSectorHex.Callsign(cell))));
     }
 
     /// <summary>Ends a wave: whatever is left of its drones is removed.</summary>

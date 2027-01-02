@@ -1,0 +1,54 @@
+#region Asf
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformService
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/service.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/service.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformColonist
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/colonist.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/colonist.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformResearcher
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/researcher.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/researcher.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformCasual
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/casual.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/casual.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformMedic
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/medic.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/medic.rsi
+
+- type: entity
+  parent: ClothingUniformBase
+  id: WGAsfClothingUniformFormal
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Uniforms/formal.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Uniforms/formal.rsi

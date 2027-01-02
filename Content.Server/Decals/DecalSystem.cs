@@ -2,7 +2,7 @@ using System.Linq;
 using System.Numerics;
 using System.Threading; // Forge-Change
 using System.Threading.Tasks;
-using Content.Server._WF.EngineCompat; // Forge-Change
+using Content.Server._WG.EngineCompat; // Forge-Change
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -39,7 +39,7 @@ namespace Content.Server.Decals
         [Dependency] private SharedMapSystem _mapSystem = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
         [Dependency] private TurfSystem _turf = default!;
-        [Dependency] private WFGridSplitOriginSystem _splitOrigin = default!; // Forge-Change
+        [Dependency] private WGGridSplitOriginSystem _splitOrigin = default!; // Forge-Change
 
         private readonly Dictionary<NetEntity, HashSet<Vector2i>> _dirtyChunks = new();
         private readonly Dictionary<ICommonSession, Dictionary<NetEntity, HashSet<Vector2i>>> _previousSentChunks = new();

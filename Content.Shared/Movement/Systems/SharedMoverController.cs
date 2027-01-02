@@ -664,7 +664,7 @@ public abstract partial class SharedMoverController : VirtualController
         // End Delta V NoShoesSilentFootsteps
 
         // WOLFGATE(GroundCover) START: snow cover crunches underfoot over the floor's own sound
-        var snowStep = new Content.Shared._WF.GroundCover.WFSnowFootstepEvent(uid, xform.GridUid.Value, position);
+        var snowStep = new Content.Shared._WG.GroundCover.WGSnowFootstepEvent(uid, xform.GridUid.Value, position);
         RaiseLocalEvent(ref snowStep);
         if (snowStep.Sound != null)
         {

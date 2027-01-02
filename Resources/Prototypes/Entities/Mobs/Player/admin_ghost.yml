@@ -41,7 +41,7 @@
     - SyndicateAgent
     - CentralCommand
     - Pirate # Frontier
-    - WFShipLocked # WOLFGATE(ShipAccess): admin ghosts open locked ship doors, as they open every other airlock
+    - WGShipLocked # WOLFGATE(ShipAccess): admin ghosts open locked ship doors, as they open every other airlock
   - type: UserInterface
     interfaces:
       enum.SolarControlConsoleUiKey.Key:
@@ -117,7 +117,7 @@
     damageContainers:
     - Biological
     - Inorganic
-    - WFSiliconWolfmed # WOLFGATE(Wolfmed): playtest 3: the IPC's container, so its bar shows
+    - WGSiliconWolfmed # WOLFGATE(Wolfmed): playtest 3: the IPC's container, so its bar shows
     - Synth # WOLFGATE(Wolfmed): the HardLight Synth's container, so its bar shows
   - type: ShowSyndicateIcons # Monolith
   - type: MovementSpeedModifier

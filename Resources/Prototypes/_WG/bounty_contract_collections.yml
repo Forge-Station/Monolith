@@ -1,0 +1,13 @@
+# restored
+# Prototypes/_WG/Encounters/warrants.yml bountyContractCollection WGWarrants
+- type: bountyContractCollection
+  id: WGWarrants
+  order: 0
+  notificationType: PDA
+  name: bounty-contract-collection-name-warrants
+  writeAccess:
+  - CentralCommand
+  deleteAccess:
+  - CentralCommand
+  categories:
+  - Criminal

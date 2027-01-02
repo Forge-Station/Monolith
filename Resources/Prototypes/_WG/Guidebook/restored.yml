@@ -1,0 +1,74 @@
+# Prototypes/_DV/Guidebook/species.yml guideEntry Felinid
+- type: guideEntry
+  id: Felinid
+  name: species-name-felinid
+  text: "/ServerInfo/Guidebook/Mobs/_DV/Felinid.xml"
+# Prototypes/_DV/Guidebook/species.yml guideEntry Feroxi
+- type: guideEntry
+  id: Feroxi
+  name: species-name-feroxi
+  text: "/ServerInfo/Guidebook/Mobs/_DV/Feroxi.xml"
+# Prototypes/_CE/Guidebook/flight.yml guideEntry Flight
+- type: guideEntry
+  id: Flight
+  name: Flight
+  text: "/ServerInfo/_CE/Flight.xml"
+# Prototypes/_WG/Species/Guidebook/species.yml guideEntry WGCanine
+- type: guideEntry
+  id: WGCanine
+  name: species-name-canine
+  text: "/ServerInfo/_WG/Species/Guidebook/Mobs/Canine.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreAds
+- type: guideEntry
+  id: WGLoreAds
+  name: wg-lore-entry-ads
+  text: "/ServerInfo/_WG/LoreBook/Factions/Ads.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreCarcinoma
+- type: guideEntry
+  id: WGLoreCarcinoma
+  name: wg-lore-entry-carcinoma
+  text: "/ServerInfo/_WG/LoreBook/StarSystem/Carcinoma.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreCollapse
+- type: guideEntry
+  id: WGLoreCollapse
+  name: wg-lore-entry-collapse
+  text: "/ServerInfo/_WG/LoreBook/StarSystem/Collapse.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreCrocus
+- type: guideEntry
+  id: WGLoreCrocus
+  name: wg-lore-entry-crocus
+  text: "/ServerInfo/_WG/LoreBook/StarSystem/Crocus.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreJudges
+- type: guideEntry
+  id: WGLoreJudges
+  name: wg-lore-entry-judges
+  text: "/ServerInfo/_WG/LoreBook/Factions/Judges.xml"
+# Prototypes/_WG/Lattice/guidebook.yml guideEntry WGLoreLattice
+- type: guideEntry
+  id: WGLoreLattice
+  name: wg-lore-entry-lattice
+  text: "/ServerInfo/_WG/LoreBook/StarSystem/Lattice.xml"
+  unease: 0.2
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLorePresentDay
+- type: guideEntry
+  id: WGLorePresentDay
+  name: wg-lore-entry-present-day
+  text: "/ServerInfo/_WG/LoreBook/PresentDay.xml"
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreReavers
+- type: guideEntry
+  id: WGLoreReavers
+  name: wg-lore-entry-reavers
+  text: "/ServerInfo/_WG/LoreBook/Factions/Reavers.xml"
+# Prototypes/_WG/Lattice/guidebook.yml guideEntry WGLoreUnmooring
+- type: guideEntry
+  id: WGLoreUnmooring
+  name: wg-lore-entry-unmooring
+  text: "/ServerInfo/_WG/LoreBook/StarSystem/Unmooring.xml"
+  unease: 0.3
+# Prototypes/_WG/LoreBook/lore.yml guideEntry WGLoreMonolith
+- type: guideEntry
+  id: WGLoreMonolith
+  name: wg-lore-entry-monolith
+  lore: true # Forge-Change: WGLoreForbidden parent was not ported
+  text: "/ServerInfo/_WG/LoreBook/Threats/Monolith.xml"
+  unease: 0.3

@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Content.IntegrationTests.Tests._WF.ShipAccess;
+using Content.IntegrationTests.Tests._WG.ShipAccess;
 using Content.Server._Forge.Shipyard.Hangar;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Server._WF.ShipAccess;
-using Content.Server._WF.Shipyard;
+using Content.Server._WG.ShipAccess;
+using Content.Server._WG.Shipyard;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.Doors.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Content.Server.StationRecords;
-using Content.Shared._WF.ShipAccess;
+using Content.Shared._WG.ShipAccess;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.StationRecords;
@@ -47,12 +47,12 @@ public sealed class HangarTrustedAccessTest
         await server.WaitAssertion(() =>
         {
             var hangar = entMan.System<ForgeHangarAccessSystem>();
-            var access = entMan.System<WFShipAccessServerSystem>();
+            var access = entMan.System<WGShipAccessServerSystem>();
             var design = server.ProtoMan.Index<VesselPrototype>("Druid");
             server.System<SharedMapSystem>().CreateMap(out var mapId);
             Assert.That(server.System<MapLoaderSystem>().TryLoadGrid(mapId, design.ShuttlePath, out var grid), Is.True);
             var shuttle = grid!.Value.Owner;
-            var ship = new Entity<WFShipAccessComponent>(shuttle, entMan.EnsureComponent<WFShipAccessComponent>(shuttle));
+            var ship = new Entity<WGShipAccessComponent>(shuttle, entMan.EnsureComponent<WGShipAccessComponent>(shuttle));
 
             var doors = Doors(shuttle);
             var sealedDoor = doors.First(d => entMan.HasComponent<DockingComponent>(d));
@@ -63,11 +63,11 @@ public sealed class HangarTrustedAccessTest
             var friend = Person("Ben Ortiz", 2);
             hangar.Arrive(friendId, "Ben Ortiz", friend.Body);
             Assert.That(access.TryAddPerson(ship, friend.Body), Is.True);
-            Assert.That(access.SetDoorRule(ship, listed, WFDoorAccessRule.PlayersOrCode), Is.True);
+            Assert.That(access.SetDoorRule(ship, listed, WGDoorAccessRule.PlayersOrCode), Is.True);
             Assert.That(access.SetDoorPlayer(ship, listed, ship.Comp.AllowList.Single().Key, true), Is.True);
             Assert.That(access.SetDoorCode(ship, listed, "1234"), Is.True);
             Assert.That(access.SetShipCode(ship, "4321"), Is.True);
-            Assert.That(access.SetDoorRule(ship, sealedDoor, WFDoorAccessRule.Sealed), Is.True);
+            Assert.That(access.SetDoorRule(ship, sealedDoor, WGDoorAccessRule.Sealed), Is.True);
 
             entry.Trusted = hangar.Capture(shuttle);
             entry.Locked = false;
@@ -85,7 +85,7 @@ public sealed class HangarTrustedAccessTest
             shipyard.StripForResale(hull, sameOwner: true);
             server.System<UsedShipReinitSystem>().ReinitLoadedShip(hull);
 
-            var access = entMan.System<WFShipAccessServerSystem>();
+            var access = entMan.System<WGShipAccessServerSystem>();
             var ship = access.SetupShip(hull, null);
             entMan.System<ForgeHangarAccessSystem>().Restore(hull, entry);
             entMan.System<ForgeHangarAccessSystem>().Arrive(friendId, "Ben Ortiz", Person("Ben Ortiz", 7).Body);
@@ -98,14 +98,14 @@ public sealed class HangarTrustedAccessTest
         {
             var listed = DoorAt(hull, listedAt);
             var sealedDoor = DoorAt(hull, sealedAt);
-            var rule = entMan.GetComponent<WFDoorAccessRuleComponent>(listed);
+            var rule = entMan.GetComponent<WGDoorAccessRuleComponent>(listed);
             Assert.Multiple(() =>
             {
-                Assert.That(rule.Rule, Is.EqualTo(WFDoorAccessRule.PlayersOrCode));
+                Assert.That(rule.Rule, Is.EqualTo(WGDoorAccessRule.PlayersOrCode));
                 Assert.That(rule.Players.Select(p => p.Id), Is.EqualTo(new[] { 7u }), "The door list holds this round's card.");
-                Assert.That(entMan.GetComponent<WFDoorCodeComponent>(listed).Code, Is.EqualTo("1234"));
-                Assert.That(entMan.GetComponent<WFShipAccessCodeComponent>(hull).ShipCode, Is.EqualTo("4321"));
-                Assert.That(entMan.GetComponent<WFDoorAccessRuleComponent>(sealedDoor).Rule, Is.EqualTo(WFDoorAccessRule.Sealed));
+                Assert.That(entMan.GetComponent<WGDoorCodeComponent>(listed).Code, Is.EqualTo("1234"));
+                Assert.That(entMan.GetComponent<WGShipAccessCodeComponent>(hull).ShipCode, Is.EqualTo("4321"));
+                Assert.That(entMan.GetComponent<WGDoorAccessRuleComponent>(sealedDoor).Rule, Is.EqualTo(WGDoorAccessRule.Sealed));
                 Assert.That(entMan.GetComponent<DoorBoltComponent>(sealedDoor).BoltsDown, Is.True, "A sealed airlock stays bolted.");
             });
         });
@@ -152,7 +152,7 @@ public sealed class HangarTrustedAccessTest
         await server.WaitAssertion(() =>
         {
             var hangar = entMan.System<ForgeHangarAccessSystem>();
-            var access = entMan.System<WFShipAccessServerSystem>();
+            var access = entMan.System<WGShipAccessServerSystem>();
             var friendId = new NetUserId(Guid.NewGuid());
             var guestId = new NetUserId(Guid.NewGuid());
 
@@ -197,10 +197,10 @@ public sealed class HangarTrustedAccessTest
         await pair.CleanReturnAsync();
         return;
 
-        Entity<WFShipAccessComponent> Ship()
+        Entity<WGShipAccessComponent> Ship()
         {
             var grid = server.System<SharedMapSystem>().CreateGridEntity(map.MapId);
-            return (grid.Owner, entMan.EnsureComponent<WFShipAccessComponent>(grid.Owner));
+            return (grid.Owner, entMan.EnsureComponent<WGShipAccessComponent>(grid.Owner));
         }
 
         (EntityUid Body, EntityUid Card) Person(string name, uint record)

@@ -1,0 +1,5 @@
+- type: stack
+  id: WGAsfRewardGrant
+  name: wg-asf-grant-stack
+  icon: { sprite: _WG/Asf/Objects/grant_ticket.rsi, state: ticket }
+  spawn: WGAsfRewardGrant1

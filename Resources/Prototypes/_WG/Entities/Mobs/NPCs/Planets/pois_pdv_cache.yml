@@ -1,0 +1,43 @@
+- type: entity
+  parent: MobPDVBaseA
+  id: WGMobPlanetPdvA
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - WGPlanetPdvGearA
+- type: entity
+  parent: MobPDVBaseB
+  id: WGMobPlanetPdvB
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - WGPlanetPdvGearB
+- type: entity
+  parent: MobPDVBaseC
+  id: WGMobPlanetPdvC
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - WGPlanetPdvGearC
+- type: entity
+  parent: MobPDVBaseD
+  id: WGMobPlanetPdvD
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Loadout
+    prototypes:
+    - WGPlanetPdvGearD
+- type: entity
+  parent: SpawnMobPDV
+  id: WGSpawnMobPlanetPdv
+  suffix: AI, Hostile, PDV, Planet
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - WGMobPlanetPdvA
+    - WGMobPlanetPdvB
+    - WGMobPlanetPdvC
+    - WGMobPlanetPdvD

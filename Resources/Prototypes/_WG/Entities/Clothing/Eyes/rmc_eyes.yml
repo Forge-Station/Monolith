@@ -1,0 +1,63 @@
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesBallisticGoggles
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesM1A1BallisticGoggles
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/m1a1_ballistic_goggles.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/m1a1_ballistic_goggles.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesM1A1BallisticGogglesBlue
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/m1a1_ballistic_goggles_blue.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/m1a1_ballistic_goggles_blue.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesBlackBallisticGoggles
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/black_ballistic_goggles.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/black_ballistic_goggles.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesBallisticGogglesRcm
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles_rcm.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles_rcm.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesBallisticGogglesRcmTint
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles_rcm_tint.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/ballistic_goggles_rcm_tint.rsi
+- type: entity
+  parent: ClothingEyesHudSecurity
+  id: WGRMCGogglesSwatgoggles
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/swatgoggles.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Eyes/goggles/swatgoggles.rsi

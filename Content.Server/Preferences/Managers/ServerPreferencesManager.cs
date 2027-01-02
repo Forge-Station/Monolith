@@ -121,7 +121,7 @@ namespace Content.Server.Preferences.Managers
 
             profile.EnsureValid(session, _dependencies);
 
-            var wfSentBalance = (profile as HumanoidCharacterProfile)?.BankBalance; // WOLFGATE(Augments): the balance the client last saw, to tell a stale copy
+            var wgSentBalance = (profile as HumanoidCharacterProfile)?.BankBalance; // WOLFGATE(Augments): the balance the client last saw, to tell a stale copy
 
             // Mono
             if (!authoritative && profile is HumanoidCharacterProfile humanoid)
@@ -133,12 +133,12 @@ namespace Content.Server.Preferences.Managers
             }
 
             // WOLFGATE(Augments) START: a client save can't unlock augments; new priced ones are bought from the bank here
-            var wfAugmentsSettled = false;
-            if (!authoritative && profile is HumanoidCharacterProfile wfAugmented)
+            var wgAugmentsSettled = false;
+            if (!authoritative && profile is HumanoidCharacterProfile wgAugmented)
             {
-                wfAugmentsSettled = SettleAugments(userId, slot, ref wfAugmented,
-                    curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile, wfSentBalance);
-                profile = wfAugmented;
+                wgAugmentsSettled = SettleAugments(userId, slot, ref wgAugmented,
+                    curPrefs.Characters.GetValueOrDefault(slot) as HumanoidCharacterProfile, wgSentBalance);
+                profile = wgAugmented;
             }
             // WOLFGATE END
 
@@ -165,7 +165,7 @@ namespace Content.Server.Preferences.Managers
             /// Forge-Change-End
 
             // WOLFGATE(Augments): the creator shows the balance, unlocks and dropped augments the save left
-            if (wfAugmentsSettled)
+            if (wgAugmentsSettled)
                 ResendPreferences(userId, prefsData.Prefs);
         }
 

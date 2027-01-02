@@ -4,16 +4,16 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryExtractSynthPowerCell
+  id: WGSurgeryExtractSynthPowerCell
   name: Extract Power Cell
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepLocateSynthPowerCell
-    - WFSurgeryStepDisconnectSynthPowerCell
-    - WFSurgeryStepExtractSynthPowerCell
+    - WGSurgeryStepLocateSynthPowerCell
+    - WGSurgeryStepDisconnectSynthPowerCell
+    - WGSurgeryStepExtractSynthPowerCell
   - type: SurgeryPartCondition
     part: Torso
   - type: SurgeryBodyComponentCondition
@@ -27,15 +27,15 @@
 
 - type: entity
   parent: SurgeryBase
-  id: WFSurgeryImplantSynthPowerCell
+  id: WGSurgeryImplantSynthPowerCell
   name: Implant Power Cell
   categories: [ HideSpawnMenu ]
   components:
   - type: Surgery
     requirement: SurgeryOpenRibcage
     steps:
-    - WFSurgeryStepInsertSynthPowerCell
-    - WFSurgeryStepConnectSynthPowerCell
+    - WGSurgeryStepInsertSynthPowerCell
+    - WGSurgeryStepConnectSynthPowerCell
   - type: SurgeryPartCondition
     part: Torso
   - type: SurgeryBodyComponentCondition
@@ -49,7 +49,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepLocateSynthPowerCell
+  id: WGSurgeryStepLocateSynthPowerCell
   name: Locate the power cell
   categories: [ HideSpawnMenu ]
   components:
@@ -63,7 +63,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepDisconnectSynthPowerCell
+  id: WGSurgeryStepDisconnectSynthPowerCell
   name: Disconnect the power cell
   categories: [ HideSpawnMenu ]
   components:
@@ -79,7 +79,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepExtractSynthPowerCell
+  id: WGSurgeryStepExtractSynthPowerCell
   name: Extract the power cell
   categories: [ HideSpawnMenu ]
   components:
@@ -97,7 +97,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepInsertSynthPowerCell
+  id: WGSurgeryStepInsertSynthPowerCell
   name: Insert the power cell
   categories: [ HideSpawnMenu ]
   components:
@@ -113,7 +113,7 @@
 
 - type: entity
   parent: SurgeryStepBase
-  id: WFSurgeryStepConnectSynthPowerCell
+  id: WGSurgeryStepConnectSynthPowerCell
   name: Connect the power cell
   categories: [ HideSpawnMenu ]
   components:

@@ -57,13 +57,13 @@
     snake_large_BEHIND: snake_large_FRONT
     snake_large_overlay_BEHIND: snake_large_overlay_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
       state: snake_large_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
       state: snake_large_overlay_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
       state: snake_large_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
       state: snake_large_overlay_BEHIND
 
 - type: marking
@@ -78,13 +78,13 @@
     snake_large_wagging_BEHIND: snake_large_wagging_FRONT
     snake_large_wagging_overlay_BEHIND: snake_large_wagging_overlay_FRONT
   sprites:
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
       state: snake_large_wagging_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - split art
       state: snake_large_wagging_overlay_FRONT
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
       state: snake_large_wagging_BEHIND
-    - sprite: _WF/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
+    - sprite: _WG/Mobs/Customization/TailSplit/_White/Mobs/Customization/reptilian_64x32.rsi # WOLFGATE - south frame on TailBehind
       state: snake_large_wagging_overlay_BEHIND
 
 # SPINE

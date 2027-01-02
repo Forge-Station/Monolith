@@ -1,0 +1,9 @@
+#region Asf
+- type: entity
+  parent: NFClothingDuffel
+  id: WGAsfClothingBackpackDuffel
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Back/duffel.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Back/duffel.rsi

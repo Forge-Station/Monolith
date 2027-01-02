@@ -4,7 +4,7 @@
 # still plays upstream's Cough and not two emotes at once.
 
 - type: emote
-  id: WFWolfmedChoke
+  id: WGWolfmedChoke
   name: wolfmed-emote-name-choke
   category: Vocal
   icon: Interface/Emotes/cough.png
@@ -14,7 +14,7 @@
   chatMessages: ["wolfmed-emote-msg-choke"]
 
 - type: emote
-  id: WFWolfmedCough
+  id: WGWolfmedCough
   name: wolfmed-emote-name-cough
   category: Vocal
   icon: Interface/Emotes/cough.png
@@ -25,7 +25,7 @@
 
 # The cough when the lungs are the reason. Its own id so the chat line can say so; it shares the cough's sounds.
 - type: emote
-  id: WFWolfmedCoughBlood
+  id: WGWolfmedCoughBlood
   name: wolfmed-emote-name-cough-blood
   category: Vocal
   icon: Interface/Emotes/cough.png
@@ -35,7 +35,7 @@
   chatMessages: ["wolfmed-emote-msg-cough-blood"]
 
 - type: emote
-  id: WFWolfmedWheeze
+  id: WGWolfmedWheeze
   name: wolfmed-emote-name-wheeze
   category: Vocal
   icon: Interface/Emotes/cough.png
@@ -45,7 +45,7 @@
   chatMessages: ["wolfmed-emote-msg-wheeze"]
 
 - type: emote
-  id: WFWolfmedRetch
+  id: WGWolfmedRetch
   name: wolfmed-emote-name-retch
   category: Vocal
   icon: Interface/Emotes/cough.png
@@ -55,7 +55,7 @@
   chatMessages: ["wolfmed-emote-msg-retch"]
 
 - type: emote
-  id: WFWolfmedShiver
+  id: WGWolfmedShiver
   name: wolfmed-emote-name-shiver
   category: Vocal
   icon: Interface/Emotes/vocal.png

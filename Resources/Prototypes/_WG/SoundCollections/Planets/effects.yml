@@ -1,0 +1,14 @@
+- type: soundCollection
+  id: WGGroundCrashImpacts
+  files:
+  - /Audio/_WG/Planets/Flight/crash10.ogg
+  - /Audio/_WG/Planets/Flight/crash11.ogg
+  - /Audio/_WG/Planets/Flight/crash12.ogg
+  - /Audio/_WG/Planets/Flight/crash3.ogg
+  - /Audio/_WG/Planets/Flight/crash4.ogg
+- type: soundCollection
+  id: WGTendrilDeploy
+  files:
+  - /Audio/_WG/Planets/Worlds/carcinoma/tendril_deploy_1.ogg
+  - /Audio/_WG/Planets/Worlds/carcinoma/tendril_deploy_2.ogg
+  - /Audio/_WG/Planets/Worlds/carcinoma/tendril_deploy_3.ogg

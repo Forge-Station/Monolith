@@ -1,0 +1,21 @@
+- type: listing
+  id: WGUplinkNeurowareRedline
+  productEntity: WGNeurowareStickRedline
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkChemicals
+- type: listing
+  id: WGUplinkNeurowareDamper
+  productEntity: WGNeurowareStickDamper
+  cost:
+    Telecrystal: 4
+  categories:
+  - UplinkChemicals
+- type: listing
+  id: WGUplinkNeurowareChoir
+  productEntity: WGNeurowareStickChoir
+  cost:
+    Telecrystal: 2
+  categories:
+  - UplinkChemicals

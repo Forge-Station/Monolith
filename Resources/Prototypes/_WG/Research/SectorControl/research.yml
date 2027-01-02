@@ -1,0 +1,14 @@
+# Unlocked on the universal discipline, then printed at a protolathe or an engineering techfab.
+
+- type: technology
+  id: WGSectorBeacons
+  name: research-technology-sector-beacon
+  entityIcon: WGSectorBeacon
+  discipline: FactionUniversal
+  tier: 1
+  cost: 10000
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: 12, 0
+  recipeUnlocks:
+  - WGSectorBeaconFlatpack

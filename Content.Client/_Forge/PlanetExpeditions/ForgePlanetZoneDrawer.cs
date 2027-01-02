@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Shared._Forge.PlanetExpeditions;
-using Content.Shared._WF.Planets;
+using Content.Shared._WG.Planets;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
@@ -46,11 +46,11 @@ public static class ForgePlanetZoneDrawer
         if (hull != null && entMan.TryGetComponent(hull, out TransformComponent? hullXform) && hullXform.MapID == map)
             hullPosition = xformSystem.GetWorldPosition(hullXform);
 
-        var query = entMan.AllEntityQueryEnumerator<WFSectorPlanetComponent, TransformComponent>();
+        var query = entMan.AllEntityQueryEnumerator<WGSectorPlanetComponent, TransformComponent>();
         while (query.MoveNext(out var body, out var sector, out var xform))
         {
             if (xform.MapID != map || sector.Surface is not { } surfaceId
-                || !proto.TryIndex(surfaceId, out WFPlanetSurfacePrototype? surface))
+                || !proto.TryIndex(surfaceId, out WGPlanetSurfacePrototype? surface))
             {
                 continue;
             }

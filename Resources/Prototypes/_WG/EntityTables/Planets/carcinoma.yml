@@ -1,0 +1,39 @@
+# Each region keeps the planet's usual wildlife and adds its own. Spawner positions repeat the planet-wide
+# layer's noise where they replace it, so a region adds no extra sites unless its layer asks for more.
+- type: entityTable
+  id: WGFaunaCarcinomaBone
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 6
+    - id: WGMobCarcinomaBurrower
+      weight: 4
+- type: entityTable
+  id: WGFaunaCarcinomaMarsh
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 3
+    - !type:NestedSelector
+      tableId: WGCarcinomaNewbornFlesh
+      weight: 7
+- type: entityTable
+  id: WGFaunaCarcinomaHive
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 3
+    - id: WGMobCarcinomaSpider
+      weight: 7
+- type: entityTable
+  id: WGFaunaCarcinomaShore
+  table: !type:GroupSelector
+    children:
+    - !type:NestedSelector
+      tableId: WGFaunaCarcinoma
+      weight: 3
+    - id: WGMobCarcinomaSlurva
+      weight: 7

@@ -1,9 +1,0 @@
-- type: startingGear
-  id: WFTraderFuelTechnicianGear
-  equipment:
-    jumpsuit: ClothingUniformJumpsuitEngineering
-    outerClothing: ClothingOuterVestHazard
-    head: ClothingHeadHatHardhatYellow
-    shoes: ClothingShoesBootsWork
-    gloves: ClothingHandsGlovesColorBlack
-    belt: ClothingBeltUtility

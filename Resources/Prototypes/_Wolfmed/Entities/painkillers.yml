@@ -4,7 +4,7 @@
 
 - type: entity
   parent: Pill
-  id: WFWolfmedAnalgesicPill
+  id: WGWolfmedAnalgesicPill
   name: analgesic pill
   suffix: Wolfmed
   description: A chalky painkiller. Takes the edge off a bad limb; heals nothing at all.
@@ -20,12 +20,12 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: WFWolfmedAnalgesic
+        - ReagentId: WGWolfmedAnalgesic
           Quantity: 15
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedOpiateChemistryBottle
+  id: WGWolfmedOpiateChemistryBottle
   name: opiate bottle
   suffix: opiate
   components:
@@ -36,12 +36,12 @@
       drink: # This solution name and target volume is hard-coded in ChemMasterComponent
         maxVol: 30
         reagents:
-        - ReagentId: WFWolfmedOpiate
+        - ReagentId: WGWolfmedOpiate
           Quantity: 30
 
 - type: entity
   parent: ChemicalMedipen
-  id: WFWolfmedStimPen
+  id: WGWolfmedStimPen
   name: stim pen
   description: Thirty seconds on your feet, and then the bill. For walking out of somewhere, not for staying.
   components:
@@ -62,7 +62,7 @@
       pen:
         maxVol: 10
         reagents:
-        - ReagentId: WFWolfmedStim
+        - ReagentId: WGWolfmedStim
           Quantity: 10
 
 # Playtest 1: the two lower rungs as pens too. A pill waits in the stomach; a pen is in the blood at once and a
@@ -70,7 +70,7 @@
 # stay under the sedation line that depresses breathing on its own.
 - type: entity
   parent: ChemicalMedipen
-  id: WFWolfmedAnalgesicPen
+  id: WGWolfmedAnalgesicPen
   name: analgesic pen
   description: A quick shot of plain painkiller. Gets you off the floor if pain is all that keeps you there; heals nothing, and does nothing for blood loss.
   components:
@@ -91,14 +91,14 @@
       pen:
         maxVol: 10
         reagents:
-        - ReagentId: WFWolfmedAnalgesic
+        - ReagentId: WGWolfmedAnalgesic
           Quantity: 10
   - type: StaticPrice
     price: 10
 
 - type: entity
   parent: ChemicalMedipen
-  id: WFWolfmedOpiatePen
+  id: WGWolfmedOpiatePen
   name: opiate pen
   description: A measured shot of opiate. Lifts even a pain faint for about half a minute and slows you down while it works. Do not stack them.
   components:
@@ -119,7 +119,7 @@
       pen:
         maxVol: 3
         reagents:
-        - ReagentId: WFWolfmedOpiate
+        - ReagentId: WGWolfmedOpiate
           Quantity: 3
   - type: StaticPrice
     price: 20
@@ -128,7 +128,7 @@
 # spot. 5 u takes up to 1.5 off the sedation over about ten seconds.
 - type: entity
   parent: ChemicalMedipen
-  id: WFWolfmedNaloxonePen
+  id: WGWolfmedNaloxonePen
   name: naloxone pen
   description: Reverses a painkiller overdose. Takes the sedation off and gets the patient breathing; the pain comes back with it.
   components:
@@ -149,7 +149,7 @@
       pen:
         maxVol: 5
         reagents:
-        - ReagentId: WFWolfmedNaloxone
+        - ReagentId: WGWolfmedNaloxone
           Quantity: 5
   - type: StaticPrice
     price: 15
@@ -158,7 +158,7 @@
 # A canister's own price leaves its pills out, so the vend price is set for what is inside.
 - type: entity
   parent: PillCanister
-  id: WFWolfmedAnalgesicPillCanister
+  id: WGWolfmedAnalgesicPillCanister
   name: analgesic pill canister
   suffix: Analgesic, 7
   components:
@@ -166,7 +166,7 @@
     currentLabel: reagent-name-wolfmed-analgesic
   - type: StorageFill
     contents:
-    - id: WFWolfmedAnalgesicPill
+    - id: WGWolfmedAnalgesicPill
       amount: 7
   - type: StaticPrice
     price: 0
@@ -176,7 +176,7 @@
 # ladder above and gets the same form: the two weak ones as pills, the two strong ones as bottles.
 - type: entity
   parent: Pill
-  id: WFWolfmedIbuprofenPill
+  id: WGWolfmedIbuprofenPill
   name: ibuprofen pill
   description: A common anti-inflammatory. Dulls a sore limb and slowly eases bruising; weaker than an analgesic.
   components:
@@ -195,7 +195,7 @@
 
 - type: entity
   parent: PillCanister
-  id: WFWolfmedIbuprofenPillCanister
+  id: WGWolfmedIbuprofenPillCanister
   name: ibuprofen pill canister
   suffix: Ibuprofen 10u, 5
   components:
@@ -203,7 +203,7 @@
     currentLabel: reagent-name-ibuprofen
   - type: StorageFill
     contents:
-    - id: WFWolfmedIbuprofenPill
+    - id: WGWolfmedIbuprofenPill
       amount: 5
   - type: StaticPrice
     price: 0
@@ -212,7 +212,7 @@
 # 10 u stays under the 12 u at which ketorolac starts to thin the blood.
 - type: entity
   parent: Pill
-  id: WFWolfmedKetorolacPill
+  id: WGWolfmedKetorolacPill
   name: ketorolac pill
   description: The strongest of the mild painkillers. Two at once thin the blood and keep a wound bleeding.
   components:
@@ -231,7 +231,7 @@
 
 - type: entity
   parent: PillCanister
-  id: WFWolfmedKetorolacPillCanister
+  id: WGWolfmedKetorolacPillCanister
   name: ketorolac pill canister
   suffix: Ketorolac 10u, 5
   components:
@@ -239,7 +239,7 @@
     currentLabel: reagent-name-ketorolac
   - type: StorageFill
     contents:
-    - id: WFWolfmedKetorolacPill
+    - id: WGWolfmedKetorolacPill
       amount: 5
   - type: StaticPrice
     price: 0
@@ -247,7 +247,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedTramadolChemistryBottle
+  id: WGWolfmedTramadolChemistryBottle
   name: tramadol bottle
   suffix: tramadol
   components:
@@ -263,7 +263,7 @@
 
 - type: entity
   parent: BaseChemistryBottleFilled
-  id: WFWolfmedOxycodoneChemistryBottle
+  id: WGWolfmedOxycodoneChemistryBottle
   name: oxycodone bottle
   suffix: oxycodone
   components:

@@ -3415,7 +3415,7 @@ entities:
     - type: Transform
       pos: 7.7525578,-1.457367
       parent: 1
-- proto: WFAbductCellChair
+- proto: WGAbductCellChair
   entities:
   - uid: 571
     components:

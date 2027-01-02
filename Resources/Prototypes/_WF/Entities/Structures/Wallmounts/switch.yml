@@ -1,7 +1,0 @@
-- type: entity
-  id: WFLockableButtonUnderground
-  suffix: Underground
-  parent: LockableButton
-  components:
-  - type: AccessReader
-    access: [["Underground"]]

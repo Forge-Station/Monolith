@@ -1,0 +1,78 @@
+- type: entity
+  parent: BasePDA
+  id: WGAsfEnvoyPDA
+  components:
+  - type: Pda
+    id: WGAsfEnvoyIDCard
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+  - type: Icon
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+    state: pda-envoy
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-envoy
+  - type: PdaBorderColor
+    borderColor: "#7B52B8"
+    accentVColor: "#EBC913"
+
+- type: entity
+  parent: BasePDA
+  id: WGAsfEnforcerPDA
+  components:
+  - type: Pda
+    id: WGAsfEnforcerIDCard
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+  - type: Icon
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+    state: pda-enforcer
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-enforcer
+  - type: PdaBorderColor
+    borderColor: "#7B52B8"
+    accentVColor: "#F2EEFB"
+
+- type: entity
+  parent: BasePDA
+  id: WGAsfFieldResearcherPDA
+  components:
+  - type: Pda
+    id: WGAsfFieldResearcherIDCard
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+  - type: Icon
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+    state: pda-researcher
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-researcher
+  - type: PdaBorderColor
+    borderColor: "#7B52B8"
+    accentVColor: "#C9BFE0"
+
+- type: entity
+  parent: BasePDA
+  id: WGAsfColonistPDA
+  components:
+  - type: Pda
+    id: WGAsfColonistIDCard
+  - type: Sprite
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+  - type: Icon
+    sprite: _WG/Asf/Objects/Devices/pda.rsi
+    state: pda-colonist
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-colonist
+  - type: PdaBorderColor
+    borderColor: "#7B52B8"

@@ -1,0 +1,30 @@
+# Heat-adapted native; retains normal combat damage and AI.
+- type: entity
+  id: WGMobArgocyteSlurvaBasalt
+  parent: MobArgocyteSlurva
+  suffix: Fervidus
+  components:
+  - type: Temperature
+    heatDamageThreshold: 500
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+# Heat-adapted native; retains normal combat damage and AI.
+- type: entity
+  id: WGMobArgocyteCrawlerBasalt
+  parent: MobArgocyteCrawler
+  suffix: Fervidus
+  components:
+  - type: Temperature
+    heatDamageThreshold: 500
+    coldDamageThreshold: 0
+    currentTemperature: 373.15
+# Heat-adapted native; retains normal combat damage and AI.
+- type: entity
+  id: WGMobArgocyteSwiperBasalt
+  parent: MobArgocyteSwiper
+  suffix: Fervidus
+  components:
+  - type: Temperature
+    heatDamageThreshold: 500
+    coldDamageThreshold: 0
+    currentTemperature: 373.15

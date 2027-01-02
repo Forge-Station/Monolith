@@ -2,26 +2,26 @@
 # does not depend on a lathe being up: one crate, one cargo row, beside the other medical products.
 
 - type: entity
-  id: WFCrateAutodocPrograms
+  id: WGCrateAutodocPrograms
   parent: CrateMedical
   name: autodoc program crate
   description: A full set of surgical programs for an autodoc, plus the cardiac module.
   components:
   - type: StorageFill
     contents:
-    - id: WFAutodocProgramDiskTransplant
-    - id: WFAutodocProgramDiskLimb
-    - id: WFAutodocProgramDiskNeuro
-    - id: WFAutodocProgramDiskCavity
-    - id: WFAutodocDefibModule
-    - id: WFAutodocAutofixModule
+    - id: WGAutodocProgramDiskTransplant
+    - id: WGAutodocProgramDiskLimb
+    - id: WGAutodocProgramDiskNeuro
+    - id: WGAutodocProgramDiskCavity
+    - id: WGAutodocDefibModule
+    - id: WGAutodocAutofixModule
 
 - type: cargoProduct
-  id: WFWolfmedAutodocPrograms
+  id: WGWolfmedAutodocPrograms
   icon:
     sprite: Objects/Specific/Research/researchdisk.rsi
     state: icon
-  product: WFCrateAutodocPrograms
+  product: WGCrateAutodocPrograms
   cost: 12000 # above the ~10,080 its contents sell for, or cargo can be milked
   category: cargoproduct-category-name-medical
   group: market
@@ -29,8 +29,8 @@
 # Lathe recipes. The board sits with the other medical machine boards; the disks are ordinary medical prints.
 
 - type: latheRecipe
-  id: WFAutodocMachineCircuitboard
-  result: WFAutodocMachineCircuitboard
+  id: WGAutodocMachineCircuitboard
+  result: WGAutodocMachineCircuitboard
   completetime: 30
   materials:
     Steel: 500
@@ -41,8 +41,8 @@
     Diamond: 200
 
 - type: latheRecipe
-  id: WFAutodocProgramDiskTransplant
-  result: WFAutodocProgramDiskTransplant
+  id: WGAutodocProgramDiskTransplant
+  result: WGAutodocProgramDiskTransplant
   completetime: 15
   materials:
     Steel: 200
@@ -52,8 +52,8 @@
     Plasma: 100
 
 - type: latheRecipe
-  id: WFAutodocProgramDiskLimb
-  result: WFAutodocProgramDiskLimb
+  id: WGAutodocProgramDiskLimb
+  result: WGAutodocProgramDiskLimb
   completetime: 15
   materials:
     Steel: 200
@@ -63,8 +63,8 @@
     Plasma: 100
 
 - type: latheRecipe
-  id: WFAutodocProgramDiskNeuro
-  result: WFAutodocProgramDiskNeuro
+  id: WGAutodocProgramDiskNeuro
+  result: WGAutodocProgramDiskNeuro
   completetime: 15
   materials:
     Steel: 200
@@ -74,8 +74,8 @@
     Plasma: 100
 
 - type: latheRecipe
-  id: WFAutodocProgramDiskCavity
-  result: WFAutodocProgramDiskCavity
+  id: WGAutodocProgramDiskCavity
+  result: WGAutodocProgramDiskCavity
   completetime: 15
   materials:
     Steel: 200
@@ -85,8 +85,8 @@
     Plasma: 100
 
 - type: latheRecipe
-  id: WFAutodocDefibModule
-  result: WFAutodocDefibModule
+  id: WGAutodocDefibModule
+  result: WGAutodocDefibModule
   completetime: 15
   materials:
     Steel: 300
@@ -97,8 +97,8 @@
     Diamond: 50
 
 - type: latheRecipe
-  id: WFAutodocAutofixModule
-  result: WFAutodocAutofixModule
+  id: WGAutodocAutofixModule
+  result: WGAutodocAutofixModule
   completetime: 15
   materials:
     Steel: 300
@@ -109,11 +109,11 @@
     Diamond: 50
 
 - type: latheRecipePack
-  id: WFWolfmedAutodocPrograms
+  id: WGWolfmedAutodocPrograms
   recipes:
-  - WFAutodocProgramDiskTransplant
-  - WFAutodocProgramDiskLimb
-  - WFAutodocProgramDiskNeuro
-  - WFAutodocProgramDiskCavity
-  - WFAutodocDefibModule
-  - WFAutodocAutofixModule
+  - WGAutodocProgramDiskTransplant
+  - WGAutodocProgramDiskLimb
+  - WGAutodocProgramDiskNeuro
+  - WGAutodocProgramDiskCavity
+  - WGAutodocDefibModule
+  - WGAutodocAutofixModule

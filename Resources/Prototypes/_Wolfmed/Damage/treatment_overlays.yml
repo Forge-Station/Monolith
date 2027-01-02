@@ -11,8 +11,8 @@
 # leg suffixes at them rather than changing any code.
 
 - type: wolfmedTreatmentOverlayProfile
-  id: WFWolfmedTreatmentOverlayDefault
-  rsi: _WF/Wolfmed/Mobs/treatment_overlays.rsi
+  id: WGWolfmedTreatmentOverlayDefault
+  rsi: _WG/Wolfmed/Mobs/treatment_overlays.rsi
 
   prefixes:
     Gauze: gauze

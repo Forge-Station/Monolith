@@ -1,0 +1,122 @@
+# The Dynasty's supercapital patrol.
+- type: wgEncounter
+  id: WGEncounterPdvSupercapitalPatrol
+  avoidStations: [ TSF, Caelestinus ]
+  name: wg-encounter-name-pdv-supercapital-patrol
+  announcement: wg-encounter-announce-pdv-supercapital-patrol
+  announcementSender: wg-encounter-sender-traffic
+  start: Manual
+  category: Patrol
+  icon: Flag
+  cost: 10
+  weight: 0
+  minPlayers: 0
+  placement: Station
+  standoff: 1200
+  duration: 2400
+  ships:
+  - key: lead
+    navigation: WGCrewNavigationWarship
+    vessel: WGJupiter
+    deckhands: 5
+    guards: 4
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    iffColor: "#ffae3d"
+    objectives:
+    - kind: Circle
+      target: "@origin"
+      range: 1200
+  - key: wing
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 250, 0
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead
+  - key: wing2
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: -250, 0
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead
+  - key: wing3
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 0, -250
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead
+  - key: wing4
+    navigation: WGCrewNavigationWarship
+    vessels: [ Gadfly, Kresta, Kynda ]
+    deckhands: 0
+    captain: false
+    roles: [ WGCrewPilot, WGCrewGunner ]
+    offset: 0, 250
+    side: patrol
+    faction: WGPdvNavy
+    company: PDV
+    profile: WGCrewProfilePdv
+    docking: Warn
+    disengage: Deter
+    disengageRange: 1600
+    warnRange: 1200
+    attackRange: 600
+    zoneLines: wg-encounter-pdv-zone
+    zoneTargets: AtWar
+    objectives:
+    - kind: Escort
+      target: lead

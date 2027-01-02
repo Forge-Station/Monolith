@@ -1,0 +1,1195 @@
+- type: entity
+  parent: WGRMCHelmetM10
+  id: WGRMCLookHelmetM10Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10
+  id: WGRMCLookHelmetM10Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10
+  id: WGRMCLookHelmetM10Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10
+  id: WGRMCLookHelmetM10Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10
+  id: WGRMCLookHelmetM10Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Medic
+  id: WGRMCLookHelmetM10MedicJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Medic
+  id: WGRMCLookHelmetM10MedicDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Medic
+  id: WGRMCLookHelmetM10MedicSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Medic
+  id: WGRMCLookHelmetM10MedicUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Medic
+  id: WGRMCLookHelmetM10MedicClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_medic/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Tech
+  id: WGRMCLookHelmetM10TechJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Tech
+  id: WGRMCLookHelmetM10TechDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Tech
+  id: WGRMCLookHelmetM10TechSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Tech
+  id: WGRMCLookHelmetM10TechUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Tech
+  id: WGRMCLookHelmetM10TechClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_tech/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Officer
+  id: WGRMCLookHelmetM10OfficerJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM10Officer
+  id: WGRMCLookHelmetM10OfficerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m10_officer/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM11
+  id: WGRMCLookHelmetM11Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM11
+  id: WGRMCLookHelmetM11Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM11
+  id: WGRMCLookHelmetM11Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM11
+  id: WGRMCLookHelmetM11Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM11
+  id: WGRMCLookHelmetM11Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m11/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM12
+  id: WGRMCLookHelmetM12Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM12
+  id: WGRMCLookHelmetM12Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM12
+  id: WGRMCLookHelmetM12Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM12
+  id: WGRMCLookHelmetM12Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM12
+  id: WGRMCLookHelmetM12Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m12/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM30
+  id: WGRMCLookHelmetM30Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM30
+  id: WGRMCLookHelmetM30Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM30
+  id: WGRMCLookHelmetM30Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM30
+  id: WGRMCLookHelmetM30Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM30
+  id: WGRMCLookHelmetM30Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m30/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM35
+  id: WGRMCLookHelmetM35Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM35
+  id: WGRMCLookHelmetM35Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM35
+  id: WGRMCLookHelmetM35Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM35
+  id: WGRMCLookHelmetM35Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM35
+  id: WGRMCLookHelmetM35Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m35/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Demo
+  id: WGRMCLookHelmetM3DemoJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Demo
+  id: WGRMCLookHelmetM3DemoDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Demo
+  id: WGRMCLookHelmetM3DemoSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Demo
+  id: WGRMCLookHelmetM3DemoUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Demo
+  id: WGRMCLookHelmetM3DemoClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_demo/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3G4
+  id: WGRMCLookHelmetM3G4Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3G4
+  id: WGRMCLookHelmetM3G4Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3G4
+  id: WGRMCLookHelmetM3G4Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3G4
+  id: WGRMCLookHelmetM3G4Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3G4
+  id: WGRMCLookHelmetM3G4Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_g4/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Scout
+  id: WGRMCLookHelmetM3ScoutJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Scout
+  id: WGRMCLookHelmetM3ScoutDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Scout
+  id: WGRMCLookHelmetM3ScoutSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Scout
+  id: WGRMCLookHelmetM3ScoutUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM3Scout
+  id: WGRMCLookHelmetM3ScoutClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m3_scout/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM50
+  id: WGRMCLookHelmetM50Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM50
+  id: WGRMCLookHelmetM50Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM50
+  id: WGRMCLookHelmetM50Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM50
+  id: WGRMCLookHelmetM50Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM50
+  id: WGRMCLookHelmetM50Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m50/classic.rsi
+
+- type: entity
+  parent: WGRMCHelmetM45
+  id: WGRMCLookHelmetM45Jungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/jungle.rsi
+
+- type: entity
+  parent: WGRMCHelmetM45
+  id: WGRMCLookHelmetM45Desert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/desert.rsi
+
+- type: entity
+  parent: WGRMCHelmetM45
+  id: WGRMCLookHelmetM45Snow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/snow.rsi
+
+- type: entity
+  parent: WGRMCHelmetM45
+  id: WGRMCLookHelmetM45Urban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/urban.rsi
+
+- type: entity
+  parent: WGRMCHelmetM45
+  id: WGRMCLookHelmetM45Classic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/helmet_m45/classic.rsi
+
+- type: entity
+  parent: WGRMCHatBeret
+  id: WGRMCLookHatBeretJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatBeret
+  id: WGRMCLookHatBeretDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/desert.rsi
+
+- type: entity
+  parent: WGRMCHatBeret
+  id: WGRMCLookHatBeretSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/snow.rsi
+
+- type: entity
+  parent: WGRMCHatBeret
+  id: WGRMCLookHatBeretUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/urban.rsi
+
+- type: entity
+  parent: WGRMCHatBeret
+  id: WGRMCLookHatBeretClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret/classic.rsi
+
+- type: entity
+  parent: WGRMCHatBeretTan
+  id: WGRMCLookHatBeretTanJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatBeretTan
+  id: WGRMCLookHatBeretTanDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/desert.rsi
+
+- type: entity
+  parent: WGRMCHatBeretTan
+  id: WGRMCLookHatBeretTanSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/snow.rsi
+
+- type: entity
+  parent: WGRMCHatBeretTan
+  id: WGRMCLookHatBeretTanUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_beret_tan/urban.rsi
+
+- type: entity
+  parent: WGRMCHatCap
+  id: WGRMCLookHatCapJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatCap
+  id: WGRMCLookHatCapDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/desert.rsi
+
+- type: entity
+  parent: WGRMCHatCap
+  id: WGRMCLookHatCapSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/snow.rsi
+
+- type: entity
+  parent: WGRMCHatCap
+  id: WGRMCLookHatCapUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/urban.rsi
+
+- type: entity
+  parent: WGRMCHatCap
+  id: WGRMCLookHatCapClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap/classic.rsi
+
+- type: entity
+  parent: WGRMCHatCapOfficer
+  id: WGRMCLookHatCapOfficerJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatCapOfficer
+  id: WGRMCLookHatCapOfficerDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/desert.rsi
+
+- type: entity
+  parent: WGRMCHatCapOfficer
+  id: WGRMCLookHatCapOfficerSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/snow.rsi
+
+- type: entity
+  parent: WGRMCHatCapOfficer
+  id: WGRMCLookHatCapOfficerUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/urban.rsi
+
+- type: entity
+  parent: WGRMCHatCapOfficer
+  id: WGRMCLookHatCapOfficerClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_cap_officer/classic.rsi
+
+- type: entity
+  parent: WGRMCHatFlapCap
+  id: WGRMCLookHatFlapCapJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatFlapCap
+  id: WGRMCLookHatFlapCapDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/desert.rsi
+
+- type: entity
+  parent: WGRMCHatFlapCap
+  id: WGRMCLookHatFlapCapUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/urban.rsi
+
+- type: entity
+  parent: WGRMCHatFlapCap
+  id: WGRMCLookHatFlapCapClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_flap_cap/classic.rsi
+
+- type: entity
+  parent: WGRMCHatBoonie
+  id: WGRMCLookHatBoonieJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatBoonie
+  id: WGRMCLookHatBoonieDesert
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/desert.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/desert.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/desert.rsi
+
+- type: entity
+  parent: WGRMCHatBoonie
+  id: WGRMCLookHatBoonieSnow
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/snow.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/snow.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/snow.rsi
+
+- type: entity
+  parent: WGRMCHatBoonie
+  id: WGRMCLookHatBoonieUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/urban.rsi
+
+- type: entity
+  parent: WGRMCHatBoonie
+  id: WGRMCLookHatBoonieClassic
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/classic.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/classic.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie/classic.rsi
+
+- type: entity
+  parent: WGRMCHatBoonieTan
+  id: WGRMCLookHatBoonieTanJungle
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/jungle.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/jungle.rsi
+
+- type: entity
+  parent: WGRMCHatBoonieTan
+  id: WGRMCLookHatBoonieTanUrban
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/urban.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/urban.rsi
+  - type: Item
+    sprite: _WG/RMCClothing/Clothing/Head/hat_boonie_tan/urban.rsi

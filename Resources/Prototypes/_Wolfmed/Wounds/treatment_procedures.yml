@@ -68,7 +68,7 @@
     tool: Ointment
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-burn-wound-4
-    tool: WFWolfmedSkinGraft
+    tool: WGWolfmedSkinGraft
     surgery: true
   avoid:
   - wolfmed-treatment-avoid-burn-wound-1
@@ -106,7 +106,7 @@
   - text: wolfmed-treatment-step-bone-fracture-wound-1
     done: [ PartTargeted ]
   - text: wolfmed-treatment-step-bone-fracture-wound-2
-    tool: WFWolfmedSplint
+    tool: WGWolfmedSplint
     done: [ FractureReduced ]
   - text: wolfmed-treatment-step-bone-fracture-wound-3
   - text: wolfmed-treatment-step-bone-fracture-wound-4
@@ -398,7 +398,7 @@
     done: [ SubjectGone ]
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedGrazeWound
+  id: WGWolfmedGrazeWound
   summary: wolfmed-treatment-short-wolfmed-graze-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-graze-wound-1
@@ -411,7 +411,7 @@
     done: [ Cleaned ]
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedGunshotWound
+  id: WGWolfmedGunshotWound
   summary: wolfmed-treatment-short-wolfmed-gunshot-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-gunshot-wound-1
@@ -430,7 +430,7 @@
   - wolfmed-treatment-avoid-wolfmed-gunshot-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedLodgedRoundWound
+  id: WGWolfmedLodgedRoundWound
   summary: wolfmed-treatment-short-wolfmed-lodged-round-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-lodged-round-wound-1
@@ -448,7 +448,7 @@
   - wolfmed-treatment-avoid-wolfmed-lodged-round-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedShrapnelWound
+  id: WGWolfmedShrapnelWound
   summary: wolfmed-treatment-short-wolfmed-shrapnel-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-shrapnel-wound-1
@@ -464,7 +464,7 @@
   - wolfmed-treatment-avoid-wolfmed-shrapnel-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedArterialBleedWound
+  id: WGWolfmedArterialBleedWound
   summary: wolfmed-treatment-short-wolfmed-arterial-bleed-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-arterial-bleed-wound-1
@@ -485,7 +485,7 @@
   - wolfmed-treatment-avoid-wolfmed-arterial-bleed-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedTendonCutWound
+  id: WGWolfmedTendonCutWound
   summary: wolfmed-treatment-short-wolfmed-tendon-cut-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-tendon-cut-wound-1
@@ -502,7 +502,7 @@
   - wolfmed-treatment-avoid-wolfmed-tendon-cut-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedAvulsionWound
+  id: WGWolfmedAvulsionWound
   summary: wolfmed-treatment-short-wolfmed-avulsion-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-avulsion-wound-1
@@ -517,7 +517,7 @@
   - text: wolfmed-treatment-step-wolfmed-avulsion-wound-4
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedCrushInjuryWound
+  id: WGWolfmedCrushInjuryWound
   summary: wolfmed-treatment-short-wolfmed-crush-injury-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-crush-injury-wound-1
@@ -527,7 +527,7 @@
     tool: HandheldHealthAnalyzer
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedConcussionWound
+  id: WGWolfmedConcussionWound
   summary: wolfmed-treatment-short-wolfmed-concussion-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-concussion-wound-1
@@ -539,7 +539,7 @@
   - wolfmed-treatment-avoid-wolfmed-concussion-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedDislocationWound
+  id: WGWolfmedDislocationWound
   summary: wolfmed-treatment-short-wolfmed-dislocation-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-dislocation-wound-1
@@ -552,7 +552,7 @@
   - wolfmed-treatment-avoid-wolfmed-dislocation-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedOrganContusionWound
+  id: WGWolfmedOrganContusionWound
   summary: wolfmed-treatment-short-wolfmed-organ-contusion-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-organ-contusion-wound-1
@@ -565,14 +565,14 @@
     surgery: true
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedCharringWound
+  id: WGWolfmedCharringWound
   summary: wolfmed-treatment-short-wolfmed-charring-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-charring-wound-1
     tool: Scalpel
     surgery: true
   - text: wolfmed-treatment-step-wolfmed-charring-wound-2
-    tool: WFWolfmedSkinGraft
+    tool: WGWolfmedSkinGraft
     surgery: true
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-wolfmed-charring-wound-3
@@ -585,7 +585,7 @@
   - wolfmed-treatment-avoid-wolfmed-charring-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedFrostbiteWound
+  id: WGWolfmedFrostbiteWound
   summary: wolfmed-treatment-short-wolfmed-frostbite-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-frostbite-wound-1
@@ -599,7 +599,7 @@
     done: [ NecrosisRiskCleared ]
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedChemicalBurnWound
+  id: WGWolfmedChemicalBurnWound
   summary: wolfmed-treatment-short-wolfmed-chemical-burn-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-chemical-burn-wound-1
@@ -611,7 +611,7 @@
   - wolfmed-treatment-avoid-wolfmed-chemical-burn-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedInternalBurnWound
+  id: WGWolfmedInternalBurnWound
   summary: wolfmed-treatment-short-wolfmed-internal-burn-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-internal-burn-wound-1
@@ -623,7 +623,7 @@
     surgery: true
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedNecrosisWound
+  id: WGWolfmedNecrosisWound
   summary: wolfmed-treatment-short-wolfmed-necrosis-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-necrosis-wound-1
@@ -632,7 +632,7 @@
     surgery: true
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-wolfmed-necrosis-wound-3
-    tool: WFWolfmedSkinGraft
+    tool: WGWolfmedSkinGraft
     surgery: true
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-wolfmed-necrosis-wound-4
@@ -642,7 +642,7 @@
   - wolfmed-treatment-avoid-wolfmed-necrosis-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedDentWound
+  id: WGWolfmedDentWound
   summary: wolfmed-treatment-short-wolfmed-dent-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-dent-wound-1
@@ -655,7 +655,7 @@
     done: [ SubjectGone ]
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedBreachWound
+  id: WGWolfmedBreachWound
   summary: wolfmed-treatment-short-wolfmed-breach-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-breach-wound-1
@@ -671,7 +671,7 @@
   - wolfmed-treatment-avoid-wolfmed-breach-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedShortCircuitWound
+  id: WGWolfmedShortCircuitWound
   summary: wolfmed-treatment-short-wolfmed-short-circuit-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-short-circuit-wound-1
@@ -684,7 +684,7 @@
   - wolfmed-treatment-avoid-wolfmed-short-circuit-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedServoDamageWound
+  id: WGWolfmedServoDamageWound
   summary: wolfmed-treatment-short-wolfmed-servo-damage-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-servo-damage-wound-1
@@ -696,7 +696,7 @@
   - wolfmed-treatment-avoid-wolfmed-servo-damage-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedOverheatingWound
+  id: WGWolfmedOverheatingWound
   summary: wolfmed-treatment-short-wolfmed-overheating-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-overheating-wound-1
@@ -707,9 +707,9 @@
     tool: SprayBottleWater
     done: [ Cooled ]
 
-# Synthetics: a limb put back on by hand (_WF/Synthetics/wounds.yml). The cable coil splices the coupling.
+# Synthetics: a limb put back on by hand (_WG/Synthetics/wounds.yml). The cable coil splices the coupling.
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedLooseCouplingWound
+  id: WGWolfmedLooseCouplingWound
   summary: wolfmed-treatment-short-wolfmed-loose-coupling-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-loose-coupling-wound-1
@@ -770,7 +770,7 @@
   summary: wolfmed-treatment-short-cond-fracture
   steps:
   - text: wolfmed-treatment-step-cond-fracture-1
-    tool: WFWolfmedSplint
+    tool: WGWolfmedSplint
     done: [ FractureReduced ]
   - text: wolfmed-treatment-step-cond-fracture-2
   - text: wolfmed-treatment-step-cond-fracture-3
@@ -892,7 +892,7 @@
     surgery: true
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-cond-necrosis-2
-    tool: WFWolfmedSkinGraft
+    tool: WGWolfmedSkinGraft
     surgery: true
     done: [ SubjectGone ]
   - text: wolfmed-treatment-step-cond-necrosis-3
@@ -908,7 +908,7 @@
   - text: wolfmed-treatment-step-cond-necrosis-risk-1
     tool: Tourniquet
   - text: wolfmed-treatment-step-cond-necrosis-risk-2
-    tool: WFWolfmedSkinGraft
+    tool: WGWolfmedSkinGraft
   - text: wolfmed-treatment-step-cond-necrosis-risk-3
     surgery: true
   - text: wolfmed-treatment-step-cond-necrosis-risk-4
@@ -994,7 +994,7 @@
     done: [ BloodRestored ]
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedEviscerationWound
+  id: WGWolfmedEviscerationWound
   summary: wolfmed-treatment-short-wolfmed-evisceration-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-evisceration-wound-1
@@ -1021,7 +1021,7 @@
   - wolfmed-treatment-avoid-wolfmed-evisceration-wound-1
 
 - type: wolfmedTreatmentProcedure
-  id: WFWolfmedChassisBreachWound
+  id: WGWolfmedChassisBreachWound
   summary: wolfmed-treatment-short-wolfmed-chassis-breach-wound
   steps:
   - text: wolfmed-treatment-step-wolfmed-chassis-breach-wound-1

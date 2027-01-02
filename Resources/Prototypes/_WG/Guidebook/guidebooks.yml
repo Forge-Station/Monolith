@@ -1,0 +1,61 @@
+- type: guideEntry
+  id: WGRuleConflictFiveDeclaringWar
+  name: guide-entry-wg-rule-conflict-five-declaring-war
+  text: "/ServerInfo/_WG/ColdWar/Guidebook/Rules/Conflict/Five_DeclaringWar.xml"
+  ruleEntry: true
+
+- type: guideEntry
+  id: WGPdvStandingOrders
+  name: guide-entry-wg-pdv-standing-orders
+  text: "/ServerInfo/_WG/ColdWar/Guidebook/Factions/PDV_StandingOrders.xml"
+
+- type: guideEntry
+  id: WGRuleConflictSixNewPlayers
+  name: guide-entry-wg-rule-conflict-six-new-players
+  text: "/ServerInfo/_WG/Newbie/Guidebook/Rules/Conflict/Six_NewPlayers.xml"
+  ruleEntry: true
+
+- type: guideEntry
+  id: Canine
+  name: species-name-canine
+  text: "/ServerInfo/_WG/Guidebook/Mobs/Canine.xml"
+
+# The synthetic repair guide, a child of the Medical guide (Resources/Prototypes/Guidebook/medical.yml).
+- type: guideEntry
+  id: WGSynthsAndYou
+  name: guide-entry-synths-and-you
+  text: "/ServerInfo/_WG/Synthetics/SynthsAndYou.xml"
+
+- type: guideEntry
+  id: WGPlanetFlight
+  name: guide-entry-wg-planet-flight
+  text: "/ServerInfo/_WG/Planets/Guidebook/PlanetFlight.xml"
+  priority: 0
+  children:
+  - WGPlanetComms
+
+- type: guideEntry
+  id: WGPlanetComms
+  name: guide-entry-wg-planet-comms
+  text: "/ServerInfo/_WG/PlanetComms/PlanetComms.xml"
+  priority: 1
+
+- type: guideEntry
+  id: WGContracts
+  name: guide-entry-wg-contracts
+  text: "/ServerInfo/_WG/Contracts/Guidebook/Contracts.xml"
+  priority: 6
+
+- type: guideEntry
+  id: WGAsf
+  name: guide-entry-wg-asf
+  text: "/ServerInfo/_WG/Asf/Guidebook/Factions/Asf.xml"
+  priority: 13
+
+- type: guideEntry
+  id: WGAds
+  name: guide-entry-wg-ads
+  text: "/ServerInfo/_WG/AdsIncursion/Guidebook/Ads.xml"
+  priority: 14
+
+

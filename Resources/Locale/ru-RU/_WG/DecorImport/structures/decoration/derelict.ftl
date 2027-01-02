@@ -1,0 +1,21 @@
+# Forge-Change: Russian translation of the Wolfgate decor strings.
+ent-CitadelRPDerelictJarShelf = полка с банками образцов
+ent-CitadelRPDerelictPod = капсула с образцом
+ent-CitadelRPDerelictPodOvergrown = заросшая капсула с образцом
+ent-CitadelRPDerelictPodBroken = разбитая капсула с образцом
+ent-CitadelRPDerelictTerminal = инопланетный терминал
+ent-CitadelRPDerelictMonitor = инопланетный монитор
+ent-CitadelRPDerelictServer = инопланетный сервер
+ent-CitadelRPDerelictTube = инопланетная трубка-кабелепровод
+ent-CitadelRPDerelictLamp = инопланетная лампа
+ent-CitadelRPChairDerelict = инопланетное кресло
+tiles-wg-citadel-rp-floor-derelict-1 = заброшенный инопланетный пол, лабиринт
+tiles-wg-citadel-rp-floor-derelict-2 = заброшенный инопланетный пол, тёмный
+tiles-wg-citadel-rp-floor-derelict-3 = заброшенный инопланетный пол, сетчатый
+tiles-wg-citadel-rp-floor-derelict-4 = заброшенный инопланетный пол, панельный
+tiles-wg-citadel-rp-floor-derelict-5 = заброшенный инопланетный пол, с кабелепроводом
+tiles-wg-citadel-rp-floor-derelict-6 = заброшенный инопланетный пол, плиты
+tiles-wg-citadel-rp-floor-derelict-7 = заброшенный инопланетный пол, микросхема
+tiles-wg-citadel-rp-floor-derelict-light = светильник заброшенного инопланетного пола
+tiles-wg-citadel-rp-floor-derelict-vent = заброшенный инопланетный пол, вентиляция
+tiles-wg-citadel-rp-floor-derelict-plating = заброшенная инопланетная обшивка

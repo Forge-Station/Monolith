@@ -1,6 +1,6 @@
 using Content.Client._Forge.Sponsor.UI; // Forge-Change
-using Content.Client._WF.LoreBook;
-using Content.Client._WF.RoundSetup;
+using Content.Client._WG.LoreBook;
+using Content.Client._WG.RoundSetup;
 using Content.Client.GameTicking;
 using Content.Client.Message;
 using Content.Client.UserInterface.Systems.EscapeMenu;
@@ -35,10 +35,10 @@ namespace Content.Client.Lobby.UI
 
             LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));
 
-            RoundSetupButton.OnPressed += _ => UserInterfaceManager.GetUIController<WFRoundSetupUIController>().OpenCrews();
+            RoundSetupButton.OnPressed += _ => UserInterfaceManager.GetUIController<WGRoundSetupUIController>().OpenCrews();
             LeaveButton.OnPressed += _ => _consoleHost.ExecuteCommand("disconnect");
             OptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
-            LoreBookButton.OnPressed += _ => UserInterfaceManager.GetUIController<WFLoreBookUIController>().Toggle();
+            LoreBookButton.OnPressed += _ => UserInterfaceManager.GetUIController<WGLoreBookUIController>().Toggle();
             SponsorButton.OnPressed += _ => OpenSponsorWindow(); // Forge-Change
 
             CustomizeButton.OnPressed += _ =>

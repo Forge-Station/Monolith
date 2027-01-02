@@ -208,25 +208,25 @@
   - ContractorClothingUniformJumpskirtYellowOldDress
   - ContractorClothingUniformJabroni
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingUniformCircusClown
-  - WFContractorClothingUniformJokester
-  - WFContractorClothingUniformJesterEvil
-  - WFContractorCandyClownUniformSuit
-  - WFContractorStripedClownUniformSuit
-  - WFContractorSpottedClownUniformSuit
-  - WFContractorClothingUniformJumpsuitPerformerClown
-  - WFContractorClothingUniformJumpskirtPerformerClown
-  - WFContractorClothingUniformJumpsuitClownFormal
-  - WFContractorClothingUniformJumpskirtClownFormal
-  - WFContractorClothingUniformJumpsuitMimeCropped
-  - WFContractorClothingUniformJumpskirtMimeCropped
-  - WFContractorClothingUniformJumpsuitMimeNouveau
-  - WFContractorClothingUniformJumpskirtMimeNouveau
-  - WFContractorClothingUniformJumpsuitPerformerMime
-  - WFContractorClothingUniformJumpskirtPerformerMime
-  - WFContractorClothingUniformJumpsuitMimeSuaveWhite
-  - WFContractorClothingUniformJumpsuitMimeSuaveBlack
-  - WFContractorMimeFrillsUniformSuit
+  - WGContractorClothingUniformCircusClown
+  - WGContractorClothingUniformJokester
+  - WGContractorClothingUniformJesterEvil
+  - WGContractorCandyClownUniformSuit
+  - WGContractorStripedClownUniformSuit
+  - WGContractorSpottedClownUniformSuit
+  - WGContractorClothingUniformJumpsuitPerformerClown
+  - WGContractorClothingUniformJumpskirtPerformerClown
+  - WGContractorClothingUniformJumpsuitClownFormal
+  - WGContractorClothingUniformJumpskirtClownFormal
+  - WGContractorClothingUniformJumpsuitMimeCropped
+  - WGContractorClothingUniformJumpskirtMimeCropped
+  - WGContractorClothingUniformJumpsuitMimeNouveau
+  - WGContractorClothingUniformJumpskirtMimeNouveau
+  - WGContractorClothingUniformJumpsuitPerformerMime
+  - WGContractorClothingUniformJumpskirtPerformerMime
+  - WGContractorClothingUniformJumpsuitMimeSuaveWhite
+  - WGContractorClothingUniformJumpsuitMimeSuaveBlack
+  - WGContractorMimeFrillsUniformSuit
   # WOLFGATE END
 
   fallbacks:
@@ -420,8 +420,8 @@
   - ContractorClothingOuterCoatExpensive
   - ContractorClothingOuterCoatSpaceAsshole
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingOuterCoatJokester
-  - WFContractorClothingOuterCoatPufferMime
+  - WGContractorClothingOuterCoatJokester
+  - WGContractorClothingOuterCoatPufferMime
   # WOLFGATE END
   subgroups: # Forge-Change-Start: items of the disabled Mercenary
   - MercenaryOuterClothing
@@ -531,11 +531,11 @@
   - ContractorClothingShoesClownLarge
   - ContractorClothingShoesBling
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingShoesCircus
-  - WFContractorClothingShoesJokester
-  - WFContractorClothingShoesJesterEvilJanglers
-  - WFContractorClothingShoesMimeBoots
-  - WFContractorClothingUnderSocksMime
+  - WGContractorClothingShoesCircus
+  - WGContractorClothingShoesJokester
+  - WGContractorClothingShoesJesterEvilJanglers
+  - WGContractorClothingShoesMimeBoots
+  - WGContractorClothingUnderSocksMime
   # WOLFGATE END
   fallbacks:
   - ContractorClothingShoesColorBlack
@@ -630,9 +630,9 @@
   - ContractorClothingHeadHatUNSABeer
   - ContractorClothingHeadSanabi # Mono
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingHeadHatCircusClown
-  - WFContractorClothingHeadJesterEvilHat
-  - WFContractorClothingHeadHatMimeBowler
+  - WGContractorClothingHeadHatCircusClown
+  - WGContractorClothingHeadJesterEvilHat
+  - WGContractorClothingHeadHatMimeBowler
   # WOLFGATE END
   subgroups: # Forge-Change-Start: items of the disabled Mercenary
   - MercenaryHead
@@ -768,7 +768,7 @@
   - ContractorClothingNeckCloakSanabi # Mono
   - ContractorClothingNeckUIOvercoat # Mono
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingNeckRuffle
+  - WGContractorClothingNeckRuffle
   # WOLFGATE END
 
 - type: loadoutGroup
@@ -873,7 +873,7 @@
   - ContractorHarmonicaInstrument
   - ContractorSaxophoneInstrument
   - ContractorAcousticGuitarInstrument
-  - WFBoombox # WOLFGATE(Boombox): portable internet speaker.
+  - WGBoombox # WOLFGATE(Boombox): portable internet speaker.
   - ContractorCane
   - ContractorLGBTQHandyFlag
   #- ContractorNTHandyFlag
@@ -918,9 +918,9 @@
   - ClothingMaskBee
   - ClothingMaskFox
   # WOLFGATE(ClownCosmetics) START
-  - WFContractorClothingMaskClownNose
-  - WFContractorClothingMaskSusMime
-  - WFContractorClothingMaskMimeSecurity
+  - WGContractorClothingMaskClownNose
+  - WGContractorClothingMaskSusMime
+  - WGContractorClothingMaskMimeSecurity
   # WOLFGATE END
   fallbacks:
   - ContractorClothingMaskBreath
@@ -960,7 +960,7 @@
   - ContractorFlashlightLantern
   - ContractorCardBoxBlack
   - ContractorWristwatch
-  - WFPlanetTimepiece # WOLFGATE(Planets): planetary clock and weather HUD.
+  - WGPlanetTimepiece # WOLFGATE(Planets): planetary clock and weather HUD.
   - ContractorWristwatchGold
   - ContractorSilverRing
   - ContractorGoldRing
@@ -997,12 +997,12 @@
   - ContractorBoxSurvivalNFOxygenExtended
   - ContractorBoxSurvivalNFNitrogenExtended
   - ContractorBoxSurvivalNFVaporExtended
-  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
   fallbacks:
   - ContractorBoxSurvivalNFOxygenExtended
   - ContractorBoxSurvivalNFNitrogenExtended
   - ContractorBoxSurvivalNFVaporExtended
-  - WFContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
+  - WGContractorBoxSurvivalSynthetic # WOLFGATE(Synthetics): a synthetic body's box, in place of the breather ones
 
 - type: loadoutGroup
   id: ContractorEncryptionKey

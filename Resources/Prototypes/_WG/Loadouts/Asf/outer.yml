@@ -1,0 +1,24 @@
+- type: loadout
+  id: WGAsfLoadoutGreatcoat
+  equipment:
+    outerClothing: WGAsfClothingOuterGreatcoat
+
+- type: loadout
+  id: WGAsfLoadoutParade
+  equipment:
+    outerClothing: WGAsfClothingOuterParade
+
+- type: loadout
+  id: WGAsfLoadoutRobe
+  equipment:
+    outerClothing: WGAsfClothingOuterRobe
+
+- type: loadoutGroup
+  id: WGAsfOuterEnvoy
+  name: loadout-group-contractor-outerclothing
+  loadouts:
+  - WGAsfLoadoutGreatcoat
+  - WGAsfLoadoutParade
+  - WGAsfLoadoutRobe
+  fallbacks:
+  - WGAsfLoadoutGreatcoat

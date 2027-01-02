@@ -1,0 +1,72 @@
+# Snow and tundra.
+- type: tile
+  id: WGFloorThrasciasSnowRough
+  parent: GoonFloorSnowrough
+  weather: true
+  indestructible: true
+  isSubfloor: true
+- type: tile
+  id: WGFloorThrasciasSnowCalm
+  parent: GoonFloorSnowcalm
+  weather: true
+  indestructible: true
+  isSubfloor: true
+# Bare frozen soil; the only brown ground on the planet.
+- type: tile
+  id: WGFloorThrasciasFrozenDirt
+  parent: FloorAsteroidSand
+  weather: true
+  indestructible: true
+  isSubfloor: true
+# Dug snow rings the frozen dirt, so the brown ground fades into white instead of meeting it.
+- type: tile
+  id: WGFloorThrasciasSnowDug
+  parent: FloorSnowDug
+  weather: true
+  indestructible: true
+  isSubfloor: true
+# Pack ice and frozen lakes. Cracked ice grips; the smooth and lake ice is as slippery as the old FloorIce.
+# The clear, lake and smooth ice are FloorIce, whose sprite is slightly see-through, so the layer below shows through.
+- type: tile
+  id: WGFloorThrasciasPackIce
+  parent: RMCPlanetIce0
+  weather: true
+- type: tile
+  id: WGFloorThrasciasRoughIce
+  parent: GoonFloorWaterIceRough
+  weather: true
+  indestructible: true
+  isSubfloor: true
+# Clear ice that grips, where the dark ice did.
+- type: tile
+  id: WGFloorThrasciasClearIce
+  parent: FloorIce
+  weather: true
+  indestructible: true
+  isSubfloor: true
+  friction: 1
+  mobAcceleration: 1
+- type: tile
+  id: WGFloorThrasciasClearIceSmooth
+  parent: FloorIce
+  weather: true
+  indestructible: true
+  isSubfloor: true
+  friction: 0.05
+  mobAcceleration: 0.1
+# The bed of a lake (WGThrasciasLakeWater): grippy, as the water over it gives the slide while frozen.
+- type: tile
+  id: WGFloorThrasciasLakeIce
+  parent: FloorIce
+  weather: true
+  indestructible: true
+  isSubfloor: true
+  friction: 1
+  mobAcceleration: 1
+# Frozen plasma growth: the ground round every plasma pool.
+- type: tile
+  id: WGFloorThrasciasCrystalIce
+  parent: AuroraFloorExoplanetCrystal
+  weather: true
+  indestructible: true
+  isSubfloor: true

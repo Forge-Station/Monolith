@@ -1,4 +1,4 @@
-using Content.Client._WF.RoundSetup;
+using Content.Client._WG.RoundSetup;
 using Content.Client.Audio;
 using Content.Client.Eui;
 using Content.Client.GameTicking;

@@ -1,5 +1,0 @@
-- type: entity
-  id: WFVehicleAPCArmed
-  name: armed APC
-  description: A reaver patrol carrier.
-  categories: [ HideSpawnMenu ]

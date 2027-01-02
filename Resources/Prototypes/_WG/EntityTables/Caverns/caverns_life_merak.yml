@@ -1,0 +1,30 @@
+# ---- Fauna tables ----
+# One marker per zone, in the zone's chambers (HideSpawnMenu markers, like WGCavernFaunaMerak).
+
+# Pillared halls: bats among the pillars and crabs in the sand.
+- type: entityTable
+  id: WGCavernFaunaMerakHalls
+  table: !type:GroupSelector
+    children:
+    - id: WGMobDustBat
+      weight: 4
+    - id: WGMobGalleryCrab
+      weight: 3
+# Fossil beds: sandvipers coiled in the bones, and the odd crab.
+- type: entityTable
+  id: WGCavernFaunaMerakFossils
+  table: !type:GroupSelector
+    children:
+    - id: WGMobPallidSandviper
+      weight: 4
+    - id: WGMobGalleryCrab
+      weight: 2
+# Buried ruin quarter: ticks in the dust, bats in the rafters.
+- type: entityTable
+  id: WGCavernFaunaMerakRuins
+  table: !type:GroupSelector
+    children:
+    - id: WGMobCryptTick
+      weight: 4
+    - id: WGMobDustBat
+      weight: 2

@@ -1,0 +1,74 @@
+#region Asf
+- type: entity
+  parent: ClothingNeckBase
+  id: WGAsfClothingNeckCapelet
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Neck/capelet.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Neck/capelet.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGAsfClothingNeckCape
+  components:
+  - type: Sprite
+    sprite: _WG/Asf/Clothing/Neck/cape.rsi
+  - type: Clothing
+    sprite: _WG/Asf/Clothing/Neck/cape.rsi
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCNeckSmock
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Mask/smock/black.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Mask/smock/black.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: black
+      look: WGRMCLookSmockBlack
+    - name: classic
+      look: WGRMCLookSmockClassic
+    - name: desert
+      look: WGRMCLookSmockDesert
+    - name: jungle
+      look: WGRMCLookSmockJungle
+    - name: snow
+      look: WGRMCLookSmockSnow
+    - name: urban
+      look: WGRMCLookSmockUrban
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCPoncho
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/poncho/jungle.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/poncho/jungle.rsi
+  - type: WGCamoPattern
+    patterns:
+    - name: jungle
+      look: WGRMCLookPonchoJungle
+    - name: desert
+      look: WGRMCLookPonchoDesert
+    - name: snow
+      look: WGRMCLookPonchoSnow
+    - name: urban
+      look: WGRMCLookPonchoUrban
+    - name: classic
+      look: WGRMCLookPonchoClassic
+
+- type: entity
+  parent: ClothingNeckBase
+  id: WGRMCCloakGeneral
+  components:
+  - type: Sprite
+    sprite: _WG/RMCClothing/Clothing/Neck/cloak_general.rsi
+    state: icon
+  - type: Clothing
+    sprite: _WG/RMCClothing/Clothing/Neck/cloak_general.rsi

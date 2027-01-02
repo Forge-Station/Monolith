@@ -15,56 +15,56 @@
 # reachable from the dispenser on a shift with no cargo.
 
 - type: reaction
-  id: WFWolfmedAnalgesic
+  id: WGWolfmedAnalgesic
   reactants:
     Ibuprofen:
       amount: 1
     Sugar:
       amount: 1
   products:
-    WFWolfmedAnalgesic: 2
+    WGWolfmedAnalgesic: 2
 
 # Tramadol and sugar rather than tramadol and ethanol: Onyx's oxycodone is tramadol, ethanol and epinephrine, and a
 # recipe that is a subset of another fires as soon as its part is poured (TryAllReactionsTest adds one reagent at a time).
 - type: reaction
-  id: WFWolfmedOpiate
+  id: WGWolfmedOpiate
   reactants:
     Tramadol:
       amount: 1
     Sugar:
       amount: 1
   products:
-    WFWolfmedOpiate: 2
+    WGWolfmedOpiate: 2
 
 - type: reaction
-  id: WFWolfmedStim
+  id: WGWolfmedStim
   reactants:
     Ephedrine:
       amount: 1
     Epinephrine:
       amount: 1
   products:
-    WFWolfmedStim: 2
+    WGWolfmedStim: 2
 
 # M2 (OD14): naloxone, the overdose's definitive fix, from two things chemistry makes from its own dispenser.
 - type: reaction
-  id: WFWolfmedNaloxone
+  id: WGWolfmedNaloxone
   reactants:
     Inaprovaline:
       amount: 1
     Ammonia:
       amount: 1
   products:
-    WFWolfmedNaloxone: 2
+    WGWolfmedNaloxone: 2
 
 # Playtest 3 IPC 2: hydraulic fluid, a silicone oil that does not burn, from oil and silicon off the dispenser. A chassis
 # runs on it now, so chemistry can make a refill without cargo.
 - type: reaction
-  id: WFWolfmedHydraulicFluid
+  id: WGWolfmedHydraulicFluid
   reactants:
     Oil:
       amount: 1
     Silicon:
       amount: 1
   products:
-    WFWolfmedHydraulicFluid: 2
+    WGWolfmedHydraulicFluid: 2

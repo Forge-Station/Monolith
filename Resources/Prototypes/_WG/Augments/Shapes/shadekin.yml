@@ -1,0 +1,9 @@
+- type: wgAugmentShape
+  id: WGAugmentShapeShadekinLHand
+  baseSprites:
+  - MobShadekinLHand
+
+- type: wgAugmentShape
+  id: WGAugmentShapeShadekinRHand
+  baseSprites:
+  - MobShadekinRHand

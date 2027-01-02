@@ -2,7 +2,7 @@
 # health/maxHealth are omitted - WolfmedOrganComponent already defaults to 15/15, which is Onyx's
 # OrganComponent C# default, and no Onyx organ prototype overrides it.
 #
-# Same shape as _WF/Wolfmed/Body/parts.yml: separate abstract ids, not re-declarations of the upstream
+# Same shape as _WG/Wolfmed/Body/parts.yml: separate abstract ids, not re-declarations of the upstream
 # OrganHuman* ids, because RT's ComponentRegistrySerializer throws "Duplicate ID" if a second file
 # redeclares an existing id. Each is added to the upstream organ's `parent:` list with a one-line
 # `# WOLFGATE` edit in Resources/Prototypes/Body/Organs/human.yml.
@@ -19,7 +19,7 @@
 # Brain: no destruction wound - OrganHealthSystem kills the mob instead of destroying the organ.
 # WolfmedBrain is BRAIN's oxygenation clock; only an organ that carries it runs one.
 - type: entity
-  id: WFWolfmedOrganBrain
+  id: WGWolfmedOrganBrain
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -37,7 +37,7 @@
 
 # Eyes: paired organ, no internal bleeding on destruction (Onyx base_organs.yml:547).
 - type: entity
-  id: WFWolfmedOrganEyes
+  id: WGWolfmedOrganEyes
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -53,7 +53,7 @@
       Shock: 0.25
 
 - type: entity
-  id: WFWolfmedOrganHeart
+  id: WGWolfmedOrganHeart
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -75,7 +75,7 @@
       Shock: 0.3375
 
 - type: entity
-  id: WFWolfmedOrganLungs
+  id: WGWolfmedOrganLungs
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -94,7 +94,7 @@
       Shock: 0.25
 
 - type: entity
-  id: WFWolfmedOrganLiver
+  id: WGWolfmedOrganLiver
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -115,7 +115,7 @@
       Shock: 0.25
 
 - type: entity
-  id: WFWolfmedOrganStomach
+  id: WGWolfmedOrganStomach
   abstract: true
   components:
   - type: WolfmedOrgan
@@ -135,10 +135,10 @@
       Shock: 0.25
 
 - type: entity
-  id: WFWolfmedOrganKidneys
+  id: WGWolfmedOrganKidneys
   abstract: true
   components:
-  - type: WFKidneys
+  - type: WGKidneys
   - type: WolfmedOrgan
     health: 25
     maxHealth: 25 # playtest 4: 15 fell to three capped hits; with wolfmed.organ_hit_cap 3 an organ takes nine
@@ -158,10 +158,10 @@
 # Machine organs (BRAIN). A positronic brain is a brain: destroying it kills the chassis through the same
 # OrganHealthSystem path a fleshy one uses. It carries no WolfmedBrain, so it runs no oxygenation clock.
 - type: entity
-  id: WFWolfmedOrganPositronicBrain
+  id: WGWolfmedOrganPositronicBrain
   abstract: true
   components:
-  - type: WFNeurowareHost
+  - type: WGNeurowareHost
   - type: WolfmedOrgan
     # Playtest 3: a chassis keeps its core in the torso, where a rifle round reaches it twice as hard as a human
     # heart (two organs share the split, not five) and a heavy blade hits the 5-a-hit cap. At 15 a sabre killed in
@@ -184,7 +184,7 @@
 
 # The micro pump is the chassis's heart: destroying it shuts the machine down rather than killing it.
 - type: entity
-  id: WFWolfmedOrganIpcPump
+  id: WGWolfmedOrganIpcPump
   abstract: true
   components:
   - type: WolfmedOrgan

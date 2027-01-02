@@ -1,0 +1,44 @@
+- type: gamePreset
+  id: WGContestedSector
+  alias:
+    - contested
+    - contestedsector
+    - ashfall
+    - monoashfall
+  name: wg-reaver-preset-title
+  description: wg-reaver-preset-description
+  showInVote: false #Forge-Change false <= true
+  rules:
+  - NFAdventure
+  - MaxTimeRestart # Forge-Change: 8 hour shift, as in MonoStandard
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+  - BluespaceDungeonEventScheduler
+#  - BluespaceSalvageEventScheduler # prototype disabled with the salvage event
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoMonolithicEventsScheduler
+  - StarSystemKyphrus
+  - WGReaverCampaignRule
+  - WGAdsCampaignRule
+
+# restored
+- type: gamePreset
+  id: MonoCrocus
+  alias:
+  - crocus
+  - monocrocus
+  name: mono-crocus-title
+  description: mono-crocus-description
+  showInVote: false #Forge-Change false <= true
+  weight: 0.25 # 80% majority needed
+  respawnMultiplier: 0.25
+  autobalancerEnabled: true
+  supportedMaps: CrocusMapPool
+  minPlayers: 30
+  rules:
+  - PDVObjectivesCrocus
+  - TSFObjectivesCrocus
+  - RoundEndRuleHour1
+  - CrocusAnnouncementMinuteRoundStart
+  - CrocusAnnouncementMinute10m

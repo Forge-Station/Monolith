@@ -1,0 +1,29 @@
+- type: entity
+  id: WGTraderFuelTechnician
+  parent: WGBaseTrader
+  name: Dara Voss
+  description: The fuel dock's quartermaster, sun-weathered and unbothered.
+  suffix: Trader, Fuel
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    initial: WGTraderFuelTechnicianProfile
+  - type: Loadout
+    prototypes: [ WGTraderFuelTechnicianGear ]
+  - type: Trader
+    dialogue: WGTraderFuelTechnicianDialogue
+  - type: TraderShop
+    vendors: [ VendingMachineFuelVend ]
+  - type: TraderRefuel
+    vendor: VendingMachineFuelVend
+    fuels:
+    - material: FuelGradePlasma
+      item: FuelPlasma
+    - material: FuelGradeUranium
+      item: FuelUranium
+    - material: FuelGradeBananium
+      item: FuelBananium
+    - reagent: WeldingFuel
+      item: JerryCanWeldingFuel
+    - antimatter: true
+      item: AmeJar

@@ -1,0 +1,36 @@
+wg-round-setup-home-ready = READY
+wg-round-setup-home-unready = READY — Cancel
+wg-round-setup-home-jobs = Join Round
+wg-round-setup-home-ready-choice-help = Choose a crew, or a station role from your saved job preferences.
+wg-round-setup-home-ready-help = You are ready. Your character will join when the round starts.
+wg-round-setup-home-jobs-help = Choose a crew or a station role.
+wg-round-setup-home-member-help = You belong to a crew. Choose your role and ready up in its preparation screen.
+wg-round-setup-home-setup = Crew Setup
+wg-round-setup-home-join-crew = Join Crew
+wg-round-setup-home-waiting-help = Your place in the crew is confirmed. You will join when the host launches. Open Join Round and choose Crew to review or cancel.
+wg-round-setup-disabled-join = Joining is unavailable right now. Wait for joining to reopen or the next round.
+wg-round-setup-ready-choice-title = How would you like to start?
+wg-round-setup-ready-crew = Crew
+wg-round-setup-ready-crew-help = Open Crew Setup to create, join or prepare a crew. Confirm your readiness there.
+wg-round-setup-ready-station-roles = Station Roles
+wg-round-setup-ready-station-help = Start in a station job from your saved job preferences. Paid jobs pay a salary while you work them. This leaves your current crew.
+wg-round-setup-join-crew = Crew
+wg-round-setup-join-crew-help = Find a crew, create a scenario, or return to your current crew setup.
+wg-round-setup-join-station-roles = Station Roles
+wg-round-setup-join-station-help = Take a job on a station. Paid jobs pay a salary while you work them.
+
+# Forge-Change: player-visible Wolfgate branding renamed to Forgespace.
+wg-round-setup-home-eyebrow = FORGESPACE / ROUND PREPARATION
+wg-round-setup-home-character = YOUR CHARACTER
+wg-round-setup-home-customize = Change character
+wg-round-setup-home-manage = Open my crew
+wg-round-setup-home-normal-help = Join Round with your saved character and job preferences.
+wg-round-setup-home-already-member = Leave your current crew before creating another.
+wg-round-setup-home-crews = CREW STARTS
+wg-round-setup-home-crew-heading = A shared start. Your own story.
+wg-round-setup-home-crew-help = Join a scenario crew below, or host a Ship or Crashlanded start.
+wg-round-setup-home-create = Create a crew
+wg-round-setup-home-comms = COMMUNICATIONS
+wg-round-setup-home-chat = Chat
+wg-round-setup-home-briefing = Round briefing
+wg-round-setup-home-briefing-vote = Active vote

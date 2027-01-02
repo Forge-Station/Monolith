@@ -4,7 +4,7 @@
   id: ForgeStyxSlugUniversal
   result: ForgeStyxSlugAmmo
   materials:
-    WFMunitions: 2000
+    WGMunitions: 2000
     Steel: 3500
     Plasteel: 5000
     Plasma: 3500

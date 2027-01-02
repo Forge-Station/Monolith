@@ -2,7 +2,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._Forge.Sponsor; // Forge-Change
 using Content.Server.Database;
+using Content.Shared._Forge.Sponsor; // Forge-Change
 using Content.Shared.CCVar;
 using Content.Shared.Preferences;
 using Robust.Server.Player;
@@ -29,6 +31,7 @@ namespace Content.Server.Preferences.Managers
         [Dependency] private ILogManager _log = default!;
         [Dependency] private UserDbDataManager _userDb = default!;
         [Dependency] private IEntityManager _entityManager = default!;
+        [Dependency] private SponsorManager _sponsors = default!; // Forge-Change
 
         // Cache player prefs on the server so we don't need as much async hell related to them.
         private readonly Dictionary<NetUserId, PlayerPrefData> _cachedPlayerPrefs =
@@ -46,6 +49,7 @@ namespace Content.Server.Preferences.Managers
             _netManager.RegisterNetMessage<MsgSelectCharacter>(HandleSelectCharacterMessage);
             _netManager.RegisterNetMessage<MsgUpdateCharacter>(HandleUpdateCharacterMessage);
             _netManager.RegisterNetMessage<MsgDeleteCharacter>(HandleDeleteCharacterMessage);
+            _netManager.RegisterNetMessage<MsgUpdateSponsorPreferences>(HandleUpdateSponsorPreferencesMessage); // Forge-Change
             _sawmill = _log.GetSawmill("prefs");
         }
 
@@ -73,7 +77,7 @@ namespace Content.Server.Preferences.Managers
                 return;
             }
 
-            prefsData.Prefs = new PlayerPreferences(curPrefs.Characters, index, curPrefs.AdminOOCColor);
+            prefsData.Prefs = curPrefs.WithCharacters(curPrefs.Characters, index); // Forge-Change
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
             {
@@ -148,7 +152,7 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor);
+            prefsData.Prefs = curPrefs.WithCharacters(profiles, slot); // Forge-Change
 
             /// Forge-Change-Start: most callers do not await this, so a failed save must be logged here to be seen.
             if (ShouldStorePrefs(session.Channel.AuthType))
@@ -167,6 +171,63 @@ namespace Content.Server.Preferences.Managers
             // WOLFGATE(Augments): the creator shows the balance, unlocks and dropped augments the save left
             if (wgAugmentsSettled)
                 ResendPreferences(userId, prefsData.Prefs);
+        }
+
+        // Forge-Change: persist sponsor cosmetics after validating sponsorship and ghost-skin access.
+        private async void HandleUpdateSponsorPreferencesMessage(MsgUpdateSponsorPreferences message)
+        {
+            var userId = message.MsgChannel.UserId;
+
+            if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
+            {
+                _sawmill.Warning($"User {userId} tried to modify sponsor preferences before they loaded.");
+                return;
+            }
+
+            if (!_sponsors.TryGetSponsor(userId, out var level) || level == SponsorLevel.None)
+            {
+                _sawmill.Warning($"User {userId} tried to modify sponsor preferences without an active sponsor level.");
+                ResendPreferences(userId);
+                return;
+            }
+
+            var ghostSkin = message.GhostSkin ?? string.Empty;
+            if (ghostSkin.Length > 128)
+                ghostSkin = string.Empty;
+
+            if (!SponsorData.IsGhostSkinAllowed(level, ghostSkin) ||
+                (!string.IsNullOrEmpty(ghostSkin) && !_protos.HasIndex<EntityPrototype>(ghostSkin)))
+            {
+                ghostSkin = string.Empty;
+            }
+
+            var ooc = SanitizeSponsorColor(message.OOCColor);
+            var looc = SanitizeSponsorColor(message.LOOCColor);
+
+            var curPrefs = prefsData.Prefs!;
+            curPrefs.SponsorOOCColor = ooc;
+            curPrefs.SponsorLOOCColor = looc;
+            curPrefs.SponsorGhostSkin = ghostSkin;
+
+            var session = _playerManager.GetSessionById(userId);
+            if (ShouldStorePrefs(session.Channel.AuthType))
+            {
+                try
+                {
+                    await _db.SaveSponsorPreferencesAsync(userId, ooc, looc, ghostSkin);
+                }
+                catch (Exception e)
+                {
+                    _sawmill.Error($"Failed to save sponsor preferences for user {userId}: {e}");
+                }
+            }
+
+            ResendPreferences(userId, curPrefs);
+        }
+
+        private static Color SanitizeSponsorColor(Color color)
+        {
+            return color == Color.Transparent ? Color.Transparent : color.WithAlpha(1f);
         }
 
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)
@@ -206,7 +267,7 @@ namespace Content.Server.Preferences.Managers
             var arr = new Dictionary<int, ICharacterProfile>(curPrefs.Characters);
             arr.Remove(slot);
 
-            prefsData.Prefs = new PlayerPreferences(arr, nextSlot ?? curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor);
+            prefsData.Prefs = curPrefs.WithCharacters(arr, nextSlot ?? curPrefs.SelectedCharacterIndex); // Forge-Change
             CharacterDeleted?.Invoke(userId, slot); // Forge-Change
 
             if (ShouldStorePrefs(message.MsgChannel.AuthType))
@@ -391,10 +452,10 @@ namespace Content.Server.Preferences.Managers
             // Clean up preferences in case of changes to the game,
             // such as removed jobs still being selected.
 
-            return new PlayerPreferences(prefs.Characters.Select(p =>
+            return prefs.WithCharacters(prefs.Characters.Select(p =>
             {
                 return new KeyValuePair<int, ICharacterProfile>(p.Key, p.Value.Validated(session, collection));
-            }), prefs.SelectedCharacterIndex, prefs.AdminOOCColor);
+            }), prefs.SelectedCharacterIndex); // Forge-Change
         }
 
         public IEnumerable<KeyValuePair<NetUserId, ICharacterProfile>> GetSelectedProfilesForPlayers(

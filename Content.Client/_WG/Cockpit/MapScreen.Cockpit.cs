@@ -21,7 +21,7 @@ public sealed partial class MapScreen
             _shuttleEntity == null || _state == FTLState.Invalid ? null : FTLBar.Value * 100, 0, 100, "wg-gauge-unit-percent"), true),
             lease.Take(MapFTLButton), lease.Take(MapAutopilotButton), lease.Take(MapRebuildButton),
             lease.Take(MapBeaconsButton), markerEntry ?? new Control(), lease.Take(MapMarkerCountLabel), lease.Take(MapMarkerList),
-            lease.Take(DestinationSearch), lease.Take(HyperspaceDestinations),
+            lease.Take(MapIffSearchBox), lease.Take(DestinationSearch), lease.Take(HyperspaceDestinations), // Forge-Change: map search
             // Forge-Change-Start: BioScan and cloaking. The console state drives their visibility.
             lease.Take(MapBioScanState, false), lease.Take(BioScanBar, false), lease.Take(MapBioScanButton, false),
             lease.Take(MapCloakingState, false), lease.Take(CloakingBar, false), lease.Take(MapCloakButton, false),

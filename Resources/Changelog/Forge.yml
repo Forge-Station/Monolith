@@ -808,3 +808,10 @@ Entries:
   id: 64
   time: '2027-01-01T15:28:27.0000000+00:00'
   url: https://github.com/Forge-Station/Monolith/pull/654
+- author: mersen-tyn
+  changes:
+    - type: Fix
+      message: починил спонсорку с сохранением гостов;
+  id: 65
+  time: '2027-01-01T22:20:34.0000000+00:00'
+  url: https://github.com/Forge-Station/Monolith/pull/655

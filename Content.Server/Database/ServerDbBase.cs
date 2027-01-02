@@ -95,7 +95,14 @@ namespace Content.Server.Database
                 profiles[profile.Slot] = ConvertProfiles(profile);
             }
 
-            return new PlayerPreferences(profiles, prefs.SelectedCharacterSlot, Color.FromHex(prefs.AdminOOCColor));
+            // Forge-Change: restore sponsor cosmetics saved on the preference row.
+            return new PlayerPreferences(
+                profiles,
+                prefs.SelectedCharacterSlot,
+                Color.FromHex(prefs.AdminOOCColor),
+                ParseSponsorColor(prefs.SponsorOOCColor),
+                ParseSponsorColor(prefs.SponsorLOOCColor),
+                prefs.SponsorGhostSkin ?? string.Empty);
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -185,6 +192,33 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
 
             return new PlayerPreferences(new[] {new KeyValuePair<int, ICharacterProfile>(0, defaultProfile)}, 0, Color.FromHex(prefs.AdminOOCColor));
+        }
+
+        // Forge-Change: persist sponsor OOC/LOOC colors and the chosen ghost skin.
+        public async Task SaveSponsorPreferencesAsync(NetUserId userId, Color oocColor, Color loocColor, string ghostSkin)
+        {
+            await using var db = await GetDb();
+            var prefs = await db.DbContext
+                .Preference
+                .SingleAsync(p => p.UserId == userId.UserId);
+            prefs.SponsorOOCColor = SerializeSponsorColor(oocColor);
+            prefs.SponsorLOOCColor = SerializeSponsorColor(loocColor);
+            prefs.SponsorGhostSkin = ghostSkin ?? string.Empty;
+
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        private static Color ParseSponsorColor(string? value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return Color.Transparent;
+
+            return Color.FromHex(value, Color.Transparent);
+        }
+
+        private static string SerializeSponsorColor(Color color)
+        {
+            return color == Color.Transparent ? string.Empty : color.ToHex();
         }
 
         public async Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)

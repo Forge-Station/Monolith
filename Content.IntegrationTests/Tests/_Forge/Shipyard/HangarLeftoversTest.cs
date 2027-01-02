@@ -1,7 +1,11 @@
 #nullable enable
 using System.Linq;
+using Content.Server._Mono.Cleanup;
+using Content.Server._NF.Shipyard.Systems;
 using Content.Server._WG.Shipyard;
 using Content.Shared.Mind;
+using Content.Shared.Shuttles.Components;
+using Robust.Shared.Timing;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Timing.Components;
@@ -41,6 +45,43 @@ public sealed class HangarLeftoversTest
             entMan.System<UsedShipReinitSystem>().ReinitLoadedShip(map.Grid);
 
             Assert.That(useDelay.GetLastActiveDelay((item, delay), out _), Is.False);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>
+    /// The idle timer is written with the hull but its clock is not, so a loaded ship looks abandoned since the round started.
+    /// </summary>
+    [Test]
+    public async Task LoadedShipDoesNotInheritAZeroIdleClock()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            entMan.EnsureComponent<ShuttleComponent>(map.Grid);
+            entMan.EnsureComponent<ShuttleIdleCleanupComponent>(map.Grid);
+            Assert.That(entMan.GetComponent<ShuttleIdleCleanupComponent>(map.Grid).LastOccupied, Is.EqualTo(TimeSpan.Zero));
+
+            var shipyard = entMan.System<ShipyardSystem>();
+            shipyard.SetupShipyardIfNeeded();
+            Assert.That(shipyard.TrySaveShip(map.Grid, out var data), Is.True);
+            Assert.That(data, Does.Contain("ShuttleIdleCleanup"));
+            Assert.That(shipyard.TryAddSavedShip(data!, out var loaded), Is.True);
+
+            var ship = loaded!.Value;
+            Assert.That(entMan.GetComponent<ShuttleIdleCleanupComponent>(ship).LastOccupied, Is.EqualTo(TimeSpan.Zero),
+                "The saved clock is zero until the ship is put back on its feet.");
+
+            entMan.System<UsedShipReinitSystem>().ReinitLoadedShip(ship);
+            var now = server.ResolveDependency<IGameTiming>().CurTime;
+            var occupied = entMan.GetComponent<ShuttleIdleCleanupComponent>(ship).LastOccupied;
+            Assert.That(occupied, Is.EqualTo(now).Within(TimeSpan.FromSeconds(1)),
+                "A retrieved ship must start its idle hour from now, not from the beginning of the round.");
         });
 
         await pair.CleanReturnAsync();

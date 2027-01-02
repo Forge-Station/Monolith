@@ -72,6 +72,22 @@ namespace Content.Shared.Preferences
         ///     Entity prototype id of the ghost skin chosen by a sponsor. Empty means default observer.
         /// </summary>
         public string SponsorGhostSkin { get; set; } = string.Empty;
+
+        /// <summary>
+        ///     Rebuilds preferences with a new character set while keeping admin and sponsor cosmetics.
+        /// </summary>
+        public PlayerPreferences WithCharacters(
+            IEnumerable<KeyValuePair<int, ICharacterProfile>> characters,
+            int selectedCharacterIndex)
+        {
+            return new PlayerPreferences(
+                characters,
+                selectedCharacterIndex,
+                AdminOOCColor,
+                SponsorOOCColor,
+                SponsorLOOCColor,
+                SponsorGhostSkin);
+        }
         // Forge-Change-End
 
         public int IndexOfCharacter(ICharacterProfile profile)

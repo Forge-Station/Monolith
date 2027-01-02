@@ -2,6 +2,7 @@ using Content.Server._Mono.Company;
 using Content.Server._WG.ShipAccess;
 using Content.Server.Shuttles.Components;
 using Content.Shared._Forge.Company;
+using Content.Shared._Forge.Shuttles.Components;
 using Content.Shared._Mono.Company;
 using Content.Shared._WG.ShipAccess;
 using Robust.Server.Player;
@@ -16,6 +17,8 @@ namespace Content.Server._Forge.Shuttles.Systems;
 /// Gives a captured POI's doors to the company that holds it, through the ship access module: the capture leader
 /// and members allowed to configure doors manage them from the capture console, and every member's card opens
 /// them in Company mode. When the POI changes hands or falls to nobody, its doors get their own access back.
+/// A faction base still held by the company that started the round with it keeps its mapped job access, so a
+/// recruit does not open the commanding officer's locker just by belonging to that faction.
 /// </summary>
 public sealed class PoiDoorAccessSystem : EntitySystem
 {
@@ -75,6 +78,17 @@ public sealed class PoiDoorAccessSystem : EntitySystem
         if (!owned)
             return;
 
+        // Forge-Change-Start: a faction base held by its own company keeps the access mapped on its doors and lockers.
+        // Company mode would write every member's card onto those readers, and a card key opens a reader whatever
+        // job access it carries.
+        if (KeepsMappedAccess(grid, owner))
+        {
+            if (_owners.Remove(grid) || HasComp<WFShipAccessComponent>(grid))
+                _shipAccess.ClearForResale(grid);
+            return;
+        }
+        // Forge-Change-End
+
         var editors = new HashSet<NetUserId>();
         if (capture.CaptureLeaderUserId is { } leader)
             editors.Add(leader);
@@ -94,6 +108,13 @@ public sealed class PoiDoorAccessSystem : EntitySystem
         var name = _proto.TryIndex<CompanyPrototype>(owner, out var proto) ? proto.Name : owner;
         _shipAccess.SyncPoiOwner(grid, owner, name, editors, keys);
         _owners[grid] = owner;
+    }
+
+    /// <summary>A round-start faction base keeps its mapped access while the company that began with it still holds it.</summary>
+    private bool KeepsMappedAccess(EntityUid grid, string owner)
+    {
+        return TryComp<PoiCaptureRoundstartComponent>(grid, out var roundstart)
+            && roundstart.OwnerCompanyId.Id == owner;
     }
 
     /// <summary>In-game players by the company their character belongs to.</summary>

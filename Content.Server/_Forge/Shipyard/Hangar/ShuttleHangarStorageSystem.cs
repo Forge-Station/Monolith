@@ -69,6 +69,9 @@ public sealed class HangarDoorRef
 /// <c>/forge_hangar/players/&lt;ckey&gt;/&lt;vessel id&gt;.yml</c> holds each serialized grid.
 /// Files from the earlier flat layout (<c>players/&lt;user&gt;.json</c>, <c>vessels/&lt;id&gt;.yml</c>) move into
 /// the account folder the first time the account is loaded.
+/// When a vessel leaves the hangar its grid and index card are copied to
+/// <c>/forge_hangar/backups/&lt;ckey&gt;/</c>, so a crash after retrieval still leaves a save to give back.
+/// Each vessel keeps its two newest copies; older ones of that vessel are deleted.
 /// All access is synchronous on the main thread, so there are no store/retrieve races.
 /// </summary>
 public sealed partial class ShuttleHangarStorageSystem : EntitySystem
@@ -78,9 +81,11 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
 
     private const int IndexVersion = 1;
     private const long MaxIndexSize = 256 * 1024;
+    private const int BackupCopiesKept = 2;
 
     private static readonly ResPath Root = new("/forge_hangar");
     private static readonly ResPath PlayersDir = Root / "players";
+    private static readonly ResPath BackupsDir = Root / "backups";
     private static readonly ResPath LegacyVesselsDir = Root / "vessels";
 
     private readonly Dictionary<NetUserId, List<HangarVesselEntry>> _cache = new();
@@ -99,6 +104,16 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
         public string? UserName { get; set; }
 
         public List<HangarVesselEntry> Vessels { get; set; } = new();
+    }
+
+    /// <summary>The index card written beside a retrieved grid, enough to put the vessel back by hand.</summary>
+    private sealed class BackupDocument
+    {
+        public DateTime RetrievedAt { get; set; }
+        public Guid UserId { get; set; }
+        public string? UserName { get; set; }
+        public string? Company { get; set; }
+        public HangarVesselEntry Vessel { get; set; } = new();
     }
 
     public IReadOnlyList<HangarVesselEntry> GetVessels(NetUserId user)
@@ -188,6 +203,9 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
             return false;
 
         var entry = vessels[index];
+        // Copy first: after the live file is gone a crash would leave nothing to give back.
+        BackupVessel(BackupFolder(user), user, company: null, entry, TryReadGrid(user, entry, out var yaml) ? yaml : null);
+
         vessels.RemoveAt(index);
         if (!WriteIndex(user, vessels))
         {
@@ -400,5 +418,67 @@ public sealed partial class ShuttleHangarStorageSystem : EntitySystem
     private static ResPath GridPath(ResPath folder, Guid vesselId)
     {
         return folder / $"{vesselId:N}.yml";
+    }
+
+    /// <summary>The backup folder uses the same name as the live hangar folder, so both are found by ckey.</summary>
+    private ResPath BackupFolder(NetUserId user)
+    {
+        return BackupsDir / Folder(user).Filename;
+    }
+
+    /// <summary>
+    /// Writes the retrieved grid and its index card into <paramref name="folder"/>. A failed backup is logged
+    /// and does not keep the vessel in the hangar: the live ship is already in the world.
+    /// </summary>
+    private void BackupVessel(ResPath folder, NetUserId user, string? company, HangarVesselEntry entry, string? gridYaml)
+    {
+        var stem = $"{entry.Id:N}_{DateTime.UtcNow.Ticks:D19}";
+        var gridPath = folder / $"{stem}.yml";
+        var cardPath = folder / $"{stem}.json";
+        try
+        {
+            _resources.UserData.CreateDir(folder);
+            if (gridYaml != null)
+            {
+                using var writer = _resources.UserData.OpenWriteText(gridPath);
+                writer.Write(gridYaml);
+            }
+
+            using var stream = _resources.UserData.Open(cardPath, FileMode.Create, FileAccess.Write, FileShare.None);
+            JsonSerializer.Serialize(stream, new BackupDocument
+            {
+                RetrievedAt = DateTime.UtcNow,
+                UserId = user.UserId,
+                UserName = UserName(user),
+                Company = company,
+                Vessel = entry,
+            });
+
+            PruneBackups(folder, entry.Id);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Log.Error($"Failed to back up hangar vessel {entry.Id} of {user} into {folder}: {e}");
+        }
+    }
+
+    /// <summary>Keeps the newest <see cref="BackupCopiesKept"/> copies of one vessel and deletes the rest.</summary>
+    private void PruneBackups(ResPath folder, Guid vesselId)
+    {
+        var prefix = $"{vesselId:N}_";
+        var stems = _resources.UserData.DirectoryEntries(folder)
+            .Select(name => name.TrimEnd('/', '\\'))
+            .Where(name => name.StartsWith(prefix, StringComparison.Ordinal) &&
+                           (name.EndsWith(".yml", StringComparison.Ordinal) || name.EndsWith(".json", StringComparison.Ordinal)))
+            .Select(name => name[..name.LastIndexOf('.')])
+            .Distinct()
+            .OrderByDescending(stem => stem, StringComparer.Ordinal)
+            .ToList();
+
+        foreach (var stem in stems.Skip(BackupCopiesKept))
+        {
+            DeleteFile(folder / $"{stem}.yml");
+            DeleteFile(folder / $"{stem}.json");
+        }
     }
 }

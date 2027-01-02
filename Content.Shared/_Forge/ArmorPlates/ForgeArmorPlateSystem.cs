@@ -112,7 +112,6 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateInsertDoAfterEvent>(OnInsertDoAfter);
         SubscribeLocalEvent<ForgePlateCarrierComponent, ForgePlateRemoveDoAfterEvent>(OnRemoveDoAfter);
 
-        SubscribeLocalEvent<ForgeArmorPlateComponent, ComponentStartup>(OnPlateStartup);
         SubscribeLocalEvent<ForgeArmorPlateComponent, MapInitEvent>(OnPlateMapInit);
         SubscribeLocalEvent<ForgeArmorPlateComponent, UseInHandEvent>(OnPlateUseInHand);
         SubscribeLocalEvent<ForgeArmorPlateComponent, InteractUsingEvent>(OnPlateInteractUsing);
@@ -557,22 +556,14 @@ public sealed partial class ForgeArmorPlateSystem : EntitySystem
         EnsureCarrierContainers((ent, suitCarrier));
     }
 
-    private void OnPlateStartup(Entity<ForgeArmorPlateComponent> ent, ref ComponentStartup args) =>
-        EnsureDurability(ent);
-
-    private void OnPlateMapInit(Entity<ForgeArmorPlateComponent> ent, ref MapInitEvent args) =>
-        EnsureDurability(ent);
-
-    /// <summary>
-    /// Prototype plates start at <c>Durability = -1</c>, meaning a full plate. The client never runs MapInit, and a
-    /// prototype spawn clears the component's dirty ticks, so the filled value has to be written here and sent.
-    /// </summary>
-    private void EnsureDurability(Entity<ForgeArmorPlateComponent> ent)
+    private void OnPlateMapInit(Entity<ForgeArmorPlateComponent> ent, ref MapInitEvent args)
     {
+        // Stay at the prototype sentinel until MapInit: writing durability on spawn fails UninitializedSaveTest.
         if (ent.Comp.Durability >= 0f)
             return;
 
         ent.Comp.Durability = ent.Comp.MaxDurability;
+        // Prototype spawn clears dirty ticks, and MapInit never runs on the client, so the filled value has to be sent.
         Dirty(ent);
     }
 

@@ -355,7 +355,7 @@ public sealed partial class ShipyardSystem
         Dirty(hull, owner);
         _hangarAccess.Restore(hull, entry);
 
-        if (!_hangarStorage.RemoveCompany(company.Id, entry.Id))
+        if (!_hangarStorage.RemoveCompany(company.Id, entry.Id, session.UserId))
             Log.Error($"Company hangar vessel {entry.Id} of {company} was deployed but could not be removed from storage.");
 
         _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low,

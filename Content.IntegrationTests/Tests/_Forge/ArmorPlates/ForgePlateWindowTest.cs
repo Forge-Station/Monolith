@@ -103,7 +103,8 @@ public sealed class ForgePlateWindowTest : GameTest
         await Client.WaitAssertion(() =>
         {
             var plate = Client.EntMan.GetComponent<ForgeArmorPlateComponent>(Client.EntMan.GetEntity(plateNet));
-            Assert.That(plate.Durability, Is.EqualTo(max));
+            Assert.That(ForgeArmorPlateSystem.CurrentDurability(plate), Is.EqualTo(max));
+            Assert.That(plate.Durability, Is.EqualTo(max), "MapInit has to dirty the filled durability so the client sees it.");
             Assert.That(ForgeArmorPlateSystem.DurabilityPercent(plate), Is.EqualTo(100));
         });
     }

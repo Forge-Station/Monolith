@@ -103,6 +103,7 @@ public sealed class ShipyardHangarTest
             Assert.That(data.Exists(folder / $"{entry.Id:N}.yml"), Is.True);
             Assert.That(storage.Remove(player.UserId, entry.Id), Is.True);
             Assert.That(data.Exists(folder / $"{entry.Id:N}.yml"), Is.False);
+            AssertBackup(data, player.Name, entry.Id, "grid: named");
 
             // Files of the earlier flat layout move into the account folder on first use.
             data.CreateDir(new ResPath("/forge_hangar/vessels"));
@@ -160,8 +161,88 @@ public sealed class ShipyardHangarTest
             Assert.That(storage.Remove(user, entry.Id), Is.True);
             Assert.That(storage.GetVessels(user), Is.Empty);
             Assert.That(storage.TryReadGrid(user, entry, out _), Is.False, "The grid file goes with the entry.");
+            AssertBackup(server.ResolveDependency<IResourceManager>().UserData, $"{user.UserId:N}", entry.Id, "grid: data");
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task CompanyRetrieveLeavesABackupUnderThePlayerCkey()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var storage = server.EntMan.System<ShuttleHangarStorageSystem>();
+        var data = server.ResolveDependency<IResourceManager>().UserData;
+        var player = pair.Player!;
+        const string company = "BackupCorp";
+
+        await server.WaitAssertion(() =>
+        {
+            var entry = new HangarVesselEntry { Id = Guid.NewGuid(), Name = "Company Hull" };
+            Assert.That(storage.TryStoreCompany(company, entry, "grid: company"), Is.True);
+            Assert.That(storage.RemoveCompany(company, entry.Id, player.UserId), Is.True);
+            Assert.That(storage.TryReadCompanyGrid(company, entry.Id, out _), Is.False);
+            AssertBackup(data, player.Name, entry.Id, "grid: company");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task BackupKeepsOnlyTheLastTwoCopiesOfAVessel()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = false, Dirty = true });
+        var server = pair.Server;
+        var storage = server.EntMan.System<ShuttleHangarStorageSystem>();
+        var data = server.ResolveDependency<IResourceManager>().UserData;
+        var user = new NetUserId(Guid.NewGuid());
+        var entry = new HangarVesselEntry { Id = Guid.NewGuid(), Name = "Cycled Hull" };
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var yaml in new[] { "grid: first", "grid: second", "grid: third" })
+            {
+                Assert.That(storage.TryStore(user, entry, yaml), Is.True);
+                Assert.That(storage.Remove(user, entry.Id), Is.True);
+            }
+
+            var folder = new ResPath("/forge_hangar/backups") / $"{user.UserId:N}";
+            var prefix = $"{entry.Id:N}_";
+            var files = data.DirectoryEntries(folder).Select(name => name.TrimEnd('/', '\\')).ToList();
+            var grids = files.Where(name => name.StartsWith(prefix, StringComparison.Ordinal) && name.EndsWith(".yml", StringComparison.Ordinal)).OrderBy(name => name).ToList();
+            var cards = files.Where(name => name.StartsWith(prefix, StringComparison.Ordinal) && name.EndsWith(".json", StringComparison.Ordinal)).ToList();
+
+            Assert.That(grids, Has.Count.EqualTo(2), "Only the two newest grid copies should remain.");
+            Assert.That(cards, Has.Count.EqualTo(2), "Only the two newest index cards should remain.");
+
+            var kept = grids.Select(name =>
+            {
+                using var reader = data.OpenText(folder / name);
+                return reader.ReadToEnd();
+            }).ToList();
+            Assert.That(kept, Is.EquivalentTo(new[] { "grid: second", "grid: third" }));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    /// <summary>A retrieved vessel leaves its grid and index card in the ckey backup folder.</summary>
+    private static void AssertBackup(IWritableDirProvider data, string folderName, Guid vesselId, string yaml)
+    {
+        var folder = new ResPath("/forge_hangar/backups") / folderName;
+        Assert.That(data.IsDir(folder), Is.True, $"Expected a backup folder for {folderName}.");
+
+        var prefix = $"{vesselId:N}_";
+        var files = data.DirectoryEntries(folder).Select(name => name.TrimEnd('/', '\\')).ToList();
+        var grid = files.SingleOrDefault(name => name.StartsWith(prefix, StringComparison.Ordinal) && name.EndsWith(".yml", StringComparison.Ordinal));
+        var card = files.SingleOrDefault(name => name.StartsWith(prefix, StringComparison.Ordinal) && name.EndsWith(".json", StringComparison.Ordinal));
+        Assert.That(grid, Is.Not.Null, "The retrieved grid should be backed up.");
+        Assert.That(card, Is.Not.Null, "The retrieved index card should be backed up.");
+
+        using (var reader = data.OpenText(folder / grid!))
+            Assert.That(reader.ReadToEnd(), Is.EqualTo(yaml));
+        using (var reader = data.OpenText(folder / card!))
+            Assert.That(reader.ReadToEnd(), Does.Contain(vesselId.ToString()));
     }
 }

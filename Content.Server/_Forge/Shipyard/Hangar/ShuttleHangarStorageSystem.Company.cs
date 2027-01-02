@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Network;
 using Robust.Shared.Utility;
 
 namespace Content.Server._Forge.Shipyard.Hangar;
@@ -10,6 +11,7 @@ namespace Content.Server._Forge.Shipyard.Hangar;
 /// <summary>
 /// Company hangars, next to the account ones:
 /// <c>/forge_hangar/companies/&lt;company&gt;/index.json</c> and <c>&lt;vessel id&gt;.yml</c> beside it.
+/// A retrieved company vessel is backed up under the retrieving player's ckey, the same as an account vessel.
 /// </summary>
 public sealed partial class ShuttleHangarStorageSystem
 {
@@ -82,7 +84,7 @@ public sealed partial class ShuttleHangarStorageSystem
         }
     }
 
-    public bool RemoveCompany(string company, Guid vesselId)
+    public bool RemoveCompany(string company, Guid vesselId, NetUserId retrievedBy = default)
     {
         var vessels = LoadCompany(company);
         if (_companyReadFailures.Contains(company))
@@ -93,6 +95,11 @@ public sealed partial class ShuttleHangarStorageSystem
             return false;
 
         var entry = vessels[index];
+        var folder = retrievedBy.UserId != Guid.Empty
+            ? BackupFolder(retrievedBy)
+            : BackupsDir / "companies" / company;
+        BackupVessel(folder, retrievedBy, company, entry, TryReadCompanyGrid(company, vesselId, out var yaml) ? yaml : null);
+
         vessels.RemoveAt(index);
         if (!WriteCompanyIndex(company, vessels))
         {
